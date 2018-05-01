@@ -13,20 +13,20 @@
       <div style="margin: 2em 0 1em 0">
         Default template for project members:
         <select name="default_template_for_developers" id="default_template_for_developers">
-          [for config.templates]
-            <option value="[config.templates.name]" [is config.templates.template_id config.default_template_for_developers]selected[end]>[config.templates.name]</option>
+          [for templates]
+            <option value="[templates.name]" [is templates.template_id config.default_template_for_developers]selected[end]>[templates.name]</option>
           [end]
         </select>
         <br><br>
 
         Default template for non-members:
         <select name="default_template_for_users" id="default_template_for_users">
-           [for config.templates]
+           [for templates]
              [define offer_template_in_users_menu]No[end]
-             [is config.templates.template_id config.default_template_for_users][define offer_template_in_users_menu]Yes[end][end]
-             [if-any config.templates.members_only][else][define offer_template_in_users_menu]Yes[end][end]
+             [is templates.template_id config.default_template_for_users][define offer_template_in_users_menu]Yes[end][end]
+             [if-any templates.members_only][else][define offer_template_in_users_menu]Yes[end][end]
              [is offer_template_in_users_menu "Yes"]
-               <option value="[config.templates.name]" [is config.templates.template_id config.default_template_for_users]selected[end]>[config.templates.name]</option>
+               <option value="[templates.name]" [is templates.template_id config.default_template_for_users]selected[end]>[templates.name]</option>
              [end]
            [end]
          </select>
@@ -44,7 +44,7 @@
       <tr>
         <th>Name</th>
       </tr>
-      [if-any config.templates][else]
+      [if-any templates][else]
         <tr>
           <td colspan="40">
             <div style="padding: 3em; text-align: center">
@@ -53,12 +53,12 @@
           </td>
         </tr>
       [end]
-      [for config.templates]
-        [if-any config.templates.can_view perms.EditProject]
-          [define detail_url]/p/[projectname]/templates/detail?template=[format "url"][config.templates.name][end][end]
+      [for templates]
+        [if-any templates.can_view perms.EditProject]
+          [define detail_url]/p/[projectname]/templates/detail?template=[format "url"][templates.name][end][end]
             <tr data-url="detail_url">
               <td style="white-space:nowrap" class="id">
-                <a href="[detail_url]">[config.templates.name]</a></td>
+                <a href="[detail_url]">[templates.name]</a></td>
               </td>
             </tr>
         [end]

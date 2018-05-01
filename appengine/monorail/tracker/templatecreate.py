@@ -154,6 +154,7 @@ class TemplateCreate(servlet.Servlet):
       return
 
     labels = [label for label in parsed.labels if label]
+    # TODO(CL): Replace with method to create templates
     self.services.config.CreateIssueTemplateDef(
         mr.cnxn, mr.project_id, parsed.name, parsed.content, parsed.summary,
         parsed.summary_must_be_edited, parsed.status, parsed.members_only,

@@ -46,19 +46,6 @@ STATUSDEF_TABLE_NAME = 'StatusDef'
 APPROVALDEF2APPROVER_TABLE_NAME = 'ApprovalDef2Approver'
 APPROVALDEF2SURVEY_TABLE_NAME = 'ApprovalDef2Survey'
 
-TEMPLATE_COLS = [
-    'id', 'project_id', 'name', 'content', 'summary', 'summary_must_be_edited',
-    'owner_id', 'status', 'members_only', 'owner_defaults_to_member',
-    'component_required']
-TEMPLATE2LABEL_COLS = ['template_id', 'label']
-TEMPLATE2COMPONENT_COLS = ['template_id', 'component_id']
-TEMPLATE2ADMIN_COLS = ['template_id', 'admin_id']
-TEMPLATE2FIELDVALUE_COLS = [
-    'template_id', 'field_id', 'int_value', 'str_value', 'user_id',
-    'date_value', 'url_value']
-TEMPLATE2PHASE_COLS = ['id', 'template_id', 'name', 'rank']
-TEMPLATE2APPROVALVALUE_COLS = [
-    'approval_id', 'template_id', 'phase_id', 'status']
 PROJECTISSUECONFIG_COLS = [
     'project_id', 'statuses_offer_merge', 'exclusive_label_prefixes',
     'default_template_for_developers', 'default_template_for_users',
@@ -280,26 +267,6 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
 
     return config
 
-  def _UnpackTemplate(self, template_row):
-    """Partially construct a template object using info from a DB row."""
-    (template_id, project_id, name, content, summary,
-     summary_must_be_edited, owner_id, status,
-     members_only, owner_defaults_to_member, component_required) = template_row
-    template = tracker_pb2.TemplateDef()
-    template.template_id = template_id
-    template.name = name
-    template.content = content
-    template.summary = summary
-    template.summary_must_be_edited = bool(
-        summary_must_be_edited)
-    template.owner_id = owner_id or 0
-    template.status = status
-    template.members_only = bool(members_only)
-    template.owner_defaults_to_member = bool(owner_defaults_to_member)
-    template.component_required = bool(component_required)
-
-    return template, project_id
-
   def _UnpackFieldDef(self, fielddef_row):
     """Partially construct a FieldDef object using info from a DB row."""
     (field_id, project_id, _rank, field_name, field_type,
@@ -359,11 +326,13 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
       config = self._UnpackProjectIssueConfig(config_row)
       result_dict[config.project_id] = config
 
+    '''
     for template_row in template_rows:
       template, project_id = self._UnpackTemplate(template_row)
       if project_id in result_dict:
         result_dict[project_id].templates.append(template)
         template_dict[template.template_id] = template
+    '''
 
     for template2label_row in template2label_rows:
       template_id, label = template2label_row
@@ -545,6 +514,28 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
 
     return retrieved_dict
 
+'''
+class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage RAM and memcache for ProjectTemplateSet PBs."""
+
+  def __init__(self, cache_manager):
+    super(TemplateTwoLevelCache, self).__init__(
+        cache_manager, 'project', 'templates:', tracker_pb2.ProjectTemplateSet)
+
+  def FetchItems(self, cnxn, keys):
+    """On RAM and memcache miss, hit the database."""
+    retrieved_dict = self._FetchConfigs(cnxn, keys)
+
+    # Any projects which don't have stored configs should use a default
+    # config instead.
+    for project_id in keys:
+      if project_id not in retrieved_dict:
+        config = tracker_bizobj.MakeDefaultProjectIssueConfig(project_id)
+        retrieved_dict[project_id] = config
+
+    return retrieved_dict
+'''
+
 
 class ConfigService(object):
   """The persistence layer for Monorail's issue tracker configuration data."""
@@ -555,17 +546,6 @@ class ConfigService(object):
     Args:
       cache_manager: manages local caches with distributed invalidation.
     """
-    self.template_tbl = sql.SQLTableManager(TEMPLATE_TABLE_NAME)
-    self.template2label_tbl = sql.SQLTableManager(TEMPLATE2LABEL_TABLE_NAME)
-    self.template2component_tbl = sql.SQLTableManager(
-        TEMPLATE2COMPONENT_TABLE_NAME)
-    self.template2admin_tbl = sql.SQLTableManager(TEMPLATE2ADMIN_TABLE_NAME)
-    self.template2fieldvalue_tbl = sql.SQLTableManager(
-        TEMPLATE2FIELDVALUE_TABLE_NAME)
-    self.template2phase_tbl = sql.SQLTableManager(
-        TEMPLATE2PHASE_TABLE_NAME)
-    self.template2approvalvalue_tbl = sql.SQLTableManager(
-        TEMPLATE2APPROVALVALUE_TABLE_NAME)
     self.projectissueconfig_tbl = sql.SQLTableManager(
         PROJECTISSUECONFIG_TABLE_NAME)
     self.statusdef_tbl = sql.SQLTableManager(STATUSDEF_TABLE_NAME)
@@ -588,6 +568,9 @@ class ConfigService(object):
     self.status_cache = caches.RamCache(cache_manager, 'project')
     self.field_row_2lc = FieldRowTwoLevelCache(cache_manager, self)
     self.field_cache = caches.RamCache(cache_manager, 'project')
+
+    # TODO(CL): Use 2lc?
+    self.templateset = {}
 
   ### Label lookups
 
@@ -921,6 +904,20 @@ class ConfigService(object):
         cnxn, [project_id], use_cache=use_cache)
     return config_dict[project_id]
 
+
+  def TemplatesInProject(self, cnxn, config):
+    """Gets all templates in a given project.
+
+    Args:
+      cnxn: A MonorailConnection instance.
+      config: A ProjectIssueConfig instance.
+    """
+    # TODO(CL): Reimplement caching for templates
+    template_rows = self.template_tbl.Select(
+        cnxn, cols=TEMPLATE_COLS, project_id=config.project_id,
+        order_by=[('name', [])])
+    return [_UnpackTemplate(row) for row in template_rows]
+
   def TemplatesWithComponent(self, cnxn, component_id, config):
     """Returns all templates with the specified component.
 
@@ -932,7 +929,10 @@ class ConfigService(object):
     template2component_rows = self.template2component_tbl.Select(
         cnxn, cols=['template_id'], component_id=component_id)
     template_ids = [r[0] for r in template2component_rows]
-    return [t for t in config.templates if t.template_id in template_ids]
+
+    # TODO(CL): Rewrite this method to join on project_id
+    project_templates = self.TemplatesInProject(cnxn, config)
+    return [t for t in project_templates if t.template_id in template_ids]
 
   def StoreConfig(self, cnxn, config):
     """Update an issue config in the database.
@@ -961,7 +961,6 @@ class ConfigService(object):
         custom_issue_entry_url=config.custom_issue_entry_url,
         commit=False)
 
-    self._UpdateTemplates(cnxn, config)
     self._UpdateWellKnownLabels(cnxn, config)
     self._UpdateWellKnownStatuses(cnxn, config)
     self._UpdateApprovals(cnxn, config)
@@ -995,7 +994,8 @@ class ConfigService(object):
 
     # Now, update existing ones and add new ones.
     template_rows = []
-    for template in config.templates:
+    project_templates = self.TemplatesInProject(cnxn, config)
+    for template in project_templates:
       row = (template.template_id,
              config.project_id,
              template.name,
@@ -1015,7 +1015,7 @@ class ConfigService(object):
         cnxn, TEMPLATE_COLS, template_rows, replace=True, commit=False,
         return_generated_ids=True)
     logging.info('generated_ids is %r', generated_ids)
-    for template in config.templates:
+    for template in project_templates:
       if not template.template_id:
         # Get IDs from the back of the list because the original template IDs
         # have already been added to template_rows.
@@ -1027,7 +1027,7 @@ class ConfigService(object):
     template2fieldvalue_rows = []
     template2phase_rows = []
     template2approvalvalue_rows = []
-    for template in config.templates:
+    for template in project_templates:
       for label in template.labels:
         if label:
           template2label_rows.append((template.template_id, label))
@@ -1174,7 +1174,6 @@ class ConfigService(object):
       well_known_labels: [(label_name, docstring, deprecated),...]
       excl_label_prefixes: list of prefix strings.  Each issue should
           have only one label with each of these prefixed.
-      templates: List of PBs for issue templates.
       default_template_for_developers: int ID of template to use for devs.
       default_template_for_users: int ID of template to use for non-members.
       list_prefs: defaults for columns and sorting.
@@ -1202,9 +1201,6 @@ class ConfigService(object):
 
     if approval_defs is not None:
       tracker_bizobj.SetConfigApprovals(project_config, approval_defs)
-
-    if templates is not None:
-      project_config.templates = templates
 
     if default_template_for_developers is not None:
       project_config.default_template_for_developers = (
@@ -1238,12 +1234,15 @@ class ConfigService(object):
   def ExpungeConfig(self, cnxn, project_id):
     """Completely delete the specified project config from the database."""
     logging.info('expunging the config for %r', project_id)
+    # TODO(CL): keep these?
+    '''
     template_id_rows = self.template_tbl.Select(
         cnxn, cols=['id'], project_id=project_id)
     template_ids = [row[0] for row in template_id_rows]
     self.template2label_tbl.Delete(cnxn, template_id=template_ids)
     self.template2component_tbl.Delete(cnxn, template_id=template_ids)
     self.template_tbl.Delete(cnxn, project_id=project_id)
+    '''
     self.statusdef_tbl.Delete(cnxn, project_id=project_id)
     self.labeldef_tbl.Delete(cnxn, project_id=project_id)
     self.projectissueconfig_tbl.Delete(cnxn, project_id=project_id)
@@ -1558,199 +1557,6 @@ class ConfigService(object):
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
 
-  ### Issue template definition
-
-  def CreateIssueTemplateDef(
-      self, cnxn, project_id, name, content, summary, summary_must_be_edited,
-      status, members_only, owner_defaults_to_member, component_required,
-      owner_id=None, labels=None, component_ids=None, admin_ids=None,
-      field_values=None, phases=None):
-    """Create a new issue template definition with the given info.
-
-    Args:
-      cnxn:connection to SQL database.
-      project_id: int ID of the current project.
-      name: name of the new issue template.
-      content: string content of the issue template.
-      summary: string summary of the issue template.
-      summary_must_be_edited: True if the summary must be edited when this
-          issue template is used to make a new issue.
-      status: string default status of a new issue created with this template.
-      members_only: True if only members can view this issue template.
-      owner_defaults_to_member: True is issue owner should be set to member
-          creating the issue.
-      component_required: True if a component is required.
-      owner_id: user_id of default owner, if any.
-      labels: list of string labels for the new issue, if any.
-      component_ids: list of component_ids, if any.
-      admin_ids: list of admin_ids, if any.
-      field_values: list of FieldValue PBs, if any.
-      phases: list of Phase PBs, if any.
-
-    Returns:
-      Integer template_id of the new issue template definition.
-    """
-
-    template_id = self.template_tbl.InsertRow(
-        cnxn, project_id=project_id, name=name, content=content,
-        summary=summary, summary_must_be_edited=summary_must_be_edited,
-        owner_id=owner_id, status=status, members_only=members_only,
-        owner_defaults_to_member=owner_defaults_to_member,
-        component_required=component_required, commit=False)
-
-    if labels:
-      self.template2label_tbl.InsertRows(
-          cnxn, TEMPLATE2LABEL_COLS, [(template_id, label) for label in labels],
-          commit=False)
-    if component_ids:
-      self.template2component_tbl.InsertRows(
-          cnxn, TEMPLATE2COMPONENT_COLS, [(template_id, c_id) for
-                                          c_id in component_ids], commit=False)
-    if admin_ids:
-      self.template2admin_tbl.InsertRows(
-          cnxn, TEMPLATE2ADMIN_COLS, [(template_id, admin_id) for
-                                      admin_id in admin_ids], commit=False)
-    if field_values:
-      self.template2fieldvalue_tbl.InsertRows(
-          cnxn, TEMPLATE2FIELDVALUE_COLS, [
-              (template_id, fv.field_id, fv.int_value, fv.str_value, fv.user_id,
-               fv.date_value, fv.url_value) for fv in field_values],
-          commit=False)
-
-    if phases:
-      for phase in phases:
-        phase_id = self.template2phase_tbl.InsertRow(
-            cnxn, template_id=template_id, name=phase.name,
-            rank=phase.rank, commit=False)
-        self.template2approvalvalue_tbl.InsertRows(
-            cnxn, TEMPLATE2APPROVALVALUE_COLS,
-            [(av.approval_id, template_id, phase_id, av.status.name.lower())
-             for av in phase.approval_values],
-            commit=False)
-
-    cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
-    return template_id
-
-  def UpdateIssueTemplateDef(
-      self, cnxn, project_id, template_id, name=None, content=None,
-      summary=None, summary_must_be_edited=None, status=None, members_only=None,
-      owner_defaults_to_member=None, component_required=None, owner_id=None,
-      labels=None, component_ids=None, admin_ids=None, field_values=None,
-      phases=None):
-    """Update an existing issue template definition with the given info.
-
-    Args:
-      cnxn:connection to SQL database.
-      project_id: int ID of the current project.
-      template_id: int ID of the issue template to update.
-      name: updated name of the new issue template.
-      content: updated string content of the issue template.
-      summary: updated string summary of the issue template.
-      summary_must_be_edited: True if the summary must be edited when this
-          issue template is used to make a new issue.
-      status: updated string default status of a new issue created with this
-          template.
-      members_only: True if only members can view this issue template.
-      owner_defaults_to_member: True is issue owner should be set to member
-          creating the issue.
-      component_required: True if a component is required.
-      owner_id: updated user_id of default owner, if any.
-      labels: updated list of string labels for the new issue, if any.
-      component_ids: updated list of component_ids, if any.
-      admin_ids: updated list of admin_ids, if any.
-      field_values: updated list of FieldValue PBs, if any.
-      phases: updated list of Phase PBs, if any.
-    """
-    new_values = {}
-    if name is not None:
-      new_values['name'] = name
-    if content is not None:
-      new_values['content'] = content
-    if summary is not None:
-      new_values['summary'] = summary
-    if summary_must_be_edited is not None:
-      new_values['summary_must_be_edited'] = bool(summary_must_be_edited)
-    if status is not None:
-      new_values['status'] = status
-    if members_only is not None:
-      new_values['members_only'] = bool(members_only)
-    if owner_defaults_to_member is not None:
-      new_values['owner_defaults_to_member'] = bool(owner_defaults_to_member)
-    if component_required is not None:
-      new_values['component_required'] = bool(component_required)
-    if owner_id is not None:
-      new_values['owner_id'] = owner_id
-
-    self.template_tbl.Update(cnxn, new_values, id=template_id, commit=False)
-
-    if labels is not None:
-      self.template2label_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      self.template2label_tbl.InsertRows(
-          cnxn, TEMPLATE2LABEL_COLS, [(template_id, label) for label in labels],
-          commit=False)
-    if component_ids is not None:
-      self.template2component_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      self.template2component_tbl.InsertRows(
-          cnxn, TEMPLATE2COMPONENT_COLS, [(template_id, c_id) for
-                                          c_id in component_ids],
-          commit=False)
-    if admin_ids is not None:
-      self.template2admin_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      self.template2admin_tbl.InsertRows(
-          cnxn, TEMPLATE2ADMIN_COLS, [(template_id, admin_id) for
-                                      admin_id in admin_ids],
-          commit=False)
-    if field_values is not None:
-      self.template2fieldvalue_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      self.template2fieldvalue_tbl.InsertRows(
-          cnxn, TEMPLATE2FIELDVALUE_COLS, [
-              (template_id, fv.field_id, fv.int_value, fv.str_value, fv.user_id,
-               fv.date_value, fv.url_value) for fv in field_values],
-          commit=False)
-    if phases is not None:
-      self.template2approvalvalue_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      self.template2phase_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-      for phase in phases:
-        phase_id = self.template2phase_tbl.InsertRow(
-            cnxn, template_id=template_id, name=phase.name, rank=phase.rank,
-            commit=False)
-        self.template2approvalvalue_tbl.InsertRows(
-            cnxn, TEMPLATE2APPROVALVALUE_COLS,
-            [(av.approval_id, template_id, phase_id, av.status.name.lower())
-             for av in phase.approval_values], commit=False)
-
-    cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
-
-  def DeleteIssueTemplateDef(self, cnxn, project_id, template_id):
-    """Delete the specified issue template definition."""
-    # TODO(jojwang): monorail:3241, soft delete may be required for launch
-    # process templates
-    self.template2label_tbl.Delete(cnxn, template_id=template_id, commit=False)
-    self.template2component_tbl.Delete(
-        cnxn, template_id=template_id, commit=False)
-    self.template2admin_tbl.Delete(cnxn, template_id=template_id, commit=False)
-    self.template2fieldvalue_tbl.Delete(
-        cnxn, template_id=template_id, commit=False)
-    self.template2approvalvalue_tbl.Delete(
-        cnxn, template_id=template_id, commit=False)
-    self.template2phase_tbl.Delete(
-          cnxn, template_id=template_id, commit=False)
-    self.template_tbl.Delete(cnxn, id=template_id, commit=False)
-
-    cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
-
   ### Memcache management
 
   def InvalidateMemcache(self, issues, key_prefix=''):
@@ -1800,3 +1606,16 @@ class ConfigService(object):
     memcache.delete_multi(
         [str(project_id)], key_prefix='field_rows:',
         namespace=settings.memcache_namespace)
+
+  def UsersInvolvedInConfig(self, cnxn, config):
+    """Return a set of all user IDs referenced in the ProjectIssueConfig."""
+    project_templates = self.TemplatesInProject(cnxn, config)
+    result = set()
+    for template in project_templates:
+      if template.owner_id:
+        result.add(template.owner_id)
+      result.update(template.admin_ids)
+    for field in config.field_defs:
+      result.update(field.admin_ids)
+    # TODO(jrobbins): add component owners, auto-cc, and admins.
+    return result

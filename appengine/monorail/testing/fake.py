@@ -859,12 +859,17 @@ class ConfigService(object):
     self.label_to_id = {}
     self.id_to_label = {}
     self.strict = False  # Set true to raise more exceptions like real class.
+    self.templateset = {}
 
   def TestAddLabelsDict(self, label_to_id):
     self.label_to_id = label_to_id
     self.id_to_label = {
         label_id: label
         for label, label_id in self.label_to_id.items()}
+
+  def TemplatesInProject(self, _cnxn, _config):
+    # Should be mocked out.
+    pass
 
   def TemplatesWithComponent(self, _cnxn, component_id, _config):
     return self.component_ids_to_templates.get(component_id, [])
@@ -958,9 +963,6 @@ class ConfigService(object):
 
     if approval_defs is not None:
       tracker_bizobj.SetConfigApprovals(project_config, approval_defs)
-
-    if templates is not None:
-      project_config.templates = templates
 
     if default_template_for_developers is not None:
       project_config.default_template_for_developers = (
@@ -1087,7 +1089,8 @@ class ConfigService(object):
         name, summary, status, owner_id, content, labels, field_values,
         admin_ids, component_ids, summary_must_be_edited,
         owner_defaults_to_member, component_required, members_only, phases)
-    config.templates.append(template)
+    # TODO(CL): Probably change this again (use 2lc?)
+    self.templateset[template.template_id] = template
     self.StoreConfig(cnxn, config)
     return template_id
 
@@ -1132,9 +1135,10 @@ class ConfigService(object):
 
   def DeleteIssueTemplateDef(self, cnxn, project_id, template_id):
     config = self.GetProjectConfig(cnxn, project_id)
-    updated_templates = [tmpl for tmpl in config.templates if
-                         tmpl.template_id is not template_id]
-    config.templates = updated_templates
+    # TODO(CL): Store this
+    # updated_templates = [tmpl for tmpl in config.templates if
+    #                      tmpl.template_id is not template_id]
+    # config.templates = updated_templates
 
     self.StoreConfig(cnxn, config)
 
