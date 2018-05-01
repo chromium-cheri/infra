@@ -1,7 +1,8 @@
 [
   {
     "gateName": "Beta",
-    "milestone": "Approved 66",
+    "target": 67,
+    "status": "Approved",
     "approvals": [
       {
         "title": "Privacy",
@@ -106,7 +107,8 @@
   },
   {
     "gateName": "Stable Exp",
-    "milestone": "Target 66",
+    "target": 67,
+    "status": "Target",
     "approvals": [
       {
         "title": "Test",
@@ -262,7 +264,8 @@
   },
   {
     "gateName": "Stable",
-    "milestone": "Target 66",
+    "target": 67,
+    "status": "Target",
     "approvals": [
       {
         "title": "Leadership",
