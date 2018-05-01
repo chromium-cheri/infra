@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c9aa175_dc064934",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T23:09:39Z",
+      "side": 1,
+      "message": "How about getting rid of this?\n\nI\u0027m OK with sticking to the new flake analysis pipeline from now on.\nBut it is Jeff\u0027s final call on this.",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 66
+      },
+      "revId": "c2db06d10c6694e20927d2ac7788a4574dd5b94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
