@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aee969f_262951e6",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-01T23:13:14Z",
+      "side": 1,
+      "message": "Now redundant.",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 63
+      },
+      "revId": "19d1431936393918ec4569dc71118a99e5edbbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37820721_f3a6fdbb",
+        "filename": "infra/services/lkgr_finder/test/lkgr_lib_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-01T23:13:14Z",
+      "side": 1,
+      "message": "nit: if memory serves correctly, properties are 3-tuples.  (key, value, source) where source is something like \"bot_update\"",
+      "revId": "19d1431936393918ec4569dc71118a99e5edbbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
