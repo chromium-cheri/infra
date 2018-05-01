@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad85e7d8_48626beb",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-01T22:57:39Z",
+      "side": 1,
+      "message": "The indentation here is inconsistent with the call above",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb72d3bc_15c16411",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-01T22:57:39Z",
+      "side": 1,
+      "message": "Is it alright that issue_id is no longer wrapped in a list?",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0780128_3f45bcc7",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-01T22:57:39Z",
+      "side": 1,
+      "message": "Since this is a new SetUp function, it could be done with the new mock library, e.g.:\n\nself.services.issue.commentcontent_tbl.Select \u003d Mock()\n\n.. later in the actual test fn ...\n\nself.services.issue.commentcontent_tbl.Select.assert_called_once_with(self.cnxn, cols\u003dissue_svc.COMMENT_COLS... etc)",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3470aeb_809208a5",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-01T22:57:39Z",
+      "side": 1,
+      "message": "Would it be clearer to expect shard_id\u003dNone here and pass shard_id\u003dNone in the implementation?",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
