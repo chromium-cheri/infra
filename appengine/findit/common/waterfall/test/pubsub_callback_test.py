@@ -45,30 +45,6 @@ class PubsubCallbackTest(testing.AppengineTestCase):
       pubsub_callback.waterfall_config,
       'GetTryJobSettings',
       return_value=_DUMMY_CONFIG)
-  def testMakeTryJobPubsubCallback(self, *_):
-    notification_id = 'pipeline_id'
-    expected_value = {
-        'topic':
-            _DUMMY_CONFIG['pubsub_topic'],
-        'auth_token':
-            'token',
-        'user_data':
-            json.dumps(
-                {
-                    'Message-Type': 'BuildbucketStatusChange',
-                    'Notification-Id': notification_id
-                },
-                sort_keys=True)
-    }
-    callback_info = pubsub_callback.MakeTryJobPubsubCallback(notification_id)
-    self.assertDictEqual(expected_value, callback_info.ToRequestParameter())
-
-  @mock.patch.object(
-      pubsub_callback.token, 'GenerateAuthToken', return_value='token')
-  @mock.patch.object(
-      pubsub_callback.waterfall_config,
-      'GetTryJobSettings',
-      return_value=_DUMMY_CONFIG)
   def testMakeSwarmingPubsubCallback(self, *_):
     notification_id = 'pipeline_id'
     expected_value = {

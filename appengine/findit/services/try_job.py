@@ -320,8 +320,7 @@ def CreatePubSubCallback(runner_id, use_new_pubsub):
   Returns:
     A PubSubCallback instance to be used in the try job.
   """
-  if not use_new_pubsub:
-    return pubsub_callback.MakeTryJobPubsubCallback(runner_id)
+  assert use_new_pubsub, 'All try jobs should be using new pubsub by now!'
   topic = 'projects/%s/topics/build-change' % app_identity.get_application_id()
   auth_token = token.GenerateAuthToken('pubsub', 'buildbucket', runner_id)
   user_data = {'runner_id': runner_id}
