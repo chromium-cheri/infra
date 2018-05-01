@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a46b0b86_dacc328e",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-05-01T23:28:00Z",
+      "side": 1,
+      "message": "oops, removed.",
+      "parentUuid": "3aee969f_262951e6",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 63
+      },
+      "revId": "19d1431936393918ec4569dc71118a99e5edbbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37820721_f3a6fdbb",
         "filename": "infra/services/lkgr_finder/test/lkgr_lib_test.py",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "19d1431936393918ec4569dc71118a99e5edbbb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6343ae9b_be96fea4",
+        "filename": "infra/services/lkgr_finder/test/lkgr_lib_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-05-01T23:28:00Z",
+      "side": 1,
+      "message": "Added a third element to each tuple.",
+      "parentUuid": "37820721_f3a6fdbb",
+      "revId": "19d1431936393918ec4569dc71118a99e5edbbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
