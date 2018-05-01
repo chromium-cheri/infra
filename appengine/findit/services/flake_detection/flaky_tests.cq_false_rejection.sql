@@ -1,0 +1,315 @@
+# This query is used by Findit to detect flaky tests on CQ in the past 7 days.
+#
+# Assumptions for the flake detection in this query are:
+# 1. In the same build of the same CL/patchset/builder_id, if a test failed
+#    (with patch), it will get retried (without patch). This asummption is
+#    required because in such cases, even with multiple builds of the same
+#    CL/patchset/builder_id, it is still difficult to tell reliably that the
+#    failed tests are flaky ones instead of consistently failing ones.
+# 2. For a failed test with/without retries, the last run should not be a PASS
+#    or expected failures.
+# 3. For disabled tests, they should not be run at all and have an empty list or
+#    just ['SKIP'] for run.actual of test-results-hrd:events.test_results
+#    https://bigquery.cloud.google.com/table/test-results-hrd:events.test_results
+#
+# Note: WebKit layout tests are supported, but might need further tuning.
+#
+
+WITH
+  # patchset_groups is to build up:
+  # 1. the equivalent patchset groups with their metadata (cq name, group id,
+  #    committed, etc)
+  # 2. the list of builds within that equivalent patchset group
+  #
+  # A row here is a equivalent patchset group with builds attached to any
+  # patchset within the group.
+  patchset_groups AS (
+  SELECT
+    ca.cq_name,
+    ca.issue,
+    # Use the earliest_equivalent_patchset as group id,
+    # because more new equivalent patchsets could be created.
+    (CASE
+        WHEN ca.earliest_equivalent_patchset > 0 THEN
+          # Integer type. This field was added on April 4, 2018.
+          CAST(ca.earliest_equivalent_patchset AS STRING)
+          # Replace with below to disable equivalent patchset grouping.
+          # ca.patchset
+        ELSE ca.patchset  # String type.
+      END) AS patchset_group_id,
+    # If the latest patchset is committed, other patchsets in the same group are
+    # considered as effectively committed.
+    LOGICAL_OR(ca.committed) AS committed,
+    # As CQ will reuse successful builds within the last 24 hours from an early
+    # equivalent patchset (including the patchset itself), dedup is needed.
+    ARRAY_AGG(DISTINCT build_id) build_ids
+  FROM
+      `chrome-infra-events.aggregated.cq_attempts` ca
+    CROSS JOIN
+      UNNEST(ca.contributing_bbucket_ids) build_id
+  WHERE
+    ca.attempt_start_msec >= UNIX_MILLIS(TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day))
+    AND cq.cq_name in (
+      'chromium/angle/angle'
+      , 'chromium/chromium/src'
+      #, 'webrtc/src'  # WebRTC does not retry (without patch) for failed tests.
+    )
+    # Below is for debug reference.
+    #AND ca.cq_name = 'chromium/chromium/src'  # To test on Chromium CQ only.
+    #AND ca.issue = '1000137'  # To test against a Chromium CL.
+    #AND ca.attempt_start_msec >= UNIX_MILLIS(TIMESTAMP('2018-04-06')) # To test at a time range.
+  GROUP BY
+    ca.cq_name,
+    ca.issue,
+    patchset_group_id ),
+
+  # flaky_build_groups is to find the failed builds that have matching
+  # successful builds for the SAME CL/patchset_group/builder_id.
+  #
+  # A row here is a CL/patchset_group/builder and the flaky builds that were
+  # completed in that builder.
+  flaky_build_groups AS (
+  SELECT
+    pg.cq_name,
+    pg.issue,
+    pg.patchset_group_id,
+    pg.committed,
+    build.builder.project AS luci_project,
+    build.builder.bucket,
+    build.builder.builder,
+    ARRAY_AGG( CASE
+        # Only care about the failed builds.
+        WHEN build.status = 'FAILURE' THEN
+          STRUCT(
+            # CQ builds have only one patchset, thus the arrary
+            # cr-buildbucket.builds.completed_BETA.input.gerrit_changes would
+            # effectively have only one element.
+            build.input.gerrit_changes[ORDINAL(1)] AS patchset,
+            build.id AS build_id,
+            build.steps)
+        ELSE NULL
+      END IGNORE NULLS ) AS builds
+  FROM
+    patchset_groups pg
+  CROSS JOIN
+    UNNEST(pg.build_ids) AS build_id
+  INNER JOIN (
+    # Load ONLY needed data before joining for better performance.
+    # https://cloud.google.com/bigquery/docs/best-practices-performance-communication#reduce_data_before_using_a_join
+    # GoogleSQL does not optimize much for join query. That said, if a filter
+    # applies against a field in one table AFTER joining, the filter will not be
+    # pushed down to the data read of that table and instead the filter applies
+    # after the join is done. As a result more data than needed is loaded to
+    # participate in the join. And that would make the join less efficient.
+    SELECT
+      *
+    FROM
+      `cr-buildbucket.builds.completed_BETA`
+    WHERE
+      create_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)
+    ) AS build
+  ON
+    build_id = build.id
+  GROUP BY
+    pg.cq_name,
+    pg.issue,
+    pg.patchset_group_id,
+    pg.committed,
+    build.builder.project,
+    build.builder.bucket,
+    build.builder.builder
+  HAVING
+    # At least one failed build and has a matching successful build.
+    LOGICAL_OR(build.status = 'FAILURE')
+    AND LOGICAL_OR(build.status = 'SUCCESS')),
+
+  # flaky_test_steps_by_build is to find the failed test step
+  # that have matching passing step in the SAME flaky build.
+  #
+  # A row here is a CL/patchset_group/patchset/builder/build and the pairs of
+  # flaky test steps within that build.
+  flaky_test_step_pairs AS (
+  SELECT
+    fbg.cq_name,
+    # Info about the patch.
+    build.patchset.host AS gerrit_host,
+    build.patchset.project AS gerrit_project,
+    fbg.patchset_group_id AS change_group_id,
+    build.patchset.change AS change_id,
+    build.patchset.patchset AS patchset,
+    fbg.committed,
+    # Info about the build.
+    fbg.luci_project,
+    fbg.bucket,
+    fbg.builder,
+    build.build_id,
+    (ARRAY(
+      SELECT
+        AS STRUCT
+        # Group (with patch), (without patch), and (retry summary) of the same
+        # test step by the normalized step name.
+        # For ios-simulator, two normalized step names of the SAME build could
+        # be "net_unittests (iPad Air 2 iOS 10.0)" and
+        # "net_unittests (iPhone 6s iOS 11.2)". Thus, it is wrong to use the
+        # test target/type name "net_unittests" for grouping.
+        REGEXP_REPLACE(
+          step.name, ' [(](with(out)? patch|retry summary)[)]', ''
+        ) AS normalized_step_name,
+        ANY_VALUE(CASE
+            WHEN step.name LIKE '%(with patch)%' THEN step.name
+            ELSE NULL END) AS step_name_with_patch,
+        ANY_VALUE(CASE
+            WHEN step.name LIKE '%(without patch)%' THEN step.name
+            ELSE NULL END) AS step_name_without_patch
+      FROM
+        UNNEST(build.steps) step
+      WHERE
+        step.name LIKE '%(with patch)%'
+        OR step.name LIKE '%(without patch)%'
+        OR step.name LIKE '%(retry summary)%'
+      GROUP BY
+        normalized_step_name
+      HAVING
+        # In a flaky build, a test step is flaky if some tests failed in
+        # (with patch) while they passed in (without patch). In that case, the
+        # (retry summary) step should fail as well.
+        # https://chromium.googlesource.com/chromium/tools/build/+/40f838c/scripts/slave/recipe_modules/test_utils/api.py#164
+        # It may be safe to ONLY check for the failed step (retry summary).
+        LOGICAL_OR(step.name LIKE '%(with patch)%'
+          AND step.status = 'FAILURE')
+        AND LOGICAL_OR(step.name LIKE '%(without patch)%')
+        AND LOGICAL_OR(step.name LIKE '%(retry summary)%'
+          AND step.status = 'FAILURE'))) AS step_pairs
+  FROM
+      flaky_build_groups fbg
+    CROSS JOIN
+      UNNEST(fbg.builds) AS build ),
+
+  # flaky_tests is to find the failed tests (Pattern: F -> F -> F -> F) within
+  # the flaky test steps (with patch).
+  #
+  # A row here is a CL/patchset_group/patchset/builder/build/step/test and its
+  # flaky run.
+  flaky_tests AS (
+  SELECT
+    build.cq_name,
+    # Info about the patch.
+    build.gerrit_host,
+    build.gerrit_project,
+    build.change_group_id,
+    build.change_id,
+    build.patchset,
+    build.committed,
+    # Info about the build.
+    build.luci_project,
+    build.bucket,
+    build.builder,
+    build.build_id,
+    # Info about the test.
+    step_pair.normalized_step_name,
+    failed_test.test_name,
+    # The same test result data could be uploaded to BigQuery table multiple
+    # times, thus we use ANY_VALUE to dedup here.
+    ANY_VALUE( CASE
+        # Only keep the failing test runs in the step (with patch).
+        WHEN step_pair.step_name_with_patch = failed_test.step_name THEN
+          STRUCT(
+            failed_test.buildbot_info,
+            failed_test.step_name,
+            failed_test.chromium_revision,
+            FORMAT_TIMESTAMP(
+              "%Y-%m-%d %H:%M:%S %Z", failed_test.start_time) AS start_time
+          )
+        ELSE NULL
+      END) AS run
+  FROM
+    flaky_test_step_pairs build
+  CROSS JOIN
+    UNNEST(build.step_pairs) step_pair
+  INNER JOIN (
+    # This sub-query is to load all FAILED tests shown as red FAILUREs.
+    SELECT
+      # This is better than just joining directly because empty strings can be
+      # filtered out. The other way would be to convert the build_ids to strings
+      # and string compare, but that is massively slow. Better to just do this.
+      CAST(build_id AS INT64) AS build_id,
+      step_name,
+      # path is the full test name.
+      path AS test_name,
+      buildbot_info,
+      start_time,
+      chromium_revision
+    FROM
+      `test-results-hrd.events.test_results`
+    WHERE
+      _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)
+      # Only builds going through buildbucket have build ids, including:
+      # 1. All Luci-based builds.
+      # 2. A subset of buildbot-based builds, e.g. all CQ builds.
+      AND build_id != ''
+      # Ignore disabled tests.
+      AND ARRAY_LENGTH(run.actual) > 0
+      AND 'SKIP' NOT IN UNNEST(run.actual)
+      # A failed test should have at least one run with an unexpected status.
+      # For gtests, this is straightforward:
+      #  1. Passing status is only PASS.
+      #  2. Expected statuses could only be SKIP and PASS.
+      # For WebKit layout tests, this is tricky:
+      #  1. Passing statuses include PASS and those *BASELINE.
+      #  2. Expected statuses include FAIL, CRASH, TIMEOUT, LEAK, TEXT, etc.
+      # https://chromium.googlesource.com/chromium/tools/build/+/80940a8/scripts/slave/recipe_modules/test_utils/util.py#65
+      # The last run of a failed test should not be a PASS or expected failures.
+      AND run.actual[ORDINAL(ARRAY_LENGTH(run.actual))] != 'PASS'
+      AND run.actual[ORDINAL(ARRAY_LENGTH(run.actual))] NOT IN UNNEST(run.expected)
+    ) failed_test
+  ON
+    build.build_id = failed_test.build_id
+    AND (step_pair.step_name_with_patch = failed_test.step_name
+      OR step_pair.step_name_without_patch = failed_test.step_name)
+  GROUP BY
+    build.cq_name,
+    # Info about the patch.
+    build.gerrit_host,
+    build.gerrit_project,
+    build.change_group_id,
+    build.change_id,
+    build.patchset,
+    build.committed,
+    # Info about the build.
+    build.luci_project,
+    build.bucket,
+    build.builder,
+    build.build_id,
+    # Info about the test.
+    step_pair.normalized_step_name,
+    failed_test.test_name
+  HAVING
+    # Flaky tests are those that failed in (with patch) but passed in (without
+    # patch). Those failing in both are likely consistent failures due to a bad
+    # commit landed on Waterfall.
+    LOGICAL_OR(failed_test.step_name LIKE '%(with patch)%')
+    AND NOT LOGICAL_OR(failed_test.step_name LIKE '%(without patch)%'))
+SELECT
+  ft.cq_name,
+  # Info about the patch.
+  ft.gerrit_host,
+  ft.gerrit_project,
+  ft.change_group_id,
+  ft.change_id,
+  ft.patchset,
+  ft.committed,
+  # Info about the build.
+  ft.luci_project,
+  ft.bucket,
+  ft.builder,
+  ft.build_id,
+  run.buildbot_info.*,
+  # Info about the test.
+  run.step_name,
+  ft.test_name,
+  run.chromium_revision,
+  run.start_time
+FROM
+  flaky_tests ft
+WHERE
+  run IS NOT NULL
