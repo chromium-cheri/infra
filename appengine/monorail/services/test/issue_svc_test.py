@@ -46,7 +46,7 @@ def MakeIssueService(project_service, config_service, cache_manager,
       'issue2fieldvalue_tbl', 'issuerelation_tbl', 'danglingrelation_tbl',
       'issueformerlocations_tbl', 'comment_tbl', 'commentcontent_tbl',
       'issueupdate_tbl', 'attachment_tbl', 'reindexqueue_tbl',
-      'localidcounter_tbl', 'issue2phase_tbl', 'issue2approvalvalue_tbl',
+      'localidcounter_tbl', 'issuephasedef_tbl', 'issue2approvalvalue_tbl',
       'issueapproval2approver_tbl', 'issueapproval2comment_tbl']:
     setattr(issue_service, table_var, my_mox.CreateMock(sql.SQLTableManager))
 
@@ -266,8 +266,8 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     self.issue_service.issue2fieldvalue_tbl.Select(
         self.cnxn, cols=issue_svc.ISSUE2FIELDVALUE_COLS, shard_id=shard_id,
         issue_id=issue_ids).AndReturn(self.fieldvalue_rows)
-    self.issue_service.issue2phase_tbl.Select(
-        self.cnxn, cols=issue_svc.ISSUE2PHASE_COLS,
+    self.issue_service.issuephasedef_tbl.Select(
+        self.cnxn, cols=issue_svc.ISSUEPHASEDEF_COLS,
         issue_id=issue_ids).AndReturn(self.phase_rows)
     self.issue_service.issue2approvalvalue_tbl.Select(
         self.cnxn, cols=issue_svc.ISSUE2APPROVALVALUE_COLS,
@@ -674,7 +674,7 @@ class IssueServiceTest(unittest.TestCase):
   def SetUpCreateIssuePhases(self, phase_row=None, av_rows=None):
     if phase_row:
       (issue_id, name, rank) = phase_row
-      self.services.issue.issue2phase_tbl.InsertRow(
+      self.services.issue.issuephasedef_tbl.InsertRow(
           self.cnxn, issue_id=issue_id, name=name,
           rank=rank, commit=False).AndReturn(1)
       av_rows=av_rows or []

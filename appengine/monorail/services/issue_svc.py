@@ -61,7 +61,7 @@ ISSUESNAPSHOT_TABLE_NAME = 'IssueSnapshot'
 ISSUESNAPSHOT2CC_TABLE_NAME = 'IssueSnapshot2Cc'
 ISSUESNAPSHOT2COMPONENT_TABLE_NAME = 'IssueSnapshot2Component'
 ISSUESNAPSHOT2LABEL_TABLE_NAME = 'IssueSnapshot2Label'
-ISSUE2PHASE_TABLE_NAME = 'Issue2Phase'
+ISSUEPHASEDEF_TABLE_NAME = 'IssuePhaseDef'
 ISSUE2APPROVALVALUE_TABLE_NAME = 'Issue2ApprovalValue'
 ISSUEAPPROVAL2APPROVER_TABLE_NAME = 'IssueApproval2Approver'
 ISSUEAPPROVAL2COMMENT_TABLE_NAME = 'IssueApproval2Comment'
@@ -109,7 +109,7 @@ ISSUESNAPSHOT_COLS = ['id', 'issue_id', 'shard', 'project_id', 'local_id',
 ISSUESNAPSHOT2CC_COLS = ['issuesnapshot_id', 'cc_id']
 ISSUESNAPSHOT2COMPONENT_COLS = ['issuesnapshot_id', 'component_id']
 ISSUESNAPSHOT2LABEL_COLS = ['issuesnapshot_id', 'label_id']
-ISSUE2PHASE_COLS = ['id', 'issue_id', 'name', 'rank']
+ISSUEPHASEDEF_COLS = ['id', 'issue_id', 'name', 'rank']
 ISSUE2APPROVALVALUE_COLS = ['approval_id', 'issue_id', 'phase_id',
                             'status', 'setter_id', 'set_on']
 ISSUEAPPROVAL2APPROVER_COLS = ['approval_id', 'approver_id', 'issue_id']
@@ -359,8 +359,8 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     fieldvalue_rows = self.issue_service.issue2fieldvalue_tbl.Select(
         cnxn, cols=ISSUE2FIELDVALUE_COLS, shard_id=shard_id,
         issue_id=issue_ids)
-    phase_rows = self.issue_service.issue2phase_tbl.Select(
-        cnxn, cols=ISSUE2PHASE_COLS, issue_id=issue_ids)
+    phase_rows = self.issue_service.issuephasedef_tbl.Select(
+        cnxn, cols=ISSUEPHASEDEF_COLS, issue_id=issue_ids)
     approvalvalue_rows = self.issue_service.issue2approvalvalue_tbl.Select(
         cnxn, cols=ISSUE2APPROVALVALUE_COLS, issue_id=issue_ids)
     av_approver_rows = self.issue_service.issueapproval2approver_tbl.Select(
@@ -431,7 +431,7 @@ class IssueService(object):
         ISSUESNAPSHOT2COMPONENT_TABLE_NAME)
     self.issuesnapshot2label_tbl = sql.SQLTableManager(
         ISSUESNAPSHOT2LABEL_TABLE_NAME)
-    self.issue2phase_tbl = sql.SQLTableManager(ISSUE2PHASE_TABLE_NAME)
+    self.issuephasedef_tbl = sql.SQLTableManager(ISSUEPHASEDEF_TABLE_NAME)
     self.issue2approvalvalue_tbl = sql.SQLTableManager(
         ISSUE2APPROVALVALUE_TABLE_NAME)
     self.issueapproval2approver_tbl = sql.SQLTableManager(
@@ -1136,7 +1136,7 @@ class IssueService(object):
     # NOTE: currently not supporting phase editing.
     # only editing approvalvalues within phases.
     for phase in issue.phases:
-      phase_id = self.issue2phase_tbl.InsertRow(
+      phase_id = self.issuephasedef_tbl.InsertRow(
           cnxn, issue_id=issue.issue_id, name=phase.name,
           rank=phase.rank, commit=commit)
       av_rows =  [(av.approval_id, issue.issue_id, phase_id,
