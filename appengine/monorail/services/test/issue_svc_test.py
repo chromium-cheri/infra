@@ -1275,6 +1275,80 @@ class IssueServiceTest(unittest.TestCase):
         approval_rows)
     self.assertEqual(2, len(comments))
 
+  def SetUpGetTheRestOfComments(self, comment_ids):
+    self.services.issue.commentcontent_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENTCONTENT_COLS,
+        id=[cid + 5000 for cid in comment_ids],
+        shard_id=mox.IsA(int)).AndReturn([
+        (cid + 5000, 'content', None) for cid in comment_ids])
+    self.services.issue.issueupdate_tbl.Select(
+        self.cnxn, cols=issue_svc.ISSUEUPDATE_COLS,
+        comment_id=comment_ids, shard_id=mox.IsA(int)).AndReturn([])
+    self.services.issue.attachment_tbl.Select(
+        self.cnxn, cols=issue_svc.ATTACHMENT_COLS,
+        comment_id=comment_ids, shard_id=mox.IsA(int)).AndReturn([])
+    self.services.issue.issueapproval2comment_tbl.Select(
+        self.cnxn, cols=issue_svc.ISSUEAPPROVAL2COMMENT_COLS,
+        comment_id=comment_ids).AndReturn([])
+
+  def testGetCommentsByID_Normal(self):
+    """We can load comments by comment_ids."""
+    comment_ids = [101001, 101002, 101003]
+    self.services.issue.comment_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENT_COLS,
+        order_by=[('created ASC', [])],
+        id=comment_ids, shard_id=mox.IsA(int)).AndReturn([
+            (cid, cid - cid % 100, self.now, 789, 111L,
+             None, False, False, cid + 5000)
+            for cid in comment_ids])
+    self.SetUpGetTheRestOfComments(comment_ids)
+    self.mox.ReplayAll()
+    comments = self.services.issue.GetCommentsByID(
+        self.cnxn, comment_ids, [0, 1, 2])
+    self.mox.VerifyAll()
+    self.assertEqual(3, len(comments))
+
+  def testGetCommentsByID_ReplicationLag(self):
+    """If not all comments are on the replica, we try the master."""
+    comment_ids = [101001, 101002, 101003]
+    replica_comment_ids = comment_ids[:-1]
+    self.services.issue.comment_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENT_COLS,
+        order_by=[('created ASC', [])],
+        id=comment_ids, shard_id=mox.IsA(int)).AndReturn([
+            (cid, cid - cid % 100, self.now, 789, 111L,
+             None, False, False, cid + 5000)
+            for cid in replica_comment_ids])
+    self.services.issue.comment_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENT_COLS,
+        order_by=[('created ASC', [])],
+        id=comment_ids  # Note: no shard.
+        ).AndReturn([
+            (cid, cid - cid % 100, self.now, 789, 111L,
+             None, False, False, cid + 5000)
+            for cid in comment_ids])
+    self.SetUpGetTheRestOfComments(comment_ids)
+    self.mox.ReplayAll()
+    comments = self.services.issue.GetCommentsByID(
+        self.cnxn, comment_ids, [0, 1, 2])
+    self.mox.VerifyAll()
+    self.assertEqual(3, len(comments))
+
+  def testGetAbbrCommentsForIssue(self):
+    """Retrieve abbreviated rows for the comments on an issue."""
+    issue_id = 100001
+    self.services.issue.comment_tbl.Select(
+        self.cnxn, cols=issue_svc.ABBR_COMMENT_COLS,
+        issue_id=issue_id, order_by=[('created ASC', [])]).AndReturn(
+            [(101001, 111L, None, True),
+             (101002, 222L, None, False),
+             (101003, 111L, None, False),
+             ])
+    self.mox.ReplayAll()
+    abbr_comments = self.services.issue.GetAbbrCommentsForIssue(
+        self.cnxn, issue_id)
+    self.mox.VerifyAll()
+    self.assertEqual(3, len(abbr_comments))
 
   def SetUpGetComments(self, issue_ids):
     # Assumes one comment per issue.
