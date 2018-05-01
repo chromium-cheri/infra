@@ -50,11 +50,20 @@ class ScheduleFlakeTryJobPipeline(BasePipeline):
     tryserver_mastername, tryserver_buildername = (
         waterfall_config.GetFlakeTrybot(
             master_name, builder_name, force_buildbot=False))
+
+    # The whole pipeline should be deprecated, so this function should not be
+    # run.
     build_id, error = try_job_service.TriggerTryJob(
-        master_name, builder_name, tryserver_mastername, tryserver_buildername,
+        master_name,
+        builder_name,
+        tryserver_mastername,
+        tryserver_buildername,
         properties, {},
-        failure_type.GetDescriptionForFailureType(
-            failure_type.FLAKY_TEST), cache_name, dimensions, self.pipeline_id)
+        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
+        cache_name,
+        dimensions,
+        self.pipeline_id,
+        use_new_pubsub=False)
 
     if error:  # pragma: no cover
       raise pipeline.Retry('Error "%s" occurred. Reason: "%s"' % (error.message,
