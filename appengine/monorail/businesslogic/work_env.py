@@ -412,6 +412,8 @@ class WorkEnv(object):
           self.mr.cnxn, project_id, local_id, use_cache=use_cache)
     return issue
 
+  # TODO(jojwang): monorail:3774, add UpdateIssuePhaseFields
+
   def UpdateIssueApprovalStatus(
       self, issue_id, approval_id, new_status, set_on):
     """Update an issue's approvalvalue."""

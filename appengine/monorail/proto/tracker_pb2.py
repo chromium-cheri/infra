@@ -54,6 +54,7 @@ class Phase(messages.Message):
   name = messages.StringField(2)
   approval_values = messages.MessageField(ApprovalValue, 3, repeated=True)
   rank = messages.IntegerField(4)
+  field_values = messages.MessageField(FieldValue, 5, repeated=True)
 
 
 class DanglingIssueRef(messages.Message):
