@@ -496,6 +496,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ffdc56_64e1d99b",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-02T16:47:32Z",
+      "side": 1,
+      "message": "The doc is view-only. Mind opening comment permission?",
+      "parentUuid": "4c6a7398_2d9a9a07",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
