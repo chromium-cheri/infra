@@ -53,9 +53,11 @@ class IssueAdminBase(servlet.Servlet):
     """
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
     config_view = tracker_views.ConfigView(mr, self.services, config)
+    project_templates = self.services.config.TemplatesInProject(mr.cnxn, config)
     return {
         'admin_tab_mode': self._PROCESS_SUBTAB,
         'config': config_view,
+        'templates': project_templates,
         }
 
   def ProcessFormData(self, mr, post_data):
@@ -225,8 +227,9 @@ class AdminTemplates(IssueAdminBase):
 
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
+    project_templates = self.services.config.TemplatesInProject(mr.cnxn, config)
     default_template_id_for_developers, default_template_id_for_users = (
-        self._ParseDefaultTemplateSelections(post_data, config.templates))
+        self._ParseDefaultTemplateSelections(post_data, project_templates))
     if default_template_id_for_developers or default_template_id_for_users:
       self.services.config.UpdateConfig(
           mr.cnxn, mr.project,
