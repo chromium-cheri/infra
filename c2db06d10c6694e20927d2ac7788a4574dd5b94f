@@ -22,6 +22,30 @@
       "revId": "c2db06d10c6694e20927d2ac7788a4574dd5b94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af08abdd_5f9fc343",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-02T18:56:45Z",
+      "side": 1,
+      "message": "This assert is totally fine with me for now, mind moving it down a few lines to after he comment in 175? That way it\u0027s part of the TODO for 786518.",
+      "parentUuid": "0c9aa175_dc064934",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 66
+      },
+      "revId": "c2db06d10c6694e20927d2ac7788a4574dd5b94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
