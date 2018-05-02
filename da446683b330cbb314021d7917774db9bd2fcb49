@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18b4759e_0023fda9",
+        "filename": "appengine/findit/test/findit_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-02T20:58:02Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1109,
+        "startChar": 1,
+        "endLine": 1111,
+        "endChar": 68
+      },
+      "revId": "da446683b330cbb314021d7917774db9bd2fcb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9bee34_cb7378fb",
+        "filename": "appengine/findit/waterfall/suspected_cl_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-02T20:58:02Z",
+      "side": 1,
+      "message": "This is a little hard to follow. Also, it doesn\u0027t help that auto_action_completed is not clear, because True may mean that no auto-action was taken.\n\nCould we somehow rephrase this in terms of auto_action_pending + auto_action_taken? Meaning pending will be true if the action may yet be taken, false if it either was taken or will not be taken. Or something similar",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 49
+      },
+      "revId": "da446683b330cbb314021d7917774db9bd2fcb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
