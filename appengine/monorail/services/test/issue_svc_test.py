@@ -625,7 +625,7 @@ class IssueServiceTest(unittest.TestCase):
   def SetUpUpdateIssuesFields(self, issue2fieldvalue_rows=None):
     issue2fieldvalue_rows = issue2fieldvalue_rows or []
     self.services.issue.issue2fieldvalue_tbl.Delete(
-        self.cnxn, issue_id=[78901], commit=False)
+        self.cnxn, issue_id=[78901], phase_id=None, commit=False)
     self.services.issue.issue2fieldvalue_tbl.InsertRows(
         self.cnxn, issue_svc.ISSUE2FIELDVALUE_COLS + ['issue_shard'],
         issue2fieldvalue_rows, commit=False)
@@ -819,13 +819,13 @@ class IssueServiceTest(unittest.TestCase):
     issue.field_values.append(fv4)
     self.SetUpUpdateIssuesFields(issue2fieldvalue_rows=[
         (issue.issue_id, fv1.field_id, fv1.int_value, fv1.str_value,
-         None, fv1.date_value, fv1.url_value, fv1.derived, issue_shard),
+         None, fv1.date_value, fv1.url_value, fv1.derived, None, issue_shard),
         (issue.issue_id, fv2.field_id, fv2.int_value, fv2.str_value,
-         None, fv2.date_value, fv2.url_value, fv2.derived, issue_shard),
+         None, fv2.date_value, fv2.url_value, fv2.derived, None, issue_shard),
         (issue.issue_id, fv3.field_id, fv3.int_value, fv3.str_value,
-         None, fv3.date_value, fv3.url_value, fv3.derived, issue_shard),
+         None, fv3.date_value, fv3.url_value, fv3.derived, None, issue_shard),
         (issue.issue_id, fv4.field_id, fv4.int_value, fv4.str_value,
-         None, fv4.date_value, fv4.url_value, fv4.derived, issue_shard),
+         None, fv4.date_value, fv4.url_value, fv4.derived, None, issue_shard),
         ])
     self.mox.ReplayAll()
     self.services.issue._UpdateIssuesFields(self.cnxn, [issue], commit=False)
