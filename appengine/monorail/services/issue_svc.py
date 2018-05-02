@@ -80,7 +80,7 @@ ISSUE2CC_COLS = ['issue_id', 'cc_id', 'derived']
 ISSUE2NOTIFY_COLS = ['issue_id', 'email']
 ISSUE2FIELDVALUE_COLS = [
     'issue_id', 'field_id', 'int_value', 'str_value', 'user_id', 'date_value',
-    'url_value', 'derived']
+    'url_value', 'derived', 'phase_id']
 # Explicitly specify column 'Comment.id' to allow joins on other tables that
 # have an 'id' column.
 COMMENT_COLS = [
@@ -219,11 +219,11 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
   def _UnpackFieldValue(self, fv_row):
     """Construct a field value object from a DB row."""
     (issue_id, field_id, int_value, str_value, user_id, date_value, url_value,
-     derived) = fv_row
+     derived, phase_id) = fv_row
     fv = tracker_bizobj.MakeFieldValue(
         field_id, int_value, str_value, user_id, date_value, url_value,
         bool(derived))
-    return fv, issue_id
+    return fv, issue_id, phase_id
 
   def _UnpackApprovalValue(self, av_row):
     """Contruct an ApprovalValue PB from a DB row."""
@@ -284,30 +284,41 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     for issue_id, email in notify_rows:
       results_dict[issue_id].derived_notify_addrs.append(email)
 
+    phase_fvs_dict = collections.defaultdict(list)
     for fv_row in fieldvalue_rows:
-      fv, issue_id = self._UnpackFieldValue(fv_row)
-      results_dict[issue_id].field_values.append(fv)
+      fv, issue_id, phase_id = self._UnpackFieldValue(fv_row)
+      if phase_id:
+        phase_fvs_dict[phase_id].append(fv)
+      else:
+        results_dict[issue_id].field_values.append(fv)
 
     approvers_dict = collections.defaultdict(list)
     for approver_row in av_approver_rows:
       approval_id, approver_id, issue_id = approver_row
       approvers_dict[approval_id, issue_id].append(approver_id)
 
-    phase_avs_dict = collections.defaultdict(list)
+    phase_issue_to_avs = collections.defaultdict(list)
     for av_row in approvalvalue_rows:
       av, issue_id, phase_id = self._UnpackApprovalValue(av_row)
       av.approver_ids = approvers_dict[av.approval_id, issue_id]
-      phase_avs_dict[phase_id, issue_id].append(av)
+      phase_issue_to_avs[phase_id, issue_id].append(av)
 
     phases_by_id = {}
     for phase_row in phase_rows:
       phase = self._UnpackPhase(phase_row)
       phases_by_id[phase.phase_id] = phase
 
-    for (phase_id, issue_id), avs in phase_avs_dict.iteritems():
+    for phase_id, fvs in phase_fvs_dict.iteritems():
+      try:
+        phases_by_id[phase_id].field_values = fvs
+      except KeyError:
+        logging.error('Field values tied to missing phase: %r', phase_id)
+
+    for (phase_id, issue_id), avs in phase_issue_to_avs.iteritems():
       try:
         phase = phases_by_id[phase_id]
         phase.approval_values = avs
+        # All phase info fetched, add phase to issue in results_dict.
         results_dict[issue_id].phases.append(phase)
       except KeyError:
         logging.error('Approval value tied to missing phase: %r', phase_id)
@@ -1038,10 +1049,11 @@ class IssueService(object):
         fieldvalue_rows.append(
             (issue.issue_id, fv.field_id, fv.int_value, fv.str_value,
              fv.user_id or None, fv.date_value, fv.url_value, fv.derived,
-             issue_shard))
+             None, issue_shard))
 
     self.issue2fieldvalue_tbl.Delete(
-        cnxn, issue_id=[issue.issue_id for issue in issues], commit=False)
+        cnxn, issue_id=[issue.issue_id for issue in issues], phase_id=None,
+        commit=False)
     self.issue2fieldvalue_tbl.InsertRows(
         cnxn, ISSUE2FIELDVALUE_COLS + ['issue_shard'],
         fieldvalue_rows, commit=commit)
@@ -2395,6 +2407,9 @@ class IssueService(object):
     if reindex:
       tracker_fulltext.IndexIssues(
           cnxn, [issue], user_service, self, self._config_service)
+
+  ### Phases
+  # TODO(jojwang): monorail:3774, add UpdateIssuePhaseField
 
   ### Approvals
 
