@@ -9,10 +9,13 @@ import mox
 import unittest
 import settings
 
+from mock import Mock
+
 from third_party import ezt
 
 from framework import permissions
 from services import service_manager
+from services import template_svc
 from testing import fake
 from testing import testing_helpers
 from tracker import templatecreate
@@ -28,6 +31,7 @@ class TemplateCreateTest(unittest.TestCase):
     self.cnxn = 'fake cnxn'
     self.services = service_manager.Services(project=fake.ProjectService(),
                                              config=fake.ConfigService(),
+                                             template=Mock(spec=template_svc.TemplateService),
                                              user=fake.UserService())
     self.servlet = templatecreate.TemplateCreate('req', 'res',
                                                services=self.services)
@@ -58,12 +62,15 @@ class TemplateCreateTest(unittest.TestCase):
     self.config.approval_defs.extend([ad_2, ad_3])
     self.config.field_defs.extend([self.fd_1, self.fd_2, self.fd_3])
 
-
     first_tmpl = tracker_bizobj.MakeIssueTemplate(
         'sometemplate', 'summary', None, None, 'content', [], [], [],
         [])
-    self.config.templates.append(first_tmpl)
     self.services.config.StoreConfig(None, self.config)
+
+    templates = testing_helpers.DefaultTemplates()
+    templates.append(first_tmpl)
+    self.services.config.TemplatesInProject = Mock(return_value=templates)
+
     self.mr = testing_helpers.MakeMonorailRequest(
         project=self.project, perms=permissions.OWNER_ACTIVE_PERMISSIONSET)
     self.mox = mox.Mox()
@@ -199,6 +206,13 @@ class TemplateCreateTest(unittest.TestCase):
 
     url = self.servlet.ProcessFormData(self.mr, post_data)
 
+    self.assertTrue('/adminTemplates?saved=1&ts' in url)
+
+    self.assertEqual(0, self.services.template.UpdateIssueTemplateDef.call_count)
+    self.assertEqual(0, self.services.template.UpdateTemplates.call_count)
+
+    # TODO(CL): Can we still use the assertions below?
+    '''
     template = None
     for tmpl in self.config.templates:
       if tmpl.name == 'secondtemplate':
@@ -207,10 +221,10 @@ class TemplateCreateTest(unittest.TestCase):
     self.assertEqual(template.content, 'HEY WHY')
     self.assertItemsEqual(template.labels, ['label-One', 'label-Two'])
     self.assertItemsEqual(template.field_values[0].str_value, 'NO')
+    self.assertEqual(template.phases, [])
+    '''
     # errors in phases should not matter if add_phases is not 'on'
     self.assertIsNone(self.mr.errors.phase_approvals)
-    self.assertEqual(template.phases, [])
-    self.assertTrue('/adminTemplates?saved=1&ts' in url)
 
   def testProcessFormData_AcceptPhases(self):
     post_data = fake.PostData(
@@ -237,6 +251,27 @@ class TemplateCreateTest(unittest.TestCase):
     )
 
     url = self.servlet.ProcessFormData(self.mr, post_data)
+    self.assertTrue('/adminTemplates?saved=1&ts' in url)
+
+    fv = tracker_pb2.FieldValue(field_id=1, str_value='NO', derived=False)
+    phases = [
+      tracker_pb2.Phase(name='Canary',
+        rank=0,
+        approval_values=[
+          tracker_pb2.ApprovalValue(approval_id=2)]),
+      tracker_pb2.Phase(name='Stable',
+        rank=1,
+        approval_values=[
+          tracker_pb2.ApprovalValue(approval_id=3,
+            status=tracker_pb2.ApprovalStatus(tracker_pb2.ApprovalStatus.NEEDS_REVIEW))]),
+    ]
+    self.services.template.CreateIssueTemplateDef.assert_called_once_with(
+        self.mr.cnxn, 47925, 'secondtemplate', 'HEY WHY', 'TLDR', True,
+        'Accepted', True, False, True, 0, ['label-One', 'label-Two'], [], [],
+        [fv], phases=phases)
+
+    # TODO(CL): Can we still use the assertions below?
+    '''
     template = tracker_bizobj.FindIssueTemplate('secondtemplate', self.config)
     canary_phase = tracker_bizobj.FindPhase('canary', template.phases)
     self.assertEqual(canary_phase.rank, 0)
@@ -249,5 +284,4 @@ class TemplateCreateTest(unittest.TestCase):
     self.assertEqual(stable_phase.approval_values[0].approval_id, 3)
     self.assertEqual(stable_phase.approval_values[0].status,
                      tracker_pb2.ApprovalStatus.NEEDS_REVIEW)
-
-    self.assertTrue('/adminTemplates?saved=1&ts' in url)
+    '''

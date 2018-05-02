@@ -5,6 +5,7 @@
 
 """Tests for the issue admin pages."""
 
+import mock
 import mox
 import unittest
 
@@ -37,6 +38,9 @@ class TestBase(unittest.TestCase):
     self.mr = testing_helpers.MakeMonorailRequest(
         path='/p/proj/admin', project=self.project)
     self.mox = mox.Mox()
+    self.test_template = tracker_bizobj.MakeIssueTemplate(
+        'Test Template', 'sum', 'New', 111L, 'content', [], [], [], [])
+    self.test_template.template_id = 12345
 
   def tearDown(self):
     self.mox.UnsetStubs()
@@ -54,13 +58,19 @@ class IssueAdminBaseTest(TestBase):
   def setUp(self):
     super(IssueAdminBaseTest, self).setUpServlet(issueadmin.IssueAdminBase)
 
-  def testGatherPageData(self):
+  # TODO(CL): Mock the real thing?
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all defaults
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
     self.mox.VerifyAll()
 
-    self.assertItemsEqual(['admin_tab_mode', 'config'], page_data.keys())
+    self.assertItemsEqual(['admin_tab_mode', 'config', 'templates'],
+        page_data.keys())
     config_view = page_data['config']
     self.assertEqual(789, config_view.project_id)
 
@@ -107,14 +117,19 @@ class AdminLabelsTest(TestBase):
   def setUp(self):
     super(AdminLabelsTest, self).setUpServlet(issueadmin.AdminLabels)
 
-  def testGatherPageData(self):
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all default templates
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
     self.mox.VerifyAll()
 
     self.assertItemsEqual(
-        ['admin_tab_mode', 'config', 'field_defs'], page_data.keys())
+        ['admin_tab_mode', 'config', 'field_defs', 'templates'],
+        page_data.keys())
     config_view = page_data['config']
     self.assertEqual(789, config_view.project_id)
     self.assertEqual([], page_data['field_defs'])
@@ -150,13 +165,14 @@ class AdminTemplatesTest(TestBase):
 
   def setUp(self):
     super(AdminTemplatesTest, self).setUpServlet(issueadmin.AdminTemplates)
-    self.test_template = tracker_bizobj.MakeIssueTemplate(
-        'Test Template', 'sum', 'New', 111L, 'content', [], [], [], [])
-    self.test_template.template_id = 12345
     self.mr.auth.user_id = 333L
     self.mr.auth.effective_ids = {333L}
 
-  def testGatherPageData(self):
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all defaults
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
@@ -165,9 +181,13 @@ class AdminTemplatesTest(TestBase):
     config_view = page_data['config']
     self.assertEqual(789, config_view.project_id)
 
-  def testProcessSubtabForm_NoEditProjectPerm(self):
+  # TODO(CL): Mock the real thing?
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testProcessSubtabForm_NoEditProjectPerm(self, mockTemplatesInProject):
     """If user lacks perms, raise an exception."""
-    self.config.templates.append(self.test_template)
+    # TODO(CL): also make it return the default templates in a project
+    # self.config.templates.append(self.test_template)
+    mockTemplatesInProject.return_value = [self.test_template]
     post_data = fake.PostData(
         default_template_for_developers=['Test Template'],
         default_template_for_users=['Test Template'])
@@ -178,9 +198,12 @@ class AdminTemplatesTest(TestBase):
     self.assertEqual(0, self.config.default_template_for_developers)
     self.assertEqual(0, self.config.default_template_for_users)
 
-  def testProcessSubtabForm_Normal(self):
+  # TODO(CL): Mock the real thing?
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testProcessSubtabForm_Normal(self, mockTemplatesInProject):
     """If user has perms, set default templates."""
-    self.config.templates.append(self.test_template)
+    # TODO(CL): also make it return the default templates in a project
+    mockTemplatesInProject.return_value = [self.test_template]
     post_data = fake.PostData(
         default_template_for_developers=['Test Template'],
         default_template_for_users=['Test Template'])
@@ -189,31 +212,37 @@ class AdminTemplatesTest(TestBase):
     self.assertEqual(12345, self.config.default_template_for_developers)
     self.assertEqual(12345, self.config.default_template_for_users)
 
-  def testParseDefaultTempalteSelections_NotSpecified(self):
-    self.config.templates.append(self.test_template)
+  def testParseDefaultTemplateSelections_NotSpecified(self):
+    # TODO(CL): also use default templates in a project
+    templates = [self.test_template]
+
     post_data = fake.PostData()
     for_devs, for_users = self.servlet._ParseDefaultTemplateSelections(
-        post_data, self.config.templates)
+        post_data, templates)
     self.assertEqual(None, for_devs)
     self.assertEqual(None, for_users)
 
-  def testParseDefaultTempalteSelections_TemplateNotFoundIsIgnored(self):
-    self.config.templates.append(self.test_template)
+  def testParseDefaultTemplateSelections_TemplateNotFoundIsIgnored(self):
+    # TODO(CL): also use default templates in a project
+    templates = [self.test_template]
+
     post_data = fake.PostData(
         default_template_for_developers=['Bad value'],
         default_template_for_users=['Bad value'])
     for_devs, for_users = self.servlet._ParseDefaultTemplateSelections(
-        post_data, self.config.templates)
+        post_data, templates)
     self.assertEqual(None, for_devs)
     self.assertEqual(None, for_users)
 
-  def testParseDefaultTempalteSelections_Normal(self):
-    self.config.templates.append(self.test_template)
+  def testParseDefaultTemplateSelections_Normal(self):
+    # TODO(CL): also use default templates in a project
+    templates = [self.test_template]
+
     post_data = fake.PostData(
         default_template_for_developers=['Test Template'],
         default_template_for_users=['Test Template'])
     for_devs, for_users = self.servlet._ParseDefaultTemplateSelections(
-        post_data, self.config.templates)
+        post_data, templates)
     self.assertEqual(12345, for_devs)
     self.assertEqual(12345, for_users)
 
@@ -235,14 +264,18 @@ class AdminComponentsTest(TestBase):
         4, self.project.project_id, 'Middle', 'doc', False, [], [111L],
         100000, 122L, 10000000, 133L)
 
-  def testGatherPageData(self):
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all defaults
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
     self.mox.VerifyAll()
 
     self.assertItemsEqual(
-        ['admin_tab_mode', 'config', 'component_defs',
+        ['admin_tab_mode', 'config', 'component_defs', 'templates',
          'failed_perm', 'failed_subcomp', 'failed_templ'], page_data.keys())
     config_view = page_data['config']
     self.assertEqual(789, config_view.project_id)
@@ -292,14 +325,19 @@ class AdminViewsTest(TestBase):
   def setUp(self):
     super(AdminViewsTest, self).setUpServlet(issueadmin.AdminViews)
 
-  def testGatherPageData(self):
+  # TODO(CL): Mock the real thing?
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all defaults
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
     self.mox.VerifyAll()
 
     self.assertItemsEqual(
-        ['admin_tab_mode', 'config', 'issue_notify',
+        ['admin_tab_mode', 'config', 'issue_notify', 'templates',
          'new_query_indexes', 'max_queries'],
         page_data.keys())
     config_view = page_data['config']
@@ -379,14 +417,19 @@ class AdminRulesTest(TestBase):
   def setUp(self):
     super(AdminRulesTest, self).setUpServlet(issueadmin.AdminRules)
 
-  def testGatherPageData(self):
+  @mock.patch('testing.fake.ConfigService.TemplatesInProject')
+  def testGatherPageData(self, mockTemplatesInProject):
+    # TODO(CL): Use all defaults
+    mockTemplatesInProject.return_value = [self.test_template]
+
     self._mockGetUser()
     self.mox.ReplayAll()
     page_data = self.servlet.GatherPageData(self.mr)
     self.mox.VerifyAll()
 
     self.assertItemsEqual(
-        ['admin_tab_mode', 'config', 'rules', 'new_rule_indexes', 'max_rules'],
+        ['admin_tab_mode', 'config', 'rules', 'new_rule_indexes',
+         'max_rules', 'templates'],
         page_data.keys())
     config_view = page_data['config']
     self.assertEqual(789, config_view.project_id)

@@ -476,8 +476,7 @@ class ProjectIssueConfig(messages.Message):
   field_defs = messages.MessageField(FieldDef, 5, repeated=True)
   component_defs = messages.MessageField(ComponentDef, 6, repeated=True)
 
-  templates = messages.MessageField(TemplateDef, 30, repeated=True)
-
+  # TODO(CL): Should these also move over?
   default_template_for_developers = messages.IntegerField(3, required=True)
   default_template_for_users = messages.IntegerField(4, required=True)
 
@@ -499,3 +498,12 @@ class ProjectIssueConfig(messages.Message):
 
   # Allow special projects to have a custom URL for the "New issue" link.
   custom_issue_entry_url = messages.StringField(56)
+
+
+# TODO(CL): Use this
+class ProjectTemplateSet(messages.Message):
+  """Stores the templates associated with a project.
+
+  Separated from ProjectIssueConfig for performance reasons (monorail/3678).
+  """
+  templates = messages.MessageField(TemplateDef, 30, repeated=True)

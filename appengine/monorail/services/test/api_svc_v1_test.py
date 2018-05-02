@@ -9,7 +9,7 @@ import endpoints
 import unittest
 import webtest
 from google.appengine.api import oauth
-from mock import Mock
+from mock import Mock, patch
 from protorpc import messages
 from protorpc import message_types
 
@@ -224,9 +224,10 @@ class MonorailApiTest(testing.EndpointsTestCase):
         'kind': 'monorail#user'}
     self.assertEqual(expected, resp)
 
-  def testUsersGet_PublicProject(self):
+  @patch('testing.fake.ConfigService.TemplatesInProject')
+  def testUsersGet_PublicProject(self, mockTemplatesInProject):
     """The viewed user has one public project."""
-
+    mockTemplatesInProject.return_value = [] #TODO return templates
     self.services.project.TestAddProject(
         'public-project', owner_ids=[2])
     resp = self.call_api('users_get', self.request).json_body
@@ -243,9 +244,10 @@ class MonorailApiTest(testing.EndpointsTestCase):
     resp = self.call_api('users_get', self.request).json_body
     self.assertNotIn('projects', resp)
 
-  def testUsersGet_OwnerProjectOnly(self):
+  @patch('testing.fake.ConfigService.TemplatesInProject')
+  def testUsersGet_OwnerProjectOnly(self, mockTemplatesInProject):
     """The viewed user has different roles of projects."""
-
+    mockTemplatesInProject.return_value = [] #TODO return templates
     self.services.project.TestAddProject(
         'owner-project', owner_ids=[2])
     self.services.project.TestAddProject(
