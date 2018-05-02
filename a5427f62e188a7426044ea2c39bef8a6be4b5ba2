@@ -471,6 +471,24 @@
     },
     {
       "key": {
+        "uuid": "6552d97d_fce95118",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-02T16:47:36Z",
+      "side": 1,
+      "message": "I just took it out because we won\u0027t need it for FLT,  I\u0027ll just exclude any dangling references on the server-side.",
+      "parentUuid": "975a8ce0_ee0ff366",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a101256_08084ff1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -1250,6 +1268,30 @@
       "side": 1,
       "message": "Ok, I get that, and it makes sense, especially in the context of bulk edit.\n\nSo what does it mean for the rest of the API design? Do you plan to use the FooDelta paradigm everywhere? Will there be a ComponentDelta for when someone is updating the list of auto-CCs on a component? Or will there be different update paradigms for different API objects? Will the underlying framework expose methods which bias itself towards such delta-style updates? Will we have mechanisms in place to ensure that every time a field is added to the Foo message, two corresponding fields are added to FooDelta, or will we let the API get into a state where it can\u0027t edit certain aspects of Foos?\n\nThis is why I\u0027m trying to get the whole thing designed up-front; we should be thinking about these questions instead of just quickly landing some sort of local maxima. That\u0027s why I asked you to comment on https://docs.google.com/document/d/1PtufHn6dHIw_VdBTGtenD1YGk1fTLbvGmGAhqXKapTM/edit, and why Julie asked for the OKR to explicitly include designing the refactor (for which you linked https://docs.google.com/document/d/1rdlHU6Ju90C0YO_Aeb-d58zTihcryMLwfElnSRWg8mM/edit#, but that doc hasn\u0027t had any meaningful updates since last year). The biggest issue with not having a recent, up-to-date, detailed design doc is that, without one, I feel like I can\u0027t contribute to code -- everything is in your head, and we have no common ground to both work outward from.\n\nSomehow we\u0027re still talking past each other about the order of operations in which things should be done. You think we\u0027re really close to landing this CL, but I\u0027m still waiting for design work to happen. How can we arrive at a common understanding?",
       "parentUuid": "20e37f5d_17ea4777",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a6026a_c239d22b",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-02T16:47:36Z",
+      "side": 1,
+      "message": "\u003e Do you plan to use the FooDelta paradigm everywhere? \nNope, only issues will have bulk edit.\n\nThe doc that I linked to in the OKRs is\nhttps://docs.google.com/document/d/1b2mhuH7gvTje6os85j497ljUFVgWoqmekybF-Hxblng/edit\n\nThe thing I was getting at in my chat with you last week was that we are not building the same all-inclusive v2 API that we had in mind in 2016.  We\u0027re building just what we need for ourselves for FLT, and we can make concrete decisions to get things done just for that.  The emphasis here is internal, not external.  We can revisit the idea of an all-inclusive API at a later date.",
+      "parentUuid": "6266e76c_aeebc270",
       "range": {
         "startLine": 234,
         "startChar": 0,
