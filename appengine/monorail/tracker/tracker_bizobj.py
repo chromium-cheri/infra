@@ -1233,6 +1233,15 @@ def AmendmentLinks(amendment, users_by_id, project_name):
     if amendment.oldvalue:
       result += ' (was: %s)' % amendment.oldvalue
     return [{'value': result, 'url': None}]
+  # Display both old and new status
+  elif amendment.field == tracker_pb2.FieldID.STATUS:
+    newStatus = amendment.newvalue
+    if amendment.oldvalue:
+      values = _PlusMinusString([newStatus], [amendment.oldvalue]).split()
+      values.reverse()
+      return [{'value': v.strip(), 'url': None} for v in values]
+    else:
+      return [{'value': newStatus, 'url': None}]
   # Display new owner only
   elif amendment.field == tracker_pb2.FieldID.OWNER:
     if amendment.added_user_ids and amendment.added_user_ids[0] > 0:
