@@ -77,6 +77,7 @@ class FieldCreate(servlet.Servlet):
         'initial_approvers': '',
         'initial_survey': '',
         'approval_names': approval_names,
+        'initial_is_phase_field': ezt.boolean(False),
         }
 
   def ProcessFormData(self, mr, post_data):
