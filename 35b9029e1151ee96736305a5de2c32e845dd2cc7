@@ -226,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "4b2f4a7f_53554311",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-03T23:50:31Z",
+      "side": 1,
+      "message": "For this query, I\u0027m pretty confident that it would work for all CQs, because we look at the cq_attempts table only and the core logic here is just about grouping. So I\u0027d open it up for all CQs.",
+      "parentUuid": "cb5718b1_54604f59",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58393f16_e0334d35",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -670,6 +694,24 @@
     },
     {
       "key": {
+        "uuid": "d92754c6_f138e6cb",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-03T23:50:31Z",
+      "side": 1,
+      "message": "That\u0027s done in the latest patchset. If a test is disabled, run.actual \u003d [\u0027SKIP\u0027], so this filtering also works although it is not preferred.",
+      "parentUuid": "a4813b9b_039c2d85",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea718697_9349726f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -823,6 +865,24 @@
       "side": 1,
       "message": "SLOW and NEEDSMANUALREBASELINE should never show up as an actual result. \n\nReally, TEXT/IMAGE_TEXT/IMAGE/LEAK shouldn\u0027t either, but they currently will in the code. \n\nNone of them should show up as as an expected result, either, although I see that LEAK does in the current code.",
       "parentUuid": "8db5ea05_af9b09f0",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b85374_811707a4",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-03T23:50:31Z",
+      "side": 1,
+      "message": "The first list above is for run.actual, while the second list is for run.expected.\n\nBased on the data in past 120 days, SLOW, NEEDSMANUALREBASELINE and LEAK do show up in run.expected. If that is a bug, I could file a bug to track that. However, we still need to deal with them within this query until that is fixed.",
+      "parentUuid": "0a4d819d_800f5673",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
