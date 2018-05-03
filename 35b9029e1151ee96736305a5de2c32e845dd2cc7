@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "cb5718b1_54604f59",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-05-03T23:12:56Z",
+      "side": 1,
+      "message": "I could be convinced to support other projects from the beginning, so don\u0027t take my comment as law, if you feel confident that you can do so correctly.",
+      "parentUuid": "57f5d106_a737251f",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58393f16_e0334d35",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
