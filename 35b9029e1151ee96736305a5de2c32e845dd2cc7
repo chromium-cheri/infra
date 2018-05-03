@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "57f5d106_a737251f",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-05-03T23:12:21Z",
+      "side": 1,
+      "message": "I would prefer to restrict this to Chromium for now up front (early in the query plan). I worry about what the side effects might be if we were to pick up results from other projects.\n\nOnce we have this landed and have fairly high confidence that this is right, I would like for us to codify some of this in views in the table, rather than in this complicated query. At that point, I\u0027d be happy to extend it to work for other projects.",
+      "parentUuid": "66a1f4ba_029498ad",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58393f16_e0334d35",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -604,6 +628,24 @@
     },
     {
       "key": {
+        "uuid": "a4813b9b_039c2d85",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-05-03T23:12:21Z",
+      "side": 1,
+      "message": "SKIP should be present.",
+      "parentUuid": "01404ff8_6be73817",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea718697_9349726f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -739,6 +781,24 @@
       "side": 1,
       "message": "Interestingly, expected results do not include \u0027TEXT\u0027, \u0027AUDIO\u0027, \u0027IMAGE\u0027, \u0027IMAGE_TEXT\u0027 and \u0027MISSING\u0027 (data is past 120 days). There are a few more complicate cases as I expected. But it should be sorted out in the latest patchset.\n\n1       TIMEOUT\t \n2\tSLOW\t \n3\tPASS\t \n4\tCRASH\t \n5\tWONTFIX\t \n6\tLEAK\t \n7\tSKIP\t \n8\tFAIL\t \n9\tNEEDSMANUALREBASELINE",
       "parentUuid": "5243e9a4_0e6cc565",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4d819d_800f5673",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-05-03T23:12:21Z",
+      "side": 1,
+      "message": "SLOW and NEEDSMANUALREBASELINE should never show up as an actual result. \n\nReally, TEXT/IMAGE_TEXT/IMAGE/LEAK shouldn\u0027t either, but they currently will in the code. \n\nNone of them should show up as as an expected result, either, although I see that LEAK does in the current code.",
+      "parentUuid": "8db5ea05_af9b09f0",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
