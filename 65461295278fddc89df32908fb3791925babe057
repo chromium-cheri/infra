@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db742308_dd22652f",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-03T17:13:50Z",
+      "side": 1,
+      "message": "I\u0027ve just realized that this is incorrect mapping. The field should also be called must_be_never_leased. This is different from never_leased, which can be both True and False when must_be_never_leased is False.",
+      "range": {
+        "startLine": 286,
+        "startChar": 20,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "65461295278fddc89df32908fb3791925babe057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
