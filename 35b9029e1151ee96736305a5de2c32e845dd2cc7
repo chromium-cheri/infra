@@ -724,6 +724,24 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db5ea05_af9b09f0",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-03T05:44:25Z",
+      "side": 1,
+      "message": "Interestingly, expected results do not include \u0027TEXT\u0027, \u0027AUDIO\u0027, \u0027IMAGE\u0027, \u0027IMAGE_TEXT\u0027 and \u0027MISSING\u0027 (data is past 120 days). There are a few more complicate cases as I expected. But it should be sorted out in the latest patchset.\n\n1       TIMEOUT\t \n2\tSLOW\t \n3\tPASS\t \n4\tCRASH\t \n5\tWONTFIX\t \n6\tLEAK\t \n7\tSKIP\t \n8\tFAIL\t \n9\tNEEDSMANUALREBASELINE",
+      "parentUuid": "5243e9a4_0e6cc565",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
