@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5e434918_e203c259",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-03T00:55:29Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d539b766_e80d1c9e",
+      "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9845469_c87e7273",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e17e1a57_6b4cdcb4",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-03T00:55:29Z",
+      "side": 1,
+      "message": "These would be actual values on an issue phase. A template phase\u0027s field_values would be empty since there\u0027s been no requirement for creating default template phase field values.",
+      "parentUuid": "c9845469_c87e7273",
+      "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed0a0f9f_03cb83ef",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2018-05-03T00:00:01Z",
       "side": 1,
       "message": "Maybe I should have asked about this in a previous CL, but could all field values simply be in issue.field_values in one flat list, rather than have a hierarchical datastructure?  It would be up to the UI to iterate over that list and decide how to organize that info on the page.",
+      "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd7e674_b332d96c",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-03T00:55:29Z",
+      "side": 1,
+      "message": "OK, I also preferred keeping it flat but didn\u0027t like the idea of adding a FieldValue.phase_id field. I\u0027ve re-thought it and changed my mind. I think adding a phase_id field is better than what I\u0027m doing here. I\u0027ll do that unless you had some other ideas on how to keep track of phase field_values.",
+      "parentUuid": "ed0a0f9f_03cb83ef",
       "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
