@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d9c6149_a87c2350",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-03T17:01:48Z",
+      "side": 1,
+      "message": "This section (from here to the end of the WHERE clause) looks good to me. Thanks for referencing and double checking test_expectations here. There are many nuances but the comments are clear enough I think.",
+      "revId": "51eeb40caef32939f65e01691452691c9f932834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
