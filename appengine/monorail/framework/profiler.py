@@ -18,11 +18,32 @@ to explore performance interactively.
 """
 
 import logging
+import random
 import threading
 import time
 
 from contextlib import contextmanager
 
+from google.appengine.api import app_identity
+from googleapiclient import discovery
+from oauth2client.client import GoogleCredentials
+
+
+# Construct the cloudtrace service object (version v1) for interacting
+# with the API. You can browse other available API services and versions at
+# https://developers.google.com/api-client-library/python/apis/
+trace_service = discovery.build('cloudtrace', 'v1',
+    credentials=GoogleCredentials.get_application_default())
+
+# https://medium.com/google-cloud/custom-tracing-in-profiling-gae-using-the-stackdriver-api-b270288622c6
+
+# Add this to servlet.py:
+# # When on dev-server, this value isn't there. So we have to catch that.
+#    tContext = "NNNN/NNNN;xxxxx"
+#    if 'X-Cloud-Trace-Context' in self.request.headers:
+#      tContext=self.request.headers.get('X-Cloud-Trace-Context')
+
+# projectId = app_identity.get_application_id()
 
 class Profiler(object):
   """Object to record and help display request processing profiling info.
@@ -35,12 +56,14 @@ class Profiler(object):
   _COLORS = ['900', '090', '009', '360', '306', '036',
              '630', '630', '063', '333']
 
-  def __init__(self):
+  def __init__(self, opt_trace_context=None):
     """Each request processing profile begins with an empty list of phases."""
     self.top_phase = _Phase('overall profile', -1, None)
     self.current_phase = self.top_phase
     self.next_color = 0
     self.original_thread_id = threading.current_thread().ident
+    if opt_trace_context is not None:
+      self.trace_context = opt_trace_context
 
   def StartPhase(self, name='unspecified phase'):
     """Begin a (sub)phase by pushing a new phase onto a stack."""
@@ -72,6 +95,21 @@ class Profiler(object):
     self.top_phase.AccumulateStatLines(self.top_phase.elapsed_seconds, lines)
     logging.info('\n'.join(lines))
 
+  def ReportTrace(self):
+    project_id = 'monorail-staging'
+    trace_id, root_span_id = self.trace_context.split(';')[0].split('/')
+    spans = self.top_phase.SpanJson()
+    traces_body = {
+      'projectId': project_id,
+      'traceId': trace_id,
+      'spans': spans,
+    }
+    body = {
+      'traces': [traces_body]
+    }
+    request = trace+service.projects().patchTraces(projectId=projectId, body=body)
+    request.execute()
+
 
 class _Phase(object):
   """A _Phase instance represents a period of time during request processing."""
@@ -88,6 +126,8 @@ class _Phase(object):
     self.parent = parent
     if self.parent is not None:
       self.parent._RegisterSubphase(self)
+
+    self.id = str(random.getrandbits(64)) 
 
   def _RegisterSubphase(self, subphase):
     """Add a subphase to this phase."""
@@ -113,3 +153,25 @@ class _Phase(object):
     lines.append('%s%5d ms (%2d%%): %s' % (indent, self.ms, percent, self.name))
     for subphase in self.subphases:
       subphase.AccumulateStatLines(total_seconds, lines, indent=indent + '   ')
+
+  def SpanJson(self):
+    """Return a json representation of this phase as a GCP Cloud Trace object.
+    """
+    endTime = self.start + self.elapsed_seconds
+
+    span = {
+      'kind': 'trace-kind?',
+      'name': self.name,
+      'spanId': self.id,
+      'startTime': self.start.isoformat() + 'Z',
+      'endTime': endTime.isoformat() + 'Z',
+    }
+
+    if self.parent is not None and self.parent.id is not None:
+      span['parentSpanId'] = self.parent.id
+
+    spans = [span]
+    for s in self.subphases:
+      spans.extend(s.SpanJson())
+
+    return spans
