@@ -14,6 +14,7 @@ from libs import time_util
 from model import analysis_approach_type
 from model import suspected_cl_status
 from model.base_suspected_cl import BaseSuspectedCL
+from model.base_suspected_cl import RevertCL
 from model.suspected_cl_confidence import ConfidenceInformation
 from model.suspected_cl_confidence import SuspectedCLConfidence
 from model.wf_suspected_cl import WfSuspectedCL
@@ -610,3 +611,115 @@ class SuspectedCLUtilTest(wf_testcase.WaterfallTestCase):
     culprit = ndb.Key(urlsafe=culprit.key.urlsafe()).get()
 
     self.assertEqual(culprit.cr_notification_status, analysis_status.RUNNING)
+
+  def testGetInformationForACulpritNoCulpritEntity(self):
+    self.assertEqual({},
+                     suspected_cl_util.GetInformationForACulprit(
+                         'chromium', 'rev-not-exist', None, 'master', 'builder',
+                         123, None))
+
+  @mock.patch.object(
+      suspected_cl_util,
+      'GetSuspectedCLConfidenceScoreAndApproach',
+      return_value=(100, analysis_approach_type.TRY_JOB))
+  def testGetInformationForACulprit(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.revert_cl = RevertCL()
+    culprit.revert_cl.revert_cl_url = 'revert_cl_url'
+    culprit.revert_submission_status = analysis_status.COMPLETED
+    culprit.put()
+
+    expected_info = {
+        'confidence': 100,
+        'cl_approach': analysis_approach_type.TRY_JOB,
+        'revert_cl_url': 'revert_cl_url',
+        'revert_committed': True,
+        'auto_action_completed': True,
+    }
+
+    self.assertEqual(expected_info,
+                     suspected_cl_util.GetInformationForACulprit(
+                         repo_name, revision, self.cl_confidences,
+                         'https://build.chromium.org/p/m', 'b', 123, build_id))
+
+  @mock.patch.object(
+      suspected_cl_util,
+      'GetSuspectedCLConfidenceScoreAndApproach',
+      return_value=(100, analysis_approach_type.TRY_JOB))
+  def testGetInformationForACulpritSkipAutoRevert(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.revert_status = analysis_status.SKIPPED
+    culprit.put()
+
+    expected_info = {
+        'confidence': 100,
+        'cl_approach': analysis_approach_type.TRY_JOB,
+        'revert_committed': False,
+        'auto_action_completed': True,
+    }
+
+    self.assertEqual(expected_info,
+                     suspected_cl_util.GetInformationForACulprit(
+                         repo_name, revision, self.cl_confidences,
+                         'https://build.chromium.org/p/m', 'b', 123, build_id))
+
+  @mock.patch.object(
+      suspected_cl_util,
+      'GetSuspectedCLConfidenceScoreAndApproach',
+      return_value=(100, analysis_approach_type.HEURISTIC))
+  def testGetInformationForACulpritHeuristic(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.revert_status = analysis_status.SKIPPED
+    culprit.put()
+
+    expected_info = {
+        'confidence': 100,
+        'cl_approach': analysis_approach_type.HEURISTIC,
+        'revert_committed': False,
+        'auto_action_completed': True,
+    }
+
+    self.assertEqual(expected_info,
+                     suspected_cl_util.GetInformationForACulprit(
+                         repo_name, revision, self.cl_confidences,
+                         'https://build.chromium.org/p/m', 'b', 123, build_id))
+
+  @mock.patch.object(
+      suspected_cl_util,
+      'GetSuspectedCLConfidenceScoreAndApproach',
+      return_value=(100, analysis_approach_type.TRY_JOB))
+  def testGetInformationForACulpritRevertCreatedButNotCommitted(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.revert_cl = RevertCL()
+    culprit.revert_cl.revert_cl_url = 'revert_cl_url'
+    culprit.revert_status = analysis_status.COMPLETED
+    culprit.put()
+
+    expected_info = {
+        'confidence': 100,
+        'cl_approach': analysis_approach_type.TRY_JOB,
+        'revert_cl_url': 'revert_cl_url',
+        'revert_committed': False,
+        'auto_action_completed': False,
+    }
+
+    self.assertEqual(expected_info,
+                     suspected_cl_util.GetInformationForACulprit(
+                         repo_name, revision, self.cl_confidences,
+                         'https://build.chromium.org/p/m', 'b', 123, build_id))

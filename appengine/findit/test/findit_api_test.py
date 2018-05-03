@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from datetime import datetime
 import json
 import mock
 import pickle
@@ -17,10 +16,8 @@ from common import exceptions
 from common.waterfall import failure_type
 import findit_api
 from libs import analysis_status
-from libs import time_util
 from model import analysis_approach_type
 from model.base_suspected_cl import RevertCL
-from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_swarming_task import WfSwarmingTask
@@ -28,8 +25,6 @@ from model.wf_try_job import WfTryJob
 from waterfall import build_util
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
-from waterfall.flake import step_mapper
-from waterfall.flake import triggering_sources
 
 
 class FinditApiTest(testing.EndpointsTestCase):
@@ -521,7 +516,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'commit_position': 3,
             'analysis_approach': 'TRY_JOB',
             'revert_cl_url': 'revert_cl_url',
-            'revert_committed': True
+            'revert_committed': True,
+            'auto_action_completed': True
         },],
         'analysis_approach':
             'TRY_JOB',
@@ -938,6 +934,7 @@ class FinditApiTest(testing.EndpointsTestCase):
     revert_cl = RevertCL()
     revert_cl.revert_cl_url = 'revert_cl_url'
     suspected_cl_410.revert_cl = revert_cl
+    suspected_cl_410.revert_status = analysis_status.COMPLETED
     suspected_cl_410.put()
 
     def confidence_side_effect(_, build_info, first_build_info):
@@ -970,7 +967,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'commit_position': 42,
             'confidence': 98,
             'analysis_approach': 'TRY_JOB',
-            'revert_committed': False
+            'revert_committed': False,
+            'auto_action_completed': False,
         }],
         'analysis_approach':
             'TRY_JOB',
@@ -1004,7 +1002,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'revision': 'r2_1',
             'confidence': 90,
             'analysis_approach': 'HEURISTIC',
-            'revert_committed': False
+            'revert_committed': False,
+            'auto_action_completed': True,
         }],
         'analysis_approach':
             'HEURISTIC',
@@ -1038,7 +1037,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'revision': 'r2_1',
             'confidence': 90,
             'analysis_approach': 'HEURISTIC',
-            'revert_committed': False
+            'revert_committed': False,
+            'auto_action_completed': True,
         }],
         'analysis_approach':
             'HEURISTIC',
@@ -1074,7 +1074,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'analysis_approach': 'TRY_JOB',
             'confidence': 100,
             'revert_cl_url': 'revert_cl_url',
-            'revert_committed': False
+            'revert_committed': False,
+            'auto_action_completed': False,
         }],
         'analysis_approach':
             'TRY_JOB',

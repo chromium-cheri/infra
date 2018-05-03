@@ -10,7 +10,6 @@ Current APIs include:
 """
 
 from collections import defaultdict
-from datetime import timedelta
 import json
 import logging
 import pickle
@@ -28,25 +27,19 @@ from common import exceptions
 from common.waterfall import failure_type
 from gae_libs import appengine_util
 from gae_libs.caches import PickledMemCache
-from gae_libs.http import auth_util
 from libs import analysis_status
 from libs import time_util
 from libs.cache_decorator import Cached
 from model import analysis_approach_type
-from model.flake.flake_analysis_request import BuildStep
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
-from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.suspected_cl_confidence import SuspectedCLConfidence
 from model.wf_analysis import WfAnalysis
-from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_swarming_task import WfSwarmingTask
 from model.wf_try_job import WfTryJob
 from waterfall import build_util
 from waterfall import buildbot
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
-from waterfall.flake import step_mapper
-from waterfall.flake import triggering_sources
 
 # This is used by the underlying ProtoRpc when creating names for the ProtoRPC
 # messages below. This package name will show up as a prefix to the message
@@ -86,6 +79,7 @@ class _SuspectedCL(messages.Message):
   analysis_approach = messages.EnumField(_AnalysisApproach, 5)
   revert_cl_url = messages.StringField(6)
   revert_committed = messages.BooleanField(7, default=False)
+  auto_action_completed = messages.BooleanField(8, default=False)
 
 
 class _TryJobStatus(messages.Enum):
@@ -201,44 +195,6 @@ def _ValidateOauthUser():
 class FindItApi(remote.Service):
   """FindIt API v1."""
 
-  def _GetAdditionalInformationForCL(self, repo_name, revision, confidences,
-                                     build, reference_build_key):
-    """Gets additional information for a cl.
-
-    Currently additional information contains:
-        confidence of the result;
-        approaches that found this cl: HEURISTIC, TRY_JOB or both;
-        revert_cl_url if the cl has been reverted by Findit;
-        if the revert has been committed.
-    """
-    additional_info = {}
-
-    cl = WfSuspectedCL.Get(repo_name, revision)
-    if not cl:
-      return additional_info
-
-    master_name = buildbot.GetMasterNameFromUrl(build.master_url)
-    builder_name = build.builder_name
-    current_build = build.build_number
-
-    # If the CL is found by a try job, only the first failure will be recorded.
-    # So we might need to go to the first failure to get CL information.
-    build_info = cl.GetBuildInfo(master_name, builder_name, current_build)
-    first_build_info = None if not reference_build_key else cl.GetBuildInfo(
-        *build_util.GetBuildInfoFromId(reference_build_key))
-    additional_info['confidence'], additional_info['cl_approach'] = (
-        suspected_cl_util.GetSuspectedCLConfidenceScoreAndApproach(
-            confidences, build_info, first_build_info))
-
-    # Gets the revert_cl_url for the CL if there is one.
-    if cl.revert_cl_url:
-      additional_info['revert_cl_url'] = cl.revert_cl_url
-
-    additional_info['revert_committed'] = (
-        cl.revert_submission_status == analysis_status.COMPLETED)
-
-    return additional_info
-
   def _GenerateBuildFailureAnalysisResult(
       self,
       build,
@@ -255,14 +211,19 @@ class FindItApi(remote.Service):
       is_finished=True,
       is_supported=True):
 
+    master_url = build.master_url
+    builder_name = build.builder_name
+    current_build = build.build_number
+
     suspected_cls_in_result = suspected_cls_in_result or []
     suspected_cls = []
     for suspected_cl in suspected_cls_in_result:
       repo_name = suspected_cl['repo_name']
       revision = suspected_cl['revision']
       commit_position = suspected_cl['commit_position']
-      additional_info = self._GetAdditionalInformationForCL(
-          repo_name, revision, confidences, build, reference_build_key)
+      additional_info = suspected_cl_util.GetInformationForACulprit(
+          repo_name, revision, confidences, master_url, builder_name,
+          current_build, reference_build_key)
       if additional_info.get('cl_approach'):
         cl_approach = (
             _AnalysisApproach.HEURISTIC if
@@ -279,12 +240,14 @@ class FindItApi(remote.Service):
               confidence=additional_info.get('confidence'),
               analysis_approach=cl_approach,
               revert_cl_url=additional_info.get('revert_cl_url'),
-              revert_committed=additional_info.get('revert_committed')))
+              revert_committed=additional_info.get('revert_committed'),
+              auto_action_completed=additional_info.get(
+                  'auto_action_completed')))
 
     return _BuildFailureAnalysisResult(
-        master_url=build.master_url,
-        builder_name=build.builder_name,
-        build_number=build.build_number,
+        master_url=master_url,
+        builder_name=builder_name,
+        build_number=current_build,
         step_name=step_name,
         is_sub_test=test_name is not None,
         test_name=test_name,
@@ -332,8 +295,9 @@ class FindItApi(remote.Service):
         return _TryJobStatus.FINISHED, None
       return _TryJobStatus.FINISHED, step_info
 
-    ref_name = (swarming_task.parameters.get('ref_name')
-                if swarming_task and swarming_task.parameters else None)
+    ref_name = (
+        swarming_task.parameters.get('ref_name')
+        if swarming_task and swarming_task.parameters else None)
     return (_TryJobStatus.FINISHED,
             try_job.test_results[-1].get('culprit', {}).get(
                 ref_name or step_name, {}).get('tests', {}).get(test_name))
@@ -448,13 +412,16 @@ class FindItApi(remote.Service):
     swarming_tasks = defaultdict(dict)
     for step_name, step_map in failure_result_map.iteritems():
       if isinstance(step_map, basestring):
-        swarming_tasks[step_name][step_map] = (WfSwarmingTask.Get(
-            *build_util.GetBuildInfoFromId(step_map), step_name=step_name))
+        swarming_tasks[step_name][step_map] = (
+            WfSwarmingTask.Get(
+                *build_util.GetBuildInfoFromId(step_map), step_name=step_name))
       else:
         for task_key in step_map.values():
           if not swarming_tasks[step_name].get(task_key):
-            swarming_tasks[step_name][task_key] = (WfSwarmingTask.Get(
-                *build_util.GetBuildInfoFromId(task_key), step_name=step_name))
+            swarming_tasks[step_name][task_key] = (
+                WfSwarmingTask.Get(
+                    *build_util.GetBuildInfoFromId(task_key),
+                    step_name=step_name))
 
     return swarming_tasks
 
