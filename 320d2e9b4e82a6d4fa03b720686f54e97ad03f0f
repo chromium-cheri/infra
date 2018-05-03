@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d102ad0c_180a7598",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-03T22:40:34Z",
+      "side": 0,
+      "message": "Let\u0027s keep it the way it was.  I prefer the DB to have NULL values rather than using 0 to indicate a missing value.",
+      "parentUuid": "76dca8b0_04679cc9",
+      "range": {
+        "startLine": 1040,
+        "startChar": 13,
+        "endLine": 1040,
+        "endChar": 31
+      },
+      "revId": "320d2e9b4e82a6d4fa03b720686f54e97ad03f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83f5d3ac_3e0c77a4",
         "filename": "appengine/monorail/services/test/issue_svc_test.py",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-03T20:47:15Z",
       "side": 0,
       "message": "I can change it back to \u0027None\u0027 if this is preferred.",
+      "range": {
+        "startLine": 822,
+        "startChar": 9,
+        "endLine": 822,
+        "endChar": 13
+      },
+      "revId": "320d2e9b4e82a6d4fa03b720686f54e97ad03f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54030b17_e1e41033",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-03T22:40:34Z",
+      "side": 0,
+      "message": "Yes, change these back to None please.",
+      "parentUuid": "83f5d3ac_3e0c77a4",
       "range": {
         "startLine": 822,
         "startChar": 9,
