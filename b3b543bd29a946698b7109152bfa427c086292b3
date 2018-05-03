@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9ee79fff_f686a67c",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-03T20:47:15Z",
+      "side": 1,
+      "message": "This is gone now. We\u0027re tracking phase field values with a phase_id in the FieldValue PB now.",
+      "parentUuid": "e17e1a57_6b4cdcb4",
+      "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed0a0f9f_03cb83ef",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 7
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "OK, I also preferred keeping it flat but didn\u0027t like the idea of adding a FieldValue.phase_id field. I\u0027ve re-thought it and changed my mind. I think adding a phase_id field is better than what I\u0027m doing here. I\u0027ll do that unless you had some other ideas on how to keep track of phase field_values.",
       "parentUuid": "ed0a0f9f_03cb83ef",
+      "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f287641_2b94d322",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-03T20:47:15Z",
+      "side": 1,
+      "message": "I just did it. Forgot you were OOO",
+      "parentUuid": "9bd7e674_b332d96c",
       "revId": "b3b543bd29a946698b7109152bfa427c086292b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
