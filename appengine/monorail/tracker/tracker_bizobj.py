@@ -232,7 +232,7 @@ def MakeFieldDef(
       needs_member=bool(needs_member), grants_perm=grants_perm or '',
       notify_on=tracker_pb2.NotifyTriggers(notify_on or 0),
       date_action=tracker_pb2.DateAction(date_action or 0),
-      is_phase_field=is_phase_field)
+      is_phase_field=bool(is_phase_field))
   if min_value is not None:
     fd.min_value = min_value
   if max_value is not None:
