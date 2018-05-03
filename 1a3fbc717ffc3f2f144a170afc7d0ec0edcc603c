@@ -22,6 +22,30 @@
       "revId": "1a3fbc717ffc3f2f144a170afc7d0ec0edcc603c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9df3f4_d5bd73a1",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-03T16:47:24Z",
+      "side": 1,
+      "message": "Not quite sure I understand the question.\n\nBut go/cq-false-rejection has a link to the full list of these failure types.",
+      "parentUuid": "089a0389_4fec3094",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "1a3fbc717ffc3f2f144a170afc7d0ec0edcc603c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
