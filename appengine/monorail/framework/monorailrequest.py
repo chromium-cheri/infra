@@ -42,7 +42,6 @@ from tracker import tracker_constants
 
 _HOSTPORT_RE = re.compile('^[-a-z0-9.]+(:\d+)?$', re.I)
 
-
 # TODO(jrobbins): Stop extending MonorailContext and change whole servlet
 # framework to pass around separate objects for mc and mr.
 class MonorailRequestBase(monorailcontext.MonorailContext):

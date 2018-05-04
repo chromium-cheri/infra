@@ -10,6 +10,29 @@ import unittest
 from framework import profiler
 
 
+class MockPatchResponse(object):
+  def execute(self):
+    pass
+
+
+class MockCloudTraceProjects(object):
+  def __init__(self):
+    self.patch_response = MockPatchResponse()
+
+  def patchTraces(self, projectId, body):
+    self.project_id = projectId
+    self.body = body
+    return self.patch_response
+
+
+class MockCloudTraceApi(object):
+  def __init__(self):
+    self.mock_projects = MockCloudTraceProjects()
+
+  def projects(self):
+    return self.mock_projects
+
+
 class ProfilerTest(unittest.TestCase):
 
   def testTopLevelPhase(self):
@@ -42,3 +65,64 @@ class ProfilerTest(unittest.TestCase):
       self.assertEquals(prof.current_phase.name, 'overall profile')
       self.assertEquals(
           prof.top_phase.subphases[0].subphases[1].name, 'baz')
+
+  def testSpanJson(self):
+    mock_trace_api = MockCloudTraceApi()
+    mock_trace_context = '1234/5678;xxxxx'
+
+    prof = profiler.Profiler(mock_trace_context, mock_trace_api)
+    with prof.Phase('foo'):
+      with prof.Phase('bar'):
+        pass
+      with prof.Phase('baz'):
+        pass
+
+    # Shouldn't this be automatic?
+    prof.current_phase.End()
+
+    self.assertEquals(prof.current_phase.name, 'overall profile')
+    self.assertEquals(
+        prof.top_phase.subphases[0].subphases[1].name, 'baz')
+    span_json = prof.top_phase.SpanJson()
+    #[{'spanId': '18024405445121755251', 'kind': 'trace-kind?', 'endTime': '2018-05-04T12:56:28.417709Z', 'name': 'overall profile', 'startTime': '2018-05-04T12:56:28.417186Z'}, {'kind': 'trace-kind?', 'name': 'foo', 'parentSpanId': '18024405445121755251', 'startTime': '2018-05-04T12:56:28.417597Z', 'spanId': '7242940638004406812', 'endTime': '2018-05-04T12:56:28.417695Z'}, {'kind': 'trace-kind?', 'name': 'bar', 'parentSpanId': '7242940638004406812', 'startTime': '2018-05-04T12:56:28.417621Z', 'spanId': '16399193639934353846', 'endTime': '2018-05-04T12:56:28.417639Z'}, {'kind': 'trace-kind?', 'name': 'baz', 'parentSpanId': '7242940638004406812', 'startTime': '2018-05-04T12:56:28.417664Z', 'spanId': '15262979446455227333', 'endTime': '2018-05-04T12:56:28.417679Z'}]
+    self.assertEquals(len(span_json), 4)
+
+    for span in span_json:
+      self.assertTrue(span['endTime'] > span['startTime'])
+ 
+    span1, span2, span3, span4 = span_json
+
+    self.assertEquals(span1['name'], 'overall profile')
+    self.assertEquals(span2['name'], 'foo')
+    self.assertEquals(span3['name'], 'bar')
+    self.assertEquals(span4['name'], 'baz')
+
+    self.assertTrue(span1['startTime'] < span2['startTime'])
+    self.assertTrue(span1['startTime'] < span3['startTime'])
+    self.assertTrue(span1['startTime'] < span4['startTime'])
+
+    self.assertTrue(span1['endTime'] > span2['endTime'])
+    self.assertTrue(span1['endTime'] > span3['endTime'])
+    self.assertTrue(span1['endTime'] > span4['endTime'])
+
+
+  def testReportCloudTrace(self):
+    mock_trace_api = MockCloudTraceApi()
+    mock_trace_context = '1234/5678;xxxxx'
+
+    prof = profiler.Profiler(mock_trace_context, mock_trace_api)
+    with prof.Phase('foo'):
+      with prof.Phase('bar'):
+        pass
+      with prof.Phase('baz'):
+        pass
+
+    # Shouldn't this be automatic?
+    prof.current_phase.End()
+
+    self.assertEquals(prof.current_phase.name, 'overall profile')
+    self.assertEquals(
+        prof.top_phase.subphases[0].subphases[1].name, 'baz')
+
+    prof.ReportTrace()
+    self.assertEquals(mock_trace_api.mock_projects.project_id, 'testing-app')

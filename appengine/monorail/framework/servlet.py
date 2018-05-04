@@ -29,6 +29,8 @@ from third_party import ezt
 from third_party import httpagentparser
 
 from google.appengine.api import users
+from googleapiclient import discovery
+from oauth2client.client import GoogleCredentials
 
 import webapp2
 
@@ -73,6 +75,15 @@ GC_EVENT_REQUEST = ts_mon.CounterMetric(
     'monorail/servlet/gc_event_request',
     'Counts of requests that triggered at least one GC event',
     [])
+
+trace_service = None
+try:
+  credentials = GoogleCredentials.get_application_default()
+  trace_service = discovery.build('cloudtrace', 'v1', credentials=credentials)
+  logging.info('trace service: %s', trace_service)
+except Exception as e:
+  logging.warning('could not trace service: %s', e)
+
 
 class MethodNotSupportedError(NotImplementedError):
   """An exception class for indicating that the method is not supported.
@@ -173,6 +184,13 @@ class Servlet(webapp2.RequestHandler):
     self.response.headers.add('Strict-Transport-Security',
         'max-age=31536000; includeSubDomains')
 
+    if 'X-Cloud-Trace-Context' in self.request.headers:
+      self.mr.profiler.trace_context = self.request.headers.get('X-Cloud-Trace-Context')
+    if trace_service is not None:
+      self.mr.profiler.trace_service = trace_service
+
+    logging.info('\n\n\ntrace_context: %s\ntrace_service: %s\n\n', self.mr.profiler.trace_context, self.mr.profiler.trace_service)
+
     if self.services.cache_manager:
       # TODO(jrobbins): don't do this step if invalidation_timestep was
       # passed via the request and matches our last timestep
@@ -253,6 +271,7 @@ class Servlet(webapp2.RequestHandler):
 
     if settings.enable_profiler_logging:
       self.mr.profiler.LogStats()
+    self.mr.profiler.ReportTrace()
 
   def _AddHelpDebugPageData(self, page_data):
     with self.mr.profiler.Phase('help and debug data'):
