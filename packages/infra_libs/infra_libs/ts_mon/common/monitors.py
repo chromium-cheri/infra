@@ -123,7 +123,8 @@ class HttpsMonitor(Monitor):
     credentials = credential_factory.create(self._SCOPES)
     if http is None:
       http = httplib2_utils.RetriableHttp(
-          httplib2_utils.InstrumentedHttp('acq-mon-api', ca_certs=ca_certs))
+          httplib2_utils.InstrumentedHttp('acq-mon-api', ca_certs=ca_certs),
+          exponential_backoff=True)
     self._http = credentials.authorize(http)
 
   def encode_to_json(self, metric_pb):
