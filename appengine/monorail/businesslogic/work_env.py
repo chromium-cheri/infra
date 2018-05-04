@@ -77,6 +77,22 @@ class WorkEnv(object):
       self.mr.profiler.EndPhase()
     return False  # Re-raise any exception in the with-block.
 
+def CheckPerm(mr, perm, issue=None, granted_perms=None):
+  """Convenience method that makes permission checks easier.
+
+  Args:
+    mr: common information parsed from the HTTP request.
+    perm: A permission constant, defined in module framework.permissions
+    issue: Optional Issue PB.
+    granted_perms: optional set of perms granted specifically in that artifact.
+
+  Returns:
+    A boolean, whether the request can be satisfied, given the permission.
+  """
+  return self.mr.perms.CanUsePerm(
+      perm, self.mr.auth.effective_ids, self.mr.project,
+      permissions.GetRestrictions(issue), granted_perms=granted_perms)
+
   ### Site methods
 
   # FUTURE: GetSiteReadOnlyState()
@@ -117,6 +133,10 @@ class WorkEnv(object):
     Raises:
       ProjectAlreadyExists: A project with that name already exists.
     """
+    if not permissions.CanCreateProject(self.mr.perms):
+      raise permissions.PermissionException(
+          'User is not allowed to create a project')
+
     with self.mr.profiler.Phase('creating project %r' % project_name):
       project_id = self.services.project.CreateProject(
           self.mr.cnxn, project_name, owner_ids, committer_ids, contributor_ids,
@@ -128,6 +148,9 @@ class WorkEnv(object):
 
   def ListProjects(self, use_cache=True):
     """Return a list of project IDs that the current user may view."""
+    # Note: No permission checks because anyone can list projects, but
+    # the results are filtered by permission to view each project.
+
     with self.mr.profiler.Phase('list projects for %r' % self.mr.auth.user_id):
       project_ids = self.services.project.GetVisibleLiveProjects(
           self.mr.cnxn, self.mr.auth.user_pb, self.mr.auth.effective_ids,
@@ -150,6 +173,12 @@ class WorkEnv(object):
     with self.mr.profiler.Phase('getting project %r' % project_id):
       project = self.services.project.GetProject(
           self.mr.cnxn, project_id, use_cache=use_cache)
+
+    if not permissions.UserCanViewProject(
+        self.mr.auth.user_id, self.mr.auth.effective_ids, project):
+      raise permissions.PermissionException(
+          'User is not allowed to view this project')
+
     return project
 
   def GetProjectByName(self, project_name, use_cache=True):
@@ -170,6 +199,12 @@ class WorkEnv(object):
           self.mr.cnxn, project_name, use_cache=use_cache)
     if not project:
       raise exceptions.NoSuchProjectException()
+
+    if not permissions.UserCanViewProject(
+        self.mr.auth.user_id, self.mr.auth.effective_ids, project):
+      raise permissions.PermissionException(
+          'User is not allowed to view this project')
+
     return project
 
   def UpdateProject(
@@ -182,6 +217,10 @@ class WorkEnv(object):
       recent_activity=None, revision_url_format=None, home_page=None,
       docs_url=None, source_url=None, logo_gcs_id=None, logo_file_name=None):
     """Update the DB with the given project information."""
+    if not self.CheckPerm(self.mr, permissions.EDIT_PROJECT):
+      raise permissions.PermissionException(
+          'User is not allowed to administer this project')
+
     with self.mr.profiler.Phase('updating project %r' % project_id):
       self.services.project.UpdateProject(
           self.mr.cnxn, project_id, summary=summary, description=description,
