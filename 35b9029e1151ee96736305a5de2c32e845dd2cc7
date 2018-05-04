@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6d189a82_028456c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-04T14:04:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "769f3c09_797f0dac",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "251416fe_e25c0114",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -128,6 +152,24 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296e3782_883236a2",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-04T14:04:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b58c469_ffb48e3f",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -247,6 +289,30 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98823037_15cae3d3",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-04T14:04:18Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "4b2f4a7f_53554311",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +465,24 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358b7b6e_fa4cabf5",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-04T14:04:18Z",
+      "side": 1,
+      "message": "Ah, good point.",
+      "parentUuid": "61a2ad2c_ab555647",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
