@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f6e3d427_814e5a16",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-04T22:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e527b242_9ce8c767",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce9c336_1092c4fd",
         "filename": "appengine/monorail/framework/profiler.py",
         "patchSetId": 4
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "85fbdb15_cd6fc3cc",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-04T22:42:32Z",
+      "side": 1,
+      "message": "22.05 ms in the example trace I linked to in this CL, but I have no idea what the range is.\n\nhttps://screenshot.googleplex.com/YXCwYb2pEBg",
+      "parentUuid": "9ce9c336_1092c4fd",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a921cd1_5ec0b409",
         "filename": "appengine/monorail/framework/servlet.py",
         "patchSetId": 4
@@ -64,6 +100,24 @@
       "writtenOn": "2018-05-04T22:24:37Z",
       "side": 1,
       "message": "Could this be done in profiler.py?\nCan we avoid reporting traces when running unit tests?",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f82077_2e21675e",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-04T22:42:32Z",
+      "side": 1,
+      "message": "I started it out that way, but after mocking it out for testing it didn\u0027t seem to make sense to initialize it there any more since it was being provided by the caller anyways.\n\nThe unit test uses a mocked version of the trace API, so it doesn\u0027t send trace data.\n\nI added an extra guard around this to skip it if app_id is \"testing-app\" so now it doesn\u0027t even attempt to make the api discovery request during unit tests.",
+      "parentUuid": "7a921cd1_5ec0b409",
       "revId": "301580580ba93c299669ede6695e9ad991012e61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
