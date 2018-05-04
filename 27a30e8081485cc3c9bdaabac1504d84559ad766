@@ -45,6 +45,30 @@
       "revId": "27a30e8081485cc3c9bdaabac1504d84559ad766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe983fb_40ef907b",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-05-04T17:29:11Z",
+      "side": 1,
+      "message": "Also note this rounds down, due to truncation. We might not care about that, but it does mean the error message is slightly inaccurate.",
+      "parentUuid": "cb34eb35_cfa9ee09",
+      "range": {
+        "startLine": 873,
+        "startChar": 21,
+        "endLine": 873,
+        "endChar": 23
+      },
+      "revId": "27a30e8081485cc3c9bdaabac1504d84559ad766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
