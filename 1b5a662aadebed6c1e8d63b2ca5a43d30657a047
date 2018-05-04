@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3862723a_eb40dedf",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-04T16:08:10Z",
+      "side": 1,
+      "message": "boo inline styles, but since they\u0027re already here it gets a pass.\n\nPut a space before 1em to make it consistent.",
+      "range": {
+        "startLine": 111,
+        "startChar": 31,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "1b5a662aadebed6c1e8d63b2ca5a43d30657a047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
