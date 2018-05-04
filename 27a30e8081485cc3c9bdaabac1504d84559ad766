@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bea1360_587c78c6",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-05-04T17:27:39Z",
+      "side": 1,
+      "message": "An alternative, especially if we get more conditions for bad files, would be to handle these as objects/exceptions, which would make handling them individually easier.\n\nRight now there are only two and we don\u0027t need to handle them differently, so strings are probably fine.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "27a30e8081485cc3c9bdaabac1504d84559ad766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb34eb35_cfa9ee09",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-05-04T17:27:39Z",
+      "side": 1,
+      "message": "20?\n\nBUILD_RUN_RESULT_SIZE_METRIC measures in KB, so if result_size/2^10 (i.e. result_size \u003e\u003e 10) is in KB, MB would be result_size/2^20.",
+      "range": {
+        "startLine": 873,
+        "startChar": 21,
+        "endLine": 873,
+        "endChar": 23
+      },
+      "revId": "27a30e8081485cc3c9bdaabac1504d84559ad766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
