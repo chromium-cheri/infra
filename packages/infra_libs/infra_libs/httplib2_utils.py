@@ -248,7 +248,7 @@ class RetriableHttp(object):
   """A httplib2.Http object that retries on failure."""
 
   def __init__(self, http, max_tries=5, backoff_time=1,
-               retrying_statuses_fn=None):
+               retrying_statuses_fn=None, exponential_backoff=False):
     """
     Args:
       http: an httplib2.Http instance
@@ -256,14 +256,17 @@ class RetriableHttp(object):
       backoff_time: a number of seconds to sleep between retries
       retrying_statuses_fn: a function that returns True if a given status
                             should be retried
+      exponential_backoff: a boolean indicating that the backoff should grow
     """
     self._http = http
     self._max_tries = max_tries
     self._backoff_time = backoff_time
     self._retrying_statuses_fn = retrying_statuses_fn or \
                                  set(range(500,599)).__contains__
+    self._exponential_backoff = exponential_backoff
 
   def request(self, uri, method='GET', body=None, *args, **kwargs):
+    retry_delay = self._backoff_time
     for i in range(1, self._max_tries + 1):
       try:
         response, content = self._http.request(uri, method, body, *args,
@@ -284,7 +287,9 @@ class RetriableHttp(object):
                      'will retry')
         if i == self._max_tries:
           raise
-      time.sleep(self._backoff_time)
+      time.sleep(retry_delay)
+      if self._exponential_backoff:
+        retry_delay *= 2
 
     return response, content
 

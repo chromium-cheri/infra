@@ -185,6 +185,20 @@ class RetriableHttplib2Test(unittest.TestCase):
     self.http._http.request.assert_has_calls([ self._MOCK_REQUEST ] * 3)
 
   @mock.patch('time.sleep', autospec=True)
+  def test_retry_backoff(self, _sleep):
+    self.http._exponential_backoff = True
+    self.http._http.request.side_effect = iter([
+      (httplib2.Response({'status': 500}), 'content'),
+      (httplib2.Response({'status': 500}), 'content'),
+      (httplib2.Response({'status': 500}), 'content'),
+      (httplib2.Response({'status': 200}), 'content')
+    ])
+    response, _ = self.http.request('http://foo/')
+    self.assertEqual(200, response.status)
+    self.http._http.request.assert_has_calls([ self._MOCK_REQUEST ] * 4)
+    _sleep.assert_has_calls([mock.call(1), mock.call(2), mock.call(4)])
+
+  @mock.patch('time.sleep', autospec=True)
   def test_fail_exception(self, _sleep):
     self.http._http.request.side_effect = httplib2.HttpLib2Error()
     self.assertRaises(httplib2.HttpLib2Error, self.http.request, 'http://foo/')
