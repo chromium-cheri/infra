@@ -904,6 +904,24 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e768102_08b205cd",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-04T00:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080217e6_99f8d87e",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
