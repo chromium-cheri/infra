@@ -16,6 +16,24 @@
       "revId": "3bc03af34f3f47f6ec0da0ba3fb0f6217fb61efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114195b3_fcf887f6",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-04T19:18:02Z",
+      "side": 1,
+      "message": "Once to check if it exists and once for displaying the error message. Is there a bug here?",
+      "parentUuid": "10db1b73_af3e9ade",
+      "revId": "3bc03af34f3f47f6ec0da0ba3fb0f6217fb61efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
