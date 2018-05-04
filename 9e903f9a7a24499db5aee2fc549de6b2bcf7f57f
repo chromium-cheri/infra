@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cc249f9_2c869b4e",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-04T15:09:38Z",
+      "side": 1,
+      "message": "\"source\" then?",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f48578_40f089fd",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-04T15:09:38Z",
+      "side": 1,
+      "message": "Including schema?",
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3da6a7_d5bbb2e2",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-04T15:09:38Z",
+      "side": 1,
+      "message": "## ?",
+      "range": {
+        "startLine": 98,
+        "startChar": 70,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f0d245_0517fbb3",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-04T15:09:38Z",
+      "side": 1,
+      "message": "I almost feel like I wish it was instead:\n- cl_number\n- patchset_number\n\ninstead of the current annoying resource format.\n\n\"while at it\"",
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
