@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f301d7a_62df2b9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-04T22:24:37Z",
+      "side": 1,
+      "message": "Typo: proifle -\u003e profile",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e527b242_9ce8c767",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-04T22:24:37Z",
+      "side": 1,
+      "message": "Needs docstring.\n\nAlso, it\u0027s a little ugly, but you should call\nself.top_phase.End()\nhere.  The reason is that the top_phase is started when it is initialized and it never ends, so elapsed_seconds will be None unless you have that call, or unless LogStats() is called, which might be disabled.",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce9c336_1092c4fd",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-04T22:24:37Z",
+      "side": 1,
+      "message": "How long does this take when it is synchronous?",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a921cd1_5ec0b409",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-04T22:24:37Z",
+      "side": 1,
+      "message": "Could this be done in profiler.py?\nCan we avoid reporting traces when running unit tests?",
+      "revId": "301580580ba93c299669ede6695e9ad991012e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
