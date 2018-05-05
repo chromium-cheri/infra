@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cafe52f_aa65fdd5",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-05T04:09:41Z",
+      "side": 1,
+      "message": "You mentioned about app-shell. What\u0027s the reason to not use that instead?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6420243f_52a57e88",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-05T04:09:41Z",
+      "side": 1,
+      "message": "Will this be able to distinguish prod and staging apps?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
