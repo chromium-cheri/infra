@@ -552,16 +552,13 @@ def _create_task_def_async(
   if builder_cfg.expiration_secs > 0:
     task['expiration_secs'] = str(builder_cfg.expiration_secs)
 
-  dimensions = list(builder_cfg.dimensions)
+  dimensions = swarmingcfg.parse_dimensions(builder_cfg)
   if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
-      all(not dim.startswith('builder:') for dim in dimensions)):
-    dimensions.append('builder:' + builder_cfg.name)
-
-  task_properties['dimensions'] = _to_swarming_dimensions(
-      swarmingcfg_module.merge_dimensions(
-          dimensions,
-          task_properties.get('dimensions', []),
-      ))
+    'builder' not in dimensions):
+    dimensions['builder'] = builder_cfg.name
+  dimensions.update(swarmingcfg.parse_dimensions(
+      task_properties.get('dimensions', [])))
+  task_properties['dimensions'] = _to_swarming_dimensions(dimensions)
 
   _add_named_caches(builder_cfg, task_properties)
 
@@ -585,8 +582,8 @@ def _to_swarming_dimensions(dims):
   """Converts dimensions from buildbucket format to swarming format."""
   return [
     {'key': key, 'value': value}
-    for key, value in
-    (s.split(':', 1) for s in sorted(dims))
+    for key, value in sorted(dims.iteritems())
+    if value
   ]
 
 
