@@ -212,6 +212,30 @@
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa6b218_8d3b73a5",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-05-07T21:26:52Z",
+      "side": 1,
+      "message": "There are two options to distinguish:\n1. Modify codes to add tracking ID\u0027s based on hostname by checking document.location.hostname.\n2. Add View filters in Google Analytics, where create views for specific domains. No code change required.\n\nhttps://stackoverflow.com/questions/1251922/is-there-a-way-to-stop-google-analytics-counting-development-work-as-hits",
+      "parentUuid": "8c6f24c4_29c1e300",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
