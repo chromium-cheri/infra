@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a92a51a_406dc961",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T19:20:48Z",
+      "side": 1,
+      "message": "does this include auto-revert or auto-file-bug or auto-alert-code-review?\nHow SoM is gonna to use this?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baaf8981_eac18ede",
+        "filename": "appengine/findit/waterfall/suspected_cl_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T19:20:48Z",
+      "side": 1,
+      "message": "Same for the question above.",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 74
+      },
+      "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
