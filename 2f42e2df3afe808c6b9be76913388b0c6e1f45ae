@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9092ad0_1b2b749a",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T20:33:55Z",
+      "side": 0,
+      "message": "I did not move this code over yet (there is nothing in TemplateService that populates template.phases or the other fields). All the unit tests pass without this code moved over. I assume without this code the FLT page will break, so I can move it over and add a quick basic unit test. Wanted to check with you all first though.",
+      "revId": "2f42e2df3afe808c6b9be76913388b0c6e1f45ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
