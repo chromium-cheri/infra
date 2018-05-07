@@ -46,6 +46,30 @@
       "revId": "73bc0c1a2831b65a8ab41d8997ef2f34045ef419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23235e64_f9ef62d7",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-07T21:54:30Z",
+      "side": 1,
+      "message": "This is addressed in https://chromium-review.googlesource.com/#/c/infra/infra/+/1048404",
+      "parentUuid": "cfb3e095_34ad8ec3",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "73bc0c1a2831b65a8ab41d8997ef2f34045ef419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
