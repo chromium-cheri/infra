@@ -67,14 +67,9 @@ class TemplateDetail(servlet.Servlet):
     template = tracker_bizobj.FindIssueTemplate(mr.template_name, config)
     template_view = tracker_views.IssueTemplateView(
         mr, template, self.services.user, config)
-    fd_id_to_fvs = collections.defaultdict(list)
-    for fv in template.field_values:
-      fd_id_to_fvs[fv.field_id].append(fv)
 
-    field_views = [
-      tracker_views.MakeFieldValueView(fd, config, [], [],
-                                       fd_id_to_fvs[fd.field_id], {})
-      for fd in config.field_defs if not fd.is_deleted]
+    field_views = tracker_views.MakeAllFieldValueViews(
+      config, [], [], template.field_values, {})
     approval_subfields_present = False
     if any(fv.field_def.is_approval_subfield for fv in field_views):
       approval_subfields_present = True
@@ -154,14 +149,8 @@ class TemplateDetail(servlet.Servlet):
          mr, self.services, parsed, config)
 
     if mr.errors.AnyErrors():
-      fd_id_to_fvs = collections.defaultdict(list)
-      for fv in field_values:
-        fd_id_to_fvs[fv.field_id].append(fv)
-
-      field_views = [
-          tracker_views.MakeFieldValueView(fd, config, [], [],
-                                           fd_id_to_fvs[fd.field_id], {})
-          for fd in config.field_defs if not fd.is_deleted]
+      field_views = tracker_views.MakeAllFieldValueViews(
+          config, [], [], field_values, {})
 
       prechecked_approvals = []
       for phs_idx, approval_ids in parsed.approvals_by_phase_idx.iteritems():
