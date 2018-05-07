@@ -45,6 +45,30 @@
       "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6d4dec_4510261f",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-07T19:06:49Z",
+      "side": 1,
+      "message": "To illustrate why this is needed imagine you wanted to compare if .9999999999e10 is almost equal to 1e10:\nabs(.9999999999e10 - 1e10) \u003d 1 which is way larger than EPSILON (abs tolerance), but is still close enough to be considered almost equal if you had a relative tolerance \u003e\u003d .0000000001",
+      "parentUuid": "1abf3843_d7c6e7d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
