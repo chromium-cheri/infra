@@ -22,6 +22,30 @@
       "revId": "7ab24b72113b494a7365ffdef1f112b6939ea367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28074737_d8c5d513",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-07T20:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3cb77c_6563c025",
+      "range": {
+        "startLine": 415,
+        "startChar": 3,
+        "endLine": 415,
+        "endChar": 31
+      },
+      "revId": "7ab24b72113b494a7365ffdef1f112b6939ea367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
