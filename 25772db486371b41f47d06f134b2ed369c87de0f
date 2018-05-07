@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a2d4f9d1_0be9d89e",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T18:29:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bbdfef2_72e5ea4c",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6420243f_52a57e88",
         "filename": "appengine/findit/ui/js/load_analytics.js",
         "patchSetId": 2
@@ -83,6 +107,30 @@
       "writtenOn": "2018-05-07T18:05:30Z",
       "side": 1,
       "message": "Stats are distinguished based-on tracking ID of the application, for find-it staging \"UA-118720074-1\" and for Prod it is \"UA-118440270-1\".\n\nSince we only care about Prod instance I added only Prod tacking ID.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a988c168_d0a0c784",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T18:29:38Z",
+      "side": 1,
+      "message": "What if we deploy this code without change to staging? Not everyone would remember to change the id before deploying to staging instance.\n\nMaybe we should distinguish by the app id in the url or on server side.",
+      "parentUuid": "e13223c8_292e192b",
       "range": {
         "startLine": 16,
         "startChar": 8,
