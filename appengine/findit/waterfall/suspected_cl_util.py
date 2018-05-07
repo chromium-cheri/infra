@@ -7,10 +7,12 @@ from google.appengine.ext import ndb
 from common.findit_http_client import FinditHttpClient
 from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
+from libs import analysis_status
 from libs import time_util
 from model import analysis_approach_type
 from model.wf_suspected_cl import WfSuspectedCL
 from waterfall import build_util
+from waterfall import buildbot
 
 
 def GetCLInfo(cl_info_str):
@@ -30,8 +32,9 @@ def UpdateSuspectedCL(repo_name, revision, commit_position, approach,
                       master_name, builder_name, build_number, cl_failure_type,
                       failures, top_score):
 
-  suspected_cl = (WfSuspectedCL.Get(repo_name, revision) or
-                  WfSuspectedCL.Create(repo_name, revision, commit_position))
+  suspected_cl = (
+      WfSuspectedCL.Get(repo_name, revision) or
+      WfSuspectedCL.Create(repo_name, revision, commit_position))
 
   if not suspected_cl.identified_time:  # pragma: no cover.
     suspected_cl.identified_time = time_util.GetUTCNow()
@@ -177,3 +180,69 @@ def UpdateCulpritNotificationStatus(culprit_urlsafe_key, new_status):
   if culprit.cr_notified:
     culprit.cr_notification_time = time_util.GetUTCNow()
   culprit.put()
+
+
+def GetInformationForACulprit(repo_name, revision, confidences, master_url,
+                              builder_name, current_build, reference_build_key):
+  """Gets information for a culprit.
+
+  Currently information contains:
+      confidence of the result;
+      approaches that found this culprit: HEURISTIC, TRY_JOB or both;
+      is_cl_revertable: if the cl is revertable;
+      revert_cl_url if the cl has been reverted by Findit;
+      revert_committed if the revert has been committed;
+      auto_action_completed if there is no more auto action on the culprit,
+      currently only checks for auto-revert status.
+
+  Args:
+    repo_name(str): Name of the repo.
+    revision(str): Revision of the CL.
+    confidences(SuspectedCLConfidence): A SuspectedCLConfidence stores current
+      confidence scores for each result type.
+    master_url(str): Url of the master.
+    builder_name(str): Name of the builder.
+    current_build(int): Number of the current build.
+    reference_build_key(str): Key to a build in which a failure in current build
+      failed the first time.
+  """
+  culprit = WfSuspectedCL.Get(repo_name, revision)
+  if not culprit:
+    return {}
+
+  culprit_info = {}
+  master_name = buildbot.GetMasterNameFromUrl(master_url)
+
+  # If the CL is found by a try job, only the first failure will be recorded.
+  # So we might need to go to the first failure to get CL information.
+  build_info = culprit.GetBuildInfo(master_name, builder_name, current_build)
+  first_build_info = None if not reference_build_key else culprit.GetBuildInfo(
+      *build_util.GetBuildInfoFromId(reference_build_key))
+  culprit_info['confidence'], culprit_info['cl_approach'] = (
+      GetSuspectedCLConfidenceScoreAndApproach(confidences, build_info,
+                                               first_build_info))
+
+  # Gets the revert_cl_url for the CL if there is one.
+  if culprit.revert_cl_url:
+    culprit_info['revert_cl_url'] = culprit.revert_cl_url
+
+  culprit_info['revert_committed'] = (
+      culprit.revert_submission_status == analysis_status.COMPLETED)
+
+  if culprit.revert_submission_status in [
+      analysis_status.COMPLETED, analysis_status.SKIPPED, analysis_status.ERROR
+  ]:
+    # Auto-revert completely done.
+    culprit_info['auto_action_completed'] = True
+  elif culprit.revert_status in [
+      analysis_status.SKIPPED, analysis_status.ERROR
+  ]:
+    # Auto create skipped or errored out, auto action will not proceed.
+    culprit_info['auto_action_completed'] = True
+  elif culprit_info['cl_approach'] == analysis_approach_type.HEURISTIC:
+    # Currently Findit will not take actions on heuristic suspects.
+    culprit_info['auto_action_completed'] = True
+  else:
+    culprit_info['auto_action_completed'] = False
+
+  return culprit_info
