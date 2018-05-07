@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c2ceace7_6a6b84e8",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-07T17:53:24Z",
+      "side": 1,
+      "message": "jrobbins is adding a tracker_bizobj.UsersInvovledInTemplate:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1046157/2/appengine/monorail/tracker/tracker_bizobj.py\n\nYou could use that here",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccca2529_cd719a3b",
         "filename": "appengine/monorail/services/test/config_svc_test.py",
         "patchSetId": 9
