@@ -16,6 +16,24 @@
       "revId": "2f42e2df3afe808c6b9be76913388b0c6e1f45ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df90b657_ca817ef1",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T22:34:37Z",
+      "side": 0,
+      "message": "Just moved all these into TemplateTwoLevelCache.FetchItems",
+      "parentUuid": "d9092ad0_1b2b749a",
+      "revId": "2f42e2df3afe808c6b9be76913388b0c6e1f45ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
