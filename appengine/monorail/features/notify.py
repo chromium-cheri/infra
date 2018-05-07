@@ -389,7 +389,7 @@ class NotifyBulkChangeTask(notify_helpers.NotifyTaskBase):
           mr.cnxn, issue.issue_id)
       named_ids = set()  # users named in user-value fields that notify.
       for fd in config.field_defs:
-        named_ids.update(notify_reasons.ComputeNamedUserIDsToNotify(issue, fd))
+        named_ids.update(notify_reasons.ComputeNamedUserIDsToNotify(issue.field_values, fd))
       direct, indirect = self.services.usergroup.ExpandAnyUserGroups(
           mr.cnxn, list(issue.cc_ids) + list(issue.derived_cc_ids) +
           [issue.owner_id, old_owner_id, issue.derived_owner_id] +
@@ -453,7 +453,7 @@ class NotifyBulkChangeTask(notify_helpers.NotifyTaskBase):
       # users named in user-value fields that notify.
       for fd in config.field_defs:
         issue_participants.update(
-            notify_reasons.ComputeNamedUserIDsToNotify(issue, fd))
+            notify_reasons.ComputeNamedUserIDsToNotify(issue.field_values, fd))
       for user_id in ids_in_issues[issue.local_id]:
         # TODO(jrobbins): implement batch GetUser() for speed.
         if not user_id:
