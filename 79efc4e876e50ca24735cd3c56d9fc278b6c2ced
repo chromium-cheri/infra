@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e8c38ee_67ca520f",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-07T18:56:40Z",
+      "side": 1,
+      "message": "call this ABSOLUTE_TOLERANCE or something more in line with PEP485 https://www.python.org/dev/peps/pep-0485\n\nIf this was python 3, we\u0027d simply use math.isclose()",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1abf3843_d7c6e7d5",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-07T18:56:40Z",
+      "side": 1,
+      "message": "Name this AlmostEquals, or IsClose.\n\nNeeds a docstring, consider having a relative tolerance and an absolute tolerance, use absolute tolerance when at least one of the numbers is close to zero, relative tolerance otherwise.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
