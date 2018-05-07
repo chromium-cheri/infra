@@ -148,7 +148,7 @@ def CanRevertForAnalysis(analysis):
 
   return bool(last_24_hours and analysis.status == analysis_status.COMPLETED and
               analysis.try_job_status == analysis_status.COMPLETED and
-              analysis.confidence_in_suspected_build == 1.0 and
+              analysis.confidence_in_culprit == 1.0 and
               analysis.FindMatchingDataPointWithCommitPosition(
                   culprit.commit_position - 1) is not None and
               analysis.FindMatchingDataPointWithCommitPosition(
