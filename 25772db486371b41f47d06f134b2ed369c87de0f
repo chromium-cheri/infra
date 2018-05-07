@@ -188,6 +188,30 @@
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6f24c4_29c1e300",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T19:33:29Z",
+      "side": 1,
+      "message": "\u003e \"Maybe we should distinguish by the app id in the url or on server side.\"\n\u003e Do we also care about staging instance stats? I believe, even if we deploy a staging instance with Prod tracking id, I don\u0027t think the stats gets added to prod.\n\nWe don\u0027t care about the stats in staging, but we\u0027d better make sure that opening a page with the same code here in the staging app won\u0027t mess up the stats of the prod app. Would you mind testing it out? I don\u0027t know the answer to this as I\u0027m not familiar with Google Analytics.\n\nBut in my understanding of the code, the staging app will send data to the Prod tracking id if we don\u0027t change it to the staging tracking id.\n\n\u003e \n\u003e Also I\u0027m not sure whether it is possible to distinguish between prod and staging on frontend, this might need server side changes.\n\nI thought we could get the url of the page in JS. If the host name containing staging or dev, it is a staging instance.\n\n\u003e \n\u003e \n\u003e Regarding page filter we need to setup these filters on Google Analytics,I don\u0027t think we\u0027ve to write a filtering codes in frontend.\n\nFiltering on Google Analytics sgtm. I didn\u0027t know that is possible.",
+      "parentUuid": "970114ea_30659220",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
