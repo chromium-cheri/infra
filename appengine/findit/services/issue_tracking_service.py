@@ -409,8 +409,12 @@ def CreateBugForFlakeAnalyzer(test_name, subject, description,
       'components': ['Tests>Flaky'],
       'fieldValues': [CustomizedField('Flaky-Test', test_name)]
   })
+  issue_id = CreateBug(issue)
 
-  return CreateBug(issue)
+  if issue_id > 0:
+    monitoring.issues.increment({'category': 'flake', 'operation': 'created'})
+
+  return issue_id
 
 
 def CreateBug(issue, project_id='chromium'):
@@ -530,7 +534,9 @@ def CreateBugForDetectedFlake(flake,
       'fieldValues': [CustomizedField('Flaky-Test', flake.test_name)]
   })
 
-  CreateBug(issue, flake.project_id)
+  issue_id = CreateBug(issue, flake.project_id)
+  if issue_id > 0:
+    monitoring.issues.increment({'category': 'flake', 'operation': 'created'})
   flake.flake_issue = FlakeIssue()
   flake.flake_issue.FromMonorailIssue(issue)
   flake.flake_issue.last_updated_time = time_util.GetUTCNow()
