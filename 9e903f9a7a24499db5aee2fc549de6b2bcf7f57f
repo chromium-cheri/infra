@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e66e0d63_4b02d0f7",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-07T16:48:30Z",
+      "side": 1,
+      "message": "Seems alright to me. Now changed to source.\n\nThe reason why I was thinking \"kind\" was because this may be thought of as \"the kind of repo that it is\". But that\u0027s actually not quite right, since regardless of whether there is a gerrit project or not, it\u0027s a git repo either way.",
+      "parentUuid": "9cc249f9_2c869b4e",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15f48578_40f089fd",
         "filename": "go/src/infra/tricium/api/v1/config.proto",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e39498f_4e0c56a3",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-07T16:48:30Z",
+      "side": 1,
+      "message": "Yep. Expanded this comment a little.",
+      "parentUuid": "15f48578_40f089fd",
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "bf088010_894ad23b",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-07T16:48:30Z",
+      "side": 1,
+      "message": "The literal string \"##\" is used as a separator when constructing a datastore key id string, used to map gerrit changes to run IDs. Now expanded the comment.",
+      "parentUuid": "3a3da6a7_d5bbb2e2",
+      "range": {
+        "startLine": 98,
+        "startChar": 70,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4f0d245_0517fbb3",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2018-05-04T15:09:38Z",
       "side": 1,
       "message": "I almost feel like I wish it was instead:\n- cl_number\n- patchset_number\n\ninstead of the current annoying resource format.\n\n\"while at it\"",
+      "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acc8f90_61cf3a67",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-07T16:48:30Z",
+      "side": 1,
+      "message": "Either way, we\u0027ll probably want to use both CL/patchset numbers and the ref string at some point: CL/patchset for example when making swarming tags, and ref when making the initial GitFileDetails that is consumed by the git file isolator.\n\nProviding both would be redundant since they contain basically the same information. Overall the complexity of the code would be similar regardless of which way we choose, I think. If we changed this to CL/patchset it might be slightly more changes right now, but not by a lot.\n\nI slightly prefer ref rather than CL/patchset because this way it\u0027s kind of parallel with the GitCommit message (git_url and git_ref in one, url and ref in the other) -- so I prefer to keep it like this. What do you think?",
+      "parentUuid": "f4f0d245_0517fbb3",
       "revId": "9e903f9a7a24499db5aee2fc549de6b2bcf7f57f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
