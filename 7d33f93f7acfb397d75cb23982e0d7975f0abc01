@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d7c9226_e4fa8c22",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T15:56:08Z",
+      "side": 1,
+      "message": "Optional: For performance, embed this into the checking below and put it as the last one, because the other checkings are operation within memory, but this one needs an HTTP request.",
+      "range": {
+        "startLine": 146,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 72
+      },
+      "revId": "7d33f93f7acfb397d75cb23982e0d7975f0abc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ccf33de_b2ccf3c7",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T15:56:08Z",
+      "side": 1,
+      "message": "Due to floating point comparison, we\u0027d better use `\u003e 0.99999999` or something the like",
+      "range": {
+        "startLine": 151,
+        "startChar": 45,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "7d33f93f7acfb397d75cb23982e0d7975f0abc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28c867e_7359594b",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T15:56:08Z",
+      "side": 1,
+      "message": "This seems floating point comparison too.",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "7d33f93f7acfb397d75cb23982e0d7975f0abc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
