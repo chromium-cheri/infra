@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12b9289f_3fc67560",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e777b7d7_7a956dc5",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ceace7_6a6b84e8",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61947606_28de54be",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll add a TODO to use that once it lands.",
+      "parentUuid": "c2ceace7_6a6b84e8",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8446738f_dd88b820",
+        "filename": "appengine/monorail/services/test/config_svc_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccca2529_cd719a3b",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7910f681_02cd2fc1",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 9
@@ -64,6 +118,24 @@
       "writtenOn": "2018-05-04T23:09:22Z",
       "side": 1,
       "message": "Eventually add fake.UsersInvolvedInConfig",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab128dee_1e7a54a6",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "In this CL I\u0027ve been taking the approach of using mock.patch for any new service-level methods instead of adding them to testing.fake. To me it seems clearer what the test functionality should be if the mock is right there in the test, but there might be other good reasons to add methods to testing.fake that I\u0027m missing.",
+      "parentUuid": "7910f681_02cd2fc1",
       "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ed11de46_6e53d108",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "Nope it was left over, deleted.",
+      "parentUuid": "322d5d60_80beaf1b",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bc7a9d5_2a2312b5",
         "filename": "appengine/monorail/testing/testing_helpers.py",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f11d9c_f8ffa3d1",
+        "filename": "appengine/monorail/testing/testing_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc7a9d5_2a2312b5",
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +232,30 @@
       "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f791603_e93b45bb",
+        "filename": "appengine/monorail/tracker/issueadmin.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-07T19:02:42Z",
+      "side": 1,
+      "message": "You\u0027re right, I added this when I was confused about how the \"views\" objects work. Removed.",
+      "parentUuid": "1bb08087_df700185",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "a67ac8f59b6429b95041e09a353c4223a8b2884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
