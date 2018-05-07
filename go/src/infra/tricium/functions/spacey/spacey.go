@@ -21,7 +21,7 @@ const (
 )
 
 var (
-	mixedWhitespaceBlacklist = []string{".mk", "makefile", "Makefile"}
+	mixedWhitespaceBlacklist = []string{".mk", "makefile", "Makefile", ".patch"}
 )
 
 func isIgnoredByMixedWhitespace(path string) bool {
@@ -86,6 +86,8 @@ func main() {
 }
 
 // checkSpaceMix looks for a mix of white space characters in the start of the provided line.
+//
+// TODO(qyearsley): Check for space mix in the middle of the line too.
 func checkSpaceMix(path, line string, pos int) *tricium.Data_Comment {
 	if isIgnoredByMixedWhitespace(path) {
 		log.Printf("Not emitting comments for file: %s", path)
