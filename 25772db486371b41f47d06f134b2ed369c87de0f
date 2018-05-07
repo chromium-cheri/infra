@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bbdfef2_72e5ea4c",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-05-07T18:05:30Z",
+      "side": 1,
+      "message": "I think using app-shell might not relevant for analytics, and I think it might be used for making pages to load fast by retrieving and rendering page-specific content (HTML, JSON, etc.).",
+      "parentUuid": "6cafe52f_aa65fdd5",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6420243f_52a57e88",
         "filename": "appengine/findit/ui/js/load_analytics.js",
         "patchSetId": 2
@@ -41,6 +65,29 @@
         "startChar": 0,
         "endLine": 16,
         "endChar": 23
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13223c8_292e192b",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-05-07T18:05:30Z",
+      "side": 1,
+      "message": "Stats are distinguished based-on tracking ID of the application, for find-it staging \"UA-118720074-1\" and for Prod it is \"UA-118440270-1\".\n\nSince we only care about Prod instance I added only Prod tacking ID.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
       },
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
