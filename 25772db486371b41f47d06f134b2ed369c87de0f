@@ -140,6 +140,30 @@
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3a9f44_db1f1d28",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T18:33:08Z",
+      "side": 1,
+      "message": "Besides, it seems that we should strip out the parameters of url. E.g. the current setup tracks the following url \"/waterfall/flake?ke...WtlQW5hbHlzaXMYAQw\" which is not as useful as just tracking \"/waterfall/flake\".",
+      "parentUuid": "a988c168_d0a0c784",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
