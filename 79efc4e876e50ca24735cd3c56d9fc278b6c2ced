@@ -69,6 +69,29 @@
       "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87dc0ea_47e0c9c8",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-07T19:37:33Z",
+      "side": 1,
+      "message": "Add a comment to explain this checking is for 24H time window.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 79
+      },
+      "revId": "79efc4e876e50ca24735cd3c56d9fc278b6c2ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
