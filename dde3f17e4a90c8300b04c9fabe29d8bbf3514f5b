@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "482eac41_15f5dc0a",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-07T05:28:16Z",
+      "side": 1,
+      "message": "nit: unnecessary parens",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 60
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db88d2c_b74ad69b",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-07T05:28:16Z",
+      "side": 1,
+      "message": "nit: move this template to a constant at the top of the file and create a function _GetPubsubTopic() that wraps this",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1364db95_9b30e190",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-07T05:28:16Z",
+      "side": 1,
+      "message": "does this need a # pragma: no cover? Just to keep our code coverage under control in the meantime, (I will be deleting this file soon anyway, probably after the tech talk).",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eceeea1c_625ca371",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-07T05:28:16Z",
+      "side": 1,
+      "message": "nit: same here, add # pragma: no cover",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
