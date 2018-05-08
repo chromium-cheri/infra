@@ -22,6 +22,30 @@
       "revId": "d0fa5d8932e3a9db6269b2d94a8109c29f2254a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ffbded_642ce3d9",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-08T23:33:34Z",
+      "side": 1,
+      "message": "Done (removed).",
+      "parentUuid": "50f58e0a_220f6f79",
+      "range": {
+        "startLine": 250,
+        "startChar": 35,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "d0fa5d8932e3a9db6269b2d94a8109c29f2254a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
