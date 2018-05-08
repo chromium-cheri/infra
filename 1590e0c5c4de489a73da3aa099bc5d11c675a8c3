@@ -16,6 +16,24 @@
       "revId": "1590e0c5c4de489a73da3aa099bc5d11c675a8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0653f3d_e80d8d3d",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-08T21:19:39Z",
+      "side": 1,
+      "message": "Yeah, that was the idea, but I removed it.",
+      "parentUuid": "7a822510_60be9d45",
+      "revId": "1590e0c5c4de489a73da3aa099bc5d11c675a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
