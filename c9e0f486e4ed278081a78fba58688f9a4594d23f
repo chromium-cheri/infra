@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d6a2274_9764f754",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T21:00:33Z",
+      "side": 1,
+      "message": "note that the first and the third func save an entity. It would be faster to batch this:\n\n  datastore.Put(c, entity1, entity2)\n\nthis applies to other files too",
+      "revId": "c9e0f486e4ed278081a78fba58688f9a4594d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efaaf6c7_1148c875",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T21:00:33Z",
+      "side": 1,
+      "message": "repo :\u003d repo\n\nI think this bug was there before too",
+      "revId": "c9e0f486e4ed278081a78fba58688f9a4594d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
