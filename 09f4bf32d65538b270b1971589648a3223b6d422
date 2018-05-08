@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "9bcb48d3_f388f587",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "do we still need this? it seems unlikely that this query will deal with rows emitted before that",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c9370c_72a426c6",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "nit: intentional? looks unusual. It is repeated below",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3879f65d_932541ba",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "why not return the number?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5564d0_07ae1ac4",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "consider moving this filter to false_rejections, so that filtering is done after joining",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6954e884_473a75a8",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -186,6 +278,23 @@
     },
     {
       "key": {
+        "uuid": "7ba25422_01b6c002",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "I\u0027d be more comfortable if we added ARRAY_LENGTH(build.gerrit_changes) \u003e 0 in L85",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b6331c0_f766a42d",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -232,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "6fca6379_ecaaac73",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "those queries are on Dremel. Does it to BQ too?",
+      "parentUuid": "a4c42932_f84fdd6d",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796e6ebf_bf2a9907",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -248,6 +381,29 @@
         "startChar": 6,
         "endLine": 104,
         "endChar": 15
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96863fdb_0c231e84",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "committed is same for all patchsets in a patchset_group_id, so let\u0027s use ANY_VALUE(pg.committed) and not group by it",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 17
       },
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -275,6 +431,29 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3254edf4_38f8c086",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "i think using fbg.issue would be more consistent with the rest of the file",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -347,6 +526,29 @@
     },
     {
       "key": {
+        "uuid": "bea9054c_b512e608",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "did you mean also check step.status \u003d \u0027SUCCESS\u0027",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 192,
+        "endChar": 58
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b6761cb_99b59476",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -358,6 +560,30 @@
       "writtenOn": "2018-05-04T14:04:18Z",
       "side": 1,
       "message": "This is a bit confusing. Do I understand correctly that LOGICAL_OR here just checks that at least one step with given parameters exists? Not sure why this is necessary since there will be exactly one or zero steps of each kind. Perhaps EXISTS is a better option here.\n\nI wonder also if this will filter out steps broken on CI, but containing new tests that are broken in a CL. You seem to be checking for those in the later query below, but I am not sure steps containing such tests will get past this filter.",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 38
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c50dd84_8b768bbc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "how is EXISTS better? seems more verbose",
+      "parentUuid": "6b6761cb_99b59476",
       "range": {
         "startLine": 190,
         "startChar": 8,
@@ -393,6 +619,52 @@
     },
     {
       "key": {
+        "uuid": "68b2cd81_27173bb7",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "if the goal is to retrieve all fields from \"builds\", would it be easier to do something like \n\n  ANY_VALUE(build) AS my_entire_build,\n\nso you don\u0027t have to copy the same fields over and over",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 30
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095d4f38_509db2c9",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "is this a bug in test-results? same data should not be uploaded more than once",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c41f2dd_c8466091",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -416,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "713afe64_2e725d43",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "+1, why not leave TIMESTAMP as is?",
+      "parentUuid": "7c41f2dd_c8466091",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 75
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "484042d9_5212996f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -427,6 +723,30 @@
       "writtenOn": "2018-05-04T14:04:18Z",
       "side": 1,
       "message": "Documentation suggests that IGNORE NULLS is not needed for ANY_VALUE as it filters them out by default, but but I\u0027d add a comment to make it clear that it does filter them out.",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 17
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb616ee_e9c0491e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "i am confused. there is no IGNORE NULLS here",
+      "parentUuid": "484042d9_5212996f",
       "range": {
         "startLine": 237,
         "startChar": 8,
@@ -479,6 +799,23 @@
         "endLine": 242,
         "endChar": 29
       },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a02d4ba_c4a9850c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "this is a large sub-query in a large-query. Can it be extracted as a separate query, like other queries?",
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -551,6 +888,29 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b06635f_3671083e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "remove, inconsistent with L289",
+      "range": {
+        "startLine": 299,
+        "startChar": 62,
+        "endLine": 299,
+        "endChar": 63
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -639,6 +999,75 @@
         "startChar": 5,
         "endLine": 307,
         "endChar": 6
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6102cd8_e5d6ecdb",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "failed_test.step_name IN (step_pair.step_name_with_patch, step_pair.step_name_without_patch)",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 311,
+        "endChar": 67
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcc4b42_7801da57",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "some of these fields do not change with the same value of build_id. Those fields should be a part of GROUP_BY and should be retrieved using ANY_VALUE",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0410655c_b03e65ee",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-08T06:14:30Z",
+      "side": 1,
+      "message": "is this the same thing as ft.* ?",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 16
       },
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
