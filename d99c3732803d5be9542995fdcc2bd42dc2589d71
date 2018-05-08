@@ -22,6 +22,30 @@
       "revId": "d99c3732803d5be9542995fdcc2bd42dc2589d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4dfed6_b9ce7491",
+        "filename": "appengine/cr-buildbucket/access/access_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-08T23:51:14Z",
+      "side": 1,
+      "message": "Is there a way to configure the compiler to prepend this file with the following?\n# yapf: disable\n\nThis should prevent yapf from messing with it. (Maybe the \u0027build\u0027 target in the make file can do this)\n\nI think there is a .yapfignore file feature in the works, but not currently available.\n\nAnd +1 on the `make format` shortcut.",
+      "parentUuid": "aefabe19_c7e0a073",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "d99c3732803d5be9542995fdcc2bd42dc2589d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
