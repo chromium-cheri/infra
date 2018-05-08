@@ -102,16 +102,16 @@ autolink_numeric_shorthand_hosts = [
 # Part 2: Settings you would edit on certain occasions.
 
 # Read-only mode prevents changes while we make server-side changes.
-read_only = False
+read_only = True
 
 # Timestamp used to notify users when the read only mode or other status
 # described in the banner message takes effect.  It is
 # expressed as a 5-tuple of ints: (year, month, day, hour, minute),
 # e.g. (2009, 3, 20, 21, 45) represents March 20 2009 9:45PM.
-banner_time = None
+banner_time = (2018, 5, 8, 21, 00)
 
 # Display a site maintenance banner on every monorail page.
-banner_message = ''
+banner_message = 'This site is read-only and may be offline until '
 
 # User accounts with email addresses at these domains are all banned.
 banned_user_domains = []
@@ -264,7 +264,7 @@ else:
 
   if app_id == 'monorail-staging':
     site_name = 'Monorail Staging'
-    banner_message = 'This staging site does not send emails.'
+    # banner_message = 'This staging site does not send emails.'
     # The Google Cloud SQL databases to use.
     db_cloud_project = app_id
     db_master_name = 'master-g2'
