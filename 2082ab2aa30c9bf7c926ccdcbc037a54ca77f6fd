@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4966bb4a_c6e5fa33",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-08T06:07:33Z",
+      "side": 1,
+      "message": "IIUC, these cases would be handled properly: not-create-revert, and the 4 combination of (create-revert, submit-revert) * (success, fail). Thus lgtm.",
+      "parentUuid": "66f58889_93219405",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a438c88_3b3b4c28",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 2
@@ -60,6 +84,24 @@
       "writtenOn": "2018-05-07T21:29:45Z",
       "side": 1,
       "message": "To stgao@: this field was initially set based on heuristic_analysis.completed at https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/findit_api.py#522 then it got updated at https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/findit_api.py#403\n\nSo this field is for both heuristic and try job as I remembered.",
+      "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b8cc4a_ab722760",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-08T06:07:33Z",
+      "side": 1,
+      "message": "Before I happened to read the definition of _TryJobStatus, I had the following comment. That said, the naming of RUNNING/FINISHED statuses themselves might be misleading.\n\n----------\nIf the try-job analysis is in pending status, it might got set to True which seems unexpected. However, that might be rare unless Findit app is in high traffic in analysis. But it is something to keep in mind.",
+      "parentUuid": "6a438c88_3b3b4c28",
       "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +152,30 @@
       "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d56e405_f0013f92",
+        "filename": "appengine/findit/waterfall/suspected_cl_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-08T06:07:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6998eb6_f4192d02",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 74
+      },
+      "revId": "2082ab2aa30c9bf7c926ccdcbc037a54ca77f6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
