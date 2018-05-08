@@ -22,6 +22,30 @@
       "revId": "3c91bb2aa87d6f7726828f75ee86c9f1b533061e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b9b060_5a518806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-08T00:20:27Z",
+      "side": 1,
+      "message": "Heuristic analysis will still run, however will not return results. The rest of analysis will continue without the aid of heuristic analysis results.",
+      "parentUuid": "9cb9c56e_df4d64d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "3c91bb2aa87d6f7726828f75ee86c9f1b533061e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
