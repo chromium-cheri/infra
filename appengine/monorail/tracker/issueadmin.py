@@ -53,6 +53,8 @@ class IssueAdminBase(servlet.Servlet):
     """
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
     config_view = tracker_views.ConfigView(mr, self.services, config)
+    project_templates = self.services.template.GetProjectTemplates(mr.cnxn,
+        config.project_id)
     return {
         'admin_tab_mode': self._PROCESS_SUBTAB,
         'config': config_view,
@@ -225,8 +227,10 @@ class AdminTemplates(IssueAdminBase):
 
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
+    project_templates = self.services.template.GetProjectTemplates(mr.cnxn,
+        config.project_id)
     default_template_id_for_developers, default_template_id_for_users = (
-        self._ParseDefaultTemplateSelections(post_data, config.templates))
+        self._ParseDefaultTemplateSelections(post_data, project_templates))
     if default_template_id_for_developers or default_template_id_for_users:
       self.services.config.UpdateConfig(
           mr.cnxn, mr.project,
@@ -343,7 +347,7 @@ class AdminComponents(IssueAdminBase):
       if subcomponents:
         subcomponents_errors.append(component_def.path)
 
-      templates = self.services.config.TemplatesWithComponent(
+      templates = self.services.template.TemplatesWithComponent(
           mr.cnxn, component_def.component_id, config)
       if templates:
         templates_errors.append(component_def.path)
