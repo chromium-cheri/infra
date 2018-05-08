@@ -308,6 +308,30 @@
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03cb17b_f77db679",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-08T16:59:17Z",
+      "side": 1,
+      "message": "You may talk to other folks like seanmccullough@ as Sheriff-o-Matic also have prod and staging instances.",
+      "parentUuid": "092f57f9_fa5bbfe0",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
