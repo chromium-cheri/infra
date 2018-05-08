@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50f58e0a_220f6f79",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-08T00:24:55Z",
+      "side": 1,
+      "message": "extraneous and?",
+      "range": {
+        "startLine": 250,
+        "startChar": 35,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "d0fa5d8932e3a9db6269b2d94a8109c29f2254a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
