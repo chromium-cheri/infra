@@ -332,6 +332,30 @@
       "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322aae1b_ca4af69a",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-05-08T17:04:40Z",
+      "side": 1,
+      "message": "I think adding filter in reports make more sense instead of creating two analytics account(Prod and Staging). Also we don\u0027t have worry about the code changes. Even online search yielded same solution, they recommend to use filters to generate report instead of maintaining separate GA accounts and code changes.",
+      "parentUuid": "092f57f9_fa5bbfe0",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "25772db486371b41f47d06f134b2ed369c87de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
