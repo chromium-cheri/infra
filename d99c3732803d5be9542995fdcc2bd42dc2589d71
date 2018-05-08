@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aefabe19_c7e0a073",
+        "filename": "appengine/cr-buildbucket/access/access_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-08T23:31:06Z",
+      "side": 1,
+      "message": "Hopefully this change won\u0027t impact the functionality. But I\u0027m wondering whether we could blacklist a directory.\n\nFindit hasn\u0027t add a blacklist yet, but we are trained to run \"make format\" before uploading a patchset for review.\n\nIf buildbucket has a makefile, you make want to add that as well. I found it easier to remember and shorter to type.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "d99c3732803d5be9542995fdcc2bd42dc2589d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
