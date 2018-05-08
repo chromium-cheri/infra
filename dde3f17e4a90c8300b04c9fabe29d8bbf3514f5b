@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0beabc7_ab04a6bf",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-08T16:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482eac41_15f5dc0a",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 60
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6db88d2c_b74ad69b",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f47fc9f_a33aa5c3",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-08T16:46:59Z",
+      "side": 1,
+      "message": "moved to constant. A separated function seems unnecessary though.",
+      "parentUuid": "6db88d2c_b74ad69b",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "94218dcd_35116d44",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-08T16:46:59Z",
+      "side": 1,
+      "message": "Re Jeff: I also expect this file to be removed before we bring code coverage back to 100. So I\u0027ll not add # pragma: no cover.\n\nRe Shuotao: Done.",
+      "parentUuid": "883023d4_9a34275e",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eceeea1c_625ca371",
         "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -139,6 +211,30 @@
       "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f0ef9b_d63c8168",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-08T16:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a8e63f_53baf2f3",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "dde3f17e4a90c8300b04c9fabe29d8bbf3514f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
