@@ -365,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "f29a0a53_f92ac25f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-08T12:03:23Z",
+      "side": 1,
+      "message": "It\u0027s in Dremel UI, but uses GoogleSQL dialect (see line 7), which corresponds to StandardSql dialect in BQ.",
+      "parentUuid": "6fca6379_ecaaac73",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796e6ebf_bf2a9907",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -596,6 +620,30 @@
     },
     {
       "key": {
+        "uuid": "e4c3cb4e_07eae428",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-08T12:03:23Z",
+      "side": 1,
+      "message": "Actually, you are right. LOGICAL_OR is better here. First time I read it, it appeared as if we were ORing string values, but actually we use LIKE operator, which returns boolean values.\n\nMy second point about steps broken in CI stands through, so leaving this unresolved.",
+      "parentUuid": "0c50dd84_8b768bbc",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 38
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c8059bf_80adc8b6",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -747,6 +795,30 @@
       "side": 1,
       "message": "i am confused. there is no IGNORE NULLS here",
       "parentUuid": "484042d9_5212996f",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 17
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0afdf8_f25df3ba",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-08T12:03:23Z",
+      "side": 1,
+      "message": "There is no IGNORE NULLS here, but it\u0027s implicitly used for ANY_VALUE aggregation function, which is non-obvious and inconsistent with ARRAY_AGG function. This is not the fault of this CL, but rather inconsistency in the StandardSql / GoogleSQL spec. I am suggesting to add a comment to make it more explicit that NULLS are ignored.",
+      "parentUuid": "beb616ee_e9c0491e",
       "range": {
         "startLine": 237,
         "startChar": 8,
