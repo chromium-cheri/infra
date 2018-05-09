@@ -96,6 +96,23 @@
     },
     {
       "key": {
+        "uuid": "dd32f90b_054e176f",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "nit: can we rename to total_attempts_by_cq? attempts might be confusing as it was referred to an array previously.",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3879f65d_932541ba",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 13
@@ -425,6 +442,23 @@
     },
     {
       "key": {
+        "uuid": "b0898b72_f520d4ab",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "I wonder what can go wrong if we detect consistent failure as flaky tests?",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66a8b9d3_bd5fbb02",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -472,6 +506,23 @@
     },
     {
       "key": {
+        "uuid": "3c55cb33_c0a9e7a5",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "This if statement implicitly indicates that the value of earliest_equivalent_patchset is 0 before the field was added, however, the value was null, so I think it\u0027s better to check if the value is null.",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f66beadd_dddeed51",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -516,6 +567,23 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08703f2_14a970e8",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "AFAICT, iOS doesn\u0027t support \"without patch\" retry either.",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -837,6 +905,40 @@
     },
     {
       "key": {
+        "uuid": "79f79768_9faa1318",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "Here is a caveat: if a failed build and all the successful builds have a significant time difference, do we still think they are equivalent? For example:\n\nbuild1, failed, finished time: 2018-5-1, 9:00AM\nbuild2, failed, finished time: 2018-5-4, 8:00PM\nbuild3, success, finished time: 2018-5-4, 10:00PM\n\nAll the above 3 builds have the same project, master, builder, issue_number and patchset number. There is no question that build2 is a flaky build, but how about build1?",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c07d70_ee5e78f0",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "nit: flaky_test_steps_by_build -\u003e flaky_test_step_pairs.",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d080d70_46dd389f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -884,6 +986,23 @@
     },
     {
       "key": {
+        "uuid": "fc862d9d_1e73587e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "Should change_group_id be patchset_group_id?",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3254edf4_38f8c086",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -928,6 +1047,23 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ed223a_3508b5df",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "Do we want to ignore a row if its step_pairs field is empty?",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1650,6 +1786,23 @@
     },
     {
       "key": {
+        "uuid": "7c10d31f_8ce24b6c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "Do you mean empty build_id?",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46fffb87_64911e6e",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1788,6 +1941,23 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81435370_0ff2382b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "Based on the description of run.is_unexpected field:\nrun.is_unexpected\tBOOLEAN\tNULLABLE\t\nIsUnexpected indicates that the failure was unexpected (a regression).\nIf false, the failure was expected and will be ignored.\n\nIIUC, I think this can be replaced by run.is_unexpected \u003d false.\n\nHowever, right now, there is something wrong with this field: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d841547",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -2117,6 +2287,23 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352e4a8f_33df5fdd",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-09T22:15:34Z",
+      "side": 1,
+      "message": "I think we\u0027re missing a rule that we only report/file bugs for tests that have at least 3 occurrences with different issue numbers, we can also potentially put this logic in the app, I can take care of it.",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
