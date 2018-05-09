@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "501e3281_9c11d3da",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T23:42:49Z",
+      "side": 1,
+      "message": "it uses TagIndex, i.e. it is datastore.get RPCs only, no datastore.query\n\nyes, it does check ACLs. However, you made me realize we should include bucket here so that search() doesn\u0027t try to determine all buckets that the requester has access to",
+      "parentUuid": "d6f1cb29_9cca5f49",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "fee46a82b3fac20a5d50c9429ad0f40250776179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a4246c_c027e4d2",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "fee46a82b3fac20a5d50c9429ad0f40250776179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96174f8a_06cc2cfb",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T23:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a4246c_c027e4d2",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "fee46a82b3fac20a5d50c9429ad0f40250776179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
