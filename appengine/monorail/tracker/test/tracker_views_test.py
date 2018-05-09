@@ -464,7 +464,6 @@ class ComponentValueTest(unittest.TestCase):
 class FieldValueViewTest(unittest.TestCase):
   pass  # TODO(jrobbins): write tests
 
-
 class FieldValueViewTest_Applicability(unittest.TestCase):
   pass  # TODO(jrobbins): write tests
 
@@ -473,7 +472,7 @@ class MakeFieldValueViewTest(unittest.TestCase):
   pass  # TODO(jrobbins): write tests
 
 
-class MakeFieldValueItemsTest(unittest.TestCase):
+class FindFieldValuesTest(unittest.TestCase):
   pass  # TODO(jrobbins): write tests
 
 
@@ -490,18 +489,19 @@ class ConvertLabelsToFieldValuesTest(unittest.TestCase):
 
   def testConvertLabelsToFieldValues_NoMatch(self):
     result = tracker_views._ConvertLabelsToFieldValues(
-        [], 'opsys', {})
+        ['Pri-3', 'M-44', 'Security', 'Via-Wizard'], 'opsys', {})
     self.assertEqual([], result)
 
   def testConvertLabelsToFieldValues_HasMatch(self):
     result = tracker_views._ConvertLabelsToFieldValues(
-        ['OSX'], 'opsys', {})
+        ['Pri-3', 'M-44', 'Security', 'OpSys-OSX'], 'opsys', {})
     self.assertEqual(1, len(result))
     self.assertEqual('OSX', result[0].val)
     self.assertEqual('', result[0].docstring)
 
     result = tracker_views._ConvertLabelsToFieldValues(
-        ['OSX', 'All'], 'opsys', {'opsys-all': 'Happens everywhere'})
+        ['Pri-3', 'M-44', 'Security', 'OpSys-OSX', 'OpSys-All'],
+         'opsys', {'OpSys-All': 'Happens everywhere'})
     self.assertEqual(2, len(result))
     self.assertEqual('OSX', result[0].val)
     self.assertEqual('', result[0].docstring)
