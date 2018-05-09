@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc7c859_935769e7",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-09T17:06:34Z",
+      "side": 0,
+      "message": "It looks like the extra empty string entries might have been just because I was using projects :\u003d make([]string, len(tasks)) instead of making an empty slice.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 73
+      },
+      "revId": "2ffb1f3146cc5e68732fbc7dd2a234077aa22b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
