@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5b9aca_063eaca3",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-09T23:07:02Z",
+      "side": 1,
+      "message": "What if latest_stable_index is 0?",
+      "range": {
+        "startLine": 336,
+        "startChar": 44,
+        "endLine": 336,
+        "endChar": 63
+      },
+      "revId": "b8cebe5e6f4e5f4f8807bf30a9927505a2901d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42c8ce6_1cb03528",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-09T23:07:02Z",
+      "side": 1,
+      "message": "The upper/lower bounds checks is removed, update this comment.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 60
+      },
+      "revId": "b8cebe5e6f4e5f4f8807bf30a9927505a2901d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
