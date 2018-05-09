@@ -4,22 +4,28 @@
 
 from components import config
 from components import ereporter2
+from components import prpc
 from components import utils
 import endpoints
 import gae_ts_mon
 import webapp2
 
+from swarming import swarmbucket_api
 import api
 import handlers
 import metrics
 import swarming
-from swarming import swarmbucket_api
+import v2
 
 
-def create_html_app():  # pragma: no cover
+def create_frontend_app():  # pragma: no cover
   """Returns WSGI app that serves HTML pages."""
+  prpc_server = prpc.Server()
+  prpc_server.add_service(v2.api.BuildsApi())
+
   app = webapp2.WSGIApplication(
-      handlers.get_frontend_routes(), debug=utils.is_local_dev_server())
+      handlers.get_frontend_routes() + prpc_server.get_routes(),
+      debug=utils.is_local_dev_server())
   gae_ts_mon.initialize(app, cron_module='backend')
   return app
 
@@ -44,4 +50,4 @@ def create_backend_app():  # pragma: no cover
 def initialize():  # pragma: no cover
   """Bootstraps the global state and creates WSGI applications."""
   ereporter2.register_formatter()
-  return create_html_app(), create_endpoints_app(), create_backend_app()
+  return create_frontend_app(), create_endpoints_app(), create_backend_app()
