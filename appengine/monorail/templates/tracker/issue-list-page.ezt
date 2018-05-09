@@ -70,8 +70,7 @@ runOnLoad(function() {
 [if-any projectname]
  <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
-  _fetchOptions('[projectname]', CS_env.token,
-    [project.cached_content_timestamp]);
+  _fetchOptions('[projectname]', [project.cached_content_timestamp]);
 
   var stars = document.getElementsByClassName("star");
   for (var i = 0; i < stars.length; ++i) {
