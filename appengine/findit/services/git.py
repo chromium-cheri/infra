@@ -76,6 +76,11 @@ def GetCLInfo(revisions):
   return cls
 
 
+def GetCommitPositionFromRevision(revision):
+  """Returns the corresponding commit position given a git revision."""
+  return GetCLInfo([revision]).get(revision, {}).get('commit_position')
+
+
 def GetCommitsBetweenRevisionsInOrder(start_revision,
                                       end_revision,
                                       ascending=True):
