@@ -16,6 +16,24 @@
       "revId": "96d6378d9244347097ad10b64e116671dd5d3bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4eb31f_d0adc6af",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-09T21:58:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0e83877b_2aa0f5d0",
+      "revId": "96d6378d9244347097ad10b64e116671dd5d3bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
