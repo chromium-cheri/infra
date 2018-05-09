@@ -31,7 +31,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
     ("https://chromium.googlesource.com/infra/luci/luci-go"
-     "@f160ecfad9831737c3c270a0c44f7be68f6611c1"),
+     "@629a287d3d7f083b8fa2658039aac6026a29e8bf"),
 
   "infra/go/src/go.chromium.org/gae":
     ("https://chromium.googlesource.com/infra/luci/gae"
