@@ -42,6 +42,7 @@ _EXAMPLE_ISSUE_RESTRICTIONS = [
 
 class IssueStatusLabelOptionsJSON(jsonfeed.JsonFeed):
   """JSON data describing all issue statuses and labels."""
+  CHECK_SECURITY_TOKEN = False
 
   def HandleRequest(self, mr):
     """Provide the UI with info used in auto-completion.
@@ -82,6 +83,7 @@ class IssueStatusLabelOptionsJSON(jsonfeed.JsonFeed):
 
 class IssueMembersOptionsJSON(jsonfeed.JsonFeed):
   """JSON data describing all issue member & custom field options."""
+  CHECK_SECURITY_TOKEN = False
 
   def HandleRequest(self, mr):
     """Provide the UI with info used in auto-completion.
