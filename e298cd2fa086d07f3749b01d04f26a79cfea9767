@@ -81,6 +81,24 @@
       "revId": "e298cd2fa086d07f3749b01d04f26a79cfea9767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "895a19fe_fe75a58b",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-09T23:26:19Z",
+      "side": 0,
+      "message": "I think this is intentional, this is the change in expectation after removing these lines:\n\ndimensions.update({\n  d[\u0027key\u0027]: d[\u0027value\u0027]\n  for d in task_properties.get(\u0027dimensions\u0027, [])\n})",
+      "parentUuid": "0b9a571c_26d97262",
+      "revId": "e298cd2fa086d07f3749b01d04f26a79cfea9767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
