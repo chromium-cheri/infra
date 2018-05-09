@@ -8,10 +8,11 @@ import logging
 from google.protobuf import struct_pb2
 from google.protobuf import timestamp_pb2
 
-from . import errors
 from proto import build_pb2
 from proto import common_pb2
 import model
+import swarming
+import errors
 
 BUILDER_PARAMETER = 'builder_name'
 
@@ -109,6 +110,12 @@ def _parse_tags(dest_msg, tags):
 
       # Exclude all "swarming_tag" tags.
       continue
+    elif k == swarming.BUILD_ADDRESS_TAG_KEY:
+      try:
+        _, _, dest_msg.number = swarming.parse_build_address(v)
+        continue
+      except ValueError as ex:  # pragma: no cover
+        raise errors.MalformedBuild('invalid build address "%s": %s' % (v, ex))
     elif k in ('build_address', 'swarming_hostname', 'swarming_task_id'):
       # These tags are added automatically and are covered by proto fields.
       # Omit them.

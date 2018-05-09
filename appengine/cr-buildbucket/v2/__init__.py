@@ -10,9 +10,7 @@ converts a v1 Build datastore entity to buildbucket.v2.Build message.
 
 from google.appengine.ext import ndb
 
-from . import builds
-from . import errors
-from .builds import build_to_v2_partial
-from .steps import AnnotationConverter
-from .builds import BUILDER_PARAMETER
-import model
+from builds import build_to_v2_partial
+from builds import BUILDER_PARAMETER
+from steps import AnnotationConverter
+import api
