@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f849401b_60b67fb7",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-09T02:04:19Z",
+      "side": 1,
+      "message": "This was also incorrect - if the ID comparison worked the JSON serialization of a ComponentDef would have failed. The front-end only expects the component path.",
+      "revId": "99b47668ed19cf5178b89ae1e73d1332ca40a281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3deb67_b4e1ff2e",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-09T02:04:19Z",
+      "side": 1,
+      "message": "This is the primary fix.",
+      "revId": "99b47668ed19cf5178b89ae1e73d1332ca40a281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
