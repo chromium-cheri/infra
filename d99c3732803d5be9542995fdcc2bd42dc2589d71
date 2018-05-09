@@ -46,6 +46,30 @@
       "revId": "d99c3732803d5be9542995fdcc2bd42dc2589d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e443d2_eb3b3b52",
+        "filename": "appengine/cr-buildbucket/access/access_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T00:08:05Z",
+      "side": 1,
+      "message": "i am not aware of such a compile configuration. I\u0027ve added yapf commands to \"compile\" targets\n\nadded `make format`",
+      "parentUuid": "eb4dfed6_b9ce7491",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "d99c3732803d5be9542995fdcc2bd42dc2589d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
