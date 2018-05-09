@@ -189,9 +189,6 @@ class SwarmingTest(BaseTest):
             },
           ],
         },
-        'dimensions': [
-          {'key': 'in-template-key', 'value': 'in-template-value'},
-        ],
       },
       'numerical_value_for_coverage_in_format_obj': 42,
     }
@@ -348,7 +345,6 @@ class SwarmingTest(BaseTest):
     self.assertEqual(task_def['properties']['dimensions'], [
       {'key': 'builder', 'value': 'linux_chromium_rel_ng'},
       {'key': 'cores', 'value': '8'},
-      {'key': 'in-template-key', 'value': 'in-template-value'},
       {'key': 'os', 'value': 'Ubuntu'},
       {'key': 'pool', 'value': 'Chrome'},
     ])
@@ -359,7 +355,6 @@ class SwarmingTest(BaseTest):
     self.assertEqual(task_def['properties']['dimensions'], [
       {'key': 'builder', 'value': 'custom'},
       {'key': 'cores', 'value': '8'},
-      {'key': 'in-template-key', 'value': 'in-template-value'},
       {'key': 'os', 'value': 'Ubuntu'},
       {'key': 'pool', 'value': 'Chrome'},
     ])
@@ -467,7 +462,6 @@ class SwarmingTest(BaseTest):
           'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
-            {'key': 'in-template-key', 'value': 'in-template-value'},
             {'key': 'os', 'value': 'Ubuntu'},
             {'key': 'pool', 'value': 'Chrome'},
           ],
@@ -551,7 +545,6 @@ class SwarmingTest(BaseTest):
         ],
         'dimensions': [
           {'key': 'cores', 'value': '8'},
-          {'key': 'in-template-key', 'value': 'in-template-value'},
           {'key': 'os', 'value': 'Ubuntu'},
           {'key': 'pool', 'value': 'Chrome'},
         ],
@@ -591,7 +584,6 @@ class SwarmingTest(BaseTest):
       'build_address:luci.chromium.try/linux_chromium_rel_ng/1',
       'builder:linux_chromium_rel_ng',
       'swarming_dimension:cores:8',
-      'swarming_dimension:in-template-key:in-template-value',
       'swarming_dimension:os:Ubuntu',
       'swarming_dimension:pool:Chrome',
       'swarming_hostname:chromium-swarm.appspot.com',
@@ -710,7 +702,6 @@ class SwarmingTest(BaseTest):
           'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
-            {'key': 'in-template-key', 'value': 'in-template-value'},
             {'key': 'os', 'value': 'Ubuntu'},
             {'key': 'pool', 'value': 'Chrome'},
           ],
@@ -787,7 +778,6 @@ class SwarmingTest(BaseTest):
         ],
         'dimensions': [
           {'key': 'cores', 'value': '8'},
-          {'key': 'in-template-key', 'value': 'in-template-value'},
           {'key': 'os', 'value': 'Ubuntu'},
           {'key': 'pool', 'value': 'Chrome'},
         ],
@@ -826,7 +816,6 @@ class SwarmingTest(BaseTest):
     self.assertEqual(set(build.tags), {
       'builder:linux_chromium_rel_ng',
       'swarming_dimension:cores:8',
-      'swarming_dimension:in-template-key:in-template-value',
       'swarming_dimension:os:Ubuntu',
       'swarming_dimension:pool:Chrome',
       'swarming_hostname:chromium-swarm.appspot.com',
@@ -867,7 +856,6 @@ class SwarmingTest(BaseTest):
           'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
-            {'key': 'in-template-key', 'value': 'in-template-value'},
             {'key': 'os', 'value': 'Ubuntu'},
             {'key': 'pool', 'value': 'Chrome'},
           ],
@@ -916,7 +904,6 @@ class SwarmingTest(BaseTest):
           'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '16'},
-            {'key': 'in-template-key', 'value': 'in-template-value'},
             {'key': 'os', 'value': 'Ubuntu'},
             {'key': 'pool', 'value': 'Chrome'},
           ],
@@ -1055,7 +1042,6 @@ class SwarmingTest(BaseTest):
         'properties': {
           'dimensions': [
             {'key': 'cores', 'value': '16'},
-            {'key': 'in-template-key', 'value': 'in-template-value'},
             {'key': 'os', 'value': 'Ubuntu'},
             {'key': 'pool', 'value': 'Chrome'},
           ],

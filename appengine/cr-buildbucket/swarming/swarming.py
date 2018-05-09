@@ -370,6 +370,19 @@ def _is_migrating_builder_prod_async(builder_cfg, build):
   raise ndb.Return(ret)
 
 
+def get_dimensions(builder_cfg):
+  """Get the dimensions for a builder config.
+
+  dimensions is returned as a dict.
+  This factors in the auto_builder_dimensions field.
+  """
+  dimensions = swarmingcfg_module.parse_dimensions(builder_cfg.dimensions)
+  if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
+      'builder' not in dimensions):
+    dimensions['builder'] = builder_cfg.name
+  return dimensions
+
+
 @ndb.tasklet
 def _create_task_def_async(
     swarming_cfg, builder_cfg, build, build_number, fake_build):
@@ -552,17 +565,10 @@ def _create_task_def_async(
   if builder_cfg.expiration_secs > 0:
     task['expiration_secs'] = str(builder_cfg.expiration_secs)
 
-  dimensions = swarmingcfg_module.parse_dimensions(builder_cfg.dimensions)
-  if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
-      'builder' not in dimensions):
-    dimensions['builder'] = builder_cfg.name
-  dimensions.update({
-    d['key']: d['value']
-    for d in task_properties.get('dimensions', [])
-  })
+  # Add in all of the swarming dimensions to the task properties.
   task_properties['dimensions'] = [
     {'key': k, 'value': v}
-    for k, v in sorted(dimensions.iteritems())
+    for k, v in sorted(get_dimensions(builder_cfg).iteritems())
     if v
   ]
 
