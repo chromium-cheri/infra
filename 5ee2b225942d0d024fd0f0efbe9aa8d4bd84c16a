@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7c9d16_70083619",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-09T21:34:38Z",
+      "side": 1,
+      "message": "You can select a record type? I had no idea. Thought you had to select buildbot_info.foo primitive type fields specifically.",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 17
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
