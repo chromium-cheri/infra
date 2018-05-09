@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ccebc7_487fcafa",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-09T23:06:00Z",
+      "side": 0,
+      "message": "Replace this.",
+      "revId": "5a7d93fa0165de87ab3e84afae37e8989d0ccd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4a971c_e15734a5",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-09T23:06:00Z",
+      "side": 0,
+      "message": "Replace this before submitting.",
+      "revId": "5a7d93fa0165de87ab3e84afae37e8989d0ccd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd798521_cd225879",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-09T23:06:00Z",
+      "side": 0,
+      "message": "How does a newly crated project have any templates?",
+      "revId": "5a7d93fa0165de87ab3e84afae37e8989d0ccd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

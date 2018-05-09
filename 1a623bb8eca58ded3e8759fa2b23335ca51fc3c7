@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca4cc_2b42a4da",
+        "filename": "appengine/monorail/tracker/test/templatecreate_test.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-09T23:06:00Z",
+      "side": 1,
+      "message": "Using the mock library rather than our fake.py file seems fine to me.  Let\u0027s try using mock wherever you like and see how well it works out.",
+      "revId": "1a623bb8eca58ded3e8759fa2b23335ca51fc3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe203ecc_42b109bc",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-09T23:06:00Z",
+      "side": 1,
+      "message": "This line looks long.  Make sure to run \u0027make pylint\u0027.",
+      "revId": "1a623bb8eca58ded3e8759fa2b23335ca51fc3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
