@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a1fe542_99d27c94",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-09T22:20:28Z",
+      "side": 1,
+      "message": "double check: make sure it is a dict instead of an object\n\nHowever, I think we should go with Object if at all possible.",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "851dff02c2e49a7d42795c3dca2bcb12df5fce3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
