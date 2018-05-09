@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5e24b84b_f553589b",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce17dce3_475855d9",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1c9370c_72a426c6",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 13
@@ -93,6 +117,30 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fc79a9_1b5ac1be",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4872d1cf_40990de5",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "77f23752_d547dbb6",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "i guess i am confused why do we need to return this ratio if both parts of the ratio are included in the result set. Is this for debugging?",
+      "parentUuid": "86eb2bd5_c6492928",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b5564d0_07ae1ac4",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 13
@@ -204,6 +276,30 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf35c7a_41dc2805",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21c69384_db054d2c",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -799,6 +895,30 @@
       "side": 1,
       "message": "I can\u0027t access the query pointed to by the short links above, but I guess I understand the suggestion.\n\nThis query works pretty well on BQ side. Even I set all day limit in this query to 21 days, it completes within a minute. Thus, I\u0027d leave as is.\n\nIIRC, BigQuery suggested joining from big table to small table explicitly while BigQuery itself could figure that out, because the table on the right side of joining will have to be transited to the partitioned units of the table on the left side.\nNot sure if other factors will affect join.",
       "parentUuid": "f29a0a53_f92ac25f",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0567b52_4564ef83",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "My point is that this optimization technique seems to be specific to the query engine (Dremel). Language is irrelevant. That table is in Dremel. This query is executed by BigQuery where the technique might not apply.",
+      "parentUuid": "3304c4da_3316325c",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -2351,6 +2471,30 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2eb2f4a_664ef4f8",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-09T22:54:01Z",
+      "side": 1,
+      "message": "I am not following. The columns are ordered regardless. The order is defined by the previous queries, e.g. SELECT * here uses the order defined in flaky_tests query, which is deterministic.",
+      "parentUuid": "c1404693_76ae6353",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 16
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
