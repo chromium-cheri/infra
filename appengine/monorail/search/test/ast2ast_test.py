@@ -5,6 +5,7 @@
 
 """Tests for the ast2ast module."""
 
+import logging
 import unittest
 
 from proto import ast_pb2
@@ -595,6 +596,20 @@ class AST2ASTTest(unittest.TestCase):
         ast_pb2.QueryOp.TEXT_HAS, [fd], ['unknown@example.com'], [])
     new_cond = ast2ast._PreprocessCustomCond(self.cnxn, cond, self.services)
     self.assertEqual(cond, new_cond)
+
+  def testPreprocessApprovalFieldCond(self):
+    fd = tracker_pb2.FieldDef(
+        field_id=1, field_name='UXReview',
+        field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE)
+    cond = ast_pb2.MakeCond(
+        ast_pb2.QueryOp.TEXT_HAS, [fd], ['Approved', 'approver:a@example.com'], [])
+    new_cond = ast2ast._PreprocessApprovalFieldCond(
+        self.cnxn, cond, self.services, [fd])
+    self.assertEqual(ast_pb2.QueryOp.TEXT_HAS, new_cond.op)
+    self.assertEqual(cond.field_defs, new_cond.field_defs)
+    logging.info(new_cond)
+    self.assertEqual([111L], new_cond.int_values)
+    self.assertEqual(['status:Approved'], new_cond.str_values)
 
   def testPreprocessCustomCond_NonUser(self):
     fd = tracker_pb2.FieldDef(
