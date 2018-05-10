@@ -375,6 +375,30 @@
       "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708f49ca_fadc276c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-10T19:27:55Z",
+      "side": 1,
+      "message": "you don\u0027t have duplicates if you have just two struct fields in the result set (entire_build and test_run), but it a matter of preference",
+      "parentUuid": "208dc632_7701bb24",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 38
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
