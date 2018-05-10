@@ -22,6 +22,30 @@
       "revId": "464ecbcb5510c2f578a5dda91d14d1e3f349898d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855b272d_90882d01",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-10T01:22:01Z",
+      "side": 1,
+      "message": "err, the tool did something wrong. Fixed, thanks",
+      "parentUuid": "960ffb66_d3d91351",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 47
+      },
+      "revId": "464ecbcb5510c2f578a5dda91d14d1e3f349898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
