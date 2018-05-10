@@ -104,6 +104,24 @@
       "revId": "5a7d93fa0165de87ab3e84afae37e8989d0ccd69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e0dac16_effddad5",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-10T20:30:20Z",
+      "side": 0,
+      "message": "OK.  I think that the way that it used to work was that a project that never configured anything would always get the defaults from the code, including any updates that we make via code.  That was nice for code.google.com with it\u0027s thousands of casual projects.  However, storing things when we create the project is actually a better match for Monorail, and the change to the way that we update templates probably means that this is the only approach that will work.",
+      "parentUuid": "34b60427_de22f18e",
+      "revId": "5a7d93fa0165de87ab3e84afae37e8989d0ccd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
