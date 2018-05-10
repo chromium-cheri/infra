@@ -37,12 +37,6 @@ func TestValidate(t *testing.T) {
 					IsPlatformSpecific: true,
 				},
 			},
-			Projects: []*tricium.ProjectDetails{
-				{
-					Name: project,
-					SwarmingServiceAccount: "swarming@email.com",
-				},
-			},
 		}
 		functions := []*tricium.Function{
 			{
