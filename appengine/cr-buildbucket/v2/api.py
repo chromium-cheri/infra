@@ -4,7 +4,10 @@
 
 import functools
 
+from google.protobuf import field_mask_pb2
+
 from components import auth
+from components import protoutil
 from components import prpc
 
 # Some of these imports are required to populate proto symbol db.
@@ -62,6 +65,35 @@ def v1_bucket(builder_id):
   return 'luci.%s.%s' % (builder_id.project, builder_id.bucket)
 
 
+DEFAULT_BUILD_FIELD_MASK = field_mask_pb2.FieldMask(paths='''
+id
+builder
+number
+created_by
+view_url
+create_time
+start_time
+end_time
+update_time
+user_duration
+status
+input.gitiles_commits
+input.gerrit_changes
+input.experimental
+'''.splitlines())
+
+
+def trim_build(build, field_mask):
+  """Clears build fields not in the field_mask or DEFAULT_BUILD_FIELD_MASK."""
+  if len(field_mask.paths) == 0:
+    merged = DEFAULT_BUILD_FIELD_MASK
+  else:
+    merged = field_mask_pb2.FieldMask()
+    merged.MergeFrom(DEFAULT_BUILD_FIELD_MASK)
+    merged.MergeFrom(field_mask)
+  protoutil.trim_message(build, merged)
+
+
 class BuildsApi(object):
   """Implements buildbucket.v2.Builds proto service."""
 
@@ -92,5 +124,6 @@ class BuildsApi(object):
       raise NotFound()
 
     # TODO(nodir): add support for steps
-    # TODO(nodir): add suport for req.build_fields.
-    return v2_builds.build_to_v2_partial(build)
+    ret = v2_builds.build_to_v2_partial(build)
+    trim_build(ret, req.build_fields)
+    return ret
