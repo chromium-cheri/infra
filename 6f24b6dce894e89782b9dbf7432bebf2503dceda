@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "02b0a5f2_c21c28c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T22:27:35Z",
+      "side": 1,
+      "message": "Could we deprecate this one if it is not used anymore?",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 84
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fda8b2f1_1c250f36",
         "filename": "appengine/findit/services/build_failure_analysis.py",
         "patchSetId": 3
@@ -25,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "3071b66a_625152dc",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T22:27:35Z",
+      "side": 1,
+      "message": "What is the best good revision? Isn\u0027t there is only one for a specific failure (either test or compile)?",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ea64f75_0a7f5ccf",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 3
@@ -41,6 +87,29 @@
         "startChar": 3,
         "endLine": 49,
         "endChar": 18
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94887b56_b2b8f490",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T22:27:35Z",
+      "side": 1,
+      "message": "Since we don\u0027t need to pass the changelogs to another pipeline, how about keeping the original objects and not converting to a dict?",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 58
       },
       "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
