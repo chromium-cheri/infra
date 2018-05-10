@@ -256,23 +256,21 @@ def _CheckFile(touched_file,
           check_dependencies=check_dependencies)
 
 
-def _GetChangeTypeAndCulpritCommit(file_path_in_log, roll_repo,
-                                   commits_between_revisions):
+def _GetChangeTypeAndCulpritCommit(file_path_in_log, changes_between_revisions):
   """Determines the first commit that touches a file within a revision range.
 
   Args:
     file_path_in_log: The file to search each commit's change logs for.
-    roll_repo: A git repository object to make requests to git for changes logs.
-    commits_between_revisions: A list of revisions to request change logs.
+    changes_between_revisions: A list of ChangeLogs.
 
   Returns:
     The modification type made to file_path_in_log if found.
     The corresponding commit that touched file_path_in_log if found.
   """
-  for commit in commits_between_revisions:
+
+  for change_log in changes_between_revisions:
     # Use the change log for each commit to determine if and how
     # file_path_in_log log was modified.
-    change_log = roll_repo.GetChangeLog(commit)
     for file_change_info in change_log.touched_files:
       if file_change_info.change_type in (ChangeType.DELETE, ChangeType.RENAME):
         changed_src_file_path = file_change_info.old_path
@@ -282,7 +280,7 @@ def _GetChangeTypeAndCulpritCommit(file_path_in_log, roll_repo,
       if files.IsSameFile(changed_src_file_path, file_path_in_log):
         # Found the file and the commit that modified it.
         # TODO(lijeffrey): It is possible multiple commits modified the files.
-        return file_change_info.change_type, commit
+        return file_change_info.change_type, change_log.revision
 
       # TODO(lijeffrey): It is possible files.IsRelated(changed_src_file_path,
       # file_path_in_log) may also provide useful information, but how is not
@@ -312,11 +310,9 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
     # If the DEPS roll is downgrade, bail out.
     return file_change_type, changed_line_numbers
 
-  commits_in_roll = roll_repo.GetCommitsBetweenRevisions(
-      old_revision, new_revision)
-
+  changes_in_roll = roll_repo.GetChangeLogs(old_revision, new_revision)
   file_change_type, culprit_commit = _GetChangeTypeAndCulpritCommit(
-      file_path_in_log, roll_repo, commits_in_roll)
+      file_path_in_log, changes_in_roll)
 
   if culprit_commit is None:
     # Bail out if no commits touched the file in the log.
@@ -330,6 +326,7 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
     if not blame:
       return file_change_type, changed_line_numbers
 
+    commits_in_roll = [change.revision for change in changes_in_roll]
     for region in blame:
       if line_numbers:
         for line_number in line_numbers:
