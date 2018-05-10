@@ -16,6 +16,24 @@
       "revId": "478e6544db34178093790360d8fbf0b9431edf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b2cfda_3c0981c8",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-10T18:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd07495_949d2a01",
+      "revId": "478e6544db34178093790360d8fbf0b9431edf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
