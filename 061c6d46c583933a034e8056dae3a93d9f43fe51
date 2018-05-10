@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "133b14ad_543150dc",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-10T02:34:56Z",
+      "side": 1,
+      "message": "This seems definitely OK to me.",
+      "revId": "061c6d46c583933a034e8056dae3a93d9f43fe51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b8a201_16b1a2bb",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-10T02:34:56Z",
+      "side": 1,
+      "message": "I think this is OK too because we rely on the user\u0027s cookie and the user\u0027s browser same origin policy.",
+      "revId": "061c6d46c583933a034e8056dae3a93d9f43fe51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
