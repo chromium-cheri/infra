@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "dd9fb983_3376a691",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd32f90b_054e176f",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3879f65d_932541ba",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 13
@@ -229,6 +247,30 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c655eb58_1ad2af0a",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Not for debugging.\n\nBut more of a preference to show both the absolute value and the ratio at the same time to avoid the overhead of in-mind calculation :)",
+      "parentUuid": "77f23752_d547dbb6",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -555,6 +597,24 @@
     },
     {
       "key": {
+        "uuid": "b1a1d533_e6b3a73c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "In the current convention in Chromium, we wanted to distinguish consistently pass/fail from intermediate pass/fail. If we want to unify them, we might have to change the convention first.\n\nBesides, if we want to ignore the data from (without patch), we need to figure out whether the failures are due to the patchset itself or due to a bad commit in the repo.",
+      "parentUuid": "b0898b72_f520d4ab",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66a8b9d3_bd5fbb02",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -619,6 +679,24 @@
     },
     {
       "key": {
+        "uuid": "243b9caf_92a92822",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "3c55cb33_c0a9e7a5",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66beadd_dddeed51",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -680,6 +758,24 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4529788e_cfc82d24",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08703f2_14a970e8",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1026,6 +1122,30 @@
     },
     {
       "key": {
+        "uuid": "d5c95ac6_d58adee9",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "I feel StandardSQL is better according to https://cloud.google.com/bigquery/docs/reference/standard-sql/enabling-standard-sql\n\nAnd it is MySQL instead of MySql.",
+      "parentUuid": "8a37b7f0_db9a8ddc",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96863fdb_0c231e84",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1090,6 +1210,24 @@
     },
     {
       "key": {
+        "uuid": "8fd30802_b4557f8f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good point! The base revision in the builds will be a big gap between build1 and build3. But I think we could still consider build1 as a flaky build as the patchset doesn\u0027t change in between. The flaky tests in build1 might be fixed like on 2018-05-03, thus we need to deal with that in bug filing.",
+      "parentUuid": "79f79768_9faa1318",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7c07d70_ee5e78f0",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1104,6 +1242,24 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4651fe_28f1751a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c07d70_ee5e78f0",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1171,6 +1327,24 @@
     },
     {
       "key": {
+        "uuid": "8e67eb2e_742356f8",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "fc862d9d_1e73587e",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3254edf4_38f8c086",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1232,6 +1406,24 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8e2fed_5f8917f0",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "step_pairs won\u0027t be empty because of the checking for (with patch), (without patch), and (retry summary) below.",
+      "parentUuid": "f6ed223a_3508b5df",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2043,6 +2235,24 @@
     },
     {
       "key": {
+        "uuid": "764fa21b_77606d29",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Updated. (I copied this from an old query.)",
+      "parentUuid": "7c10d31f_8ce24b6c",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46fffb87_64911e6e",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -2198,6 +2408,24 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f638e0_7005177a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "You are right. I found the same issue. Thanks for filing the bug!\n\nThere are two related bugs:\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d837047\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d822078\n\nI\u0027d like to have test runner and then test-results app set these fields eventually:\n* is_regression (red FAILURE on UI -- all retries have unexpected results)\n* is_flaky (whether run.actual shows that the test is flaky)\n\nThese two fields will resolve this complex filtering here and in another query to find hidden flakes -- test pass after retry.",
+      "parentUuid": "81435370_0ff2382b",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2544,6 +2772,24 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb240827_f9cc1309",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "It\u0027s better for that logic to be in the app side.\nThis query is to discover flake occurrences. Further processing in python code will be better as we might want to apply different rules on different cases.",
+      "parentUuid": "352e4a8f_33df5fdd",
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

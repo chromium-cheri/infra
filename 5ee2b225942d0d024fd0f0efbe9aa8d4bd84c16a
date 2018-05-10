@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5d8c94f_1d289b68",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "d875e223_f7f0285e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f22ce691_5ba9bd4b",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4910525_59516c9c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good idea! But I\u0027d still keep the length checking.",
+      "parentUuid": "f22ce691_5ba9bd4b",
+      "range": {
+        "startLine": 98,
+        "startChar": 38,
+        "endLine": 98,
+        "endChar": 85
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "63d7cc4a_6d9fdc7f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f496fc32_0711e3f6",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 45
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b703043e_aa171c63",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 14
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bc85e0b3_f977bd78",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b703043e_aa171c63",
+      "range": {
+        "startLine": 161,
+        "startChar": 3,
+        "endLine": 161,
+        "endChar": 40
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c59d2c4_91deba8f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 14
@@ -114,6 +210,30 @@
       "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4436ccce_f4b39a5d",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c59d2c4_91deba8f",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "90384055_7246c000",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "45087bd8_881f59a0",
+      "range": {
+        "startLine": 299,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 11
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3247a47_6958f905",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 14
@@ -207,6 +351,30 @@
       "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208dc632_7701bb24",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T19:22:03Z",
+      "side": 1,
+      "message": "With the change to using struct for build, gerrit_change, and test_run, we now have to refer to individual fields to avoid those duplicates.",
+      "parentUuid": "f3247a47_6958f905",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 38
+      },
+      "revId": "5ee2b225942d0d024fd0f0efbe9aa8d4bd84c16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
