@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35c9811d_73a7481c",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T23:30:10Z",
+      "side": 1,
+      "message": "Should it be get(\u0027changes\u0027) or []",
+      "range": {
+        "startLine": 342,
+        "startChar": 49,
+        "endLine": 342,
+        "endChar": 67
+      },
+      "revId": "223a03de33d7ed2bf403ea32f2e8738f79475aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db374f63_69023fbf",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T23:30:10Z",
+      "side": 1,
+      "message": "Should we skip if step name is None?",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 13
+      },
+      "revId": "223a03de33d7ed2bf403ea32f2e8738f79475aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
