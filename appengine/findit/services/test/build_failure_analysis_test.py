@@ -30,12 +30,13 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     class MockChangeLog(object):
 
-      def __init__(self, date, touched_files):
+      def __init__(self, revision, touched_files):
         self.author = Contributor(
             'name', 'email@chromium.org',
-            datetime.strptime('Jun %s 04:35:32 2015' % date,
+            datetime.strptime('Jun %s 04:35:32 2015' % revision,
                               '%b %d %H:%M:%S %Y'))
         self.touched_files = touched_files
+        self.revision = revision
 
     MOCK_CHANGE_LOGS = {}
     MOCK_CHANGE_LOGS['1'] = MockChangeLog('1', [])
@@ -112,8 +113,12 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     return MOCK_CHANGE_LOGS.get(revision, MockChangeLog('12', []))
 
-  def _MockGetCommitsBetweenRevisions(self, start_revision, end_revision):
-    return map(str, range(int(start_revision) + 1, int(end_revision) + 1))
+  def _MockGetChangeLogs(self, start_revision, end_revision):
+    return [
+        self._MockGetChangeLog(str(r))
+        for r in range(int(start_revision) + 1,
+                       int(end_revision) + 1)
+    ]
 
   def _MockGetBlame(self, path, revision):
     if revision == '10' or revision == '11' or path == 'f_not_exist.cc':
@@ -286,8 +291,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                                      expected_hints=None):
     self.mock(CachedGitilesRepository, 'GetChangeLog', self._MockGetChangeLog)
     self.mock(CachedGitilesRepository, 'GetBlame', self._MockGetBlame)
-    self.mock(CachedGitilesRepository, 'GetCommitsBetweenRevisions',
-              self._MockGetCommitsBetweenRevisions)
+    self.mock(CachedGitilesRepository, 'GetChangeLogs', self._MockGetChangeLogs)
     justification = build_failure_analysis._Justification()
     build_failure_analysis._CheckFileInDependencyRolls(
         file_path_in_log, rolls, justification, line_numbers)
@@ -540,8 +544,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         }
     }
     self.mock(CachedGitilesRepository, 'GetChangeLog', self._MockGetChangeLog)
-    self.mock(CachedGitilesRepository, 'GetCommitsBetweenRevisions',
-              self._MockGetCommitsBetweenRevisions)
+    self.mock(CachedGitilesRepository, 'GetChangeLogs', self._MockGetChangeLogs)
     self.mock(CachedGitilesRepository, 'GetBlame', self._MockGetBlame)
     justification = build_failure_analysis.CheckFiles(
         FailureSignal.FromDict(failure_signal_json), change_log_json, deps_info)
