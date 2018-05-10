@@ -188,8 +188,10 @@ class MonorailConnection(object):
       if physical_shard_id == 8:
         physical_shard_id = 0
 
+      replica_name = settings.db_replica_names[
+          physical_shard_id % len(settings.db_replica_names)]
       shard_instance_name = (
-          settings.physical_db_name_format % physical_shard_id)
+          settings.physical_db_name_format % replica_name)
       self.sql_cnxns[shard_id] = cnxn_pool.get(
           shard_instance_name, settings.db_database_name)
       logging.info('created a replica connection for shard %d', shard_id)
