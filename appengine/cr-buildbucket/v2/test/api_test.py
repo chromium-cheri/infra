@@ -4,6 +4,8 @@
 
 import datetime
 
+from google.protobuf import field_mask_pb2
+
 from components import auth
 from components import prpc
 from components.prpc import context as prpc_context
@@ -58,6 +60,7 @@ class BaseTestCase(testing.AppengineTestCase):
         result=model.BuildResult.SUCCESS,
         created_by=auth.Identity('user', 'johndoe@example.com'),
     )
+    build_kwargs['parameters'].update(kwargs.pop('parameters', {}))
     build_kwargs.update(kwargs)
     return model.Build(**build_kwargs)
 
@@ -135,3 +138,26 @@ class GetBuildTests(BaseTestCase):
     req = rpc_pb2.GetBuildRequest(id=1, build_number=1)
     self.call(
         self.api.GetBuild, req, expected_code=prpc.StatusCode.INVALID_ARGUMENT)
+
+  @mock.patch('service.get', autospec=True)
+  def test_trimming_exclude(self, service_get):
+    service_get.return_value = self.new_build(
+        parameters={'properties': {
+            'a': 'b'
+        }})
+    req = rpc_pb2.GetBuildRequest(id=1)
+    res = self.call(self.api.GetBuild, req)
+    self.assertFalse(res.input.HasField('properties'))
+
+  @mock.patch('service.get', autospec=True)
+  def test_trimming_include(self, service_get):
+    service_get.return_value = self.new_build(
+        parameters={
+            'properties': {
+                'a': 'b'
+            },
+        })
+    req = rpc_pb2.GetBuildRequest(
+        id=1, build_fields=field_mask_pb2.FieldMask(paths=['input.properties']))
+    res = self.call(self.api.GetBuild, req)
+    self.assertEqual(res.input.properties.items(), [('a', 'b')])
