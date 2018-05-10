@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52966d5_d3cdcded",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-10T05:59:18Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "3fc34a7c1f795dcebf8191d1a9433447fe6f3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
