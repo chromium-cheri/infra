@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "722032c3_3e36cf34",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-10T22:08:44Z",
+      "side": 1,
+      "message": "Yep, that\u0027s right.\nI\u0027ve now expanded on this comment a little more in the other CL (https://chromium-review.googlesource.com/#/c/infra/infra/+/1054434).",
+      "parentUuid": "fa73ea70_eb7b65ff",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a701f1b_e854e1d2",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-10T21:10:11Z",
       "side": 1,
       "message": "I\u0027m confused. You mean the user would request progress only by the \u0027source\u0027 ?",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d04558b_09829316",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-10T22:08:44Z",
+      "side": 1,
+      "message": "Right -- We want exactly one of {run ID, gerrit revision} because the gerrit revision is used to look up a run ID. In the analyze handler, we currently have explicit logic checking whether both are included in the request.\n\nIf we switch to using `oneof` here, we don\u0027t need to explicitly check whether both are given, since that will be impossible.\n\nThe progress request would generally look like one of these:\n\n  {runId: 12341234} OR\n  {gerritRevision: {\u003chost, project, change, git_ref\u003e}}\n\nNote, the plugin never supplies run ID here, the option of supplying run ID is possibly useful as a way to fetch status of analysis for non-Gerrit analysis runs.",
+      "parentUuid": "3a701f1b_e854e1d2",
       "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fad8a9fe_49503a6c",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-10T22:08:44Z",
+      "side": 1,
+      "message": "That\u0027s true, I\u0027m having some difficulty stating this in a simple way.\n\nWhat I\u0027m trying to say is: There\u0027s a project config which specifies a repository etc; this analyze request is for a repository in that config; that config has a name in the luci-config list of projects. What we want to put here is that name.\n\nChanging this to: \n\n    The name of the project in luci-config that specifies\n    the configuration and project details that are used\n    in this analyze request.",
+      "parentUuid": "ce9c408d_139fefe9",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc4af72c_6065dd79",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "8a866b5e_bc83cc52",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-10T22:08:44Z",
+      "side": 1,
+      "message": "I will, I swear :-P",
+      "parentUuid": "cc4af72c_6065dd79",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f8e64be_ebd73d32",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 3
@@ -81,6 +153,30 @@
       "writtenOn": "2018-05-10T21:10:11Z",
       "side": 1,
       "message": "Why not make the runID the hash of the request? MAGICAL! :)",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271c8b91_6e599f31",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-10T22:08:44Z",
+      "side": 1,
+      "message": "Right! Currently run ID is just an arbitrary ID generated by datastore.\n\nIf by \"request\" we mean track.AnalyzeRequest, then this still means we could request analysis of the exact same paths/repo/ref at a different time, and still potentially get different results. Say, if the ref was \"refs/heads/master\".\n\nA more radical thing to do would be to take the hash of the AnalyzeRequest RPC, and declare that a request for the same paths/repo/ref should always have the same output.",
+      "parentUuid": "1f8e64be_ebd73d32",
       "range": {
         "startLine": 147,
         "startChar": 23,
