@@ -154,8 +154,10 @@ def update_issue_tracker():
   """File/update issues for flakes on issue_tracker."""
   # Only process flakes that happened at least MIN_REQUIRED_FLAKY_RUNS times in
   # the last 24 hours.
-  for flake in Flake.query(Flake.count_day >= MIN_REQUIRED_FLAKY_RUNS,
-                           projection=[Flake.count_day]):
+#  for flake in Flake.query(Flake.count_day >= MIN_REQUIRED_FLAKY_RUNS,
+#                           projection=[Flake.count_day]):
+# TODO
+  for flake in Flake.query(Flake.count_all >= 1):
     logging.info('Created processing task for %s' % flake.key)
     taskqueue.add(queue_name='issue-updates',
                   url='/issues/process/%s' % flake.key.urlsafe())
