@@ -931,6 +931,30 @@
     },
     {
       "key": {
+        "uuid": "6468e0cf_5e60ca20",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-10T08:14:22Z",
+      "side": 1,
+      "message": "My impression was that both BigQuery and Dremel were using the same backend, but I may be mistaken here. Anyhow, glad that this hack is not needed for BQ.",
+      "parentUuid": "a0567b52_4564ef83",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796e6ebf_bf2a9907",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -975,6 +999,30 @@
       "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a37b7f0_db9a8ddc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-10T08:14:22Z",
+      "side": 1,
+      "message": "nit: I think it has to be spelled with CamelCase, i.e. StandardSql instead of StandardSQL.",
+      "parentUuid": "38b476a8_2f1f2446",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1328,6 +1376,30 @@
     },
     {
       "key": {
+        "uuid": "b9127da9_b8249ce8",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-10T08:14:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdd2cf9f_dcfe5ccf",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea9054c_b512e608",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1470,6 +1542,30 @@
     },
     {
       "key": {
+        "uuid": "16461e8a_630f5c41",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-10T08:14:22Z",
+      "side": 1,
+      "message": "Thanks for the added comment. It makes things more clear.",
+      "parentUuid": "072f8a1b_be5d528d",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 38
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8059bf_80adc8b6",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 13
@@ -1505,6 +1601,30 @@
       "side": 1,
       "message": "Many thanks for sharing! I haven\u0027t seen 10 retries yet for CQ ans Waterfall. But I will keep that in mind.\n\nChanged to \"F {1, }\"",
       "parentUuid": "3c8059bf_80adc8b6",
+      "range": {
+        "startLine": 200,
+        "startChar": 54,
+        "endLine": 200,
+        "endChar": 70
+      },
+      "revId": "09f4bf32d65538b270b1971589648a3223b6d422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a217ba1_27863385",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-05-10T08:14:22Z",
+      "side": 1,
+      "message": "Not sure what \"F {1,}\" means... one or more failures and no passes? Perhaps this is better described as in words: all test-launcher retries failed.",
+      "parentUuid": "b4688c92_2e65419e",
       "range": {
         "startLine": 200,
         "startChar": 54,
