@@ -4,6 +4,7 @@
 
 import functools
 
+from google.appengine.ext import ndb
 from google.protobuf import field_mask_pb2
 
 from components import auth
@@ -15,9 +16,10 @@ from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
 from proto import step_pb2  # pylint: disable=unused-import
 
-from . import builds as v2_builds
+import model
 import service
 import swarming
+import v2
 
 
 class StatusCodeError(Exception):
@@ -94,6 +96,25 @@ def trim_build(build, field_mask):
   protoutil.trim_message(build, merged)
 
 
+def to_build_messages(builds, field_mask):
+  """Converts model.Build instances to build_pb2.Build messages."""
+  steps_requested = any(
+      p == 'steps' or p.startswith('steps.') for p in field_mask.paths)
+  builds_msgs = map(v2.build_to_v2_partial, builds)
+
+  if steps_requested:
+    annotations = ndb.get_multi(
+        [model.BuildAnnotations.key_for(b) for b in builds])
+    for b, build_ann in zip(builds_msgs, annotations):
+      if build_ann:
+        b.steps.extend(v2.parse_steps(build_ann))
+
+  for b in builds_msgs:
+    trim_build(b)
+
+  return builds_msgs
+
+
 class BuildsApi(object):
   """Implements buildbucket.v2.Builds proto service."""
 
@@ -122,8 +143,4 @@ class BuildsApi(object):
 
     if not build:
       raise NotFound()
-
-    # TODO(nodir): add support for steps
-    ret = v2_builds.build_to_v2_partial(build)
-    trim_build(ret, req.build_fields)
-    return ret
+    return to_build_messages([build], req.build_fields)[0]
