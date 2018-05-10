@@ -69,6 +69,24 @@
       "revId": "1a623bb8eca58ded3e8759fa2b23335ca51fc3c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb16e1ab_356437eb",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-10T19:55:37Z",
+      "side": 1,
+      "message": "Linted everything from this CL.",
+      "parentUuid": "c0b74314_f25c6631",
+      "revId": "1a623bb8eca58ded3e8759fa2b23335ca51fc3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

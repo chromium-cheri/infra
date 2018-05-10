@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45c1c54c_703d7c1b",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-10T19:55:37Z",
+      "side": 1,
+      "message": "Added a more permanent TODO since this isn\u0027t in the scope of the bug.",
+      "parentUuid": "0e1dc0fb_7526f998",
+      "revId": "6260ab9d736e834bbb8459edf5837f8639447002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8936272_fd7c9e8b",
         "filename": "appengine/monorail/tracker/test/templatecreate_test.py",
         "patchSetId": 13
