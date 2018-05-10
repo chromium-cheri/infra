@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa73ea70_eb7b65ff",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "That\u0027s how the ref can be pulled, right?",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a701f1b_e854e1d2",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "I\u0027m confused. You mean the user would request progress only by the \u0027source\u0027 ?",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9c408d_139fefe9",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "Stated like that it\u0027s a bit ambiguous, maybe expand a bit?",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4af72c_6065dd79",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "http://meme/4546411342856192 :P",
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8e64be_ebd73d32",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "Why not make the runID the hash of the request? MAGICAL! :)",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374ce249_bb42d50f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-10T21:10:11Z",
+      "side": 1,
+      "message": "It\u0027d been a while I hadn\u0027t seen a variable name so long. :P\n\n(Ignore this comment)",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "db237a01b2e9686815c33688fa7c36e82462f183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
