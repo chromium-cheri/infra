@@ -41,6 +41,11 @@ from search import query2ast
 from tracker import tracker_bizobj
 
 
+_APPROVER_PREFIX = 'approver'
+_STATUS_PREFIX = 'status'
+_APPROVAL_PIECES_PREFIX = [_APPROVER_PREFIX, _STATUS_PREFIX]
+
+
 def PreprocessAST(
     cnxn, query_ast, project_ids, services, harmonized_config):
   """Preprocess the query by doing lookups so that the SQL query is simpler.
@@ -445,6 +450,37 @@ def _PreprocessHotlistCond(
       int_values=list(hotlist_ids))
 
 
+def _PreprocessApprovalFieldCond(cnxn, cond, services, id_approval_fields):
+  """ Preprocess an approval custom field query
+
+  Preprocesses an approval query in the form:
+  '<approval_field_name>=approver:<user_email>,<user2_email>,status:<APPROVAL_STATUS>'
+  """
+  approval_subdata = search_helpers.ParseApprovalQueryValues(cond)
+  issue_approval_ids = set()
+  for subdata_prefix, values in approval_subdata.items():
+    if subdata_prefix == 'approver':
+      user_ids = []
+      for user_str in values:
+        try:
+          user_ids.append(int(user_str))
+        except ValueError:
+          try:
+            user_ids.append(services.user.LookupUserID(cnxn, user_str))
+          except exceptions.NoSuchUserException:
+            logging.info('could not convert approver %r to int ID', user_str)
+            return cond
+    # TODO(jojwang):monorail:3809, process approval subcustom fields.
+    else:
+      # Rebuild str_values w/out approver str_values, since those have been
+      # converted into int_values.
+      new_str_values = [subdata_prefix + ':' + values[0]]
+      new_str_values.extend([values[1:]])
+  return ast_pb2.Condition(
+      op=op, field_defs=id_approval_fields,
+      int_values=user_ids, str_values=new_str_values)
+
+
 def _PreprocessCustomCond(cnxn, cond, services):
   """Preprocess a custom_user_field=emails cond into IDs, if exact matches."""
   # TODO(jrobbins): better support for ambiguous fields.
@@ -456,8 +492,13 @@ def _PreprocessCustomCond(cnxn, cond, services):
                      if fd.field_type == tracker_pb2.FieldTypes.USER_TYPE]
   if user_field_defs:
     return _PreprocessExactUsers(cnxn, cond, services.user, user_field_defs)
-  else:
-    return cond
+
+  approval_field_defs = [fd for fd in cond.field_defs
+                         if fd.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE]
+  if approval_field_defs:
+    return _PreprocessApprovalFieldCond(cnxn, cond, services, approval_field_defs)
+
+  return cond
 
 
 _PREPROCESSORS = {

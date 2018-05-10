@@ -35,3 +35,14 @@ def GetPersonalAtRiskLabelIDs(
       at_risk_label_ids.append(label_id)
 
   return at_risk_label_ids
+
+
+def ParseApprovalQueryValues(cond):
+  approval_subdata = collections.defaultdict(list)
+  cur_subdata_prefix = 'status'
+  for val in cond.str_values:
+    if ':' in val:
+      cur_subdata_prefix, val = val.split(':', 1)
+    approval_subdata[cur_subdata_prefix.lower()].append(val)
+
+  return approval_subdata
