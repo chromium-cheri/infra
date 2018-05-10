@@ -36,12 +36,6 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 	return &tricium.ServiceConfig{
 		SwarmingServer: "chromium-swarm-dev",
 		IsolateServer:  "isolatedserver-dev",
-		Projects: []*tricium.ProjectDetails{
-			{
-				Name: project,
-				SwarmingServiceAccount: "swarming@email.com",
-			},
-		},
 		Platforms: []*tricium.Platform_Details{
 			{
 				Name:       tricium.Platform_UBUNTU,
@@ -129,6 +123,7 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 func (*mockConfigProvider) GetProjectConfig(c context.Context, project string) (*tricium.ProjectConfig, error) {
 	return &tricium.ProjectConfig{
 		Selections: []*tricium.Selection{
+			Name: project,
 			{
 				Function: fileIsolator,
 				Platform: tricium.Platform_UBUNTU,
