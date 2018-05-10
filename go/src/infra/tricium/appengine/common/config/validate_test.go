@@ -37,12 +37,6 @@ func TestValidate(t *testing.T) {
 					IsPlatformSpecific: true,
 				},
 			},
-			Projects: []*tricium.ProjectDetails{
-				{
-					Name: project,
-					SwarmingServiceAccount: "swarming@email.com",
-				},
-			},
 		}
 		functions := []*tricium.Function{
 			{
@@ -80,6 +74,7 @@ func TestValidate(t *testing.T) {
 						Platform: platform,
 					},
 				},
+				SwarmingServiceAccount: "swarming@email.com",
 			})
 			So(err, ShouldBeNil)
 		})
@@ -94,6 +89,7 @@ func TestValidate(t *testing.T) {
 						Platform: tricium.Platform_WINDOWS,
 					},
 				},
+				SwarmingServiceAccount: "swarming@email.com",
 			})
 			So(err, ShouldNotBeNil)
 		})
@@ -114,6 +110,7 @@ func TestValidate(t *testing.T) {
 						},
 					},
 				},
+				SwarmingServiceAccount: "swarming@email.com",
 			})
 			So(err, ShouldBeNil)
 		})
