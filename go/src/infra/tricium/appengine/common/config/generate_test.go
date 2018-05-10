@@ -26,12 +26,6 @@ var (
 	sc = &tricium.ServiceConfig{
 		SwarmingServer: "chromium-swarm-dev",
 		IsolateServer:  "isolatedserver-dev",
-		Projects: []*tricium.ProjectDetails{
-			{
-				Name: project,
-				SwarmingServiceAccount: "swarming@email.com",
-			},
-		},
 		Platforms: []*tricium.Platform_Details{
 			{
 				Name:       platform,
@@ -136,6 +130,7 @@ func TestGenerate(t *testing.T) {
 					Platform: platform,
 				},
 			},
+			SwarmingServiceAccount: "swarming@email.com",
 		}
 		Convey("Correct selection generates workflow", func() {
 			wf, err := Generate(sc, pc, []string{})
