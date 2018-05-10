@@ -361,7 +361,8 @@ def _PreprocessExactUsers(cnxn, cond, user_service, id_fields):
         logging.info('could not convert user %r to int ID', val)
         return cond  # preprocessing failed, stick with the original cond.
 
-  return ast_pb2.Condition(op=op, field_defs=id_fields, int_values=user_ids)
+  return ast_pb2.MakeCond(
+      op, id_fields, [], user_ids, key_suffix=cond.key_suffix)
 
 
 def _PreprocessOwnerCond(
