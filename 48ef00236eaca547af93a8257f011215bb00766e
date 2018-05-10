@@ -22,6 +22,30 @@
       "revId": "48ef00236eaca547af93a8257f011215bb00766e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2672a3ac_e3856070",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-10T22:06:04Z",
+      "side": 1,
+      "message": "derp\n\nroll-dep doesn\u0027t seem to understand this format :(",
+      "parentUuid": "40c33047_6e110008",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "48ef00236eaca547af93a8257f011215bb00766e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
