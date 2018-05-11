@@ -22,6 +22,23 @@
       "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee822e6b_bb1e9a99",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T05:06:10Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is a good idea... if upper is 400, the lower is 200? \n\nIf build 0 might not exist, how about change to another number, say 5 (random pick)?",
+      "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
