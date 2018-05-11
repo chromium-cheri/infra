@@ -116,7 +116,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
                                       buildbot.CreateBuildUrl('m', 'b', '1'),
                                       sample_failed_step)
     mock_gerrit.assert_called_once_with(
-        reason, self.review_change_id, '20001', bug_id=None, footer=None)
+        reason, self.review_change_id, '20001', bug_id=None)
 
     culprit_link = (
         'https://findit-for-me.appspot.com/waterfall/culprit?key=%s' %
@@ -209,17 +209,13 @@ class GerritTest(wf_testcase.WaterfallTestCase):
       culprit for flakes in the build cycles as shown on:
       https://findit-for-me.appspot.com/waterfall/flake/flake-culprit?key=%s\n
       Sample Failed Build: %s\n
-      Sample Failed Step: %s\n
-      Sample Failed test: %s""") % (commit_position or revision,
-                                    culprit.key.urlsafe(),
-                                    buildbot.CreateBuildUrl('m', 'b', '1'),
-                                    sample_failed_step, test_name)
+      Sample Flaky Step: %s\n
+      Sample Flaky Test: %s""") % (commit_position or revision,
+                                   culprit.key.urlsafe(),
+                                   buildbot.CreateBuildUrl('m', 'b', '1'),
+                                   sample_failed_step, test_name)
     mock_gerrit.assert_called_once_with(
-        reason,
-        self.review_change_id,
-        '20001',
-        bug_id=1,
-        footer='Flaky step name: s\nFlaky test name: t')
+        reason, self.review_change_id, '20001', bug_id=1)
 
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
