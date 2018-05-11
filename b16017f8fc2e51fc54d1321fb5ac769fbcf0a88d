@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d1c29a_d61b9b30",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-11T22:02:08Z",
+      "side": 1,
+      "message": "Chatted with Jeff offline and we concluded that Flake Analysis takes None if no bug is attached.\n\nJeff, please confirm.",
+      "revId": "b16017f8fc2e51fc54d1321fb5ac769fbcf0a88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
