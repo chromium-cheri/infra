@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15d1445c_23b9fb29",
+        "filename": "appengine/monorail/elements/test/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-11T18:42:32Z",
+      "side": 1,
+      "message": "Nit: double quotes are used around most HTML attributes",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "4440bba0fca60a4e9ce66b19efc15a2a620691cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
