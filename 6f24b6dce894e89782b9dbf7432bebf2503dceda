@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "da030ed8_093ab61b",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T21:41:11Z",
+      "side": 1,
+      "message": "Maybe it is just me, but I found \"best\" confusing. Do you mean the earliest known passing revision of all the failures?",
+      "parentUuid": "d946cf12_24ef98e9",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ea64f75_0a7f5ccf",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 3
