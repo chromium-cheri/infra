@@ -70,6 +70,30 @@
       "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8b3e49_5380be8c",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-11T19:08:59Z",
+      "side": 1,
+      "message": "\u003e That is a surprising order\ncurious, why? (i agree that\u0027s annoying busy work)\n\n\u003e also: is this process documented somewhere?\nI think README.md in this dir is the likeliest place, but it\u0027s very very long. I learned this from agable@ ~3 years ago...",
+      "parentUuid": "bbc9562d_5c132c4a",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
