@@ -16,6 +16,24 @@
       "revId": "49d5c38f003a3fbfaf292a4b2ed046a70e29571b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2611a1_51bbde74",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-11T21:39:02Z",
+      "side": 1,
+      "message": "I\u0027m not really sure why we have triciumtest.Testing; it\u0027s an empty struct and everywhere where it occurs we have:\n\n  tt :\u003d \u0026triciumtest.Testing{}\n  ctx :\u003d tt.Context()\n\n... maybe we could just have a triciumtest.Context() and no triciumtest.Tricium? Maybe we keep it as a struct in case we want to add something to it later?\n\nIn any case, I\u0027ll keep it as a pointer for this CL, for consistency with everywhere else in tricium right now... but do you think I could simplify all of the uses of triciumtest.Testing?",
+      "parentUuid": "dce8ce29_8ea06475",
+      "revId": "49d5c38f003a3fbfaf292a4b2ed046a70e29571b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
