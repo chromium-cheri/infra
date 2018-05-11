@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "955dca4f_87ad3939",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T05:05:03Z",
+      "side": 1,
+      "message": "What if this is still 0? And how 1 won\u0027t work?",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
