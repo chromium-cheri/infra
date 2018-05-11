@@ -135,9 +135,8 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
           culprit_data_point.GetSwarmingTaskId(), analysis.test_name)
 
       # Data needed for reverts.
-      build_id = build_util.CreateBuildId(analysis.master_name,
-                                          analysis.builder_name,
-                                          culprit_data_point.build_number)
+      build_id = build_util.CreateBuildId(
+          analysis.master_name, analysis.builder_name, analysis.build_number)
 
       # Log a Monorail bug and notify the culprit review about findings.
       with pipeline.InOrder():

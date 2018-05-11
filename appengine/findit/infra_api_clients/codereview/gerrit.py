@@ -102,14 +102,12 @@ class Gerrit(codereview.CodeReview):
     revert_cl_description += 'This reverts commit %s.\n\n' % (
         original_cl_commit_revision)
     revert_cl_description += 'Reason for revert:\n%s\n\n' % revert_reason
+    revert_cl_description += self._GetBugLine(
+        original_cl_description, bug_id=bug_id) + '\n'
     revert_cl_description += 'Original change\'s description:\n%s\n\n' % (
         self._GetRevisedCLDescription(original_cl_description))
     revert_cl_description += self._GetCQFlagsOrExplanation(
         original_cl_commit_timestamp)
-
-    # Add the bug id from the culprit change, and append a custom bug id if
-    # it is provided.
-    revert_cl_description += self._GetBugLine(original_cl_description, bug_id=bug_id)
 
     revert_cl_description += self._GetCQTryBotLine(original_cl_description)
     # Strips the break lines at the end of description to make sure no empty
@@ -148,20 +146,11 @@ class Gerrit(codereview.CodeReview):
     result = self._SetReview(change_id, message, should_email)
     return result is not None  # A successful post will return an empty dict.
 
-  def CreateRevert(self,
-                   reason,
-                   change_id,
-                   patchset_id=None,
-                   footer=None,
-                   bug_id=None):
+  def CreateRevert(self, reason, change_id, patchset_id=None, bug_id=None):
     parts = ['changes', change_id, 'revert']
     revert_cl_description = self._GenerateRevertCLDescription(
         change_id, reason, bug_id=bug_id)
     body = {'message': revert_cl_description}
-
-    # If a footer is provided, then append it.
-    if footer is not None:
-      body['message'] += '\n{}'.format(footer)
     reverting_change = self._Post(parts, body=body)
     try:
       return reverting_change['change_id']
