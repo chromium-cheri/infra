@@ -94,6 +94,30 @@
       "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379d472d_7e4077a1",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-05-11T19:12:36Z",
+      "side": 1,
+      "message": "\u003e \u003e That is a surprising order\n\u003e curious, why? (i agree that\u0027s annoying busy work)\n\nNot sure; I guess my intuition was that we\u0027d land the hash update and would want to upload the package prior to rolling it into infra_internal/DEPS.\n\n\u003e \n\u003e \u003e also: is this process documented somewhere?\n\u003e I think README.md in this dir is the likeliest place, but it\u0027s very very long. I learned this from agable@ ~3 years ago...\n\nI looked through there and didn\u0027t really see anything about modifying packages, but it\u0027s certainly possible that I missed it.",
+      "parentUuid": "aa8b3e49_5380be8c",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
