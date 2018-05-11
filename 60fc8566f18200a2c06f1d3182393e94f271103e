@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24ebb221_b898c8bb",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-11T18:34:16Z",
+      "side": 1,
+      "message": "it\u0027s more involved: you need to first land a CL that bumps version inside `packages/infra_libs` path in this repo. \nThen wait for gsubtreed to push this commit to `infra/infra/packages/infra_libs` repo.\nThen you come back to this CL with new hash and new version. Also, don\u0027t forget to actually upload new package -- as you can see right now CQ dry run shows that package doesn\u0027t exist.",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
