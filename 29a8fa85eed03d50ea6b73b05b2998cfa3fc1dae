@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63b33da1_231d4902",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T19:22:58Z",
+      "side": 1,
+      "message": "I would still go with \"Failed Step\".",
+      "range": {
+        "startLine": 14,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "29a8fa85eed03d50ea6b73b05b2998cfa3fc1dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ddb89ba_2e25703c",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T19:22:58Z",
+      "side": 1,
+      "message": "Use original_master_name, original_builder_name, and original_build_number",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "29a8fa85eed03d50ea6b73b05b2998cfa3fc1dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab263a38_7e9f4c69",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T19:22:58Z",
+      "side": 1,
+      "message": "still keep \"Failed\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "29a8fa85eed03d50ea6b73b05b2998cfa3fc1dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04603a7e_2e05c89e",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-11T19:22:58Z",
+      "side": 1,
+      "message": "use original_test_name and original_step_name",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "29a8fa85eed03d50ea6b73b05b2998cfa3fc1dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
