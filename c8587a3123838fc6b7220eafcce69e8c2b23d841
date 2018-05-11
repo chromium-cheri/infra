@@ -45,6 +45,29 @@
       "revId": "c8587a3123838fc6b7220eafcce69e8c2b23d841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5158e8_8995fb59",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-11T20:25:20Z",
+      "side": 1,
+      "message": "This is good because it lets audit app know the revert is due to flake.",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "c8587a3123838fc6b7220eafcce69e8c2b23d841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
