@@ -574,6 +574,22 @@ def _ProcessHotlistCond(cond, alias, _user_alias, snapshot_mode):
   return left_joins, where, []
 
 
+def _ProcessPhaseCond(cond, alias, phase_alias):
+  """Convert gate:<phase_name> to SQL."""
+
+  cond_str, cond_args = _Compare(
+      phase_alias, cond.op, tracker_pb2.FieldTypes.STR_TYPE, 'name', cond.str_values)
+  left_joins = [(
+      '(Issue2ApprovalValue AS {alias} JOIN IssuePhaseDef AS {phase_alias} '
+      'ON {alias}.phase_id = {phase_alias}.id AND {name_cond} '
+      'ON Issue.id = {alias}.issue_id'.format(
+          alias=alias, phase_alias=phase_alias, name_cond=cond_str),
+      cond_args)]
+  where = [_CompareAlreadyJoined(phase_alias, cond.op, 'name')]
+
+  return left_joins, where, []
+
+
 _PROCESSORS = {
     'owner': _ProcessOwnerCond,
     'owner_id': _ProcessOwnerIDCond,
@@ -612,6 +628,7 @@ def _ProcessCond(cond_num, cond, snapshot_mode):
   """
   alias = 'Cond%d' % cond_num
   user_alias = 'User%d' % cond_num
+  phase_alias = 'Phase%d' % cond_num
   # Note: a condition like [x=y] has field_name "x", there may be multiple
   # field definitions that match "x", but they will all have field_name "x".
   field_def = cond.field_defs[0]
@@ -631,6 +648,9 @@ def _ProcessCond(cond_num, cond, snapshot_mode):
   elif field_def.field_name in _PROCESSORS:
     proc = _PROCESSORS[field_def.field_name]
     return proc(cond, alias, user_alias, snapshot_mode)
+
+  elif field_def.field_name == 'gate':
+    return _ProcessPhaseCond(cond, alias, phase_alias)
 
   elif field_def.field_id:  # it is a search on a custom field
     return _ProcessCustomFieldCond(cond, alias, user_alias, snapshot_mode)
