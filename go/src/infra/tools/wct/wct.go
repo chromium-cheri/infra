@@ -4,6 +4,7 @@
 // To run wct tests using this app (from ../):
 // xvfb-run go run wct/wct.go -chromedriver=/usr/local/google/home/$USER/Downloads/chromedriver -base=frontend
 
+//go:generate go run gen.go
 package main
 
 import (
@@ -80,7 +81,7 @@ func main() {
 	var err error
 
 	http.HandleFunc("/wct-monkeypatch.js", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "./monkeypatch.js")
+		w.Write([]byte(monkeypatchJS))
 	})
 
 	http.HandleFunc("/result", func(w http.ResponseWriter, r *http.Request) {
@@ -168,6 +169,17 @@ func main() {
 	if err != nil {
 		logging.Errorf(ctx, "error running chromedp tasks: %v", err)
 		os.Exit(1)
+	}
+
+	if *persist {
+		select {
+		case errors := <-doneCh:
+			if errors {
+				logging.Errorf(ctx, "FAILED\n")
+			} else {
+				logging.Infof(ctx, "PASSED\n")
+			}
+		}
 	}
 
 	select {
