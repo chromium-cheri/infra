@@ -170,6 +170,17 @@ func main() {
 		os.Exit(1)
 	}
 
+	if *persist {
+		select {
+		case errors := <-doneCh:
+			if errors {
+				logging.Errorf(ctx, "FAILED\n")
+			} else {
+				logging.Infof(ctx, "PASSED\n")
+			}
+		}
+	}
+
 	select {
 	case errors := <-doneCh:
 		err = c.Shutdown(ctxt)
