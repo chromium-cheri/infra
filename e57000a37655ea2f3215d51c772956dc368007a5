@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a42b8008_18a18694",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-11T22:20:49Z",
+      "side": 1,
+      "message": "Is there a missing closing paren here?",
+      "revId": "e57000a37655ea2f3215d51c772956dc368007a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f85fa0f_7d7f57ac",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-11T22:20:49Z",
+      "side": 1,
+      "message": "You should add \u0027gate\u0027 to the list of reserved prefixes in tracker_constants.py.\n\nAlso, could this be made part of _PROCESSORS?  Maybe generalize the concept of user_alias to just be an additional alias for any purpose, that way _ProcessPhaseCond could have the same parameters as the other processors.",
+      "revId": "e57000a37655ea2f3215d51c772956dc368007a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
