@@ -34,6 +34,24 @@
       "revId": "49d5c38f003a3fbfaf292a4b2ed046a70e29571b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb9ab638_38d1a419",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-11T23:57:15Z",
+      "side": 1,
+      "message": "Let\u0027s postpone this kind of refactoring for now.",
+      "parentUuid": "0a2611a1_51bbde74",
+      "revId": "49d5c38f003a3fbfaf292a4b2ed046a70e29571b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
