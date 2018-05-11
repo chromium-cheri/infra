@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bdab449f_b4158226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "I\u0027ll handle this in a separate CL",
+      "parentUuid": "02b0a5f2_c21c28c4",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 84
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fda8b2f1_1c250f36",
         "filename": "appengine/findit/services/build_failure_analysis.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d7938526_1e9159b6",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda8b2f1_1c250f36",
+      "range": {
+        "startLine": 329,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 19
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3071b66a_625152dc",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-10T22:27:35Z",
       "side": 1,
       "message": "What is the best good revision? Isn\u0027t there is only one for a specific failure (either test or compile)?",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d946cf12_24ef98e9",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "see the docstring below. If that doesn\u0027t explain well, let me know.",
+      "parentUuid": "3071b66a_625152dc",
       "range": {
         "startLine": 275,
         "startChar": 14,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1b095cb1_1202a64f",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea64f75_0a7f5ccf",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94887b56_b2b8f490",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 3
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "22c319e4_a62c4899",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94887b56_b2b8f490",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "277233d9_1a1153e0",
         "filename": "appengine/findit/services/test/build_failure_analysis_test.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b3126a_09d0ecff",
+        "filename": "appengine/findit/services/test/build_failure_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T21:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277233d9_1a1153e0",
+      "range": {
+        "startLine": 36,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 63
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
