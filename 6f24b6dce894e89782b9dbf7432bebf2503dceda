@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "357ac019_405170b1",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-11T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da030ed8_093ab61b",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "6f24b6dce894e89782b9dbf7432bebf2503dceda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ea64f75_0a7f5ccf",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 3
