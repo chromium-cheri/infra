@@ -22,6 +22,30 @@
       "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22286f6c_36172c73",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-05-11T18:38:58Z",
+      "side": 1,
+      "message": "That is a surprising order, but ok.",
+      "parentUuid": "24ebb221_b898c8bb",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "60fc8566f18200a2c06f1d3182393e94f271103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
