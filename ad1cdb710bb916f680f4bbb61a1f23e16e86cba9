@@ -81,6 +81,30 @@
       "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d573733a_468c3aae",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:09:22Z",
+      "side": 1,
+      "message": "After Roberto\u0027s isolate index is done, this is not a problem anymore. So I\u0027m fine with this as a temporary workaround. But please add a comment to make it clear that is is a workaround instead of a solution.",
+      "parentUuid": "2848ae30_4565ea85",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
