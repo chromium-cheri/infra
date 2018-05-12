@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ba613f4_e37c531f",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Are we gonna to receive PubSub for CQ builds as well?\nIf so, we need to add more fields to deal with patchset being tested in the CQ job.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07e7d90_fb034673",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "What\u0027s the case of this? Mind an real example?",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9ec0d0_071f4fed",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "gitiles_host? Same for below.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1397f368_98887f3b",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "No index is needed, right?",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b21bd829_51ad0a07",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Add the build id for buildbucket builds.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74dc1a6a_143ea1c0",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "have we sorted it out? Whether isolate target or compile target?",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb2b2e8_78d47565",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "make it a classmethod so that we could do:\n\ndef func(cls, parameter):\n  return ndb.Key(cls, parameter)\n\nSame for all below.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a423a628_65554a2e",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "FinditBeforeCommitPosition? Same for below.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5f8439_ee73e2dd",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Gets",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d88e28_799416f9",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "This need composite index. Same for others below.",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe203fd_1a38401d",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Not quite sure whether we need to include these three in the index or not. For a unique builder, hopefully the gitiles host/project/ref won\u0027t change.\n\nYou may talk to nodir@ on this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24944929_c567c79d",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Should include or exclude? Make it more clear in the docstring of this function.",
+      "range": {
+        "startLine": 96,
+        "startChar": 39,
+        "endLine": 96,
+        "endChar": 40
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cb5308_dd2b5ef6",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-12T06:24:58Z",
+      "side": 1,
+      "message": "Make it clear in the docstring.",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
