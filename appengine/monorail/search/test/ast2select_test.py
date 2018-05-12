@@ -1017,6 +1017,44 @@ class AST2SelectTest(unittest.TestCase):
     self.assertTrue(sql._IsValidWhereCond(where[0][0]))
     self.assertEqual([], unsupported)
 
+  def testProcessApprovalFieldCond_Status(self):
+    approval_fd = tracker_pb2.FieldDef(
+        field_id=1, field_name='UXReview',
+        field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE)
+    cond = ast_pb2.MakeCond(
+        ast_pb2.QueryOp.EQ, [approval_fd], ['Approved'], [],
+        key_suffix=query2ast.STATUS_SUFFIX)
+    left_joins, where, _unsupported = ast2select._ProcessApprovalFieldCond(
+        cond, 'Cond1', 'Spare1', False)
+    self.assertEqual(
+        [('Issue2ApprovalValue AS Cond1 ON Issue.id = Cond1.issue_id AND '
+          'Cond1.approval_id = %s AND LOWER(Cond1.status) = %s',
+          [1, 'approved'])],
+        left_joins)
+    self.assertEqual(
+        [('Cond1.approval_id IS NOT NULL', [])],
+        where)
+    self.assertTrue(sql._IsValidWhereCond(where[0][0]))
+
+  def testProcessApprovalFieldCond_SetOn(self):
+    pass
+
+  def testProcessApprovalFieldCond_SetBy(self):
+    pass
+
+  def testProcessApprovalFieldCond_SetByID(self):
+    pass
+
+  def testProcessApprovalFieldCond_Approver(self):
+    pass
+
+  def testProcessApprovalFieldCond_ApproverID(self):
+    pass
+
+  def testProcessApprovalFieldCond_IsDefined(self):
+    pass
+
+
   def testProcessCustomFieldCond_IntType(self):
     fd = tracker_pb2.FieldDef(
       field_id=1, project_id=789, field_name='EstDays',
