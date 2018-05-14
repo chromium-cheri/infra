@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "61a7e160_3a6da155",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-14T19:23:18Z",
+      "side": 1,
+      "message": "does pylint not complain that these are lowercase? If so how about prefix them with the description then e.g. at the end?\n\n# Gitiles project, e.g. \u0027chromium/src\u0027 ...",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1397f368_98887f3b",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -294,6 +317,29 @@
         "startChar": 10,
         "endLine": 120,
         "endChar": 19
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8391b212_e5b84c5d",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-14T19:23:18Z",
+      "side": 1,
+      "message": "it seems \"legacy\" vs not is the use of luci and bucket, correct? How about naming these functions accoringly, FindAtOrAfterWithLuci or something along those lines? (probably can come up with something even better). Legacy seems a bit too vague",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 25
       },
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
