@@ -564,6 +564,20 @@ def _ProcessCustomFieldCond(cond, alias, user_alias, snapshot_mode):
       join_str += ' AND ' + cond_str
       join_args.extend(cond_args)
 
+  if cond.phase_name:
+    phase_cond_str, phase_cond_args = _Compare(
+        phase_alias, ast_pb2.QueryOp.EQ, tracker_pb2.FieldTypes.STR_TYPE,
+        'name', [cond.phase_name])
+    left_joins.append((
+        'IssuePhaseDef AS {phase_alias} ON {phase_cond}'.format(
+            phase_alias=phase_alias, phase_cond=phase_cond_str),
+        phase_cond_args))
+    cond_str = '{alias}.phase_id = {phase_alias}.id'.format(
+        alias=alias, phase_aliase=phase_alias)
+    cond_args = []
+    join_str += ' AND ' + cond_str
+    join_args.extend(cond_args)
+
   left_joins.append((join_str, join_args))
   where = [_CompareAlreadyJoined(alias, cond.op, 'field_id')]
   return left_joins, where, []
