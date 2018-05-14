@@ -42,14 +42,6 @@ class ProjectCreate(servlet.Servlet):
 
   _CAPTCHA_ACTION_TYPES = [actionlimit.PROJECT_CREATION]
 
-  def AssertBasePermission(self, mr):
-    """Assert that the user has the permissions needed to view this page."""
-    super(ProjectCreate, self).AssertBasePermission(mr)
-
-    if not permissions.CanCreateProject(mr.perms):
-      raise permissions.PermissionException(
-          'User is not allowed to create a project')
-
   def GatherPageData(self, _mr):
     """Build up a dictionary of data values to use when rendering the page."""
     available_access_levels = project_helpers.BuildProjectAccessOptions(None)
