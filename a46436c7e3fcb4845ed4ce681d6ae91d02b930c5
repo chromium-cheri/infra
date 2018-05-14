@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d107ce44_355c8da7",
+        "filename": "infra/tools/luci_check/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-14T21:31:15Z",
+      "side": 1,
+      "message": "nit: dest\u003d\u0027masters\u0027 for readability below",
+      "revId": "a46436c7e3fcb4845ed4ce681d6ae91d02b930c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b01e17d_0442cd3c",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-14T21:31:15Z",
+      "side": 1,
+      "message": "this isn\u0027t a valid luci-milo.cfg, do you intend to copy-paste manually from this buffer to actual luci-milo.cfg file?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "a46436c7e3fcb4845ed4ce681d6ae91d02b930c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fef3015_62813c8f",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-14T21:31:15Z",
+      "side": 1,
+      "message": "variAnt",
+      "range": {
+        "startLine": 119,
+        "startChar": 28,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "a46436c7e3fcb4845ed4ce681d6ae91d02b930c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
