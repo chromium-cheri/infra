@@ -105,6 +105,30 @@
       "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f1a466_ac4595b4",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-14T16:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d573733a_468c3aae",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "ad1cdb710bb916f680f4bbb61a1f23e16e86cba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
