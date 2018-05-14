@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63642866_1b9db1cc",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-14T16:49:13Z",
+      "side": 1,
+      "message": "nit: mind adding a docstring, and a comment why len(flake.occurrences) might not be equal to num_reported_flaky_runs?",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 15
+      },
+      "revId": "1f4415dac6bb27857d8c6c48604ced0492dd5a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0d0f00_9a328449",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-14T16:49:13Z",
+      "side": 1,
+      "message": "nit: this value is being used multiple times. how about storing it in a variable?",
+      "range": {
+        "startLine": 492,
+        "startChar": 7,
+        "endLine": 492,
+        "endChar": 33
+      },
+      "revId": "1f4415dac6bb27857d8c6c48604ced0492dd5a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
