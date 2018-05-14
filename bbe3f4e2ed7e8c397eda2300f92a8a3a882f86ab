@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "780e1ab9_7a811445",
+        "filename": "go/src/infra/tools/wct/wct.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-14T16:54:27Z",
+      "side": 1,
+      "message": "How does this change make it so that the server keeps running after tests are finished? It might be helpful to add a small explanation in the CL description.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "bbe3f4e2ed7e8c397eda2300f92a8a3a882f86ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
