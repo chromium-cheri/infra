@@ -12,5 +12,5 @@ from . import api
 from . import builds
 from . import errors
 from .builds import build_to_v2_partial
-from .steps import AnnotationConverter
+from .steps import parse_steps
 import model

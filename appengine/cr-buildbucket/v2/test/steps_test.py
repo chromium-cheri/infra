@@ -47,3 +47,24 @@ class StepsTest(testing.AppengineTestCase):
     # assertEqual has better support for dicts.
     self.assertEqual(
         test_util.msg_to_dict(expected), test_util.msg_to_dict(actual))
+
+
+class ParseLogDogURLTest(testing.AppengineTestCase):
+
+  def test_success(self):
+    url = ('logdog://luci-logdog-dev.appspot.com/'
+           'infra/'
+           'buildbucket/cr-buildbucket-dev.appspot.com/8952867341410234048/+/'
+           'annotations')
+    expected = (
+        'luci-logdog-dev.appspot.com',
+        'infra',
+        'buildbucket/cr-buildbucket-dev.appspot.com/8952867341410234048',
+        'annotations',
+    )
+    actual = steps.parse_logdog_url(url)
+    self.assertEqual(actual, expected)
+
+  def test_failure(self):
+    with self.assertRaises(ValueError):
+      steps.parse_logdog_url('logdog://trash')
