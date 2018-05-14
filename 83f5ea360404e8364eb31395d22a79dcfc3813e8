@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac229d06_6bd509ba",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-14T17:06:17Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/infra/appengine/findit/findit_api.py?q\u003dbug_id\n\nWe need to adapt Findit to accept report without a Monorail issue.",
+      "range": {
+        "startLine": 502,
+        "startChar": 6,
+        "endLine": 502,
+        "endChar": 25
+      },
+      "revId": "83f5ea360404e8364eb31395d22a79dcfc3813e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd863c52_6131f234",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-14T17:06:17Z",
+      "side": 1,
+      "message": "nit: not flake",
+      "range": {
+        "startLine": 513,
+        "startChar": 7,
+        "endLine": 513,
+        "endChar": 20
+      },
+      "revId": "83f5ea360404e8364eb31395d22a79dcfc3813e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79e0c48_07563fba",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-14T17:06:17Z",
+      "side": 1,
+      "message": "Need updating as well.",
+      "range": {
+        "startLine": 514,
+        "startChar": 23,
+        "endLine": 514,
+        "endChar": 69
+      },
+      "revId": "83f5ea360404e8364eb31395d22a79dcfc3813e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
