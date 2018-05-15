@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecd8c0ed_1d1e5e8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001606
+      },
+      "writtenOn": "2018-05-15T10:17:13Z",
+      "side": 1,
+      "message": "I would use https://team.git.corp.google.com/clank-frontend/UiCatalogue/, because that can be opened in a web browser.",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "70db71af75b9e3fe0ea3b5637002ac4e84c19d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
