@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97d512a9_351382ed",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-15T00:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632484e3_01455a97",
+      "range": {
+        "startLine": 560,
+        "startChar": 34,
+        "endLine": 560,
+        "endChar": 56
+      },
+      "revId": "a36837763738cfd7c15ce95457547f2156e43fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57cc8453_6e1d6320",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a36837763738cfd7c15ce95457547f2156e43fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355a4cee_08f06483",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-15T00:31:51Z",
+      "side": 1,
+      "message": "Done. Old bug fixed.",
+      "parentUuid": "57cc8453_6e1d6320",
+      "range": {
+        "startLine": 565,
+        "startChar": 29,
+        "endLine": 565,
+        "endChar": 36
+      },
+      "revId": "a36837763738cfd7c15ce95457547f2156e43fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
