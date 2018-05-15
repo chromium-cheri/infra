@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5704aac_ea97a8d5",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-15T00:39:11Z",
+      "side": 1,
+      "message": "regression_range_confidence is an int, default to 0?",
+      "range": {
+        "startLine": 565,
+        "startChar": 12,
+        "endLine": 565,
+        "endChar": 45
+      },
+      "revId": "eabaa2221401456b546a895fd62ea86585e392c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
