@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b20edf_92105e20",
+        "filename": "appengine/monorail/framework/xsrf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-15T15:32:34Z",
+      "side": 1,
+      "message": "That\u0027s not rounding, it\u0027s just dividing.  That approach could work if it was used consistently, but since we already have users who have browser tabs open with XSRF tokens in the pages using the old timestamps, let\u0027s do real rounding.\nrounded \u003d now - (now % (10 * framework_constants.SECS_PER_MINUTE))\nreturn rounded",
+      "revId": "b7982aa20a210a159a12e40a5b7bbea26e204b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
