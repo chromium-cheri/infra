@@ -1,4 +1,4 @@
-# Copyright 2016 The Chromium Authors. All rights reserved.
+# Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
@@ -58,7 +58,7 @@ def GenerateToken(user_id, servlet_path, token_time=None):
   if not user_id:
     return ''  # Don't give tokens out to anonymous visitors.
 
-  token_time = token_time or int(time.time())
+  token_time = token_time or GetRoundedTime()
   digester = hmac.new(secrets_svc.GetXSRFKey())
   digester.update(str(user_id))
   digester.update(DELIMITER)
@@ -93,7 +93,7 @@ def ValidateToken(
     token_time = long(decoded.split(DELIMITER)[-1])
   except (TypeError, ValueError):
     raise TokenIncorrect('could not decode token')
-  now = now or int(time.time())
+  now = now or GetRoundedTime()
 
   # The given token should match the generated one with the same time.
   expected_token = GenerateToken(user_id, servlet_path, token_time=token_time)
@@ -117,8 +117,16 @@ def ValidateToken(
 
 def TokenExpiresSec(now=None):
   """Return timestamp when current tokens will expire, minus a safety margin."""
-  now = now or int(time.time())
+  now = now or GetRoundedTime()
   return now + TOKEN_TIMEOUT_SEC - TOKEN_TIMEOUT_MARGIN_SEC
+
+
+def GetRoundedTime():
+  now = int(time.time())
+  # Round down time by 10 minutes to allow the same XSRF token to be used in
+  # multiple requests by the same user. Quickly changing XSRF tokens defeat
+  # URL-based caching. More context in crbug.com/monorail/3814.
+  return now / (10 * framework_constants.SECS_PER_MINUTE)
 
 
 class Error(Exception):
