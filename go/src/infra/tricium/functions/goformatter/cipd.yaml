@@ -1,0 +1,4 @@
+package: infra/tricium/function/goformatter
+install_mode: symlink
+data:
+- file: goformatter
