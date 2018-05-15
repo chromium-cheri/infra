@@ -1,0 +1,54 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is govered by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
+
+# Makefile to simplify some common AppEngine actions.
+# Use 'make help' for a list of commands.
+
+STAGEID= chrome-ui-catalog-staging
+PRODID= chrome-ui-catalog
+
+GAE_PY?= python gae.py
+
+default: help
+
+help:
+	@echo "Available commands:"
+	@sed -n '/^[a-zA-Z0-9_.]*:/s/:.*//p' <Makefile
+
+test:
+	../../test.py test appengine/ui_catalogue
+
+test_polymer: deps
+	polymer test polymer_test
+
+test_no_coverage:
+	../../test.py test appengine/ui_catalogue --no-coverage
+
+coverage:
+	@echo "Running tests + HTML coverage report in ~/ui_catalogue_coverage:"
+	../../test.py test appengine/ui_catalogue --html-report ~/ui_catalogue_coverage
+
+build_polymer: deps
+	polymer build
+
+deps:
+	bower install
+
+deploy_staging: build_polymer
+	@echo "---[Staging $(STAGEID)]---"
+	$(GAE_PY) upload -A $(STAGEID)
+
+# This is our production server that users actually use.
+deploy_prod: build_polymer
+	@echo "---[Deploying prod instance $(PRODID)]---"
+	$(GAE_PY) upload -A $(PRODID)
+
+# Create a packaged executable for local use containing all python dependencies
+redistributable_local_server: pyinstall
+	cd pyinstall && pyinstaller -F -p ../pylib --add-data '../build/es5-bundled/:build/es5-bundled'\
+	 ../pylib/local_server.py
+
+pyinstall:
+	mkdir pyinstall
