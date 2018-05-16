@@ -1218,7 +1218,7 @@ class AST2SelectTest(unittest.TestCase):
     val = int(time.mktime(datetime.datetime(2016, 10, 5).timetuple()))
     cond = ast_pb2.MakeCond(ast_pb2.QueryOp.EQ, [fd], [], [val])
     left_joins, where, unsupported = ast2select._ProcessCustomFieldCond(
-        cond, 'Cond1', 'User1', snapshot_mode=False)
+        cond, 'Cond1', 'User1', 'Phase1', snapshot_mode=False)
     self.assertEqual(
         [('Issue2FieldValue AS Cond1 ON Issue.id = Cond1.issue_id AND '
           'Issue.shard = Cond1.issue_shard AND '
@@ -1231,6 +1231,14 @@ class AST2SelectTest(unittest.TestCase):
         where)
     self.assertTrue(sql._IsValidWhereCond(where[0][0]))
     self.assertEqual([], unsupported)
+
+  def testProcessCustomFieldCond_PhaseName(self):
+    fd = tracker_pb2.FieldDef(
+      field_id=1, project_id=789, field_name='Milestone',
+      field_type=tracker_pb2.FieldTypes.INT_TYPE)
+    cond = ast_pb2.MakeCond(ast_pb2.QueryOp.EQ, [fd], [], [72], phase_name='Canary')
+    left_joins, where, unsupported = ast2select._ProcessCustomFieldCond(
+        cond, 'Cond1', 'User1', 'Phase1', snapshot_mode=False)
 
   def testProcessAttachmentCond_HasAttachment(self):
     fd = BUILTIN_ISSUE_FIELDS['attachment']
