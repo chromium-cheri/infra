@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad16c60_6e0c0ee4",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-16T23:30:35Z",
+      "side": 1,
+      "message": "nit: explain why we fallback to .DEPS.git like the original comment.",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c21d751_9457a384",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-16T23:30:35Z",
+      "side": 1,
+      "message": "The original logic is not an elif. It was:\n\ncontent \u003d ...\nif content is None:\n  ...\nif content is still None:\n  try again",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0341177e_4b3dad0f",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-16T23:30:35Z",
+      "side": 1,
+      "message": "remove.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
