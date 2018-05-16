@@ -88,12 +88,14 @@
           No test result data available.
         </template>
         <template is="dom-if" if="[[_haveTests(extension.reason.tests)]]">
-          <div class="header">
+         <div class="header">
             [[_testText(extension.reason.tests)]]:
           </div>
           <div id="reasons" class="build-failures">
             <ul>
               <template is="dom-repeat" items="[[extension.reason.tests]]" as="test" sort="_sortTests">
+                <li>fuckina</li>
+                <li><p>Artifacts: [[test.artifacts]] [[_haveArtifacts(test)]]</p></li>
                 <li id="test_results">
                   <a target="_blank" href$="[[_linkForTest(extension.reason, test.test_name)]]">
                     [[test.test_name]]
@@ -104,6 +106,13 @@
                     , <a href$="[[_linkToEditForTest(extension.builders, test.test_name)]]">edit test expectations</a>
                   </template>
                   )
+                  <template is="dom-if" if="[[_haveArtifacts(test)]]">
+                    Test artifacts:
+                    <ul class="artifacts">
+                    <template is="dom-repeat" items="[[test.artifacts]]" as="artifact">
+                      <li><a href="[[artifact.location]]">[[artifact.name]]</a>
+                    </template>
+                  </template>
                   <template is="dom-if" if="[[_hasResultHistory(extension.reason)]]">
                     <template is="dom-repeat" items="[[extension.reason.alert_test_results]]" as="testResults">
                       <template is="dom-repeat" items="[[testResults.master_results]]" as="masterResults">
