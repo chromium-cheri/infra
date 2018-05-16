@@ -93,6 +93,30 @@
       "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1909c8b4_4f605679",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-16T22:16:29Z",
+      "side": 1,
+      "message": "Hm, if that\u0027s the purpose, then it should be done from finally clause:\n\ntry:\n  yield f\nfinally:\n  f.close()\n\n(but StringIO buffers are freed during gc, so I\u0027d not worry about closing it at all)",
+      "parentUuid": "b12b3a86_5c75c776",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
