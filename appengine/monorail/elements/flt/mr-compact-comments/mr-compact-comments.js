@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * `<mr-compact-comments>` ....
+ * `<mr-compact-comments>`
  *
  * Display Monorail comments in a dense and compact way. Currently used by the
  * feature launch tracking page.
@@ -50,8 +50,22 @@ class MrCompactComments extends Polymer.Element {
     return Math.max(numComments - shownCount, 0);
   }
 
+  _computeCommentLines(comment) {
+    return comment.trim().split(/(\r?\n){2}/);
+  }
+
   _computeHideToggle(hiddenCount) {
     return hiddenCount <= 0;
+  }
+
+  _submitComment() {
+    this.push('comments', {
+      user: 'you@test.com',
+      content: this.$.commentText.value,
+      date: new Date(),
+    });
+
+    this.$.commentText.value = '';
   }
 }
 customElements.define(MrCompactComments.is, MrCompactComments);
