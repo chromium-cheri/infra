@@ -29,3 +29,6 @@ class StepMetadata(StructuredObject):
 
   # The name of the matser on the main waterfall this step was generated on.
   waterfall_mastername = basestring
+
+  # Name of the isolate target.
+  isolate_target_name = basestring
