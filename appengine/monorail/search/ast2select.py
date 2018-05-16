@@ -519,7 +519,7 @@ def _ProcessApprovalFieldCond(cond, alias, user_alias, snapshot_mode):
   return left_joins, where, []
 
 
-def _ProcessCustomFieldCond(cond, alias, user_alias, snapshot_mode):
+def _ProcessCustomFieldCond(cond, alias, user_alias, phase_alias, snapshot_mode):
   """Convert a custom field cond to SQL."""
   if snapshot_mode:
     return [], [], [cond]
@@ -570,6 +570,20 @@ def _ProcessCustomFieldCond(cond, alias, user_alias, snapshot_mode):
     if cond_str or cond_args:
       join_str += ' AND ' + cond_str
       join_args.extend(cond_args)
+
+  if cond.phase_name:
+    phase_cond_str, phase_cond_args = _Compare(
+        phase_alias, ast_pb2.QueryOp.EQ, tracker_pb2.FieldTypes.STR_TYPE,
+        'name', [cond.phase_name])
+    left_joins.append((
+        'IssuePhaseDef AS {phase_alias} ON {phase_cond}'.format(
+            phase_alias=phase_alias, phase_cond=phase_cond_str),
+        phase_cond_args))
+    cond_str = '{alias}.phase_id = {phase_alias}.id'.format(
+        alias=alias, phase_alias=phase_alias)
+    cond_args = []
+    join_str += ' AND ' + cond_str
+    join_args.extend(cond_args)
 
   left_joins.append((join_str, join_args))
   where = [_CompareAlreadyJoined(alias, cond.op, 'field_id')]
@@ -725,9 +739,10 @@ def _ProcessCond(cond_num, cond, snapshot_mode):
     return proc(cond, alias, spare_alias, snapshot_mode)
 
   elif field_def.field_id:  # it is a search on a custom field
+    phase_alias = 'Phase%d' % cond_num
     if field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
       return _ProcessApprovalFieldCond(cond, alias, spare_alias, snapshot_mode)
-    return _ProcessCustomFieldCond(cond, alias, spare_alias, snapshot_mode)
+    return _ProcessCustomFieldCond(cond, alias, spare_alias, phase_alias, snapshot_mode)
 
   elif (field_def.field_name in tracker_fulltext.ISSUE_FULLTEXT_FIELDS or
         field_def.field_name == 'any_field'):
