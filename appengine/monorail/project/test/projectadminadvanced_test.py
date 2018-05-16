@@ -27,9 +27,10 @@ class ProjectAdminAdvancedTest(unittest.TestCase):
         project=fake.ProjectService())
     self.servlet = projectadminadvanced.ProjectAdminAdvanced(
         'req', 'res', services=services)
-    self.project = services.project.TestAddProject('proj')
+    self.project = services.project.TestAddProject('proj', owner_ids=[111L])
     self.mr = testing_helpers.MakeMonorailRequest(
-        project=self.project, perms=permissions.OWNER_ACTIVE_PERMISSIONSET)
+        project=self.project, perms=permissions.OWNER_ACTIVE_PERMISSIONSET,
+        user_info={'user_id':111L})
 
   def testAssertBasePermission(self):
     # Signed-out users cannot edit the project
@@ -118,6 +119,7 @@ class ProjectAdminAdvancedTest(unittest.TestCase):
   def testProcessFormData_AfterDeletion(self):
     self.mr.project_name = 'proj'
     self.project.state = project_pb2.ProjectState.ARCHIVED
+    print 'perms is %r' % self.mr.perms
     post_data = fake.PostData(deletebtn='1')
     next_url = self.servlet.ProcessFormData(self.mr, post_data)
     self.assertEqual('http://127.0.0.1/hosting/', next_url)
