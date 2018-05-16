@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1289cb69_1eddfd2f",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-16T22:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203a6978_5cbd214f",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86435b8a_1aea8182",
         "filename": "infra/tools/luci_check/luci_check.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12b3a86_5c75c776",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-05-16T22:06:48Z",
+      "side": 1,
+      "message": "Documentation says it does \"Free the memory buffer\", so it seemed safer to do it.  Who knows what python is really doing behind the scenes.",
+      "parentUuid": "86435b8a_1aea8182",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
