@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "203a6978_5cbd214f",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-16T22:00:53Z",
+      "side": 1,
+      "message": "maybe out_files or out_by_file?",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86435b8a_1aea8182",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-16T22:00:53Z",
+      "side": 1,
+      "message": "is this required for StringIO? I thought this is no-op just to make interface compatible.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "a57d7467621ecad16a8ab188a1dd03d9a603d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
