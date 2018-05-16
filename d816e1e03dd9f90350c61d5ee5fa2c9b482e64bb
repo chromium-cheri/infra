@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "3ff42525_317316a2",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-16T21:55:39Z",
+      "side": 1,
+      "message": "Consider creating _AssertUserCanViewProject function that can be called here, in GetProjectByName, and GetProjectConfig.",
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a614784f_1046d324",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-16T21:55:39Z",
+      "side": 1,
+      "message": "Is it necessary to call _AssertUserCanViewIssue here? It\u0027s already called in _AssertPermInIssue.",
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50e98ecf_f3e363ac",
         "filename": "appengine/monorail/project/test/projectadminadvanced_test.py",
         "patchSetId": 6
