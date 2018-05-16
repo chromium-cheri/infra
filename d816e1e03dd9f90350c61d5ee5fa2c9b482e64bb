@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12c8f5e4_2d7ca1e1",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-16T22:44:20Z",
+      "side": 1,
+      "message": "permissions.CanViewIssue() is a bit of a special case because it implements the rule that the issue reporter, owner, and CC\u0027d users are always allowed to view the issue.  It could probably be unified in permissions.py now that we have the concept of granted_perms, if those rules were moved to GetGrantedPerms().\n\nThe other thing happening here is that we need to check both VIEW and whatever editing permission the user wants to use.",
+      "parentUuid": "4d40f0e5_81937e20",
+      "range": {
+        "startLine": 105,
+        "startChar": 33,
+        "endLine": 105,
+        "endChar": 56
+      },
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ff42525_317316a2",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a21fe5_39894286",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-16T22:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff42525_317316a2",
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "fdf8552e_160578e4",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-16T22:44:20Z",
+      "side": 1,
+      "message": "Gone.",
+      "parentUuid": "a614784f_1046d324",
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50e98ecf_f3e363ac",
         "filename": "appengine/monorail/project/test/projectadminadvanced_test.py",
         "patchSetId": 6
@@ -70,6 +130,24 @@
       "writtenOn": "2018-05-16T21:45:34Z",
       "side": 1,
       "message": "intentionally here?",
+      "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f298e8_d2dd6564",
+        "filename": "appengine/monorail/project/test/projectadminadvanced_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-16T22:44:20Z",
+      "side": 1,
+      "message": "Gone.",
+      "parentUuid": "50e98ecf_f3e363ac",
       "revId": "d816e1e03dd9f90350c61d5ee5fa2c9b482e64bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
