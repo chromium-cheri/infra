@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab205018_6b544f67",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-16T23:45:32Z",
+      "side": 1,
+      "message": "nit: These are alphabetized, move it up to line 21",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "6bef68e2c1bbfa29073616ffd8fd9cdbee0d5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
