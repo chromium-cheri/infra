@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510fb0bb_e50e6cbd",
+        "filename": "appengine/cr-buildbucket/buildtags.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-16T21:09:45Z",
+      "side": 1,
+      "message": "this is not how unit tests work ;) (stress on _unit_)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "e0b3c5df407115943a206557e6bd6621c64f4a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e323c896_06d69b63",
+        "filename": "appengine/cr-buildbucket/test/buildtags_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-16T21:09:45Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "e0b3c5df407115943a206557e6bd6621c64f4a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610256ec_0a8c871b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-16T21:09:45Z",
+      "side": 1,
+      "message": "is this how python autoformatter auto formatted? Disgusting :(",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "e0b3c5df407115943a206557e6bd6621c64f4a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
