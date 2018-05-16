@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04ed9947_b2ee73a1",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-16T23:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad16c60_6e0c0ee4",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c21d751_9457a384",
         "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8102dfda_3595a7d9",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-16T23:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c21d751_9457a384",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0341177e_4b3dad0f",
         "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fc6b7f_d28703c7",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-16T23:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0341177e_4b3dad0f",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "1adba125200d5d75b1a89f1615cda9978b322c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
