@@ -17,6 +17,7 @@ from proto import step_pb2  # pylint: disable=unused-import
 import model
 import service
 import swarming
+import validation
 import v2
 
 
@@ -53,6 +54,8 @@ def api_method(fn):
         return fn(self, req, context)
       except auth.AuthorizationError:
         raise NotFound()
+      except validation.Error as ex:
+        raise InvalidArgument(ex.message)
     except StatusCodeError as ex:
       context.set_code(ex.code)
       context.set_details(ex.details)
@@ -88,12 +91,11 @@ class BuildsApi(object):
   @api_method
   def GetBuild(self, req, ctx):
     """Retrieves a build by id or number."""
+    validation.validate_get_build_request(req, validation.Context())
+
     if req.id:
-      if req.HasField('builder') or req.build_number:
-        raise InvalidArgument(
-            'id is mutually exclusive with builder and build_number')
       build = service.get(req.id)
-    elif req.HasField('builder') and req.build_number:
+    else:
       bucket = v1_bucket(req.builder)
       tag = swarming.build_address_tag(bucket, req.builder.builder,
                                        req.build_number)
@@ -103,8 +105,6 @@ class BuildsApi(object):
               tags=[tag],
           ))
       build = builds[0] if builds else None
-    else:
-      raise InvalidArgument('id or (builder and build_number) are required')
 
     if not build:
       raise NotFound()
