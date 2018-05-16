@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcf28c77_b3e12f10",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-16T20:53:40Z",
+      "side": 1,
+      "message": "As far as I can \u0027foresee\u0027, the only processing functions that will need 3 aliases are _ProcessApprovalFieldCond and _ProcessCustomFieldCond. I think the current alias naming is appropriate.",
+      "revId": "ea58b05de31ab66f972fc790b5fe614c644afbb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
