@@ -70,6 +70,30 @@
       "revId": "2d9da67089dbd382696732f40bbce01a93397968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f2ebf5_4ebda7f7",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-17T20:00:36Z",
+      "side": 1,
+      "message": "The case described is fine as-is because data_points[0] is commit 100 with pass rate 0.9, thus the if statement will fail becuase 0.9 is already flaky. The bailout will no-op and the test is reduced to the equivalent case in line 354 of master_flake_analysis_test.py (below):\n\ndef testGetLatestRegressionRange(self):\n  analysis \u003d MasterFlakeAnalysis.Create(\u0027m\u0027, \u0027b\u0027, 123, \u0027s\u0027, \u0027t\u0027)\n  analysis.data_points \u003d [\n      DataPoint.Create(commit_position\u003d91, pass_rate\u003d0.9),\n      DataPoint.Create(commit_position\u003d90, pass_rate\u003d1.0)\n  ]\n  self.assertEqual(\n      IntRange(lower\u003d90, upper\u003d91), analysis.GetLatestRegressionRange())\n\nThis was tested by adding \u003c89, 1.0\u003e as well and is exactly the same",
+      "parentUuid": "c3b9bdf1_2892c2a5",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 74
+      },
+      "revId": "2d9da67089dbd382696732f40bbce01a93397968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
