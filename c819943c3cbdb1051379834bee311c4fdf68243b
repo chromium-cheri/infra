@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f663663_3ec5ee39",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-17T17:53:47Z",
+      "side": 1,
+      "message": "Add a TODO(seanmccullough): set root_span_id on spans that don\u0027t have a parentSpanId property? This looks like a bug, and probably explains why the python spans appear separate and below the rpc spans in the stackdriver UI.",
+      "revId": "c819943c3cbdb1051379834bee311c4fdf68243b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
