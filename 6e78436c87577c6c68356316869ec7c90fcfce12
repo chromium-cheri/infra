@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2af80a1c_c2589280",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:38:34Z",
+      "side": 1,
+      "message": "Do _commentTextFocused and _commentTextBlurred exist? I don\u0027t see them in the JS.",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25024985_01189006",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:38:34Z",
+      "side": 1,
+      "message": "Is this a mock element for now?",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89404747_25712ed6",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:38:34Z",
+      "side": 1,
+      "message": "Is this the accepted pattern for submitting values? An alternative way I know of is binding the value of the text field to a data value (e.g. this.newCommentText) and using {content: this.newCommentText} in the form submit).",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
