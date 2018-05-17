@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8605a588_bac7bdf6",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:43:43Z",
+      "side": 1,
+      "message": "Nice! TIL",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d765581_431fac9b",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:43:43Z",
+      "side": 1,
+      "message": "Is this save for local edits, or will it be implemented on the back-end to preserve drafts?",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b003db32_90815327",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:43:43Z",
+      "side": 1,
+      "message": "s/editting/editing/",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d84d744_31514423",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:43:43Z",
+      "side": 1,
+      "message": "(same here)",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f128dd_3998be12",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-17T23:43:43Z",
+      "side": 1,
+      "message": "Can this.content be bound directly to the textContent with Polymer?",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
