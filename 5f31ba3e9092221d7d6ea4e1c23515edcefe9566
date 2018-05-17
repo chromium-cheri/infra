@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9a5972_1886b19d",
+        "filename": "appengine/findit/model/base_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-17T04:09:05Z",
+      "side": 1,
+      "message": "We should not have this dependency. model/ should not depend on services/\n\nYou may consider move triggering_sources enum to model/.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "5f31ba3e9092221d7d6ea4e1c23515edcefe9566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
