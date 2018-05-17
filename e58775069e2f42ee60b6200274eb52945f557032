@@ -69,6 +69,30 @@
       "revId": "e58775069e2f42ee60b6200274eb52945f557032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4d9cfd_da92c455",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-17T21:09:54Z",
+      "side": 1,
+      "message": "It\u0027s definitely a bit ugly, but it\u0027s useful to allow us to show off this intended functionality to users. You can test it out here: \n\nhttps://15223-760fa30-tainted-zhangtiff-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d1441\u0026you\u003dux\n\nWhere if you substitute \"you\" with the different approval names, you can see how things are supposed to work. It\u0027s sort of a strange thing to build a frontend out significantly before the backend is ready.",
+      "parentUuid": "452ac2dc_fb523900",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "e58775069e2f42ee60b6200274eb52945f557032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
