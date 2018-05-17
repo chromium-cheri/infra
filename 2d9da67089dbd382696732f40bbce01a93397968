@@ -46,6 +46,30 @@
       "revId": "2d9da67089dbd382696732f40bbce01a93397968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b9bdf1_2892c2a5",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-17T04:02:42Z",
+      "side": 1,
+      "message": "Sorry for the confusion. The case I mentioned is as below, and it seems not handled properly.\n\u003ccommit position, pass rate\u003e\n\n[\u003c100, 0.9\u003e, \u003c90, 1.0\u003e, \u003c80, 1.0\u003e]\n\nNo verification at the latest build is run yet for the analysis.",
+      "parentUuid": "e1274569_f02d4fed",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 74
+      },
+      "revId": "2d9da67089dbd382696732f40bbce01a93397968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
