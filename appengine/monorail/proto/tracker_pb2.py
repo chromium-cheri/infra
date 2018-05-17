@@ -49,13 +49,13 @@ class ApprovalValue(messages.Message):
   set_on = messages.IntegerField(4)
   approver_ids = messages.IntegerField(5, repeated=True)
   subfield_values = messages.MessageField(FieldValue, 6, repeated=True)
+  phase_id = messages.IntegerField(7)
 
 
 class Phase(messages.Message):
   """Holds a single launch review phase."""
   phase_id = messages.IntegerField(1)
   name = messages.StringField(2)
-  approval_values = messages.MessageField(ApprovalValue, 3, repeated=True)
   rank = messages.IntegerField(4)
 
 
@@ -79,7 +79,7 @@ class Issue(messages.Message):
   Summary, Status, Owner, CC, reporter, and opened_timestamp are hard
   fields that are always there.  All other metadata is stored as
   labels or custom fields.
-  Next available tag: 60.
+  Next available tag: 61.
   """
   # Globally unique issue ID.
   issue_id = messages.IntegerField(42)
@@ -171,6 +171,7 @@ class Issue(messages.Message):
   assume_stale = messages.BooleanField(57, default=True)
 
   phases = messages.MessageField(Phase, 59, repeated=True)
+  approval_values = messages.MessageField(ApprovalValue, 60, repeated=True)
 
 
 class FieldID(messages.Enum):

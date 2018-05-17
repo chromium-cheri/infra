@@ -230,8 +230,8 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     (approval_id, issue_id, phase_id, status, setter_id, set_on) = av_row
     av = tracker_pb2.ApprovalValue(
         approval_id=approval_id, setter_id=setter_id, set_on=set_on,
-        status=tracker_pb2.ApprovalStatus(status.upper()))
-    return av, issue_id, phase_id
+        status=tracker_pb2.ApprovalStatus(status.upper(), phase_id=phase_id))
+    return av, issue_id
 
   def _UnpackPhase(self, phase_row):
     """Construct a Phase PB from a DB row."""
@@ -288,29 +288,22 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
       fv, issue_id = self._UnpackFieldValue(fv_row)
       results_dict[issue_id].field_values.append(fv)
 
-    approvers_dict = collections.defaultdict(list)
-    for approver_row in av_approver_rows:
-      approval_id, approver_id, issue_id = approver_row
-      approvers_dict[approval_id, issue_id].append(approver_id)
-
-    phase_avs_dict = collections.defaultdict(list)
-    for av_row in approvalvalue_rows:
-      av, issue_id, phase_id = self._UnpackApprovalValue(av_row)
-      av.approver_ids = approvers_dict[av.approval_id, issue_id]
-      phase_avs_dict[phase_id, issue_id].append(av)
-
     phases_by_id = {}
     for phase_row in phase_rows:
       phase = self._UnpackPhase(phase_row)
       phases_by_id[phase.phase_id] = phase
 
-    for (phase_id, issue_id), avs in phase_avs_dict.iteritems():
-      try:
-        phase = phases_by_id[phase_id]
-        phase.approval_values = avs
-        results_dict[issue_id].phases.append(phase)
-      except KeyError:
-        logging.error('Approval value tied to missing phase: %r', phase_id)
+    approvers_dict = collections.defaultdict(list)
+    for approver_row in av_approver_rows:
+      approval_id, approver_id, issue_id = approver_row
+      approvers_dict[approval_id, issue_id].append(approver_id)
+
+    for av_row in approvalvalue_rows:
+      av, issue_id = self._UnpackApprovalValue(av_row)
+      av.approver_ids = approvers_dict[av.approval_id, issue_id]
+      results_dict[issue_id].approval_values.append(av)
+      if av.phase_id:
+        results_dict[issue_id].phases.append(phases_by_id[av.phase_id])
 
     for issue_id, dst_issue_id, kind, rank in relation_rows:
       src_issue = results_dict.get(issue_id)
@@ -1151,13 +1144,16 @@ class IssueService(object):
     # NOTE: currently not supporting phase editing.
     # only editing approvalvalues within phases.
     for phase in issue.phases:
+      phase_rows = []
       phase_id = self.issuephasedef_tbl.InsertRow(
           cnxn, name=phase.name, rank=phase.rank, commit=commit)
-      av_rows =  [(av.approval_id, issue.issue_id, phase_id,
-                   av.status.name.lower(), av.setter_id, av.set_on)
-                  for av in phase.approval_values]
-      self.issue2approvalvalue_tbl.InsertRows(
-          cnxn, ISSUE2APPROVALVALUE_COLS, av_rows, commit=commit)
+
+    phase_rows = [(phase.name)]
+    av_rows =  [(av.approval_id, issue.issue_id, av.phase_id,
+                 av.status.name.lower(), av.setter_id, av.set_on) for
+                av in issue.approval_values]
+    self.issue2approvalvalue_tbl.InsertRows(
+        cnxn, ISSUE2APPROVALVALUE_COLS, av_rows, commit=commit)
 
   def DeltaUpdateIssue(
       self, cnxn, services, reporter_id, project_id,
