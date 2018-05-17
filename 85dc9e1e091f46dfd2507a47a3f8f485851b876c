@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4da41f03_1a059528",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-17T20:29:41Z",
+      "side": 0,
+      "message": "The tests would pass or fail depending on the order of iteration here, I\u0027ll plan to reland this but with this iteration going in a deterministic order (sorted by project name).",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "85dc9e1e091f46dfd2507a47a3f8f485851b876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
