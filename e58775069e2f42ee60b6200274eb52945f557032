@@ -45,6 +45,30 @@
       "revId": "e58775069e2f42ee60b6200274eb52945f557032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452ac2dc_fb523900",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-17T21:01:37Z",
+      "side": 1,
+      "message": "This is for mocking purposes to test a feature that changes which cards are expanded/collapsed by default based on who you\u0027re logged in as. Eventually this should be replaced with actualy authentication.",
+      "parentUuid": "3b6fcc01_cc5ec7e6",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "e58775069e2f42ee60b6200274eb52945f557032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
