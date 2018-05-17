@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "081b7d6d_33095c9f",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-17T02:14:26Z",
+      "side": 1,
+      "message": "What if there is no verification yet against the latest build and the regression range is just the latest two data points?\n\nPlease add a small test case for this too.",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 74
+      },
+      "revId": "2d9da67089dbd382696732f40bbce01a93397968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
