@@ -587,7 +587,8 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpUpdateIssuesCc()
     self.SetUpUpdateIssuesNotify()
     self.SetUpUpdateIssuesRelation()
-    self.SetUpCreateIssuePhases(phase_row=phase_row, av_rows=av_rows)
+    self.SetUpCreateIssueApprovalsAndPhases(
+        phase_row=phase_row, av_rows=av_rows)
     self.services.chart.StoreIssueSnapshots(self.cnxn, mox.IgnoreArg(),
         commit=False)
 
@@ -676,7 +677,7 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, issue_svc.DANGLINGRELATION_COLS, dangling_relation_rows,
         ignore=True, commit=False)
 
-  def SetUpCreateIssuePhases(self, phase_row=None, av_rows=None):
+  def SetUpCreateIssueApprovalsAndPhases(self, phase_row=None, av_rows=None):
     if phase_row:
       (name, rank) = phase_row
       self.services.issue.issuephasedef_tbl.InsertRow(

@@ -297,7 +297,10 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     for av_row in approvalvalue_rows:
       av, issue_id, phase_id = self._UnpackApprovalValue(av_row)
       av.approver_ids = approvers_dict[av.approval_id, issue_id]
-      phase_avs_dict[phase_id, issue_id].append(av)
+      if phase_id:
+        phase_avs_dict[phase_id, issue_id].append(av)
+      else:
+        results_dict[issue_id].approval_values.append(av)
 
     phases_by_id = {}
     for phase_row in phase_rows:
@@ -906,7 +909,7 @@ class IssueService(object):
     self._UpdateIssuesCc(cnxn, [issue], commit=False)
     self._UpdateIssuesNotify(cnxn, [issue], commit=False)
     self._UpdateIssuesRelation(cnxn, [issue], commit=False)
-    self._CreateIssuePhases(cnxn, issue, commit=False)
+    self._CreateIssueApprovalsAndPhases(cnxn, issue, commit=False)
     self.chart_service.StoreIssueSnapshots(cnxn, [issue], commit=False)
     cnxn.Commit()
     self._config_service.InvalidateMemcache([issue])
@@ -1146,7 +1149,7 @@ class IssueService(object):
     if invalidate:
       self.InvalidateIIDs(cnxn, iids)
 
-  def _CreateIssuePhases(self, cnxn, issue, commit=True):
+  def _CreateIssueApprovalsAndPhases(self, cnxn, issue, commit=True):
     """Insert Issue2[Phase] and [ApprovalValue] rows for the given issue."""
     # NOTE: currently not supporting phase editing.
     # only editing approvalvalues within phases.
@@ -1158,6 +1161,11 @@ class IssueService(object):
                   for av in phase.approval_values]
       self.issue2approvalvalue_tbl.InsertRows(
           cnxn, ISSUE2APPROVALVALUE_COLS, av_rows, commit=commit)
+    for av in issue.approval_values:
+      self.issue2approvalvalue_tbl.InsertRows(
+          cnxn, approval_id=av.approval_id, issue_id=issue.issue_id,
+          status=av.status.name.lower(), setter_id=av.setter_id,
+          set_on=av.set_on)
 
   def DeltaUpdateIssue(
       self, cnxn, services, reporter_id, project_id,
@@ -2414,6 +2422,10 @@ class IssueService(object):
           approval_id, phase.approval_values)
       if approval:
         return issue, approval
+    approval = tracker_bizobj.FindApprovalValueByID(
+        approval_id, issue.approval_values)
+    if approval:
+      return issue, approval
     raise exceptions.NoSuchIssueApprovalException()
 
   def UpdateIssueApprovalStatus(

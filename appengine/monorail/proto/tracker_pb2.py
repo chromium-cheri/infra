@@ -79,7 +79,7 @@ class Issue(messages.Message):
   Summary, Status, Owner, CC, reporter, and opened_timestamp are hard
   fields that are always there.  All other metadata is stored as
   labels or custom fields.
-  Next available tag: 60.
+  Next available tag: 61.
   """
   # Globally unique issue ID.
   issue_id = messages.IntegerField(42)
@@ -171,6 +171,7 @@ class Issue(messages.Message):
   assume_stale = messages.BooleanField(57, default=True)
 
   phases = messages.MessageField(Phase, 59, repeated=True)
+  approval_values = messages.MessageField(ApprovalValue, 60, repeated=True)
 
 
 class FieldID(messages.Enum):
