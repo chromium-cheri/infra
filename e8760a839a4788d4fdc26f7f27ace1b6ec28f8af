@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d12be6f_7cd1e1fd",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-05-17T22:44:12Z",
+      "side": 1,
+      "message": "Sorry, I had only checked luci-py and determined that nothing was using discovery_service_route.",
+      "revId": "e8760a839a4788d4fdc26f7f27ace1b6ec28f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
