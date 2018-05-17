@@ -18,7 +18,7 @@ from pipelines.flake_failure.next_commit_position_pipeline import (
     NextCommitPositionOutput)
 from waterfall import build_util
 from waterfall import waterfall_config
-from waterfall.flake import triggering_sources
+from services.flake_failure import triggering_sources
 
 
 def _NeedANewAnalysis(normalized_test,

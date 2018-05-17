@@ -4,7 +4,7 @@
 
 import unittest
 
-from waterfall.flake import triggering_sources
+from services.flake_failure import triggering_sources
 
 
 class FlakeAnalysisServiceTest(unittest.TestCase):

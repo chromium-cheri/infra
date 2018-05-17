@@ -18,9 +18,9 @@ from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.flake_failure.analyze_flake_pipeline import AnalyzeFlakePipeline
+from services.flake_failure import triggering_sources
 from waterfall import buildbot
 from waterfall.flake import flake_analysis_service
-from waterfall.flake import triggering_sources
 
 
 def _GetSuspectedFlakeInfo(analysis):

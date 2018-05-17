@@ -21,7 +21,7 @@ from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_analysis import WfAnalysis
 from services import bigquery_helper
 from services import event_reporting
-from waterfall.flake import triggering_sources
+from services.flake_failure import triggering_sources
 
 from waterfall.test import wf_testcase
 

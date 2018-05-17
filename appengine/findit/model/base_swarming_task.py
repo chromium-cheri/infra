@@ -6,7 +6,7 @@ from google.appengine.ext import ndb
 
 from libs import analysis_status
 from libs import time_util
-from waterfall.flake import triggering_sources
+from services.flake_failure import triggering_sources
 
 
 class BaseSwarmingTask(ndb.Model):
