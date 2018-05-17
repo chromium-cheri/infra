@@ -25,11 +25,11 @@ from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_swarming_task import WfSwarmingTask
 from model.wf_try_job import WfTryJob
+from services.flake_failure import triggering_sources
 from waterfall import build_util
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
 from waterfall.flake import step_mapper
-from waterfall.flake import triggering_sources
 
 
 class FinditApiTest(testing.EndpointsTestCase):

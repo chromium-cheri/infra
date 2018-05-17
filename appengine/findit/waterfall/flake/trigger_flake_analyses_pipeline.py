@@ -9,9 +9,9 @@ from libs import time_util
 
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.wf_analysis import WfAnalysis
+from services.flake_failure import triggering_sources
 from waterfall import waterfall_config
 from waterfall.flake import flake_analysis_service
-from waterfall.flake import triggering_sources
 
 
 class TriggerFlakeAnalysesPipeline(BasePipeline):

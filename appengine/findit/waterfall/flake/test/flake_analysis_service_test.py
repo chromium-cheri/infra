@@ -8,8 +8,8 @@ import mock
 from common import constants
 from model.flake.flake_analysis_request import BuildStep
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
+from services.flake_failure import triggering_sources
 from waterfall.flake import flake_analysis_service
-from waterfall.flake import triggering_sources
 from waterfall.test import wf_testcase
 from waterfall.test_info import TestInfo
 
