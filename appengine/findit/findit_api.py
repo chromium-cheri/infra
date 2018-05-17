@@ -137,7 +137,7 @@ class _Flake(messages.Message):
   name = messages.StringField(1, required=True)
   is_step = messages.BooleanField(2, required=False, default=False)
   bug_id = messages.IntegerField(
-      3, variant=messages.Variant.INT32, required=True)
+      3, variant=messages.Variant.INT32, required=False)
   build_steps = messages.MessageField(_BuildStep, 4, repeated=True)
 
 
@@ -332,8 +332,9 @@ class FindItApi(remote.Service):
         return _TryJobStatus.FINISHED, None
       return _TryJobStatus.FINISHED, step_info
 
-    ref_name = (swarming_task.parameters.get('ref_name')
-                if swarming_task and swarming_task.parameters else None)
+    ref_name = (
+        swarming_task.parameters.get('ref_name')
+        if swarming_task and swarming_task.parameters else None)
     return (_TryJobStatus.FINISHED,
             try_job.test_results[-1].get('culprit', {}).get(
                 ref_name or step_name, {}).get('tests', {}).get(test_name))
@@ -448,13 +449,16 @@ class FindItApi(remote.Service):
     swarming_tasks = defaultdict(dict)
     for step_name, step_map in failure_result_map.iteritems():
       if isinstance(step_map, basestring):
-        swarming_tasks[step_name][step_map] = (WfSwarmingTask.Get(
-            *build_util.GetBuildInfoFromId(step_map), step_name=step_name))
+        swarming_tasks[step_name][step_map] = (
+            WfSwarmingTask.Get(
+                *build_util.GetBuildInfoFromId(step_map), step_name=step_name))
       else:
         for task_key in step_map.values():
           if not swarming_tasks[step_name].get(task_key):
-            swarming_tasks[step_name][task_key] = (WfSwarmingTask.Get(
-                *build_util.GetBuildInfoFromId(task_key), step_name=step_name))
+            swarming_tasks[step_name][task_key] = (
+                WfSwarmingTask.Get(
+                    *build_util.GetBuildInfoFromId(task_key),
+                    step_name=step_name))
 
     return swarming_tasks
 
