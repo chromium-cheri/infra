@@ -22,6 +22,30 @@
       "revId": "2d9da67089dbd382696732f40bbce01a93397968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1274569_f02d4fed",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-17T02:24:10Z",
+      "side": 1,
+      "message": "This is correct as-is. Because the data points are sorted in descending order by commit position, if the first data point (most recent) is stable, there should be no other data points because it is a non-reproducible flake and FA should have bailed out long long ago.\n\nAdding a test case for this would be testing an invalid set of data points, which the assert in 344 is to guard against.",
+      "parentUuid": "081b7d6d_33095c9f",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 74
+      },
+      "revId": "2d9da67089dbd382696732f40bbce01a93397968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
