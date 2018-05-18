@@ -142,6 +142,20 @@ class IssueEntry(servlet.Servlet):
     field_views = tracker_views.MakeAllFieldValueViews(
         config, link_or_template_labels, [], wkp.field_values, field_user_views)
 
+    # Compute Phases and Approvals
+    initial_phases = template.phases[:]
+    initial_phases.sort(key=lambda phase: phase.rank)
+    required_approval_ids = []
+    prechecked_approvals = []
+    approval_ids = []
+    for idx, phase in enumerate(initial_phases):
+      for av in phase.approval_values:
+        prechecked_approvals.append('%d_phase_%d' % (av.approval_id, idx))
+        approval_ids.append(av.approval_id)
+        if av.status is tracker_pb2.ApprovalStatus.NEEDS_REVIEW:
+          required_approval_ids.append(av.approval_id)
+    initial_phases.extend([tracker_pb2.Phase()] * (6 - len(template.phases)))
+
     page_data = {
         'issue_tab_mode': 'issueEntry',
         'initial_summary': initial_summary,
@@ -177,6 +191,14 @@ class IssueEntry(servlet.Servlet):
 
         'restrict_to_known': ezt.boolean(restrict_to_known),
         'is_member': ezt.boolean(is_member),
+        # The following are necessary for displaying phases that come with
+        # this template. These are read-only.
+        'allow_edit': ezt.boolean(False),
+        'initial_phases': initial_phases,
+        'approvals': [view for view in field_views if view.field_id in approval_ids]
+        'prechecked_approvals': prechecked_approvals,
+        'required_approval_ids': required_approval_ids,
+        # TODO(jowjang): monorail:3263, Show approval subfield values.
         }
 
     return page_data
