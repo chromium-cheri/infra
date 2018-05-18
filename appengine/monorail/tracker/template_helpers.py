@@ -111,14 +111,14 @@ def GetTemplateInfoFromParsed(mr, services, parsed, config):
 
   phases = []
   if parsed.add_phases:
-    phases = _GetPhasesFromParsed(
+    phases, approvals = _GetPhasesAndApprovalsFromParsed(
         mr, parsed.phase_names, parsed.approvals_by_phase_idx,
         parsed.required_approval_ids)
 
-  return admin_ids, owner_id, component_ids, field_values, phases
+  return admin_ids, owner_id, component_ids, field_values, phases, approvals
 
-
-def _GetPhasesFromParsed(
+# TODO(jojwang): monorail:3756, eventually parse phase-less approvals.
+def _GetPhasesAndApprovalsFromParsed(
     mr, phase_names, approvals_by_phase_idx, required_approval_ids):
   """Get Phase PBs from a parsed phase_names and approvals_by_phase_idx."""
 
@@ -139,17 +139,21 @@ def _GetPhasesFromParsed(
     phase_name = phase_names[idx]
 
     # Distributing the ranks over a wider range is not necessary since
-    # any edits to template phases will cause a complete rewrite
-    phase = tracker_pb2.Phase(name=phase_name, rank=idx)
+    # any edits to template phases will cause a complete rewrite.
+    # phase_id is temporarily the idx for keeping track of which approvals
+    # belong to which phases.
+    phase = tracker_pb2.Phase(name=phase_name, rank=idx, phase_id=idx)
     phases.append(phase)
+
+    approvals = []
     for approval_id in approval_ids:
       av = tracker_pb2.ApprovalValue(
-          approval_id=approval_id)
+          approval_id=approval_id, phase_id=idx)
       if approval_id in required_approval_ids:
         av.status = tracker_pb2.ApprovalStatus.NEEDS_REVIEW
       # TODO(jojwang): monorail:3655, add default sub_field_values
       # TODO(jojwang): monorail:3656, add option for default approvers
       # per template
-      phase.approval_values.append(av)
+      approvals.append(av)
 
-  return phases
+  return phases, approvals
