@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f624efa0_dd6e21e5",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:04:10Z",
+      "side": 1,
+      "message": "Deleted. Thanks for catching this! These are vestigial calls from back when I wanted to have some JavaScript pick up whether the textarea was currently focused.",
+      "parentUuid": "2af80a1c_c2589280",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25024985_01189006",
         "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4a057019_a54b737c",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:04:10Z",
+      "side": 1,
+      "message": "Ahh, yup! I moved this into a property for now since the parents do have access to a fake user that they can send here.",
+      "parentUuid": "25024985_01189006",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89404747_25712ed6",
         "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926878a7_154f7301",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:04:10Z",
+      "side": 1,
+      "message": "Binding the text field to a data value sounds like a pretty neat pattern, and I think that\u0027d be a good pattern to adopt if we end up using Redux for state management, as well. Changed this. Thanks for the tip!",
+      "parentUuid": "89404747_25712ed6",
+      "revId": "6e78436c87577c6c68356316869ec7c90fcfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
