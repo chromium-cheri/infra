@@ -499,6 +499,7 @@ CREATE TABLE Template2Component (
 ) ENGINE=INNODB;
 
 
+-- TODO(jojwang): monorail:3756 Delete later
 CREATE TABLE Template2Phase (
   id INT NOT NULL AUTO_INCREMENT,
   template_id INT NOT NULL,
