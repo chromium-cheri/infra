@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18ade7c9_34a6d706",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:29:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8605a588_bac7bdf6",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d765581_431fac9b",
         "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.html",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-17T23:43:43Z",
       "side": 1,
       "message": "Is this save for local edits, or will it be implemented on the back-end to preserve drafts?",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0e0a77_3b0e4124",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:29:33Z",
+      "side": 1,
+      "message": "This will eventually be the button for saving changes in the backend. But for now it just saves locally for demoing purposes.",
+      "parentUuid": "3d765581_431fac9b",
       "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "127b8dfc_9063289c",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:29:33Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "b003db32_90815327",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d84d744_31514423",
         "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d36f2ce4_5834d711",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d84d744_31514423",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f128dd_3998be12",
         "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a453ff45_7d0a8067",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-18T00:29:33Z",
+      "side": 1,
+      "message": "We could. Though that would make it not impossible to cancel changes, which I don\u0027t think is quite what we want. Autosaving the content immediately on chang might be a nice feature to have down the road, I think, but that will probably take a few more changes. \n\nI bound textContent to a different property and used that here instead.",
+      "parentUuid": "e2f128dd_3998be12",
+      "revId": "cb78b6f7f6c566ebd6c29b8df4b849ce88ddd588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
