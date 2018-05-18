@@ -1,0 +1,5 @@
+{{.Build.Builder.IDString}} notification
+
+Build {{.Build.Number}} has completed.
+
+{{template "shared_a" .}}
