@@ -22,6 +22,30 @@
       "revId": "a808df1e021b9073eb696bf05c06f7db00722263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd9747e_b70f67ec",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-18T20:43:08Z",
+      "side": 1,
+      "message": "I checked the TRUNCATE TABLE docs and this seems fine.  We\u0027ll know for sure when we try it in staging.",
+      "parentUuid": "e88bfdfb_d6f54da8",
+      "range": {
+        "startLine": 1514,
+        "startChar": 0,
+        "endLine": 1514,
+        "endChar": 38
+      },
+      "revId": "a808df1e021b9073eb696bf05c06f7db00722263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
