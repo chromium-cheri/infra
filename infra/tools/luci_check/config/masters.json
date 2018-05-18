@@ -15,11 +15,6 @@
     false
   ],
   [
-    "chromium.chrome",
-    "luci.chromium.ci",
-    false
-  ],
-  [
     "chromium.chromedriver",
     "luci.chromium.ci",
     false
@@ -61,16 +56,6 @@
   ],
   [
     "chromium.memory",
-    "luci.chromium.ci",
-    false
-  ],
-  [
-    "chromium.perf",
-    "luci.chromium.ci",
-    false
-  ],
-  [
-    "chromium.perf.fyi",
     "luci.chromium.ci",
     false
   ],
@@ -121,11 +106,6 @@
   ],
   [
     "tryserver.chromium.mac",
-    "luci.chromium.try",
-    false
-  ],
-  [
-    "tryserver.chromium.perf",
     "luci.chromium.try",
     false
   ],

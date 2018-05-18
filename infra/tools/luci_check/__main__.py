@@ -39,11 +39,13 @@ class LuciCheck(app.BaseApplication):
       '-m', '--master', action='append', help="consider these masters",
       dest='masters')
     parser.add_argument('--output-json')
+    parser.add_argument('--output-dir')
 
   def main(self, opts):
     if not opts.masters:
       opts.masters = self.get_masters()
-    checker = luci_check.Checker(opts.console, opts.masters, opts.output_json)
+    checker = luci_check.Checker(
+        opts.console, opts.masters, opts.output_json, opts.output_dir)
     sys.exit(checker.check())
 
 
