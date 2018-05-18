@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1c3502_9aad7dbb",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-attachment-gallery.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-18T17:59:16Z",
+      "side": 1,
+      "message": "Can there be a TODO here for future functionality?",
+      "revId": "6f0faad7607f20e4db84bf3625aa337df50be4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57df35c0_31443fc5",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-attachment-gallery.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-18T17:59:16Z",
+      "side": 1,
+      "message": "Can this functionality be accomplished in markup without needing to call .close() and .open()? This pattern seems like it increases the risk someone (like me) might forget to call those methods when adding new code.",
+      "revId": "6f0faad7607f20e4db84bf3625aa337df50be4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
