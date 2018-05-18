@@ -4,6 +4,7 @@
 """Testable functions for Luci_check."""
 
 import base64
+import math
 import cStringIO
 import contextlib
 import datetime
@@ -12,6 +13,8 @@ import os
 import requests
 import sys
 import zlib
+from collections import Counter
+from multiprocessing.pool import ThreadPool
 
 from google.protobuf import text_format
 
@@ -20,6 +23,7 @@ from infra.tools.luci_check import protoutil
 import infra.tools.luci_check.project_config_pb2 as buildbucket_cfg
 import infra.tools.luci_check.project_pb2 as milo_cfg
 import infra.tools.luci_check.config_pb2 as scheduler_cfg
+import infra.tools.luci_check.bots_pb2 as bots_cfg
 
 
 GET_MASTER_URL = (
@@ -31,15 +35,15 @@ GET_BUILDER_URL = (
 BUILDBUCKET_CONFIGS = {
   'chromium': ('https://chromium.googlesource.com/chromium/src/+/master/'
                'infra/config/global/cr-buildbucket.cfg'),
-  'webrtc': ('https://webrtc.googlesource.com/src/+/infra/config/'
-             'cr-buildbucket.cfg')
+#  'webrtc': ('https://webrtc.googlesource.com/src/+/infra/config/'
+#             'cr-buildbucket.cfg')
 }
 
 SCHEDULER_CONFIGS = {
   'chromium': ('https://chromium.googlesource.com/chromium/src/+/master/'
                'infra/config/global/luci-scheduler.cfg'),
-  'webrtc': ('https://webrtc.googlesource.com/src/+/infra/config/'
-             'luci-scheduler.cfg')
+#  'webrtc': ('https://webrtc.googlesource.com/src/+/infra/config/'
+#             'luci-scheduler.cfg')
 }
 
 SCHEDULER_GIT_TEMPLATE = """
@@ -67,9 +71,28 @@ job {
 }
 """
 
+BOT_GROUP_TEMPLATE = """
+bot_group {
+  %(top_comment)sdimensions: "builder:%(buildername)s"
+%(bot_ids)s
+  owners: "luci-eng@google.com"
+  auth {
+    require_luci_machine_token: true
+    ip_whitelist: "chromium-swarm-bots"
+  }
+  system_service_account: "bots-chrome@chromium-swarm.iam.gserviceaccount.com"
+  dimensions: "pool:%(bucket)s"
+}
+"""
+
+BOT_CFG_MAGIC_START = (
+    '# To make changes to any bot groups below, '
+    'please move it above this line.')
+BOT_CFG_MAGIC_END = '# End luci-check managed section.'
+
 
 class Checker(object):
-  def __init__(self, console_def_url, masters, output_json, output_dir):
+  def __init__(self, console_def_url, masters, output_json, output_dir, bots):
     self.console_def_url = console_def_url
     self.masters = masters
     self.master_data = {}
@@ -79,6 +102,26 @@ class Checker(object):
     self.buildbucket_cfg = {}
     self.scheduler_cfg = {}
     self.builder_cache = {}
+    self.bots_file = bots
+    self.bots_text, self.bots_cfg, self.managed = self.parse_bots_cfg(bots)
+    self.needed_dims = {}  # Key: bucket/builder, value: [dimensions]
+    # Key: master/builder, value: avg build time, in seconds.
+    self.average_build_time = {}
+
+  @staticmethod
+  def parse_bots_cfg(bots_cfg_file):
+    if not bots_cfg_file:
+      return None, None, None
+    with open(bots_cfg_file) as f:
+      text = f.read()
+    cfg = text_format.Parse(text, bots_cfg.BotsCfg())
+    s = text.split(BOT_CFG_MAGIC_START)
+    managed_text = ''
+    if len(s) == 2:
+      managed_text = s[1]
+    managed = text_format.Parse(managed_text, bots_cfg.BotsCfg())
+    return text, cfg, managed
+
 
   @contextlib.contextmanager
   def output(self, name):
@@ -107,7 +150,8 @@ class Checker(object):
       'Content-Type': 'application/json',
     }
     r = requests.post(url, data=json.dumps(data), headers=headers)
-    if r.status_code == 401:
+    if r.status_code != 200:
+      print 'Failed to fetch %s with %s' % (url, data)
       return False
     return json.loads(r.content[4:])
 
@@ -120,6 +164,8 @@ class Checker(object):
         'excludeDeprecated': False,
     }
     o = self.get_prpc(GET_MASTER_URL, data)
+    if not o:
+      return []
     data = zlib.decompress(o['data'].decode('base64'), zlib.MAX_WBITS | 16)
     return json.loads(data)
 
@@ -155,21 +201,74 @@ class Checker(object):
         extra['os'] = 'Win'
     return extra
 
-  def get_builder_info(self, master, builder):
+  def get_avg_build_time(self, master, builder):
+    key = '%s/%s' % (master, builder)
+    if key in self.average_build_time:
+      return self.average_build_time[key]
+    builds = self.get_builder(master, builder)
+    if not builds:
+      return 0
+    times = [b['times'][1] - b['times'][0] for b in builds if b['times'][1]]
+    return sum(times) / len(times)
+
+  def get_pool_size(self, master, builder):
+    avg_build_time = self.get_avg_build_time(master, builder)
+    mdata = self.master_data[master]
+    score = 0
+    for slave in mdata['slaves'].keys():
+      divisor = 0
+      if slave not in mdata['builders'][builder]['slaves']:
+        continue
+      for name, data in mdata['builders'].iteritems():
+        if slave in data['slaves']:
+          divisor += self.get_avg_build_time(master, name)
+      if divisor:
+        score += avg_build_time / divisor
+      else:
+        score += 1.0
+    return math.ceil(score)
+
+  def get_builder(self, master, builder):
     key = '%s/%s' % (master, builder)
     if key in self.builder_cache:
       return self.builder_cache[key]
+    limit = 100
+    # These bots are big, reduce the limit
+    if builder in [
+        'Android CFI',
+        'Chromium Mac 10.13',
+        'KitKat Phone Tester (rel)',
+        'Linux CFI',
+        'Marshmallow Phone Tester (rel)',
+        'Out of Process Profiling Linux',
+        'Out of Process Profiling Mac',
+        'mac-views-rel',
+        'linux_chromium_cfi_rel_ng',
+        'linux-chromeos-dbg',
+        'ios-simulator',
+        'ios-simulator-full-configs',
+    ] or master in ['chromium.memory']:
+      limit = 50
+    if builder in ['Linux Xenial']:
+      limit = 25
     data = {
       'master': master,
       'builder': builder,
-      'limit': 1,
+      'limit': limit,
     }
+    print 'fetching build data for %s' % key
     o = self.get_prpc(GET_BUILDER_URL, data)
+    if not o:
+      return []
     builds = [json.loads(build['data'].decode('base64')) for build in o['builds']]
+    self.builder_cache[key] = builds
+    return builds
+
+  def get_builder_info(self, master, builder):
+    builds = self.get_builder(master, builder)
     if builds:
       build = builds[0]
       build.update(self.get_extra_info(master, build))
-      self.builder_cache[key] = build
       return build
     return False
 
@@ -182,10 +281,8 @@ class Checker(object):
         protoutil.parse_multiline(content), buildbucket_cfg.BuildbucketCfg()))
 
   @staticmethod
-  def get_buildbucket_block(text, bucket):
-    # Search for a line comment containing
-    # "This Section of <bucket> is managed by luci-check"
-    # Until the following section ends with ####
+  def get_buildbucket_managed(text, project):
+    # Get all managed builders inside a particular project.
     lines = text.split('\n')
     start, end = None, None
     for i, line in enumerate(lines):
@@ -245,10 +342,19 @@ class Checker(object):
     for name, url in SCHEDULER_CONFIGS.iteritems():
       self.scheduler_cfg[name] = self.get_scheduler(url)
 
-    for name, bucket, _ in self.masters:
+    todo = []
+    for name, bucket, active in self.masters:
       data = self.get_master(name)
       data['bucket'] = bucket
+      data['active'] = active
       self.master_data[name] = data
+      # Cache all builder lists.
+      for builder in data['builders'].keys():
+        todo.append((name, builder))
+    pool = ThreadPool(128)
+    def run(x):
+      self.get_builder(x[0], x[1])
+    pool.map(run, todo)
 
     console_def = self.get_console_def()
     original_console_def = console_def.__deepcopy__()
@@ -321,8 +427,11 @@ class Checker(object):
         if not bucket.name.startswith('luci.%s' % project_name):
           continue
         for builder in bucket.swarming.builders:
-          config_builders.append('%s/%s' % (bucket.name, builder.name))
+          fullbuilder = '%s/%s' % (bucket.name, builder.name)
+          config_builders.append(fullbuilder)
+          self.needed_dims[fullbuilder] = builder.dimensions
 
+      # managed_builders = self.get_buildbucket_managed(text, project_name)
       missing_builders = set(known_builders) - set(config_builders)
       missing_builders_info = {}
       missing_mixins = set()
@@ -425,6 +534,73 @@ class Checker(object):
             f.write('# Attention: Move these up to %s' % trigger)
           for _, job in sorted(sub[1]):
             f.write(job)
+
+      if self.bots_cfg:
+        all_builders = []
+        currently_managed_builders = []
+        cmb_dict = {}
+        needed_bots = []
+        for bot_group in self.bots_cfg.bot_group:
+          dims = dict(s.split(':') for s in bot_group.dimensions)
+          if 'pool' not in dims or 'builder' not in dims:
+            continue
+          bucket = dims['pool']
+          builder = dims['builder']
+          all_builders.append('%s/%s' % (bucket, builder))
+        for bot_group in self.managed.bot_group:
+          dims = dict(s.split(':') for s in bot_group.dimensions)
+          if 'pool' not in dims or 'builder' not in dims:
+            continue
+          bucket = dims['pool']
+          builder = dims['builder']
+          fullbuilder = '%s/%s' % (bucket, builder)
+          currently_managed_builders.append(fullbuilder)
+          cmb_dict[fullbuilder] = bot_group
+        missing_builders = set(known_builders) - set(all_builders)
+        unmanaged_builders = set(all_builders) - set(currently_managed_builders)
+        managed_builders = set(known_builders) - set(unmanaged_builders)
+        print
+        print 'Managed swarming bots.cfg builders:'
+        with open(self.bots_file, 'w') as f:
+          stext = self.bots_text.split('\n')
+          for line in stext:
+            f.write('%s\n' % line)
+            if BOT_CFG_MAGIC_START in line:
+              break
+          needed = []
+          for fullbuilder in sorted(managed_builders):
+            group = cmb_dict.get(fullbuilder, None)
+            bucket, builder = fullbuilder.split('/')
+            bot_ids = '  bot_id: "fake-%s-%s"' % (bucket, builder)
+            builder_info = project_builders[bucket][builder]
+            master = builder_info['master']
+            master_data = self.master_data[master]
+            stage = 'Inactive'
+            pool_size = self.get_pool_size(master, builder)
+            dims = tuple(self.needed_dims[fullbuilder])
+            if dims:
+              dims_text = '%d x %s' % (pool_size, ', '.join(dims))
+            else:
+              dims_text = '%d x Unknown' % pool_size
+            if master_data['active']:
+              stage = 'Active'
+              print '%s needs: %s' % (fullbuilder, dims_text)
+              for _ in range(len(dims)):
+                needed.append(dims)
+            top_comment = '# Current stage: %s, missing bots\n' % stage
+            top_comment += '  # Bots: %s\n  ' % dims_text
+            f.write(BOT_GROUP_TEMPLATE % {
+              'top_comment': top_comment,
+              'buildername': builder,
+              'bucket': bucket,
+              'bot_ids': bot_ids,
+            })
+          endi = stext.index(BOT_CFG_MAGIC_END)
+          for line in stext[endi:-1]:
+            f.write('%s\n' % line)
+        print 'All needed:'
+        for dims, count in Counter(needed).iteritems():
+          print '%dx %s' % (count, ', '.join(dims))
 
 
     rc = 0

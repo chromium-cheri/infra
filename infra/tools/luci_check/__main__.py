@@ -40,12 +40,14 @@ class LuciCheck(app.BaseApplication):
       dest='masters')
     parser.add_argument('--output-json')
     parser.add_argument('--output-dir')
+    parser.add_argument('--bots-cfg')
 
   def main(self, opts):
     if not opts.masters:
       opts.masters = self.get_masters()
     checker = luci_check.Checker(
-        opts.console, opts.masters, opts.output_json, opts.output_dir)
+        opts.console, opts.masters, opts.output_json,
+        opts.output_dir, opts.bots_cfg)
     sys.exit(checker.check())
 
 
