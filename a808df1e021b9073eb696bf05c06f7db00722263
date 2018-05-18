@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e88bfdfb_d6f54da8",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-18T18:54:55Z",
+      "side": 1,
+      "message": "This deletes all the data in Template2ApprovalValue, which is necessary because the Template2ApprovalValue phase_id column will contain Template2Phase ids that won\u0027t match IssuePhaseDef ids.\n\nTRUNCATE TABLE basically DROPS the entire table and re-CREATES it. I don\u0027t think it should be a problem to execute in staging/prod, but I also don\u0027t know what our staging/prod SQL issues have been caused by, so I don\u0027t know if there\u0027s a better way to do this.",
+      "range": {
+        "startLine": 1514,
+        "startChar": 0,
+        "endLine": 1514,
+        "endChar": 38
+      },
+      "revId": "a808df1e021b9073eb696bf05c06f7db00722263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
