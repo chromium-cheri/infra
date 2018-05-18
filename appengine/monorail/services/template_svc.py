@@ -29,7 +29,7 @@ TEMPLATE2ADMIN_COLS = ['template_id', 'admin_id']
 TEMPLATE2FIELDVALUE_COLS = [
     'template_id', 'field_id', 'int_value', 'str_value', 'user_id',
     'date_value', 'url_value']
-TEMPLATE2PHASE_COLS = ['id', 'template_id', 'name', 'rank']
+ISSUEPHASEDEF_COLS = ['id', 'name', 'rank']
 TEMPLATE2APPROVALVALUE_COLS = [
     'approval_id', 'template_id', 'phase_id', 'status']
 
@@ -39,7 +39,7 @@ TEMPLATE2LABEL_TABLE_NAME = 'Template2Label'
 TEMPLATE2ADMIN_TABLE_NAME = 'Template2Admin'
 TEMPLATE2COMPONENT_TABLE_NAME = 'Template2Component'
 TEMPLATE2FIELDVALUE_TABLE_NAME = 'Template2FieldValue'
-TEMPLATE2PHASE_TABLE_NAME = 'Template2Phase'
+ISSUEPHASEDEF_TABLE_NAME = 'IssuePhaseDef'
 TEMPLATE2APPROVALVALUE_TABLE_NAME = 'Template2ApprovalValue'
 
 
@@ -83,8 +83,9 @@ class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
       template2fieldvalue_rows = self.template_service.\
           template2fieldvalue_tbl.Select(
             cnxn, cols=TEMPLATE2FIELDVALUE_COLS, template_id=template_ids)
-      template2phase_rows = self.template_service.template2phase_tbl.Select(
-          cnxn, cols=TEMPLATE2PHASE_COLS, template_id=template_ids)
+      issuephasedef_rows = self.template_service.issuephasedef_tbl.Select(
+          cnxn, cols=ISSUEPHASEDEF_COLS, template_id=template_ids)
+      # TODO(jojwang): come back to this
       template2approvalvalue_rows = self.template_service.\
           template2approvalvalue_tbl.Select(
             cnxn, cols=TEMPLATE2APPROVALVALUE_COLS, template_id=template_ids)
@@ -132,7 +133,7 @@ class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
             status=tracker_pb2.ApprovalStatus(status.upper()))
         phase_to_av_dict[phase_id].append(approval_value)
 
-      for phase_row in template2phase_rows:
+      for phase_row in issuephasedef_rows:
         (phase_id, template_id, name, rank) = phase_row
         phase = tracker_pb2.Phase(
             phase_id=phase_id, name=name, rank=rank)
@@ -156,8 +157,8 @@ class TemplateService(object):
     self.template2admin_tbl = sql.SQLTableManager(TEMPLATE2ADMIN_TABLE_NAME)
     self.template2fieldvalue_tbl = sql.SQLTableManager(
         TEMPLATE2FIELDVALUE_TABLE_NAME)
-    self.template2phase_tbl = sql.SQLTableManager(
-        TEMPLATE2PHASE_TABLE_NAME)
+    self.issuephasedef_tbl = sql.SQLTableManager(
+        ISSUEPHASEDEF_TABLE_NAME)
     self.template2approvalvalue_tbl = sql.SQLTableManager(
         TEMPLATE2APPROVALVALUE_TABLE_NAME)
 
@@ -270,8 +271,8 @@ class TemplateService(object):
 
     if phases:
       for phase in phases:
-        phase_id = self.template2phase_tbl.InsertRow(
-            cnxn, template_id=template_id, name=phase.name,
+        phase_id = self.issuephasedef_tbl.InsertRow(
+            cnxn, name=phase.name,
             rank=phase.rank, commit=False)
         self.template2approvalvalue_tbl.InsertRows(
             cnxn, TEMPLATE2APPROVALVALUE_COLS,
@@ -366,10 +367,10 @@ class TemplateService(object):
     if phases is not None:
       self.template2approvalvalue_tbl.Delete(
           cnxn, template_id=template_id, commit=False)
-      self.template2phase_tbl.Delete(
+      self.issuephasedef_tbl.Delete(
           cnxn, template_id=template_id, commit=False)
       for phase in phases:
-        phase_id = self.template2phase_tbl.InsertRow(
+        phase_id = self.issuephasedef_tbl.InsertRow(
             cnxn, template_id=template_id, name=phase.name, rank=phase.rank,
             commit=False)
         self.template2approvalvalue_tbl.InsertRows(
@@ -392,7 +393,7 @@ class TemplateService(object):
         cnxn, template_id=template_id, commit=False)
     self.template2approvalvalue_tbl.Delete(
         cnxn, template_id=template_id, commit=False)
-    self.template2phase_tbl.Delete(
+    self.issuephasedef_tbl.Delete(
           cnxn, template_id=template_id, commit=False)
     self.template_tbl.Delete(cnxn, id=template_id, commit=False)
 
