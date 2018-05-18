@@ -148,7 +148,8 @@ class TemplateHelpers(unittest.TestCase):
         '1@ex.com', ['label1', 'label1'], {1: ['NO'], 2: ['MOOD']},
         ['BackEnd'], True, True, '2@ex.com', False, [], {}, [])
     (admin_ids, owner_id, component_ids,
-     field_values, phases) = template_helpers.GetTemplateInfoFromParsed(
+     field_values, phases,
+     approval_values) = template_helpers.GetTemplateInfoFromParsed(
         self.mr, self.services, parsed, self.config)
     self.assertEqual(admin_ids, [222L])
     self.assertEqual(owner_id, 111L)
@@ -156,6 +157,7 @@ class TemplateHelpers(unittest.TestCase):
     self.assertEqual(field_values[0].str_value, 'NO')
     self.assertEqual(field_values[1].str_value, 'MOOD')
     self.assertEqual(phases, [])
+    self.assertEqual(approval_values, [])
 
   def testGetTemplateInfoFromParsed_Errors(self):
     self.config.field_defs.extend([self.fd_1, self.fd_2])
@@ -164,7 +166,8 @@ class TemplateHelpers(unittest.TestCase):
         '4@ex.com', ['label1', 'label1'], {1: ['NO'], 2: ['MOOD']},
         ['BackEnd'], True, True, '2@ex.com', False, [], {}, [])
     (admin_ids, _owner_id, _component_ids,
-     field_values, phases) = template_helpers.GetTemplateInfoFromParsed(
+     field_values, phases,
+     approvals_values) = template_helpers.GetTemplateInfoFromParsed(
         self.mr, self.services, parsed, self.config)
     self.assertEqual(admin_ids, [222L])
     self.assertEqual(field_values[0].str_value, 'NO')
@@ -172,8 +175,9 @@ class TemplateHelpers(unittest.TestCase):
     self.assertEqual(self.mr.errors.owner, 'Owner not found.')
     self.assertEqual(self.mr.errors.components, 'Unknown component BackEnd')
     self.assertEqual(phases, [])
+    self.assertEqual(approval_values, [])
 
-  def testGetPhasesFromParsed_Normal(self):
+  def testGetPhasesAndApprovalsFromParsed_Normal(self):
     self.config.field_defs.extend([self.fd_1, self.fd_2])
     self.config.approval_defs.extend([self.ad_3, self.ad_4, self.ad_5])
 
@@ -181,21 +185,24 @@ class TemplateHelpers(unittest.TestCase):
     approvals_by_phase_idx = {0: [3, 4], 2: [5]}
     required_approval_ids = [3, 5]
 
-    phases = template_helpers._GetPhasesFromParsed(
+    phases, approval_values = template_helpers._GetPhasesAndApprovalsFromParsed(
         self.mr, phase_names, approvals_by_phase_idx, required_approval_ids)
     self.assertEqual(len(phases), 2)
+    self.assertEqual(len(approval_values), 3)
 
     canary = tracker_bizobj.FindPhase('canary', phases)
     self.assertEqual(canary.rank, 0)
-    av_3 = tracker_bizobj.FindApprovalValueByID(3, canary.approval_values)
+    av_3 = tracker_bizobj.FindApprovalValueByID(3, approval_values)
     self.assertEqual(av_3.status, tracker_pb2.ApprovalStatus.NEEDS_REVIEW)
-    av_4 = tracker_bizobj.FindApprovalValueByID(4, canary.approval_values)
+    av_4 = tracker_bizobj.FindApprovalValueByID(4, approval_values)
     self.assertEqual(av_4.status, tracker_pb2.ApprovalStatus.NOT_SET)
+    self.assertEqual(av_4.phase_id, canary.phase_id)
 
     stable_exp = tracker_bizobj.FindPhase('stable-exp', phases)
     self.assertEqual(stable_exp.rank, 2)
-    av_5 = tracker_bizobj.FindApprovalValueByID(5, stable_exp.approval_values)
+    av_5 = tracker_bizobj.FindApprovalValueByID(5, approval_values)
     self.assertEqual(av_5.status, tracker_pb2.ApprovalStatus.NEEDS_REVIEW)
+    self.assertEqual(av_5.phase_id, stable_exp.phase_id)
 
     self.assertIsNone(self.mr.errors.phase_approvals)
 
