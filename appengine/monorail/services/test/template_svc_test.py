@@ -29,7 +29,7 @@ class TemplateTwoLevelCacheTest(unittest.TestCase):
     self.template_2lc.template_service.template2component_tbl = Mock()
     self.template_2lc.template_service.template2admin_tbl = Mock()
     self.template_2lc.template_service.template2fieldvalue_tbl = Mock()
-    self.template_2lc.template_service.template2phase_tbl = Mock()
+    self.template_2lc.template_service.issuephasedef_tbl = Mock()
     self.template_2lc.template_service.template2approvalvalue_tbl = Mock()
 
   def testFetchItems_Empty(self):
@@ -43,7 +43,7 @@ class TemplateTwoLevelCacheTest(unittest.TestCase):
         .return_value = []
     self.template_2lc.template_service.template2fieldvalue_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2phase_tbl.Select\
+    self.template_2lc.template_service.issuephasedef_tbl.Select\
         .return_value = []
     self.template_2lc.template_service.template2approvalvalue_tbl.Select\
         .return_value = []
@@ -100,7 +100,7 @@ class TemplateTwoLevelCacheTest(unittest.TestCase):
 
     self.template_2lc.template_service.template2approvalvalue_tbl.Select\
         .return_value = [av1_row, av2_row]
-    self.template_2lc.template_service.template2phase_tbl.Select\
+    self.template_2lc.template_service.issuephasedef_tbl.Select\
         .return_value = [phase1_row, phase2_row]
 
     actual = self.template_2lc.FetchItems(cnxn=None, keys=[1, 2])
@@ -194,7 +194,7 @@ class CreateIssueTemplateDefTest(TemplateServiceTest):
     self.template_service.template2component_tbl.InsertRows = Mock()
     self.template_service.template2admin_tbl.InsertRows = Mock()
     self.template_service.template2fieldvalue_tbl.InsertRows = Mock()
-    self.template_service.template2phase_tbl.InsertRow = Mock(return_value=81)
+    self.template_service.issuephasedef_tbl.InsertRow = Mock(return_value=81)
     self.template_service.template2approvalvalue_tbl.InsertRows = Mock()
     self.template_service.template_2lc._StrToKey = Mock(return_value=789)
 
@@ -235,7 +235,7 @@ class CreateIssueTemplateDefTest(TemplateServiceTest):
         .assert_called_once_with(self.cnxn,
             template_svc.TEMPLATE2FIELDVALUE_COLS,
             [(1, 1, None, 'somestring', None, None, None)], commit=False)
-    self.template_service.template2phase_tbl.InsertRow\
+    self.template_service.issuephasedef_tbl.InsertRow\
         .assert_called_once_with(self.cnxn, template_id=1, name='Canary',
             rank=11, commit=False)
     self.template_service.template2approvalvalue_tbl.InsertRows\
@@ -258,8 +258,8 @@ class UpdateIssueTemplateDefTest(TemplateServiceTest):
     self.template_service.template2admin_tbl.Delete = Mock()
     self.template_service.template2admin_tbl.InsertRows = Mock()
     self.template_service.template2approvalvalue_tbl.Delete = Mock()
-    self.template_service.template2phase_tbl.Delete = Mock()
-    self.template_service.template2phase_tbl.InsertRow = Mock(return_value=1)
+    self.template_service.issuephasedef_tbl.Delete = Mock()
+    self.template_service.issuephasedef_tbl.InsertRow = Mock(return_value=1)
     self.template_service.template2approvalvalue_tbl.InsertRows = Mock()
     self.template_service.template_2lc._StrToKey = Mock(return_value=789)
 
@@ -290,9 +290,9 @@ class UpdateIssueTemplateDefTest(TemplateServiceTest):
             [(1, 111L)], commit=False)
     self.template_service.template2approvalvalue_tbl.Delete\
         .assert_called_once_with(self.cnxn, template_id=1, commit=False)
-    self.template_service.template2phase_tbl.Delete\
+    self.template_service.issuephasedef_tbl.Delete\
         .assert_called_once_with(self.cnxn, template_id=1, commit=False)
-    self.template_service.template2phase_tbl.InsertRow\
+    self.template_service.issuephasedef_tbl.InsertRow\
         .assert_called_once_with(self.cnxn, template_id=1, name='Canary',
             rank=11, commit=False)
     self.template_service.template2approvalvalue_tbl.InsertRows\
@@ -312,7 +312,7 @@ class DeleteTemplateTest(TemplateServiceTest):
     self.template_service.template2admin_tbl.Delete = Mock()
     self.template_service.template2fieldvalue_tbl.Delete = Mock()
     self.template_service.template2approvalvalue_tbl.Delete = Mock()
-    self.template_service.template2phase_tbl.Delete = Mock()
+    self.template_service.issuephasedef_tbl.Delete = Mock()
     self.template_service.template_tbl.Delete = Mock()
     self.template_service.template_2lc._StrToKey = Mock(return_value=789)
 
@@ -328,7 +328,7 @@ class DeleteTemplateTest(TemplateServiceTest):
         .assert_called_once_with(self.cnxn, template_id=1, commit=False)
     self.template_service.template2approvalvalue_tbl.Delete\
         .assert_called_once_with(self.cnxn, template_id=1, commit=False)
-    self.template_service.template2phase_tbl.Delete\
+    self.template_service.issuephasedef_tbl.Delete\
         .assert_called_once_with(self.cnxn, template_id=1, commit=False)
     self.template_service.template_tbl.Delete\
         .assert_called_once_with(self.cnxn, id=1, commit=False)
