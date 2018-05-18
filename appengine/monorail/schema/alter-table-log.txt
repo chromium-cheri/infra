@@ -1507,3 +1507,6 @@ DROP TABLE Issue2Phase;
 
 ALTER TABLE Issue2FieldValue DROP INDEX field_id_5;
 ALTER TABLE Issue2FieldValue ADD INDEX (field_id, issue_shard, url_value(255));
+
+==================================================================
+TODO(jojwang):monorail:3756, DROP TABLE Template2Phase;
