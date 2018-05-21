@@ -118,8 +118,15 @@ class HttpInterceptorBase(object):
 class LoggingInterceptor(HttpInterceptorBase):
   """A minimal interceptor that logs status code and url."""
 
+  def __init__(self, *args, **kwargs):
+    self.no_error_logging_statuses = kwargs.pop('no_error_logging_statuses', [])
+    super(LoggingInterceptor, self).__init__(*args, **kwargs)
+
+
   def OnResponse(self, request, response):
-    if response.get('status_code') != 200:
+    if response.get('status_code') in self.no_error_logging_statuses:
+      pass
+    elif response.get('status_code') != 200:
       logging.info('request to %s responded with %d http status and headers %s',
                    request.get('url'), response.get('status_code', 0),
                    json.dumps(response.get('headers', {}).items()))
