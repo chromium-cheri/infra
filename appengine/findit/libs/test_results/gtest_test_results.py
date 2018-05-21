@@ -131,61 +131,6 @@ class GtestTestResults(BaseTestResults):
     # If the disabled tests array is empty, we assume the test is enabled.
     return test_name in all_tests and test_name not in disabled_tests
 
-  @staticmethod
-  def GetMergedTestResults(shard_results):
-    """Merges the shards into one.
-
-    Args:
-      shard_results (list): A list of dicts with individual shard results.
-
-    Returns:
-      A dict with the following form:
-      {
-        'all_tests':[
-          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/0',
-          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/1',
-          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/10',
-          ...
-        ]
-        'per_iteration_data':[
-          {
-            'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/109': [
-              {
-                'elapsed_time_ms': 4719,
-                'losless_snippet': true,
-                'output_snippet': '[ RUN      ] run outputs\\n',
-                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFsbEZvcm1zL0Zvcm1T'
-                'status': 'SUCCESS'
-              }
-            ],
-          },
-          ...
-        ]
-      }
-    """
-    if len(shard_results) == 1:
-      return shard_results[0]
-
-    def MergeListsOfDicts(merged, shard):
-      """Merges the ith dict each list into one dict."""
-      output = []
-      for i in xrange(max(len(merged), len(shard))):
-        merged_dict = merged[i] if i < len(merged) else {}
-        shard_dict = shard[i] if i < len(shard) else {}
-        output_dict = merged_dict.copy()
-        output_dict.update(shard_dict)
-        output.append(output_dict)
-      return output
-
-    merged_results = {'all_tests': set(), 'per_iteration_data': []}
-    for shard_result in shard_results:
-      merged_results['all_tests'].update(shard_result.get('all_tests', []))
-      merged_results['per_iteration_data'] = MergeListsOfDicts(
-          merged_results['per_iteration_data'],
-          shard_result.get('per_iteration_data', []))
-    merged_results['all_tests'] = sorted(merged_results['all_tests'])
-    return merged_results
-
   def GetFailedTestsInformation(self):
     """Parses the json data to get all the reliable failures' information."""
     failed_test_log = {}
@@ -251,6 +196,136 @@ class GtestTestResults(BaseTestResults):
       error_str = 'test_location not found for %s.' % test_name
       return None, error_str
     return test_location, None
+
+  def GetClassifiedTestResults(self):
+    """Parses gtest results, counts and classifies test results by:
+      * status_group: passes/failures/skips/unknowns,
+      * status: actual result status.
+
+    Also counts number of expected and unexpected results for each test:
+      for gtest results, assumes SUCCESS is expected result,
+      so all the other statuses will be considered as unexpected.
+
+    Returns:
+      A dict in below format:
+        {
+            'test': {
+                'total_run': 30,
+                'num_expected_results': 10,
+                'num_unexpected_results': 20,
+                'results': {
+                    'passes': {
+                        'SUCCESS': 10
+                    },
+                    'failures': {
+                        'FAILURE': 20
+                    },
+                    'skips': {},
+                    'unknowns': {}
+                }
+            }
+        }
+    """
+    if not self.IsTestResultUseful():
+      return {}
+
+    def ClassifyOneResult(test_result, status):
+      if status == 'SUCCESS':
+        test_result['results']['passes'][status] += 1
+        test_result['num_expected_results'] += 1
+      else:
+        if status == 'SKIPPED':
+          test_result['results']['skips'][status] += 1
+        elif status == 'UNKNOWN':
+          test_result['results']['unknowns'][status] += 1
+        else:
+          test_result['results']['failures'][status] += 1
+        test_result['num_unexpected_results'] += 1
+
+    test_results = {}
+    for iteration in self.test_results_json['per_iteration_data']:
+      for test_name, tests in iteration.iteritems():
+        base_test_name = _RemoveAllPrefixesFromTestName(test_name)
+        if not test_results.get(base_test_name):
+          test_results[base_test_name] = {
+              'total_run': 0,
+              'num_expected_results': 0,
+              'num_unexpected_results': 0,
+              'results': {
+                  'passes': defaultdict(int),
+                  'failures': defaultdict(int),
+                  'skips': defaultdict(int),
+                  'unknowns': defaultdict(int),
+              }
+          }
+
+        if base_test_name == test_name:
+          test_results[base_test_name]['total_run'] += len(tests)
+          for test in tests:
+            ClassifyOneResult(test_results[base_test_name], test['status'])
+        else:
+          # PRE_ tests, only count the failures.
+          for test in tests:
+            if test['status'] != 'SUCCESS':
+              test_results[base_test_name]['total_run'] += 1
+              ClassifyOneResult(test_results[base_test_name], test['status'])
+
+    return test_results
+
+  @staticmethod
+  def GetMergedTestResults(shard_results):
+    """Merges the shards into one.
+
+    Args:
+      shard_results (list): A list of dicts with individual shard results.
+
+    Returns:
+      A dict with the following form:
+      {
+        'all_tests':[
+          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/0',
+          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/1',
+          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/10',
+          ...
+        ]
+        'per_iteration_data':[
+          {
+            'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/109': [
+              {
+                'elapsed_time_ms': 4719,
+                'losless_snippet': true,
+                'output_snippet': '[ RUN      ] run outputs\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFsbEZvcm1zL0Zvcm1T'
+                'status': 'SUCCESS'
+              }
+            ],
+          },
+          ...
+        ]
+      }
+    """
+    if len(shard_results) == 1:
+      return shard_results[0]
+
+    def MergeListsOfDicts(merged, shard):
+      """Merges the ith dict each list into one dict."""
+      output = []
+      for i in xrange(max(len(merged), len(shard))):
+        merged_dict = merged[i] if i < len(merged) else {}
+        shard_dict = shard[i] if i < len(shard) else {}
+        output_dict = merged_dict.copy()
+        output_dict.update(shard_dict)
+        output.append(output_dict)
+      return output
+
+    merged_results = {'all_tests': set(), 'per_iteration_data': []}
+    for shard_result in shard_results:
+      merged_results['all_tests'].update(shard_result.get('all_tests', []))
+      merged_results['per_iteration_data'] = MergeListsOfDicts(
+          merged_results['per_iteration_data'],
+          shard_result.get('per_iteration_data', []))
+    merged_results['all_tests'] = sorted(merged_results['all_tests'])
+    return merged_results
 
   @staticmethod
   def IsTestResultsInExpectedFormat(test_results_json):
