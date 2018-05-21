@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "afe6c444_9882f301",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-attachment-gallery.html",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-21T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c59d17_1871134a",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 9
+      },
+      "revId": "3c7c9479f50c91657982b1fbc3b9a22af2df3ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a6cecb_9065fe29",
         "filename": "crdx/chopsui/chops-timestamp.html",
         "patchSetId": 19
@@ -40,6 +64,24 @@
       "revId": "3c7c9479f50c91657982b1fbc3b9a22af2df3ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8192a68_84517ef8",
+        "filename": "crdx/chopsui/chops-timestamp.html",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-21T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a6cecb_9065fe29",
+      "revId": "3c7c9479f50c91657982b1fbc3b9a22af2df3ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
