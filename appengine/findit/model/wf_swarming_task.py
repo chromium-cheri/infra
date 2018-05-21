@@ -70,7 +70,7 @@ class WfSwarmingTask(BaseBuildModel, BaseSwarmingTask):
     classified_tests = defaultdict(list)
     for test_name, test_statuses in self.tests_statuses.iteritems():
       results = test_statuses['results']
-      if ((results.get('num_expected_results') or 0) > 0 or
+      if ((test_statuses.get('num_expected_results') or 0) > 0 or
           results.get('passes')):
         # There are expected results, or there are test runs succeed,
         # classifies the test as a flake.

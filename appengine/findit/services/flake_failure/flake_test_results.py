@@ -26,6 +26,7 @@ def GetPassFailCountsFromSwarmingRerun(test_results_json):
       test_results_json).GetClassifiedTestResults()
 
   # There should be exactly 1 test that was run.
+  print classified_test_results
   assert len(classified_test_results.keys()) == 1
 
   test_name = classified_test_results.keys()[0]
