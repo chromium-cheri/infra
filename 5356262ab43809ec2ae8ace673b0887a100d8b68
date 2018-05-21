@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc3243d2_d2442dca",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba613f4_e37c531f",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a07e7d90_fb034673",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab8cca5_15b70c5d",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07e7d90_fb034673",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a7ff4eff_c18d0b6a",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9ec0d0_071f4fed",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a7e160_3a6da155",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c04581e_e1c4c2bf",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a7e160_3a6da155",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "debea44c_e17663be",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "1397f368_98887f3b",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bceb62f_76f43546",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21bd829_51ad0a07",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74dc1a6a_143ea1c0",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -160,6 +304,30 @@
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154c238c_0f4bbad6",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "This is the isolated target name, which is really the compile target that was isolated.\n\nTo avoid confusion, this is the test\u0027s .target_name property (from the chromium_tests recipe module), which will be surfaced by step_metadata, and it is expected to match the key of the swarm_hashes property surfaced by the isolate_tests step on the builders.",
+      "parentUuid": "74dc1a6a_143ea1c0",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "4c502b2a_98f11a4b",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb2b2e8_78d47565",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a423a628_65554a2e",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -206,6 +398,30 @@
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4cdeae3_a1bf4f04",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a423a628_65554a2e",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "e0a677af_26b05f3a",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5f8439_ee73e2dd",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d88e28_799416f9",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "78e8c547_6f385e4a",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d88e28_799416f9",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fe203fd_1a38401d",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -266,6 +530,30 @@
       "writtenOn": "2018-05-12T06:24:58Z",
       "side": 1,
       "message": "Not quite sure whether we need to include these three in the index or not. For a unique builder, hopefully the gitiles host/project/ref won\u0027t change.\n\nYou may talk to nodir@ on this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6428789_b38f23e6",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "After discussion with Nodir, we better not make assumptions like these. If the concern is the size of the indexes we can always (and probably should) regularly trim the data by age.",
+      "parentUuid": "8fe203fd_1a38401d",
       "range": {
         "startLine": 92,
         "startChar": 8,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "918762a2_717613d7",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24944929_c567c79d",
+      "range": {
+        "startLine": 96,
+        "startChar": 39,
+        "endLine": 96,
+        "endChar": 40
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87cb5308_dd2b5ef6",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "f740912e_46113ea9",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87cb5308_dd2b5ef6",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8391b212_e5b84c5d",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 4
@@ -344,6 +680,30 @@
       "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8f4850_04564283",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-21T17:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8391b212_e5b84c5d",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "5356262ab43809ec2ae8ace673b0887a100d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
