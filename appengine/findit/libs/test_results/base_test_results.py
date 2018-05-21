@@ -41,6 +41,37 @@ class BaseTestResults(object):
     """Gets test location for a specific test."""
     raise NotImplementedError()
 
+  def GetClassifiedTestResults(self):
+    """Parses test results, counts and classifies test results by:
+      * status_group: passes/failures/skips/unknowns,
+      * status: actual result status.
+
+    Also counts number of expected and unexpected results for each test.
+
+    Returns:
+      A dict in below format:
+        {
+          'test': {
+             'total_run': 30,
+             'num_expected_results':10,
+             'num_unexpected_results': 20,
+             'results': {
+                'passes': {
+                  'pass_status': 10
+                },
+                'failures': {
+                    'fail_status': 20
+                },
+                'skips': {
+                },
+                'unknowns': {
+                }
+             }
+          }
+        }
+    """
+    raise NotImplementedError()
+
   @staticmethod
   def GetMergedTestResults(shard_results):
     """Merges the shards into one.
