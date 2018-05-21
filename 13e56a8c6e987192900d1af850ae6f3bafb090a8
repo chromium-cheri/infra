@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d26e1a9a_3b066693",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-21T21:33:16Z",
+      "side": 0,
+      "message": "This method is simply moved to be closer to other static methods, no code change within it.",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 26
+      },
+      "revId": "13e56a8c6e987192900d1af850ae6f3bafb090a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
