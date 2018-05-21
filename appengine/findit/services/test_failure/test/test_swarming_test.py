@@ -237,7 +237,7 @@ class TestSwarmingTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(task.task_id, task_id)
 
   @mock.patch.object(
-      _GTEST_RESULTS, 'GetTestsRunStatuses', return_value='tests_statuses')
+      _GTEST_RESULTS, 'GetClassifiedTestResults', return_value='tests_statuses')
   @mock.patch.object(test_results_util, 'IsTestResultsValid', return_value=True)
   @mock.patch.object(
       test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
@@ -304,7 +304,7 @@ class TestSwarmingTest(wf_testcase.WaterfallTestCase):
     }, swarming_task.error)
 
   @mock.patch.object(
-      _GTEST_RESULTS, 'GetTestsRunStatuses', return_value='tests_statuses')
+      _GTEST_RESULTS, 'GetClassifiedTestResults', return_value='tests_statuses')
   @mock.patch.object(
       test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
   def testOnSwarmingTaskCompleted(self, *_):

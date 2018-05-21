@@ -163,25 +163,6 @@ class GtestTestResults(BaseTestResults):
     return self.test_results_json and any(
         self.test_results_json.get('per_iteration_data') or [])
 
-  def GetTestsRunStatuses(self):
-    """Parses test results and gets accumulated test run statuses.
-
-      Args:
-      test_results_json (dict): A dict of all test results in the task.
-
-    Returns:
-      tests_statuses (dict): A dict of different statuses for each test.
-    """
-    tests_statuses = defaultdict(lambda: defaultdict(int))
-    if self.test_results_json:
-      for iteration in self.test_results_json.get('per_iteration_data'):
-        for test_name, tests in iteration.iteritems():
-          tests_statuses[test_name]['total_run'] += len(tests)
-          for test in tests:
-            tests_statuses[test_name][test['status']] += 1
-
-    return tests_statuses
-
   def GetTestLocation(self, test_name):
     """Gets test location for a specific test."""
     test_locations = self.test_results_json.get('test_locations')
@@ -264,7 +245,11 @@ class GtestTestResults(BaseTestResults):
           for test in tests:
             ClassifyOneResult(test_results[base_test_name], test['status'])
         else:
-          # PRE_ tests, only count the failures.
+          # PRE_tests, consolidates such results into base tests' results.
+          # Failure of PRE_tests will stop base tests from running, so count
+          # failures of PRE_ tests into failures of base tests.
+          # But successful PRE_tests are prerequisites for base test to run,
+          # so ignore successful PRE+tests runs to prevent double counting.
           for test in tests:
             if test['status'] != 'SUCCESS':
               test_results[base_test_name]['total_run'] += 1
