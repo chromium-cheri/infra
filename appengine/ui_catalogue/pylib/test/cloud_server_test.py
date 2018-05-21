@@ -6,15 +6,17 @@ import json
 import os
 import sys
 
+from mock import Mock
 from mock import patch
 import unittest
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-from pylib import cloud_server
+with patch('gae_ts_mon.initialize', Mock()):
+  from pylib import cloud_server
+
 from pylib.third_party import cloudstorage
 from pylib.ui_catalogue import ScreenshotLoader
-
 
 
 TEST_DATA = [
