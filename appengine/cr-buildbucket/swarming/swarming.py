@@ -38,6 +38,7 @@ from components import auth
 from components import config as component_config
 from components import decorators
 from components import net
+from components import protoutil
 from components import utils
 from components.config import validation
 from google.appengine.api import app_identity
@@ -50,7 +51,6 @@ import webapp2
 from third_party import annotations_pb2
 
 from proto import project_config_pb2
-from proto import service_config_pb2
 from . import swarmingcfg as swarmingcfg_module
 from . import isolate
 import buildtags
@@ -59,7 +59,6 @@ import errors
 import events
 import gae_ts_mon
 import model
-import protoutil
 
 PUBSUB_TOPIC = 'swarming'
 PARAM_PROPERTIES = 'properties'
