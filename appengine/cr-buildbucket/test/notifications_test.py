@@ -9,8 +9,11 @@ from google.appengine.ext import ndb
 
 import webtest
 
+from components import auth
 from testing_utils import testing
 
+from proto import common_pb2
+from proto import notification_pb2
 from test import test_util
 import api_common
 import main
@@ -45,62 +48,115 @@ class NotificationsTest(testing.AppengineTestCase):
 
     self.patch('components.pubsub.publish', autospec=True)
 
-  def test_no_pubsub_callback(self):
-    build = model.Build(
+    self.build = model.Build(
         id=1,
-        bucket='chromium',
-        create_time=datetime.datetime(2017, 1, 1),
-    )
-
-    @ndb.transactional
-    def txn():
-      build.put()
-      notifications.enqueue_notifications_async(build).get_result()
-
-    txn()
-
-    (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
-    self.assertEqual(queue_name, 'backend-default')
-    self.assertEqual(len(tasks), 1)
-    t = tasks[0]
-    self.assertEqual(t.url, '/internal/task/buildbucket/pubsub')
-    self.assertEqual(
-        t.headers['Pubsub-Topic'],
-        'projects/testbed-test/topics/builds')
-    self.assertEqual(
-        t.headers['Pubsub-Attrs'],
-        json.dumps({'build_id': '1'}))
-    self.assertEqual(t.payload, json.dumps(
-        {
-            'build': api_common.build_to_dict(build),
-            'hostname': 'buildbucket.example.com',
+        project='chromium',
+        bucket='luci.chromium.try',
+        parameters={
+            model.BUILDER_PARAMETER: 'linux-rel',
         },
-        sort_keys=True))
-
-  def test_callback(self):
-    build = model.Build(
-        id=1,
-        bucket='chromium',
+        created_by=auth.Identity('user', 'john@example.com'),
+        status=model.BuildStatus.COMPLETED,
+        result=model.BuildResult.SUCCESS,
         create_time=datetime.datetime(2017, 1, 1),
-        pubsub_callback=model.PubSubCallback(
-            topic='projects/example/topics/buildbucket',
-            user_data='hello',
-            auth_token='secret',
-        ),
+        complete_time=datetime.datetime(2017, 1, 2),
     )
 
+  def test_pubsub(self):
     @ndb.transactional
     def txn():
-      build.put()
-      notifications.enqueue_notifications_async(build).get_result()
+      self.build.put()
+      notifications.enqueue_notifications_async(self.build).get_result()
 
     txn()
 
     (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
     self.assertEqual(queue_name, 'backend-default')
     self.assertEqual(len(tasks), 2)
-    t = tasks[1]
+    t0 = tasks[0]
+    self.assertEqual(t0.url, '/internal/task/buildbucket/pubsub')
+    self.assertEqual(
+        t0.headers['Pubsub-Topic'],
+        'projects/testbed-test/topics/builds')
+    self.assertEqual(
+        t0.headers['Pubsub-Attrs'],
+        json.dumps({'build_id': '1'}))
+    self.assertEqual(t0.payload, json.dumps(
+        {
+            'build': api_common.build_to_dict(self.build),
+            'hostname': 'buildbucket.example.com',
+        },
+        sort_keys=True))
+
+    t1 = tasks[1]
+    self.assertEqual(t1.url, '/internal/task/buildbucket/pubsub')
+    self.assertEqual(
+        t1.headers['Pubsub-Topic'],
+        'projects/testbed-test/topics/builds_v2')
+    self.assertEqual(
+        t1.headers['Pubsub-Attrs'],
+        json.dumps({'build_id': '1'}))
+    notif = notification_pb2.Notification()
+    notif.MergeFromString(t1.payload)
+    self.assertEqual(notif.hostname, 'buildbucket.example.com')
+    self.assertEqual(notif.build.id, self.build.key.id())
+    self.assertEqual(
+        notif.trigger,
+        notification_pb2.NotificationTrigger(
+            build_status_change=(
+                notification_pb2.NotificationTrigger.BuildStatusChange(
+                    new_status=common_pb2.SUCCESS)),
+        ),
+    )
+
+  def test_callback(self):
+    self.build.pubsub_callback = model.PubSubCallback(
+        topic='projects/example/topics/buildbucket',
+        user_data='hello',
+        auth_token='secret',
+    )
+
+    @ndb.transactional
+    def txn():
+      self.build.put()
+      notifications.enqueue_notifications_async(self.build).get_result()
+
+    txn()
+
+    (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
+    self.assertEqual(queue_name, 'backend-default')
+    self.assertEqual(len(tasks), 3)
+    t = tasks[2]
     self.assertEqual(
         t.headers['Pubsub-Attrs'],
         json.dumps({'build_id': '1', 'auth_token': 'secret'}))
     self.assertEqual(json.loads(t.payload)['user_data'], 'hello')
+
+  def test_callback_v2(self):
+    self.build.pubsub_callback = model.PubSubCallback(
+        topic='projects/example/topics/buildbucket',
+        user_data='hello',
+        auth_token='secret',
+        v2=True,
+    )
+
+    @ndb.transactional
+    def txn():
+      assert isinstance(self.build.pubsub_callback.user_data, str)
+      self.build.put()
+      notifications.enqueue_notifications_async(self.build).get_result()
+
+    txn()
+
+    (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
+    self.assertEqual(queue_name, 'backend-default')
+    self.assertEqual(len(tasks), 3)
+    t = tasks[2]
+    self.assertEqual(
+        t.headers['Pubsub-Attrs'],
+        json.dumps({'build_id': '1', 'auth_token': 'secret'}))
+    notif = notification_pb2.Notification()
+    notif.MergeFromString(t.payload)
+    self.assertEqual(notif.hostname, 'buildbucket.example.com')
+    self.assertEqual(notif.build.id, self.build.key.id())
+    self.assertEqual(notif.user_data, 'hello')

@@ -44,9 +44,9 @@ def on_build_started(build):  # pragma: no cover
 
 
 @ndb.tasklet
-def on_build_completing_async(build):  # pragma: no cover
+def on_build_completing_async(build, build_ann=None):  # pragma: no cover
   yield (
-      notifications.enqueue_notifications_async(build),
+      notifications.enqueue_notifications_async(build, build_ann),
       bq.enqueue_bq_export_async(build),
   )
 
