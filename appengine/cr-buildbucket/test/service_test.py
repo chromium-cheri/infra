@@ -1436,47 +1436,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     with self.assertRaises(errors.InvalidInputError):
       service.start(1, None, None, False)
 
-  @contextlib.contextmanager
-  def callback_test(self):
-    self.test_build.key = ndb.Key(model.Build, 1)
-    self.test_build.pubsub_callback = model.PubSubCallback(
-        topic='projects/example/topics/buildbucket',
-        user_data='hello',
-        auth_token='secret',
-    )
-    self.test_build.put()
-    yield
-    notifications.enqueue_tasks_async.assert_called_with(
-        'backend-default', [
-            {
-                'url':
-                    '/internal/task/buildbucket/notify/1',
-                'payload':
-                    json.dumps({
-                        'id': 1,
-                        'mode': 'global',
-                    }, sort_keys=True),
-                'age_limit_sec':
-                    model.BUILD_TIMEOUT.total_seconds(),
-            },
-            {
-                'url':
-                    '/internal/task/buildbucket/notify/1',
-                'payload':
-                    json.dumps({
-                        'id': 1,
-                        'mode': 'callback',
-                    }, sort_keys=True),
-                'age_limit_sec':
-                    model.BUILD_TIMEOUT.total_seconds(),
-            },
-        ])
-
-  def test_start_creates_notification_task(self):
-    self.lease()
-    with self.callback_test():
-      self.start()
-
   ################################## HEARTBEAT #################################
 
   def test_heartbeat(self):
@@ -1622,12 +1581,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_complete_not_started_build(self):
     self.lease()
     self.succeed()
-
-  def test_completion_creates_notification_task(self):
-    self.lease()
-    self.start()
-    with self.callback_test():
-      self.succeed()
 
   ########################## RESET EXPIRED BUILDS ##############################
 
