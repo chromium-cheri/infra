@@ -149,14 +149,10 @@ def _build_to_v2(bid, build, build_ann):
     return None, True
 
   try:
-    build_v2 = v2.build_to_v2_partial(build)
-
-    if build_ann:
-      build_v2.steps.extend(v2.parse_steps(build_ann))
-
-      for s in build_v2.steps:
-        s.summary_markdown = ''
-        s.ClearField('logs')
+    build_v2 = v2.build_to_v2(build, build_ann)
+    for s in build_v2.steps:
+      s.summary_markdown = ''
+      s.ClearField('logs')
 
     return build_v2, False
 
