@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26c73e06_1ea3e05d",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "nit: Just a personal thing, but I\u0027m wondering whether we should stay away from naming functions/variables with \u0027legacy\u0027 in them, as it may be difficult to trace what the legacy format is. How about just making it clear in the docstring/comments that this is to parse a legacy format as you already have? Just an idea, feel free to ignore if you feel differently",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98248dc_c0689dee",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "would it better to make this a DTO?\n\nclass ClassifiedTests(StructuredObject):\n  flaky_tests \u003d list or ListOfBasestring\n  reliable_tests \u003d ...\n  ...",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788e2cf9_10876771",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "nit: consolidate this so more words are in the top line",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b107fe3d_9b22ea09",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "nit: clarify this is from from a flaky test result",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b846860_f3a443b7",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "nit: getting pass counts?",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e462c3e_ec46ba32",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your explanation for \"assume the test is expected to pass regardless ...\". What\u0027s \u0027expected/unexpected\u0027 mean exactly?",
+      "range": {
+        "startLine": 14,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e17702_c8871e7c",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "assumes --\u003e assume",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cae379_8db31838",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-22T18:11:21Z",
+      "side": 1,
+      "message": "nit: mind adding a string like the comment above in the assert?\n\nnum_tests_run \u003d len(classified_test_results.keys())\nassert num_tests_run \u003d\u003d 1, (\n    \u0027There should only be 1 test run, but got {}\u0027.format(num_tests_run))",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
