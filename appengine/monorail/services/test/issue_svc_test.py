@@ -377,6 +377,15 @@ class IssueServiceTest(unittest.TestCase):
     approval_values = [av_23, av_24]
     av_rows = [(23, 78901, 1, 'needs_review', None, None),
                (24, 78901, 1, 'not_set', None, None)]
+    ad_23 = tracker_pb2.ApprovalDef(
+        approval_id=23, approver_ids=[111L], survey='Question?')
+    ad_24 = tracker_pb2.ApprovalDef(
+        approval_id=24, approver_ids=[111L], survey='Question?')
+    config = self.services.config.GetProjectConfig(
+        self.cnxn, 789)
+    config.approval_defs.extend([ad_23, ad_24])
+    self.services.config.StoreConfig(self.cnxn, config)
+
     self.SetUpAllocateNextLocalID(789, None, None)
     self.SetUpInsertIssue(av_rows=av_rows)
     self.SetUpInsertComment(7890101, is_description=True)
@@ -385,6 +394,8 @@ class IssueServiceTest(unittest.TestCase):
         self.classifierResult(0.0))
     self.services.spam.RecordClassifierIssueVerdict(self.cnxn,
        mox.IsA(tracker_pb2.Issue), False, 1.0, False)
+    self.SetUpInsertComment(7890101, is_description=True, approval_id=23)
+    self.SetUpInsertComment(7890101, is_description=True, approval_id=24)
     self.SetUpUpdateIssuesModified(set())
     self.SetUpEnqueueIssuesForIndexing([78901])
 
@@ -1617,6 +1628,13 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, issue_1, comment, 222L, self.services.user)
     self.mox.VerifyAll()
 
+  #self.SetUpCreateIssueComment(7890101, is_description=True, approval_id=23)
+    #self.SetUpCreateIssueComment(7890101, is_description=True, approval_id=24)
+  def SetUpCreateIssueComment(issue_id, is_description=False, approval_id=None):
+    if is_description:
+      self.SetUpGetAttachmentsByID()
+    self.SetUpInsertIssue(issue_id, is_description=is_description, approval_id=approval_id)
+
   ### Approvals
 
   def testGetIssueApproval(self):
@@ -1716,6 +1734,12 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.SoftDeleteAttachment(
         self.cnxn, 789, 1, 0, 1234, self.services.user)
     self.mox.VerifyAll()
+
+  def SetUpGetAttachmentsByID(attachment_ids=None, attachment_rows=None):
+    attachment_ids = attachment_ids or []
+    self.services.issue.attachment_tbl.Select(
+        self.cnxn, cols=issue_svc.ATTACHMENT_COLS,
+        id=attachment_ids).AndReturn(attachment_rows)
 
   ### Reindex queue
 

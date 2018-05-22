@@ -645,6 +645,19 @@ class IssueService(object):
       self._config_service.InvalidateMemcache(
           [issue], key_prefix='nonviewable:')
 
+    # Create approval surveys
+    if approval_values:
+      approval_defs_by_id = {ad.approval_id: ad for ad in config.approval_defs}
+      for av in approval_values:
+        ad = approval_defs_by_id.get(av.approval_id)
+        if ad:
+          survey = tracker_helpers.MarkupDescriptionOnInput('', ad.survey)
+          self.CreateIssueComment(
+              cnxn, issue, reporter_id, content=survey, is_description=True,
+              approval_id=av.approval_id)
+        else:
+          logging.info('Could not find ApprovalDef with approval_id %r', av.approval_id)
+
     # Add a comment to existing issues saying they are now blocking or
     # blocked on this issue.
     blocked_add_issues = self.GetIssues(cnxn, blocked_on or [])
