@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c03055ed_c30bb837",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-22T14:21:11Z",
+      "side": 1,
+      "message": "Where does the 6 come from, and are there any circumstances where wkp.phases could be longer than 6?",
+      "range": {
+        "startLine": 165,
+        "startChar": 43,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "86dd898dbee4e57b7b18ea3b96700a2bb89131a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
