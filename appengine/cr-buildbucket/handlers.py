@@ -366,8 +366,8 @@ def get_backend_routes():
                     bq.CronExportBuildsExperimental),
       webapp2.Route(r'/internal/cron/buildbucket/unregister-builders',
                     UnregisterBuilders),
-      webapp2.Route(r'/internal/task/buildbucket/notify/<build_id:\d+>',
-                    notifications.TaskPublishNotification),
+      webapp2.Route(r'/internal/task/buildbucket/pubsub',
+                    notifications.PublishPubSubMessage),
       webapp2.Route(r'/internal/task/buildbucket/backfill-tag-index/<rest>',
                     TaskBackfillTagIndex),
       webapp2.Route(
