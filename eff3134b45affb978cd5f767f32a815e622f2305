@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5474ea1d_0ab10ce8",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28569d4b_57f196bd",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9477261_2d805f61",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab974c4b_7881fe99",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9477261_2d805f61",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30189d85_9e289358",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58f4354_ba1c82b6",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdafb570_6dc062c1",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-22T00:01:51Z",
       "side": 1,
       "message": "Do we need index for this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5ed0bf_d7833bcb",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "What use case did you have in mind?\n\nIf we are looking for all isolates for a given patch then we don\u0027t need a (composite) index.",
+      "parentUuid": "cdafb570_6dc062c1",
       "range": {
         "startLine": 62,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ecb97b37_58db7c24",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "It is possible, last time I checked. If we re-run an exact build at the same revision we might end up with a different hash if any of the built artifacts contains a timestamp of its compilation, for example.\n\nThe design of this feature does not distinguish between these, and will simply return the first match.\n\nIn theory rebuilding from identical source code with identical builder is a bad use of resources and should be avoided by whoever is scheduling the builds.",
+      "parentUuid": "956006e5_26ed5915",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa4fbaff_ed73add1",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f425f1b_8588affa",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa4fbaff_ed73add1",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "05738d43_785f1ba1",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3e3aa3_1b365570",
+      "range": {
+        "startLine": 113,
+        "startChar": 37,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4737bf01_553fe5b7",
         "filename": "appengine/findit/model/isolated_target.py",
         "patchSetId": 5
@@ -183,6 +351,30 @@
       "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00600440_715687c0",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-22T17:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4737bf01_553fe5b7",
+      "range": {
+        "startLine": 160,
+        "startChar": 40,
+        "endLine": 160,
+        "endChar": 48
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
