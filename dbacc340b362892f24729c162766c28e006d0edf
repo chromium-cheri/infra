@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b4a1a955_1c6b3372",
+        "filename": "appengine/findit/libs/test_results/base_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "Since this is an API function, could we clarify what is expected and unexpected preferably with concrete examples?",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1379bf52_80477f1a",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "What if the test itself is disabled? In that case, is SKIPPED counted as expected or not?",
+      "range": {
+        "startLine": 206,
+        "startChar": 33,
+        "endLine": 206,
+        "endChar": 40
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b974d2d_aa6d80cd",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 2
@@ -48,6 +94,52 @@
     },
     {
       "key": {
+        "uuid": "feaec251_d0361f74",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "runs",
+      "range": {
+        "startLine": 247,
+        "startChar": 21,
+        "endLine": 247,
+        "endChar": 26
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a68269_6b78a3ee",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "Add an explanation why we could only count the failures?",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 48
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf0cd200_1e4dc13a",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 2
@@ -64,6 +156,53 @@
         "startChar": 0,
         "endLine": 273,
         "endChar": 23
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5174b9c9_47a3ab3a",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "Do we need to transfer the data between pipelines or http requests? If not, DTO is an overkill because there is overhead to verify types and values, etc. However, a plain object instead of a dict sgtm.",
+      "parentUuid": "cf0cd200_1e4dc13a",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f629ef_de3129c2",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:17:36Z",
+      "side": 1,
+      "message": "Optional: is it possible to optimize it? As some test results are huge, this could use a lot of memory.\n\nIf no trivial work to get done here, maybe add a TODO or a note for now.",
+      "range": {
+        "startLine": 316,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 40
       },
       "revId": "dbacc340b362892f24729c162766c28e006d0edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
