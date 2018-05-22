@@ -60,6 +60,11 @@ class BaseTest(testing.AppengineTestCase):
         autospec=True,
         return_value=future(self.settings))
 
+    self.patch(
+        'notifications.enqueue_notifications_async',
+        autospec=True,
+        return_value=future(None))
+
 
 class SwarmingTest(BaseTest):
 

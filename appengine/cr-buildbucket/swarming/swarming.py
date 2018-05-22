@@ -1043,7 +1043,7 @@ def _sync_build_async(build_id, task_result, bucket, builder):
     build_run_result, build_run_result_error = yield (
         _load_build_run_result_async(task_result, bucket, builder))
 
-  build_annotations = _extract_build_annotations(
+  build_ann = _extract_build_annotations(
       ndb.Key(model.Build, build_id), build_run_result)
 
   @ndb.transactional_tasklet
@@ -1061,9 +1061,10 @@ def _sync_build_async(build_id, task_result, bucket, builder):
     if build.status == model.BuildStatus.STARTED:
       futures.append(events.on_build_starting_async(build))
     elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
-      futures.append(events.on_build_completing_async(build))
-      if build_annotations:
-        futures.append(build_annotations.put_async())
+      futures.append(
+          events.on_build_completing_async(build, build_ann=build_ann))
+      if build_ann:
+        futures.append(build_ann.put_async())
 
     yield futures
     raise ndb.Return(build)
