@@ -744,10 +744,12 @@ class FieldDefView(template_helpers.PBProxy):
         field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE):
       self.approvers = [user_views.get(approver_id) for
                              approver_id in approval_def.approver_ids]
-      self.survey = approval_def.survey
+      self.survey = approval_def.survey or ''
+      self.survey_questions = self.survey.split('\n')
     else:
       self.approvers = []
       self.survey = None
+      self.survey_text_runs = []
 
     self.docstring_short = template_helpers.FitUnsafeText(
         field_def.docstring, 200)
