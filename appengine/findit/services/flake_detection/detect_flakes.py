@@ -4,8 +4,6 @@
 
 import logging
 
-from google.appengine.ext import ndb
-
 from gae_libs import appengine_util
 from libs import time_util
 from model.flake.detection import flake_occurrence
@@ -219,6 +217,7 @@ def _StoreFlake(row):
   flake_type = flake_occurrence.FlakeTypeFromString(row['flake_type'])
   cq_name = row['cq_name']
   luci_project = row['luci_project']
+
   if (not timestamp or not test_name or not step_name or not master_name or
       not builder_name or not build_number or not build_id or not flake_type or
       not cq_name or not luci_project):
@@ -232,6 +231,9 @@ def _StoreFlake(row):
     flake.put()
 
   # Get or create the flake occurrence.
+
+  # TODO there is a bug, if occurence is already there, then we shouldn't add
+  # that flake to the changed list.
   occurrence = FlakeOccurrence.Get(step_name, test_name, build_id)
   if not occurrence:
     occurrence = FlakeOccurrence.Create(step_name, test_name, build_id,
@@ -246,8 +248,10 @@ def QueryAndStoreFlakes():
   """Run a query to fetch flake occurrences and kick off issue filing."""
   # Fetch rows.
   # TODO(crbug.com/825992): Store row in structured object.
+  
   success, rows = bigquery_helper.ExecuteQuery(
       appengine_util.GetApplicationId(), _CQ_FLAKES_QUERY)
+
   if not success:  # pragma: no cover
     logging.error('CQ flakes query failed, check logs for debugging.')
     return
@@ -265,6 +269,8 @@ def QueryAndStoreFlakes():
 
   logging.info('Total of %d parent flakes were affected.', len(changed_flakes))
 
+  return
+
   # For each of the changed flakes, check for bugs to be filed.
-  for flake in changed_flakes:
-    detection_filing_util.CheckAndFileBugForDetectedFlake(flake)
+  #for flake in changed_flakes:
+  #  detection_filing_util.CheckAndFileBugForDetectedFlake(flake)

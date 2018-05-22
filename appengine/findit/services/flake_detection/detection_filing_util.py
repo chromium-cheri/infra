@@ -26,6 +26,9 @@ _CQ_REJECTION_THRESHOLD = 3
 _OUTRIGHT_FLAKE_THRESHOLD = 1
 
 
+# There is another bug in this code, it checks the condition before a bug filing task
+# is pushed to the queue, so there is a chance that more than _MAX bugs will be filed.
+
 def HasFlakeDetectionUpdateLimitBeenReached():
   """Check if the daily limit for issue updating has been reached."""
   one_day_ago = time_util.GetUTCNow() - datetime.timedelta(days=1)

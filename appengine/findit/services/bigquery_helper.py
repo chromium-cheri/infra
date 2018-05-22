@@ -137,6 +137,7 @@ def _RowsResponseToDicts(schema, rows):
   parsed_rows = []
   for row in rows:
     parsed_rows.append(_AssignTypeToRow(schema, row))
+
   return parsed_rows
 
 
@@ -188,6 +189,10 @@ def QueryRequest(client,
     (boolean, [dict]) Boolean to indicate success/failure, and the rows that
         match the query.
   """
+  #query = "SELECT * FROM `chrome-infra-events.aggregated.cq_attempts` LIMIT 1"
+
+  """query = query + " LIMIT 10"
+
   body = {
       'kind': 'bigquery#queryRequest',
       'query': query,
@@ -197,7 +202,14 @@ def QueryRequest(client,
       'queryParameters': []
   }
   request = client.jobs().query(projectId=project_id, body=body)
-  response = request.execute(num_retries=_REQUEST_RETRIES)
+  response = request.execute(num_retries=_REQUEST_RETRIES)"""
+
+  #import json
+  #print json.dumps(response)
+
+  tmp = '{"kind": "bigquery#queryResponse", "rows": [{"f": [{"v": "1063317"}, {"v": "2"}, {"v": "false"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "linux-chromeos-rel"}, {"v": "8946314564165951248"}, {"v": "tryserver.chromium.chromiumos"}, {"v": "linux-chromeos-rel"}, {"v": "3890"}, {"v": "sync_integration_tests (with patch)"}, {"v": "SingleClientUserEventsSyncTest.PreserveConsentsOnDisableSync"}, {"v": "2018-05-17 03:59:06 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063315"}, {"v": "3"}, {"v": "false"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "linux-chromeos-rel"}, {"v": "8946314220783022944"}, {"v": "tryserver.chromium.chromiumos"}, {"v": "linux-chromeos-rel"}, {"v": "3892"}, {"v": "interactive_ui_tests (with patch)"}, {"v": "All/AutofillInteractiveIsolationTest.DeletingFrameUnderSuggestion/1"}, {"v": "2018-05-17 03:57:46 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1054525"}, {"v": "7"}, {"v": "false"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946146052711915376"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "50511"}, {"v": "browser_tests (with patch)"}, {"v": "HistoryApiTest.GetVisits"}, {"v": "2018-05-19 00:24:51 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1064593"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946263526364319456"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "49016"}, {"v": "net_unittests (with patch)"}, {"v": "URLRequestTestFTP.RawBodyBytes"}, {"v": "2018-05-17 17:49:37 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063997"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946273945284928320"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "48863"}, {"v": "net_unittests (with patch)"}, {"v": "SSLClientSocketReadTest.Read_WithFatalAlert/0"}, {"v": "2018-05-17 15:04:33 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063997"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946273945284928320"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "48863"}, {"v": "net_unittests (with patch)"}, {"v": "OCSPVerify/HTTPSOCSPVerifyTest.VerifyResult/23"}, {"v": "2018-05-17 15:04:33 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063997"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946273945284928320"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "48863"}, {"v": "net_unittests (with patch)"}, {"v": "SSLClientSocketReadTest.Read_Interrupted/0"}, {"v": "2018-05-17 15:04:33 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063997"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946273945284928320"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "48863"}, {"v": "net_unittests (with patch)"}, {"v": "OCSPVerify/HTTPSOCSPVerifyTest.VerifyResult/2"}, {"v": "2018-05-17 15:04:33 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1063997"}, {"v": "1"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "mac_chromium_rel_ng"}, {"v": "8946273945284928320"}, {"v": "tryserver.chromium.mac"}, {"v": "mac_chromium_rel_ng"}, {"v": "48863"}, {"v": "net_unittests (with patch)"}, {"v": "SSLClientSocketReadTest.Read_WithAsyncZeroReturn/1"}, {"v": "2018-05-17 15:04:33 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}, {"f": [{"v": "1056389"}, {"v": "3"}, {"v": "true"}, {"v": "chromium/chromium/src"}, {"v": "chromium"}, {"v": "try"}, {"v": "linux_chromium_rel_ng"}, {"v": "8946314828515190784"}, {"v": "tryserver.chromium.linux"}, {"v": "linux_chromium_rel_ng"}, {"v": "95764"}, {"v": "not_site_per_process_sync_integration_tests (with patch)"}, {"v": "SingleClientUserEventsSyncTest.PreserveConsentsOnDisableSync"}, {"v": "2018-05-17 04:04:57 UTC"}, {"v": "CQ_FALSE_REJECTION"}]}], "jobReference": {"projectId": "findit-for-me-staging", "location": "US", "jobId": "job_ZvxdTNgDNGVrlTJtzfTmzo-b1PCW"}, "jobComplete": true, "totalRows": "10", "totalBytesProcessed": "952895294926", "cacheHit": false, "schema": {"fields": [{"type": "STRING", "name": "issue", "mode": "NULLABLE"}, {"type": "STRING", "name": "patchset", "mode": "NULLABLE"}, {"type": "BOOLEAN", "name": "committed", "mode": "NULLABLE"}, {"type": "STRING", "name": "cq_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "luci_project", "mode": "NULLABLE"}, {"type": "STRING", "name": "bucket", "mode": "NULLABLE"}, {"type": "STRING", "name": "builder", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "build_id", "mode": "NULLABLE"}, {"type": "STRING", "name": "master_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "builder_name", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "build_number", "mode": "NULLABLE"}, {"type": "STRING", "name": "step_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "test_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "attempt_ts", "mode": "NULLABLE"}, {"type": "STRING", "name": "flake_type", "mode": "NULLABLE"}]}}'
+  import json
+  response = json.loads(tmp)
 
   if response.get('errors'):
     logging.error('QueryRequest reported errors: %s', response.get('errors'))
