@@ -9,7 +9,6 @@ from google.appengine.ext import ndb
 
 import webtest
 
-from components import pubsub
 from testing_utils import testing
 
 from test import test_util
@@ -46,7 +45,35 @@ class NotificationsTest(testing.AppengineTestCase):
 
     self.patch('components.pubsub.publish', autospec=True)
 
-  def test_pubsub_callback(self):
+  def test_no_pubsub_callback(self):
+    build = model.Build(
+        id=1,
+        bucket='chromium',
+        create_time=datetime.datetime(2017, 1, 1),
+    )
+
+    @ndb.transactional
+    def txn():
+      build.put()
+      notifications.enqueue_notifications_async(build).get_result()
+
+    txn()
+
+    (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
+    self.assertEqual(queue_name, 'backend-default')
+    self.assertEqual(len(tasks), 1)
+    t = tasks[0]
+    self.assertEqual(t.url, '/internal/task/buildbucket/pubsub')
+    self.assertEqual(
+        t.headers['Pubsub-Topic'],
+        'projects/testbed-test/topics/builds')
+    self.assertEqual(json.loads(t.headers['Pubsub-Attrs']), {'build_id': '1'})
+    self.assertEqual(json.loads(t.payload), {
+        'build': api_common.build_to_dict(build),
+        'hostname': 'buildbucket.example.com',
+    })
+
+  def test_callback(self):
     build = model.Build(
         id=1,
         bucket='chromium',
@@ -65,102 +92,12 @@ class NotificationsTest(testing.AppengineTestCase):
 
     txn()
 
-    build = build.key.get()
-    global_task_payload = {
-        'id': 1,
-        'mode': 'global',
-    }
-    callback_task_payload = {
-        'id': 1,
-        'mode': 'callback',
-    }
-    notifications.enqueue_tasks_async.assert_called_with(
-        'backend-default', [
-            {
-                'url': '/internal/task/buildbucket/notify/1',
-                'payload': json.dumps(global_task_payload, sort_keys=True),
-                'age_limit_sec': model.BUILD_TIMEOUT.total_seconds(),
-            },
-            {
-                'url': '/internal/task/buildbucket/notify/1',
-                'payload': json.dumps(callback_task_payload, sort_keys=True),
-                'age_limit_sec': model.BUILD_TIMEOUT.total_seconds(),
-            },
-        ])
-
-    self.app.post_json(
-        '/internal/task/buildbucket/notify/1',
-        params=global_task_payload,
-        headers={'X-AppEngine-QueueName': 'backend-default'})
-    pubsub.publish.assert_called_with(
-        'projects/testbed-test/topics/builds',
-        json.dumps(
-            {
-                'build': api_common.build_to_dict(build),
-                'hostname': 'buildbucket.example.com',
-            },
-            sort_keys=True),
-        {'build_id': '1'},
-    )
-
-    self.app.post_json(
-        '/internal/task/buildbucket/notify/1',
-        params=callback_task_payload,
-        headers={'X-AppEngine-QueueName': 'backend-default'})
-    pubsub.publish.assert_called_with(
-        'projects/example/topics/buildbucket',
-        json.dumps(
-            {
-                'build': api_common.build_to_dict(build),
-                'hostname': 'buildbucket.example.com',
-                'user_data': 'hello',
-            },
-            sort_keys=True),
-        {
-            'build_id': '1',
-            'auth_token': 'secret',
-        },
-    )
-
-  def test_no_pubsub_callback(self):
-    build = model.Build(
-        id=1,
-        bucket='chromium',
-        create_time=datetime.datetime(2017, 1, 1),
-    )
-
-    @ndb.transactional
-    def txn():
-      build.put()
-      notifications.enqueue_notifications_async(build).get_result()
-
-    txn()
-
-    build = build.key.get()
-    global_task_payload = {
-        'id': 1,
-        'mode': 'global',
-    }
-    notifications.enqueue_tasks_async.assert_called_with(
-        'backend-default', [
-            {
-                'url': '/internal/task/buildbucket/notify/1',
-                'payload': json.dumps(global_task_payload, sort_keys=True),
-                'age_limit_sec': model.BUILD_TIMEOUT.total_seconds(),
-            },
-        ])
-
-    self.app.post_json(
-        '/internal/task/buildbucket/notify/1',
-        params=global_task_payload,
-        headers={'X-AppEngine-QueueName': 'backend-default'})
-    pubsub.publish.assert_called_with(
-        'projects/testbed-test/topics/builds',
-        json.dumps(
-            {
-                'build': api_common.build_to_dict(build),
-                'hostname': 'buildbucket.example.com',
-            },
-            sort_keys=True),
-        {'build_id': '1'},
-    )
+    (queue_name, tasks), _ = notifications.enqueue_tasks_async.call_args
+    self.assertEqual(queue_name, 'backend-default')
+    self.assertEqual(len(tasks), 2)
+    t = tasks[1]
+    self.assertEqual(json.loads(t.headers['Pubsub-Attrs']), {
+        'auth_token': 'secret',
+        'build_id': '1',
+    })
+    self.assertEqual(json.loads(t.payload)['user_data'], 'hello')
