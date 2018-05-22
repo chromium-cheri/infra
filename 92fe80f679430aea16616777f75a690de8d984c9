@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3034dff3_c06a4887",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:56:50Z",
+      "side": 1,
+      "message": "The format is not for webkit layout tests only. Telemetry-based tests and Chromedriver py tests are in the same format.\n\nPlease do NOT rename webkit_layout_test_results.py for now to preserve the review history.",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6c7fc6_e4592878",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:56:50Z",
+      "side": 1,
+      "message": "I believe there might be more cases to handle here. You may look at the comments in the BQ sql https://chromium.googlesource.com/infra/infra/+/225442617fc5d19137fb89fe4b38eb580795b0ee/appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql#241\n\n+Robert to review too",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 16
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038af41b_1ac2a251",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:56:50Z",
+      "side": 1,
+      "message": "This should be fixed in the other CL instead?",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a65077d8_0039e8d4",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:56:50Z",
+      "side": 1,
+      "message": "Add error message for all assertion",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43488aa4_3c2ff648",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T19:56:50Z",
+      "side": 1,
+      "message": "+Robert to review\n\nIt seems not quite correct to me, as we haven\u0027t checked that there is only one result type. Successful run could include multiple result types for WebKit layout tests IIUC.\n\nCould there be some corner cases that would produce one result only but not run all the iterations yet?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
