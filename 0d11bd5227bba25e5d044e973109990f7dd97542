@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9226fa2c_b1c9dd94",
+        "filename": "go/src/infra/appengine/rota-ng/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-22T19:50:36Z",
+      "side": 1,
+      "message": "FYI: started a doc here to collect name suggestions for the tool to help us figure out what we want to call it: https://docs.google.com/document/d/11WK3-5jrgvez2VI0C9iDILUraGUYRNfwlYJRC-BoM8A/edit",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7a01a37_c2ac8754",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-22T19:50:36Z",
+      "side": 1,
+      "message": "FYI I think there are a few other fields that can show up here. ie: \n\nhttps://chrome-internal.googlesource.com/infra/infra_internal.git/+/master/infra_internal/services/sheriff/rotations/webview_bugcop.rotation.json#17 - rotation_list_other \n\nI believe it\u0027s actually coded to work with rotation_list_* at the moment. ie: https://cs.corp.google.com/chromium_infra_internal/infra_internal/services/sheriff/rotation.py?q\u003drotation_list_other\u0026dr\u003dC\u0026l\u003d695\n\nSo we might want to consider changing this to allow adding as many rotation_list_* entries as the config has defined. Though there are a small enough number of JSON configs we\u0027re working with that maybe it\u0027d be easier to just include all of the keys that are used. I\u0027ll leave that one up to you.",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7db979_fdb6e335",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-22T19:50:36Z",
+      "side": 1,
+      "message": "FYI there\u0027s full docs on the JSON format here: https://cs.corp.google.com/chromium_infra_internal/infra_internal/services/sheriff/README.md?l\u003d112\n\nA few are missing here, but I think it might be safe for us to ignore some of the JSON fields. As an example, it looks like rotaiton_skip doesn\u0027t show up in nay of the configs: https://cs.corp.google.com/search/?q\u003drotation_skip+file:%5Einfra_internal/services/sheriff/rotations/+package:%5Echromium_infra_internal$\u0026type\u003dcs",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c221e38_9453d5d2",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-22T19:50:36Z",
+      "side": 1,
+      "message": "Nit: tt -\u003e t",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75ae7c0_ff681b54",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-05-22T19:50:36Z",
+      "side": 1,
+      "message": "Nit: configururations -\u003e configurations",
+      "range": {
+        "startLine": 147,
+        "startChar": 27,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
