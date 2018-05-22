@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3c5849d5_589f2d5f",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-22T21:13:07Z",
+      "side": 1,
+      "message": "First of all, please add a link to https://chromium.googlesource.com/chromium/src/+/519d9521d16d9d3af3036daf4d1d5f4398f4396a/third_party/blink/tools/blinkpy/web_tests/models/test_expectations.py#970 as a comment or in the docstring.\n\nTwo edge cases are missing here:\n1. If the expected has NEEDSMANUALREBASELINE, everything is considered as expected. This is intended as a temporary workaround for landing CLs that break a lot of tests without rebaselining all of them in the same CL, and is indeed sometimes used.\n2. If actual is MISSING and expected is REBASELINE, the run is also expected. This feature should soon be deprecated and no one has used it in the past 120 days according to Shuotao\u0027s investigation, so it might be fine to just ignore it.",
+      "parentUuid": "9b6c7fc6_e4592878",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 16
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "038af41b_1ac2a251",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 15
@@ -105,6 +129,30 @@
       "writtenOn": "2018-05-22T19:56:50Z",
       "side": 1,
       "message": "+Robert to review\n\nIt seems not quite correct to me, as we haven\u0027t checked that there is only one result type. Successful run could include multiple result types for WebKit layout tests IIUC.\n\nCould there be some corner cases that would produce one result only but not run all the iterations yet?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "749fc319_4b30534d",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-22T21:13:07Z",
+      "side": 1,
+      "message": "If by \"successful\" you mean the test runs as expected, then there can still be multiple *kinds* of results (as long as they are all expected). The results are only combined to one if all of them are *exactly the same*.\n\nAnd it is possible that something goes wrong and the test doesn\u0027t actually run the specified times, and we don\u0027t record the number of actual iterations in the JSON... This deduplication behaviour seems counter-intuitive to me, as many other special cases in the Blink test runner. I\u0027d like to change it but am afraid of breaking other things (I know the results.html viewer, for one, needs to be tweaked a bit).",
+      "parentUuid": "43488aa4_3c2ff648",
       "range": {
         "startLine": 47,
         "startChar": 6,
