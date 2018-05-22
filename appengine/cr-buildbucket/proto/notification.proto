@@ -1,0 +1,81 @@
+// Copyright 2018 The Swarming Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package buildbucket.v2;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "common.proto";
+import "build.proto";
+import "step.proto";
+
+// A notification about a build.
+message Notification {
+  // When this notification was created.
+  google.protobuf.Timestamp timestamp = 1;
+
+  // Hostname of the service that sent this notification,
+  // e.g. "cr-buildbucket.appspot.com".
+  // Useful if a service listens to both prod and dev instances of buildbucket.
+  string hostname = 2;
+
+  // The build in question.
+  //
+  // Only those Build fields that are included in the RPC responses by default
+  // will be included here. See comments in Build message.
+  // However, if the notification trigger is step-related, then steps are included too.
+  Build build = 3;
+
+  // User-defined opaque blob specified in NotificationConfig.user_data.
+  bytes user_data = 4;
+
+  // What triggered this notification.
+  NotificationTrigger trigger = 5;
+}
+
+
+// Configuration of notifications.
+message NotificationConfig {
+  // Target Cloud PubSub topic.
+  // Usually has format "projects/{cloud project}/topics/{topic name}".
+  // The PubSub message data is a Notification message in binary format.
+  string pubsub_topic = 1;
+
+  // Will be available in Notification.user_data.
+  // Max length: 256.
+  bytes user_data = 2;
+
+  // What should trigger a notification.
+  repeated NotificationTrigger triggers = 3;
+}
+
+
+// What triggered or should trigger a notification.
+message NotificationTrigger {
+
+  // Build status changed.
+  message BuildStatusChange {
+     // New build status.
+     //
+     // NotificationConfig MAY leave this unspecified which means any status.
+     Status new_status = 1;
+  }
+
+  // A step has ended.
+  message StepEnd {
+    // Step name that has ended.
+    //
+    // NotificationConfig MAY leave this unspecified, which means any step.
+    string name = 1;
+  }
+
+  oneof type {
+    // A build state change.
+    BuildStatusChange build_status_change = 1;
+    // A step end.
+    StepEnd step_end = 2;
+  }
+}

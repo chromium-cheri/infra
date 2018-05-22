@@ -59,6 +59,7 @@ class PubSubCallbackMessage(messages.Message):
   topic = messages.StringField(1, required=True)
   user_data = messages.StringField(2)
   auth_token = messages.StringField(3)
+  v2 = messages.BooleanField(4)
 
 
 def pubsub_callback_from_message(msg):
@@ -68,6 +69,7 @@ def pubsub_callback_from_message(msg):
       topic=msg.topic,
       user_data=msg.user_data,
       auth_token=msg.auth_token,
+      v2=msg.v2,
   )
 
 
