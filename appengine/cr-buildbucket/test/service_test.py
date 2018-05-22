@@ -93,7 +93,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         return_value='buildbucket.example.com')
 
     self.patch(
-        'notifications.enqueue_tasks_async',
+        'notifications.enqueue_notifications_async',
         autospec=True,
         return_value=future(None))
     self.patch(

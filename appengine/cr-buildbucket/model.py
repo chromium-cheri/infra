@@ -74,6 +74,7 @@ class PubSubCallback(ndb.Model):
   topic = ndb.StringProperty(required=True, indexed=False)
   auth_token = ndb.StringProperty(indexed=False)
   user_data = ndb.StringProperty(indexed=False)
+  v2 = ndb.BooleanProperty(indexed=False)
 
 
 class BucketState(ndb.Model):
