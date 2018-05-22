@@ -1,0 +1,848 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6222154_dafa00ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This commit message and directory listing use \"catalogue\", the currently-deployed appengine url uses \"catalog\". Pick one?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59896439_4be0fdf4",
+        "filename": "appengine/ui_catalogue/.gitignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: remove empty line at bottom of file",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5dd9349_ba29bd5c",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This doc alternates between tenses: some of it is in the \"the app *should* be able to do X\" form, while much is also in the \"the app *can* do X\" form. It would be great to standardize the doc throughout, so it\u0027s clear to the reader what features actually made it in to the final product.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570d656b_6c5d5210",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Let\u0027s wrap this markdown file to 80 columns so it is readable raw as well as rendered.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7351bb_35b15b39",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Update this",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2d0272_85530935",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Update this as well",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3e9ac2_ed06376e",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Comment don\u0027t exist yet.",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fa0646_26b98d12",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Be more explicit about where this data comes from. Is it POSTed? Uploaded to GCS? Crawled?",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b03028_80980fd9",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "I believe this is implemented? chrome-ui-catalog.appspot.com shows an input box, at least.",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2cb8749_0998cc03",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Any reason it isn\u0027t just one version, which turns off its \"read locally\" capabilities when it detects it is running on appengine?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621c760a_052fbe6d",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "typo: The, or Their",
+      "range": {
+        "startLine": 117,
+        "startChar": 51,
+        "endLine": 117,
+        "endChar": 55
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4fd204_f14d020a",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: remove blank lines at end of file",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3d798e_cba3c5c6",
+        "filename": "appengine/ui_catalogue/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the other polymer apps on our team (SoM, chopsdash, etc) have worked out a common way to include polymer and bower components. I\u0027m CCing Sean and Tiffany into this review for their expertise.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0148ea0_b796c9c2",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: trailing whitespace, here and below",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abeba246_9c8c2ca9",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "match case",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c44c24_41a91f1d",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: 80 cols, here and below",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1430a283_66895414",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Why not secure: always for /service urls?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa9d155_07fe32d9",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "I think most apps (at least, most of our apps?) put all their static resources -- be they bower components, images, html, js, or css -- under a /static/ prefix both in the url and the directory hierarchy. Is there a reason you don\u0027t do that here?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ef9e67_ddac145c",
+        "filename": "appengine/ui_catalogue/images/manifest/icon-144x144.png",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Isn\u0027t this the icon for Polymer itself? You should replace this with something specific to this app, or at least to Chrome.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d66a3e0_2593891f",
+        "filename": "appengine/ui_catalogue/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This is a name we try to avoid in open-source / public forums.",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdfe046_ee687eb0",
+        "filename": "appengine/ui_catalogue/polymer_test/comments_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "copypasta: cuic-comments",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf7e5ba_0f030a29",
+        "filename": "appengine/ui_catalogue/polymer_test/comms_base_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-comms-base",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ec616d_1a2de43d",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This file seems to go back and forth between the \"screenshot-strip\" and \"screenshots\" names. Probably best to standardize on one.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ce28c1_47f84519",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-screenshot-strip",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fb7f95_6cd787b0",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_view_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-screenshot-view",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6905a268_d5b2661b",
+        "filename": "appengine/ui_catalogue/polymer_test/single_comment_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-single-comment",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f216677_8bf0d068",
+        "filename": "appengine/ui_catalogue/polymer_test/single_screenshot_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-single-screenshot",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044087a1_060fe5aa",
+        "filename": "appengine/ui_catalogue/polymer_test/tag_set_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "cuic-tag-set",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3171fc2_9093f680",
+        "filename": "appengine/ui_catalogue/pylib/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Git is happy to add an empty file.\n\nEven if you do want to keep content in this file, might as well make it a useful docstring documenting the contents of this subdirectory.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dda329_3aa5a61e",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: Here and throughout, if a docstring is just a single line, bring the closing quotes onto the same line.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58384f18_889f07bf",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: we usually consider webapp2 to be more like a system library (because it\u0027s provided directly by appengine), so this import would go in its own block between the true stdlibs and the local imports, i.e. around line 12/13.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca36c4f6_ecab4371",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This is potentially scary. This app may have Read permission to cloud storage buckets that the end-user does not. This app may thereby act as a proxy, granting access to screenshots and metadata that the user should not have access to.\n\nIs this potential exploit addressed at all? If so, how?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e8e7a1_7967695a",
+        "filename": "appengine/ui_catalogue/pylib/local_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "Why use this, instead of spinning up the local server using dev_appserver? If you used dev_appserver, you wouldn\u0027t have to reimplement get() for static files, like you do above. If would also reduce drift between the canonical and local versions.\n\nEither way, as long as we\u0027re submitting the appengine app now and returning to the local version later, I\u0027d prefer to not commit any of this code right now, and do a more thorough review in a later CL which adds all the local functionality.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9501d9aa_b5fcf1e0",
+        "filename": "appengine/ui_catalogue/pylib/test/cloud_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: we put all of our stdlib \"import foo\" in a block, followed by all of the \"from foo import bar\", so this should be in its own block and \"import unittest\" should be in the block above.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7415887a_4b03fe55",
+        "filename": "appengine/ui_catalogue/pylib/test/cloud_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: here and throughout, no space between docstring opening quotes and first character of comment.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5e1cc0_06761ef6",
+        "filename": "appengine/ui_catalogue/pylib/test/local_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "See comment on cloud_server.py above; I think we should leave everything related to the local server out until we can figure out the best way to make it work.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce09a608_0288f60b",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: here and throughout, one blank line between module docstring and first import block",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8804552_1a8d86bd",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: only two lines between top-level blocks",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bccac73_6648e7e2",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: two empty lines between top-level blocks",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17ee1d0_32034eca",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "I think you can use regex named capture groups to name these `([^/]*)` groups as `shotkey`, so that the correspondance to the arg in the get() methods is obvious to someone less familiar with wsgi routes.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783c3f06_4b7e1a75",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "nit: no empty line at bottom of file",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a5b3fe_c809bc4d",
+        "filename": "appengine/ui_catalogue/src/comms_base.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "What is the \"comms\" in \"CommsBase\"? I thought it was \"communications\", but this element doesn\u0027t seem to be doing any XHR requests or anything like that.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ed3c47_339d2a54",
+        "filename": "appengine/ui_catalogue/src/main.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "In general, across all /src/* files, please make the file name exactly match the element name, including the cuic- prefix and using hyphens instead of underscores.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e037995_6e87a192",
+        "filename": "appengine/ui_catalogue/src/tag_set.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-22T18:50:19Z",
+      "side": 1,
+      "message": "This file is tag_set but the element is cuic-selector-set",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
