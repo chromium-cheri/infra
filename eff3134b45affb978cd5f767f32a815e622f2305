@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28569d4b_57f196bd",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "The url to the build page as",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9477261_2d805f61",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "nit: Just fit it in one line. That seems better.",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58f4354_ba1c82b6",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "Make this one a ComputedProperty on top of gerrit_patch field below?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdafb570_6dc062c1",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "Do we need index for this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956006e5_26ed5915",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "Just wondering whether it is possible for the same commit to have different isolated hashes due to change of compiler or something.\n\nMaybe that\u0027s upper-layer code\u0027s responsibilities to deal with.",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4fbaff_ed73add1",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "ByBucket\nSame for below.",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3e3aa3_1b365570",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "ByMaster",
+      "range": {
+        "startLine": 113,
+        "startChar": 37,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4737bf01_553fe5b7",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-22T00:01:51Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 160,
+        "startChar": 40,
+        "endLine": 160,
+        "endChar": 48
+      },
+      "revId": "eff3134b45affb978cd5f767f32a815e622f2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
