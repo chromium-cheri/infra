@@ -29,6 +29,7 @@ func init() {
 
 	r.GET("/", base, landingPageHandler)
 	r.GET("/run/:runId", base, runPageHandler)
+	r.GET("/run-json/:runId", base, runJSONHandler)
 
 	// Configure pRPC server.
 	s := common.NewRPCServer()
