@@ -20,6 +20,7 @@ DEPS = [
   'depot_tools/gclient',
   'depot_tools/git',
   'recipe_engine/context',
+  'recipe_engine/file',
   'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/properties',
@@ -36,6 +37,17 @@ def RunSteps(api):
   api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
           name='set git config user.email')
   blink_dir = api.path['checkout'].join('third_party', 'blink')
+
+  # Set up a dummy HOME to avoid being affected by GCE default creds.
+  temp_home = api.path.mkdtemp()
+  api.file.copy('copy credentials to dummy HOME',
+                api.path.expanduser('~/.netrc'),
+                api.path.join(temp_home, '.netrc'))
+  # This global config must be set; otherwise, git cl commands will complain.
+  with api.context(cwd=temp_home):
+    api.git('config', '--global', 'http.cookiefile',
+            api.path.join(temp_home, '.gitcookies'),
+            name='set git config http.cookiefile in dummy HOME')
 
   @contextlib.contextmanager
   def new_branch(name):
@@ -64,7 +76,8 @@ def RunSteps(api):
     ]
     try:
       # Override GCE creds detection of git-cl.
-      with api.context(cwd=blink_dir, env={'SKIP_GCE_AUTH_FOR_GIT': '1'}):
+      with api.context(cwd=blink_dir,
+                       env={'SKIP_GCE_AUTH_FOR_GIT': '1', 'HOME': temp_home}):
         api.python('Import changes from WPT to Chromium', script, args,
                    venv=True)
     finally:
