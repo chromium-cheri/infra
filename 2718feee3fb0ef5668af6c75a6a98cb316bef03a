@@ -22,6 +22,30 @@
       "revId": "2718feee3fb0ef5668af6c75a6a98cb316bef03a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b996bff_64d398cc",
+        "filename": "appengine/cr-buildbucket/proto/compile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-23T21:59:26Z",
+      "side": 1,
+      "message": "yes, this is wrong. The right thing is to fix https://github.com/google/yapf/issues/357\n\nI\u0027ve added a todo to remove this when https://github.com/google/yapf/issues/357 is fixed",
+      "parentUuid": "ef43d390_fc001a1f",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "2718feee3fb0ef5668af6c75a6a98cb316bef03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
