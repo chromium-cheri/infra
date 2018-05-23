@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc62b1a0_2614f35e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done. Changed to \"Catalog\" throughout.",
+      "parentUuid": "f6222154_dafa00ec",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59896439_4be0fdf4",
         "filename": "appengine/ui_catalogue/.gitignore",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06aed52f_47840f70",
+        "filename": "appengine/ui_catalogue/.gitignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59896439_4be0fdf4",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "206d360f_be912f17",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5dd9349_ba29bd5c",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "570d656b_6c5d5210",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3a923d_d21d5d60",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done. . The exceptions are long URLs and table rows. I don\u0027t think it is possible to break URLs across lines in Markup source, and I spent a good couple of hours, at least, trying to find a way of breaking table rows across lines in the markup source without creating new rows in the output before giving up and leaving them wide.",
+      "parentUuid": "570d656b_6c5d5210",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "e99510b9_3730a8de",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b7351bb_35b15b39",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f2d0272_85530935",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -107,6 +203,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46862926_c17c2b70",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2d0272_85530935",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "6690a622_3d66b281",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3e9ac2_ed06376e",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36fa0646_26b98d12",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -153,6 +291,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c68f151_368d8135",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fa0646_26b98d12",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "a95d1545_7c55dd86",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b03028_80980fd9",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2cb8749_0998cc03",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -190,6 +376,30 @@
       "writtenOn": "2018-05-22T18:50:19Z",
       "side": 1,
       "message": "Any reason it isn\u0027t just one version, which turns off its \"read locally\" capabilities when it detects it is running on appengine?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d5c7663_24f6b6bf",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "I did some experiments with this sort of structure some time ago, but there are a couple of problems:\n- The local server can\u0027t use dev_appengine.py, since dev_appengine.py doesn\u0027t give access to local files. As such there is quite a lot of code needed in the local server that is redundant in the cloud server. In addition the argument parsing code, etc. needed in the local server is redundant in the cloud server.\n- As a consequence of this (and the desire to open the page when the local server is started) the imports needed are significantly different, and many of those needed by the local server are not available on appengine. As such one ends up with a messy set of conditional imports.",
+      "parentUuid": "a2cb8749_0998cc03",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -225,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "eb43e305_506af5d5",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "621c760a_052fbe6d",
+      "range": {
+        "startLine": 117,
+        "startChar": 51,
+        "endLine": 117,
+        "endChar": 55
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4fd204_f14d020a",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -239,6 +473,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a12a1f6_f6719122",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4fd204_f14d020a",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "bd7ae722_c9c3cf1f",
+        "filename": "appengine/ui_catalogue/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "This is largely based on the monorail make file, which, like this, does a \"bower install\" to get the bower and polymer components. I can see bower installs in a number of other Makefiles.\n\nThe one big difference is that, because this is Polyemer 2 based, this is using \"polymer build\" instead of vulcanize to package the elements.",
+      "parentUuid": "fb3d798e_cba3c5c6",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0148ea0_b796c9c2",
         "filename": "appengine/ui_catalogue/README.md",
         "patchSetId": 7
@@ -273,6 +543,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4809e41_2ec54ba8",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0148ea0_b796c9c2",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -299,6 +587,30 @@
     },
     {
       "key": {
+        "uuid": "fa073b58_bd784926",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abeba246_9c8c2ca9",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c44c24_41a91f1d",
         "filename": "appengine/ui_catalogue/README.md",
         "patchSetId": 7
@@ -313,6 +625,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40374a18_fd23f68f",
+        "filename": "appengine/ui_catalogue/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c44c24_41a91f1d",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -333,6 +663,24 @@
     },
     {
       "key": {
+        "uuid": "e550e6d2_66d9e9ed",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1430a283_66895414",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfa9d155_07fe32d9",
         "filename": "appengine/ui_catalogue/app.yaml",
         "patchSetId": 7
@@ -344,6 +692,24 @@
       "writtenOn": "2018-05-22T18:50:19Z",
       "side": 1,
       "message": "I think most apps (at least, most of our apps?) put all their static resources -- be they bower components, images, html, js, or css -- under a /static/ prefix both in the url and the directory hierarchy. Is there a reason you don\u0027t do that here?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15897aef_cabddd5f",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Looking through the app.yaml files many of them have a separate entry for url: /bower_components\ngenerally pointing simply to \u0027bower_components\u0027. In my case, because I am using Polymer 2, and hence the Polymer 2 compiler/minimizer,  my minimized bower components end up in build/es-5/bower_components (having originally been installed in bower_components).\n\nRemember that the bower components are not saved in the repository, but are installed dynamically as part of the build process. I don\u0027t generally like mixing stuff installed as part of a build process with stuff that is checked out, since it makes cleaning out builds more difficult. In addition, to change where bower installs its components one needs an extra bower configuration file.",
+      "parentUuid": "bfa9d155_07fe32d9",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -364,6 +730,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feaef5e8_d5e88431",
+        "filename": "appengine/ui_catalogue/images/manifest/icon-144x144.png",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "I have got rid of some redundant icons and replaced the remainder with Chromium icons.",
+      "parentUuid": "c4ef9e67_ddac145c",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -390,6 +774,30 @@
     },
     {
       "key": {
+        "uuid": "4e3c9c30_b7b04411",
+        "filename": "appengine/ui_catalogue/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d66a3e0_2593891f",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cdfe046_ee687eb0",
         "filename": "appengine/ui_catalogue/polymer_test/comments_test.js",
         "patchSetId": 7
@@ -410,6 +818,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa258f7_eb106b47",
+        "filename": "appengine/ui_catalogue/polymer_test/comments_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdfe046_ee687eb0",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -436,6 +868,30 @@
     },
     {
       "key": {
+        "uuid": "68d3842e_d36ae17b",
+        "filename": "appengine/ui_catalogue/polymer_test/comms_base_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf7e5ba_0f030a29",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ec616d_1a2de43d",
         "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
         "patchSetId": 7
@@ -447,6 +903,24 @@
       "writtenOn": "2018-05-22T18:50:19Z",
       "side": 1,
       "message": "This file seems to go back and forth between the \"screenshot-strip\" and \"screenshots\" names. Probably best to standardize on one.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebf89f4_2930199c",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Please point out where you think this is wrong. cuic-screenshots is a different element than cuic-screenshot-strip, used within cuic-screenshot-strip. FakeScreenshots is a fake for cuic-screenshots, not for cuic-screenshot-strip. I think that I am consistently using the screenshotStrip variable to refer to the cuic-screeenshot-strip element being tested (or rather to the test fixture containing it).",
+      "parentUuid": "d8ec616d_1a2de43d",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -476,6 +950,30 @@
     },
     {
       "key": {
+        "uuid": "99c13f9e_2fbd93b5",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ce28c1_47f84519",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7fb7f95_6cd787b0",
         "filename": "appengine/ui_catalogue/polymer_test/screenshot_view_test.js",
         "patchSetId": 7
@@ -496,6 +994,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6205e7d2_40c8cd17",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_view_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7fb7f95_6cd787b0",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -522,6 +1044,30 @@
     },
     {
       "key": {
+        "uuid": "5318066a_85bfb5e9",
+        "filename": "appengine/ui_catalogue/polymer_test/single_comment_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6905a268_d5b2661b",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f216677_8bf0d068",
         "filename": "appengine/ui_catalogue/polymer_test/single_screenshot_test.js",
         "patchSetId": 7
@@ -542,6 +1088,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b89539_aa22e2d1",
+        "filename": "appengine/ui_catalogue/polymer_test/single_screenshot_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f216677_8bf0d068",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -568,6 +1138,30 @@
     },
     {
       "key": {
+        "uuid": "7b481639_55ad40a0",
+        "filename": "appengine/ui_catalogue/polymer_test/tag_set_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "044087a1_060fe5aa",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3171fc2_9093f680",
         "filename": "appengine/ui_catalogue/pylib/__init__.py",
         "patchSetId": 7
@@ -582,6 +1176,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccfb1ae_3d9f6ea0",
+        "filename": "appengine/ui_catalogue/pylib/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done. Emptied, although as a result, when I upload I am getting a presubmit warning:\n\nEmpty files found in the CL. This can cause trouble on trybots\nif your change depends on the existence of those files:\nappengine/ui_catalogue/pylib/__init__.py\nappengine/ui_catalogue/pylib/test/__init__.py",
+      "parentUuid": "d3171fc2_9093f680",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -602,6 +1214,24 @@
     },
     {
       "key": {
+        "uuid": "d862504b_1b79f3ce",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71dda329_3aa5a61e",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58384f18_889f07bf",
         "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
         "patchSetId": 7
@@ -619,6 +1249,24 @@
     },
     {
       "key": {
+        "uuid": "1082c3b3_9f85f74a",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58384f18_889f07bf",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca36c4f6_ecab4371",
         "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
         "patchSetId": 7
@@ -630,6 +1278,24 @@
       "writtenOn": "2018-05-22T18:50:19Z",
       "side": 1,
       "message": "This is potentially scary. This app may have Read permission to cloud storage buckets that the end-user does not. This app may thereby act as a proxy, granting access to screenshots and metadata that the user should not have access to.\n\nIs this potential exploit addressed at all? If so, how?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000bfe16_7f3b2769",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "I hadn\u0027t thought of this, so no, it wasn\u0027t. The actual screenshot images are accessed through redirection, so they would not, I think, be accessible; but the data would be.\n\nSince all the bots write their data to the same bucket, I have added a check that the data is coming from that bucket.\n\nHaving said this, the app doesn\u0027t have any non-standard permissions, so can, I think, only access things that are publicly accessible, so I don\u0027t think this is a problem at present.",
+      "parentUuid": "ca36c4f6_ecab4371",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -653,6 +1319,24 @@
     },
     {
       "key": {
+        "uuid": "9457a8c0_bac45653",
+        "filename": "appengine/ui_catalogue/pylib/local_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "dev_appserver is too good an emulation of the appEngine; it can\u0027t access local files, and I was unable to find a way of adding the directory containing the test output to dev_appserver\u0027s emulation of GCS.",
+      "parentUuid": "f8e8e7a1_7967695a",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9501d9aa_b5fcf1e0",
         "filename": "appengine/ui_catalogue/pylib/test/cloud_server_test.py",
         "patchSetId": 7
@@ -667,6 +1351,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32190672_7d699191",
+        "filename": "appengine/ui_catalogue/pylib/test/cloud_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9501d9aa_b5fcf1e0",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -687,6 +1389,24 @@
     },
     {
       "key": {
+        "uuid": "85951d44_46da7fbb",
+        "filename": "appengine/ui_catalogue/pylib/test/cloud_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7415887a_4b03fe55",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5e1cc0_06761ef6",
         "filename": "appengine/ui_catalogue/pylib/test/local_server_test.py",
         "patchSetId": 7
@@ -698,6 +1418,24 @@
       "writtenOn": "2018-05-22T18:50:19Z",
       "side": 1,
       "message": "See comment on cloud_server.py above; I think we should leave everything related to the local server out until we can figure out the best way to make it work.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60e4063_8a07f6d4",
+        "filename": "appengine/ui_catalogue/pylib/test/local_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Do you mean not include it in the CL at all? I want to keep local_server here for two reasons:\n1 - The alternative is to keep it on a separate repository, which is thoroughly messy.\n2 - Even if it is not currently usable for users it is very useful for testing the front end.",
+      "parentUuid": "ca5e1cc0_06761ef6",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -721,6 +1459,24 @@
     },
     {
       "key": {
+        "uuid": "45a23ab6_b5f9b7ff",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce09a608_0288f60b",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8804552_1a8d86bd",
         "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
         "patchSetId": 7
@@ -738,6 +1494,24 @@
     },
     {
       "key": {
+        "uuid": "4e5621a9_0638f2c1",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8804552_1a8d86bd",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bccac73_6648e7e2",
         "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
         "patchSetId": 7
@@ -752,6 +1526,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77fa6308_49eaf9d9",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bccac73_6648e7e2",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -778,6 +1570,30 @@
     },
     {
       "key": {
+        "uuid": "7a2b2e48_3a96a6c2",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17ee1d0_32034eca",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "783c3f06_4b7e1a75",
         "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
         "patchSetId": 7
@@ -792,6 +1608,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ef29f5_4f2888ce",
+        "filename": "appengine/ui_catalogue/pylib/ui_catalogue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T17:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "783c3f06_4b7e1a75",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
