@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "91592831_3e3e3081",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "Oh yeah sorry, I don\u0027t worry about table rows or URLs, just the paragraphs of prose.",
+      "parentUuid": "9c3a923d_d21d5d60",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b7351bb_35b15b39",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -400,6 +418,30 @@
       "side": 1,
       "message": "I did some experiments with this sort of structure some time ago, but there are a couple of problems:\n- The local server can\u0027t use dev_appengine.py, since dev_appengine.py doesn\u0027t give access to local files. As such there is quite a lot of code needed in the local server that is redundant in the cloud server. In addition the argument parsing code, etc. needed in the local server is redundant in the cloud server.\n- As a consequence of this (and the desire to open the page when the local server is started) the imports needed are significantly different, and many of those needed by the local server are not available on appengine. As such one ends up with a messy set of conditional imports.",
       "parentUuid": "a2cb8749_0998cc03",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e551ad75_c3c18be7",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "Ah of course, I totally forgot that dev_appserver blocks filesystem access. This makes way more sense now.",
+      "parentUuid": "6d5c7663_24f6b6bf",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -927,6 +969,24 @@
     },
     {
       "key": {
+        "uuid": "0a390b5f_792edd7f",
+        "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "Ah, my confusion arose from the inconsistent element/file naming I also commented on below. I didn\u0027t realize that cuic-screenshots was defined in screenshot_set, so I thought that cuic-screenshots was defined in screenshot_strip, hence this comment.",
+      "parentUuid": "3ebf89f4_2930199c",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88ce28c1_47f84519",
         "filename": "appengine/ui_catalogue/polymer_test/screenshot_strip_test.js",
         "patchSetId": 7
@@ -1197,6 +1257,24 @@
     },
     {
       "key": {
+        "uuid": "e8233fae_0ff12724",
+        "filename": "appengine/ui_catalogue/pylib/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "Oh, yeah, that warning should probably be removed. It was a problem in the Good Old SVN Days (tm).",
+      "parentUuid": "0ccfb1ae_3d9f6ea0",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71dda329_3aa5a61e",
         "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
         "patchSetId": 7
@@ -1296,6 +1374,24 @@
       "side": 1,
       "message": "I hadn\u0027t thought of this, so no, it wasn\u0027t. The actual screenshot images are accessed through redirection, so they would not, I think, be accessible; but the data would be.\n\nSince all the bots write their data to the same bucket, I have added a check that the data is coming from that bucket.\n\nHaving said this, the app doesn\u0027t have any non-standard permissions, so can, I think, only access things that are publicly accessible, so I don\u0027t think this is a problem at present.",
       "parentUuid": "ca36c4f6_ecab4371",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c9f267_c410eb20",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "Adding the check for this specific bucket is good.\n\nUnfortunately, I\u0027m pretty sure the app will be using its default service account to access GCS, and a bucket could grant that default service account Read access and it wouldn\u0027t show up in this app\u0027s console/settings anywhere, so you wouldn\u0027t even know that it had non-standard permissions.\n\nI\u0027d like it if you\u0027d put a bit of research into figuring out if there\u0027s a way to ensure that this app *doesn\u0027t* use its built-in credentials to access GCS. That would force it to only have access to already-public data, removing any concern.",
+      "parentUuid": "000bfe16_7f3b2769",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1436,6 +1532,24 @@
       "side": 1,
       "message": "Do you mean not include it in the CL at all? I want to keep local_server here for two reasons:\n1 - The alternative is to keep it on a separate repository, which is thoroughly messy.\n2 - Even if it is not currently usable for users it is very useful for testing the front end.",
       "parentUuid": "ca5e1cc0_06761ef6",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10ef555_1e8afa69",
+        "filename": "appengine/ui_catalogue/pylib/test/local_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-23T19:38:08Z",
+      "side": 1,
+      "message": "I\u0027m not suggesting never landing it, or landing it elsewhere: I\u0027m just suggesting leaving it out of this first CL so that ChOps can consider how to make it work on our own time. I know that your last day is coming up very quickly, and that probably doesn\u0027t sound ideal to you. But I\u0027d like to have more time to work with other ChOps experts on the best way to land, package, and distribute this very different product rather than landing it prematurely.\n\nIf you land this CL without the local server, then upload a CL with the missing files, the rest of us can try to take it from there using that CL as a reference.",
+      "parentUuid": "b60e4063_8a07f6d4",
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
