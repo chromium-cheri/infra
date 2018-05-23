@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "355bd016_0cf2ec10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-23T22:49:38Z",
+      "side": 1,
+      "message": "I thought the minimum is 400 iteration to say a test is stable passing or failing at the given commit position. Why two or more 1.0 in a row of 200 iterations is better than one 1.0 of 400 iterations? What\u0027s the difference?\n\nAs I mentioned above, what if the data points of the whole analysis contain only one 1.0 ? How are we going to handle that?",
+      "parentUuid": "a169fdf9_02f23447",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "575c14b0_049a2ae2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "e42de0dd_234fcacd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-23T22:49:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ded59b9_3465668f",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b45164a_fdedead3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Same as the response above. 3+ fully stable was originally used when we used exponential search back + linear search forward + try jobs and without DAPR, which frequently gave us many data more points before. Now however because linear search forward is no longer supported (instead we now restart exponential search back + bisect) many fewer cases have 3+ data points before the culprit making this check too strict.\n\n1 data point will have a high chance of being a false positive, but with 2 that probability is reduced significantly. These are 100% stable too, not 99/98 in which case steppiness will be the fallback.",
       "parentUuid": "0b45164a_fdedead3",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d13d30b_7b934297",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-23T22:49:38Z",
+      "side": 1,
+      "message": "Same open question as in my reply above.",
+      "parentUuid": "4eac67f4_e5c2ab68",
       "range": {
         "startLine": 16,
         "startChar": 24,
