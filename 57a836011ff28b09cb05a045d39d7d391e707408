@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "371baca6_f0456ed9",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-23T22:50:45Z",
+      "side": 1,
+      "message": "ideally, you should also try to delete it after it is no longer useful by wrapping it in context manager :)",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "57a836011ff28b09cb05a045d39d7d391e707408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556bfe99_f8b81d4b",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-23T22:50:45Z",
+      "side": 1,
+      "message": "that\u0027s weird, but believable.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 77
+      },
+      "revId": "57a836011ff28b09cb05a045d39d7d391e707408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
