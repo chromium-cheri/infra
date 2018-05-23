@@ -68,6 +68,29 @@
       "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4be2b90_e6dfaba0",
+        "filename": "appengine/findit/services/flake_failure/flake_constants.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:24:09Z",
+      "side": 1,
+      "message": "It would be a good idea to compute the probability of two \"barely flaky\" points (as per Findit\u0027s criteria) in a row appearing stable (vs. 3 or 4) and note it here in the comments.\n\ne.g. The probability of a 1% flaky test to pass 100 reruns is 36%, the probability of two 1% flaky points both passing 100 reruns is 12.9%, for 3 the probability is 4%, etc. (This would have to be adjusted based on typical re-runs for barely flaky tests and what Findit\u0027s definition of flakiness is)\n\nWe\u0027ll always have the possibility of notifying on a false positive due to points with low flakiness appearing stable, and it would be good to know the actual chance of this occurring.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
