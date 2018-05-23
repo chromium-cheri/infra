@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02db5e68_cb899ccf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-23T05:48:14Z",
+      "side": 1,
+      "message": "Done. Edited CL description but the file name is not changed",
+      "parentUuid": "3034dff3_c06a4887",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b6c7fc6_e4592878",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 15
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "60dce7a2_6ecf2b5e",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-23T05:48:14Z",
+      "side": 1,
+      "message": "I must\u0027ve misunderstood before since I remembered you mentioned only the FAIL case is relevant.... Anyway, the method is updated.",
+      "parentUuid": "3c5849d5_589f2d5f",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 16
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "038af41b_1ac2a251",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 15
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5782e2a9_e824debe",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-23T05:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038af41b_1ac2a251",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a65077d8_0039e8d4",
         "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
         "patchSetId": 15
@@ -115,6 +187,30 @@
       "revId": "92fe80f679430aea16616777f75a690de8d984c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660cefab_b8166fd8",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-23T05:48:14Z",
+      "side": 1,
+      "message": "This piece of code is actually not needed, removed",
+      "parentUuid": "a65077d8_0039e8d4",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +249,30 @@
       "side": 1,
       "message": "If by \"successful\" you mean the test runs as expected, then there can still be multiple *kinds* of results (as long as they are all expected). The results are only combined to one if all of them are *exactly the same*.\n\nAnd it is possible that something goes wrong and the test doesn\u0027t actually run the specified times, and we don\u0027t record the number of actual iterations in the JSON... This deduplication behaviour seems counter-intuitive to me, as many other special cases in the Blink test runner. I\u0027d like to change it but am afraid of breaking other things (I know the results.html viewer, for one, needs to be tweaked a bit).",
       "parentUuid": "43488aa4_3c2ff648",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42785a3_cd52dea1",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-23T05:48:14Z",
+      "side": 1,
+      "message": "Just as Robert mentioned and what I said in the comment, this is actually for handling the case we discussed at https://groups.google.com/a/google.com/forum/?utm_medium\u003demail\u0026utm_source\u003dfooter#!msg/chrome-findit/Y5nHpatqwkA/UK-DP2J-BgAJ where all results are exactly the same.",
+      "parentUuid": "749fc319_4b30534d",
       "range": {
         "startLine": 47,
         "startChar": 6,
