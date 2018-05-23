@@ -1,0 +1,49 @@
+<link rel="import" href="/bower_components/polymer/polymer-element.html">
+<dom-module id="tr-feedback">
+<template>
+  <ul>
+  <template is="dom-repeat" items="[[results]]">
+    <li>{{name}}: {{notUsefulReports}} / {{comments}}</li>
+  </template>
+  </ul>
+</template>
+<script src="client.js"></script>
+<script>
+
+'use strict';
+
+const categories = [
+  'Spacey',
+  'Hello',
+];
+
+class TrFeedback extends Polymer.Element {
+
+  static get is() {
+    return 'tr-feedback';
+  }
+
+  ready() {
+    super.ready();
+  }
+
+  static get properties() {
+    return {
+      results: {
+        type: Object,
+      },
+    };
+  }
+
+  fetchFeedback() {
+    const results = {};
+    for (const c of categories) {
+      result = feedback(c).then(r => {results[c] = r;});
+    }
+    this.results = results;
+  }
+}
+
+customElements.define(TrFeedback.is, TrFeedback);
+</script>
+</dom-module>

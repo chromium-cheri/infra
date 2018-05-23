@@ -28,6 +28,7 @@ func init() {
 	r.POST("/internal/analyze", baseInternal, analyzeHandler)
 
 	r.GET("/", base, landingPageHandler)
+	r.GET("/report", base, reportPageHandler)
 	r.GET("/run/:runId", base, runPageHandler)
 
 	// Configure pRPC server.

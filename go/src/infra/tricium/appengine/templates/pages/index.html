@@ -1,5 +1,19 @@
-{{define "body"}}
+<!DOCTYPE html>
+<title>Tricium</title>
+<link rel="stylesheet" type="text/css" href="/static/style.css"/>
 
-<img src="/static/images/tri.png"/>
+<link rel="import" href="/bower_components/chopsui/chops-header.html">
+<link rel="import" href="/elements/tri-app.html">
 
-{{end}}
+<chops-header app-title="Tricium" logo-src="/bower_components/chopsui/img/logo.png"></chops-header>
+
+
+<tri-app></tri-app>
+
+
+<footer>
+  <hr>
+  <p class="version-footer">
+    <small>Tricium version: {{.AppVersion}}</small>
+  </p>
+</footer>

@@ -14,7 +14,6 @@ import (
 
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
 
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
@@ -22,10 +21,9 @@ import (
 )
 
 type runInfo struct {
-	ID       int64
-	Received time.Time
-	// TODO(qyearsley): Rename this to GitURL.
-	GitRepo   string
+	ID        int64
+	Received  time.Time
+	GitURL    string
 	GitRef    string
 	GerritURL string
 	Paths     []string
@@ -79,9 +77,7 @@ func runPageHandler(ctx *router.Context) {
 		common.ReportServerError(ctx, err)
 		return
 	}
-	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{
-		"RunInfo": string(runJSON),
-	})
+	w.Write(runJSON)
 	w.WriteHeader(http.StatusOK)
 }
 
@@ -93,7 +89,7 @@ func fetchRunInfo(c context.Context, request *track.AnalyzeRequest) (*runInfo, e
 	return &runInfo{
 		ID:        request.ID,
 		Received:  request.Received,
-		GitRepo:   request.GitURL,
+		GitURL:    request.GitURL,
 		GitRef:    request.GitRef,
 		GerritURL: common.GerritURL(request.GerritHost, request.GitRef),
 		Paths:     request.Paths,

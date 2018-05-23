@@ -1,0 +1,24 @@
+{
+  "name": "tricium",
+  "version": "1.0.0",
+  "description": "tricium frontend",
+  "main": "index.html",
+  "directories": {
+    "test": "test"
+  },
+  "dependencies": {
+    "bower-locker": "^1.0.7",
+    "polylint": "^2.9.0",
+    "vulcanize": "~1.14.8"
+  },
+  "devDependencies": {
+    "istanbul": "^0.4.4",
+    "web-component-tester": "^5.0.0",
+    "web-component-tester-istanbul": "https://github.com/t2ym/web-component-tester-istanbul/tarball/0.10.1"
+  },
+  "scripts": {
+    "test": "mocha"
+  },
+  "author": "",
+  "license": "ISC"
+}

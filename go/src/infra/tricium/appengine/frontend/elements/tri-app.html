@@ -1,0 +1,20 @@
+<dom-module id="config-ui">
+    <template>
+
+<app-route  route="{{route}}"
+                    pattern="/services/:serviceName"
+                    data="{{serviceData}}"
+                    tail="{{serviceTail}}"
+                    active="{{serviceActive}}"></app-route>
+
+        <app-route  route="{{route}}"
+                    pattern="/projects/:projectName"
+                    data="{{projectData}}"
+                    tail="{{projectTail}}"
+                    active="{{projectActive}}"></app-route>
+
+        <app-route  route="{{route}}"
+                    pattern="/"
+                    active="{{frontPageActive}}"></app-route>
+
+<img src="/static/images/tri.png"/>
