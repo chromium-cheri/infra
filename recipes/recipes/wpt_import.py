@@ -20,6 +20,7 @@ DEPS = [
   'depot_tools/gclient',
   'depot_tools/git',
   'recipe_engine/context',
+  'recipe_engine/file',
   'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/properties',
@@ -35,6 +36,10 @@ def RunSteps(api):
           name='set git config user.name')
   api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
           name='set git config user.email')
+  # Remove the cached git creds for the GCE service account so that `git cl`
+  # will look up the token for blink-w3c-test-autoroller@chromium.org.
+  api.file.remove('remove gitcookies cache',
+                  api.path.expanduser('~/.git-credential-cache/cookie'))
   blink_dir = api.path['checkout'].join('third_party', 'blink')
 
   @contextlib.contextmanager
