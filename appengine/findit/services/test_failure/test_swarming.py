@@ -149,6 +149,18 @@ def OnSwarmingTaskTriggered(master_name, builder_name, build_number, step_name,
   monitoring.OnSwarmingTaskStatusChange('trigger', 'identify-flake')
 
 
+def _GetTestRunStatuses(output_json):
+  test_results = test_results_util.GetTestResultObject(output_json)
+  tests_statuses_obj = (
+      test_results.GetClassifiedTestResults() if test_results else {})
+  tests_statuses = tests_statuses_obj.ToDict() if tests_statuses_obj else {}
+  if tests_statuses:
+    # Explicitly sets test_statuses version to 2 to be differentiate with
+    # legacy data.
+    tests_statuses['version'] = 2
+  return tests_statuses
+
+
 def OnSwarmingTaskTimeout(run_swarming_task_params, task_id):
   master_name, builder_name, build_number = (
       run_swarming_task_params.build_key.GetParts())
@@ -158,8 +170,6 @@ def OnSwarmingTaskTimeout(run_swarming_task_params, task_id):
 
   data, output_json, _ = swarmed_test_util.GetSwarmingTaskDataAndResult(task_id)
   if output_json and test_results_util.IsTestResultsValid(output_json):
-    tests_statuses = test_results_util.GetTestResultObject(
-        output_json).GetTestsRunStatuses()
     _UpdateSwarmingTaskEntity(
         master_name,
         builder_name,
@@ -167,7 +177,7 @@ def OnSwarmingTaskTimeout(run_swarming_task_params, task_id):
         step_name,
         status=analysis_status.COMPLETED,
         error=error,
-        tests_statuses=tests_statuses,
+        tests_statuses=_GetTestRunStatuses(output_json),
         created_ts=data.get('created_ts'),
         started_ts=data.get('started_ts'),
         completed_ts=data.get('completed_ts'))
@@ -208,15 +218,13 @@ def OnSwarmingTaskError(master_name,
 
 def OnSwarmingTaskCompleted(master_name, builder_name, build_number, step_name,
                             data, output_json):
-  test_results = test_results_util.GetTestResultObject(output_json)
-  tests_statuses = test_results.GetTestsRunStatuses() if test_results else {}
   _UpdateSwarmingTaskEntity(
       master_name,
       builder_name,
       build_number,
       step_name,
       status=analysis_status.COMPLETED,
-      tests_statuses=tests_statuses,
+      tests_statuses=_GetTestRunStatuses(output_json),
       created_ts=data.get('created_ts'),
       started_ts=data.get('started_ts'),
       completed_ts=data.get('completed_ts'))

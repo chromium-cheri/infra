@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from libs.test_results.classified_test_results import ClassifiedTestResult
 from libs.test_results.classified_test_results import ClassifiedTestResults
 from waterfall.test import wf_testcase
 
@@ -60,3 +61,9 @@ class ClassifiedTestResultsTest(wf_testcase.WaterfallTestCase):
     }
     test_result_object = ClassifiedTestResults.FromDict(test_result_dict)
     self.assertEqual(test_result_dict, test_result_object.ToDict())
+    self.assertEqual(3, len(test_result_object))
+    for test_name, test_result in test_result_object.iteritems():
+      self.assertEqual(test_result_dict[test_name], test_result.ToDict())
+
+    self.assertEqual(test_result_dict['Unittest2.Subtest1'],
+                     test_result_object.pop('Unittest2.Subtest1').ToDict())

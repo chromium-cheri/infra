@@ -17,30 +17,138 @@ class WfSwarmingTask(BaseBuildModel, BaseSwarmingTask):
   'Wf' is short for waterfall.
   """
 
-  @property
-  def classified_tests(self):
-    """Classification of tests into lists of reliable and flaky tests.
+  def _GetClassifiedTestsFromLegacyTestStatuses(self):
+    """Classification of tests into lists of reliable and flaky tests from
+      legacy test statuses.
 
-    example format would be:
+    example legacy test statuses:
+        {
+        'test1': {
+            'total_run': 2,
+            'SUCCESS': 2
+        },
+        'test2': {
+            'total_run': 4,
+            'SUCCESS': 2,
+            'FAILURE': 2
+        },
+        'test3': {
+            'total_run': 6,
+            'FAILURE': 6
+        },
+        'test4': {
+            'total_run': 6,
+            'SKIPPED': 6
+        },
+        'test5': {
+            'total_run': 6,
+            'UNKNOWN': 6
+        }
+    }
+
+    example classified tests:
     {
-        'flaky_tests': ['test1', 'test2', ...],
-        'reliable_tests': ['test3', ...],
-        'unknown_tests': ['test4', ...]
+        'flaky_tests': ['test1', 'test2'],
+        'reliable_tests': ['test3', 'test4'],
+        'unknown_tests': ['test5']
     }
     """
-    classified_tests = defaultdict(list)
+    tests = defaultdict(list)
     for test_name, test_statuses in self.tests_statuses.iteritems():
       if test_statuses.get('SUCCESS'):  # Test passed for some runs, flaky.
-        classified_tests['flaky_tests'].append(test_name)
+        tests['flaky_tests'].append(test_name)
       elif test_statuses.get('UNKNOWN'):
-        classified_tests['unknown_tests'].append(test_name)
+        tests['unknown_tests'].append(test_name)
       else:
         # Here we consider a 'non-flaky' test to be 'reliable'.
         # If the test is 'SKIPPED', there should be failure in its dependency,
         # consider it to be failed as well.
         # TODO(chanli): Check more test statuses.
-        classified_tests['reliable_tests'].append(test_name)
-    return classified_tests
+        tests['reliable_tests'].append(test_name)
+    return tests
+
+  @property
+  def classified_tests(self):
+    """Classification of tests into lists of reliable and flaky tests.
+
+    The swarming task is for deflake purpose, meaning Findit runs the task on
+    failed tests that it finds on waterfall.
+
+    So the classification should be:
+      * Flaky failure: Any test run succeeded or resulted in an expected status.
+      * Unknown failure: Test is not flaku, and any test run ended with an
+        unknown status.
+      * Reliable failure: All test runs failed or skipped unexpectedly.
+
+    example legacy test statuses:
+        {
+        'version': 2,
+        'test1': {
+            'total_run': 1,
+            'num_expected_results': 1,
+            'num_unexpected_results': 0,
+            'results': {
+                'passes': {
+                    'SUCCESS': 1
+                },
+                'failures': {},
+                'skips': {},
+                'unknowns': {}
+            }
+        },
+        'test2': {
+            'total_run': 1,
+            'num_expected_results': 0,
+            'num_unexpected_results': 1,
+            'results': {
+                'passes': {},
+                'failures': {},
+                'skips': {},
+                'unknowns': {
+                    'UNKNOWN': 1
+                }
+            }
+        },
+        'test3': {
+            'total_run': 1,
+            'num_expected_results': 0,
+            'num_unexpected_results': 1,
+            'results': {
+                'passes': {},
+                'failures': {
+                    'FAIL': 1
+                },
+                'skips': {},
+                'unknowns': {}
+            }
+        }
+    }
+
+    example classified tests:
+    {
+        'flaky_tests': ['test1'],
+        'reliable_tests': ['test3'],
+        'unknown_tests': ['test2']
+    }
+    """
+    if not all(
+        test_statuses.get('results')
+        for test_statuses in self.tests_statuses.values()):
+      return self._GetClassifiedTestsFromLegacyTestStatuses()
+
+    tests = defaultdict(list)
+    for test_name, test_statuses in self.tests_statuses.iteritems():
+      results = test_statuses['results']
+      if ((test_statuses.get('num_expected_results') or 0) > 0 or
+          results.get('passes')):
+        # There are expected or successful runs for a test that failed on
+        # waterfall, classifies the test as a flake.
+        tests['flaky_tests'].append(test_name)
+      elif results.get('unknowns'):
+        tests['unknown_tests'].append(test_name)
+      else:
+        tests['reliable_tests'].append(test_name)
+    return tests
 
   @property
   def reliable_tests(self):
@@ -64,8 +172,9 @@ class WfSwarmingTask(BaseBuildModel, BaseSwarmingTask):
   @staticmethod
   def Create(master_name, builder_name, build_number,
              step_name):  # pragma: no cover
-    task = WfSwarmingTask(key=WfSwarmingTask._CreateKey(
-        master_name, builder_name, build_number, step_name))
+    task = WfSwarmingTask(
+        key=WfSwarmingTask._CreateKey(master_name, builder_name, build_number,
+                                      step_name))
     task.parameters = task.parameters or {}
     task.tests_statuses = task.tests_statuses or {}
     task.requested_time = time_util.GetUTCNow()
