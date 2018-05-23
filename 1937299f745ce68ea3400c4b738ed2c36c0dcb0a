@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "118895b4_695a71b2",
+        "filename": "recipes/recipes/wpt_export.expected/wpt-export.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-23T18:38:02Z",
+      "side": 1,
+      "message": "well, this looks correct.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "1937299f745ce68ea3400c4b738ed2c36c0dcb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "537e9790_1a170e60",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-23T18:38:02Z",
+      "side": 1,
+      "message": "are you sure default cwd is correct here? I don\u0027t think so.\nupdate: expectations suggest it\u0027s correct.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "1937299f745ce68ea3400c4b738ed2c36c0dcb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
