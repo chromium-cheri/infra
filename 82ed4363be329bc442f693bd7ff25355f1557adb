@@ -571,6 +571,23 @@
     },
     {
       "key": {
+        "uuid": "fe638f18_ed557142",
+        "filename": "appengine/ui_catalogue/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "It would be friendlier to new devs to check for a polymer CLI installation first before invoking it. Print installation hint etc.\n\nAlso (after you land this CL): ping us about getting set up with wct.go so we can run your tests on CI.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0148ea0_b796c9c2",
         "filename": "appengine/ui_catalogue/README.md",
         "patchSetId": 7
@@ -758,6 +775,41 @@
     },
     {
       "key": {
+        "uuid": "17b53ae7_641d698b",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "agree it\u0027s best to just keep the installed package bits out of the repo and just track bower.json.\n\nI have less of an opinion about /static prefixes for static resources. So long as you\u0027re specifying them properly in app.yaml instead of serving them from your appserver it seems fine.\n\nDownsides (neither huge, imo): it might make it harder to filter out static resource requests based on request path later when you\u0027re querying logs. It also consumes some of your request path schema that you might want to use for dynamic handlers later.",
+      "parentUuid": "15897aef_cabddd5f",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fefeb5e_33cbef44",
+        "filename": "appengine/ui_catalogue/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "For CI (or just getting repeatable builds) you\u0027ll probably want to pin these dependencies to specific git hashes. We\u0027re using this: https://www.npmjs.com/package/bower-locker in projects that we test on https://ci.chromium.org/p/infra/builders/luci.infra.try/Infra%20WCT%20Tester \n\nOnce we eventually switch to polymer 3 and use npm to manage deps, we\u0027ll just use npm\u0027s built in package locking features.",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ef9e67_ddac145c",
         "filename": "appengine/ui_catalogue/images/manifest/icon-144x144.png",
         "patchSetId": 7
@@ -884,6 +936,29 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "319b9ab7_0537db55",
+        "filename": "appengine/ui_catalogue/polymer_test/comments_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like async appears in non-test code in this CL so it\u0027s probably not a problem, but we\u0027ve had trouble using async/await and the vulcanize command (it fails). So we had to change a bunch of code back to Promises (\"polymer build\" cmd may be different than vulcanize about this)",
+      "range": {
+        "startLine": 21,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1743,6 +1818,40 @@
     },
     {
       "key": {
+        "uuid": "25d07b31_a6f1101d",
+        "filename": "appengine/ui_catalogue/service-worker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "are you using service workers in this app?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983479ad_36c4cb4e",
+        "filename": "appengine/ui_catalogue/src/comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "[just FYI we try to use es6 template literals more often these days. eg `/service/${key}/comments` ]",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05a5b3fe_c809bc4d",
         "filename": "appengine/ui_catalogue/src/comms_base.js",
         "patchSetId": 7
@@ -1778,6 +1887,29 @@
     },
     {
       "key": {
+        "uuid": "cadb298c_7ec8213a",
+        "filename": "appengine/ui_catalogue/src/main.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "does this need to be 2-way databound? Does [[queryParams.key]] work here instead?",
+      "range": {
+        "startLine": 43,
+        "startChar": 77,
+        "endLine": 43,
+        "endChar": 96
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06ed3c47_339d2a54",
         "filename": "appengine/ui_catalogue/src/main.js",
         "patchSetId": 7
@@ -1810,6 +1942,155 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e2937ae_b1e1f6dc",
+        "filename": "appengine/ui_catalogue/src/screenshot_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "if you\u0027re not using elements in this CL can you remove the source and tests for them too?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854ad9c5_63a3ecb5",
+        "filename": "appengine/ui_catalogue/src/selector.css",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "nit: padding: 0",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127674c9_1c388290",
+        "filename": "appengine/ui_catalogue/src/selector.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "seems like this could be [[menuEntries_]] (I don\u0027t know if/how \u003ctemplate is\u003d\"dom-repeat\"\u003e could change this value)",
+      "range": {
+        "startLine": 26,
+        "startChar": 39,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6db5e1_68647cfe",
+        "filename": "appengine/ui_catalogue/src/set_screenshot_source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "nit: \u0027submit\u0027",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e70c44_136891ec",
+        "filename": "appengine/ui_catalogue/src/single_comment.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "value\u003d\"{{editText}}\" ? Don\u0027t attributes need to be quoted (serious question, these things surprise me sometimes)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 56,
+        "endLine": 34,
+        "endChar": 75
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84b1261_f33e7bbd",
+        "filename": "appengine/ui_catalogue/src/single_comment.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "class doc?",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30bf498_c7a4074a",
+        "filename": "appengine/ui_catalogue/src/single_comment.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-23T20:59:13Z",
+      "side": 1,
+      "message": "single quotes here and below",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
