@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef43d390_fc001a1f",
+        "filename": "appengine/cr-buildbucket/proto/compile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-23T21:45:32Z",
+      "side": 1,
+      "message": "IMHO, this is wrong. protoc generates stuff in some uniform style, and we butcher this uniformity for unknown reason.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "2718feee3fb0ef5668af6c75a6a98cb316bef03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
