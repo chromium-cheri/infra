@@ -8,7 +8,7 @@ utils.fix_protobuf_package()
 from google.appengine.ext import ndb
 from testing_utils import testing
 
-from proto import project_config_pb2
+from proto.config import project_config_pb2
 import protoutil
 
 
