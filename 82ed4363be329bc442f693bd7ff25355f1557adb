@@ -1760,6 +1760,24 @@
     },
     {
       "key": {
+        "uuid": "b6a16d4d_19d3a817",
+        "filename": "appengine/ui_catalogue/src/comms_base.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T20:13:20Z",
+      "side": 1,
+      "message": "Renamed to ElementBaseWithUrls",
+      "parentUuid": "05a5b3fe_c809bc4d",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06ed3c47_339d2a54",
         "filename": "appengine/ui_catalogue/src/main.js",
         "patchSetId": 7
@@ -1777,6 +1795,24 @@
     },
     {
       "key": {
+        "uuid": "77e05201_4cd882ae",
+        "filename": "appengine/ui_catalogue/src/main.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T20:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ed3c47_339d2a54",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e037995_6e87a192",
         "filename": "appengine/ui_catalogue/src/tag_set.js",
         "patchSetId": 7
@@ -1791,6 +1827,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da21d432_a693d4ff",
+        "filename": "appengine/ui_catalogue/src/tag_set.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-23T20:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e037995_6e87a192",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
