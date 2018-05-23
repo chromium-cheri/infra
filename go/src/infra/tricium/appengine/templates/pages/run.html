@@ -1,5 +1,16 @@
 {{define "body"}}
-<pre>
-{{.RunInfo}}
-</pre>
+
+<script>
+'use strict';
+
+// TODO(qyearsley): Replace this with a custom element that
+// fetches JSON, handles errors, and shows run details using
+// a nice UI.
+const path = document.location.pathname.replace('run', 'run-json');
+fetch(path).then((response) => {
+        return response.text();
+}).then(document.write);
+
+</script>
+
 {{end}}

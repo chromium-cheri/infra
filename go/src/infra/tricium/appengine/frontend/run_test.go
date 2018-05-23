@@ -5,13 +5,10 @@
 package frontend
 
 import (
-	"encoding/json"
-	"html/template"
 	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
-	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -24,7 +21,7 @@ import (
 	"infra/tricium/appengine/common/triciumtest"
 )
 
-func TestRunPageHandler(t *testing.T) {
+func TestRunJSONHandler(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		ctx := triciumtest.Context()
 
@@ -35,18 +32,7 @@ func TestRunPageHandler(t *testing.T) {
 
 		r := router.New()
 		mw := router.NewMiddlewareChain(withTestingContext)
-		mw = mw.Extend(templates.WithTemplates(&templates.Bundle{
-			Loader: templates.AssetsLoader(map[string]string{
-				"pages/run.html": "{{ .RunInfo | dumpJSON }}",
-			}),
-			FuncMap: template.FuncMap{
-				"dumpJSON": func(v interface{}) (string, error) {
-					b, e := json.Marshal(v)
-					return string(b), e
-				},
-			},
-		}))
-		r.GET("/run/:runId", mw, runPageHandler)
+		r.GET("/run-json/:runId", mw, runJSONHandler)
 		srv := httptest.NewServer(r)
 		client := &http.Client{}
 
@@ -103,13 +89,12 @@ func TestRunPageHandler(t *testing.T) {
 		}), ShouldBeNil)
 
 		Convey("Successful request", func() {
-			resp, err := client.Get(srv.URL + "/run/" + strconv.FormatInt(runID, 10))
+			resp, err := client.Get(srv.URL + "/run-json/" + strconv.FormatInt(runID, 10))
 			So(err, ShouldBeNil)
 			defer resp.Body.Close()
 			b, err := ioutil.ReadAll(resp.Body)
 			So(err, ShouldBeNil)
-			s := strings.Replace(string(b), "&#34;", "\"", -1) // unescape "
-			So(s, ShouldContainSubstring, "Hello_UBUNTU")
+			So(string(b), ShouldContainSubstring, "Hello_UBUNTU")
 		})
 
 		Convey("Invalid run ID", func() {
@@ -120,12 +105,11 @@ func TestRunPageHandler(t *testing.T) {
 				Request: triciumtest.MakeGetRequest(nil),
 				Params:  triciumtest.MakeParams("runId", "abc"),
 			}
-			runPageHandler(routerContext)
-			r, err := ioutil.ReadAll(w.Body)
+			runJSONHandler(routerContext)
+			b, err := ioutil.ReadAll(w.Body)
 			So(err, ShouldBeNil)
-			body := string(r)
 			So(w.Code, ShouldEqual, 400)
-			So(body, ShouldContainSubstring, "failed to parse run ID")
+			So(string(b), ShouldContainSubstring, "failed to parse run ID")
 		})
 
 		Convey("Request not found", func() {
@@ -136,12 +120,42 @@ func TestRunPageHandler(t *testing.T) {
 				Request: triciumtest.MakeGetRequest(nil),
 				Params:  triciumtest.MakeParams("runId", "1234"),
 			}
-			runPageHandler(routerContext)
-			r, err := ioutil.ReadAll(w.Body)
+			runJSONHandler(routerContext)
+			b, err := ioutil.ReadAll(w.Body)
 			So(err, ShouldBeNil)
-			body := string(r)
 			So(w.Code, ShouldEqual, 404)
-			So(body, ShouldContainSubstring, "failed to get AnalyzeRequest")
+			So(string(b), ShouldContainSubstring, "failed to get AnalyzeRequest")
+		})
+	})
+}
+
+func TestRunPageHandler(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		ctx := triciumtest.Context()
+
+		withTestingContext := func(c *router.Context, next router.Handler) {
+			c.Context = ctx
+			next(c)
+		}
+
+		r := router.New()
+		mw := router.NewMiddlewareChain(withTestingContext)
+		mw = mw.Extend(templates.WithTemplates(&templates.Bundle{
+			Loader: templates.AssetsLoader(map[string]string{
+				"pages/run.html": "run page contents",
+			}),
+		}))
+		r.GET("/run/:runId", mw, runPageHandler)
+		srv := httptest.NewServer(r)
+		client := &http.Client{}
+
+		Convey("Successful request", func() {
+			resp, err := client.Get(srv.URL + "/run/1234512345")
+			So(err, ShouldBeNil)
+			defer resp.Body.Close()
+			b, err := ioutil.ReadAll(resp.Body)
+			So(err, ShouldBeNil)
+			So(string(b), ShouldEqual, "run page contents")
 		})
 	})
 }

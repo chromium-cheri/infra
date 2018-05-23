@@ -22,10 +22,9 @@ import (
 )
 
 type runInfo struct {
-	ID       int64
-	Received time.Time
-	// TODO(qyearsley): Rename this to GitURL.
-	GitRepo   string
+	ID        int64
+	Received  time.Time
+	GitURL    string
 	GitRef    string
 	GerritURL string
 	Paths     []string
@@ -48,12 +47,22 @@ type workerInfo struct {
 	Result         string
 }
 
-// runPageHandler shows details of tracking entities for a given run ID.
+// runPageHandler renders the run.html template.
+//
+// TODO(qyearsley): Replace this so that there are not separate
+// templates, and all routes go through one page that loads and
+// shows different content depending on the URL path.
+func runPageHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{})
+}
+
+// runJSONHandler fetches details of tracking entities for a given run ID.
 //
 // The initial version of this page can be used for debugging, but
 // should be re-worked before it is suitable as a user-facing page
 // that can be linked to.
-func runPageHandler(ctx *router.Context) {
+func runJSONHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
 
 	runID, err := strconv.ParseInt(ctx.Params.ByName("runId"), 10, 64)
@@ -79,9 +88,7 @@ func runPageHandler(ctx *router.Context) {
 		common.ReportServerError(ctx, err)
 		return
 	}
-	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{
-		"RunInfo": string(runJSON),
-	})
+	w.Write(runJSON)
 	w.WriteHeader(http.StatusOK)
 }
 
@@ -93,7 +100,7 @@ func fetchRunInfo(c context.Context, request *track.AnalyzeRequest) (*runInfo, e
 	return &runInfo{
 		ID:        request.ID,
 		Received:  request.Received,
-		GitRepo:   request.GitURL,
+		GitURL:    request.GitURL,
 		GitRef:    request.GitRef,
 		GerritURL: common.GerritURL(request.GerritHost, request.GitRef),
 		Paths:     request.Paths,
