@@ -2,7 +2,8 @@
 # source: common.proto
 
 import sys
-_b = sys.version_info[0] < 3 and (lambda x: x) or (lambda x: x.encode('latin1'))
+_b = sys.version_info[0] < 3 and (lambda x: x) or (
+    lambda x: x.encode('latin1'))
 from google.protobuf.internal import enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -18,7 +19,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
     package='buildbucket.v2',
     syntax='proto3',
     serialized_pb=_b(
-        '\n\x0c\x63ommon.proto\x12\x0e\x62uildbucket.v2\"O\n\x0cGerritChange\x12\x0c\n\x04host\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\x0e\n\x06\x63hange\x18\x03 \x01(\x03\x12\x10\n\x08patchset\x18\x04 \x01(\x03\"G\n\rGitilesCommit\x12\x0c\n\x04host\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\n\n\x02id\x18\x03 \x01(\t\x12\x0b\n\x03ref\x18\x04 \x01(\t\"(\n\nStringPair\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t*\x92\x01\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\r\n\tSCHEDULED\x10\x01\x12\x0b\n\x07STARTED\x10\x02\x12\x19\n\x15\x43OMPLETED_STATUS_MASK\x10\x04\x12\x0b\n\x07SUCCESS\x10\x0c\x12\x0b\n\x07\x46\x41ILURE\x10\x14\x12\x11\n\rINFRA_FAILURE\x10$\x12\x0c\n\x08\x43\x41NCELED\x10\x44\x62\x06proto3'
+        '\n\x0c\x63ommon.proto\x12\x0e\x62uildbucket.v2\"O\n\x0cGerritChange\x12\x0c\n\x04host\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\x0e\n\x06\x63hange\x18\x03 \x01(\x03\x12\x10\n\x08patchset\x18\x04 \x01(\x03\"G\n\rGitilesCommit\x12\x0c\n\x04host\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\n\n\x02id\x18\x03 \x01(\t\x12\x0b\n\x03ref\x18\x04 \x01(\t\"(\n\nStringPair\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t*\x92\x01\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\r\n\tSCHEDULED\x10\x01\x12\x0b\n\x07STARTED\x10\x02\x12\x19\n\x15\x43OMPLETED_STATUS_MASK\x10\x04\x12\x0b\n\x07SUCCESS\x10\x0c\x12\x0b\n\x07\x46\x41ILURE\x10\x14\x12\x11\n\rINFRA_FAILURE\x10$\x12\x0c\n\x08\x43\x41NCELED\x10\x44\x42\x36Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3'
     ))
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
@@ -297,7 +298,7 @@ DESCRIPTOR.enum_types_by_name['Status'] = _STATUS
 
 GerritChange = _reflection.GeneratedProtocolMessageType(
     'GerritChange',
-    (_message.Message,),
+    (_message.Message, ),
     dict(
         DESCRIPTOR=_GERRITCHANGE,
         __module__='common_pb2'
@@ -307,7 +308,7 @@ _sym_db.RegisterMessage(GerritChange)
 
 GitilesCommit = _reflection.GeneratedProtocolMessageType(
     'GitilesCommit',
-    (_message.Message,),
+    (_message.Message, ),
     dict(
         DESCRIPTOR=_GITILESCOMMIT,
         __module__='common_pb2'
@@ -317,7 +318,7 @@ _sym_db.RegisterMessage(GitilesCommit)
 
 StringPair = _reflection.GeneratedProtocolMessageType(
     'StringPair',
-    (_message.Message,),
+    (_message.Message, ),
     dict(
         DESCRIPTOR=_STRINGPAIR,
         __module__='common_pb2'
@@ -325,4 +326,8 @@ StringPair = _reflection.GeneratedProtocolMessageType(
     ))
 _sym_db.RegisterMessage(StringPair)
 
+DESCRIPTOR.has_options = True
+DESCRIPTOR._options = _descriptor._ParseOptions(
+    descriptor_pb2.FileOptions(),
+    _b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb'))
 # @@protoc_insertion_point(module_scope)
