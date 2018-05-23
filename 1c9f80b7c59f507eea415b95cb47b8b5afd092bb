@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac1e3eaf_b5dc7caf",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "Classifies",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965e25f8_623541c5",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "Isn\u0027t this the new format?",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dccdd13_08cc7090",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "probably not necessary? ClassifiedTestResults implements __len__ by itself.",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6904ca_9687e3bf",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "I would just `assert len(classified_test_results) \u003d\u003d 1` instead of these three lines, it should be self explanatory.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be7996f_9ada9bb3",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "is there a reason why we aren\u0027t using % operator as we\u0027ve done before? Should we start using .format elsewhere?",
+      "range": {
+        "startLine": 34,
+        "startChar": 62,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2d0ab0_2645baa1",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-23T19:09:25Z",
+      "side": 1,
+      "message": "why not just `test_result \u003d classified_test_results.values()[0]` this should work because ClassifiedTestResults inherits from MutableMapping, and we are not using test_name for anythng else.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
