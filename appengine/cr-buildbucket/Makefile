@@ -2,19 +2,18 @@
 # Use of this source code is governed by the Apache v2.0 license that can be
 # found in the LICENSE file.
 
-build:
-	cd proto && $(MAKE)
+FORCE:
 
-test: build
+test: FORCE
 	tools/run_tests.sh
 
-deploy: build
+deploy: FORCE
 	tools/gae upload -x
 
-upload: build
+upload: FORCE
 	tools/gae upload
 
-rollback:
+rollback: FORCE
 	appcfg.py -V `tools/gae version` rollback .
 
 format:
