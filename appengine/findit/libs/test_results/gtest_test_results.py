@@ -10,7 +10,6 @@ It provides functions to:
 """
 
 import base64
-from collections import defaultdict
 import cStringIO
 
 from libs.test_results.base_test_results import BaseTestResults
@@ -19,10 +18,6 @@ from libs.test_results.classified_test_results import ClassifiedTestResults
 from services import constants
 
 _PRE_TEST_PREFIX = 'PRE_'
-
-# Invalid gtest result error codes.
-# TODO(crbug.com/785463): Use enum for error codes.
-RESULTS_INVALID = 10
 
 _NON_FAILURE_STATUSES = ['SUCCESS', 'SKIPPED', 'UNKNOWN']
 
