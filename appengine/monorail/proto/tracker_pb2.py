@@ -8,6 +8,15 @@
 from protorpc import messages
 
 
+class Person(messages.Message):
+  name = messages.StringField(1)
+  nicknames = messages.IntegerField(2, repeated=True)
+
+
+class BoringPerson(messages.Message):
+  name = messages.StringField(1)
+
+
 class FieldValue(messages.Message):
   """Holds a single custom field value in an issue.
 
