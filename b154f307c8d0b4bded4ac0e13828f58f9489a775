@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fd6cb6bc_8f96ef0d",
+        "filename": "appengine/cr-buildbucket/proto/build_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-24T23:18:00Z",
+      "side": 1,
+      "message": "just updated CL description",
+      "parentUuid": "d3b58a1f_ed95a6ea",
+      "revId": "b154f307c8d0b4bded4ac0e13828f58f9489a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0504e296_677ab4ca",
         "filename": "appengine/cr-buildbucket/v2/builds.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "b154f307c8d0b4bded4ac0e13828f58f9489a775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910f8e73_3ee203eb",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-24T23:18:00Z",
+      "side": 1,
+      "message": "yes, to convert a rpc_pb2.BuildPredicate to service.SearchQuery",
+      "parentUuid": "0504e296_677ab4ca",
+      "revId": "b154f307c8d0b4bded4ac0e13828f58f9489a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
