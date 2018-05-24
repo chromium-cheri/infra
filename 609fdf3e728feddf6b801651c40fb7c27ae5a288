@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "97f7f052_599f1bfe",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-24T17:54:33Z",
+      "side": 1,
+      "message": "It would be cool make this a decorator instead. (And apply it to _RunImpl)\n\nThus, we can apply it to things that are not pipelines. Maybe also check that the exception message is not already wrapped?",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbd3042_c29afdda",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 2
@@ -13,6 +36,29 @@
       "writtenOn": "2018-05-24T17:03:35Z",
       "side": 1,
       "message": "Missing comments?",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf22586_b70b64ea",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-24T17:54:33Z",
+      "side": 1,
+      "message": "I doubt this will ever be empty or None, but maybe check for truthiness before indexing? i.e. wrap the lines below inside an `if stacks:` and then re-raise as-is if stacks is falsey.",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 12
+      },
       "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
