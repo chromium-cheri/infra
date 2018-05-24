@@ -1,0 +1,28 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package crosskylabadmin.fleet;
+
+option go_package = "fleet";
+
+import "google/protobuf/empty.proto";
+
+service Bots {
+    rpc List(google.protobuf.Empty) returns (ListBotsResponse);
+    rpc Get(GetBotRequest) returns (GetBotResponse);
+}
+
+message ListBotsResponse {
+    repeated GetBotResponse bots = 1;
+}
+
+message GetBotRequest {
+    string bot_id = 1;
+}
+
+message GetBotResponse {
+    string bot_id = 1;
+}
