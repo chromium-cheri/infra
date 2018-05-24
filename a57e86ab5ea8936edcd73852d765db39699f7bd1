@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "43f0eac4_e2b8fea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:19:32Z",
+      "side": 1,
+      "message": "Many thanks for the explanation. Maybe add a brief summary into the CL description regarding the impact of this change.",
+      "parentUuid": "55c9cace_e818f117",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "575c14b0_049a2ae2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -232,6 +256,29 @@
         "startChar": 24,
         "endLine": 16,
         "endChar": 59
+      },
+      "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de57f8bf_9ce4cee4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:19:32Z",
+      "side": 1,
+      "message": "Most of the bugs are false positives regarding culprit findings, but they are true positives regarding detection of flaky tests.\n\nYou may unassign yourself from them but pointing them to the bug for this fixing CL. Those bugs should be kept open for sheriffs to disable the tests.\n\nBTW, we should update our messages to the bug for applying the label but NOT to assign to Findit component.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 43
       },
       "revId": "a57e86ab5ea8936edcd73852d765db39699f7bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
