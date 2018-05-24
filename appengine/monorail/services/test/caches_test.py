@@ -7,11 +7,14 @@
 
 import unittest
 
+from protorpc import protobuf
+
 from google.appengine.api import memcache
 from google.appengine.ext import testbed
 
 from services import caches
 from testing import fake
+from proto import tracker_pb2
 
 
 class RamCacheTest(unittest.TestCase):
@@ -149,6 +152,15 @@ class TestableTwoLevelCache(caches.AbstractTwoLevelCache):
     """On RAM and memcache miss, hit the database."""
     return {key: key for key in keys if key < 900}
 
+
+class ProtobufSerializationtest(unittest.TestCase):
+  def testValueToStr(self):
+    boring_person = tracker_pb2.BoringPerson(name='Jane')
+    ser_boring_person = protobuf.encode_message(boring_person)
+    deser_person = protobuf.decode_message(tracker_pb2.Person, ser_boring_person)
+    self.assertIsNotNone(deser_person.nicknames)
+    self.assertEqual(deser_person.nicknames, [])
+    self.assertEqual(deser_person.name, 'Jane')
 
 class AbstractTwoLevelCacheTest(unittest.TestCase):
 
