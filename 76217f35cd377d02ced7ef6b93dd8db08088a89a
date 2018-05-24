@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f160e0a0_b60d5e98",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T01:04:42Z",
+      "side": 1,
+      "message": "Depending on how often masks are used and how complex they are, it may make sense to memoize the result of parsing (since the space of field masks used in practice if probably small).",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "689636b2_66753d9c",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T01:04:42Z",
+      "side": 1,
+      "message": "nit: I think it would be better to formulate this in terms of field mask strings, since this tree structure is sort of an implementation detail. E.g.\n\nDEFAULT_BUILD_MASK \u003d protoutil.parse_segment_tree([\n  \u0027id\u0027,\n   ...,\n  \u0027input.gitiles_commits\u0027,\n   ...,\n], ...)\n\nIt has added benefit: it will loudly BREAK if there are typos or you change Build message structure.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6aa840_c20c366d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T01:04:42Z",
+      "side": 1,
+      "message": "this is very C-like... maybe mask should be an object with \u0027includes\u0027 method? I don\u0027t like that we leak internal structure of parsed masks in public API.",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
