@@ -2409,6 +2409,38 @@ class IssueService(object):
       return issue, approval
     raise exceptions.NoSuchIssueApprovalException()
 
+  def DeltaUpdateIssueApproval(self, cnxn, modifier_id, issue_id, approval):
+    """Update the issue's approval in the database."""
+    amendments = []
+
+    # Update approval.status in RAM and create status amendment.
+    if approval_delta.status:
+      approval.status = approval_delta.status
+      approval.set_on = int(time.time())
+      approval.setter_id = modifier_id
+      status_amendment = tracker_bizobj.MakeApprovalStatusAmendment(
+          approval_delta.status)
+      amendments.append(status_amendment)
+
+    # Update approval.approver_ids in RAM and create approver amendment.
+    approvers_add = [approver for approver in approval_delta.approver_ids_add
+                     if approver not in approval.approver_ids]
+    approvers_remove = [approver for approver in
+                        approval_delta.approver_ids_remove
+                        if id in approval.approver_ids]
+    if approvers_add or approvers_remove:
+      approver_ids = [approver for approver in
+                      list(approval.approver_ids) + approvers_add
+                      if approver not in approver_remove]
+      approval.approver_ids = approver_ids
+      approvers_amendment = tracker_bizobj.MakeApprovalApproversAmendment(
+          approvers_add, approvers_remove)
+      amendments.append(approvers_amendment)
+
+
+self.UpdateIssueApprovalStatus(
+          cnxn, issue_id, approval_id, approval_delta.status, modifier_id, set_on)
+
   def UpdateIssueApprovalStatus(
       self, cnxn, issue_id, approval_id, status, setter_id, set_on,
       commit=True):
