@@ -48,3 +48,11 @@ deploy_staging: build_polymer
 deploy_prod: build_polymer
 	@echo "---[Deploying prod instance $(PRODID)]---"
 	$(GAE_PY) upload -A $(PRODID)
+
+# Create a packaged executable for local use containing all python dependencies
+redistributable_local_server: pyinstall build_polymer
+	cd pyinstall && pyinstaller -F -p ../pylib --add-data '../build/es5-bundled/:build/es5-bundled'\
+	 ../pylib/local_server.py
+
+pyinstall:
+	mkdir pyinstall
