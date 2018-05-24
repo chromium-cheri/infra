@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db0b5e5_da91fb70",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "add docstring like below.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3c80d5_9cf7d43f",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "Why not just inherent from dict to have less code?",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d998081_85bd8d02",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "PRE_test. Also mention that there could be PRE_PRE_PRE_PRE_PRE_test.",
+      "range": {
+        "startLine": 248,
+        "startChar": 12,
+        "endLine": 248,
+        "endChar": 21
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51073761_813ea9f9",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "Mind filing a bug? Recently, we have a lot of OOM of our GAE instances.",
+      "range": {
+        "startLine": 301,
+        "startChar": 15,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

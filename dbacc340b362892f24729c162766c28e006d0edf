@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0b4866f3_3badc6e2",
+        "filename": "appengine/findit/libs/test_results/base_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "If we can\u0027t have an abstraction of definition for different sub-classes, this function seems not a good fit to serve as an API in the base class. Implementation of an API should be the same or tighter in definition or the contract of the API. \n\nhttps://en.wikipedia.org/wiki/Liskov_substitution_principle",
+      "parentUuid": "8b914b34_22e4d228",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1379bf52_80477f1a",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "If the test results are for a deflake task, there will be no results for disabled tests since they will not run.\n\nIf the test results are for a task to determine pass_rate, there might be results for disabled tests, but we don\u0027t use expected/unexpected information when process such results, so it doesn\u0027t really matter in this case.\n\nI can also see the point that use \u0027SKIPPED\u0027 to make the processed result more accurate. So I can use \u0027SKIPPED\u0027 as expected if the test_name can be found in disabled_tests, though I think it\u0027ll not affect the final results. WDYT?",
       "parentUuid": "1379bf52_80477f1a",
+      "range": {
+        "startLine": 206,
+        "startChar": 33,
+        "endLine": 206,
+        "endChar": 40
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ede6eb3_5611f858",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "As this module is serving as API, we need to make it really clear how data are processed and provided by this API. If not, upper-layer code will be confused.\n\nFundamentally, this is the same question as the one in base_test_results.py above.",
+      "parentUuid": "213ad0be_fc07822f",
       "range": {
         "startLine": 206,
         "startChar": 33,
@@ -187,6 +235,30 @@
       "revId": "dbacc340b362892f24729c162766c28e006d0edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2bafda9_de66f80d",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T21:48:56Z",
+      "side": 1,
+      "message": "Could we store them somewhere?",
+      "parentUuid": "7b3e9e69_9e42d052",
+      "range": {
+        "startLine": 233,
+        "startChar": 19,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
