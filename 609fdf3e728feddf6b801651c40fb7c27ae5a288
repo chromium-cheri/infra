@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbd3042_c29afdda",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T17:03:35Z",
+      "side": 1,
+      "message": "Missing comments?",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a34f7b_7b2d2d68",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T17:03:35Z",
+      "side": 1,
+      "message": "Let\u0027s use os.sep instead of \u0027/\u0027. And a comment can be useful here to explain why it\u0027s [-3:], I was only able to understand it after looking at the tests.",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4484bab_0a6ce2e2",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T17:03:35Z",
+      "side": 1,
+      "message": "I may not have all the context, but why not ndb?",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec3343e_494388a2",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T17:03:35Z",
+      "side": 1,
+      "message": "I don\u0027t think tests should have any complicate logic like this, it\u0027s not very maintainable. How about just self.assertEqual(\u0027expected_output\u0027, pipeline_record.retry_message).",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
