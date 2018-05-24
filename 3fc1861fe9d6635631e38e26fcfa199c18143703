@@ -16,6 +16,24 @@
       "revId": "3fc1861fe9d6635631e38e26fcfa199c18143703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135c6794_16739c2c",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-05-24T23:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fc44c6_c447a322",
+      "revId": "3fc1861fe9d6635631e38e26fcfa199c18143703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
