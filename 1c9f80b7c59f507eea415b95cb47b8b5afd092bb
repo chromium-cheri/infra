@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "98ce0657_d176dbf5",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "Add an output sample as well.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18b5602_5c776972",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "classifies",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac1e3eaf_b5dc7caf",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 2
@@ -71,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "15e5b367_35694acd",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1dccdd13_08cc7090",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b6904ca_9687e3bf",
         "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
         "patchSetId": 2
@@ -117,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "2e337908_302581e6",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "Good question. You folks\u0027 call for the conclusion.",
+      "parentUuid": "1be7996f_9ada9bb3",
+      "range": {
+        "startLine": 34,
+        "startChar": 62,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b2d0ab0_2645baa1",
         "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
         "patchSetId": 2
@@ -133,6 +227,52 @@
         "startChar": 0,
         "endLine": 38,
         "endChar": 50
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91721361_115c63c0",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "Why not pass over the object instead of a dict?",
+      "range": {
+        "startLine": 156,
+        "startChar": 19,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a52ca3a2_81db8ce8",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:04:09Z",
+      "side": 1,
+      "message": "This is not used anywhere.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 33
       },
       "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
