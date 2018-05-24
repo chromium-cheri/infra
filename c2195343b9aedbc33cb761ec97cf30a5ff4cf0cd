@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba2ad16_61063e86",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T21:36:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure it is OK to abuse the context that way. In real gRPC the context may be non-monkey-patchable (they went full OOP there: https://grpc.io/grpc/python/_modules/grpc.html#RpcContext).",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "c2195343b9aedbc33cb761ec97cf30a5ff4cf0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
