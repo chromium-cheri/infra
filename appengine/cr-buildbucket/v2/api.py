@@ -5,8 +5,10 @@
 import functools
 
 from google.appengine.ext import ndb
+from google.protobuf import symbol_database
 
 from components import auth
+from components import protoutil
 from components import prpc
 
 # Some of these imports are required to populate proto symbol db.
@@ -43,40 +45,97 @@ NotFound = status_code_error_class(prpc.StatusCode.NOT_FOUND)
 InvalidArgument = status_code_error_class(prpc.StatusCode.INVALID_ARGUMENT)
 
 
-def api_method(fn):
-  """Decorates an RPC implementation with error handling."""
+METHODS_BY_NAME = {
+    m.name: m
+    for m in rpc_prpc_pb2.BuildsServiceDescription['descriptor'].method
+}
 
-  @functools.wraps(fn)
-  def decorated(self, req, context):
-    try:
+
+def api_method(default_mask=None):
+  """Returns a decorator for a Builds RPC implementation.
+
+  The decorator handles auth.AuthorizationError and StatusCodeError.
+
+  If default_mask is not None, parses request.fields FieldMask into a segment
+  tree and passes it to the method as "mask" keyword argument. It should not be
+  modified. After the method returns a response, it is trimmed according to the
+  mask.
+  """
+
+  def decorator(fn):
+
+    method_desc = METHODS_BY_NAME[fn.__name__]
+    res_class = symbol_database.Default().GetSymbol(method_desc.output_type[1:])
+
+    @functools.wraps(fn)
+    def decorated(self, req, context):
       try:
-        return fn(self, req, context)
-      except auth.AuthorizationError:
-        raise NotFound()
-    except StatusCodeError as ex:
-      context.set_code(ex.code)
-      context.set_details(ex.details)
-      return None
+        kwargs = {}
 
-  return decorated
+        # Parse field mask if needed.
+        mask = default_mask
+        if mask is not None:
+          if req.HasField('fields'):
+            try:
+              mask = protoutil.parse_segment_tree(
+                  req.fields, res_class.DESCRIPTOR)
+            except ValueError as ex:
+              raise InvalidArgument('invalid fields: %s' % ex)
+          kwargs['mask'] = mask
+
+        try:
+          res = fn(self, req, context, **kwargs)
+          if mask:  # pragma: no branch
+            protoutil.trim_message(res, mask)
+          return res
+        except auth.AuthorizationError:
+          raise NotFound()
+
+      except StatusCodeError as ex:
+        context.set_code(ex.code)
+        context.set_details(ex.details)
+        return None
+
+    return decorated
+
+  return decorator
 
 
 def v1_bucket(builder_id):
   return 'luci.%s.%s' % (builder_id.project, builder_id.bucket)
 
 
-def to_build_messages(builds, field_mask):
+DEFAULT_BUILD_MASK = {
+    'id': {},
+    'builder': {},
+    'number': {},
+    'created_by': {},
+    'view_url': {},
+    'create_time': {},
+    'start_time': {},
+    'end_time': {},
+    'update_time': {},
+    'user_duration': {},
+    'status': {},
+    'input': {
+        'gitiles_commits': {},
+        'gerrit_changes': {},
+        'experimental': {},
+    },
+}
+
+
+def to_build_messages(builds, mask):
   """Converts model.Build instances to build_pb2.Build messages."""
   builds_msgs = map(v2.build_to_v2_partial, builds)
 
-  # TODO(nodir): load steps conditionally, according to the field_mask.
-  annotations = ndb.get_multi(
-      [model.BuildAnnotations.key_for(b.key) for b in builds])
-  for b, build_ann in zip(builds_msgs, annotations):
-    if build_ann:
-      b.steps.extend(v2.parse_steps(build_ann))
+  if protoutil.include_field(mask, ('steps',)):  # pragma: no branch
+    annotations = ndb.get_multi(
+        [model.BuildAnnotations.key_for(b.key) for b in builds])
+    for b, build_ann in zip(builds_msgs, annotations):
+      if build_ann:  # pragma: no branch
+        b.steps.extend(v2.parse_steps(build_ann))
 
-  # TODO(nodir): apply field_mask.
   return builds_msgs
 
 
@@ -85,8 +144,8 @@ class BuildsApi(object):
 
   DESCRIPTION = rpc_prpc_pb2.BuildsServiceDescription
 
-  @api_method
-  def GetBuild(self, req, ctx):
+  @api_method(default_mask=DEFAULT_BUILD_MASK)
+  def GetBuild(self, req, ctx, mask):
     """Retrieves a build by id or number."""
     if req.id:
       if req.HasField('builder') or req.build_number:
@@ -108,4 +167,5 @@ class BuildsApi(object):
 
     if not build:
       raise NotFound()
-    return to_build_messages([build], req.fields)[0]
+
+    return to_build_messages([build], mask)[0]
