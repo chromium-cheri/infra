@@ -314,6 +314,7 @@ class AbstractTwoLevelCache(object):
 
   def _ValueToStr(self, value):
     """Serialize an application object so that it can be stored in memcache."""
+    logging.info(self.pb_class)
     if not self.pb_class:
       return value
     elif self.pb_class == int:

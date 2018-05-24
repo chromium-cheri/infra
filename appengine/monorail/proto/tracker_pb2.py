@@ -8,6 +8,11 @@
 from protorpc import messages
 
 
+class Shit(messages.Message):
+  poops = messages.IntegerField(1, repeated=True)
+  name = messages.StringField(2)
+
+
 class FieldValue(messages.Message):
   """Holds a single custom field value in an issue.
 
