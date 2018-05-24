@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7c84e10_5f8b5384",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-24T20:51:42Z",
+      "side": 1,
+      "message": "it definitely makes sense to do that, but I don\u0027t have a library for LRU caching in Python and I am not sure I have cycles to write one:\n1) this is an optimization. This is slow Python to begin with and we want to rewrite this in Go\n2) in Go, we do have https://godoc.org/go.chromium.org/luci/common/data/caching/lru\nshrug",
+      "parentUuid": "f160e0a0_b60d5e98",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "689636b2_66753d9c",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "affd0dac_d4a1fd39",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-24T20:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689636b2_66753d9c",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a6aa840_c20c366d",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124b410c_23c913ce",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-24T20:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6aa840_c20c366d",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "76217f35cd377d02ced7ef6b93dd8db08088a89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
