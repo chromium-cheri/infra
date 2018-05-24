@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d16fc1e_094845c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T21:49:51Z",
+      "side": 1,
+      "message": "Yeah, already filed a few, I\u0027ll file more, and I also have a doc recording a list of things that I would like to avoid.",
+      "parentUuid": "604566ed_85d8d5df",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "992fc755834723aff046421520a6c6f29e3e43b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5006ea1_b660a6fe",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "992fc755834723aff046421520a6c6f29e3e43b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278d73ad_2aa0f20f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-24T21:49:51Z",
+      "side": 1,
+      "message": "Yep! As I mentioned in a reply, I\u0027ll reuse a lot of the existing code.",
+      "parentUuid": "a5006ea1_b660a6fe",
+      "range": {
+        "startLine": 11,
+        "startChar": 30,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "992fc755834723aff046421520a6c6f29e3e43b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
