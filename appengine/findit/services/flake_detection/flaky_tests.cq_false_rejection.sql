@@ -63,7 +63,7 @@ WITH
     CROSS JOIN
       UNNEST(ca.contributing_bbucket_ids) AS build_id
   WHERE
-    ca.attempt_start_msec >= UNIX_MILLIS(TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day))
+    ca.attempt_start_msec >= UNIX_MILLIS(TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 day))
     AND ca.cq_name in (
       'chromium/angle/angle',
       'chromium/chromium/src' # iOS does not support (without patch) yet.
@@ -130,7 +130,7 @@ WITH
       CROSS JOIN
         UNNEST(build.input.gerrit_changes) AS gerrit_change
     WHERE
-      build.create_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)
+      build.create_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 day)
       # Chromium CQ builds should have only one patchset, thus the arrary
       # cr-buildbucket.builds.completed_BETA.input.gerrit_changes would
       # effectively have only one element. But still check just in case.
@@ -230,7 +230,7 @@ WITH
   FROM
     `test-results-hrd.events.test_results`
   WHERE
-    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)
+    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 day)
     # Only builds going through buildbucket have build ids, including:
     # 1. All Luci-based builds.
     # 2. A subset of buildbot-based builds, e.g. all CQ builds.

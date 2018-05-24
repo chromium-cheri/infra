@@ -3,82 +3,57 @@
 # found in the LICENSE file.
 
 from google.appengine.ext import ndb
-from google.appengine.ext.ndb import msgprop
-
-from protorpc import messages
 
 from model.flake.detection.flake import Flake
 
 
-def FlakeTypeFromString(flake_type):
-  """Gets the enum flake type for a string."""
-  if 'cq_false_rejection' in flake_type.lower():
-    return FlakeType.CQ_FALSE_REJECTION
-  elif 'outright_flake' in flake_type.lower():
-    return FlakeType.OUTRIGHT_FLAKE
-  return None
-
-
-class FlakeType(messages.Enum):
-  """Enumerates the different types of flakes."""
-
-  # A developer is falsely rejected from CQ by a flake.
-  # Described fully here: http://shortn/_P1wlxtDO7d.
-  CQ_FALSE_REJECTION = 100
-
-  # A test flakes by first failing multiple times before passing.
-  # Described fully here: http://shortn/_P1wlxtDO7d.
-  OUTRIGHT_FLAKE = 200
-
-
 class FlakeOccurrence(ndb.Model):
-  """Tracks a specific Flake Occurrence on a particular configuration."""
-
-  # Used to identify the configuration.
-  master_name = ndb.StringProperty(indexed=True)
-
-  # Used to identify the configuration.
-  builder_name = ndb.StringProperty(indexed=True)
+  """Tracks a specific Flake Occurrence on a particular build configuration."""
 
   # Used to identify the specific build.
-  build_number = ndb.IntegerProperty(indexed=True)
+  build_id = ndb.IntegerProperty(indexed=True, required=True)
 
-  # Used to identify the specific build.
-  build_id = ndb.IntegerProperty(indexed=True)
+  # Used to identify the build configuration.
+  master_name = ndb.StringProperty(indexed=True, required=True)
 
-  # The time the flake occurrence was reported.
-  time_reported = ndb.DateTimeProperty(indexed=True)
+  # Used to identify the build configuration.
+  builder_name = ndb.StringProperty(indexed=True, required=True)
 
-  # The type of the flake.
-  flake_type = msgprop.EnumProperty(FlakeType)
+  # Used to identify a specific build and recover the link to it.
+  build_number = ndb.IntegerProperty(indexed=True, required=True)
+
+  # The time the flake occurence happened.
+  time_happened = ndb.DateTimeProperty(indexed=True, required=True)
+
+  # The time the flake occurrence was detected.
+  time_detected = ndb.DateTimeProperty(indexed=True, required=True,
+                                       auto_now_add=True)
+
+  # TODO(crbug.com/845984): Fetch and store the corresponding successful build.
+  # This information is important because it explains to the users how this
+  # particular build/test run is deemed as a flake.
 
   @staticmethod
   def Get(step_name, test_name, build_id):
-    """Get a flake for step/test if it exists."""
+    """Get a flake occurence if it exists."""
     flake_key = ndb.Key(Flake, Flake.GetId(step_name, test_name))
+    assert flake_key.get()
+
     flake_occurrences = FlakeOccurrence.query(
         FlakeOccurrence.build_id == build_id, ancestor=flake_key).fetch()
     return flake_occurrences[0] if flake_occurrences else None
 
   @staticmethod
   def Create(step_name, test_name, build_id, master_name, builder_name,
-             build_number, time_reported, flake_type):
+             build_number, time_happened):
     """Create a flake for step/test and any other kwargs."""
-    assert build_id
-    assert master_name
-    assert builder_name
-    assert build_number
-    assert time_reported
-    assert flake_type
-
     flake_key = ndb.Key(Flake, Flake.GetId(step_name, test_name))
     assert flake_key.get()
 
     return FlakeOccurrence(
+        build_id=build_id,
         master_name=master_name,
         builder_name=builder_name,
         build_number=build_number,
-        build_id=build_id,
-        time_reported=time_reported,
-        flake_type=flake_type,
+        time_happened=time_happened,
         parent=flake_key)

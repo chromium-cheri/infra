@@ -14,4 +14,6 @@ class DetectCqFlakes(BaseHandler):
   def HandleGet(self):  # pragma: no cover
     detect_flakes.QueryAndStoreFlakes()
 
+    # TODO(crbug.com/845969): Report and monitor errors of fetching data from
+    # Bigquery and possibly set up alerts.
     return {'return_code': 200}

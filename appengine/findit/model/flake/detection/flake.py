@@ -11,21 +11,19 @@ class Flake(ndb.Model):
   """Parent Flake which FlakeOccurrences are grouped under."""
 
   # Used in conjunction with test_name to identify the test.
-  step_name = ndb.StringProperty(indexed=True)
+  step_name = ndb.StringProperty(indexed=True, required=True)
 
   # Used in conjunction with step_name to identify the test.
-  test_name = ndb.StringProperty(indexed=True)
+  test_name = ndb.StringProperty(indexed=True, required=True)
 
   # Issue object that's attached.
   flake_issue = ndb.StructuredProperty(FlakeIssue)
 
-  # Project id in monorail (e.g. chromium).
-  project_id = ndb.StringProperty(indexed=True)
+  # Name of the CQ on which the flake occured.
+  cq_name = ndb.StringProperty(indexed=True)
 
   @staticmethod
   def GetId(step_name, test_name):
-    assert step_name
-    assert test_name
     return '{}/{}'.format(step_name, test_name)
 
   @staticmethod
@@ -35,12 +33,8 @@ class Flake(ndb.Model):
     return flake_key.get()
 
   @staticmethod
-  def Create(step_name, test_name, flake_issue=None, project_id=None):
+  def Create(step_name, test_name, flake_issue=None, cq_name=None):
     """Create a flake for step/test and any other kwargs."""
     flake_id = Flake.GetId(step_name, test_name)
-    return Flake(
-        step_name=step_name,
-        test_name=test_name,
-        flake_issue=flake_issue,
-        project_id=project_id,
-        id=flake_id)
+    return Flake(step_name=step_name, test_name=test_name,
+                 flake_issue=flake_issue, cq_name=cq_name, id=flake_id)
