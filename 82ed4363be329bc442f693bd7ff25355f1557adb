@@ -454,6 +454,30 @@
     },
     {
       "key": {
+        "uuid": "030a75b6_1a7aae51",
+        "filename": "appengine/ui_catalogue/DESIGN.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e551ad75_c3c18be7",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "621c760a_052fbe6d",
         "filename": "appengine/ui_catalogue/DESIGN.md",
         "patchSetId": 7
@@ -571,6 +595,24 @@
     },
     {
       "key": {
+        "uuid": "6ea34597_441ecd84",
+        "filename": "appengine/ui_catalogue/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd7ae722_c9c3cf1f",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe638f18_ed557142",
         "filename": "appengine/ui_catalogue/Makefile",
         "patchSetId": 7
@@ -585,6 +627,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c032f0d_7f20adb8",
+        "filename": "appengine/ui_catalogue/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done. I have added a check step that checks that Bower and the Polymer CLI are installed.",
+      "parentUuid": "fe638f18_ed557142",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -793,6 +853,24 @@
     },
     {
       "key": {
+        "uuid": "8dbc0954_5f90a568",
+        "filename": "appengine/ui_catalogue/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17b53ae7_641d698b",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fefeb5e_33cbef44",
         "filename": "appengine/ui_catalogue/bower.json",
         "patchSetId": 7
@@ -807,6 +885,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45f1755_ef180d7a",
+        "filename": "appengine/ui_catalogue/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fefeb5e_33cbef44",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -959,6 +1055,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5568ad3_045d7489",
+        "filename": "appengine/ui_catalogue/polymer_test/comments_test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Yes,it only appears in test code, so should not be a problem. \u0027polymer test\u0027 is happy with it, and the tests don\u0027t get built by \u0027polymer build\u0027.",
+      "parentUuid": "319b9ab7_0537db55",
+      "range": {
+        "startLine": 21,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1473,6 +1593,24 @@
     },
     {
       "key": {
+        "uuid": "85e75d9c_6b72ed67",
+        "filename": "appengine/ui_catalogue/pylib/cloud_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Will either do so, or pass this on to Bernhard to do (sorry Bernhard!).",
+      "parentUuid": "30c9f267_c410eb20",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8e8e7a1_7967695a",
         "filename": "appengine/ui_catalogue/pylib/local_server.py",
         "patchSetId": 7
@@ -1505,6 +1643,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5405b0fe_66bd5fc4",
+        "filename": "appengine/ui_catalogue/pylib/local_server.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9457a8c0_bac45653",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1628,6 +1784,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bc5886_c4a02a1c",
+        "filename": "appengine/ui_catalogue/pylib/test/local_server_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ok, breaking out the local server into a separate CL.",
+      "parentUuid": "f10ef555_1e8afa69",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1835,6 +2009,24 @@
     },
     {
       "key": {
+        "uuid": "b65467d4_3c7faa37",
+        "filename": "appengine/ui_catalogue/service-worker.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "No, removing. This actually comes from the default Polymer 2 example, which uses a service worker to allow precaching, however I am not actually building with precaching, and I haven\u0027t seen any performance problems.",
+      "parentUuid": "25d07b31_a6f1101d",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "983479ad_36c4cb4e",
         "filename": "appengine/ui_catalogue/src/comments.js",
         "patchSetId": 7
@@ -1849,6 +2041,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3eecf00_75f8ffc4",
+        "filename": "appengine/ui_catalogue/src/comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "983479ad_36c4cb4e",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1910,6 +2120,30 @@
     },
     {
       "key": {
+        "uuid": "d2136b38_67540cb0",
+        "filename": "appengine/ui_catalogue/src/main.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadb298c_7ec8213a",
+      "range": {
+        "startLine": 43,
+        "startChar": 77,
+        "endLine": 43,
+        "endChar": 96
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06ed3c47_339d2a54",
         "filename": "appengine/ui_catalogue/src/main.js",
         "patchSetId": 7
@@ -1962,6 +2196,24 @@
     },
     {
       "key": {
+        "uuid": "5bcb4ea6_94c7194b",
+        "filename": "appengine/ui_catalogue/src/screenshot_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "These have only temporarily been disabled, since we need to sort out privacy and a couple of other issues. I don\u0027t really want to lose this code in the move between repositories, or introduce a need to go back to versions in the old repository to re-enable it, especially since I will be leaving Google at the end of next week.",
+      "parentUuid": "5e2937ae_b1e1f6dc",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "854ad9c5_63a3ecb5",
         "filename": "appengine/ui_catalogue/src/selector.css",
         "patchSetId": 7
@@ -1982,6 +2234,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3746b231_a92c7be9",
+        "filename": "appengine/ui_catalogue/src/selector.css",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854ad9c5_63a3ecb5",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2008,6 +2284,30 @@
     },
     {
       "key": {
+        "uuid": "e655c45f_81eb082c",
+        "filename": "appengine/ui_catalogue/src/selector.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Each menu entry has a selected member, which changes when the user selects an item from its dropdown menu (see line 28). The code then needs to read these selections from menuEntries_ so this needs to be a two way binding.",
+      "parentUuid": "127674c9_1c388290",
+      "range": {
+        "startLine": 26,
+        "startChar": 39,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6db5e1_68647cfe",
         "filename": "appengine/ui_catalogue/src/set_screenshot_source.js",
         "patchSetId": 7
@@ -2028,6 +2328,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2fa3fac_13950c67",
+        "filename": "appengine/ui_catalogue/src/set_screenshot_source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6db5e1_68647cfe",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2054,6 +2378,30 @@
     },
     {
       "key": {
+        "uuid": "eee4f1bf_5e441ab9",
+        "filename": "appengine/ui_catalogue/src/single_comment.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "It seems not for Polymer bindings, although I am not sure why not. Having said which I only left out the quotes in a few places, so for consistency I have added quotes everywhere you might expect them.",
+      "parentUuid": "f4e70c44_136891ec",
+      "range": {
+        "startLine": 34,
+        "startChar": 56,
+        "endLine": 34,
+        "endChar": 75
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e84b1261_f33e7bbd",
         "filename": "appengine/ui_catalogue/src/single_comment.js",
         "patchSetId": 7
@@ -2068,6 +2416,24 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f96953_0c287c51",
+        "filename": "appengine/ui_catalogue/src/single_comment.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84b1261_f33e7bbd",
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2091,6 +2457,30 @@
       "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9017a57_92d86178",
+        "filename": "appengine/ui_catalogue/src/single_comment.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115854
+      },
+      "writtenOn": "2018-05-24T12:26:55Z",
+      "side": 1,
+      "message": "Done. Here and elsewhere",
+      "parentUuid": "f30bf498_c7a4074a",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "82ed4363be329bc442f693bd7ff25355f1557adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
