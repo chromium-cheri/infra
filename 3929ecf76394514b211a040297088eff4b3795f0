@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc0b7ec_894ec295",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-24T17:54:24Z",
+      "side": 1,
+      "message": "nit: How about \u0027Pipeline was not started\u0027 or \u0027Pipeline failed to start\u0027 explicitly?",
+      "range": {
+        "startLine": 496,
+        "startChar": 10,
+        "endLine": 496,
+        "endChar": 13
+      },
+      "revId": "3929ecf76394514b211a040297088eff4b3795f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
