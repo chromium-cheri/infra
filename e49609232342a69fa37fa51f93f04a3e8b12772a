@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5521996b_c469fc92",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:17:46Z",
+      "side": 1,
+      "message": "One more empty line",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 91
+      },
+      "revId": "e49609232342a69fa37fa51f93f04a3e8b12772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f83de0_0f24f4bc",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:17:46Z",
+      "side": 1,
+      "message": "If ClassifiedTestResults inherits collections.defaultdict(ClassifiedTestResult), we don\u0027t have to add this line.\n\nIf we want to keep this, for clean code and performance, you may want to create the instance, set all the values, and then set it in test_results at the last step instead.",
+      "range": {
+        "startLine": 209,
+        "startChar": 32,
+        "endLine": 209,
+        "endChar": 52
+      },
+      "revId": "e49609232342a69fa37fa51f93f04a3e8b12772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

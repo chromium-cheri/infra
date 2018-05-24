@@ -282,6 +282,30 @@
       "revId": "92fe80f679430aea16616777f75a690de8d984c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a480cbb_cfdc380b",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T22:17:46Z",
+      "side": 1,
+      "message": "I understand this is for handling the case in the email thread, but I\u0027m not sure I understand correctly how it handles it properly. Mind explaining to me offline?",
+      "parentUuid": "c42785a3_cd52dea1",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
