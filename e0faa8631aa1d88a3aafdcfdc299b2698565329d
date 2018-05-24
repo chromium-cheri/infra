@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "3223b210_b1a9a2f0",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-24T22:19:55Z",
+      "side": 1,
+      "message": "Will this loop be slow?  It needs to loop over all members and then loop over all groups for each member.  Could a dictionary be used as a set to make it faster?",
+      "revId": "e0faa8631aa1d88a3aafdcfdc299b2698565329d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a33303_ab4cc577",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-24T22:19:55Z",
+      "side": 1,
+      "message": "Maybe add a TODO to abandon the concept of a def object here and just make all the functions called below take a list of email addresses rather than defs.",
+      "revId": "e0faa8631aa1d88a3aafdcfdc299b2698565329d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a413ca0_33a96027",
         "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
         "patchSetId": 3
