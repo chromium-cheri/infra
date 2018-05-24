@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94e67b59_4bf399aa",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "We can\u0027t decorate a function that is expected to be implemented, because the decorator will be gone in the implementation function.\n\nBut it\u0027s a good idea to extract this out to be a decorator for reuse.",
+      "parentUuid": "97f7f052_599f1bfe",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbd3042_c29afdda",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "51e4e999_29e29dfb",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbd3042_c29afdda",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf22586_b70b64ea",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2018-05-24T17:54:33Z",
       "side": 1,
       "message": "I doubt this will ever be empty or None, but maybe check for truthiness before indexing? i.e. wrap the lines below inside an `if stacks:` and then re-raise as-is if stacks is falsey.",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 12
+      },
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda9cc4b_d0afe19b",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "7bf22586_b70b64ea",
       "range": {
         "startLine": 249,
         "startChar": 6,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "13715129_b2876fab",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a34f7b_7b2d2d68",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4484bab_0a6ce2e2",
         "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
         "patchSetId": 2
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "ca760a18_2924d666",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "e4484bab_0a6ce2e2",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dec3343e_494388a2",
         "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
         "patchSetId": 2
@@ -110,6 +212,24 @@
       "writtenOn": "2018-05-24T17:03:35Z",
       "side": 1,
       "message": "I don\u0027t think tests should have any complicate logic like this, it\u0027s not very maintainable. How about just self.assertEqual(\u0027expected_output\u0027, pipeline_record.retry_message).",
+      "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed60e26_747b87e7",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-24T18:40:22Z",
+      "side": 1,
+      "message": "Good point!. But line number could always change, so I still have to use a regex. But I made it simpler now.\n\nThis complex regex should go to my script to process pipeline errors instead.",
+      "parentUuid": "dec3343e_494388a2",
       "revId": "609fdf3e728feddf6b801651c40fb7c27ae5a288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
