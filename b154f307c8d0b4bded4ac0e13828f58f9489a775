@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b58a1f_ed95a6ea",
+        "filename": "appengine/cr-buildbucket/proto/build_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T23:16:58Z",
+      "side": 1,
+      "message": "why is this file modified?",
+      "revId": "b154f307c8d0b4bded4ac0e13828f58f9489a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0504e296_677ab4ca",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-24T23:16:58Z",
+      "side": 1,
+      "message": "is this going to be used in non-test code?",
+      "revId": "b154f307c8d0b4bded4ac0e13828f58f9489a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
