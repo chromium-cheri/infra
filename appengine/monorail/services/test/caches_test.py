@@ -12,6 +12,7 @@ from google.appengine.ext import testbed
 
 from services import caches
 from testing import fake
+from proto import tracker_pb2
 
 
 class RamCacheTest(unittest.TestCase):
@@ -27,6 +28,7 @@ class RamCacheTest(unittest.TestCase):
     self.assertEqual(
         [self.ram_cache],
         self.cache_manager.cache_registry['issue'])
+
 
   def testCacheItem(self):
     self.ram_cache.CacheItem(123, 'foo')
@@ -148,6 +150,34 @@ class TestableTwoLevelCache(caches.AbstractTwoLevelCache):
   def FetchItems(self, cnxn, keys, **kwargs):
     """On RAM and memcache miss, hit the database."""
     return {key: key for key in keys if key < 900}
+
+
+class AbstractTwoLevelCacheSerializationTest(unittest.TestCase):
+
+  def setUp(self):
+    self.testbed = testbed.Testbed()
+    self.testbed.activate()
+    self.testbed.init_memcache_stub()
+
+    self.cnxn = 'fake connection'
+    self.cache_manager = fake.CacheManager()
+    self.testable_cache = TestableTwoLevelCache(
+        self.cache_manager, 'issue')
+    self.testable_cache.pb_class = tracker_pb2.Person
+
+  def tearDown(self):
+    self.testbed.deactivate()
+
+  def testValueToStr(self):
+    person = tracker_pb2.Person()
+    serializedVal = self.testable_cache._ValueToStr(person)
+    self.assertEqual( '', serializedVal)
+
+  def testStrToValue(self):
+    person = tracker_pb2.Person(name='Jane')
+    serializedVal = self.testable_cache._ValueToStr(person)
+    deserVal = self.testable_cache._StrToValue(serializedVal)
+    self.assertEqual(deserVal.nicknames, [])
 
 
 class AbstractTwoLevelCacheTest(unittest.TestCase):
