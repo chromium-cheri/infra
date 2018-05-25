@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "7787c695_50470c89",
+        "filename": "appengine/findit/libs/test_results/base_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-25T02:23:56Z",
+      "side": 1,
+      "message": "How about adding something like below?\n\nAll tests are expected to pass by default. However, some tests are sometimes expected to fail due to flakiness, and such flaky result statuses are usually specified in an expectation file or an equivalent. If the result status of a test run is the same as specified in the expectation file, it is deemed as expected; otherwise, it is deemed as unexpected.\n\nFor example, if a WebKit layout test has expected result statuses [\u0027PASS\u0027, \u0027FAIL\u0027, \u0027TIMEOUT\u0027], then an actual run status \u0027TIMEOUT\u0027 is unexpected.",
+      "parentUuid": "2ce596fb_fa7e0706",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1379bf52_80477f1a",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 2

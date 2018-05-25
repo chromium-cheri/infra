@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808f9ed4_22bd4745",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-25T02:23:56Z",
+      "side": 1,
+      "message": "nit: whether the result is",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "2eefa955c5302ebcacadc38f4dde45cf4722f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a07c9e_d56b7797",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-25T02:23:56Z",
+      "side": 1,
+      "message": "It seems simpler to have it as a list [SUCCESS, SKIPPED]. If the actual result is in that list, it is expected, right?",
+      "range": {
+        "startLine": 251,
+        "startChar": 26,
+        "endLine": 252,
+        "endChar": 40
+      },
+      "revId": "2eefa955c5302ebcacadc38f4dde45cf4722f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3495f11f_8c40da84",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-25T02:23:56Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 263,
+        "startChar": 77,
+        "endLine": 263,
+        "endChar": 78
+      },
+      "revId": "2eefa955c5302ebcacadc38f4dde45cf4722f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
