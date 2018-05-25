@@ -1,0 +1,66 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package crosskylabadmin.fleet;
+
+option go_package = "fleet";
+
+import "google/protobuf/empty.proto";
+
+// Tracker service exposes rpcs to summarize the state of ChromeOS Skylab
+// Swarming bot fleet.
+service Tracker {
+    // RefreshBots instructs the Tracker service to update Swarming bot
+    // information from the Swarming server hosting ChromeOS Skylab bots.
+    rpc RefreshBots(RefreshBotsRequest) returns (google.protobuf.Empty);
+
+    // SummarizeBots returns summary information about ChromeOS Swarming bots.
+    // This includes ChromeOS Skylab specific dimensions/state information as
+    // well as a summary of the recenty history of administrative tasks.
+    rpc SummarizeBots(SummarizeBotsRequest) returns (SummarizeBotsResponse);
+}
+
+// RefreshBotsRequest can be used to restrict the bots to refresh via the
+// Tracker.RefreshBots rpc.
+message RefreshBotsRequest {
+    // refresh_bot_list instructs Tracker to also update the list of known bots
+    // from the ChromeOS Skylab Swarming instance. All bot information is
+    // updated for the newly found bots regardless of selectors.
+    bool refresh_bot_list = 1;
+
+    // selectors whitelists the bots to refresh, from the already known bots to
+    // Tracker. Bots selected via repeated selectors are unioned together.
+    repeated BotSelector selectors = 2;
+}
+
+// SummarizeBotsRequest can be used to restrict the bots to summarize via the
+// Tracker.SummarizeBots rpc.
+message SummarizeBotsRequest {
+    // selectors whitelists the bots to refresh, from the already known bots to
+    // Tracker. Bots selected via repeated selectors are unioned together.
+    //
+    // If no selectors are provided, all bots are selected.
+    repeated BotSelector selectors = 1;
+}
+
+// BotSelector is used to whitelist bots to select for various Tracker rpcs.
+message BotSelector {
+    // bot_id selects bots by the bot_id Swarming dimension.
+    string bot_id = 1;
+}
+
+// SummarizeBotsResponse contains summary information about bots returned by the
+// Tracker.SummarizeBots rpc.
+message SummarizeBotsResponse {
+    repeated BotSummary bots = 1;
+}
+
+// BotSummary contains the summary information tracked by Tracker for a single
+// ChromeOS Skylab Swarming bot.
+message BotSummary {
+    // bot_id contains the bot_id Swarming dimension for the bot.
+    string bot_id = 1;
+}
