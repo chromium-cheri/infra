@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0295c119_f77dd2ff",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-25T22:39:02Z",
+      "side": 1,
+      "message": "This line (and some others above) is now over 80 characters. I know the old version violated 80 characters sometimes as well, but I *believe* that was only in situations where a single token (the url) overran that limit by itself. Do we want to format this differently?",
+      "revId": "e9d4120a87f8d108688ca5b46d16995e06b01877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
