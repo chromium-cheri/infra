@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "ce5d49d1_8be6a891",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "version is no longer needed",
+      "parentUuid": "a5b50bbe_fd4f46f4",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed3ea99_969f08e9",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 1
@@ -376,6 +400,30 @@
       "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c608d4d_ea418802",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e6d69a_48cfe064",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -767,6 +815,30 @@
       "side": 1,
       "message": "Better to lifting this up into the API definition of test result processing in the other CL.",
       "parentUuid": "1505fb07_3bfa57a5",
+      "range": {
+        "startLine": 14,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "3ec8d1a5ee7186a50d2892954b80627088b4a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9db52b8_f478667c",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "If you\u0027re talking about what\u0027s expected/unexpected, I have docstrings for them in each parser.",
+      "parentUuid": "f6e9f025_ff34987b",
       "range": {
         "startLine": 14,
         "startChar": 38,

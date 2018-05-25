@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97ae965b_649fde41",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "It\u0027s already there: example classified tests",
+      "parentUuid": "98ce0657_d176dbf5",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b18b5602_5c776972",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359b14a0_9d60ece3",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18b5602_5c776972",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf174d85_f0b9b351",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac1e3eaf_b5dc7caf",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965e25f8_623541c5",
         "filename": "appengine/findit/model/wf_swarming_task.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284ce498_64906cba",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "yeah... copy paste...",
+      "parentUuid": "965e25f8_623541c5",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +234,30 @@
       "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602e10e9_e8ee3b14",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dccdd13_08cc7090",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +331,54 @@
     },
     {
       "key": {
+        "uuid": "db7188a0_1e6cb157",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "I personally don\u0027t know the difference... Jeff?",
+      "parentUuid": "1be7996f_9ada9bb3",
+      "range": {
+        "startLine": 34,
+        "startChar": 62,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b948dd_4f6e3344",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "From other\u0027s review it seems we are trying to set error messages with assertions so that we can have more info when debug?",
+      "parentUuid": "4b6904ca_9687e3bf",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b2d0ab0_2645baa1",
         "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
         "patchSetId": 2
@@ -234,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "f8010c5f_9ca9bae5",
+        "filename": "appengine/findit/services/flake_failure/flake_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2d0ab0_2645baa1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91721361_115c63c0",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 2
@@ -245,6 +437,30 @@
       "writtenOn": "2018-05-24T22:04:09Z",
       "side": 1,
       "message": "Why not pass over the object instead of a dict?",
+      "range": {
+        "startLine": 156,
+        "startChar": 19,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb5aa4f_515b89b5",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "IIRC, the object cannot be saved directly in ndb.",
+      "parentUuid": "91721361_115c63c0",
       "range": {
         "startLine": 156,
         "startChar": 19,
@@ -277,6 +493,30 @@
       "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a1a339_7142fb1f",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:44:25Z",
+      "side": 1,
+      "message": "This is no longer needed",
+      "parentUuid": "a52ca3a2_81db8ce8",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "1c9f80b7c59f507eea415b95cb47b8b5afd092bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
