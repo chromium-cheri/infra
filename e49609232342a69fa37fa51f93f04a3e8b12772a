@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2143ba61_f993e0fc",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T18:07:00Z",
+      "side": 1,
+      "message": "yapf deleted that line.",
+      "parentUuid": "5521996b_c469fc92",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 91
+      },
+      "revId": "e49609232342a69fa37fa51f93f04a3e8b12772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f83de0_0f24f4bc",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "e49609232342a69fa37fa51f93f04a3e8b12772a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc94fe52_4680630a",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T18:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f83de0_0f24f4bc",
+      "range": {
+        "startLine": 209,
+        "startChar": 32,
+        "endLine": 209,
+        "endChar": 52
+      },
+      "revId": "e49609232342a69fa37fa51f93f04a3e8b12772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

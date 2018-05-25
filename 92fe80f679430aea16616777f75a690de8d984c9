@@ -306,6 +306,30 @@
       "revId": "92fe80f679430aea16616777f75a690de8d984c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b2b019_0fd103be",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T18:07:00Z",
+      "side": 1,
+      "message": "+Robert\n\nIn a hypothetical case, a task which is supposed to run a test 30 times aborts when it only runs the test 10 times with the same results. It seems(based on your previous comment) the results will also be consolidated into one, is it correct?  If so, do you think you can change the test runner to show all results in this case(if task aborted unexpectedly)? Will that also breaks things?",
+      "parentUuid": "5a480cbb_cfdc380b",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
