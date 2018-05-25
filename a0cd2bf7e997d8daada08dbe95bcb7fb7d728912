@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ab4c099_9755bf09",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db0b5e5_da91fb70",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f3c80d5_9cf7d43f",
         "filename": "appengine/findit/libs/test_results/classified_test_results.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-24T21:48:56Z",
       "side": 1,
       "message": "Why not just inherent from dict to have less code?",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f705894_71e8a50d",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "Back when I implemented TypedDict and TypedList, I learnt that subclassing builtin types directly is not recommended. \n\nref: https://stackoverflow.com/questions/3387691/how-to-perfectly-override-a-dict\n\nand \nhttp://www.kr41.net/2016/03-23-dont_inherit_python_builtin_dict_type.html",
+      "parentUuid": "8f3c80d5_9cf7d43f",
       "range": {
         "startLine": 59,
         "startChar": 28,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "64a33b4c_e4514380",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d998081_85bd8d02",
+      "range": {
+        "startLine": 248,
+        "startChar": 12,
+        "endLine": 248,
+        "endChar": 21
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51073761_813ea9f9",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a4e5d9_18e025ca",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51073761_813ea9f9",
+      "range": {
+        "startLine": 301,
+        "startChar": 15,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "a0cd2bf7e997d8daada08dbe95bcb7fb7d728912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

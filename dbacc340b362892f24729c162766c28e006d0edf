@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2ce596fb_fa7e0706",
+        "filename": "appengine/findit/libs/test_results/base_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "What I\u0027m confused about your question is how we can have \"concrete\" example over an \"abstract\" definition?\n\nDefinition of the result is shared among sub-classes so all sub-classes will have fields to count expected and unexpected results, but how to determine if a result is expected or unexpected is different among sub-classes.",
+      "parentUuid": "0b4866f3_3badc6e2",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1379bf52_80477f1a",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "As this module is serving as API, we need to make it really clear how data are processed and provided by this API. If not, upper-layer code will be confused.\n\nFundamentally, this is the same question as the one in base_test_results.py above.",
       "parentUuid": "213ad0be_fc07822f",
+      "range": {
+        "startLine": 206,
+        "startChar": 33,
+        "endLine": 206,
+        "endChar": 40
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bacd48f_0678161a",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "To be compatible with wlt, SKIPPED will be the expected result for disable tests.",
+      "parentUuid": "6ede6eb3_5611f858",
       "range": {
         "startLine": 206,
         "startChar": 33,
@@ -259,6 +307,30 @@
       "revId": "dbacc340b362892f24729c162766c28e006d0edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5634e467_91bec731",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2bafda9_de66f80d",
+      "range": {
+        "startLine": 233,
+        "startChar": 19,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "dbacc340b362892f24729c162766c28e006d0edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
