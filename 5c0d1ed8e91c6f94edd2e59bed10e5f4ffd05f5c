@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8060d274_51b8b72b",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-25T14:26:07Z",
+      "side": 1,
+      "message": "i suspect importing v2 in this file might cause cyclic imports now or later.\nlet\u0027s move parse_logdog_url to a common file, it is not really specific to v2\nhow about cr-buildbucket/logdog.py and function name \"parse_url\"",
+      "range": {
+        "startLine": 743,
+        "startChar": 36,
+        "endLine": 743,
+        "endChar": 38
+      },
+      "revId": "5c0d1ed8e91c6f94edd2e59bed10e5f4ffd05f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d910146_9bf9f034",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-25T14:26:07Z",
+      "side": 1,
+      "message": "_",
+      "range": {
+        "startLine": 743,
+        "startChar": 29,
+        "endLine": 743,
+        "endChar": 33
+      },
+      "revId": "5c0d1ed8e91c6f94edd2e59bed10e5f4ffd05f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1331460_83af33b7",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-25T14:26:07Z",
+      "side": 1,
+      "message": "note that this will start working only for new builds, but this is fine",
+      "revId": "5c0d1ed8e91c6f94edd2e59bed10e5f4ffd05f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
