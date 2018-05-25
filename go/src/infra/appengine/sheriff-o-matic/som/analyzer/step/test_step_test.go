@@ -137,7 +137,6 @@ func TestTestStepFailureAlerts(t *testing.T) {
 											CommitPosition: 1234,
 										},
 									},
-									Artifacts: []ArtifactLink{},
 								},
 							},
 						},
@@ -218,7 +217,6 @@ func TestTestStepFailureAlerts(t *testing.T) {
 											CommitPosition: 1234,
 										},
 									},
-									Artifacts: []ArtifactLink{},
 								},
 								{
 									TestName: "test_b",
@@ -230,12 +228,10 @@ func TestTestStepFailureAlerts(t *testing.T) {
 											CommitPosition: 1234,
 										},
 									},
-									Artifacts: []ArtifactLink{},
 								},
 								{
-									TestName:  tooManyFailuresText,
-									IsFlaky:   false,
-									Artifacts: []ArtifactLink{},
+									TestName: tooManyFailuresText,
+									IsFlaky:  false,
 								},
 							},
 						},
@@ -295,7 +291,6 @@ func TestTestStepFailureAlerts(t *testing.T) {
 											CommitPosition: 1234,
 										},
 									},
-									Artifacts: []ArtifactLink{},
 								},
 							},
 						},
@@ -406,7 +401,6 @@ func TestTestStepFailureAlerts(t *testing.T) {
 									TestName:     "test_a",
 									IsFlaky:      true,
 									SuspectedCLs: []messages.SuspectCL{},
-									Artifacts:    []ArtifactLink{},
 								},
 							},
 						},
@@ -454,7 +448,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 
 					c = client.WithTestResults(c, testResultsFake.Server.URL)
 					finditFake.JSONResponse = &client.FinditAPIResponse{Results: test.finditResults}
-					gotResult, gotErr := testFailureAnalyzer(c, test.failures)
+					gotResult, gotErr := testFailureAnalyzer(c, test.failures, "chromium.perf")
 					So(gotErr, ShouldEqual, test.wantErr)
 					So(gotResult, ShouldResemble, test.wantResult)
 				})
