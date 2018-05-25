@@ -23,7 +23,7 @@ deps = {
      "@origin/master"),
 
   "infra/go/src/go.chromium.org/luci":
-    ("https://chromium.googlesource.com/infra/luci/luci-go"
+    ("https://chromium.googlesource.com/infra/luci/luci-go@8ad2414513312ab6f042accee27d5e7960732398"
      "@3c7067507989e558bc88a523ff2fff6f6c4266bb"),
 
   "infra/go/src/go.chromium.org/gae":
