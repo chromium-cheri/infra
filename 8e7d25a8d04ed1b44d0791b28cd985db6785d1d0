@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92f00bd1_f325005b",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T20:36:22Z",
+      "side": 1,
+      "message": "same line?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31e4238_2e75c0d6",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T20:36:22Z",
+      "side": 1,
+      "message": "how about\n    pipeline_records, cursor, more \u003d query.fetch_page(page_size, start_cursor\u003dcursor)",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc2b7e9_5dbe8b2c",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-25T20:36:22Z",
+      "side": 1,
+      "message": "Function name doesn\u0027t match",
+      "range": {
+        "startLine": 202,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
