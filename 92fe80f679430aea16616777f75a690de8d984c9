@@ -330,6 +330,30 @@
       "revId": "92fe80f679430aea16616777f75a690de8d984c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a991b4_5e2cae52",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-25T18:10:56Z",
+      "side": 1,
+      "message": "Your understanding is correct.\n\nI need to investigate further to determine if it\u0027s safe to change this behaviour. That said, I don\u0027t think it\u0027s a big concern. If something goes wrong and the job doesn\u0027t finish all the iterations, the script will most likely exit prematurely with a non-zero exit code. It\u0027s unlikely that a Swarming job exits normally and produces valid-but-incomplete results.",
+      "parentUuid": "59b2b019_0fd103be",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "92fe80f679430aea16616777f75a690de8d984c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
