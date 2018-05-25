@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from libs.test_results.classified_test_results import ClassifiedTestResult
 from libs.test_results.classified_test_results import ClassifiedTestResults
 from waterfall.test import wf_testcase
 
