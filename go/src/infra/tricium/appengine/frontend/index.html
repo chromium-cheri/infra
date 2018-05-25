@@ -1,10 +1,27 @@
 <!DOCTYPE html>
 <title>Tricium</title>
-<link rel="stylesheet" type="text/css" href="/static/style.css">
 <script src="/bower_components/webcomponentsjs/webcomponents-loader.js"></script>
 <link rel="import" href="/bower_components/chopsui/chops-header.html">
+<link rel="import" href="/bower_components/chopsui/chops-login.html">
+<style>
+body {
+  font-family: sans-serif;
+}
+p.version-footer {
+  color: #cccccc;
+  text-align: right;
+}
+</style>
 
-<chops-header app-title="Tricium" logo-src="/bower_components/chopsui/img/logo.png"></chops-header>
+<chops-header
+  app-title="Tricium"
+  logo-src="/bower_components/chopsui/img/logo.png">
+  <chops-login
+    user="{{.User}}"
+    logout-url="{{.LogoutURL}}"
+    login-url="{{.LoginURL}}">
+  </chops-login> 
+</chops-header>
 <pre id="content"></pre>
 <img id="mascot" src="/static/images/tri.png">
 <footer>
