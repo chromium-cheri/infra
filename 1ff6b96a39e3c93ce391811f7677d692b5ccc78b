@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09a2235f_1e615960",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-25T13:16:51Z",
+      "side": 1,
+      "message": "Oh no! :)",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0768a07_4209f033",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-25T13:16:51Z",
+      "side": 1,
+      "message": "Ugh.",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad7adee_52dfa4fc",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-25T13:16:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer if it explicitly checked for the prefix to match and throw otherwise. While \u0027this should not happen\u0027, it could lead to \u0027interesting bugs that are hard to debug\u0027.",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
