@@ -3,16 +3,21 @@ package client
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/url"
 	"sync"
+	"time"
 
 	"infra/appengine/test-results/model"
 	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
 
+	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
 )
+
+const testResultExpiry = 5 * time.Minute
 
 type testResults struct {
 	simpleClient
@@ -57,9 +62,38 @@ func (trc *testResults) TestResults(ctx context.Context, master *messages.Master
 	URL := fmt.Sprintf("%s/testfile?%s", trc.Host, v.Encode())
 	tr := &model.FullResult{}
 
-	if code, err := trc.getJSON(ctx, URL, tr); err != nil {
-		logging.Errorf(ctx, "Error (%d) fetching test results %s: %v", code, URL, err)
-		return nil, err
+	itm := memcache.NewItem(ctx, URL)
+	err := memcache.Get(ctx, itm)
+	if err == memcache.ErrCacheMiss {
+		code, err := trc.getJSON(ctx, URL, tr)
+		if err != nil {
+			logging.Errorf(ctx, "Error (%d) fetching test results %s: %v", code, URL, err)
+			return nil, err
+		}
+		if code == http.StatusOK {
+			data, err := json.Marshal(tr)
+			if err != nil {
+				logging.Errorf(ctx, "failed to serialize test restuls data when saving to memcache: %s", err)
+				return tr, nil
+			}
+			if len(data) > 1000000 {
+				logging.Errorf(ctx, "marshaled test results object too big for memcache (%d bytes)", len(data))
+				return tr, nil
+			}
+			itm.SetValue(data)
+			itm.SetExpiration(testResultExpiry)
+			if err = memcache.Set(ctx, itm); err != nil {
+				logging.Errorf(ctx, "failed to save test results data to memcache: %s (%d bytes)", err, len(data))
+				return tr, nil
+			}
+		} else {
+			logging.Debugf(ctx, "not caching %s in memcache, response was not OK", URL)
+		}
+		return tr, nil
+	}
+
+	if err = json.Unmarshal(itm.Value(), tr); err != nil {
+		return nil, fmt.Errorf("failed to decode data in memcache (data probably corrupt: %d bytes). key %s err %s", len(itm.Value()), URL, err)
 	}
 
 	return tr, nil
@@ -75,6 +109,7 @@ func WithTestResults(ctx context.Context, host string) context.Context {
 }
 
 // cacheKnownData caches known test results data from the given server.
+// TF does this do, again?
 func (trc *testResults) cacheKnownData(ctx context.Context) error {
 	var errResult error
 	trc.cacheOnce.Do(func() {
