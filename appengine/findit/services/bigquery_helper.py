@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Factilitates interacting with Bigquery through the REST API."""
 
+import datetime
 import httplib2
 import json
 import logging
@@ -11,28 +12,31 @@ from apiclient import discovery
 from google.protobuf import json_format
 from oauth2client import appengine as gae_oauth2client
 
-# Client constants.
-_BIGQUERY_AUTH_ENDPOINT = 'https://www.googleapis.com/auth/bigquery'
-_CREDENTIALS = gae_oauth2client.AppAssertionCredentials(
-    scope=_BIGQUERY_AUTH_ENDPOINT)
-_HTTP_AUTH = _CREDENTIALS.authorize(http=httplib2.Http(timeout=60))
+# Bigquery authentication endpoint.
+_AUTH_ENDPOINT = 'https://www.googleapis.com/auth/bigquery'
+
+# Number of retries before giving up.
 _REQUEST_RETRIES = 3
 
-# Query Constants.
 # Timeout for query requests, 60 seconds.
 _TIMEOUT_MS = 60000
-# Use standard SQL for queries.
-_USE_LEGACY_SQL = False
+
+# Caches the bigquery client. Dont't use this variable directly, call
+# _GetBigqueryClient instead.
+_BIGQUERY_CLIENT = None
 
 
-# TODO (crbug.com/807501): Cache the client.
-def _CreateBigqueryClient():
-  """Returns a Bigquery api client for the current project.
+def _GetBigqueryClient():
+  """Returns a Bigquery api client for the current project."""
+  global _BIGQUERY_CLIENT
+  if _BIGQUERY_CLIENT is not None:
+    return _BIGQUERY_CLIENT
 
-  Logic is encapsulated for testing purposes.
-  """
-  client = discovery.build('bigquery', 'v2', http=_HTTP_AUTH)
-  return client
+  credentials = gae_oauth2client.AppAssertionCredentials(scope=_AUTH_ENDPOINT)
+  http_auth = credentials.authorize(http=httplib2.Http(timeout=60))
+  _BIGQUERY_CLIENT = discovery.build('bigquery', 'v2', http=http_auth)
+
+  return _BIGQUERY_CLIENT
 
 
 def _SchemaResponseToDicts(schema):
@@ -68,10 +72,16 @@ def _SchemaResponseToDicts(schema):
       return None
     return val.lower() == 'true'
 
+  def _TimestampTypeConversion(val, nullable=False):
+    if nullable and val is None:
+      return None
+    return datetime.datetime.utcfromtimestamp(float(val))
+
   known_types = {
       'INTEGER': _IntegerTypeConversion,
       'STRING': _StringTypeConversion,
-      'BOOLEAN': _BooleanTypeConversion
+      'BOOLEAN': _BooleanTypeConversion,
+      'TIMESTAMP': _TimestampTypeConversion
   }
 
   schema_dicts = []
@@ -167,23 +177,21 @@ def InsertRequest(client, project_id, dataset_id, table_id, rows):
   return True
 
 
-def ExecuteQuery(project_id, query):  # pragma: no cover
-  return QueryRequest(_CreateBigqueryClient(), project_id, query)
+def ExecuteQuery(project_id, query, timeout=_TIMEOUT_MS):  # pragma: no cover
+  return QueryRequest(_GetBigqueryClient(), project_id, query, timeout)
 
 
 def QueryRequest(client,
                  project_id,
                  query,
-                 timeout=_TIMEOUT_MS,
-                 use_legacy_sql=_USE_LEGACY_SQL):
+                 timeout):
   """Inserts the given rows into a bigquery table.
 
   Args:
     client (apiclient.dicovery): Bigquery client.
     project_id (str): Project Id in google cloud.
-    dataset_id (str): Dataset Id in Bigquery.
-    table_id (str): Table Id in Bigquery.
     query (str): query to run.
+    timeout (int): timeout for query request.
   Returns:
     (boolean, [dict]) Boolean to indicate success/failure, and the rows that
         match the query.
@@ -192,23 +200,33 @@ def QueryRequest(client,
       'kind': 'bigquery#queryRequest',
       'query': query,
       'timeoutMs': timeout,
-      'useLegacySql': use_legacy_sql,
+      'useLegacySql': False,
       'parameterMode': 'NAMED',
       'queryParameters': []
   }
   request = client.jobs().query(projectId=project_id, body=body)
-  response = request.execute(num_retries=_REQUEST_RETRIES)
+  #response = request.execute(num_retries=_REQUEST_RETRIES)
+
+  #import json
+  #print json.dumps(response)
+  #return None, None
+  tmp = '{"kind": "bigquery#queryResponse", "rows": [{"f": [{"v": "chromium/chromium/src"}, {"v": "chromium-review.googlesource.com"}, {"v": ""}, {"v": "1073675"}, {"v": "1"}, {"v": "1"}, {"v": "false"}, {"v": "https://chromium.googlesource.com/chromium/src"}, {"v": "refs/heads/master@{#561977}"}, {"v": ""}, {"v": "chromium"}, {"v": "try"}, {"v": "tryserver.chromium.linux"}, {"v": "fuchsia_x64"}, {"v": "28685"}, {"v": "8945527223034788192"}, {"v": "https://ci.chromium.org/p/chromium/builders/luci.chromium.try/fuchsia_x64/28685"}, {"v": "https://ci.chromium.org/p/chromium/builders/luci.chromium.try/fuchsia_x64/28701"}, {"v": "base_unittests (with patch)"}, {"v": "FileUtilMultiThreadedTest.MultiThreadedTempFiles"}, {"v": "1.527278492E9"}, {"v": [{"v": "TIMEOUT"}]}, {"v": [{"v": "PASS"}]}]}, {"f": [{"v": "chromium/chromium/src"}, {"v": "chromium-review.googlesource.com"}, {"v": ""}, {"v": "1072214"}, {"v": "1"}, {"v": "1"}, {"v": "true"}, {"v": "https://chromium.googlesource.com/chromium/src"}, {"v": "refs/heads/master@{#561739}"}, {"v": ""}, {"v": "chromium"}, {"v": "try"}, {"v": "tryserver.chromium.chromiumos"}, {"v": "linux-chromeos-rel"}, {"v": "10127"}, {"v": "8945592465675149424"}, {"v": "https://ci.chromium.org/p/chromium/builders/luci.chromium.try/linux-chromeos-rel/10127"}, {"v": "https://ci.chromium.org/p/chromium/builders/luci.chromium.try/linux-chromeos-rel/10157"}, {"v": "mash_browser_tests (with patch)"}, {"v": "ArcActiveDirectoryEnrollmentTokenFetcherBrowserTest.SamlFlowSucceedsWithAuthRetry"}, {"v": "1.527218501E9"}, {"v": [{"v": "CRASH"}, {"v": "CRASH"}, {"v": "CRASH"}, {"v": "CRASH"}]}, {"v": [{"v": "PASS"}]}]}], "jobReference": {"projectId": "findit-for-me-staging", "location": "US", "jobId": "job_QEdwYQhIqNf2twa6Yh4DSfQwPO6L"}, "jobComplete": true, "totalRows": "2", "totalBytesProcessed": "171855677231", "cacheHit": false, "schema": {"fields": [{"type": "STRING", "name": "cq_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "gerrit_host", "mode": "NULLABLE"}, {"type": "STRING", "name": "gerrit_project", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "change_id", "mode": "NULLABLE"}, {"type": "STRING", "name": "patchset_group_id", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "patchset_id", "mode": "NULLABLE"}, {"type": "BOOLEAN", "name": "committed", "mode": "NULLABLE"}, {"type": "STRING", "name": "gitiles_repository", "mode": "NULLABLE"}, {"type": "STRING", "name": "gitiles_revision_cp", "mode": "NULLABLE"}, {"type": "STRING", "name": "chromium_revision", "mode": "NULLABLE"}, {"type": "STRING", "name": "luci_project", "mode": "NULLABLE"}, {"type": "STRING", "name": "buildbucket", "mode": "NULLABLE"}, {"type": "STRING", "name": "master_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "builder", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "build_number", "mode": "NULLABLE"}, {"type": "INTEGER", "name": "build_id", "mode": "NULLABLE"}, {"type": "STRING", "name": "view_url", "mode": "NULLABLE"}, {"type": "STRING", "name": "reference_succeeded_build_view_url", "mode": "NULLABLE"}, {"type": "STRING", "name": "step_name", "mode": "NULLABLE"}, {"type": "STRING", "name": "test_name", "mode": "NULLABLE"}, {"type": "TIMESTAMP", "name": "test_start_msec", "mode": "NULLABLE"}, {"type": "STRING", "name": "test_actual", "mode": "REPEATED"}, {"type": "STRING", "name": "test_expected", "mode": "REPEATED"}]}}'
+  import json
+  response = json.loads(tmp)
 
   if response.get('errors'):
     logging.error('QueryRequest reported errors: %s', response.get('errors'))
     return False, []
 
+  if not response.get('jobComplete'):
+    logging.error('QueryRequest didn\'t finish, possibly due to timeout.')
+    return False, []
+
   if response.get('totalRows') == '0':
-    logging.info('QueryRequest succeeded, but there were no rows returned.')
+    logging.info('QueryRequest succeeded, but results are empty.')
     return True, []
 
-  if (not response.get('jobComplete') or not response.get('schema') or
-      not response.get('rows')):
+  if (not response.get('schema') or not response.get('rows')):
     logging.error('QueryRequest succeeded, but there were missing fields.')
     return False, []
 
@@ -240,5 +258,5 @@ def ReportEventsToBigquery(events_and_ids, project_id, dataset_id, table_id):
           insert_id
   } for event, insert_id in events_and_ids]
 
-  return InsertRequest(_CreateBigqueryClient(), project_id, dataset_id,
+  return InsertRequest(_GetBigqueryClient(), project_id, dataset_id,
                        table_id, rows)
