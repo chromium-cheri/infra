@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "27c9b5a4_51fa5047",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-25T17:40:42Z",
+      "side": 1,
+      "message": "The thought here was that the landing page is the one with the mascot :-P",
+      "parentUuid": "09a2235f_1e615960",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0768a07_4209f033",
         "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1a4f8c50_de5a9bad",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-25T17:40:42Z",
+      "side": 1,
+      "message": "Ack; in practice JSON pRPC is pretty simple so using rpc-client doesnt make our code here much simpler.\n\nIn chopsdash.appspot.com it looks like pRPC requests are done with an iron-ajax element, and if we\u0027re pulling in all of the Polymer iron-* elements anyway, then using iron-ajax looks like a good option. Example: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html?l\u003d42",
+      "parentUuid": "a0768a07_4209f033",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ad7adee_52dfa4fc",
         "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5bd125_8f2f9f3a",
+        "filename": "go/src/infra/tricium/appengine/templates/pages/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-25T17:40:42Z",
+      "side": 1,
+      "message": "That makes sense.\n\nIn fact, in this particular case, the endpoint will return a non-json body text in the case of an error, and the code as is here was trying to chop off part of the error message and parse that as JSON. Now changed.",
+      "parentUuid": "4ad7adee_52dfa4fc",
+      "revId": "1ff6b96a39e3c93ce391811f7677d692b5ccc78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
