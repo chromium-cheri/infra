@@ -111,6 +111,14 @@ class Build(ndb.Model):
   """
 
   status = msgprop.EnumProperty(BuildStatus, default=BuildStatus.SCHEDULED)
+
+  # proto.common_pb2.Status.
+  # This is needed to index builds by V2 status because status_v2->status_v1
+  # function also depends on infra_failure_reason, i.e. without this it is
+  # impossible to take a V2 status and translate it to Datastore query over
+  # V1 status.
+  status_v2 = ndb.ComputedProperty(lambda self: self._compute_v2_status())
+
   incomplete = ndb.ComputedProperty(
       lambda self: self.status != BuildStatus.COMPLETED)
   status_changed_time = ndb.DateTimeProperty(auto_now_add=True)
@@ -217,6 +225,14 @@ class Build(ndb.Model):
     self.experimental = bool(self.experimental)
     self.initial_tags = sorted(set(self.initial_tags))
     self.tags = sorted(set(self.tags))
+
+  def _compute_v2_status(self):
+    # TODO(nodir): delete these gross imports.
+    from proto import build_pb2
+    import v2
+    build_v2 = build_pb2.Build()
+    v2.status_to_v2(self, build_v2)
+    return build_v2.status
 
   def regenerate_lease_key(self):
     """Changes lease key to a different random int."""
