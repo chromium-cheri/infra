@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d26fd018_faa9759b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-25T19:35:42Z",
+      "side": 1,
+      "message": "It would be nice if you always include a revision of *.proto files used for compilation, otherwise it may be difficult to track changes.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "30600353bfdaeeef628ea219eb57cc7e6f762aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f27ea4_c74d91a7",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-05-25T19:35:42Z",
+      "side": 1,
+      "message": "is it really that hard to pass the context down the stack explicitly?..",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "30600353bfdaeeef628ea219eb57cc7e6f762aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
