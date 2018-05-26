@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e221c666_94ba332d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-05-26T03:57:56Z",
+      "side": 1,
+      "message": "Simplify to aborting on first error. There aren\u0027t reasonable cases where it makes sense to continue",
+      "revId": "e814f933e1a357a9003d14a49d9fa7f3d3209afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed6562e_3dfe00d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-05-26T03:57:56Z",
+      "side": 1,
+      "message": "Simplify to returning on first error",
+      "range": {
+        "startLine": 157,
+        "startChar": 30,
+        "endLine": 157,
+        "endChar": 47
+      },
+      "revId": "e814f933e1a357a9003d14a49d9fa7f3d3209afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64307070_bdc7bb6f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-05-26T03:57:56Z",
+      "side": 1,
+      "message": "No need for warnings. Fail on first error. Don\u0027t try to work with corrupted backing data.",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 20
+      },
+      "revId": "e814f933e1a357a9003d14a49d9fa7f3d3209afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
