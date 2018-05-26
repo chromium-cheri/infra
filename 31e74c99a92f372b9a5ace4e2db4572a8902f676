@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962f70bc_e878ee91",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-26T00:43:41Z",
+      "side": 1,
+      "message": "should this be \"context\" ?",
+      "revId": "31e74c99a92f372b9a5ace4e2db4572a8902f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2104057d_24107502",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-26T00:43:41Z",
+      "side": 1,
+      "message": "optional: You can inline the assignment with the condition next line.",
+      "revId": "31e74c99a92f372b9a5ace4e2db4572a8902f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
