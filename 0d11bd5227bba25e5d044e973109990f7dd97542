@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9da7bbfa_25deef20",
+        "filename": "go/src/infra/appengine/rota-ng/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-05-28T00:24:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9226fa2c_b1c9dd94",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7a01a37_c2ac8754",
         "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2e7c2036_75a99266",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-05-28T00:24:45Z",
+      "side": 1,
+      "message": "Ahh , missed the other list .. Added ..",
+      "parentUuid": "e7a01a37_c2ac8754",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a7db979_fdb6e335",
         "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-05-22T19:50:36Z",
       "side": 1,
       "message": "FYI there\u0027s full docs on the JSON format here: https://cs.corp.google.com/chromium_infra_internal/infra_internal/services/sheriff/README.md?l\u003d112\n\nA few are missing here, but I think it might be safe for us to ignore some of the JSON fields. As an example, it looks like rotaiton_skip doesn\u0027t show up in nay of the configs: https://cs.corp.google.com/search/?q\u003drotation_skip+file:%5Einfra_internal/services/sheriff/rotations/+package:%5Echromium_infra_internal$\u0026type\u003dcs",
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9d1676e_c021816d",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-05-28T00:24:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a7db979_fdb6e335",
       "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "192c67c3_2500e6ff",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-05-28T00:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c221e38_9453d5d2",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f75ae7c0_ff681b54",
         "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
         "patchSetId": 1
@@ -96,6 +174,30 @@
       "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c9c1bc_a22b302d",
+        "filename": "go/src/infra/appengine/rota-ng/backend/rota/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-05-28T00:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f75ae7c0_ff681b54",
+      "range": {
+        "startLine": 147,
+        "startChar": 27,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "0d11bd5227bba25e5d044e973109990f7dd97542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
