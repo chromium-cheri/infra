@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8b510ea_406757db",
+        "filename": "appengine/findit/libs/test_results/test/webkit_layout_test_results_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:32:15Z",
+      "side": 1,
+      "message": "you may disable the formatting for this testcase.",
+      "range": {
+        "startLine": 549,
+        "startChar": 13,
+        "endLine": 552,
+        "endChar": 72
+      },
+      "revId": "f792f1ecfb7180a40c28fa8aa359b635ffb40358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9063487d_7dfe1517",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:32:15Z",
+      "side": 1,
+      "message": "self.test_results_json.get(\u0027tests\u0027, {}).get(test_name) ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "f792f1ecfb7180a40c28fa8aa359b635ffb40358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
