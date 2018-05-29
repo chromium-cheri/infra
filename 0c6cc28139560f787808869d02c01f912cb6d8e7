@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97673f59_cb3774f7",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "if we add another field in the request, would you add another parameter in this function?\nconsider accepting the request itself\n\nnote that this API can also return a build by build number",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02277544_01be928f",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "nit: this is default, so it is optional",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1dc905_b653a876",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "this is called for started builds too. I think you want to check \u0027status\u0027 in build to be \u0027COMPLETED\u0027",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2622dd97_e5322074",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "just \u0027input\u0027",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 45
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1188b3d3_64b821b6",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "in a today conversation with tandrii, we came to a conclusion that we should change this to make it non-repeated, so just one commit. I didn\u0027t update the actual API yet.",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89265baa_a469ef04",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "we plan to replace this with ci.chromium.org/b/\u003cid\u003e.\nCould you temporarily use \u0027ci.chromium.org/p/chromium/builds/\u003cid\u003e\u0027 ?",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671d7d32_0a7f71b7",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "dict(properties_struct.items())",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 59
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e97f2d8b_bae201b5",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "nit: .iteritems()",
+      "range": {
+        "startLine": 141,
+        "startChar": 19,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a51887d_45094bb8",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "nit: iteritems",
+      "range": {
+        "startLine": 145,
+        "startChar": 51,
+        "endLine": 145,
+        "endChar": 56
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21bff86_ca7330df",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "it cannot be empty",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f108bba6_560b2bef",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T22:30:06Z",
+      "side": 1,
+      "message": "consider using ndb.put_multi\n\nit would be faster",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
