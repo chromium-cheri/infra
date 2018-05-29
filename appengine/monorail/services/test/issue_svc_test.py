@@ -134,6 +134,53 @@ class IssueIDTwoLevelCacheTest(unittest.TestCase):
     self.assertEqual((789, 1), self.issue_id_2lc._StrToKey('789,1'))
 
 
+class CommentTwoLevelCacheTest(unittest.TestCase):
+  def setUp(self):
+    self.mox = mox.Mox()
+    self.cnxn = 'fake connection'
+    self.project_service = fake.ProjectService()
+    self.config_service = fake.ConfigService()
+    self.cache_manager = fake.CacheManager()
+    self.chart_service = fake.ChartService()
+    self.issue_service = MakeIssueService(self.project_service,
+        self.config_service, self.cache_manager, self.chart_service, self.mox)
+    self.comment_2lc = self.issue_service.comment_2lc
+
+    now = int(time.time())
+    self.project_service.TestAddProject('proj', project_id=789)
+    self.issue_rows = [
+        (78901, 789, 1, 1, 111L, 222L,
+         now, now, now, now, now, now,
+         0, 0, 0, 1, 0, False)]
+    self.summary_rows = [(78901, 'sum')]
+    self.label_rows = [(78901, 1, 0)]
+    self.component_rows = []
+    self.cc_rows = [(78901, 333L, 0)]
+    self.notify_rows = []
+    self.fieldvalue_rows = []
+    self.blocked_on_rows = (
+        (78901, 78902, 'blockedon', 20), (78903, 78901, 'blockedon', 10))
+    self.blocking_rows = ()
+    self.merged_rows = ()
+    self.relation_rows = (
+        self.blocked_on_rows + self.blocking_rows + self.merged_rows)
+    self.dangling_relation_rows = [
+        (78901, 'codesite', 5001, 'blocking'),
+        (78901, 'codesite', 5002, 'blockedon')]
+    self.phase_rows = [(1, 'Canary', 1), (2, 'Stable', 11)]
+    self.approvalvalue_rows = [(21, 78901, 1, 'needs_review', None, None),
+                               (22, 78901, 2, 'not_set', None, None)]
+    self.av_approver_rows = [
+        (21, 111, 78901), (21, 222, 78901), (21, 333, 78901)]
+
+  def tearDown(self):
+    self.mox.UnsetStubs()
+    self.mox.ResetAll()
+
+  # TODO: Figure out which parts of CommentTwoLevelCache aren't already covered
+  # by testson IssueService.
+
+
 class IssueTwoLevelCacheTest(unittest.TestCase):
 
   def setUp(self):
@@ -1326,7 +1373,13 @@ class IssueServiceTest(unittest.TestCase):
 
     self.assertEqual(3, len(comments))
 
-  def testGetCommentsByID_ReplicationLag(self):
+  def testGetCommentsByID_CacheReplicationLag(self):
+    self._testGetCommentsByID_ReplicationLag(True)
+
+  def testGetCommentsByID_NoCacheReplicationLag(self):
+    self._testGetCommentsByID_ReplicationLag(False)
+
+  def _testGetCommentsByID_ReplicationLag(self, use_cache):
     """If not all comments are on the replica, we try the master."""
     comment_ids = [101001, 101002, 101003]
     replica_comment_ids = comment_ids[:-1]
@@ -1346,7 +1399,7 @@ class IssueServiceTest(unittest.TestCase):
     self.MockTheRestOfGetCommentsByID(comment_ids)
 
     comments = self.services.issue.GetCommentsByID(
-        self.cnxn, comment_ids, [0, 1, 2])
+        self.cnxn, comment_ids, [0, 1, 2], use_cache=use_cache)
 
     self.services.issue.comment_tbl.Select.assert_called_with(
         self.cnxn, cols=issue_svc.COMMENT_COLS,
@@ -1355,7 +1408,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.comment_tbl.Select.assert_called_with(
         self.cnxn, cols=issue_svc.COMMENT_COLS,
         order_by=[('created ASC', [])],
-        id=comment_ids, shard_id=None)
+        id=comment_ids, shard_id=ANY)
     self.assertEqual(3, len(comments))
 
   def testGetAbbrCommentsForIssue(self):
