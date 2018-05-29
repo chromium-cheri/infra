@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47d91e2f_3111ebdd",
+        "filename": "appengine/monorail/services/cachemanager_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:49:16Z",
+      "side": 1,
+      "message": "You also need to edit framework.sql and alter-table-log.txt to add a new enum value \u0027comment\u0027 to  the Invalidate.kind column.",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a885bac_9cb7b786",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:49:16Z",
+      "side": 1,
+      "message": "No need for any order_by clause when returning a dict.",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac51893_83e62c1e",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:49:16Z",
+      "side": 1,
+      "message": "This is where we should sort via a call to sorted().",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac1b28a_c0c9d80a",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:49:16Z",
+      "side": 1,
+      "message": "This method needs to call self.comment_2lc.Invalidate(comment.id).",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc98992_1e25b723",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:49:16Z",
+      "side": 1,
+      "message": "We seem to be doing fine on RAM usage.  Our instances seem to use between 100MB and 340MB now.  So, the estimates in these comments are probably too pessimistic.  Also, we are using F4 instances which have only 512MB.",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
