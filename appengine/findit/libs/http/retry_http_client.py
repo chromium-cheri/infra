@@ -74,7 +74,8 @@ class RetryHttpClient(object):
              timeout_seconds=60,
              max_retries=5,
              retry_backoff=1.5,
-             headers=None):
+             headers=None,
+             return_headers=False):
     if params and method == 'GET':
       url = '%s?%s' % (url, urllib.urlencode(params))
 
@@ -110,11 +111,12 @@ class RetryHttpClient(object):
 
         retry = False
         if self.interceptor:
-          response, retry = self.interceptor.OnResponse(request, {
-              'status_code': status_code,
-              'content': content,
-              'headers': response_headers
-          })
+          response, retry = self.interceptor.OnResponse(
+              request, {
+                  'status_code': status_code,
+                  'content': content,
+                  'headers': response_headers
+              })
           status_code, content, response_headers = response.get(
               'status_code'), response.get('content'), response.get('headers')
 
@@ -129,6 +131,8 @@ class RetryHttpClient(object):
 
       time.sleep(self.GetBackoff(retry_backoff, tries))
 
+    if return_headers:
+      return status_code, content, response_headers
     return status_code, content
 
   def Get(self,
@@ -168,7 +172,8 @@ class RetryHttpClient(object):
            timeout_seconds=60,
            max_retries=5,
            retry_backoff=1.5,
-           headers=None):
+           headers=None,
+           return_headers=False):
     """Sends a POST request to the url with the given parameters and headers.
 
     Params:
@@ -191,7 +196,8 @@ class RetryHttpClient(object):
         timeout_seconds=timeout_seconds,
         max_retries=max_retries,
         retry_backoff=retry_backoff,
-        headers=headers)
+        headers=headers,
+        return_headers=return_headers)
 
   def Put(self,
           url,
