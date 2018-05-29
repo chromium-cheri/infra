@@ -12,6 +12,8 @@ from google.protobuf import json_format
 from services import bigquery_helper
 
 
+# Test big query client is cached.
+
 class BigqueryHelperTest(unittest.TestCase):
 
   @mock.patch.object(discovery, 'build')
