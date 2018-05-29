@@ -397,6 +397,50 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     return issue_dict
 
 
+class CommentTwoLevelCache(caches.AbstractTwoLevelCache):
+  def __init__(self, cache_manager, issue_svc):
+    super(CommentTwoLevelCache, self).__init__(
+        cache_manager, 'comment', 'comment:', tracker_pb2.IssueComment,
+        max_size=settings.comment_cache_max_size)
+    self.issue_svc = issue_svc
+
+  def FetchItems(self, cnxn, comment_ids, shard_id=None):
+    order_by = [('created ASC', [])]
+    where = [('id', comment_ids)]
+    comment_rows = self.issue_svc.comment_tbl.Select(cnxn,
+        cols=COMMENT_COLS, id=comment_ids, order_by=order_by, shard_id=shard_id)
+
+    if len(comment_rows) < len(comment_ids):
+      self.issue_svc.replication_lag_retries.increment()
+      logging.info('issue3755: expected %d, but got %d rows from shard %d',
+                   len(comment_ids), len(comment_rows), shard_id)
+      shard_id = None  # Will use Master DB.
+      comment_rows = self.issue_svc.comment_tbl.Select(
+          cnxn, cols=COMMENT_COLS, id=comment_ids,
+          shard_id=None)
+      logging.info('Retry got %d comment rows from master', len(comment_rows))
+
+    cids = [row[0] for row in comment_rows]
+    commentcontent_ids = [row[-1] for row in comment_rows]
+    content_rows = self.issue_svc.commentcontent_tbl.Select(
+        cnxn, cols=COMMENTCONTENT_COLS, id=commentcontent_ids,
+        shard_id=shard_id)
+    approval_rows = self.issue_svc.issueapproval2comment_tbl.Select(
+        cnxn, cols=ISSUEAPPROVAL2COMMENT_COLS, comment_id=cids)
+    amendment_rows = self.issue_svc.issueupdate_tbl.Select(
+        cnxn, cols=ISSUEUPDATE_COLS, comment_id=cids, shard_id=shard_id)
+    attachment_rows = self.issue_svc.attachment_tbl.Select(
+        cnxn, cols=ATTACHMENT_COLS, comment_id=cids, shard_id=shard_id)
+
+    comments = self.issue_svc._DeserializeComments(comment_rows, content_rows,
+        amendment_rows, attachment_rows, approval_rows)
+
+    comments_dict = {}
+    for comment in comments:
+      comments_dict[comment.id] = comment
+
+    return comments_dict
+
 class IssueService(object):
   """The persistence layer for Monorail's issues, comments, and attachments."""
   spam_labels = ts_mon.CounterMetric(
@@ -464,6 +508,10 @@ class IssueService(object):
     # Like a dictionary {issue_id: issue}
     self.issue_2lc = IssueTwoLevelCache(
         cache_manager, self, project_service, config_service)
+
+    # Like a dictionary {comment_id: comment)
+    self.comment_2lc = CommentTwoLevelCache(
+        cache_manager, self)
 
     self._config_service = config_service
     self.chart_service = chart_service
@@ -2040,6 +2088,7 @@ class IssueService(object):
   def GetComments(
       self, cnxn, where=None, order_by=None, content_only=False, **kwargs):
     """Retrieve comments from SQL."""
+    #TODO: have this try to read from self.comment_2lc first?
     shard_id = sql.RandomShardID()
     order_by = order_by or [('created', [])]
     comment_rows = self.comment_tbl.Select(
@@ -2090,7 +2139,15 @@ class IssueService(object):
 
     return comments
 
-  def GetCommentsByID(self, cnxn, comment_ids, sequences):
+  def GetCommentsDict(self, cnxn, comment_ids, use_cache=False,
+      shard_id=None):
+    comment_dict, _missed_comments = self.comment_2lc.GetAll(cnxn, comment_ids,
+          use_cache=use_cache, shard_id=shard_id)
+
+    return comment_dict
+
+  def GetCommentsByID(self, cnxn, comment_ids, sequences, use_cache=False,
+      shard_id=None):
     """Return all IssueComment PBs by comment ids.
 
     Args:
@@ -2102,42 +2159,11 @@ class IssueService(object):
       A list of the IssueComment protocol buffers for the description
       and comments on this issue.
     """
+
     # Try loading issue comments from a random shard to reduce load on
     # master DB.
-    shard_id = sql.RandomShardID()
-    order_by = [('created ASC', [])]
-    comment_rows = self.comment_tbl.Select(
-        cnxn, cols=COMMENT_COLS, order_by=order_by, id=comment_ids,
-        shard_id=shard_id)
-
-    # If any expected rows are missing, it may be due to DB replication
-    # lag.  So, try again on the master DB.
-    if len(comment_rows) < len(comment_ids):
-      self.replication_lag_retries.increment()
-      logging.info('issue3755: expected %d, but got %d rows from shard %d',
-                   len(comment_ids), len(comment_rows), shard_id)
-      shard_id = None  # Will use Master DB.
-      comment_rows = self.comment_tbl.Select(
-          cnxn, cols=COMMENT_COLS, order_by=order_by, id=comment_ids,
-          shard_id=shard_id)
-      logging.info('Retry got %d comment rows from master', len(comment_rows))
-
-    comment_ids = [row[0] for row in comment_rows]
-    commentcontent_ids = [row[-1] for row in comment_rows]
-    content_rows = self.commentcontent_tbl.Select(
-        cnxn, cols=COMMENTCONTENT_COLS, id=commentcontent_ids,
-        shard_id=shard_id)
-    amendment_rows = self.issueupdate_tbl.Select(
-        cnxn, cols=ISSUEUPDATE_COLS, comment_id=comment_ids, shard_id=shard_id)
-    attachment_rows = self.attachment_tbl.Select(
-        cnxn, cols=ATTACHMENT_COLS, comment_id=comment_ids, shard_id=shard_id)
-    approval_rows = self.issueapproval2comment_tbl.Select(
-        cnxn, cols=ISSUEAPPROVAL2COMMENT_COLS, comment_id=comment_ids,
-        shard_id=shard_id)
-
-    comments = self._DeserializeComments(
-        comment_rows, content_rows, amendment_rows, attachment_rows,
-        approval_rows)
+    comment_dict = self.GetCommentsDict(cnxn, comment_ids, use_cache, shard_id)
+    comments = comment_dict.values()
 
     for i in xrange(len(comment_ids)):
       comments[i].sequence = sequences[i]

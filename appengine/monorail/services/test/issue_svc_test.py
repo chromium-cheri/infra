@@ -1340,6 +1340,9 @@ class IssueServiceTest(unittest.TestCase):
        None, False, False, cid + 5000)
       for cid in comment_ids]
     return_values = [return_value_1, return_value_2]
+    print "return_values: %s" % return_values
+    print "return_values.pop: %s" % return_values.pop(0)
+
     self.services.issue.comment_tbl.Select = Mock(
         side_effect=lambda *_args, **_kwargs: return_values.pop(0))
 
