@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09496664_703b3da7",
+        "filename": "appengine/chrome_infra_packages/cipd/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:28:37Z",
+      "side": 1,
+      "message": "if identity in acl.users or any(auth.is_group_member(g, identity) for g in acl.groups):\n  ident_roles.update(IMPLIED_ROLES[acl.role])",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 29
+      },
+      "revId": "8ba732e80017b973a47765723a19c5752c6f33b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
