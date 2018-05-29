@@ -28,9 +28,13 @@ import (
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/taskqueue"
+	"go.chromium.org/luci/common/api/buildbucket/swarmbucket/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/milo/api/buildbot"
+	miloAPI "go.chromium.org/luci/milo/api/proto"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
@@ -199,6 +203,58 @@ func analyzeBuilder(c *router.Context, builder *storage.Builder) error {
 	return nil
 }
 
+// getMiloNum gets the latest known build number from Milo,
+// which could be either a Buildbot or Buildbucket build number.
+func getMiloNum(c context.Context, master, builder string) (int, error) {
+	h, err := auth.GetRPCTransport(c, auth.AsSelf)
+	if err != nil {
+		return 0, err
+	}
+	client := miloAPI.NewBuildbotPRPCClient(&prpc.Client{C: &http.Client{Transport: h}})
+	req := miloAPI.BuildbotBuildsRequest{
+		Master:         master,
+		Builder:        builder,
+		Limit:          1,
+		IncludeCurrent: true,
+	}
+	builds, err := client.GetBuildbotBuildsJSON(c, &req)
+	if err != nil || len(builds.Builds) == 0 {
+		return 0, err
+	}
+	var build buildbot.Build
+	if err := json.Unmarshal(builds.Builds[0].Data, &build); err != nil {
+		return 0, err
+	}
+	return build.Number, nil
+}
+
+// setNextSafe sets the next safe build number on buildbucket.
+// This may be 10 + latest (buildbot | buildbucket) number.
+func setNextSafe(c context.Context, builder *storage.Builder) error {
+	master := config.Get(c).FindMaster(builder.ID.Master)
+	if master == nil {
+		return errors.Reason("master %q is not configured", builder.ID.Master).Err()
+	}
+	buildbotNum, err := getMiloNum(c, builder.ID.Master, builder.ID.Builder)
+	if err != nil {
+		return err
+	}
+	h, err := auth.GetRPCTransport(c, auth.AsSelf)
+	if err != nil {
+		return err
+	}
+	client, err := swarmbucket.New(&http.Client{Transport: h})
+	if err != nil {
+		return err
+	}
+	req := swarmbucket.SwarmingSwarmbucketApiSetNextBuildNumberRequest{
+		Bucket:     master.GetLuciBucket(),
+		Builder:    builder.ID.Builder,
+		NextNumber: int64(buildbotNum) + 10,
+	}
+	return client.SetNextBuildNumber(&req).Do()
+}
+
 func updateBuilder(c *router.Context, builder *storage.Builder) error {
 	now := clock.Now(c.Context)
 	reason := c.Request.FormValue(reasonFormValueName)
@@ -228,6 +284,9 @@ func updateBuilder(c *router.Context, builder *storage.Builder) error {
 	case "":
 	case "on":
 		luciIsProd = true
+		if err := setNextSafe(c.Context, builder); err != nil {
+			return err
+		}
 	default:
 		msg := fmt.Sprintf("invalid %s %q", luciIsProdFormValueName, v)
 		http.Error(c.Writer, msg, http.StatusBadRequest)
