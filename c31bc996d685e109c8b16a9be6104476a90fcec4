@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "951a8c6e_0c7b85a6",
+        "filename": "go/src/infra/appengine/luci-migration/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "this repo uses a different copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6593a6_8018607a",
+        "filename": "go/src/infra/appengine/luci-migration/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "I don\u0027t mind gcloud, but why are we using different tools for up and switch? the equivalent of this for gae.py is simpler\n\n  gae.py switch -A luci-migration --app-dir $(projectdir)/app",
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0ab8c3_2c73b981",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "nit: what h stands for? this is a round tripper / transport",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577aef25_02d9cfcb",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "timeout of the current request is 1min, so we cannot wait 10min for milo.\nlet\u0027s choose something under 1min",
+      "range": {
+        "startLine": 223,
+        "startChar": 31,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2305c0ad_c263c7d9",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 224,
+        "startChar": 49,
+        "endLine": 224,
+        "endChar": 52
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253e1210_61b02620",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "this is second time we are getting transport. Maybe create one here and pass it to getMiloNum?",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 2
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440ea2e9_064feb5e",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "let\u0027s use _ah/api now that _ah will be webapp2 adapter",
+      "range": {
+        "startLine": 257,
+        "startChar": 43,
+        "endLine": 257,
+        "endChar": 46
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65009bc1_ab08d94b",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-29T23:21:25Z",
+      "side": 1,
+      "message": "if buildbucket response is 403, we should respond with 403",
+      "range": {
+        "startLine": 298,
+        "startChar": 10,
+        "endLine": 298,
+        "endChar": 13
+      },
+      "revId": "c31bc996d685e109c8b16a9be6104476a90fcec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
