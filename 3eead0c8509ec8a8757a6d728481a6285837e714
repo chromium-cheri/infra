@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f50e4e_c937f370",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "this is implementation detail and we don\u0027t have to mention that.",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a1c479_ffe972d5",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "remove or update?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9272355_6f2bd204",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "not really a dict?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea8ba33_5e0205a8",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "what it is? does it mean that model/ depend on another folder dto/?",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a08b264_d956ed7f",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 69
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb11167_78524e66",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T15:21:56Z",
+      "side": 1,
+      "message": "need docstring for input parameter",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "3eead0c8509ec8a8757a6d728481a6285837e714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
