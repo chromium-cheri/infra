@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "fc2a80c4_7c28ff7a",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:51:33Z",
+      "side": 1,
+      "message": "Nit: this could fit on one line.",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79eb045_5f35523e",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-29T23:51:33Z",
+      "side": 1,
+      "message": "Style nit: keywords should be specified for keyword parameters rather than by position.",
+      "revId": "4030cfc1176aebe9a108171ffe7fed01944744d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eac51893_83e62c1e",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 4
