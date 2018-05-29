@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "712f371f_3c5fa646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-29T18:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293bacb1_174fbc7a",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "08b62c032e265f96b4cd2a510da067dc060c494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e740e51_c9354dea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "08b62c032e265f96b4cd2a510da067dc060c494e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29db6fc2_3fa76c1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-29T18:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e740e51_c9354dea",
+      "range": {
+        "startLine": 11,
+        "startChar": 59,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "08b62c032e265f96b4cd2a510da067dc060c494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa4bad53_6a0d8313",
+        "filename": "appengine/findit/libs/test_results/classified_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-29T18:29:34Z",
+      "side": 1,
+      "message": "They are useful for unittests, so I\u0027d keep them.",
+      "parentUuid": "880e6851_ea0c97cf",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "08b62c032e265f96b4cd2a510da067dc060c494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a563b35e_021fd4bf",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-29T04:31:10Z",
       "side": 1,
       "message": "Should this be considered a failure?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "08b62c032e265f96b4cd2a510da067dc060c494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7766c434_c37e778e",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-29T18:29:34Z",
+      "side": 1,
+      "message": "I think unknown is false positive prone, so I would say we skip it.",
+      "parentUuid": "a563b35e_021fd4bf",
       "range": {
         "startLine": 30,
         "startChar": 0,
