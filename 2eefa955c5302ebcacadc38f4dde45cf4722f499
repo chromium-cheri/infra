@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8d480017_ffc8184f",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-29T04:31:10Z",
+      "side": 1,
+      "message": "IIUC, an enabled test won\u0027t be skipped. If it is skipped, then it is a bug in the test runner and in that case, the whole test results seem not useful.\n\nAnyway, your call here. I just felt that this checking is not needed.",
+      "parentUuid": "5ce564a8_c33f7740",
+      "range": {
+        "startLine": 251,
+        "startChar": 26,
+        "endLine": 252,
+        "endChar": 40
+      },
+      "revId": "2eefa955c5302ebcacadc38f4dde45cf4722f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3495f11f_8c40da84",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 4
