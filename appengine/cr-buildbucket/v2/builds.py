@@ -13,7 +13,6 @@ from proto import common_pb2
 import buildtags
 import model
 
-
 __all__ = [
     'UnsupportedBuild',
     'MalformedBuild',
@@ -92,11 +91,9 @@ def _parse_tags(dest_msg, tags):
     if k == buildtags.BUILDSET_KEY:
       m = buildtags.RE_BUILDSET_GITILES_COMMIT.match(v)
       if m:
-        dest_msg.input.gitiles_commits.add(
-            host=m.group(1),
-            project=m.group(2),
-            id=m.group(3),
-        )
+        dest_msg.input.gitiles_commit.host = m.group(1)
+        dest_msg.input.gitiles_commit.project = m.group(2)
+        dest_msg.input.gitiles_commit.id = m.group(3)
         continue
 
       m = buildtags.RE_BUILDSET_GERRIT_CL.match(v)

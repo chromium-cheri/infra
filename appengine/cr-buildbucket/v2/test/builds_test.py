@@ -200,13 +200,11 @@ class V2BuildsTest(unittest.TestCase):
             common_pb2.StringPair(key='buildset', value='bs'),
         ],
         input=build_pb2.Build.Input(
-            gitiles_commits=[
-                common_pb2.GitilesCommit(
-                    host='chromium.googlesource.com',
-                    project='infra/luci/luci-go',
-                    id='b7a757f457487cd5cfe2dae83f65c5bc10e288b7',
-                ),
-            ],
+            gitiles_commit=common_pb2.GitilesCommit(
+                host='chromium.googlesource.com',
+                project='infra/luci/luci-go',
+                id='b7a757f457487cd5cfe2dae83f65c5bc10e288b7',
+            ),
             gerrit_changes=[
                 common_pb2.GerritChange(
                     host='chromium-review.googlesource.com',
@@ -251,6 +249,7 @@ class V2BuildsTest(unittest.TestCase):
 
 
 class TestStatusConversion(unittest.TestCase):
+
   def compare(self, build_v1, build_v2, test_to_v1=True):
     actual_v2 = build_pb2.Build()
     builds.status_to_v2(build_v1, actual_v2)
@@ -267,9 +266,7 @@ class TestStatusConversion(unittest.TestCase):
     self.assertEqual(actual_v1.cancelation_reason, build_v1.cancelation_reason)
 
   def test_empty(self):
-    self.compare(
-        model.Build(),
-        build_pb2.Build(status=common_pb2.SCHEDULED))
+    self.compare(model.Build(), build_pb2.Build(status=common_pb2.SCHEDULED))
 
   def test_started(self):
     self.compare(
@@ -299,8 +296,7 @@ class TestStatusConversion(unittest.TestCase):
         build_pb2.Build(
             status=common_pb2.INFRA_FAILURE,
             infra_failure_reason=build_pb2.InfraFailureReason(
-                resource_exhaustion=False,
-            )),
+                resource_exhaustion=False,)),
         test_to_v1=False)
 
   def test_infra_failure(self):
@@ -312,8 +308,7 @@ class TestStatusConversion(unittest.TestCase):
         build_pb2.Build(
             status=common_pb2.INFRA_FAILURE,
             infra_failure_reason=build_pb2.InfraFailureReason(
-                resource_exhaustion=False,
-            )))
+                resource_exhaustion=False,)))
 
   def test_canceled(self):
     self.compare(

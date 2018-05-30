@@ -27,7 +27,6 @@ class BaseTestCase(unittest.TestCase):
 
 # Order of test classes must match the order of functions in validation.py
 
-
 ################################################################################
 # Validation of common.proto messages.
 
@@ -120,22 +119,23 @@ class SearchBuildsRequestTests(BaseTestCase):
 
   def test_valid(self):
     msg = rpc_pb2.SearchBuildsRequest(
-        predicate=rpc_pb2.BuildPredicate(
-            git_commits=['a' * 40],
-        ))
+        predicate=rpc_pb2.BuildPredicate(gerrit_changes=[
+            common_pb2.GerritChange(
+                host='gerrit.example.com', change=1, patchset=1)
+        ]))
     self.assert_valid(msg)
 
   def test_empty(self):
     msg = rpc_pb2.SearchBuildsRequest()
-    self.assert_invalid(
-        msg,
-        r'predicate: builder, gerrit_changes or git_commits is required')
+    self.assert_invalid(msg,
+                        r'predicate: builder or gerrit_changes is required')
 
   def test_bad_page_size(self):
     msg = rpc_pb2.SearchBuildsRequest(
-        predicate=rpc_pb2.BuildPredicate(
-            git_commits=['a' * 40]
-        ),
+        predicate=rpc_pb2.BuildPredicate(gerrit_changes=[
+            common_pb2.GerritChange(
+                host='gerrit.example.com', change=1, patchset=1)
+        ]),
         page_size=-1,
     )
     self.assert_invalid(msg, r'page_size: must be not be negative')
@@ -152,26 +152,20 @@ class BuildPredicateTests(BaseTestCase):
 
   def test_empty(self):
     msg = rpc_pb2.BuildPredicate()
-    self.assert_invalid(
-        msg, r'builder, gerrit_changes or git_commits is required')
+    self.assert_invalid(msg, r'builder or gerrit_changes is required')
 
   def test_invalid_builder_id(self):
     msg = rpc_pb2.BuildPredicate(builder=build_pb2.Builder.ID())
-    self.assert_invalid(
-        msg, r'builder\.project: not specified')
+    self.assert_invalid(msg, r'builder\.project: not specified')
 
   def test_gerrit_changes(self):
     msg = rpc_pb2.BuildPredicate(gerrit_changes=[common_pb2.GerritChange()])
-    self.assert_invalid(
-        msg, r'gerrit_changes\[0\].host: not specified')
-
-  def test_git_commits(self):
-    msg = rpc_pb2.BuildPredicate(git_commits=['deadbeef'])
-    self.assert_invalid(msg, r'git_commits\[0\]: length is not 40')
+    self.assert_invalid(msg, r'gerrit_changes\[0\].host: not specified')
 
   def test_invalid_tags(self):
     msg = rpc_pb2.BuildPredicate(
-        git_commits=['a' * 40],
+        builder=build_pb2.Builder.ID(
+            project='chromium', bucket='try', builder='linux-rel'),
         tags=[common_pb2.StringPair(key='', value='')],
     )
     self.assert_invalid(msg, r'tags: Invalid tag')

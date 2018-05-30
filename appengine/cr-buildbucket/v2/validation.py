@@ -1,7 +1,6 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Validates V2 proto messages.
 
 Internally, this module is a bit magical. It keeps a stack of fields currently
@@ -19,6 +18,7 @@ import errors
 class Error(Exception):
   """Raised on validation errors."""
 
+
 ################################################################################
 # Validation of common.proto messages.
 # The order of functions must match the order of messages in common.proto.
@@ -28,12 +28,6 @@ def validate_gerrit_change(change):
   """Validates common_pb2.GerritChange."""
   # project is not required.
   _check_fields_truth(change, ('host', 'change', 'patchset'))
-
-
-def validate_git_commit_hash(commit_hash):
-  """Validates a Git commit id."""
-  if len(commit_hash) != 40:
-    _err('length is not 40')
 
 
 def validate_tags(string_pairs, mode):
@@ -91,11 +85,9 @@ def validate_build_predicate(predicate):
     with _enter('builder'):
       validate_builder_id(predicate.builder)
   _check_repeated(predicate, 'gerrit_changes', validate_gerrit_change)
-  _check_repeated(predicate, 'git_commits', validate_git_commit_hash)
 
-  if (not predicate.HasField('builder') and not predicate.gerrit_changes
-      and not predicate.git_commits):
-    _err('builder, gerrit_changes or git_commits is required')
+  if (not predicate.HasField('builder') and not predicate.gerrit_changes):
+    _err('builder or gerrit_changes is required')
 
   with _enter('tags'):
     validate_tags(predicate.tags, 'search')
@@ -103,6 +95,7 @@ def validate_build_predicate(predicate):
 
 ################################################################################
 # Internals.
+
 
 def _validate_paged_request(req):
   """Validates req.page_size."""
