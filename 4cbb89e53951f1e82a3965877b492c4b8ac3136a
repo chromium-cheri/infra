@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10f5d4c_6c6863b6",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-30T17:59:53Z",
+      "side": 1,
+      "message": "Note that the properties are not fixed yet, will add more as need in the future (such as bugs filed.)",
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e51d9c4_c9a21412",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-30T17:59:53Z",
+      "side": 1,
+      "message": "Adding a new type of flake occurrence would be the same as adding a new class, existing classes won\u0027t be affected.",
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
