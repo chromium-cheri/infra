@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e94187b_69000c9c",
+        "filename": "appengine/cr-buildbucket/v2/test/builds_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-30T20:53:42Z",
+      "side": 1,
+      "message": "The original string does not have this slash, and starts with a capital. Should the regexp matcher care?",
+      "range": {
+        "startLine": 257,
+        "startChar": 49,
+        "endLine": 257,
+        "endChar": 50
+      },
+      "revId": "30bdcc511043cfc66aa1da768de24bc78b79b869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
