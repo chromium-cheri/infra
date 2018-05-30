@@ -53,7 +53,7 @@ def _PlatformToDimensions(platform):
 
 def _AvailableBotsByPlatform(platform):
   """Returns the bots in findit's pool that are idle and match the platform."""
-  dimensions = _PlatformToDimensions(platform)
+  dimensions= _PlatformToDimensions(platform)
   dimensions.append('pool:luci.chromium.findit')
   return swarmbot_util.OnlyAvailable(
       swarmbot_util.GetBotsByDimension(dimensions, FinditHttpClient()))
