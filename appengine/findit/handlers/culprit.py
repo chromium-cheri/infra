@@ -44,7 +44,7 @@ def _GetBuildInfoAsDict(culprit):
 
 
 class Culprit(BaseHandler):
-  PERMISSION_LEVEL = Permission.ANYONE
+  PERMISSION_LEVEL = Permission.ANYONE 
 
   def HandleGet(self):
     """Lists the build cycles in which the culprit caused failures."""

@@ -257,9 +257,8 @@ def CheckChangeOnUpload(input_api, output_api):  # pragma: no cover
 
 
 def CheckChangeOnCommit(input_api, output_api):  # pragma: no cover
-  output = CommonChecks(input_api, output_api)
+  #output = CommonChecks(input_api, output_api)
   # TODO(crbug.com/828677): Pylint for GAE broke in a non-trivial way. Disable
   # it for now until it is fixed.
-  # output.extend(input_api.RunTests(PylintChecks(
-  #   input_api, output_api, only_changed=False)))
-  return output
+  return input_api.RunTests(PylintChecks(
+    input_api, output_api, only_changed=True))
