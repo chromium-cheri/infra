@@ -184,6 +184,51 @@ class LogDogUtilTest(unittest.TestCase):
                                                    self.http_client)
     self.assertIsNone(step)
 
+  @mock.patch.object(rpc_util, 'DownloadJsonData')
+  def testGetAnnotationsProtoUseGet(self, mock_fn):
+    step_proto = _CreateProtobufMessage(self.step_name, self.stdout_stream,
+                                        self.step_metadata_stream)
+    step_log = step_proto.SerializeToString()
+    step_log_p1 = step_log[:len(step_log) / 2]
+    step_log_p2 = step_log[len(step_log) / 2:]
+    data1 = {
+        'logs': [{
+            'streamIndex': 1,
+            'datagram': {
+                'data': base64.b64encode(step_log_p2),
+                'partial': {
+                    'index': 1,
+                    'size': 1234
+                }
+            }
+        }]
+    }
+    data2 = {
+        'logs': [{
+            'streamIndex': 0,
+            'datagram': {
+                'data': base64.b64encode(step_log_p1),
+                'partial': {
+                    'size': 1234
+                }
+            }
+        }, {
+            'streamIndex': 1,
+            'datagram': {
+                'data': base64.b64encode(step_log_p2),
+                'partial': {
+                    'index': 1,
+                    'size': 1234
+                }
+            }
+        }]
+    }
+
+    mock_fn.side_effect = [(200, json.dumps(data1)), (200, json.dumps(data2))]
+    step = logdog_util._GetAnnotationsProtoForPath('host', 'project', 'path',
+                                                   self.http_client)
+    self.assertIsNotNone(step)
+
   def testGetQueryParametersForAnnotationForBuildbotBuild(self):
     log_location = ('logdog://logs.chromium.org/chromium/bb/m/b/1/+/recipes/'
                     'annotations')
