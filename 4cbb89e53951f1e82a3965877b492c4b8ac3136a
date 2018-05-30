@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e981673a_ad622d45",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T19:22:50Z",
+      "side": 1,
+      "message": "will there be more project names eventually? maybe make this a dict to map project names to enum values or something",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5227dd6a_1ab207de",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 1
