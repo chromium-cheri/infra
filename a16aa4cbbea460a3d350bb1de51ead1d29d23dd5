@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd03e785_0927cdd8",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:20:15Z",
+      "side": 1,
+      "message": "It\u0027s better to avoid global variables.\n\nOne trick here is https://cs.chromium.org/chromium/infra/appengine/findit/local_libs/remote_api.py?q\u003dhasattr",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "a16aa4cbbea460a3d350bb1de51ead1d29d23dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aba4a1d_ef6110ea",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:20:15Z",
+      "side": 1,
+      "message": "assertTrue",
+      "range": {
+        "startLine": 242,
+        "startChar": 9,
+        "endLine": 242,
+        "endChar": 20
+      },
+      "revId": "a16aa4cbbea460a3d350bb1de51ead1d29d23dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb95ec48_3af7a692",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:20:15Z",
+      "side": 1,
+      "message": "assertFalse",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 20
+      },
+      "revId": "a16aa4cbbea460a3d350bb1de51ead1d29d23dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
