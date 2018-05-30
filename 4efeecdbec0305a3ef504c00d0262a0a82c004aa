@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f345102_34899ff0",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-30T18:42:09Z",
+      "side": 0,
+      "message": "Assuming we shouldn\u0027t use legacy sql at all in Findit.",
+      "revId": "4efeecdbec0305a3ef504c00d0262a0a82c004aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
