@@ -22,7 +22,7 @@ const (
 
 var (
 	mixedWhitespaceBlacklist = []string{".mk", "makefile", "Makefile", ".patch"}
-	trailingSpaceBlacklist   = []string{".patch"}
+	trailingSpaceBlacklist   = []string{".patch", ".pdf"}
 )
 
 func main() {
