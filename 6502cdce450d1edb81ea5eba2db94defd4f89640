@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "386aafdb_4369d19b",
+        "filename": "go/src/infra/tools/bugtemplate/templates/gerrit-cla-issue.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-30T00:49:31Z",
+      "side": 1,
+      "message": "see in action: https://bugs.chromium.org/p/chromium/issues/entry?cc\u003dtandrii%40chromium.org\u0026comment\u003dPlease+specify%3A%0A%0A1.+Under+which+CLA+you+think+you+are+%28or+should+be%29+covered.+If+you%27ve+confirmed%0Athat+you+are%2C+tell+us+how.%0A2.+Email+which+you+use+to+sign+in+to+Gerrit%0A3.+Output+of+command+below+from+the+machine+where+upload+fails%3A%0A+++git+cl+creds-check%0A4.+Have+you+been+able+to+upload+CLs+before%3F+If+yes%2C+please+link+to+a+CL.%0A\u0026components\u003dInfra%3EGerrit%3ECodereview\u0026labels\u003dRestrict-View-Google%2CCQ2Gerrit-CLA-Migration%2CPri-1%2CType-Task\u0026summary\u003dGerrit+denies+uploading+CLs+because+of+CLA+check\u0026template\u003dBuild+Infrastructure",
+      "revId": "6502cdce450d1edb81ea5eba2db94defd4f89640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
