@@ -40,7 +40,7 @@ from handlers.flake import check_flake
 from handlers.flake import flake_culprit
 from handlers.flake import list_flakes
 from handlers.flake import triage_flake_analysis
-from handlers.flake.detection import detect_cq_flakes
+from handlers.flake.detection import detect_flakes
 from handlers.flake.detection import test_flake
 
 # Default module.
