@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "906a7a20_69817899",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T01:48:50Z",
+      "side": 1,
+      "message": "Correct, this is to prevent duplicate work. The comment is updated in the latest patchset. The data point being stable is checked in _CreateBugIfStillFlaky, but shouldn\u0027t happen in this branch due to calling pipelines bailing out long long ago",
+      "parentUuid": "3180e6aa_3a597178",
+      "range": {
+        "startLine": 111,
+        "startChar": 40,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "591d5991_125a446b",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 2
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "If this were regular (non-pipeline) code, my first preference would be to make DAPR raise a custom exception, and then the caller could check if the exception is due to the special case, then swallow it, otherwise bubble it up with an appropriate message.\n\nWe could also just add a comment inside DAPR next to the existing assert saying that either something went \"very wrong\", or the most recent build is the triggering build (and should have been handled by the caller of the current pipeline).\n\nMy point is that the change makes sense as is from the CL and description, but from just looking at the resulting code without the benefit of the CL description explaining it, it may be hard to follow that the special case is to avoid triggering an assert in the child pipeline.",
       "parentUuid": "e3dae462_c3f6a6ab",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6accb9_dc6c43e4",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T01:48:50Z",
+      "side": 1,
+      "message": "The intention of this change isn\u0027t to avoid the assert (it was thanks to the assert that revealed the need for this change), but rather avoid doing duplicate work incorrectly.\n\nI think this change is to fix how this pipeline should have been structured all along:\n1. Get the most recent build\n2. If it\u0027s already been analyzed and flaky, file the bug immediately\n3. Otherwise, analyze the most recent build\n4. Determine approximate pass rate, etc.\n\nThe custom exception route is the next step in how we do error documenting/handling but that change will be long and involved and something we should implement throughout Findit as soon as the design of how it should be done is fleshed out.\n\nI added a comment to DAPR to mention the cases that can lead to the assert",
+      "parentUuid": "051b161f_c9286096",
       "range": {
         "startLine": 109,
         "startChar": 3,
