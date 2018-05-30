@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4a215a2c_009f2764",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T00:57:41Z",
+      "side": 1,
+      "message": "The triggering build will always be the first data point to be analyzed (but can\u0027t guarantee order, hence it\u0027s safer to search) and will have the highest commit position in all the data points. It\u0027s not so much that the triggering build itself matters, but that the most recent build doesn\u0027t need to be re-analyzed due to already existing in the data points",
+      "parentUuid": "53a36dcb_a83a0645",
+      "range": {
+        "startLine": 111,
+        "startChar": 40,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "591d5991_125a446b",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 2
