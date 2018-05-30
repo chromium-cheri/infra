@@ -53,6 +53,121 @@
     },
     {
       "key": {
+        "uuid": "77883479_7e341c6b",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "nit: extracts",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fd3d88_36a3e0ba",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "Move to module-level as constants?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e61e739_7479e31a",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "nit: move to line #50 below",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cfd42b_a820872c",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "add an error message",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c2d5d6_45c14c4f",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "Use regex to test for certainty? Some repos don\u0027t have commit positions yet.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2622dd97_e5322074",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -68,6 +183,52 @@
         "startLine": 70,
         "startChar": 38,
         "endLine": 70,
+        "endChar": 45
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5ca889_7ad388f0",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "When to abort? If PubSub keeps receiving 404, it will keep retrying for up to 7 days with exponential backoff.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 79
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1ab478_5cd21fec",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "nit: incomplete?",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
         "endChar": 45
       },
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
@@ -110,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "4dfbb05c_a9ced902",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "As Luci migration is in great progress, maybe it does not worth it to support buildbot builds for now, and we could just save the build id and later compute the url on UI instead.",
+      "parentUuid": "89265baa_a469ef04",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "671d7d32_0a7f71b7",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -126,6 +305,52 @@
         "startChar": 15,
         "endLine": 96,
         "endChar": 59
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dda8ea_3ab4d2f3",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "Include the build id too?",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af36a6b_3703dc4a",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "If we go with parent_buildername first, then we will receive twice or even more times for some isolated hashes, for example \"Linux Builder\" and \"Linux Tests\".\n\nI\u0027d just go with buildername and mastername here. If either is not set, an exception should be raised instead or the build should be ignored.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 20
       },
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -213,6 +438,70 @@
       "writtenOn": "2018-05-29T22:30:06Z",
       "side": 1,
       "message": "consider using ndb.put_multi\n\nit would be faster",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ac3d08_8c236b82",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f108bba6_560b2bef",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c9119e_a5f763b5",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "Since this endpoint is to consume PubSub push notifications, this might not help too much.",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2517c3e0_dd5f2b94",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T18:32:57Z",
+      "side": 1,
+      "message": "How about a separate CL for a dedicated refactoring to return these three by default instead of conditional?",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 51
+      },
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
