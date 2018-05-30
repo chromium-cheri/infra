@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f09f8380_bca30e88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-30T18:47:53Z",
+      "side": 1,
+      "message": "Yep, hidden flakes can be extended easily, waterfall flakes is different, so it\u0027s likely to be treated differently.",
+      "parentUuid": "4e6a424a_67fb7a32",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "ed0c610dc09113d3eb76cbdfd75dbf0af8510012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10d74119_43ffee76",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ed0c610dc09113d3eb76cbdfd75dbf0af8510012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabd6927_0abcf267",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-30T18:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d74119_43ffee76",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "ed0c610dc09113d3eb76cbdfd75dbf0af8510012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
