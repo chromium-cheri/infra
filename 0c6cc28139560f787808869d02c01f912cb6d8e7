@@ -289,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "72f28dd8_840d6c3e",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-30T18:37:27Z",
+      "side": 1,
+      "message": "v2 API doesn\u0027t work for buildbot builds to begin with",
+      "parentUuid": "4dfbb05c_a9ced902",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "671d7d32_0a7f71b7",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
