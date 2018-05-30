@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2f9cf2e_369b381b",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T00:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efb0918_cf36453d",
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "591d5991_125a446b",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2018-05-29T22:30:40Z",
       "side": 1,
       "message": "Could this check live inside the DetermineApproximatePassRate pipeline?\n\nIt\u0027s hard to make the connection between the assert that lives in there and this special case block.\n\nI am not too familiar with the possible consequences, but maybe logging a warning and returning immediately instead of failing an assert? Would this still stop the conditions that the assert guards against currently?",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3dae462_c3f6a6ab",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T00:28:28Z",
+      "side": 1,
+      "message": "DetermineApproximatePassRatePipeline should be as standalone as possible (currently it\u0027s tied strongly to analysis lookback and needs to be refactored), so putting this check inside there would make it more difficult to untangle later on. DetermineapproximatePassRatePipeline wouldn\u0027t know about the context in which it\u0027s being called, only that it somehow has a data point for something that supposedly had not yet been run meaning something is very wrong by the time it gets in there.\n\nI think it\u0027s better to keep the assert there for now, as it has guarded against infinite loops before the benefit of which we\u0027d lose if we were to replace it with a log. DetermineApproximatePassRatePipeline is to be refactored soon regardless to be independent of data points/lookback algorithm/etc so this should be a non-issue in the near future.",
+      "parentUuid": "591d5991_125a446b",
       "range": {
         "startLine": 109,
         "startChar": 3,
@@ -56,6 +98,24 @@
       "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c5b01d_9b05163d",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-30T00:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009a9f84_2ba3f694",
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
