@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "5227dd6a_1ab207de",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "Does a project here map to a single gitiles repo? Or could it be 1 to many?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34ac641_8fc5e35b",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "Open question: is step name the best option?\n\nhttps://findit-for-me.appspot.com/waterfall/flake/flake-culprit?key\u003dag9zfmZpbmRpdC1mb3ItbWVyQwsSDEZsYWtlQ3VscHJpdCIxY2hyb21pdW0vZjU3ZTFjMzUwNzZkZWRkM2E5MGFiNTVhZGFlMjA3NzI0MDRiNjcwMgw\n\nYou may write a BQ query to group one day\u0027s test-results by test name and see how many unique step names they could be mapped to.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31372e53_e4d36e57",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "Open question: is this original test name for the gtest case suite/sub.test/0? Should it be or not?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c10f5d4c_6c6863b6",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 1
@@ -19,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "7e3b7640_a4124a20",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "you may use classmethod instead\n\n@classmethod\ndef Get(cls, ...):\n  return ndb.Key(cls, ...).get()",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e51d9c4_c9a21412",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 1
@@ -30,6 +122,208 @@
       "writtenOn": "2018-05-30T17:59:53Z",
       "side": 1,
       "message": "Adding a new type of flake occurrence would be the same as adding a new class, existing classes won\u0027t be affected.",
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad59f48_58ad4514",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "It would be great if we could use the same model class to track all types of flakes.",
+      "parentUuid": "5e51d9c4_c9a21412",
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014e3a23_56cf2cd2",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "Could this become a boolean property instead so that the model could be reused for hidden flakes in CQ and Waterfall?",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bcf4ce_f6635843",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "You may check the query https://cs.chromium.org/chromium/infra/appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql\n\nWe have more important info to add here like patchset, gitiles_revision_cp, etc.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfacb136_f51802b2",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "index is on by default. But I think this one don\u0027t need indexing. Or do you have plan for other usage of the build id? Other fields in this model might not need indexing either.",
+      "range": {
+        "startLine": 14,
+        "startChar": 33,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eaf1cd4_88ac0102",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "The concept of master might be gone eventually, so we might want to add project/bucket/builder to identify a build/test configuration too.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bafa1b5_c8a1abf4",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "As we only want to start the support with Luci builds, we don\u0027t need this because we could compute it with build id.\n\nWith the build id of a buildbucket build, we could have ci.chromium.org/p/chromium/builds/\u003cid\u003e for chromium project, similar for v8 (maybe angle too).\n\nLuci folks also plan to replace it with ci.chromium.org/b/\u003cid\u003e.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b55db9_e2a64191",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "Not sure whether this will be helpful for developers, but I\u0027m not against it.\n\nbtw, a build id is better.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bde61e8_5f0b9f75",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "what\u0027s the use case for this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "517e0c39_6d439aae",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-30T19:08:12Z",
+      "side": 1,
+      "message": "This ndb read might be expensive if a lot of occurrences are created.\nIt might be better for upper-layer code to handle this properly.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 26
+      },
       "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
