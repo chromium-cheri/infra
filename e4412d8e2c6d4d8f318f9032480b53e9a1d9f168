@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "051b161f_c9286096",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-05-30T00:56:16Z",
+      "side": 1,
+      "message": "If this were regular (non-pipeline) code, my first preference would be to make DAPR raise a custom exception, and then the caller could check if the exception is due to the special case, then swallow it, otherwise bubble it up with an appropriate message.\n\nWe could also just add a comment inside DAPR next to the existing assert saying that either something went \"very wrong\", or the most recent build is the triggering build (and should have been handled by the caller of the current pipeline).\n\nMy point is that the change makes sense as is from the CL and description, but from just looking at the resulting code without the benefit of the CL description explaining it, it may be hard to follow that the special case is to avoid triggering an assert in the child pipeline.",
+      "parentUuid": "e3dae462_c3f6a6ab",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "e4412d8e2c6d4d8f318f9032480b53e9a1d9f168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "009a9f84_2ba3f694",
         "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
         "patchSetId": 2
