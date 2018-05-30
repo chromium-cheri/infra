@@ -22,6 +22,30 @@
       "revId": "30bdcc511043cfc66aa1da768de24bc78b79b869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2163c5_e51ce08d",
+        "filename": "appengine/cr-buildbucket/v2/test/builds_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-30T20:58:55Z",
+      "side": 1,
+      "message": "i am confused. what is \"original string\" here?",
+      "parentUuid": "3e94187b_69000c9c",
+      "range": {
+        "startLine": 257,
+        "startChar": 49,
+        "endLine": 257,
+        "endChar": 50
+      },
+      "revId": "30bdcc511043cfc66aa1da768de24bc78b79b869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
