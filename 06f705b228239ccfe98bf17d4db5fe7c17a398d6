@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b3df598_556fc981",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-30T23:42:26Z",
+      "side": 1,
+      "message": "Absolutely no message like this exist in luci-config? Otherwise just bump the numbers.",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae34f54_4412e2fd",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-30T23:42:26Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t match anymore.",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9079723b_0cd0cd50",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-05-30T23:42:26Z",
+      "side": 1,
+      "message": "We should use an ugly emoji nobody uses, something weird like U+FF10 (zero) or plastic code polyethylene terephthalate symbol U+2673. :D",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
