@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cb4f1f_0ed092ac",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-31T16:54:31Z",
+      "side": 1,
+      "message": "If it is in a supported format, will the test runner support all the flags Findit needs?\n\nWhat if the test name is suite.PRE_test?",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 64
+      },
+      "revId": "79e0cdcb73a57b4b3e8a710a7408a73c455a6417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
