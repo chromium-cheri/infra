@@ -106,3 +106,51 @@ func TestCheckTrailingSpace(t *testing.T) {
 		So(checkTrailingSpace("my.patch", " ", 1), ShouldBeNil)
 	})
 }
+
+func TestMergingSimilarComments(t *testing.T) {
+	Convey("Merges multiple similar comments together into one", t, func() {
+		inputComments := []*tricium.Data_Comment{{
+			Path:      "test.file",
+			Category:  "Spacey/TrailingSpace",
+			Message:   "Found trailing space",
+			StartLine: 1,
+			EndLine:   1,
+			StartChar: 4,
+			EndChar:   5,
+		},
+			{
+				Path:      "test.file",
+				Category:  "Spacey/TrailingSpace",
+				Message:   "Found trailing space",
+				StartLine: 2,
+				EndLine:   5,
+				StartChar: 4,
+				EndChar:   5,
+			},
+			{
+				Path:      "test.file",
+				Category:  "Spacey/TrailingSpace",
+				Message:   "Found trailing space",
+				StartLine: 1,
+				EndLine:   9,
+				StartChar: 3,
+				EndChar:   99,
+			},
+			{
+				Path:      "test.file",
+				Category:  "Spacey/TrailingSpace",
+				Message:   "Found trailing space",
+				StartLine: 9,
+				EndLine:   22,
+				StartChar: 43,
+				EndChar:   51,
+			}}
+		expectedComments := []*tricium.Data_Comment{{
+			Path:     "test.file",
+			Category: "Spacey/GroupComment",
+			Message:  "Found trailing space 4 times in test.file",
+		}}
+
+		So(mergeComments(inputComments, "test.file"), ShouldResemble, expectedComments)
+	})
+}
