@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18747afb_44860bbc",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a80c139_ebab565f",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b486e8ef_e7608cd8",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "c601d5589108ae377362d03081163ea19f5b4095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf86065_1c3443ae",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b486e8ef_e7608cd8",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "de8b4f04_1b563baf",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d072770_6ff01783",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6af8b39_28ce6c75",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "c601d5589108ae377362d03081163ea19f5b4095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60901c64_b495e9ac",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6af8b39_28ce6c75",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a81b4f37_3fd5ea5e",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72028a7a_14796013",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "189e9e6e_c0b0d9c2",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 6
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "04683b3a_e4a32ff8",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "189e9e6e_c0b0d9c2",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2088f524_475463d4",
         "filename": "appengine/monorail/services/test/issue_svc_test.py",
         "patchSetId": 6
@@ -115,6 +223,24 @@
       "writtenOn": "2018-05-30T19:55:20Z",
       "side": 1,
       "message": "You can do that with \u0027make coverage\u0027.",
+      "revId": "c601d5589108ae377362d03081163ea19f5b4095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b264b144_ef5aad4c",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T15:08:05Z",
+      "side": 1,
+      "message": "Turns out it\u0027s already 100% covered by existing tests.",
+      "parentUuid": "2088f524_475463d4",
       "revId": "c601d5589108ae377362d03081163ea19f5b4095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
