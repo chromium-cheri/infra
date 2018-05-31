@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c2a823_f7e75d83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-31T16:10:08Z",
+      "side": 1,
+      "message": "Link to the design doc here",
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e720ca52_55453356",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-31T16:10:08Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47dd849d_c4598a9b",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-31T16:10:08Z",
+      "side": 1,
+      "message": "might as well propose something :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3feca7a5_14076d6e",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-31T16:10:08Z",
+      "side": 1,
+      "message": "curious, is this a pattern you saw somewhere else? It seems like a sane check, but I\u0027m not sure if the boilerplate is really necessary.",
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cae336_5c45643a",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-05-31T16:10:08Z",
+      "side": 1,
+      "message": "How / when does this application set the schema for the bigquery table that it is writing data to? Where is the format for the json messages received by this app, and subsequently put into BQ, defined?",
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
