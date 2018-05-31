@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b19a4c51_bc6b7b26",
+        "filename": "appengine/cr-buildbucket/v2/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-05-31T21:34:55Z",
+      "side": 1,
+      "message": "i think relative and wildcard are not related here.\nwildcard, W0401, is fine for __init__.py.\nBut what triggers by W0403? W0403 seems like a good thing to avoid.",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "c1493928de3ed4e50da68d3bb43d04df4c33aa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
