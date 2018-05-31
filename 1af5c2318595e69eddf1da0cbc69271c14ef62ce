@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5797ad61_9b39f569",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-31T17:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0098c931_9ec0fd9b",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c62a09d_e997b204",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-31T01:51:12Z",
       "side": 1,
       "message": "optional: is it worth using assert here? e.g. does this function make sense to continue if _GetLogsFromGetEndpoint fails? Basically if the calling code were ever to fail because of this returning None, the root cause should be as close to the source as possible",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a394591_26b6e9b8",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-31T17:04:33Z",
+      "side": 1,
+      "message": "Getting logs can be used in different situations and for some of them I can say analysis can continue without a log. It should be the calling logic to determine what to do with an empty log or None, not here.",
+      "parentUuid": "7c62a09d_e997b204",
       "range": {
         "startLine": 85,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf584e7_bcf76b50",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-31T17:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeabf780_e14e0894",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
