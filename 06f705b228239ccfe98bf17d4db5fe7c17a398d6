@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6b0fa06_7b87cac1",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T16:09:08Z",
+      "side": 1,
+      "message": "Do you mean: Are any Recipe messages stored in any configs, cached in luci-config? There are currently no analyzer specifications so far that use Recipe, so I believe it\u0027s OK to use the same numbers.",
+      "parentUuid": "7b3df598_556fc981",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ae34f54_4412e2fd",
         "filename": "go/src/infra/tricium/api/v1/function.proto",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8bc38a9a_7a695bd3",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T16:09:08Z",
+      "side": 1,
+      "message": "Thanks, fixed now.",
+      "parentUuid": "0ae34f54_4412e2fd",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9079723b_0cd0cd50",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78a2d60_b0778f81",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T16:09:08Z",
+      "side": 1,
+      "message": "But, maybe someone will invent a platform or analyzer called \"♳０S\" or \"００♳Checker\" :-P\n\nAnyway, I think it\u0027s probably OK to disallow underscore. Emma originally was suggesting a CamelCase pattern for all function names, so we don\u0027t really want someone using a name like \"foo_analyzer\" anyway.",
+      "parentUuid": "9079723b_0cd0cd50",
+      "revId": "06f705b228239ccfe98bf17d4db5fe7c17a398d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
