@@ -22,6 +22,30 @@
       "revId": "c1493928de3ed4e50da68d3bb43d04df4c33aa82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2d72db_841721b1",
+        "filename": "appengine/cr-buildbucket/v2/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-31T21:45:21Z",
+      "side": 1,
+      "message": "sorry, this was copied blindly from components/auth/__init__.py",
+      "parentUuid": "b19a4c51_bc6b7b26",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "c1493928de3ed4e50da68d3bb43d04df4c33aa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
