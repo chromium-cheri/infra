@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364e86d7_ceb6450c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-31T23:29:57Z",
+      "side": 1,
+      "message": "nit: space between `if (`",
+      "revId": "6e6eee8cd7d6c768c153caf97471680994948ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
