@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76aff2b4_80f25903",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-31T20:46:02Z",
+      "side": 0,
+      "message": "Unused variable.",
+      "revId": "0a2d2a1566bb46b9f8929adc2eb5b82994fc32ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af292512_8e66a526",
+        "filename": "appengine/findit/pipelines/flake_failure/test/next_commit_position_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-31T20:46:02Z",
+      "side": 0,
+      "message": "Unused variables.",
+      "revId": "0a2d2a1566bb46b9f8929adc2eb5b82994fc32ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50bc80df_a398cf87",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-31T20:46:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure why pylint reports this error. The max_attempts is defined within __init__ here: https://github.com/GoogleCloudPlatform/appengine-pipelines/blob/master/python/src/pipeline/pipeline.py#L460, though in the base class.",
+      "revId": "31cee45f3b7476e0e6018cd52429cb268be299d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81554767_fb2288db",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-05-31T20:46:02Z",
+      "side": 1,
+      "message": "property is reserved as a builtin name.",
+      "revId": "31cee45f3b7476e0e6018cd52429cb268be299d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
