@@ -17,7 +17,8 @@ import (
 )
 
 const (
-	category = "Spacey"
+	category                = "Spacey"
+	individualCommentsLimit = 3
 )
 
 var (
@@ -52,20 +53,34 @@ func main() {
 				log.Fatalf("Failed to close file: %v, path: %s", err, p)
 			}
 		}()
+
 		scanner := bufio.NewScanner(file)
 		pos := 1
+		var spaceMixComments []*tricium.Data_Comment
+		var trailingSpaceComments []*tricium.Data_Comment
 		for scanner.Scan() {
 			line := scanner.Text()
 			if c := checkSpaceMix(p, line, pos); c != nil {
-				output.Comments = append(output.Comments, c)
+				spaceMixComments = append(spaceMixComments, c)
 			}
 			if c := checkTrailingSpace(p, line, pos); c != nil {
-				output.Comments = append(output.Comments, c)
+				trailingSpaceComments = append(trailingSpaceComments, c)
 			}
 			pos++
 		}
 		if err := scanner.Err(); err != nil {
 			log.Fatalf("Failed to read file: %v, path: %s", err, p)
+		}
+
+		// Merge similar comments together and output them to Data_Results (slices of comments only
+		// have one element if they were merged together)
+		spaceMixComments = mergeComments(spaceMixComments, p)
+		trailingSpaceComments = mergeComments(trailingSpaceComments, p)
+		for _, comment := range spaceMixComments {
+			output.Comments = append(output.Comments, comment)
+		}
+		for _, comment := range trailingSpaceComments {
+			output.Comments = append(output.Comments, comment)
 		}
 	}
 
@@ -153,4 +168,19 @@ func isInBlacklist(path string, blacklist []string) bool {
 		}
 	}
 	return false
+}
+
+// Groups similar comments together into a single comment if their number of occurrences is
+// over the individualCommentsLimit (leaves them as individual comments if not).
+func mergeComments(comments []*tricium.Data_Comment, path string) []*tricium.Data_Comment {
+	if len(comments) < individualCommentsLimit {
+		return comments
+	}
+	// Merge comments into a single group comment
+	newGroupComment := &tricium.Data_Comment{
+		Category: fmt.Sprintf("%s/%s", category, "GroupComment"), // TODO(diegomtzg): Check naming/message
+		Message:  fmt.Sprintf("%s %d times in %s", comments[0].Message, len(comments), path),
+		Path:     path,
+	}
+	return []*tricium.Data_Comment{newGroupComment}
 }
