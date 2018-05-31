@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fcfab77_1e41e806",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-31T18:36:30Z",
+      "side": 1,
+      "message": "Nice, did this catch a bug?",
+      "revId": "c67272baf7407820189158e3b41510de7a8506c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac175548_ffd12519",
+        "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-05-31T18:36:30Z",
+      "side": 1,
+      "message": "If this isn\u0027t used I think it should just not be assigned",
+      "revId": "c67272baf7407820189158e3b41510de7a8506c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
