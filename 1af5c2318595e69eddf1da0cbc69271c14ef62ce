@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0098c931_9ec0fd9b",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-31T01:51:12Z",
+      "side": 1,
+      "message": "nit: mind adding a docstring for the return value and its structure?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c62a09d_e997b204",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-31T01:51:12Z",
+      "side": 1,
+      "message": "optional: is it worth using assert here? e.g. does this function make sense to continue if _GetLogsFromGetEndpoint fails? Basically if the calling code were ever to fail because of this returning None, the root cause should be as close to the source as possible",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeabf780_e14e0894",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-05-31T01:51:12Z",
+      "side": 1,
+      "message": "this will throw a NoneType is not iterable exception if _GetLogsFromGetEndpoint returns None",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "1af5c2318595e69eddf1da0cbc69271c14ef62ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
