@@ -13,6 +13,7 @@ from components import protoutil
 from components import prpc
 
 # Some of these imports are required to populate proto symbol db.
+from proto import common_pb2
 from proto import build_pb2
 from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
@@ -129,7 +130,7 @@ DEFAULT_BUILD_MASK = protoutil.Mask.from_field_mask(
 )
 
 
-def to_build_messages(builds, build_mask):
+def builds_to_v2(builds, build_mask):
   """Converts model.Build instances to build_pb2.Build messages."""
   builds_msgs = map(v2.build_to_v2_partial, builds)
 
@@ -143,6 +144,36 @@ def to_build_messages(builds, build_mask):
   return builds_msgs
 
 
+def build_predicate_to_search_query(predicate, field_name):
+  """Converts a rpc_pb2.BuildPredicate to service.SearchQuery."""
+  q = service.SearchQuery(
+      tags=[buildtags.format(p.key, p.value) for p in predicate.tags],
+      created_by=predicate.created_by,
+      include_experimental=predicate.include_experimental,
+  )
+  if predicate.HasField('builder'):
+    q.bucket = v1_bucket(predicate.builder)
+    q.tags.append('builder:' + predicate.builder.builder)
+  if predicate.status != common_pb2.STATUS_UNSPECIFIED:
+    q.status = predicate.status
+
+  buildsets = [
+      buildtags.gerrit_change_buildset(c.host, c.change, c.patchset)
+      for c in predicate.gerrit_changes
+  ]
+  buildsets += [
+      buildtags.git_commit_buildset(h)
+      for h in predicate.git_commit_ids
+  ]
+  q.tags.extend(buildtags.format(buildtags.BUILDSET_KEY, b) for b in buildsets)
+
+  if predicate.create_time.HasField('start_time'):
+    q.create_time_low = predicate.create_time.ToDatetime
+  if predicate.create_time.HasField('end_time'):
+    q.create_time_high = predicate.end_time.ToDatetime
+  return q
+
+
 class BuildsApi(object):
   """Implements buildbucket.v2.Builds proto service."""
 
@@ -154,19 +185,30 @@ class BuildsApi(object):
     validation.validate_get_build_request(req)
 
     if req.id:
-      build = service.get(req.id)
+      build_v1 = service.get(req.id)
     else:
       bucket = v1_bucket(req.builder)
       tag = buildtags.build_address_tag(bucket, req.builder.builder,
                                         req.build_number)
-      builds, _ = service.search(
+      build_v1, _ = service.search(
           service.SearchQuery(
               buckets=[bucket],
               tags=[tag],
           ))
-      build = builds[0] if builds else None
+      build_v1 = build_v1[0] if build_v1 else None
 
-    if not build:
+    if not build_v1:
       raise NotFound()
 
-    return to_build_messages([build], mask)[0]
+    return builds_to_v2([build_v1], mask)[0]
+
+  def SearchBuilds(self, req, ctx, mask):
+    """Searches for builds."""
+    validation.validate_search_builds_request(req)
+    res = rpc_pb2.SearchBuildsResponse()
+    q = build_predicate_to_search_query(req.predicate)
+    q.start_cursor = req.page_token
+    builds_v1, res.next_page_cursor = service.search(q)
+    build_mask = mask.children.get('builds') if mask else DEFAULT_BUILD_MASK
+    res.builds = builds_to_v2(builds_v1, build_mask)
+    return res
