@@ -23,6 +23,7 @@ VULCANIZE = $(VULCANIZE_PATH) $(1).html --inline-script \
 
 PY_DIRS = api,features,framework,project,proto,search,services,sitewide,testing,tracker
 
+
 default: help
 
 check:
