@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "dfbd4de2_2d3f6c87",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-05-31T16:15:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e720ca52_55453356",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47dd849d_c4598a9b",
         "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
         "patchSetId": 1
@@ -82,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "6b2f0cb8_34c57976",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-05-31T16:15:15Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not sure either. I don\u0027t think it\u0027s necessary either, besides of a sanity check.",
+      "parentUuid": "3feca7a5_14076d6e",
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89cae336_5c45643a",
         "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
         "patchSetId": 1
@@ -93,6 +135,24 @@
       "writtenOn": "2018-05-31T16:10:08Z",
       "side": 1,
       "message": "How / when does this application set the schema for the bigquery table that it is writing data to? Where is the format for the json messages received by this app, and subsequently put into BQ, defined?",
+      "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dbd3d90_e81c5901",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-05-31T16:15:15Z",
+      "side": 1,
+      "message": "It is defined by the type of the data uploaded. It is never explicitly defined.\nI made it this way so it\u0027s easy to add new fields or stop sending some fields.\nThe type of the data can\u0027t change, though.",
+      "parentUuid": "89cae336_5c45643a",
       "revId": "524c64d9dedf434c65b2dd24e6de64419c22141a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
