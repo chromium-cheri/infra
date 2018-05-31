@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd9318a6_1ea55adb",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-05-31T20:14:11Z",
+      "side": 1,
+      "message": "optional: also check that it didn\u0027t add any entries to the SpamVerdict history for this comment.",
+      "revId": "eaa085e89be22719c097bbe4d34fb469ebfa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
