@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94cc95d1_2033d2f2",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "Strictly speaking, this function doesn\u0027t check whether the input comments are similar, but it\u0027s assumed that they\u0027re similar.\n\nOne alternate possible idea (not sure if it\u0027s worth it, might be more complicated): mergeComments could be passed a slice of all comments including comments from different categories, and it could group comments with the same category, e.g. input could contain 23 TrailingSpace comments and 2 SpaceMix comments, and the output would be one (grouped) TrailingSpace comment and the 2 original SpaceMix comments.\n\nThis could potentially be implemented by first building up a map of category name to []*tricium.Data_Comment (similar to your original idea), then iterating through the keys/values in that map, building up the output, where if the value is a long list, one summary comment is added to the output, and if the value is a short list, all comments are added to the output.\n\nDoes that make sense? What do you think?",
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf246740_2c340516",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "The purpose of the category string is partly so that we can track the user feedback for different categories of comments over time.\n\nSo, if we want to track Spacey/GroupComment separately from other comments, then this is OK.\n\nMy feeling however is that if \"Spacey/TrailingSpace\" gets negative feedback (considered not useful), then the grouped \"Spacey/TrailingSpace\" comments might also be considered not useful, and in that case maybe we should use the category \"Spacey/TrailingSpace\" for the grouped comments too.",
+      "range": {
+        "startLine": 177,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 100
+      },
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d7c5b4_67e5da7a",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "Here we\u0027re assuming that:\n1. The message of the first comment is applicable for all of the grouped comments.\n2. The message is a phrase with no punctuation at the end.\n\nIt might be possible that we might want to change the individual messages to be more specific though; e.g. we could output messages like \"Space+tab mix at end of line.\" then \"Tab+space mix in middle of line.\", both with category \"SpaceMix\".\n\nIncluding path in this message might be optional since the file path might be clear from context.\n\nWhat do you think about making messages like \"Found 10 Spacey/TrailingSpace warnings in this file.\"?",
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff02805_b6769339",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "Formatting might need to be updated.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8012af_8af7b8ca",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "Not really important, but all actual spacey comments have start line \u003d\u003d end line.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bafbb6_edc12929",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-31T22:57:02Z",
+      "side": 1,
+      "message": "Note, I think this test is good. It\u0027s OK that listing literal comments is verbose. Part of the purpose of a unit test is just to provide examples of what the input/output of a function looks like.",
+      "revId": "30123fc88854f0089957442534ed555a52c6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
