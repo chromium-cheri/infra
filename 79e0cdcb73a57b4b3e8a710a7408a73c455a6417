@@ -22,6 +22,30 @@
       "revId": "79e0cdcb73a57b4b3e8a710a7408a73c455a6417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1ddf89_1f17367e",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-31T16:59:25Z",
+      "side": 1,
+      "message": "Re q1: I missed that, I\u0027ll find a way to add restriction here.\n\nRe q2: currently suite.PRE_test is gtest specific, and for gtest DoesTestExist is checking if test_name in all_tests, just as the original code here. And pre tests are in all_tests. This part remains unchanged.",
+      "parentUuid": "44cb4f1f_0ed092ac",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 64
+      },
+      "revId": "79e0cdcb73a57b4b3e8a710a7408a73c455a6417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
