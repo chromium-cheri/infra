@@ -704,6 +704,9 @@ class SearchQuery(object):
     # by mock module, not service_test
     return not self.__eq__(other)
 
+  def __repr__(self):
+    return repr(self.__dict__)
+
   @property
   def status_is_v2(self):
     return isinstance(self.status, int)
