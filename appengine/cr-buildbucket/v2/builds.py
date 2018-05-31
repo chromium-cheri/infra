@@ -206,8 +206,9 @@ def status_to_v1(src, dest):
 
   Args:
     src: a build_pb2.Build, source of V2 status.
-    dest: a model.Build, destination of V1 status. Its status, result,
-      failure_reason and cancelation_reason will be set.
+    dest: destination of V1 status, an object with attributes status, result,
+      failure_reason and cancelation_reason, such as model.Build or
+      service.SearchQuery.
   """
   dest.status = None
   dest.result = None
