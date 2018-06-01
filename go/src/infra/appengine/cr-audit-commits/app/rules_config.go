@@ -5,7 +5,13 @@
 package crauditcommits
 
 import (
+	"encoding/json"
 	"golang.org/x/net/context"
+	"fmt"
+	"io/ioutil"
+	"net/http"
+	"strings"
+
 
 	"go.chromium.org/luci/common/proto/git"
 )
@@ -248,14 +254,57 @@ type RuleFunc func(context.Context, *AuditParams, *RelevantCommit, *Clients) *Ru
 func ReleaseConfig(ctx context.Context, cfg RepoConfig) ([]*RepoConfig, error) {
 	var err error
 	concreteConfigs := []*RepoConfig{&cfg}
-	// Here you would call chromiumdash and populate these with values parsed from
-	// its response.
-	//
 	// ------------------
 	// OMAHAPROXY||CHROMIUMDASH MAGIC
 	// ------------------
-	concreteConfigs[0].BranchName = "refs/branch-heads/3325"
-	concreteConfigs[0].StartingCommit = "1593920eed56dee727e7f78ae5d206052e4ad7e0"
-	concreteConfigs[0].Metadata, err = SetToken(ctx, "MilestoneNumber", "65", concreteConfigs[0].Metadata)
+	type BranchInfo struct {
+		PdfiumBranch   string `json:"pdfium_branch"`
+		SkiaBranch     string `json:"skia_branch"`
+		WebrtcBranch   string `json:"webrtc_branch"`
+		LatestVersion  string `json:"latest_version"`
+		V8Branch       string `json:"v8_branch"`
+		ChromiumBranch string `json:"chromium_branch"`
+		Milestone      int    `json:"milestone"`
+		LatestTime     int    `json:"latest_time"`
+	}
+
+	contents, err := getJSON("https://chromiumdash.appspot.com/fetch_milestones?platform=Android")
+	if err != nil {
+		panic(err)
+	}
+	var branchInfo []BranchInfo
+	json.Unmarshal([]byte(contents), &branchInfo)
+
+	for i := range branchInfo[:2] {
+		branchRefsURL := fmt.Sprintf("https://chromium.googlesource.com/chromium/src.git/+log/refs/branch-heads/%s/?format=json&n=1000", branchInfo[i].ChromiumBranch) 
+		branchRefsURLContents, err := getJSON(branchRefsURL)
+		if err != nil {
+			panic(err)
+		}
+		temp := strings.Split(branchRefsURLContents,"\n")
+		lastCommit := ""
+		for i := 0; i < len(temp); i++ {
+			if (strings.Contains(temp[i], "commit\": \"")){
+				lastCommit = temp[i]
+			}
+		}
+		concreteConfigs[i].BranchName = fmt.Sprintf("refs/branch-heads/%s", branchInfo[i].ChromiumBranch)
+		concreteConfigs[i].Metadata, err = SetToken(ctx, "MilestoneNumber", string(branchInfo[i].Milestone), concreteConfigs[i].Metadata)
+		concreteConfigs[i].StartingCommit = lastCommit[17:57]
+	}
 	return concreteConfigs, err
+}
+
+func getJSON(url string) (string, error) {
+
+	response, err := http.Get(url)
+	if err != nil {
+		return "", err
+	}
+	defer response.Body.Close()
+	contents, err := ioutil.ReadAll(response.Body)
+	if err != nil {
+		return "", err
+	}
+	return string(contents), nil
 }
