@@ -16,6 +16,24 @@
       "revId": "2ce2a05952ade957889ced594f52be3bd34d8d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89685feb_9a418ad4",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-06-01T16:52:04Z",
+      "side": 1,
+      "message": "We can query for android bots that haven\u0027t had an uptime \u003e 1hr in a while. That should show us all the bots that are stuck in this slow bootloop. (also added a log line)",
+      "parentUuid": "78ed7ded_639563d4",
+      "revId": "2ce2a05952ade957889ced594f52be3bd34d8d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
