@@ -1,5 +1,5 @@
 [# This is used in the issue search form and issue advanced search page.  We want to show the same options in both contexts.]
-
+[define selected]False[end]
 <option disabled="disabled">Search within:</option>
 <option value="1" [is can "1"]selected=selected[end]
         title="All issues in the project">&nbsp;All issues</option>
@@ -19,6 +19,31 @@
          title="[[]Open issues] commentby:[username]">&nbsp;Open with comment by me</option>
 [end]
 
+[is can "1"]
+  [define selected]True[end]
+[end]
+[is can "2"]
+  [define selected]True[end]
+[end]
+[is can "3"]
+  [define selected]True[end]
+[end]
+[is can "4"]
+  [define selected]True[end]
+[end]
+[is can "5"]
+  [define selected]True[end]
+[end]
+[is can "6"]
+  [define selected]True[end]
+[end]
+[is can "7"]
+  [define selected]True[end]
+[end]
+[is can "8"]
+  [define selected]True[end]
+[end]
+
 [# TODO(jrobbins): deprecate these and tell projects to define canned queries instead.]
 <option value="6" [is can "6"]selected=selected[end]
          title="[[]Open issues] status=New">&nbsp;New issues</option>
@@ -35,6 +60,7 @@
     [# TODO(jrobbins): canned query visibility conditions, e.g., members only. ]
     <option value="[canned_queries.query_id]"
             [is can canned_queries.query_id]selected=selected[end]
+            [is can canned_queries.query_id] [define selected]True[end] [end]
             title="[canned_queries.docstring]"
             >&nbsp;[canned_queries.name]</option>
   [end]
@@ -56,6 +82,7 @@
       [end]
       <option value="[saved_queries.query_id]"
               [is can saved_queries.query_id]selected=selected[end]
+              [is can canned_queries.query_id] [define selected]True[end] [end]
               title="[saved_queries.docstring]"
               >&nbsp;[saved_queries.name]</option>
     [end]
@@ -68,3 +95,9 @@
   [end][# end if logged in]
 
 [end][# end not "admin"]
+
+[is selected "False"]
+  <option value="[can]" selected=selected
+          title="Custom Query"
+          >&nbsp;Custom Query</option>
+[end]

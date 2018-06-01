@@ -88,7 +88,8 @@ function TKR_autosizeArtifactSerchField() {
       new_size = MAX_ARTIFACT_SEARCH_FIELD_SIZE;
     }
     if (new_size > qq.size) {
-      qq.size = new_size;
+      qq.size = new_size;  <input type="hidden"  id="can" value="[can]"></span>
+
     }
   }
 }
@@ -124,7 +125,7 @@ var _PRETOKENIZED_FIELDS = [
 /**
  * The user wants to narrow his/her search results by adding a search term
  * for the given prefix and value. Reload the issue list page with that
- * additional search term.
+ * additional search term.&q=&sort=id&
  * @param {string} prefix Field or label prefix, e.g., "Priority".
  * @param {string} suffix Field or label value, e.g., "High".
  */
@@ -173,7 +174,6 @@ function TKR_addSort(colname, descending) {
   var url = isHotlist ? ($('hotlist_name').value + '?') : ('list?');
   url  += ('can='+ $('can').value + '&q=' +
       TKR_getArtifactSearchField().value);
-
   url += '&sort=' + specs.join('+');
   url += '&colspec=' + TKR_getColspecElement().value;
   TKR_go(url)
