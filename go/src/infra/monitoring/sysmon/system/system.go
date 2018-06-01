@@ -7,6 +7,7 @@ package system
 import (
 	"fmt"
 	"runtime"
+	"strings"
 	"time"
 
 	"github.com/shirou/gopsutil/cpu"
@@ -225,6 +226,18 @@ func updateCPUMetrics(c context.Context) error {
 	return nil
 }
 
+func isBlacklistedMountpoint(mountpoint string) bool {
+	if mountpoint == "" {
+		return true
+	}
+
+	// This is standard location for Docker containers, which are mounted to a
+	// separate parition when the container is running. The disk stats reported
+	// for them are the same as for the parent parition on which they are located,
+	// which causes duplicate alerts to be filed.
+	return strings.HasPrefix(mountpoint, "/var/lib/docker")
+}
+
 func updateDiskMetrics(c context.Context) errors.MultiError {
 	var ret errors.MultiError
 
@@ -233,7 +246,7 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 		ret = append(ret, fmt.Errorf("failed to get list of partitions: %s", err))
 	} else {
 		for _, part := range partitions {
-			if part.Mountpoint == "" || part.Device == "none" || isBlacklistedFstype(part.Fstype) {
+			if part.Device == "none" || isBlacklistedFstype(part.Fstype) || isBlacklistedMountpoint(part.Mountpoint) {
 				continue
 			}
 
