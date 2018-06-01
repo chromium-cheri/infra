@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7a61220_28b923b9",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97673f59_cb3774f7",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02277544_01be928f",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "989d0f90_d7eae37c",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02277544_01be928f",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d1dc905_b653a876",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-05-29T22:30:06Z",
       "side": 1,
       "message": "this is called for started builds too. I think you want to check \u0027status\u0027 in build to be \u0027COMPLETED\u0027",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da964e66_270c08cd",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Do you mean parsing a build from the string in envelope[\u0027message\u0027][\u0027data\u0027] and then reading its .status field?",
+      "parentUuid": "5d1dc905_b653a876",
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "b646c1fe_78cd4f91",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77883479_7e341c6b",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46fd3d88_36a3e0ba",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -96,6 +174,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a735526b_1ce7ca67",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46fd3d88_36a3e0ba",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "b7ef3892_217d9cff",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e61e739_7479e31a",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62cfd42b_a820872c",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -142,6 +268,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b760bea5_0d1abbed",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62cfd42b_a820872c",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "1ae957d1_976f4218",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c2d5d6_45c14c4f",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2622dd97_e5322074",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -188,6 +362,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46eda03_7572d944",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2622dd97_e5322074",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 45
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "8b808359_3099501b",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "I think this is in case the Get api in buildbucket v2 is having problems, we want to retry until it\u0027s fixed. \n\nWe could use a metric to monitor this, but I don\u0027t think this will be a problem.",
+      "parentUuid": "da5ca889_7ad388f0",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 79
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e1ab478_5cd21fec",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "847a615c_195cd825",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1ab478_5cd21fec",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1188b3d3_64b821b6",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -251,6 +497,24 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ec24f3_e72d7cf8",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1188b3d3_64b821b6",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -307,6 +571,24 @@
     },
     {
       "key": {
+        "uuid": "127984bd_9a4820f5",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89265baa_a469ef04",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "671d7d32_0a7f71b7",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -327,6 +609,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549ba85f_765ce528",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "671d7d32_0a7f71b7",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 59
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -353,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "9eb0636a_05aea402",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71dda8ea_3ab4d2f3",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2af36a6b_3703dc4a",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -373,6 +703,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f66d56e_d3b01d9d",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af36a6b_3703dc4a",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "51350c53_a4ea50d6",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97f2d8b_bae201b5",
+      "range": {
+        "startLine": 141,
+        "startChar": 19,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a51887d_45094bb8",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -422,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "4f209ebe_df99b86e",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a51887d_45094bb8",
+      "range": {
+        "startLine": 145,
+        "startChar": 51,
+        "endLine": 145,
+        "endChar": 56
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c21bff86_ca7330df",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -442,6 +844,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f90aa7_e9bfdb42",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21bff86_ca7330df",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -480,6 +906,24 @@
     },
     {
       "key": {
+        "uuid": "087f9e92_0a2c59eb",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f108bba6_560b2bef",
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4c9119e_a5f763b5",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 1
@@ -500,6 +944,30 @@
       "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a337e2_ebb19b06",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-01T18:34:51Z",
+      "side": 1,
+      "message": "This is mostly for unittests.",
+      "parentUuid": "d4c9119e_a5f763b5",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "0c6cc28139560f787808869d02c01f912cb6d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
