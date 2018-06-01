@@ -118,6 +118,30 @@
       "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6da433_46cc4c0b",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T21:48:11Z",
+      "side": 1,
+      "message": "I see. I think whether to have one app or two must be the preference of the service owner, i.e. we should not require a separate app (there is no reason for it), but we can start with two.\n\nplease\n- later, rename endpoints_webapp2.api_server to api_routes or something, so that a service owner can choose to have one app\n- in this CL, leave a TODO(nodir) to merge two apps",
+      "parentUuid": "38de5f93_16ac05fb",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
