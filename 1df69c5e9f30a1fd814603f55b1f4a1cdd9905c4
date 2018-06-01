@@ -69,6 +69,30 @@
       "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef75ef9_fc2a8ae0",
+        "filename": "appengine/cr-buildbucket/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-01T21:56:14Z",
+      "side": 1,
+      "message": "The comment is supposed to be explaining that I did consider that but chose this weird way anyway so it keeps working when endpoints_webapp2.api_server returns a webapp2.WSGIApplication and not a list of webapp2.Routes. Let me know how I can word it better.",
+      "parentUuid": "448cc6c8_69b2299e",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
