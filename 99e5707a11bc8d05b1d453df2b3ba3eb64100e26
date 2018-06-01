@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c96b7b62_3febda73",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-01T19:03:02Z",
+      "side": 1,
+      "message": "I wonder if this could be made easier to understand if it were restructured slightly:\n\nstatus_code \u003d response.get(\u0027status_code\u0027)\n\nif status_code \u003d\u003d 200:\n  logging.info(...)\nelif status_code not in self.no_error_logging_statuses:\n  logging.info(...)\n\nnot a big deal though IMO",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 65
+      },
+      "revId": "99e5707a11bc8d05b1d453df2b3ba3eb64100e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2925a26_4ac81750",
         "filename": "appengine/findit/libs/http/test/interceptor_test.py",
         "patchSetId": 2
