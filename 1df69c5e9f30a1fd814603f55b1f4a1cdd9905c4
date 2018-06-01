@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14ea295f_474997fb",
+        "filename": "appengine/cr-buildbucket/apps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T21:50:31Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448cc6c8_69b2299e",
+        "filename": "appengine/cr-buildbucket/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T21:50:31Z",
+      "side": 1,
+      "message": "consider\n\n  routes \u003d endpoints_webapp2.api_server(...)\n  routes +\u003d handlers.get_frontend_routes()\n  return webapp2.WSGIApplication(routes)",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
