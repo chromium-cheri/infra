@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "279ee2f5_52a5386f",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-01T22:59:42Z",
+      "side": 1,
+      "message": "Nope, fixed. Thanks!",
+      "parentUuid": "d211f4bb_894d34a2",
+      "revId": "a2da08ae56fee22cb18e5a163d8b054405cd4f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42dc5505_ffb211a2",
         "filename": "crdx/chopsui/chops-dialog.html",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "a2da08ae56fee22cb18e5a163d8b054405cd4f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3fd0eea_5acfb50e",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-01T22:59:42Z",
+      "side": 1,
+      "message": "I don\u0027t think there are standard ones, unfortunately. :( It seems it\u0027s a bit of a trikcy problem: https://stackoverflow.com/questions/1465374/javascript-event-keycode-constants/33860580#33860580 \n\nFor now I just added some local constants to chops-dialog to make the code a bit more readable.",
+      "parentUuid": "42dc5505_ffb211a2",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "a2da08ae56fee22cb18e5a163d8b054405cd4f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
