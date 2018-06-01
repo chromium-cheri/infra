@@ -31,7 +31,7 @@ UNKNOWN = 'UNKNOWN'
 _NON_FAILURE_STATUSES = [SUCCESS, SKIPPED, UNKNOWN]
 
 
-def _RemoveAllPrefixesFromTestName(test):
+def RemoveAllPrefixesFromTestName(test):
   """Removes prefixes from test names.
 
   Args:
@@ -157,7 +157,7 @@ class GtestTestResults(BaseTestResults):
         for test in iteration[test_name]:
           failed_test_log[test_name] = self.ConcatenateTestLog(
               failed_test_log[test_name], test.get('output_snippet_base64', ''))
-        reliable_failed_tests[test_name] = _RemoveAllPrefixesFromTestName(
+        reliable_failed_tests[test_name] = RemoveAllPrefixesFromTestName(
             test_name)
 
     return failed_test_log, reliable_failed_tests
@@ -226,7 +226,7 @@ class GtestTestResults(BaseTestResults):
     test_results = ClassifiedTestResults()
     for iteration in self.test_results_json['per_iteration_data']:
       for test_name, runs in iteration.iteritems():
-        base_test_name = _RemoveAllPrefixesFromTestName(test_name)
+        base_test_name = RemoveAllPrefixesFromTestName(test_name)
         expected_status = SUCCESS if self.IsTestEnabled(
             base_test_name) else SKIPPED
 

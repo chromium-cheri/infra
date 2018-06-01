@@ -95,16 +95,20 @@ WITH
       build.builder.bucket,
       build.builder.builder) AS builder,
     ARRAY_AGG( CASE
-        # Only care about the failed builds.
         WHEN build.status = 'FAILURE' THEN
           STRUCT(
             build.build_id,
+            build.view_url,
             build.gerrit_change,
             build.gitiles_repository,
             build.gitiles_revision_cp,
             build.steps)
         ELSE NULL
-      END IGNORE NULLS ) AS builds
+      END IGNORE NULLS ) AS failed_builds,
+    ANY_VALUE( CASE
+        WHEN build.status = 'SUCCESS' THEN
+          STRUCT(build.view_url)
+        ELSE NULL END) AS succeeded_build
   FROM
     patchset_groups AS pg
   CROSS JOIN
@@ -120,6 +124,7 @@ WITH
     SELECT
       build.builder,
       build.id AS build_id,
+      build.view_url,
       build.status,
       gerrit_change,
       JSON_EXTRACT_SCALAR(build.output.properties,  '$.repository') AS gitiles_repository,
@@ -159,15 +164,17 @@ WITH
   SELECT
     fbg.cq_name,
     # Info about the patch.
-    build.gerrit_change,
+    failed_build.gerrit_change,
     fbg.patchset_group_id AS patchset_group_id,
     fbg.committed,
     # Info about the code checkouted in the build.
-    build.gitiles_repository,
-    build.gitiles_revision_cp,
+    failed_build.gitiles_repository,
+    failed_build.gitiles_revision_cp,
     # Info about the build.
     fbg.builder,
-    build.build_id,
+    failed_build.build_id,
+    failed_build.view_url,
+    fbg.succeeded_build.view_url AS reference_succeeded_build_view_url,
     (ARRAY(
       SELECT
         AS STRUCT
@@ -187,7 +194,7 @@ WITH
             WHEN step.name LIKE '%(without patch)%' THEN step.name
             ELSE NULL END) AS step_name_without_patch
       FROM
-        UNNEST(build.steps) AS step
+        UNNEST(failed_build.steps) AS step
       WHERE
         step.name LIKE '%(with patch)%'
         OR step.name LIKE '%(without patch)%'
@@ -210,7 +217,7 @@ WITH
   FROM
       flaky_build_groups AS fbg
     CROSS JOIN
-      UNNEST(fbg.builds) AS build ),
+      UNNEST(fbg.failed_builds) AS failed_build ),
 
   # failed_tests is to find ALL the failed tests in ALL test steps that are
   # shown as red FAILURES on build pages.
@@ -339,6 +346,8 @@ SELECT
   entire_build.builder.builder,
   test_run.buildbot_info.build_number,
   entire_build.build_id,
+  entire_build.view_url,
+  entire_build.reference_succeeded_build_view_url,
   # Info about the test.
   test_run.step_name,
   test_run.test_name,
