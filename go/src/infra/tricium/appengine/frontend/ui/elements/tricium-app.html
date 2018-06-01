@@ -1,0 +1,63 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/polymer-element.html">
+<link rel="import" href="../bower_components/app-route/app-location.html">
+<link rel="import" href="../bower_components/app-route/app-route.html">
+<link rel="import" href="../bower_components/chopsui/chops-header.html">
+<link rel="import" href="../bower_components/chopsui/chops-login.html">
+
+<link rel="import" href="tricium-run.html">
+
+<dom-module id="tricium-app">
+
+  <template>
+  <chops-header
+    app-title="Tricium"
+    logo-src="../bower_components/chopsui/img/logo.png">
+  </chops-header>
+
+  <pre id="content"></pre>
+
+  <app-location route="{{route}}"></app-location>
+
+  <app-route
+    route="{{route}}"
+    pattern="/"
+    active="{{_mainPageActive}}">
+  </app-route>
+
+  <app-route
+    route="{{route}}"
+    pattern="/run/:runID"
+    data="{{_runPageData}}"
+    active="{{_runPageActive}}" >
+  </app-route>
+
+  <template is="dom-if" if="[[_mainPageIsActive]]">
+    <img id="mascot" src="/static/images/tri.png">
+  </template>
+  <template is="dom-if" if="[[_runPageActive]]">
+    <tricium-run run-id="[[_runPageData.runID]]"></tricium-run>
+  </template>
+
+  </template>
+  <script>
+    'use strict';
+
+    class TriciumApp extends Polymer.Element {
+      static get is() {
+        return 'tricium-app';
+      }
+
+      static get properties() {
+        return {
+          route: Object,
+          _mainPageActive: Boolean,
+          _runPageActive: Boolean,
+          _runPageData: Object,
+        };
+      }
+    }
+
+    customElements.define(TriciumApp.is, TriciumApp);
+  </script>
+</dom-module>

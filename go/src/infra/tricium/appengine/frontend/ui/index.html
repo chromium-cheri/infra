@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<title>Tricium</title>
+<script src="/bower_components/webcomponentsjs/webcomponents-loader.js"></script>
+<script>
+function loadNonVulcanized() {
+  const link = document.createElement('link');
+  link.rel = 'import';
+  link.href = 'elements/tricium-app.html';
+  document.documentElement.appendChild(link);
+}
+</script>
+<link rel="import" href="/elements/tricium-app.vulcanized.html" onerror="loadNonVulcanized()">
+<style>
+body {
+  font-family: sans-serif;
+}
+#version-footer {
+  color: #cccccc;
+  text-align: right;
+}
+</style>
+<tricium-app></tricium-app>
+<footer>
+  <hr>
+  <p id="version-footer">
+    <small>Tricium version: {{.AppVersion}}</small>
+  </p>
+</footer>
