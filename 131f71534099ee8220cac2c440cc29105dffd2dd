@@ -94,6 +94,30 @@
       "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38de5f93_16ac05fb",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-01T21:39:05Z",
+      "side": 1,
+      "message": "endpoints.api_server returns a webapp2.WSGIApplication. Currently endpoints_webapp2.api_server incorrectly returns a list of webapp2.Routes that you pass to a webapp2.WSGIApplication.\n\nWith the current invocation we can just create one webapp2.WSGIApplication with all your frontend routes + the adapter routes, but when I update endpoints_webapp2.api_server to correctly return a webapp2.WSGIApplication then you\u0027ll have a WSGIApplication of adapter routes + a list of some frontend routes. We will need to use webapp2.WSGIApplication.router.add to append your frontend routes to the existing WSGIApplication instance that will be returned by endpoints_webapp2.api_server if you want to get rid of endpoints and serve everything from html.\n\nThe reason it\u0027s recommended to be this way is so that updating to the adapter is a simple sed. I don\u0027t want anyone to have to move their API routes to their frontend app as part of the adapter migration. That\u0027s a separate change and the migration shouldn\u0027t require it. The fewer moving parts, the better.",
+      "parentUuid": "c4a3aa87_50cb4060",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
