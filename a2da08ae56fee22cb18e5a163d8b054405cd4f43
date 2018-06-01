@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d211f4bb_894d34a2",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-01T21:04:07Z",
+      "side": 1,
+      "message": "Is this doc line right?",
+      "revId": "a2da08ae56fee22cb18e5a163d8b054405cd4f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dc5505_ffb211a2",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-01T21:04:07Z",
+      "side": 1,
+      "message": "don\u0027t suppose there are any named constants for these? quick googling for standards wasn\u0027t encouraging :/",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "a2da08ae56fee22cb18e5a163d8b054405cd4f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
