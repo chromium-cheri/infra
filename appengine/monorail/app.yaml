@@ -63,6 +63,22 @@ handlers:
   script: monorailapp.app
   secure: always
 
+- url: /_ah/rpcexplorer/?
+  static_files: static/rpcexplorer/index.html
+  upload: static/rpcexplorer/index.html
+  secure: always
+
+# The entire subpath is globbed because RPC Explorer uses native URL redirecting
+# for sub-pages, and we want all of them to map to the same HTML file.
+- url: /_ah/rpcexplorer/services/.*
+  static_files: static/rpcexplorer/index.html
+  upload: static/rpcexplorer/index.html
+  secure: always
+
+- url: /_ah/rpcexplorer
+  static_dir: static/rpcexplorer
+  secure: always
+
 inbound_services:
 - mail
 - mail_bounce
