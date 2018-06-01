@@ -359,6 +359,9 @@ def GetConsistentFailuresWhenAllTasksComplete(collect_consistent_failure_inputs,
 
 def GetFirstTimeTestFailuresToRunSwarmingTasks(run_swarming_tasks_input):
   """Gets all first time failed steps and tests in build to run swarming tasks.
+
+  The steps should be supported by Findit, currently it means the steps should
+  be either gtest or webkit_layout_tests.
   """
   master_name, builder_name, build_number = (
       run_swarming_tasks_input.build_key.GetParts())
