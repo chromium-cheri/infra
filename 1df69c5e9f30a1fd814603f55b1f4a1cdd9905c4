@@ -93,6 +93,30 @@
       "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff2c3ea_3d7c3a8e",
+        "filename": "appengine/cr-buildbucket/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T22:08:03Z",
+      "side": 1,
+      "message": "to be clear, the proposal here is that endpoints_webapp2 module REQUIRES clients to deal with an app, and not routes. I found this requirement unnecessary (because routes is the only thing endpoints_webapp2 customizes in the returned app). I prefer to maximize provides/requires ratio.\n\nimagine that there is another framework that also has this requirement: it is no longer possible to safely combine two apps.\n\ni can see the value in mimicing the existing API though. Still please leave a TODO(nodir) here. We could use api_server_routes() for routes of api_server() and say that api_server() is just a shortcut and migration ease.",
+      "parentUuid": "7ef75ef9_fc2a8ae0",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1df69c5e9f30a1fd814603f55b1f4a1cdd9905c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
