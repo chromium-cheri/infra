@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08665eb7_fbaccd01",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "Is there a cleaner way to exclude certain subdirectories? If all you need is polymer for instance, maybe something like this would work:\n^bower_components/(?!polymer$).*$",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20088509_9728826e",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "Should these two commands be in the Makefile too?",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074ac5cc_a2154681",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/bower.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "bower_components is here twice\n\nAlso should bower_components be ignored in bower.json?\n\nAlso it looks like the line `\"**/.*\",` ignores... everything?",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9e9ae7_a48803da",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/elements/tricium-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "Extra space at the end here",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84dce87_4ae5dee7",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/elements/tricium-run.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "Is `response` defined here?",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363cf4b1_dc57395d",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/test/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-01T00:32:28Z",
+      "side": 1,
+      "message": "Is this used?",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
