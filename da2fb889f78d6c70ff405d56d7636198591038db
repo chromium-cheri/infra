@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97634a8e_d15ba08c",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "I don\u0027t think so; as-is, from bower_components we want to upload chopsui, iron-ajax + its dependencies, webcomponentsjs and app-route, and potentially more things if we wanted to bring in more components later. This list is the list of stuff related to testing.",
+      "parentUuid": "08665eb7_fbaccd01",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20088509_9728826e",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e8be51_3e6f6d31",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "Yeah, good point.\n\nI was hesitating to add it at first because if it was just an alias for `polymer lint`, I\u0027d rather just run the lint command myself. But once the command is complex enough it\u0027s nice to have a make shortcut for it. Now added.",
+      "parentUuid": "20088509_9728826e",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b76511ab_8ab68cd5",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/bower.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "1. Fixed.\n\n2. It can be. According to the official documentation (https://github.com/bower/spec/blob/master/json.md), the \"ignore\" part is related to what bower does when other people install your package; if your package isn\u0027t meant for other people to use, then this field isn\u0027t really important. (Keeping it there for now because that\u0027s what\u0027s in the example and that\u0027s what other projects seem to do.)\n\n3. The values are like those in gitignore, not regexp, so: **/.* is supposed to mean \"hidden files\".",
+      "parentUuid": "074ac5cc_a2154681",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d9e9ae7_a48803da",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/elements/tricium-app.html",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1703a7c_df14492e",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/elements/tricium-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9e9ae7_a48803da",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8af45923_f09b8774",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/elements/tricium-run.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "Nope, that was meant to be `ev`. Although I\u0027m unsure about the name ev, I think `event` might be good too?",
+      "parentUuid": "e84dce87_4ae5dee7",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "363cf4b1_dc57395d",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/test/index.html",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e72aabb_3942df60",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/test/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T17:18:56Z",
+      "side": 1,
+      "message": "It\u0027s used if the tests are run through wct.go (the wrapper for wct that\u0027s used for the wct recipe). I was thinking later the tests here could also be run in CQ via that recipe. Now `make test` added that invokes wct.go, and this is now uncommented.",
+      "parentUuid": "363cf4b1_dc57395d",
+      "revId": "da2fb889f78d6c70ff405d56d7636198591038db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
