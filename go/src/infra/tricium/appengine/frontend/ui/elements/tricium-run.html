@@ -1,0 +1,57 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/polymer-element.html">
+<link rel="import" href="../bower_components/iron-ajax/iron-ajax.html">
+
+<dom-module id="tricium-run">
+  <template>
+    <iron-ajax
+      id="ajax"
+      url="/prpc/tricium.Tricium/Progress"
+      method="POST"
+      content-type="application/json"
+      accept="json"
+      json-prefix=")]}'"
+      on-response="_showResponse"
+      on-error="_showError"
+      handle-as="json"
+      last-response="{{ajaxResponse}}">
+    </iron-ajax>
+  <pre>[[content]]</pre>
+  </template>
+  <script>
+    'use strict';
+
+    class TriciumRun extends Polymer.Element {
+      static get is() {
+        return 'tricium-run';
+      }
+
+      static get properties() {
+        return {
+          runId: String,
+          jsonContent: String
+        };
+      }
+
+      ready() {
+        super.ready();
+        this._refreshData();
+      }
+
+      _refreshData() {
+        this.$.ajax.body = JSON.stringify({runId: this.runId});
+        this.$.ajax.generateRequest();
+      }
+
+      _showProgress(event) {
+        this.content = JSON.stringify(event.target.lastResponse, null, 2);
+      }
+
+      _showError(event) {
+        this.content = event.detail.error;
+      }
+    }
+
+    customElements.define(TriciumRun.is, TriciumRun);
+  </script>
+</dom-module>
