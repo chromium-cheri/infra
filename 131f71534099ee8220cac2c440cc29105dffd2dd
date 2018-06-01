@@ -22,6 +22,30 @@
       "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076210e4_15e0754f",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-01T21:19:28Z",
+      "side": 1,
+      "message": "Can it be a follow up? I\u0027m trying as much as possible to verify that these instructions work:\nhttps://chromium.googlesource.com/infra/luci/luci-py/+/master/appengine/components/components/endpoints_webapp2/",
+      "parentUuid": "32073edc_7acb32bf",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
