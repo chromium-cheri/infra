@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ede94b1_da30d1ef",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T18:25:19Z",
+      "side": 1,
+      "message": "oops done thanks!",
+      "parentUuid": "ad5ccb0d_9eac71ec",
+      "range": {
+        "startLine": 607,
+        "startChar": 23,
+        "endLine": 607,
+        "endChar": 30
+      },
+      "revId": "0d2646cd2c954de2615e7dab53dc3f55536b5066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9207ac0_d046d184",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0d2646cd2c954de2615e7dab53dc3f55536b5066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c40d9d2_1f1bccea",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T18:25:19Z",
+      "side": 1,
+      "message": "many requests finish under a second (e.g. \u003c100ms). a zero would not be useful and 0.1s would be less readable than 100ms. Other parts of the code uses ms.",
+      "parentUuid": "f9207ac0_d046d184",
+      "range": {
+        "startLine": 608,
+        "startChar": 61,
+        "endLine": 608,
+        "endChar": 65
+      },
+      "revId": "0d2646cd2c954de2615e7dab53dc3f55536b5066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
