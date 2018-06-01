@@ -35,7 +35,7 @@ feedback_email = 'jrobbins+monorail.feedback@chromium.org'
 # For debugging when running in staging: send all outbound
 # email to this address rather than to the actual address that
 # it would normally be sent to.
-send_all_email_to = 'jrobbins+all+%(user)s+%(domain)s@chromium.org'
+send_all_email_to = 'seanmccullough+all+%(user)s+%(domain)s@chromium.org'
 
 # For debugging when running the dev server locally: send all outbound
 # email to this address rather than to the actual address that
