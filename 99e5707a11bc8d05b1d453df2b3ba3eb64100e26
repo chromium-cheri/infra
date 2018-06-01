@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2925a26_4ac81750",
+        "filename": "appengine/findit/libs/http/test/interceptor_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-01T19:01:51Z",
+      "side": 1,
+      "message": "nit: self.assertFalse",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "99e5707a11bc8d05b1d453df2b3ba3eb64100e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
