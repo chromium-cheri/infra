@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2538336_15471b09",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-01T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f00bd1_f325005b",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e31e4238_2e75c0d6",
         "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c4bbf01b_464b8d63",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-01T19:09:09Z",
+      "side": 1,
+      "message": "the old db (_PipelineRecord uses db.Model instead of ndb.Model) doesn\u0027t have that. fetch_page is available only in ndb.",
+      "parentUuid": "e31e4238_2e75c0d6",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dc2b7e9_5dbe8b2c",
         "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133822f8_99813625",
+        "filename": "appengine/findit/util_scripts/remote_queries/manipulate_pipeline_errors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-01T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc2b7e9_5dbe8b2c",
+      "range": {
+        "startLine": 202,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "8e7d25a8d04ed1b44d0791b28cd985db6785d1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
