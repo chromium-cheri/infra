@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32073edc_7acb32bf",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T14:41:18Z",
+      "side": 1,
+      "message": "let\u0027s remove this and \"endpoints\" app. We can serve APIs in apps.html (I should probably rename html to something else, like frontend)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
