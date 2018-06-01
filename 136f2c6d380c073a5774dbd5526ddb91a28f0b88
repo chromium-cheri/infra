@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be8de9a_a0d49afc",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-01T22:34:00Z",
+      "side": 1,
+      "message": "Do we need this one if we have the checking in #64 above?",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 73
+      },
+      "revId": "136f2c6d380c073a5774dbd5526ddb91a28f0b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
