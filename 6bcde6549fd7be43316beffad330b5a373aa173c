@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f5e8b1d_83a63eab",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T18:20:50Z",
+      "side": 1,
+      "message": "I think output.Comments should be empty before this point -- so these two lines here we could just use:\n\n    output.Comments \u003d mergeComments(commentFreqs, p)",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 56
+      },
+      "revId": "6bcde6549fd7be43316beffad330b5a373aa173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1b1ba2_03e917ef",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T18:20:50Z",
+      "side": 1,
+      "message": "This comment could be removed since it says basically the same thing as what the code says. Same for the comment below and on line 189.",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 172,
+        "endChar": 96
+      },
+      "revId": "6bcde6549fd7be43316beffad330b5a373aa173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9390d4f7_40527d20",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T18:20:50Z",
+      "side": 1,
+      "message": "Completely not important, but for realism here: this would mean test.file has trailing space at cols 4:5 and cols 3:99 on line 1; the line number for the 3rd comment could be changed to 3 or 4 or something.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 18
+      },
+      "revId": "6bcde6549fd7be43316beffad330b5a373aa173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74e223c5_fce0fea1",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T18:20:50Z",
+      "side": 1,
+      "message": "The second closing brace could go on its own line.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 5
+      },
+      "revId": "6bcde6549fd7be43316beffad330b5a373aa173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01921a70_afafdf44",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-01T18:20:50Z",
+      "side": 1,
+      "message": "The second opening brace could go on its own line.",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 44
+      },
+      "revId": "6bcde6549fd7be43316beffad330b5a373aa173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
