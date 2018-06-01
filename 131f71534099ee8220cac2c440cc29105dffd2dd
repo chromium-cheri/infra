@@ -46,6 +46,30 @@
       "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc56a59_1dfcf9f6",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-01T21:25:47Z",
+      "side": 1,
+      "message": "Come to think of it, I eventually need to update endpoints_webapp2.api_server to return a webapp2.WSGIApplication so it mimics endpoints.api_server exactly. I\u0027ll have to look into how to \"combine\" two WSGIApplications in order to add this to html.",
+      "parentUuid": "076210e4_15e0754f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
