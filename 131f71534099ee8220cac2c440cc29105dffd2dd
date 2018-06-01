@@ -70,6 +70,30 @@
       "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a3aa87_50cb4060",
+        "filename": "appengine/cr-buildbucket/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-01T21:30:12Z",
+      "side": 1,
+      "message": "why do you need to combine apps? you can create one app with union of routes.\n\ncome to think about https://chromium.googlesource.com/infra/luci/luci-py/+/master/appengine/components/components/endpoints_webapp2/\nwhy do we recommend a separate app? if we have one app, APIs are not special and don\u0027t need to be mentioned in app.yaml",
+      "parentUuid": "cfc56a59_1dfcf9f6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "131f71534099ee8220cac2c440cc29105dffd2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
