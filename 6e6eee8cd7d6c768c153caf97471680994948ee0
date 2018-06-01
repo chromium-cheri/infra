@@ -16,6 +16,24 @@
       "revId": "6e6eee8cd7d6c768c153caf97471680994948ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d195856_1beedbc1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-01T18:00:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364e86d7_ceb6450c",
+      "revId": "6e6eee8cd7d6c768c153caf97471680994948ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
