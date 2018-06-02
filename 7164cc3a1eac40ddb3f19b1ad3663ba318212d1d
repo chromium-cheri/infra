@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26dc3b85_57a760d7",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "Use re.compile and make it a constants instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9817d7_5cb877fa",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "For the same test name, what\u0027s the difference between \"angle_unittests\" and \"angle_unittests (with patch)\"?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285b667b_e86569e1",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "seems unused",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942117e9_2ce14716",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "Do we expect to separate them out later based on the id?",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab34a29_d7a0400f",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "I think luci project name is needed too.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888f79c4_91a20243",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "CQ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0063adf6_53011893",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-02T00:16:52Z",
+      "side": 1,
+      "message": "What does it mean?",
+      "range": {
+        "startLine": 37,
+        "startChar": 40,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "7164cc3a1eac40ddb3f19b1ad3663ba318212d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
