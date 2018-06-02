@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b6e131c5_047d95f3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "perhaps you want to specify an error per dut_id, perhaps inside BotResponse message? Presumably, there will be multiple concurrent queries either to data store or swarming server, so there could be different errors.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eaccbac_a5f60efb",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/app.infra_testing",
         "patchSetId": 18
@@ -88,6 +111,29 @@
     },
     {
       "key": {
+        "uuid": "ce706390_2e2a44b0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "this checkAccess isn\u0027t for any specific resource (so far, anyway), so by returning PermissionDenied you won\u0027t leak anything and yet more useful for a caller",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3259f347_10ae495b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -104,6 +150,29 @@
         "startChar": 0,
         "endLine": 99,
         "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d55c85d_928ab2f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "nit: creates\nwhy is factory part important?",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 52
       },
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -196,6 +265,345 @@
         "startChar": 19,
         "endLine": 119,
         "endChar": 25
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71eb2573_eda3249a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "since this is already proto, IMO, (de)serialize it as proto binary when storing it datastore.",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c8341a_4800b98f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "are you sure nothing potential private will be exposed here? and same on line 162.",
+      "range": {
+        "startLine": 152,
+        "startChar": 45,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db7da5a_d5a23977",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "I guess you created summarizeBotsImpl s.t. you can convert error to proper grpcError. Well, you can do this:\n 1. name func return tuple:\n    (res *flee.SummarizeBotsResponse, err error)\n 2. add first line defer:\n    defer func(){err \u003d grpcify(err)}()\n 3. now you can inline summarizeBotImpl into here like this:\n    if len(req.Selectors) \u003d\u003d 0 {\n      r, err \u003d summarizeBotsImplUnfiltered(c)\n    } else {\n      r, err \u003d summarizeBotsImplFiltered(c, req.Selectors)\n    }\n    return",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9454a47_81c686ad",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "bot of these functions do the same work of insertBotSummary. Consider making these funcs return botSummaries, and then call insertBotSummary here.\n\nFurthermore, unfiltered is just a trivial call sc.ListAliveBotsInPool(swarmingBotPool, strpair.Map{}), so you don\u0027t even need to have it standalone.",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 53
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "848b8eee_5ab759d5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "dims :\u003d strpair.Map{}\nand also inline to line 176.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f12b5b5_593e1e8f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "sels here may contain duplicates. So, consider first de-duping them:\ndut_ids \u003d stringset.New(len(sels))\nfor _, s :\u003d range sels { dut_ids.Add(s.DutId) }",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b53568_e43e7ce0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "nit: this is generally considered obvious if you put a capacity in make() call :)",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd9a50f_b1ebd4f9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "imo, inline into next line.",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0971ac_3621753a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "this calls swarming sequentially. Consider using parallel.FanOut (see also sync.WaitGroup). Though, I guess you still want to limit concurrency though to avoid DDosing Swarming :)",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 63
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c587b6_8186e9ec",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "Put also supports []*botSummaryEntry. So, construct it first, and then run it all at once.\nhttps://godoc.org/github.com/luci/gae/service/datastore#Put\nIf there is an error, it\u0027d be MultiError, you can loop over it and copy into resulting []string only dutIDs for which there was no error.",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c14d2501_edd8d0ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "same comment as before -- Unfiltered and Filtered share decoding and constructing final slice. Perhaps it can be done here.",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1386dfc_a2fb0685",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "if item doesn\u0027t exist, you\u0027d get a ErrNoSuchEntity.  See https://godoc.org/github.com/luci/gae/service/datastore#Get",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 48
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1782dc1e_7f10d234",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "i don\u0027t recall our discussion -- is this actually necessary? If you had passed auth.AsUser, you\u0027d not need to worry about ACLs. Else, you should be vary of exposing errors you get from swarming directly to your users (i\u0027ve also commented about this in handlers.go)",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea975229_e7438e63",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "this also does formatting:\nAnnotate(err, \"blbala %s\", host).Err() will work.",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b667500b_7f456d47",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:26:41Z",
+      "side": 1,
+      "message": "does this do paging in case you have LOTS of bots?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 41
       },
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
