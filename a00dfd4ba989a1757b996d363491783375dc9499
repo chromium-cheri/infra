@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bc3f095_51c82ea2",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T03:48:42Z",
+      "side": 1,
+      "message": "unrelated to this CL\n\nas it turned out from buildbucket experience, this is not a convenient format. A more convenient might be just a single non-repeated blob of JSON here. If parsed with https://godoc.org/go.chromium.org/luci/common/proto#ParseMultilineStrings\nusers can use syntax\n\n  properties: \u003c\u003cEND\n    {\n      \"a\": \"b\",\n      \"c\": 1\n    }\n  END\n\nand skylark can accept a dict and render it as JSON here",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "a00dfd4ba989a1757b996d363491783375dc9499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
