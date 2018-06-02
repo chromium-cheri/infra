@@ -49,3 +49,4 @@ skip_files:
 - ^(.*/)?.*/RCS/.*$
 - ^(.*/)?\..*$
 - node_modules/
+- static/rpcexplorer/

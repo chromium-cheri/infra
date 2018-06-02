@@ -77,6 +77,7 @@ deps:
 	npm install --no-save
 
 	ln -s ../../../crdx/chopsui bower_components/chopsui
+	../../go/src/go.chromium.org/luci/web/web.py build rpcexplorer
 
 vulcanize: clean_vulcanized
 	$(call VULCANIZE, elements/flt/mr-approval-page/mr-approval-page)
