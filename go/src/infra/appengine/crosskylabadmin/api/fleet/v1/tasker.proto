@@ -1,0 +1,119 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package crosskylabadmin.fleet;
+
+option go_package = "fleet";
+
+// Tasker service exposes rpcs to run administrative tasks on the ChromeOS
+// Skylab Swarming bot fleet.
+service Tasker {
+    // TriggerRepairOnIdle creates administraitive tasks to repair the selected
+    // Swarming bots if they are deemed to have been idle for too long. Returned
+    // tasks may be a combination of newly created tasks and already existing
+    // tasks that satisfy the request.
+    //
+    // TriggerRepairOnIdle stops at first error encountered. In case of an
+    // error, some tasks may have already been created. It is safe to retry a
+    // partially succeeded rpc call.
+    rpc TriggerRepairOnIdle(TriggerRepairOnIdleRequest) returns
+            (CreatedTasksResponse);
+
+    // TriggerRepairOnRepairFailed creates administrative tasks to repair the
+    // selected Swarming bots if they are in the repair failed state, and the
+    // last repair attempt is deemed to have been too long ago. Returned tasks
+    // may be a combination of newly created tasks and already existing tasks
+    // that satisfy the request.
+    //
+    // TriggerRepairOnRepairFailed stops at first error encountered. In case of
+    // an error, some tasks may have already been created. It is safe to retry a
+    // partially succeeded rpc call.
+    rpc TriggerRepairOnRepairFailed(TriggerRepairOnRepairFailedRequest) returns
+            (CreatedTasksResponse);
+
+
+    // EnsureBackgroundTasks ensures that the requested number of (usually high
+    // priority) background tasks are enqueued against the requested DUTs.
+    // Returned tasks may be a combination of newly created tasks and already
+    // existing tasks that satisfy the request.
+    //
+    // EnsureBackgroundTasks stops at first error encountered. In case of an
+    // error, some tasks may have already been created. It is safe to retry a
+    // partially succeeded rpc call.
+    rpc EnsureBackgroundTasks(EnsureBackgroundTasksRequest) returns
+            (CreatedTasksResponse);
+
+    rpc SummarizeTasks(SummarizeTasksRequest) returns (CreatedTasksResponse);
+}
+
+// CreatedTasksResponse is returned by various Tasker rpcs to report the tasks
+// created to satisfy the rpc.
+message CreatedTasksResponse {
+    repeated CreatedTasks = 1;
+}
+
+// CreatedTasks contains information about a tasks created to satisfy a Tasker
+// rpc call.
+message CreatedTasks {
+    // dut_id references the bot for which tasks was created.
+    required string dut_id = 1;
+
+    // type specifies what type of tasks were triggered.
+    required TaskType type = 2;
+
+    // task_urls lists the URLs to Swarming tasks created for the referenced
+    // bot.
+    repeated string task_urls = 3;
+}
+
+enum TaskType {
+    TASK_TYPE_INVALID = 0;
+    TASK_TYPE_RESET = 1;
+    TASK_TYPE_CLEANUP = 2;
+    TASK_TYPE_REPAIR = 3;
+}
+
+// TriggerRepairOnIdleRequest is used to control the behaviour of
+// TriggerRepairOnIdle rpc.
+message TriggerRepairOnIdleRequest {
+    // selectors whitelists the bots to trigger repair taks on.
+    // Bots selected via repeated selectors are unioned together.
+    //
+    // If no selectors are provided, all bots are selected.
+    repeated BotSelector selectors = 1;
+
+    // idle_timeout_minutes specifies the time (in minutes) for which a selected
+    // bot must have been idle for a repair task to be created against it.
+    required int32 idle_timeout_minutes = 2;
+}
+
+// TriggerRepairOnRepairFailedRquest is used to control the behaviour of
+// TriggerRepairOnRepairFailed rpc.
+message TriggerRepairOnRepairFailedRequest {
+    // selectors whitelists the bots to trigger repair taks on.
+    // Bots selected via repeated selectors are unioned together.
+    //
+    // If no selectors are provided, all bots are selected.
+    repeated BotSelector selectors = 1;
+
+    // last_repair_timeout_minutes specifies the time (in minutes) that must
+    // have elapsed since the last attempt to repair the failed bot for a repair
+    // task to be created against it.
+    required int32 last_repair_timeout_minutes = 2;
+}
+
+message EnsureBackgroundTasksRequest {
+    required TaskType type = 1;
+    repeated BotSelector selectors = 2;
+    // TODO(pprabhu) validate against Swarming priorities.
+    required int32 priority = 3;
+    required int32 task_count = 4;
+}
+
+message SummarizeTasksRequest {
+    repeated BotSelector selectors = 1;
+    repeated TaskType types = 2;
+}
