@@ -542,6 +542,126 @@
     },
     {
       "key": {
+        "uuid": "4a989f04_cfc0272e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "missing copyright header.",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0ae346_1db2b26a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "consider putting almost stdlib into its own block above imports of go.chromium.org/",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53a5994_180b2bed",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "feel free to ignore: a few of us in foundation team prefer to put public tests methods first and helpers second for easier reading. It\u0027s not required nor encoded anywhere i know of. So feel free to ignore.",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a93207_d751312f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "strictly speaking, documenting test fuunction isn\u0027t required, in fact this is the first time i see in our codebase :P",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be39f075_6ed3fd2b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "if you use Web UI for goconvey, then imho it\u0027d look prettier if you copy-paste \"RefreshAndSummarizeBots\" here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4d9168_2e636530",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T07:36:13Z",
+      "side": 1,
+      "message": "just imo, extra convey blocks don\u0027t buy anything, consider:\n\nConvey(\"refresh w/o filter should refresh nothing\", func(){\n  refreshed, err :\u003d server.RefreshBots(c, \u0026fleet.RefreshBotsRequest{})\n  So(err, ShouldBeNil)\n  So(refreshed.DutIds, ShouldBeEmpty)\n})",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1782dc1e_7f10d234",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 18
