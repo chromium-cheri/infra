@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2f08f2b_ad84e043",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "FYI: I see you adopted godoc style here. For .proto files it\u0027s not required and it may result in more verbose doc than should be.",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eaccbac_a5f60efb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/app.infra_testing",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "i\u0027ve hit dry run, and turns out 0.0 is higher than you what you have \u003d no tests (see https://logs.chromium.org/v/?s\u003dinfra%2Fbuildbucket%2Fcr-buildbucket.appspot.com%2F8944867503712261792%2F%2B%2Fsteps%2Fgo_tests%2F0%2Fstdout) :)",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1947333_5d86ed6d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b79bf3_ca5276c9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "inline, not used anywhere else.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3259f347_10ae495b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "consider moving to new file and/or even package.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d1011f_f2709d4d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "with what semantics? i.e. is this merely a cached version of info that swarming provides?",
+      "range": {
+        "startLine": 115,
+        "startChar": 53,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358f1900_fb0371be",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "why not serialized proto?",
+      "range": {
+        "startLine": 115,
+        "startChar": 75,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51bb4f10_aa480481",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "is this because you\u0027ve renamed smth and want to be able to reference old items?\ncan you just delete old items?",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c087f6fa_e6b1c1d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-02T02:41:00Z",
+      "side": 1,
+      "message": "Is this a well known thing for ChromeOS? personally, i\u0027d benefit from a high level explanation :)",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
