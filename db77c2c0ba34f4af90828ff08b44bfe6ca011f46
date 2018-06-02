@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f79e4fb0_3e447bb0",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "nit: sort",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3d489c1_160c5061",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 3
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "e3be91dd_3f9dbc39",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "this also handles any ValueError and KeyError in _IngestProto which might be transient or there may be a bug in the IngestProto. if that happens, findit will start dropping pubsub messages, index will be incomplete and it won\u0027t be trivial to restore it. Most probably it will remain incomplete for a chunk of history.\n\nconsider moving ingest proto outside fo the try..catch block",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75ddf97a_b20a2b48",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 3
@@ -65,6 +111,80 @@
         "endLine": 95,
         "endChar": 17
       },
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd840528_4dfc6877",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "this is currently not provided by buildbucket, unfortunately. it is \u0027\u0027\n\nin practice, it is refs/heads/master",
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1396428_37ed6c2b",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "this may end with .git",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4866d9_95c44284",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "this seems unnecessary because we don\u0027t do lookups. why not\n\n for target_name, isolated_hash in swarm_hashes.items():\n\nwithout L128",
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5612b44_c52a995b",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T05:04:13Z",
+      "side": 1,
+      "message": "why is this needed?",
       "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
