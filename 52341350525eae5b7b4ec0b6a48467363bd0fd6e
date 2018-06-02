@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11bb2f4e_b4559295",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T02:06:06Z",
+      "side": 1,
+      "message": "no, scalar proto fields aren\u0027t nones.\n\n  \u003e\u003e\u003e import rpc_pb2\n  \u003e\u003e\u003e rpc_pb2.BuildPredicate().created_by\n  u\u0027\u0027\n\nservice.search treats Nones and \u0027\u0027 differently. None means do not filter. \u0027\u0027 will cause an parse error (invalid identity). This behavior exists because v1 api distinguishes \u0027\u0027 and none",
+      "parentUuid": "5d0bab82_66666d1f",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca94542_1c41a061",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cc466e8c_def72034",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T02:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca94542_1c41a061",
+      "range": {
+        "startLine": 186,
+        "startChar": 35,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42ceeff8_943862d5",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00b2b6f_a9be3746",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-02T02:06:06Z",
+      "side": 1,
+      "message": "submask will return None, L112 won\u0027t crash. Later all builds will be stripped from response. The clients will be taught to specify a correct mask",
+      "parentUuid": "42ceeff8_943862d5",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 190,
+        "endChar": 43
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
