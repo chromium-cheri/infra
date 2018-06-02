@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d0bab82_66666d1f",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-02T00:25:34Z",
+      "side": 1,
+      "message": "this is always noop",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca94542_1c41a061",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-02T00:25:34Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 186,
+        "startChar": 35,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ceeff8_943862d5",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-02T00:25:34Z",
+      "side": 1,
+      "message": "what happens if mask doesn\u0027t include \u0027builds\u0027 at all? :)",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 190,
+        "endChar": 43
+      },
+      "revId": "52341350525eae5b7b4ec0b6a48467363bd0fd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
