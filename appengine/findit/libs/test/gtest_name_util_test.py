@@ -17,16 +17,25 @@ class GtestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('abc_test.test1',
                      gtest_name_util.RemoveAllPrefixesFromTestName(test))
 
+<<<<<<< HEAD
   def testRemoveValueParametersFromTestName(self):
+=======
+  def testNormalizeTestNameValueParameter(self):
+>>>>>>> Address comments.
     test_name = 'A/ColorSpaceTest.testNullTransform/1'
     self.assertEqual('ColorSpaceTest.testNullTransform',
                      gtest_name_util.RemoveParametersFromTestName(test_name))
 
+<<<<<<< HEAD
   def testRemoveTypeParametersFromTestName(self):
+=======
+  def testNormalizeTestNameTypeParameter(self):
+>>>>>>> Address comments.
     test_name = '1/GLES2DecoderPassthroughFixedCommandTest/4.InvalidCommand'
     self.assertEqual('GLES2DecoderPassthroughFixedCommandTest.InvalidCommand',
                      gtest_name_util.RemoveParametersFromTestName(test_name))
 
+<<<<<<< HEAD
   def testRemoveParametersFromTestNameNonOp(self):
     gtest_name = 'AMPPageLoadMetricsObserverTest.NonAMPPage'
     self.assertEqual(gtest_name,
@@ -36,3 +45,13 @@ class GtestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         webkit_layout_test_name,
         gtest_name_util.RemoveParametersFromTestName(webkit_layout_test_name))
+=======
+  def testNormalizeTestNameNonOp(self):
+    gtest_name = 'AMPPageLoadMetricsObserverTest.NonAMPPage'
+    self.assertEqual(gtest_name,
+                     gtest_name_util.RemoveParametersFromTestName(gtest_name))
+    webkit_layout_test_name = 'webaudio/internals/scriptprocessornode-detached-no-crash.html  '
+    self.assertEqual(
+        webkit_layout_test_name,
+        gtest_name_util.RemoveParametersFromTestName(webkit_layout_test_name))
+>>>>>>> Address comments.
