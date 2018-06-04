@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e13b71bc_f351f518",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T23:07:57Z",
+      "side": 1,
+      "message": "Mind a rebase for this as it is handled in the separate CL?",
+      "parentUuid": "06dcd655_5a58ed67",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 48
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93944a64_ceea6ef1",
         "filename": "appengine/findit/libs/gtest_name_util.py",
         "patchSetId": 3
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "2bca2f77_01ff306d",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T23:07:57Z",
+      "side": 1,
+      "message": "Maybe leave a TODO?",
+      "parentUuid": "774cbea5_008536aa",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "196af6f9_a881ace6",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 3
@@ -378,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "c5b7c044_9b4511a7",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T23:07:57Z",
+      "side": 1,
+      "message": "Ack.\n\ntest_type is basically the first word in the step name with a suffix of \"(with patch)\" if tested with patch. So you may just use step_name.split(\u0027 \u0027)[0]. But this is fine too.",
+      "parentUuid": "830ef76c_35606f01",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75e03e1f_e70b34c3",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -413,6 +485,30 @@
       "side": 1,
       "message": "Yes, checked with nodir@, they are the same.\n\nSELECT\n buildbot_info.master_name,\n buildbot_info.builder_name\nFROM\n `test-results-hrd.events.test_results`\nWHERE\n _PARTITIONTIME \u003e\u003d TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)\n AND build_id \u003d \u00278944623743136304208\u0027\nGROUP BY\n buildbot_info.master_name,\n buildbot_info.builder_name\n\nAnd here are the results:\nRow\tmaster_name\tbuilder_name\t \n1\ttryserver.chromium.mac\tios-simulator-iPhone 6s-11.2\t \n2\ttryserver.chromium.mac\tios-simulator-iPad Air 2-10.3\t \n3\ttryserver.chromium.mac\tios-simulator-iPhone 6s Plus-11.2\t \n4\ttryserver.chromium.mac\tios-simulator-iPad Air 2-11.2\n\nIt doesn\u0027t make sense that a single build is associated with multiple builder_name, and I chatted with Sean, he said that test-results table blindly believes whatever is uploaded to the table from the steps, so it\u0027s likely that there are some bugs in the recipes.\n\nSo, there is no doubt that we should ALWAYS use luci\u0027s buildername.",
       "parentUuid": "75e03e1f_e70b34c3",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82f7aa8c_8f46d7be",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T23:07:57Z",
+      "side": 1,
+      "message": "Nice! You may file a bug to test-results?",
+      "parentUuid": "65c4991b_14cc4ec0",
       "range": {
         "startLine": 21,
         "startChar": 2,
