@@ -156,7 +156,7 @@ func createRobotComment(c context.Context, runID int64, comment tricium.Data_Com
 	}
 	if comment.StartLine > 0 {
 		roco.Line = int(comment.StartLine)
-		if comment.EndLine > 0 {
+		if comment.EndLine > 0 { // TODO(diegomtzg): Changes go here.. also look at logging.Warning stuff
 			roco.Range = &commentRange{
 				StartLine:      int(comment.StartLine),
 				EndLine:        int(comment.EndLine),
