@@ -188,6 +188,24 @@
       "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3de1a5_64ca9fdd",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T02:34:09Z",
+      "side": 1,
+      "message": "Both Findit and ChromiumTryFlakes depend on master name. So we have to keep master name until we fully migrate to luci_project/bucket/builder which might have to be done after buildbot are deprecated in both CQ and Waterfall.",
+      "parentUuid": "a5612b44_c52a995b",
+      "revId": "db77c2c0ba34f4af90828ff08b44bfe6ca011f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
