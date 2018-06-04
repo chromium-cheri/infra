@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9e0a306f_6cb1ba73",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T16:21:17Z",
+      "side": 1,
+      "message": "Add the link in the comment to for record.",
+      "parentUuid": "5066d334_19b40b90",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34ac641_8fc5e35b",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b38ac645_a0618e1c",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-04T16:21:17Z",
+      "side": 1,
+      "message": "Let\u0027s link the bug as a TODO in the code here.",
+      "parentUuid": "b6c7d8ad_2b615a2d",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "4cbb89e53951f1e82a3965877b492c4b8ac3136a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
