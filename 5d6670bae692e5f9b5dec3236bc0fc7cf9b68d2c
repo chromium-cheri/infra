@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "765b7e47_71afceac",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-04T12:35:55Z",
+      "side": 1,
+      "message": "I can\u0027t find \u0027converters\u0027 or \u0027ConvertIssue\u0027 anywhere in the codebase. Is this a new file?",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "5d6670bae692e5f9b5dec3236bc0fc7cf9b68d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac416052_2f7998db",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-04T12:35:55Z",
+      "side": 1,
+      "message": "Will any other part of mc or mr be needed in the future? If not, can we just pass in the mc.auth or mr.auth directly?\n\nI think it\u0027s a little weird and potentially confusing that we\u0027re passing in a MonorailContext some times and a MonorailRequest other times. If we\u0027re allowing anything with the auth info, we could just pass the auth info.",
+      "range": {
+        "startLine": 220,
+        "startChar": 29,
+        "endLine": 220,
+        "endChar": 31
+      },
+      "revId": "5d6670bae692e5f9b5dec3236bc0fc7cf9b68d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
