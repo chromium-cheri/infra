@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "740b87c8_72c4c934",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T23:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e13b71bc_f351f518",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 48
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93944a64_ceea6ef1",
         "filename": "appengine/findit/libs/gtest_name_util.py",
         "patchSetId": 3
@@ -379,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "4f539f38_db60b48e",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T23:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bca2f77_01ff306d",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "196af6f9_a881ace6",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 3
@@ -438,6 +486,30 @@
       "side": 1,
       "message": "Ack.\n\ntest_type is basically the first word in the step name with a suffix of \"(with patch)\" if tested with patch. So you may just use step_name.split(\u0027 \u0027)[0]. But this is fine too.",
       "parentUuid": "830ef76c_35606f01",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b97f41bd_21f46d26",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T23:28:31Z",
+      "side": 1,
+      "message": "I think not relying on test_type is better given that it can be easily derived. I\u0027ll make a follow-up CL to change this.",
+      "parentUuid": "c5b7c044_9b4511a7",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -533,6 +605,30 @@
       "side": 1,
       "message": "I meant to be a bug in recipes.",
       "parentUuid": "82f7aa8c_8f46d7be",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44434f5c_d223ae7d",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T23:28:31Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "eadd669b_4076099a",
       "range": {
         "startLine": 21,
         "startChar": 2,
