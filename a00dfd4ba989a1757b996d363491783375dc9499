@@ -46,6 +46,30 @@
       "revId": "a00dfd4ba989a1757b996d363491783375dc9499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e03aa83_61d12dba",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-04T21:23:56Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "f6494bdb_327f80e0",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "a00dfd4ba989a1757b996d363491783375dc9499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
