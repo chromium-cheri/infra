@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acbb5315_7729258f",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T14:36:21Z",
+      "side": 1,
+      "message": "What benefit does 4px padding + 2px margin have over 2px padding and 4px margin, or all margin or all padding?",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f3e558_7bc06b57",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T14:36:21Z",
+      "side": 1,
+      "message": "Can these be put on newlines like on line 62?",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b5d8a5_4865253a",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T14:36:21Z",
+      "side": 1,
+      "message": "It looks like this line is \u003e80 chars",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0957968_d31e8070",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T14:36:21Z",
+      "side": 1,
+      "message": "Is this the right place for this doc?",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d645552f_c520a5b2",
+        "filename": "crdx/chopsui/test/chops-chip_test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T14:36:21Z",
+      "side": 1,
+      "message": "Should this be assert.isOk?",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
