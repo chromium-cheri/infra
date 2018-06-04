@@ -22,6 +22,30 @@
       "revId": "b2660da234efee715d7bb6e151da4032599c0107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c494c5f5_7d921868",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-04T18:37:05Z",
+      "side": 1,
+      "message": "build repo isn\u0027t involved at all. This is essentially CI equivalent of simulation in presubmit of the appropriate repo (recipe_engine in this case).",
+      "parentUuid": "c007ecc2_be26806f",
+      "range": {
+        "startLine": 336,
+        "startChar": 37,
+        "endLine": 336,
+        "endChar": 50
+      },
+      "revId": "b2660da234efee715d7bb6e151da4032599c0107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
