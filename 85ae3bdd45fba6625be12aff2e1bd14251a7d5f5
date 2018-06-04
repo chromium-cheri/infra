@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "161ecc82_9e01a117",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-04T21:53:21Z",
+      "side": 1,
+      "message": "It feels weird to have self.mc be one thing in the rest of this file and a MonorailRequest here. Could self.mc remain self.mr in these two methods and explicitly require self.mr to be set to make it clearer?",
+      "revId": "85ae3bdd45fba6625be12aff2e1bd14251a7d5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
