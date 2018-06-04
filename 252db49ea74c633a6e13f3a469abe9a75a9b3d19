@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b8b2188_c639ee0c",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-04T22:52:11Z",
+      "side": 1,
+      "message": "Fix typo, as long as we\u0027re in the neighborhood?",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "252db49ea74c633a6e13f3a469abe9a75a9b3d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c5f9ce_0b4c8160",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-04T22:52:11Z",
+      "side": 1,
+      "message": "Could you add some commentary to this file in general, and maybe in particular this line?\n\nI\u0027ve spent 20 minutes or so, staring at this, and I haven\u0027t been able to understand what\u0027s going on here.\n\nSorry :-)\nand thanks!",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "252db49ea74c633a6e13f3a469abe9a75a9b3d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
