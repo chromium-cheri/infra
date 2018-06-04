@@ -47,7 +47,7 @@ message Data {
 
     string repository = 2;
     string ref = 3;
-    repeated string paths = 4;
+    repeated File files = 4;
   }
 
 
@@ -62,7 +62,15 @@ message Data {
     int64 platforms = 1;
 
     // Paths to files from the root of the isolated input.
-    repeated string paths = 2;
+    // Deprecated (crbug/836548)
+    // repeated string paths = 2;
+    repeated File files = 3;
+  }
+  
+  message File {
+    // Paths to files from the root of the isolated input.
+    string path = 1;
+    bool is_binary = 2;
   }
 
 
