@@ -22,6 +22,30 @@
       "revId": "a00dfd4ba989a1757b996d363491783375dc9499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6494bdb_327f80e0",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-04T20:44:08Z",
+      "side": 1,
+      "message": "This can also reasonably be changed in this CL, since this message type is not used yet anywhere.\n\nSo, this could just be a string field, and the value would be a JSON mapping?",
+      "parentUuid": "6bc3f095_51c82ea2",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "a00dfd4ba989a1757b996d363491783375dc9499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
