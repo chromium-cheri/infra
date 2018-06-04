@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dbd2c660_9f36504f",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-04T20:13:03Z",
+      "side": 1,
+      "message": "Margins go outside of the box while padding goes inside. So the margin is used to make the chips have space between themm so they don\u0027t appear \"squashed\" next to each other while the padding allows the content side of the chip to avoid touching the edge of the chip. \n\nA bit hard to see because of the light grey background but here\u0027s a diagram for reference:\nhttps://screenshot.googleplex.com/OhCMu87rha6.png",
+      "parentUuid": "acbb5315_7729258f",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32f3e558_7bc06b57",
         "filename": "crdx/chopsui/chops-chip.html",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a24e6d4_e32ebf33",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-04T20:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f3e558_7bc06b57",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a24c790e_439000f6",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-04T20:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b5d8a5_4865253a",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0957968_d31e8070",
         "filename": "crdx/chopsui/chops-chip.html",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "58c71c90_98fa10f2",
+        "filename": "crdx/chopsui/chops-chip.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-04T20:13:03Z",
+      "side": 1,
+      "message": "It definitely feels weird to me, but official Polymer elements seem to put them here: https://github.com/PolymerElements/paper-button/blob/master/paper-button.html#L195",
+      "parentUuid": "a0957968_d31e8070",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d645552f_c520a5b2",
         "filename": "crdx/chopsui/test/chops-chip_test.html",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2c7cf8_779be7ef",
+        "filename": "crdx/chopsui/test/chops-chip_test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-04T20:13:03Z",
+      "side": 1,
+      "message": "Yup! Also, this made me realize that I forgot to add the tests to the test index. Thanks for doing a detailed review and catching this!",
+      "parentUuid": "d645552f_c520a5b2",
+      "revId": "b39507b1d226fca4fd67b6b7d82c31c705b674a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
