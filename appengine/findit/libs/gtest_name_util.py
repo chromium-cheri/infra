@@ -25,7 +25,11 @@ def RemoveParametersFromTestName(test_name):
 
   After removing the parameters, the examples become
   'ColorSpaceTest.testNullTransform' and
+<<<<<<< HEAD
   'GLES2DecoderPassthroughFixedCommandTest.InvalidCommand' respectively.
+=======
+  'GLES2DecoderPassthroughFixedCommandTest/InvalidCommand' respectively.
+>>>>>>> Address comments.
 
   For more information of parameterized gtests, please refer to:
   https://github.com/google/googletest/blob/master/googletest/docs/
