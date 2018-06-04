@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c007ecc2_be26806f",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-06-04T13:45:17Z",
+      "side": 1,
+      "message": "Just that I understand these other two: When we set this property, we still check-out \u0027build\u0027 repo, but use the deps revision to e.g. recipe engine? I.e. we discover errors to recipe engine\u0027s recipe simulation first after they have rolled into build. If that\u0027s right, I wonder if that makes sense. E.g. if the recipe-engine simulation is broken by a NOPRESUBMIT commit in recipe-engine repo, then this commit wouldn\u0027t be able to roll into depot_tools, due to the presubmit check. Unless the recipe-engine tests don\u0027t run there (then it makes more sense).\n\nEither way. If the \u0027build\u0027 revision is the main trigger for the three simulation builders, should they not be on the same console?",
+      "range": {
+        "startLine": 336,
+        "startChar": 37,
+        "endLine": 336,
+        "endChar": 50
+      },
+      "revId": "b2660da234efee715d7bb6e151da4032599c0107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
