@@ -6,25 +6,26 @@
 """Utilities for formatting and writing DEPS files."""
 
 
-class VarImpl(object):
-  """Implement the Var function used within the DEPS file."""
-
-  def __init__(self, local_scope):
-    self._local_scope = local_scope
-
-  def Lookup(self, var_name):
-    """Implements the Var syntax."""
-    if var_name in self._local_scope.get('vars', {}):
-      return self._local_scope['vars'][var_name]
-    raise Exception('Var is not defined: %s' % var_name)
+def ExpandVars(local_scope, vars_dict):
+  def _visit(node):
+    if isinstance(node, dict):
+      return {
+          _visit(k): _visit(v)
+          for k, v in node.iteritems()
+      }
+    if isinstance(node, list) or isinstance(node, tuple):
+      return [_visit(e) for e in node]
+    if isinstance(node, basestring):
+      return node.format(**vars_dict)
+    return node
+  return _visit(local_scope)
 
 
 def GetDepsContent(deps_content):
   """Return all the sections of a DEPSf file content."""
   local_scope = {}
-  var = VarImpl(local_scope)
   global_scope = {
-      'Var': var.Lookup,
+      'Var': lambda x: '{%s}' % x,
       'deps': {},
       'deps_os': {},
       'include_rules': [],
@@ -35,7 +36,7 @@ def GetDepsContent(deps_content):
       'use_relative_paths': False,
   }
   exec(deps_content, global_scope, local_scope)
-  return {
+  local_scope = {
     'deps': local_scope.get('deps', {}),
     'deps_os': local_scope.get('deps_os', {}),
     'include_rules': local_scope.get('include_rules', []),
@@ -44,4 +45,5 @@ def GetDepsContent(deps_content):
     'vars': local_scope.get('vars', {}),
     'recursedeps': local_scope.get('recursedeps', []),
     'use_relative_paths': local_scope.get('use_relative_paths', False),
-    }
+  }
+  return ExpandVars(local_scope, local_scope['vars'])
