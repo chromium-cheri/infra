@@ -22,6 +22,30 @@
       "revId": "00edd5244c522f66669ecdaf816336c614a715fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a31a54d_ab2130f0",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94b6301_5edfd65a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "00edd5244c522f66669ecdaf816336c614a715fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
