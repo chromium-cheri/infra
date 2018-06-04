@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06dcd655_5a58ed67",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc74e77f_531722b2",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 48
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93944a64_ceea6ef1",
         "filename": "appengine/findit/libs/gtest_name_util.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaaf06f_676bbdf4",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93944a64_ceea6ef1",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5fe6f359_ff0a5716",
+        "filename": "appengine/findit/libs/gtest_name_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1092589_0ba15146",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be2f7943_4e45224e",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0569f22b_d880e895",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2f7943_4e45224e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "470d3041_31713d55",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0165302a_c9fb5228",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "597b61d9_7b014a6e",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1c4094_fe897f8a",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Nice catch! And wrote a test for it.",
+      "parentUuid": "597b61d9_7b014a6e",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 52
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "774cbea5_008536aa",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "ACK. Will go with this for now, and will re-evaluate this choice once I have more practice and information.",
+      "parentUuid": "9419c034_110551f8",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "196af6f9_a881ace6",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830ef76c_35606f01",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "I didn\u0027t use ComputedProperty because normalized_step_name is computed from test_type, that would require storing test_type as a property, but we don\u0027t really this property for any other purpose.\n\nI refactored the last two lines to make it easier to read.",
+      "parentUuid": "196af6f9_a881ace6",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "65c4991b_14cc4ec0",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Yes, checked with nodir@, they are the same.\n\nSELECT\n buildbot_info.master_name,\n buildbot_info.builder_name\nFROM\n `test-results-hrd.events.test_results`\nWHERE\n _PARTITIONTIME \u003e\u003d TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 day)\n AND build_id \u003d \u00278944623743136304208\u0027\nGROUP BY\n buildbot_info.master_name,\n buildbot_info.builder_name\n\nAnd here are the results:\nRow\tmaster_name\tbuilder_name\t \n1\ttryserver.chromium.mac\tios-simulator-iPhone 6s-11.2\t \n2\ttryserver.chromium.mac\tios-simulator-iPad Air 2-10.3\t \n3\ttryserver.chromium.mac\tios-simulator-iPhone 6s Plus-11.2\t \n4\ttryserver.chromium.mac\tios-simulator-iPad Air 2-11.2\n\nIt doesn\u0027t make sense that a single build is associated with multiple builder_name, and I chatted with Sean, he said that test-results table blindly believes whatever is uploaded to the table from the steps, so it\u0027s likely that there are some bugs in the recipes.\n\nSo, there is no doubt that we should ALWAYS use luci\u0027s buildername.",
+      "parentUuid": "75e03e1f_e70b34c3",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "770aef29_f79bf2a6",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -229,6 +445,30 @@
       "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb0c28c_a8046dbe",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-04T21:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "770aef29_f79bf2a6",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "02fc246e7106735797502ec17fec1d1255b1ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
