@@ -16,6 +16,24 @@
       "revId": "85ae3bdd45fba6625be12aff2e1bd14251a7d5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68d3e16_b00de59c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-04T22:12:03Z",
+      "side": 1,
+      "message": "I think that you are right that things are more clear when expressed in code than just in comments.  I used a local variable mr to highlight the fact that we are basically downcasting.",
+      "parentUuid": "161ecc82_9e01a117",
+      "revId": "85ae3bdd45fba6625be12aff2e1bd14251a7d5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
