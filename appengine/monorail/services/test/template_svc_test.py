@@ -18,37 +18,37 @@ from tracker import tracker_bizobj
 from tracker import tracker_constants
 
 
-class TemplateTwoLevelCacheTest(unittest.TestCase):
+class TemplateSetTwoLevelCacheTest(unittest.TestCase):
 
   def setUp(self):
-    self.template_2lc = template_svc.TemplateTwoLevelCache(
+    self.template_set_2lc = template_svc.TemplateSetTwoLevelCache(
         cache_manager=fake.CacheManager(),
         template_service=Mock(spec=template_svc.TemplateService))
-    self.template_2lc.template_service.template_tbl = Mock()
-    self.template_2lc.template_service.template2label_tbl = Mock()
-    self.template_2lc.template_service.template2component_tbl = Mock()
-    self.template_2lc.template_service.template2admin_tbl = Mock()
-    self.template_2lc.template_service.template2fieldvalue_tbl = Mock()
-    self.template_2lc.template_service.issuephasedef_tbl = Mock()
-    self.template_2lc.template_service.template2approvalvalue_tbl = Mock()
+    self.template_set_2lc.template_service.template_tbl = Mock()
+    self.template_set_2lc.template_service.template2label_tbl = Mock()
+    self.template_set_2lc.template_service.template2component_tbl = Mock()
+    self.template_set_2lc.template_service.template2admin_tbl = Mock()
+    self.template_set_2lc.template_service.template2fieldvalue_tbl = Mock()
+    self.template_set_2lc.template_service.issuephasedef_tbl = Mock()
+    self.template_set_2lc.template_service.template2approvalvalue_tbl = Mock()
 
   def testFetchItems_Empty(self):
-    self.template_2lc.template_service.template_tbl.Select\
+    self.template_set_2lc.template_service.template_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2label_tbl.Select\
+    self.template_set_2lc.template_service.template2label_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2component_tbl.Select\
+    self.template_set_2lc.template_service.template2component_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2admin_tbl.Select\
+    self.template_set_2lc.template_service.template2admin_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2fieldvalue_tbl.Select\
+    self.template_set_2lc.template_service.template2fieldvalue_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.issuephasedef_tbl.Select\
+    self.template_set_2lc.template_service.issuephasedef_tbl.Select\
         .return_value = []
-    self.template_2lc.template_service.template2approvalvalue_tbl.Select\
+    self.template_set_2lc.template_service.template2approvalvalue_tbl.Select\
         .return_value = []
 
-    actual = self.template_2lc.FetchItems(cnxn=None, keys=[1, 2])
+    actual = self.template_set_2lc.FetchItems(cnxn=None, keys=[1, 2])
     self.assertEqual({1: [], 2: []}, actual)
 
   def testFetchItems_Normal(self):
@@ -69,20 +69,20 @@ class TemplateTwoLevelCacheTest(unittest.TestCase):
       elif project_id == 2:
         return [template_7_row]
 
-    self.template_2lc.template_service.template_tbl.Select\
+    self.template_set_2lc.template_service.template_tbl.Select\
         .side_effect = mockTemplateSelect
-    self.template_2lc.template_service.template2label_tbl.Select\
+    self.template_set_2lc.template_service.template2label_tbl.Select\
         .return_value = [(9, 'label-1'), (7, 'label-2')]
-    self.template_2lc.template_service.template2component_tbl.Select\
+    self.template_set_2lc.template_service.template2component_tbl.Select\
         .return_value = [(9, 13), (7, 14)]
-    self.template_2lc.template_service.template2admin_tbl.Select\
+    self.template_set_2lc.template_service.template2admin_tbl.Select\
         .return_value = [(9, 111L), (7, 222L)]
 
     fv1_row = (15, None, 'fv-1', None, None, None, False)
     fv2_row = (16, None, 'fv-2', None, None, None, False)
     fv1 = tracker_bizobj.MakeFieldValue(*fv1_row)
     fv2 = tracker_bizobj.MakeFieldValue(*fv2_row)
-    self.template_2lc.template_service.template2fieldvalue_tbl.Select\
+    self.template_set_2lc.template_service.template2fieldvalue_tbl.Select\
         .return_value = [((9,) + fv1_row[:-1]), ((7,) + fv2_row[:-1])]
 
     av1_row = (17, 9, 19, 'na')
@@ -97,12 +97,12 @@ class TemplateTwoLevelCacheTest(unittest.TestCase):
     phase1 = tracker_pb2.Phase(phase_id=19, name='phase-1', rank=1)
     phase2 = tracker_pb2.Phase(phase_id=20, name='phase-2', rank=2)
 
-    self.template_2lc.template_service.template2approvalvalue_tbl.Select\
+    self.template_set_2lc.template_service.template2approvalvalue_tbl.Select\
         .return_value = [av1_row, av2_row]
-    self.template_2lc.template_service.issuephasedef_tbl.Select\
+    self.template_set_2lc.template_service.issuephasedef_tbl.Select\
         .return_value = [phase1_row, phase2_row]
 
-    actual = self.template_2lc.FetchItems(cnxn=None, keys=[1, 2])
+    actual = self.template_set_2lc.FetchItems(cnxn=None, keys=[1, 2])
     self.assertEqual(2, len(actual.keys()))
     self.assertEqual(2, len(actual[1]))
     self.assertEqual(1, len(actual[2]))
@@ -141,7 +141,8 @@ class TemplateServiceTest(unittest.TestCase):
   def setUp(self):
     self.cnxn = Mock()
     self.template_service = template_svc.TemplateService(fake.CacheManager())
-    self.template_service.template_2lc = Mock()
+    self.template_service.template_set_2lc = Mock()
+    self.template_service.template_def_2lc = Mock()
 
   def testCreateDefaultProjectTemplates_Normal(self):
     self.template_service.CreateIssueTemplateDef = Mock()
@@ -159,12 +160,12 @@ class TemplateServiceTest(unittest.TestCase):
   def testGetProjectTemplates_Normal(self):
     templates = [tracker_pb2.TemplateDef(template_id=1)]
     result_dict = {789: templates}
-    self.template_service.template_2lc.GetAll.return_value = (
+    self.template_service.template_set_2lc.GetAll.return_value = (
         result_dict, None)
 
     self.assertEqual(templates,
         self.template_service.GetProjectTemplates(self.cnxn, 789))
-    self.template_service.template_2lc.GetAll.assert_called_once_with(
+    self.template_service.template_set_2lc.GetAll.assert_called_once_with(
         self.cnxn, [789])
 
   def testExpungeProjectTemplates(self):
@@ -199,7 +200,7 @@ class CreateIssueTemplateDefTest(TemplateServiceTest):
     self.template_service.template2fieldvalue_tbl.InsertRows = Mock()
     self.template_service.issuephasedef_tbl.InsertRow = Mock(return_value=81)
     self.template_service.template2approvalvalue_tbl.InsertRows = Mock()
-    self.template_service.template_2lc._StrToKey = Mock(return_value=789)
+    self.template_service.template_set_2lc._StrToKey = Mock(return_value=789)
 
   def testCreateIssueTemplateDef(self):
     fv = tracker_bizobj.MakeFieldValue(
@@ -248,8 +249,10 @@ class CreateIssueTemplateDefTest(TemplateServiceTest):
             template_svc.TEMPLATE2APPROVALVALUE_COLS,
             [(23, 1, 81, 'needs_review'), (24, 1, 81, 'not_set')], commit=False)
     self.cnxn.Commit.assert_called_once_with()
-    self.template_service.template_2lc.InvalidateKeys\
+    self.template_service.template_set_2lc.InvalidateKeys\
         .assert_called_once_with(self.cnxn, [789])
+    self.template_service.template_def_2lc.InvalidateKeys\
+        .assert_called_once_with(self.cnxn, [1])
 
 
 class UpdateIssueTemplateDefTest(TemplateServiceTest):
@@ -265,7 +268,7 @@ class UpdateIssueTemplateDefTest(TemplateServiceTest):
     self.template_service.template2approvalvalue_tbl.Delete = Mock()
     self.template_service.issuephasedef_tbl.InsertRow = Mock(return_value=1)
     self.template_service.template2approvalvalue_tbl.InsertRows = Mock()
-    self.template_service.template_2lc._StrToKey = Mock(return_value=789)
+    self.template_service.template_set_2lc._StrToKey = Mock(return_value=789)
 
   def testUpdateIssueTemplateDef(self):
     av_20 = tracker_pb2.ApprovalValue(approval_id=20, phase_id=11)
@@ -302,8 +305,10 @@ class UpdateIssueTemplateDefTest(TemplateServiceTest):
             template_svc.TEMPLATE2APPROVALVALUE_COLS,
             [(20, 1, 1, 'not_set'), (21, 1, 1, 'not_set')], commit=False)
     self.cnxn.Commit.assert_called_once_with()
-    self.template_service.template_2lc.InvalidateKeys\
+    self.template_service.template_set_2lc.InvalidateKeys\
         .assert_called_once_with(self.cnxn, [789])
+    self.template_service.template_def_2lc.InvalidateKeys\
+        .assert_called_once_with(self.cnxn, [1])
 
 
 class DeleteTemplateTest(TemplateServiceTest):
@@ -315,7 +320,7 @@ class DeleteTemplateTest(TemplateServiceTest):
     self.template_service.template2fieldvalue_tbl.Delete = Mock()
     self.template_service.template2approvalvalue_tbl.Delete = Mock()
     self.template_service.template_tbl.Delete = Mock()
-    self.template_service.template_2lc._StrToKey = Mock(return_value=789)
+    self.template_service.template_set_2lc._StrToKey = Mock(return_value=789)
 
     self.template_service.DeleteIssueTemplateDef(self.cnxn, 789, 1)
 
@@ -332,8 +337,10 @@ class DeleteTemplateTest(TemplateServiceTest):
     self.template_service.template_tbl.Delete\
         .assert_called_once_with(self.cnxn, id=1, commit=False)
     self.cnxn.Commit.assert_called_once_with()
-    self.template_service.template_2lc.InvalidateKeys\
+    self.template_service.template_set_2lc.InvalidateKeys\
         .assert_called_once_with(self.cnxn, [789])
+    self.template_service.template_def_2lc.InvalidateKeys\
+        .assert_called_once_with(self.cnxn, [1])
 
 
 class UnpackTemplateTest(unittest.TestCase):

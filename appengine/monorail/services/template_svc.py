@@ -43,7 +43,7 @@ ISSUEPHASEDEF_TABLE_NAME = 'IssuePhaseDef'
 TEMPLATE2APPROVALVALUE_TABLE_NAME = 'Template2ApprovalValue'
 
 
-class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
+class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
   """Class to manage RAM and memcache for templates.
 
   Holds a dictionary of {project_id: templateset} key value pairs,
@@ -52,7 +52,7 @@ class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
   memcache_prefix = 'templateset:'
 
   def __init__(self, cache_manager, template_service):
-    super(TemplateTwoLevelCache, self).__init__(
+    super(TemplateSetTwoLevelCache, self).__init__(
         cache_manager, 'project', self.memcache_prefix, None)
     self.template_service = template_service
 
@@ -65,6 +65,8 @@ class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
     project_templates_dict = {}
     for key in keys:
       project_templates_dict.setdefault(key, [])
+
+    # TODO(CL): REMOVE ALL FETCHES HERE
 
     # Fetch template rows and relations.
     for project_id in keys:
@@ -149,6 +151,115 @@ class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
     return project_templates_dict
 
 
+class TemplateDefTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage RAM and memcache for individual TemplateDef.
+
+  TODO(CL): revise below
+  Holds a dictionary of {project_id: templateset} key value pairs,
+  where a templateset is a list of all templates in a project.
+  """
+  memcache_prefix = 'templatedef:'
+
+  def __init__(self, cache_manager, template_service):
+    super(TemplateDefTwoLevelCache, self).__init__(
+        cache_manager, 'project', self.memcache_prefix, None)
+    self.template_service = template_service
+
+  def _MakeCache(self, cache_manager, kind, max_size=None):
+    """Make the RAM cache and register it with the cache_manager."""
+    return caches.RamCache(cache_manager, kind, max_size=max_size)
+
+  def FetchItems(self, cnxn, keys):
+    """On RAM and memcache miss, hit the database.
+
+    Args:
+      cnxn: A MonorailConnection.
+      keys: A list of template IDs (ints).
+
+    Returns:
+      A dict of {template_id: TemplateDef}.
+    """
+    template_dict = {}
+
+    # Fetch template rows and relations.
+    template_rows = self.template_service.template_tbl.Select(
+        cnxn, cols=TEMPLATE_COLS, id=keys,
+        order_by=[('name', [])])
+
+    template2label_rows = self.template_service.\
+        template2label_tbl.Select(
+            cnxn, cols=TEMPLATE2LABEL_COLS, template_id=keys)
+    template2component_rows = self.template_service.\
+        template2component_tbl.Select(
+            cnxn, cols=TEMPLATE2COMPONENT_COLS, template_id=keys)
+    template2admin_rows = self.template_service.template2admin_tbl.Select(
+        cnxn, cols=TEMPLATE2ADMIN_COLS, template_id=keys)
+    template2fieldvalue_rows = self.template_service.\
+        template2fieldvalue_tbl.Select(
+            cnxn, cols=TEMPLATE2FIELDVALUE_COLS, template_id=keys)
+    template2approvalvalue_rows = self.template_service.\
+        template2approvalvalue_tbl.Select(
+            cnxn, cols=TEMPLATE2APPROVALVALUE_COLS, template_id=keys)
+    phase_ids = [av_row[2] for av_row in template2approvalvalue_rows]
+    phase_rows = self.template_service.issuephasedef_tbl.Select(
+        cnxn, cols=ISSUEPHASEDEF_COLS, id=list(set(phase_ids)))
+
+    # Build TemplateDef with all related data.
+    for template_row in template_rows:
+      template = UnpackTemplate(template_row)
+      template_dict[template.template_id] = template
+
+    for template2label_row in template2label_rows:
+      template_id, label = template2label_row
+      template = template_dict.get(template_id)
+      if template:
+        template.labels.append(label)
+
+    for template2component_row in template2component_rows:
+      template_id, component_id = template2component_row
+      template = template_dict.get(template_id)
+      if template:
+        template.component_ids.append(component_id)
+
+    for template2admin_row in template2admin_rows:
+      template_id, admin_id = template2admin_row
+      template = template_dict.get(template_id)
+      if template:
+        template.admin_ids.append(admin_id)
+
+    for fv_row in template2fieldvalue_rows:
+      (template_id, field_id, int_value, str_value, user_id,
+       date_value, url_value) = fv_row
+      fv = tracker_bizobj.MakeFieldValue(
+          field_id, int_value, str_value, user_id, date_value, url_value,
+          False)
+      template = template_dict.get(template_id)
+      if template:
+        template.field_values.append(fv)
+
+    phases_by_id = {}
+    for phase_row in phase_rows:
+      (phase_id, name, rank) = phase_row
+      phase = tracker_pb2.Phase(
+          phase_id=phase_id, name=name, rank=rank)
+      phases_by_id[phase_id] = phase
+
+    # Note: there is no templateapproval2approver_tbl.
+    for av_row in template2approvalvalue_rows:
+      (approval_id, template_id, phase_id, status) = av_row
+      approval_value = tracker_pb2.ApprovalValue(
+          approval_id=approval_id, phase_id=phase_id,
+          status=tracker_pb2.ApprovalStatus(status.upper()))
+      template = template_dict.get(template_id)
+      if template:
+        template.approval_values.append(approval_value)
+        phase = phases_by_id.get(phase_id)
+        if phase and phase not in template.phases:
+          template_dict.get(template_id).phases.append(phase)
+
+    return template_dict
+
+
 class TemplateService(object):
 
   def __init__(self, cache_manager):
@@ -164,7 +275,28 @@ class TemplateService(object):
     self.template2approvalvalue_tbl = sql.SQLTableManager(
         TEMPLATE2APPROVALVALUE_TABLE_NAME)
 
-    self.template_2lc = TemplateTwoLevelCache(cache_manager, self)
+    self.template_set_2lc = TemplateSetTwoLevelCache(cache_manager, self)
+    self.template_def_2lc = TemplateDefTwoLevelCache(cache_manager, self)
+
+  # TODO(CL): unit test
+  def FindTemplateByName(self, cnxn, template_name, project_id):
+    """Find the specified issue template with name, or return None.
+
+    Args:
+      cnxn: A MonorailConnection instance.
+      template_name (string): The name of the template to search for.
+      project_id (int): The ID of the project the template is in.
+
+    Returns:
+      A TemplateDef if found, else None.
+    """
+    key = (template_name, project_id)
+    result_dict, _ = self.template_def_2lc.GetAll(cnxn, [key])
+    # TODO(CL): Hook this up
+    if result_dict:
+      return result_dict[result_dict.keys[0]]
+
+    return None
 
   def CreateDefaultProjectTemplates(self, cnxn, project_id):
     """Create the default templates for a project.
@@ -193,7 +325,7 @@ class TemplateService(object):
     Returns:
       A list of TemplateDefs.
     """
-    result_dict, _ = self.template_2lc.GetAll(cnxn, [project_id])
+    result_dict, _ = self.template_set_2lc.GetAll(cnxn, [project_id])
     return result_dict[project_id]
 
   def TemplatesWithComponent(self, cnxn, component_id, config):
@@ -291,7 +423,8 @@ class TemplateService(object):
           commit=False)
 
     cnxn.Commit()
-    self.template_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_set_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_def_2lc.InvalidateKeys(cnxn, [template_id])
     return template_id
 
   def UpdateIssueTemplateDef(
@@ -394,7 +527,8 @@ class TemplateService(object):
            for av in approval_values], commit=False)
 
     cnxn.Commit()
-    self.template_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_set_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_def_2lc.InvalidateKeys(cnxn, [template_id])
 
   def DeleteIssueTemplateDef(self, cnxn, project_id, template_id):
     """Delete the specified issue template definition."""
@@ -415,7 +549,8 @@ class TemplateService(object):
     self.template_tbl.Delete(cnxn, id=template_id, commit=False)
 
     cnxn.Commit()
-    self.template_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_set_2lc.InvalidateKeys(cnxn, [project_id])
+    self.template_def_2lc.InvalidateKeys(cnxn, [template_id])
 
   def ExpungeProjectTemplates(self, cnxn, project_id):
     template_id_rows = self.template_tbl.Select(
