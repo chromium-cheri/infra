@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5568329_78bd6210",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-04T22:27:18Z",
+      "side": 1,
+      "message": "If this is going to include fields (eg. comments) in addition to the Issue, I think this should be named UpdateIssueResponse.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "b97b3106becc38f62509cc090556b24ce40fc787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
