@@ -325,7 +325,10 @@ func TestPollBasicBehavior(t *testing.T) {
 					ar := &tricium.AnalyzeRequest{}
 					err := proto.Unmarshal(task.Payload, ar)
 					So(err, ShouldBeNil)
-					So(ar.Paths, ShouldResemble, []string{"changed.txt"})
+					So(ar.Files, ShouldResemble, []*tricium.Data_File{
+						{Path: "changed.txt",
+							IsBinary: false},
+					})
 				}
 			})
 		})

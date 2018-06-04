@@ -34,11 +34,11 @@ func main() {
 
 	// Create RESULTS data.
 	output := &tricium.Data_Results{}
-	for _, p := range input.Paths {
+	for _, file := range input.Files {
 		output.Comments = append(output.Comments, &tricium.Data_Comment{
 			Category: category,
 			Message:  message,
-			Path:     p,
+			Path:     file.Path,
 		})
 	}
 
