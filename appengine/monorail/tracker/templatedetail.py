@@ -91,22 +91,24 @@ class TemplateDetail(servlet.Servlet):
       approval_subfields_present = True
 
     initial_phases = template.phases[:]
-    avs_by_phase_id = collections.defaultdict(list)
-    # TODO(jojwang):monorail:3756 look out for phaseless approvals.
-    for av in template.approval_values:
-      if av.phase_id:
-        avs_by_phase_id[av.phase_id].append(av)
 
     # TODO(jojwang): monorail:3576, replace this sort by adding order_by
     # when fetching phases at config_svc:488
     initial_phases.sort(key=lambda phase: phase.rank)
     required_approval_ids = []
     prechecked_approvals = []
-    for idx, phase in enumerate(initial_phases):
-      for av in avs_by_phase_id[phase.phase_id]:
-        prechecked_approvals.append('%d_phase_%d' % (av.approval_id, idx))
-        if av.status is tracker_pb2.ApprovalStatus.NEEDS_REVIEW:
+
+    phase_idx_by_id = {
+        phase.phase_id:idx for idx, phase in enumerate(initial_phases)}
+    for av in template.approval_values:
+      if av.phase_id:
+        prechecked_approvals.append(
+            '%d_phase_%d' % (av.approval_id, phase_idx_by_id.get(av.phase_id)))
+      else:
+        prechecked_approvals.append('%d' % av.approval_id)
+      if av.status is tracker_pb2.ApprovalStatus.NEEDS_REVIEW:
           required_approval_ids.append(av.approval_id)
+
     initial_phases.extend([tracker_pb2.Phase()] * (
         template_helpers.MAX_NUM_PHASES - len(template.phases)))
 
@@ -181,9 +183,11 @@ class TemplateDetail(servlet.Servlet):
           config, [], [], field_values, {})
 
       prechecked_approvals = []
-      for phs_idx, approval_ids in parsed.approvals_by_phase_idx.iteritems():
-        prechecked_approvals.extend(['%d_phase_%d' % (approval_id, phs_idx)
-                                     for approval_id in approval_ids])
+      for approval_id, phs_idx in parsed.approvals_to_phase_idx.iteritems():
+        if phs_idx is not None:
+          prechecked_approvals.append('%d_phase_%d' % (approval_id, phs_idx))
+        else:
+          prechecked_approvals.append('%d' % approval_id)
 
       self.PleaseCorrect(
           mr,

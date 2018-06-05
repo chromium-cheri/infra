@@ -120,9 +120,11 @@ class TemplateCreate(servlet.Servlet):
       field_views = tracker_views.MakeAllFieldValueViews(
           config, [], [], field_values, {})
       prechecked_approvals = []
-      for phs_idx, approval_ids in parsed.approvals_by_phase_idx.iteritems():
-        prechecked_approvals.extend(['%d_phase_%d' % (approval_id, phs_idx)
-                                     for approval_id in approval_ids])
+      for approval_id, phs_idx in parsed.approvals_to_phase_idx.iteritems():
+        if phs_idx is not None:
+          prechecked_approvals.append('%d_phase_%d' % (approval_id, phs_idx))
+        else:
+          prechecked_approvals.append('%d' % approval_id)
 
       self.PleaseCorrect(
           mr,
