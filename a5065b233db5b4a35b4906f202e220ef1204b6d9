@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d044839_21b577f5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34a4eef_a2b6566f",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 12
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e7e8174_7e433e04",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b301c817_3865d71b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7e8174_7e433e04",
+      "range": {
+        "startLine": 273,
+        "startChar": 5,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aba5d48e_d17e1db3",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f7a5f3_85f31396",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": "Hope, printing the error here is all we need to do. Let me know",
+      "parentUuid": "aba5d48e_d17e1db3",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 0
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "50f15d85_81f47aa8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "7bd00ee4_6def2f18",
+      "range": {
+        "startLine": 277,
+        "startChar": 160,
+        "endLine": 277,
+        "endChar": 160
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "185a6a42_a5e03290",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "49826140_f088f13b",
+      "range": {
+        "startLine": 277,
+        "startChar": 124,
+        "endLine": 277,
+        "endChar": 128
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b023d7_9d8d1a63",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8238f34_68191daa",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-05T19:10:06Z",
+      "side": 1,
+      "message": ":) I know :)",
+      "parentUuid": "84b023d7_9d8d1a63",
+      "range": {
+        "startLine": 291,
+        "startChar": 49,
+        "endLine": 291,
+        "endChar": 54
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
