@@ -22,6 +22,30 @@
       "revId": "393a4a71006d10baed77976d79505807b26f9082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabf2468_ff73c21f",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-05T18:35:08Z",
+      "side": 1,
+      "message": "I already chatted with Chan about this last week, we didn\u0027t have a library, and I just created the gtest_name_util. The reason why I don\u0027t want to put the NormalizeTestName method there is that the name is confusing, different tasks may have different definitions on how it means to normalize the test name.\n\nSo, if another piece of code needs to do something to process the test name, I think it\u0027s better to call gtest_name_util.RemoveAllPrefixesFromTestName and gtest_name_util.RemoveParametersFromTestName.",
+      "parentUuid": "61c90cde_a2df260d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 62
+      },
+      "revId": "393a4a71006d10baed77976d79505807b26f9082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
