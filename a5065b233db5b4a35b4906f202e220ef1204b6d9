@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a34a4eef_a2b6566f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "Rather than panic, we should return nil, err\n\nThe reason is that an unhandled panic will stop the whole server process, that may be serving other requests.\n\nAlso, an error here maybe due to a harmless network blip on chromium dash. Better return an error and let the caller decide whether to retry.",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 12
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7e8174_7e433e04",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "nit: branchInfos because it\u0027s a Slice?\n\nalso, I think for consistency we could do:\nbranchInfos :\u003d []BranchInfo{}\n\n(optional)",
+      "range": {
+        "startLine": 273,
+        "startChar": 5,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba5d48e_d17e1db3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "this function may return an error, and we\u0027re not handling it.",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 0
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77cbc619_22be4b57",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "This slice offset needs a comment.",
+      "range": {
+        "startLine": 276,
+        "startChar": 27,
+        "endLine": 276,
+        "endChar": 29
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49826140_f088f13b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "1000 seems long enough, as this will only matter the first time the commit is run. however this will go well into trunk.\n\nI think that if we change the url to \nhttps://chromium.googlesource.com/chromium/src.git/+log/refs/heads/master..refs/branch-heads/%s/?format\u003djson\u0026n\u003d1000\nthen, the log will stop when it reaches trunk (usually well before the 1000 commits)",
+      "range": {
+        "startLine": 277,
+        "startChar": 124,
+        "endLine": 277,
+        "endChar": 128
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b023d7_9d8d1a63",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "This looks like it will always work, but seems a bit fragile. consider json parsing or regex matching.",
+      "range": {
+        "startLine": 291,
+        "startChar": 49,
+        "endLine": 291,
+        "endChar": 54
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c90104_bf30d176",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-05T17:41:39Z",
+      "side": 1,
+      "message": "This little function seems pretty useful. Consider moving it to utils, and rename it to getURLAsString or something similar, since it\u0027s not restricted to JSON only.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 1
+      },
+      "revId": "a5065b233db5b4a35b4906f202e220ef1204b6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
