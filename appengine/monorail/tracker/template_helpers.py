@@ -22,12 +22,14 @@ MAX_NUM_PHASES = 6
 PHASE_INPUTS = [
     'phase_0', 'phase_1', 'phase_2', 'phase_3', 'phase_4', 'phase_5']
 
+_NO_PHASE_VALUE = 'no_phase'
+
 
 ParsedTemplate = collections.namedtuple(
     'ParsedTemplate', 'name, members_only, summary, summary_must_be_edited, '
     'content, status, owner_str, labels, field_val_strs, component_paths, '
     'component_required, owner_defaults_to_member, admin_str, add_phases, '
-    'phase_names, approvals_by_phase_idx, required_approval_ids')
+    'phase_names, approvals_to_phase_idx, required_approval_ids')
 
 
 def ParseTemplateRequest(post_data, config):
@@ -64,23 +66,27 @@ def ParseTemplateRequest(post_data, config):
   phase_names = [post_data.get(phase_input, '') for phase_input in PHASE_INPUTS]
 
   required_approval_ids = []
-  approvals_by_phase_idx = collections.defaultdict(list)
+  approvals_to_phase_idx = {}
+
   for approval_def in config.approval_defs:
     phase_num = post_data.get('approval_%d' % approval_def.approval_id, '')
-    try:
-      idx = PHASE_INPUTS.index(phase_num)
-      approvals_by_phase_idx[idx].append(approval_def.approval_id)
-      required_name = 'approval_%d_required' % approval_def.approval_id
-      if (post_data.get(required_name) == 'on'):
-        required_approval_ids.append(approval_def.approval_id)
-    except ValueError:
-      logging.info('approval %d was omitted' % approval_def.approval_id)
+    if phase_num == _NO_PHASE_VALUE:
+      approvals_to_phase_idx[approval_def.approval_id] = None
+    else:
+      try:
+        idx = PHASE_INPUTS.index(phase_num)
+        approvals_to_phase_idx[approval_def.approval_id] = idx
+        required_name = 'approval_%d_required' % approval_def.approval_id
+        if (post_data.get(required_name) == 'on'):
+          required_approval_ids.append(approval_def.approval_id)
+      except ValueError:
+        logging.info('approval %d was omitted' % approval_def.approval_id)
 
   return ParsedTemplate(
       name, members_only, summary, summary_must_be_edited, content, status,
       owner_str, labels, field_val_strs, component_paths, component_required,
       owner_defaults_to_member, admin_str, add_phases, phase_names,
-      approvals_by_phase_idx, required_approval_ids)
+      approvals_to_phase_idx, required_approval_ids)
 
 
 def GetTemplateInfoFromParsed(mr, services, parsed, config):
@@ -114,14 +120,14 @@ def GetTemplateInfoFromParsed(mr, services, parsed, config):
   approvals = []
   if parsed.add_phases:
     phases, approvals = _GetPhasesAndApprovalsFromParsed(
-        mr, parsed.phase_names, parsed.approvals_by_phase_idx,
+        mr, parsed.phase_names, parsed.approvals_to_phase_idx,
         parsed.required_approval_ids)
 
   return admin_ids, owner_id, component_ids, field_values, phases, approvals
 
-# TODO(jojwang): monorail:3756, eventually parse phase-less approvals.
+
 def _GetPhasesAndApprovalsFromParsed(
-    mr, phase_names, approvals_by_phase_idx, required_approval_ids):
+    mr, phase_names, approvals_to_phase_idx, required_approval_ids):
   """Get Phase PBs from a parsed phase_names and approvals_by_phase_idx."""
 
   phases = []
@@ -133,29 +139,29 @@ def _GetPhasesAndApprovalsFromParsed(
     mr.errors.phase_approvals = 'Duplicate gate names.'
     return phases, approvals
   valid_phase_idxs = [idx for idx, name in enumerate(phase_names) if name]
-  if set(valid_phase_idxs) != set(approvals_by_phase_idx.keys()):
+  if set(valid_phase_idxs) != set(
+      [idx for idx in approvals_to_phase_idx.values() if idx is not None]):
     mr.errors.phase_approvals = 'Defined gates must have assigned approvals.'
     return phases, approvals
 
-  for idx in approvals_by_phase_idx:
-    approval_ids = approvals_by_phase_idx[idx]
-    phase_name = phase_names[idx]
-
-    # Distributing the ranks over a wider range is not necessary since
-    # any edits to template phases will cause a complete rewrite.
-    # phase_id is temporarily the idx for keeping track of which approvals
-    # belong to which phases.
+  # Distributing the ranks over a wider range is not necessary since
+  # any edits to template phases will cause a complete rewrite.
+  # phase_id is temporarily the idx for keeping track of which approvals
+  # belong to which phases.
+  for phase_name in phase_names:
     phase = tracker_pb2.Phase(name=phase_name, rank=idx, phase_id=idx)
     phases.append(phase)
 
-    for approval_id in approval_ids:
-      av = tracker_pb2.ApprovalValue(
-          approval_id=approval_id, phase_id=idx)
-      if approval_id in required_approval_ids:
-        av.status = tracker_pb2.ApprovalStatus.NEEDS_REVIEW
+  for approval_id, phase_idx in approvals_to_phase_idx:
+    av = tracker_pb2.ApprovalValue(
+        approval_id=approval_id)
+    if phase_idx is not None:
+      av.phase_id=idx
+    if approval_id in required_approval_ids:
+      av.status = tracker_pb2.ApprovalStatus.NEEDS_REVIEW
       # TODO(jojwang): monorail:3655, add default sub_field_values
       # TODO(jojwang): monorail:3656, add option for default approvers
       # per template
-      approvals.append(av)
+    approvals.append(av)
 
   return phases, approvals
