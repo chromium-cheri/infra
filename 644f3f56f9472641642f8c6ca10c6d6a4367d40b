@@ -22,6 +22,30 @@
       "revId": "644f3f56f9472641642f8c6ca10c6d6a4367d40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e327a479_9c6dd823",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-05T01:35:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "03e51081_c7d5ff7e",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "644f3f56f9472641642f8c6ca10c6d6a4367d40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
