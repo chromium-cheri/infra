@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "6fea9552_e6a13b51",
+        "filename": "appengine/monorail/templates/tracker/issue-can-widget.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-06-05T00:25:17Z",
+      "side": 1,
+      "message": "Added declarations inside option tag",
+      "parentUuid": "153dbb74_208ce4e3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "f07e2b2e365ff932f9efac46cde67289fdf9fffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2a40b34_ae14c448",
         "filename": "appengine/monorail/templates/tracker/issue-can-widget.ezt",
         "patchSetId": 1
