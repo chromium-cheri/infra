@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b204505_fad10585",
+        "filename": "go/src/infra/tricium/api/v1/data.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-05T18:23:11Z",
+      "side": 1,
+      "message": "Remember to rerun cproto",
+      "revId": "2f323c5227b21f06f03272640318b566f3226caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9669005_36932683",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-05T18:23:11Z",
+      "side": 1,
+      "message": "Extra blank line here",
+      "revId": "2f323c5227b21f06f03272640318b566f3226caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e30cf09_da618061",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-05T18:23:11Z",
+      "side": 1,
+      "message": "This should be removed, and the comment below can be updated.",
+      "revId": "2f323c5227b21f06f03272640318b566f3226caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
