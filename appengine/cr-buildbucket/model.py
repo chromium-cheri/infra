@@ -235,7 +235,7 @@ class Build(ndb.Model):
 
   def _compute_v2_status(self):
     build_v2 = build_pb2.Build()
-    status_to_v2(self, build_v2)
+    v2_module().status_to_v2(self, build_v2)
     return build_v2.status
 
   def regenerate_lease_key(self):
@@ -366,10 +366,12 @@ def build_id_range(create_time_low, create_time_high):
   return id_low, id_high
 
 
-status_to_v2 = None
+_v2_module = None
 
 
-def set_status_to_v2(fn):
-  global status_to_v2
-  assert status_to_v2 is None
-  status_to_v2 = fn
+def v2_module():
+  global _v2_module
+  if _v2_module is None:
+    import v2
+    _v2_module = v2
+  return _v2_module
