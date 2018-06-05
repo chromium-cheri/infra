@@ -5,7 +5,11 @@
 package crauditcommits
 
 import (
+	"encoding/json"
+	"fmt"
 	"golang.org/x/net/context"
+	"regexp"
+	"strings"
 
 	"go.chromium.org/luci/common/proto/git"
 )
@@ -248,14 +252,45 @@ type RuleFunc func(context.Context, *AuditParams, *RelevantCommit, *Clients) *Ru
 func ReleaseConfig(ctx context.Context, cfg RepoConfig) ([]*RepoConfig, error) {
 	var err error
 	concreteConfigs := []*RepoConfig{&cfg}
-	// Here you would call chromiumdash and populate these with values parsed from
-	// its response.
-	//
 	// ------------------
 	// OMAHAPROXY||CHROMIUMDASH MAGIC
 	// ------------------
-	concreteConfigs[0].BranchName = "refs/branch-heads/3325"
-	concreteConfigs[0].StartingCommit = "1593920eed56dee727e7f78ae5d206052e4ad7e0"
-	concreteConfigs[0].Metadata, err = SetToken(ctx, "MilestoneNumber", "65", concreteConfigs[0].Metadata)
+	type BranchInfo struct {
+		PdfiumBranch   string `json:"pdfium_branch"`
+		SkiaBranch     string `json:"skia_branch"`
+		WebrtcBranch   string `json:"webrtc_branch"`
+		V8Branch       string `json:"v8_branch"`
+		ChromiumBranch string `json:"chromium_branch"`
+		Milestone      int    `json:"milestone"`
+	}
+
+	contents, err := getURLAsString("https://chromiumdash.appspot.com/fetch_milestones?platform=Android")
+	if err != nil {
+		return nil, err
+	}
+	branchInfos := []BranchInfo{}
+	err = json.Unmarshal([]byte(contents), &branchInfos)
+	if err != nil {
+		fmt.Println("error:", err)
+	}
+	// We only need Stable and Beta branch details.
+	for i := range branchInfos[:2] {
+		branchRefsURL := fmt.Sprintf("https://chromium.googlesource.com/chromium/src.git/+log/refs/heads/master..refs/branch-heads/%s/?format=json&n=1000", branchInfos[i].ChromiumBranch)
+		branchRefsURLContents, err := getURLAsString(branchRefsURL)
+		if err != nil {
+			return nil, err
+		}
+		temp := strings.Split(branchRefsURLContents, "\n")
+		lastCommit := ""
+		for i := 0; i < len(temp); i++ {
+			if strings.Contains(temp[i], "commit\": \"") {
+				lastCommit = temp[i]
+			}
+		}
+		r := regexp.MustCompile(`"commit": "(.+)?"`)
+		concreteConfigs[i].StartingCommit = r.FindStringSubmatch(lastCommit)[1]
+		concreteConfigs[i].BranchName = fmt.Sprintf("refs/branch-heads/%s", branchInfos[i].ChromiumBranch)
+		concreteConfigs[i].Metadata, err = SetToken(ctx, "MilestoneNumber", string(branchInfos[i].Milestone), concreteConfigs[i].Metadata)
+	}
 	return concreteConfigs, err
 }
