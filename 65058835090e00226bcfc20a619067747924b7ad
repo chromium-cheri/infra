@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f30421_3f0092ff",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-05T00:10:49Z",
+      "side": 1,
+      "message": "Should we track has_created_autorevert too in case the revert failed to submit?",
+      "range": {
+        "startLine": 376,
+        "startChar": 14,
+        "endLine": 376,
+        "endChar": 38
+      },
+      "revId": "65058835090e00226bcfc20a619067747924b7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
