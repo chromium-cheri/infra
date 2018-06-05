@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42346529_4b08656d",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-05T02:23:33Z",
+      "side": 1,
+      "message": "I\u0027m conflicted about the name. It may give false impression this is somehow associated with Chrome official builds. But maybe this is fine...",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "0860ef1ca6d274a8c8b9fa43de59239608eef93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
