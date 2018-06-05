@@ -59,7 +59,7 @@ func validateAnalyzeRequest(c context.Context, req *tricium.AnalyzeRequest) erro
 	if req.Project == "" {
 		return grpc.Errorf(codes.InvalidArgument, "missing project")
 	}
-	if len(req.Paths) == 0 {
+	if len(req.Files) == 0 {
 		return grpc.Errorf(codes.InvalidArgument, "missing paths")
 	}
 	switch source := req.Source.(type) {
@@ -131,7 +131,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	request := &track.AnalyzeRequest{
 		Received: clock.Now(c).UTC(),
 		Project:  req.Project,
-		Paths:    req.Paths,
+		Files:    req.Files,
 	}
 	repo := tricium.LookupRepoDetails(pc, req)
 	if repo == nil {
@@ -165,7 +165,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	}
 	lr := &admin.LaunchRequest{
 		Project: request.Project,
-		Paths:   request.Paths,
+		Files:   request.Files,
 		GitUrl:  request.GitURL,
 		GitRef:  request.GitRef,
 	}
