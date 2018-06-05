@@ -22,6 +22,30 @@
       "revId": "0860ef1ca6d274a8c8b9fa43de59239608eef93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe89266c_51ea1a96",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-05T02:26:35Z",
+      "side": 1,
+      "message": "well, it\u0027s official package uploader. This will only show up in cr-buildbucket properties. Worst case -- it\u0027s easy to rename if anyone has better idea.",
+      "parentUuid": "42346529_4b08656d",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "0860ef1ca6d274a8c8b9fa43de59239608eef93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
