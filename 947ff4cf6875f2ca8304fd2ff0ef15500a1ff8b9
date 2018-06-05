@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "945c7ac4_ea11c24a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "I see. I\u0027ll keep that in mind for future CLs.",
+      "parentUuid": "c1e4c1ae_35a91cdc",
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c67dba1_d42508c8",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1249b6_ad73a7cd",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Makes sense. Thank you!",
+      "parentUuid": "6c67dba1_d42508c8",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5777fe3a_03b9385e",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7898975a_4038d58f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9611710b_f03ebc17",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6b7b8ed2_a253e21c",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9611710b_f03ebc17",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae7e2426_34f4fd24",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "606b6985_147a4a9a",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Good point. Fixed.",
+      "parentUuid": "ae7e2426_34f4fd24",
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea9fae55_492fac42",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -116,6 +224,30 @@
       "writtenOn": "2018-06-05T17:36:03Z",
       "side": 1,
       "message": "Not related to this CL:\n\nThis will be relevant later on when adding a clang-tidy analyzer. I believe we will want to make both an \"isolator function\" which outputs ClangDetails and an analyzer which takes clang details as input and runs clang-tidy.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e38b0a1_b6559f4c",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Cool. I don\u0027t completely understand the details of this but we can talk about it more in depth later.",
+      "parentUuid": "ea9fae55_492fac42",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "735bf563_af22033e",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Yikes :( I got rid of the space anyway.",
+      "parentUuid": "c177915e_b8656ad7",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec01eca5_9cc45db8",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
@@ -171,6 +327,30 @@
       "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c8b080_e4b8a73d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "That\u0027s very satisfying :)",
+      "parentUuid": "ec01eca5_9cc45db8",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 65
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "b60fe4ab_5bd50b63",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c214b3_23a11d00",
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1570121a_13da913b",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 4
@@ -237,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "4b6c0fcc_ecef7480",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1570121a_13da913b",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 24
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06f1bec4_124026fd",
         "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
         "patchSetId": 4
@@ -251,6 +473,24 @@
       "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "148f2e3a_548bbc3c",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f1bec4_124026fd",
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +514,30 @@
       "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2aa8cc3_7849b7a3",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-05T18:06:35Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d417e9e6_7ed41f7a",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "947ff4cf6875f2ca8304fd2ff0ef15500a1ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
