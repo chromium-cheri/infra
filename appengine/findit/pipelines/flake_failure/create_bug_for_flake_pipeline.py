@@ -32,9 +32,17 @@ _BODY_TEMPLATE = ('Findit has detected a flake at test {}.\n\n'
                   'Culprit ({} confidence): {}\n'
                   'Regression range: {}\n\n'
                   'Analysis: {}\n\n'
-                  'If this result was incorrect, apply the label '
-                  'Test-Findit-Wrong, mark the bug as Untriaged and the '
-                  'component Tools>Test>Findit>Flakiness.')
+                  'Please find the appropriate owner to get this flaky test '
+                  'resolved.\n\n'
+                  'If this result is incorrect, please file a bug by clicking '
+                  'the following link and hit submit: {}')
+_WRONG_RESULT_TEMPLATE = (
+    'https://bugs.chromium.org/p/chromium/issues/entry?'
+    'status=Unconfirmed&'
+    'labels=Pri-1,Test-Findit-Wrong&'
+    'components=Tools%3ETest%3EFindit%3EFlakiness&'
+    'summary=%5BFindit%5D%20Flake%20Analyzer%20-%20Wrong%20result%20for%20{}&'
+    'comment={}')
 
 # TODO(crbug.com/783335): Allow these values to be configurable.
 _ITERATIONS_TO_CONFIRM_FLAKE = 30  # 30 iterations.
@@ -164,8 +172,11 @@ def _GenerateSubjectAndBodyForBug(analysis):
   subject = _SUBJECT_TEMPLATE.format(analysis.test_name)
   analysis_link = ('https://findit-for-me.appspot.com/waterfall/flake?key=%s' %
                    analysis.key.urlsafe())
+  wrong_result_link = _WRONG_RESULT_TEMPLATE.format(analysis.test_name,
+                                                    analysis_link)
   body = _BODY_TEMPLATE.format(analysis.test_name, culprit_confidence,
-                               culprit_url, regression_range_url, analysis_link)
+                               culprit_url, regression_range_url, analysis_link,
+                               wrong_result_link)
   return subject, body
 
 
