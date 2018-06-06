@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "856d8621_99ad45b1",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "there is also \"without patch\" suffix as well",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8c8388_287a6757",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "Do we still need these two functions here? Or should they be in another file?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72eb0e02_fbe03b96",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "mention that it identifies a step in a given build?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcef198e_6dd2ae2b",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "mention that it identifies a test within a given test binary?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f950ccc8_c0b68bc2",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "maybe build_id first to be consistent in shrinking scope? Same for other places if any.",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab2fa14_88408059",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:02:35Z",
+      "side": 1,
+      "message": "Add docstring for these parameters?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
