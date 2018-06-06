@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51ce5668_efea0580",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T18:48:49Z",
+      "side": 1,
+      "message": "1. The paragraph should end with a period and optionally be wrapped to\n   a width of ~70 characters.\n\n2. Sometimes I find that a more detailed description that lists specifically\n   what was changed may be helpful:\n  - A File message was added to data.proto, and both the GitFileDetails\n    and Files data types were modified to include the File message.\n  - A list of Data.File is used in AnalyzeRequest, LaunchRequest,\n    and GenerateWorkflowRequest, instead of a list of paths.\n  - All Analyzers were updated for the new input data types.\n  - Imporantly, we chose *not* to update track.AnalyzeRequest because\n    file metadata may not be necessary to track for historical runs,\n    and tracking it would increase the complexity/size of the\n    AnalyzeRequest entities.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 129
+      },
+      "revId": "1742a752ffa122c9b214bc74073aaa63deb6e837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf35d8e_80667251",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T18:48:49Z",
+      "side": 1,
+      "message": "Note: In general add periods at the ends of sentences to maintian consistency.",
+      "revId": "1742a752ffa122c9b214bc74073aaa63deb6e837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5bbbda3_cce7468c",
+        "filename": "go/src/infra/tricium/functions/hello/hello.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T18:48:49Z",
+      "side": 1,
+      "message": "Strictly speaking, \"Hello\" doesn\u0027t really check anything :-P",
+      "range": {
+        "startLine": 39,
+        "startChar": 36,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "1742a752ffa122c9b214bc74073aaa63deb6e837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
