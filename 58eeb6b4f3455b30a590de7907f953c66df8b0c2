@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25f592a0_95b38dc1",
+        "filename": "appengine/findit/pipelines/flake_failure/test/update_monorail_bug_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-06T00:57:10Z",
+      "side": 1,
+      "message": "Could you double check if this works? Or to be more reliable, use \u0027self.assertTrue(mocked_api.called)\u0027",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "58eeb6b4f3455b30a590de7907f953c66df8b0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
