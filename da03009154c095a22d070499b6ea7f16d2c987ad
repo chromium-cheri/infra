@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a09acb62_371ad9b1",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "I think what Marc-Antoine said before about using a Makefile was: It would be nice to have a Python script to fetch pylint etc. instead of a Makefile, because then it would work for developers using Windows. \n\nAlthough, maybe most developers will be using Linux/Mac and anyway this Makefile is mostly just for convenience, so maybe a Python script would be overkill?",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69928c82_af2b745c",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "This is the command to download the python interpreter, e.g. for local testing. If python is specified as a separate CIPD package to be installed alongside this pylint analyzer package, then this package will be listed in the analyzer definition.",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0763e90_84895ed1",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "This is the command used to install pylint with pip into a specific local directory.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccb35eef_22dc4cd8",
+        "filename": "go/src/infra/tricium/functions/pylint/cipd.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "This cipd.yaml file specifies that the package will include the compiled binary and pylintrc, but not pylint or python. In our discussion, we discussed potentially packaging pylint together into this CIPD package; in that case, this cipd.yaml would have to be modified to include a pylint directory (not entirely sure yet how exactly).",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2802cc6_e75ab040",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint.infra_testing",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "Interesting tip: you can add the -cover arg to a `go test` invocation to get line coverage percentage numbers. I expect your added test makes the coverage higher, and I think it\u0027s a good idea to keep the expected coverage min not too far below the actual coverage.",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850ba394_6a5e0102",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "Good tests, thanks for adding this.",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84378867_2efd52ab",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-06T23:28:12Z",
+      "side": 1,
+      "message": "I wonder what Gerrit will display if we make a comment with a starting line/char but no end line/char?\n\nNote, the definition of Gerrit comment range is at:\nhttps://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#comment-range\n\nIt might do something reasonable by default. Maybe the Tricium service could fill in EndLine (\u003dStartLine) and EndCharacter (\u003dStartCharacter+1)? What do you think?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
