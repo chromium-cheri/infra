@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22a7691f_68aa954f",
+        "filename": "appengine/findit/pipelines/flake_failure/test/update_monorail_bug_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-06T00:33:56Z",
+      "side": 1,
+      "message": "or you could do the same as testUpdateMonorailBugPipelineWithCulprit",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "80e46cf40317a11f3a53f4c939e842b1e4821ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef15afe8_e5af4aa7",
         "filename": "appengine/findit/pipelines/flake_failure/test/update_monorail_bug_pipeline_test.py",
         "patchSetId": 2
@@ -13,6 +36,24 @@
       "writtenOn": "2018-06-06T00:15:22Z",
       "side": 1,
       "message": "Can we verify the API is called?",
+      "revId": "80e46cf40317a11f3a53f4c939e842b1e4821ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd96964_a0f68a9b",
+        "filename": "appengine/findit/pipelines/flake_failure/test/update_monorail_bug_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-06T00:33:56Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ef15afe8_e5af4aa7",
       "revId": "80e46cf40317a11f3a53f4c939e842b1e4821ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
