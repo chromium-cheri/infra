@@ -546,6 +546,4 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     self.assertTrue(
         'Regression range: https://crrev.com/prev_hash..hash?pretty=fuller' in
         body)
-    self.assertTrue(
-        'If this result was incorrect, apply the label Test-Findit-Wrong' in
-        body)
+    self.assertTrue('Test-Findit-Wrong' in body)
