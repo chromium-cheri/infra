@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44435f54_362024c3",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-06T01:00:58Z",
+      "side": 1,
+      "message": "Do we want to skip xcode-select if oldPath \u003d\u003d xcodeAppPath already?\n\nAlso, how fast is xcode-select? Does it really useful to restoring xcode back to the previous value all the time.",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "d5dc1366c347b5d4f38b577a78f6827eb8b030f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
