@@ -27,6 +27,14 @@ class CQFalseRejectionFlakeOccurrence(ndb.Model):
   services/flake_detection/flaky_tests.cq_false_rejection.sql
   """
 
+  # step_name may include hardware information and 'with patch' postfix.
+  # For example: 'angle_unittests (with patch) on Android'.
+  step_name = ndb.StringProperty(required=True)
+
+  # test_name may include 'PRE_' prefixes and parameters if it's a gtest.
+  # For example: 'A/ColorSpaceTest.PRE_PRE_testNullTransform/137'.
+  test_name = ndb.StringProperty(required=True)
+
   # Used to identify the flaky build.
   build_id = ndb.IntegerProperty(indexed=False, required=True)
 
@@ -47,14 +55,29 @@ class CQFalseRejectionFlakeOccurrence(ndb.Model):
   # detection for this occurrence.
   time_detected = ndb.DateTimeProperty(required=True, auto_now_add=True)
 
+  # Indicates whether this flake occurrence has been reported to any issue on
+  # Monorail.
+  has_been_reported_to_monorail = ndb.BooleanProperty(default=False)
+
+  @staticmethod
+  def GetId(step_name, test_name, build_id):
+    return '%s@%s@%s' % (step_name, test_name, build_id)
+
   @classmethod
-  def Create(cls, build_id, luci_project, luci_bucket, luci_builder,
-             legacy_master_name, reference_succeeded_build_id, time_happened,
-             parent_flake_key):
+  def Get(cls, step_name, test_name, build_id, parent_flake_key):
+    """Gets a cq false rejection flake occurrence if it exists."""
+    return cls.get_by_id(
+        cls.GetId(step_name, test_name, build_id), parent=parent_flake_key)
+
+  @classmethod
+  def Create(cls, build_id, step_name, test_name, luci_project, luci_bucket,
+             luci_builder, legacy_master_name, reference_succeeded_build_id,
+             time_happened, parent_flake_key):
     """Creates a cq false rejection flake occurrence.
 
     NOTE: This method assumes that the parent Flake entity exists.
     """
+    flake_occurrence_id = cls.GetId(step_name, test_name, build_id)
     build_configuration = BuildConfiguration(
         luci_project=luci_project,
         luci_bucket=luci_bucket,
@@ -63,8 +86,10 @@ class CQFalseRejectionFlakeOccurrence(ndb.Model):
 
     return cls(
         build_id=build_id,
+        step_name=step_name,
+        test_name=test_name,
         build_configuration=build_configuration,
         reference_succeeded_build_id=reference_succeeded_build_id,
         time_happened=time_happened,
-        parent=parent_flake_key,
-        id=build_id)
+        id=flake_occurrence_id,
+        parent=parent_flake_key)
