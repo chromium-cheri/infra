@@ -22,6 +22,30 @@
       "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748c37ce_935c6313",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-06T23:02:23Z",
+      "side": 1,
+      "message": "That\u0027s a good question, anyone else can chime in here? I don\u0027t actually know if there are any advantages using textwrap.dedent vs this approach etc. or what the best practices are",
+      "parentUuid": "489fa7a7_0df92ae7",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
