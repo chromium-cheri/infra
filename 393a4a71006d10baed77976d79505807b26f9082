@@ -46,6 +46,30 @@
       "revId": "393a4a71006d10baed77976d79505807b26f9082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f05d57d_12141bef",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-06T00:45:49Z",
+      "side": 1,
+      "message": "That\u0027s a good point, the definition of \"normalize\" may be different depending on application",
+      "parentUuid": "fabf2468_ff73c21f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 62
+      },
+      "revId": "393a4a71006d10baed77976d79505807b26f9082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
