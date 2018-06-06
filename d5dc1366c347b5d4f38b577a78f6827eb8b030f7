@@ -22,6 +22,30 @@
       "revId": "d5dc1366c347b5d4f38b577a78f6827eb8b030f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd14fc57_ebc2978a",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-06-06T01:14:15Z",
+      "side": 1,
+      "message": "It\u0027s pretty much instantaneous, so I wouldn\u0027t really care to optimize it. I already bundle a few calls (like installing all legacy packages in a loop) under a single callback, but it\u0027s mostly for the sanity of unit tests :-)\n\nRestoring to the old value is important particularly when it runs on dev machines (this script is invoked by gclient runhooks), so we don\u0027t mess up their Xcode setup. This helps ensure it, even when the logic gets moved around. (That\u0027s how this bug was introduced.)",
+      "parentUuid": "44435f54_362024c3",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "d5dc1366c347b5d4f38b577a78f6827eb8b030f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
