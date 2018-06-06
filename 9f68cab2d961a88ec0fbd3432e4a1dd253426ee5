@@ -16,6 +16,24 @@
       "revId": "9f68cab2d961a88ec0fbd3432e4a1dd253426ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9218ac41_169ccc8b",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-06T22:24:11Z",
+      "side": 1,
+      "message": "OK, updated this comment. While, we do get these temporary phase_ids from the phase ranks, I don\u0027t want to write code/comments with the assumption that the temporary ids will always be the phase ranks. I think this could increase the chance of problems if, one day, we change the way create the temporary ids or change the way we create the phase ranks.",
+      "parentUuid": "d13fcc09_16248952",
+      "revId": "9f68cab2d961a88ec0fbd3432e4a1dd253426ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
