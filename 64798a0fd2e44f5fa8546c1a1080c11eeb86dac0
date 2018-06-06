@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "489fa7a7_0df92ae7",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-06-06T22:57:07Z",
+      "side": 1,
+      "message": "Is there any reason not to use raw string?\n_BODY_TEMPLATE \u003d \"\"\"\nFindit has detected a flake at test {}.\n\n\nCulprit ({} confidence): {}\n\nRegression range: {}\n\n.....\n\"\"\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
