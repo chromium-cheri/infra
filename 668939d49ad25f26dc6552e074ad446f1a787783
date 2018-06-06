@@ -46,6 +46,30 @@
       "revId": "668939d49ad25f26dc6552e074ad446f1a787783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b194e0d_f961aa87",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-06T22:29:11Z",
+      "side": 1,
+      "message": "D\u0027uh!  Right!  Now I feel dumb.  ;-)",
+      "parentUuid": "1e9286ca_62b99a8c",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "668939d49ad25f26dc6552e074ad446f1a787783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
