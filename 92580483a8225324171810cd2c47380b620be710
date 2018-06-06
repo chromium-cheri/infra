@@ -22,6 +22,30 @@
       "revId": "92580483a8225324171810cd2c47380b620be710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab53fdf1_838f79a8",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-06T00:31:34Z",
+      "side": 1,
+      "message": "From looking at some random build patterns, when the build is red for several builds in a row, the spread is at most ~20 builds, so search up to 10 in either direction.\n\nAdded a check for the upper bound build as well, though this should only ever occur if the triggering build number is \u003c 20",
+      "parentUuid": "e24c1cbe_24cc3a8b",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "92580483a8225324171810cd2c47380b620be710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
