@@ -274,7 +274,7 @@ class TemplateService(object):
 
     # current phase_ids are tmp and only used for tracking approval and
     # phase relations.
-    phase_id_by_tmp = collections.defaultdict(lambda: None)
+    phase_id_by_tmp = {}
     # TODO(jojwang): monorail:3756, process phaseless approvals.
     # (take approval_values for loop out of 'if phases' block.)
     if phases:
@@ -283,10 +283,11 @@ class TemplateService(object):
             cnxn, name=phase.name, rank=phase.rank, commit=False)
         phase_id_by_tmp[phase.phase_id] = phase_id
 
+    if approval_values:
       self.template2approvalvalue_tbl.InsertRows(
           cnxn, TEMPLATE2APPROVALVALUE_COLS,
           [(av.approval_id, template_id,
-            phase_id_by_tmp[av.phase_id], av.status.name.lower())
+            phase_id_by_tmp.get(av.phase_id), av.status.name.lower())
            for av in approval_values],
           commit=False)
 
