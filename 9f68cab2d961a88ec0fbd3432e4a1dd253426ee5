@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13fcc09_16248952",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-06T21:38:44Z",
+      "side": 1,
+      "message": "This is not changed in this CL, but in reading this code again, I found it a little confusing because I thought \"tmp\" was short for \"template\".  It would be more clear if it explained that they are temporary IDs based on the order in which the phase names were parsed.  Or, you could even use rank or idx for the phase and explain that the av.phase_id is initially a reference by rank.",
+      "revId": "9f68cab2d961a88ec0fbd3432e4a1dd253426ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
