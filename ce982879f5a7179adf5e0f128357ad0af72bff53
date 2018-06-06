@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "56fd7350_f86d4844",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:03:41Z",
+      "side": 1,
+      "message": "luci project name is part of the key as well.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "856d8621_99ad45b1",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 4
