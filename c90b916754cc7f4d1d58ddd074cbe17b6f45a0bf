@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4581844e_d1210f85",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-06T19:16:38Z",
+      "side": 1,
+      "message": "Actually I was thinking: `return nil, err`",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 2
+      },
+      "revId": "c90b916754cc7f4d1d58ddd074cbe17b6f45a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
