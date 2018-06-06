@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94b53986_3c8baeab",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-06T21:51:02Z",
+      "side": 1,
+      "message": "is this ever not a dict?  Could we make this easier to read by eliminating the other cases if they aren\u0027t used?",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "668939d49ad25f26dc6552e074ad446f1a787783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
