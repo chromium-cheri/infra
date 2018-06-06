@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "18ee33e6_e51c5999",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a45af78e_0a9d2997",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72eb0e02_fbe03b96",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 4
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "I personally think adding doc string here won\u0027t be useful. These parameters are basically a repetition of properties, which already have comments covered, and keeping two copies of the same thing can easily become stale and inconsistent. But I don\u0027t have a strong preference, can add if you prefer.",
       "parentUuid": "8ab2fa14_88408059",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33c7c85_28e67c2f",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:58:20Z",
+      "side": 1,
+      "message": "Good point. I would still add one for parent_flake_key though because it is not covered yet.",
+      "parentUuid": "42fc6bac_0956234d",
       "range": {
         "startLine": 71,
         "startChar": 28,
