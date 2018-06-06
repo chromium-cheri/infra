@@ -1,0 +1,5 @@
+package: infra/tricium/function/pylint
+install_mode: copy
+data:
+  - file: pylint-parser
+  - file: pylintrc
