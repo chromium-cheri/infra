@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "963f8a33_b422e6e3",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "We need to do the same for bug update besides bug creation here. The best is to merge the two pipelines into one named something like CreateOrUpdateBugForFlakePipeline.\n\nThe merge could be done in a follow-up CL.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b139d450_81d09a1b",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "This seems empty for recent bug reports. Should be fixed like the analysis result page.",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7b24c6_220b605f",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "Please revert the culprit if appropriate, or disable the test and then find the appropriate owner ...",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a59860c_a562e1be",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "if the culprit or regression range above is wrong, please ...",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "489fa7a7_0df92ae7",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 2
@@ -42,6 +134,53 @@
         "startChar": 18,
         "endLine": 38,
         "endChar": 58
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c67a8e8_cb3649db",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "extwrap.dedent seems better from the perspective of code format or readability. Let\u0027s go with that :)",
+      "parentUuid": "748c37ce_935c6313",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d42c35_9b65703c",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:17:19Z",
+      "side": 1,
+      "message": "comment\u003dLink%20to%20Analysis%20{}",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 15
       },
       "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
