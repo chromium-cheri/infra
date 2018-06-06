@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c35fbf1f_532373d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56fd7350_f86d4844",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856d8621_99ad45b1",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e501a188_b785e018",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "Yes, theoretically, but I think it doesn\u0027t exist in the case of flake detection because we only pick tests failed with patch and succeeded without patch. But I agree it\u0027s still better to update the comments just to be safe.",
+      "parentUuid": "856d8621_99ad45b1",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a45af78e_0a9d2997",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep them close to the Flake model because the definition of Normalize here is specific to the Flake model. For example, Jeff is working on adding a normalized_step concept in FlakeAnalyzer, while in his case, he ONLY removes the \u0027PRE_\u0027 prefixes.",
+      "parentUuid": "0d8c8388_287a6757",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72eb0e02_fbe03b96",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c60655_594e0b6b",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72eb0e02_fbe03b96",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1d046331_76f84194",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcef198e_6dd2ae2b",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f950ccc8_c0b68bc2",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "c9774c01_ed6f2b91",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f950ccc8_c0b68bc2",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ab2fa14_88408059",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2018-06-06T23:02:35Z",
       "side": 1,
       "message": "Add docstring for these parameters?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42fc6bac_0956234d",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-06T23:36:30Z",
+      "side": 1,
+      "message": "I personally think adding doc string here won\u0027t be useful. These parameters are basically a repetition of properties, which already have comments covered, and keeping two copies of the same thing can easily become stale and inconsistent. But I don\u0027t have a strong preference, can add if you prefer.",
+      "parentUuid": "8ab2fa14_88408059",
       "range": {
         "startLine": 71,
         "startChar": 28,
