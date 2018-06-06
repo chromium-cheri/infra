@@ -10,6 +10,7 @@ from gae_libs.pipeline_wrapper import pipeline_handlers
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from monorail_api import Issue
+from monorail_api import issue_tracker_api
 from pipelines.flake_failure.update_monorail_bug_pipeline import (
     UpdateMonorailBugInput)
 from pipelines.flake_failure.update_monorail_bug_pipeline import (
@@ -41,7 +42,8 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
       issue_tracking_service, 'ShouldUpdateBugForAnalysis', return_value=True)
   @mock.patch.object(
       issue_tracking_service, 'TraverseMergedIssues', return_value=None)
-  def testUpdateMonorailBugPipelineWithCulpritBugNotFound(self, *_):
+  @mock.patch.object(issue_tracker_api, 'IssueTrackerAPI')
+  def testUpdateMonorailBugPipelineWithCulpritBugNotFound(self, mocked_api, *_):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.culprit_urlsafe_key = 'c'
     analysis.Save()
@@ -55,12 +57,15 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
 
     pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
     self.assertFalse(pipeline_job.outputs.default.value)
+    mocked_api.assert_called_once()
 
   @mock.patch.object(
       issue_tracking_service, 'ShouldUpdateBugForAnalysis', return_value=True)
   @mock.patch.object(
       issue_tracking_service, 'TraverseMergedIssues', return_value=None)
-  def testUpdateMonorailBugPipelineWithoutCulpritBugNotFound(self, *_):
+  @mock.patch.object(issue_tracker_api, 'IssueTrackerAPI')
+  def testUpdateMonorailBugPipelineWithoutCulpritBugNotFound(
+      self, mocked_api, *_):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.Save()
 
@@ -73,6 +78,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
 
     pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
     self.assertFalse(pipeline_job.outputs.default.value)
+    mocked_api.assert_called_once()
 
   @mock.patch.object(appengine_util, 'IsStaging', return_value=False)
   @mock.patch.object(
