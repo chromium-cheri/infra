@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb1434f_d3de7e83",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:06:26Z",
+      "side": 1,
+      "message": "Add a new test for this?",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 45
+      },
+      "revId": "b175d253c55caaf7aa0fb86a3e890778ddb92db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee6c492_d0b60dea",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-06T23:06:26Z",
+      "side": 1,
+      "message": "bool(...)",
+      "range": {
+        "startLine": 359,
+        "startChar": 23,
+        "endLine": 359,
+        "endChar": 45
+      },
+      "revId": "b175d253c55caaf7aa0fb86a3e890778ddb92db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
