@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1792955c_817df514",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T19:41:20Z",
+      "side": 1,
+      "message": "\"is configured in the cloud console to be\", maybe with an additional link to that console configuration page",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "b19ea09592da345ea5a90f13659a5900c59a8ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
