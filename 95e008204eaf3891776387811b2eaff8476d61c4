@@ -16,6 +16,24 @@
       "revId": "95e008204eaf3891776387811b2eaff8476d61c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baebe09_6ef3b290",
+        "filename": "go/src/infra/tools/led/isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-07T17:38:50Z",
+      "side": 1,
+      "message": "I merged the exparchive into package archiver, which forced me to rename Item. Sorry about that. Your change is correct.",
+      "parentUuid": "3db5f9b3_1b9d2c11",
+      "revId": "95e008204eaf3891776387811b2eaff8476d61c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
