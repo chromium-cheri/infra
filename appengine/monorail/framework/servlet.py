@@ -354,6 +354,8 @@ class Servlet(webapp2.RequestHandler):
       msg = e.message if e.message else 'invalid query'
       self.abort(400, msg)
     except permissions.PermissionException as e:
+      import traceback
+      logging.error(traceback.format_exc())
       logging.warning('Trapped PermissionException %s', e)
       logging.warning('mr.auth.user_id is %s', self.mr.auth.user_id)
       logging.warning('mr.auth.effective_ids is %s', self.mr.auth.effective_ids)

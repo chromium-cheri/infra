@@ -516,6 +516,8 @@ def UserCanViewProject(user, effective_ids, project, expired_before=None):
   Returns:
     True if the user should be allowed to view the project.
   """
+  logging.warning(user)
+  logging.warning(project)
   perms = GetPermissions(user, effective_ids, project)
 
   if IsExpired(project, expired_before=expired_before):
