@@ -26,6 +26,7 @@
     "README.md"
   ],
   "dependencies": {
+    "iron-ajax": "^2.1.3",
     "iron-behaviors": "^2.1.0",
     "iron-dropdown": "PolymerElements/iron-dropdown#~2.0",
     "iron-icons": "^2.0.0",
