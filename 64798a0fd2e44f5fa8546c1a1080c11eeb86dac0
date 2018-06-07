@@ -185,6 +185,23 @@
       "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7c4e21_3e33f3b7",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-07T16:20:10Z",
+      "side": 1,
+      "message": "These are the data that will be directly presented to the user, can we add some asserts to make sure they are not None or Empty?",
+      "revId": "64798a0fd2e44f5fa8546c1a1080c11eeb86dac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
