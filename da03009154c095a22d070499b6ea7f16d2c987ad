@@ -130,6 +130,30 @@
       "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce729573_77f11dd9",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-07T18:11:12Z",
+      "side": 1,
+      "message": "I feel that that could be confusing. The warning/error that Pylint outputs could (and probably does) span more than one character (although it probably only spans one line). I\u0027m unsure what Gerrit would do, but my guess is that it just highlights one line and all of its characters.\n\nWe could leave it like this and test it using Gerrit to see what the behavior is. What do you say?",
+      "parentUuid": "84378867_2efd52ab",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
