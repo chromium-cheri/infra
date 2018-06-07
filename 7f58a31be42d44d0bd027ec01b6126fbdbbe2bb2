@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f019d8ad_66f04ed3",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-07T21:25:51Z",
+      "side": 1,
+      "message": "You can\u0027t use time.time() as a default parameter.  That expression will be evaluates once when the app starts on that GAE instance and then it will remain at that value as long as that instance serves.  Instead, default to None and use the expression \"set_on or int(time.time())\".",
+      "revId": "7f58a31be42d44d0bd027ec01b6126fbdbbe2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
