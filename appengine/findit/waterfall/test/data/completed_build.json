@@ -19,7 +19,25 @@
       "got_revision_cp", 
       "refs/heads/master@{#306253}", 
       "Annotation(bot_update)"
-    ] 
+    ],
+    [
+      "$recipe_engine/runtime", 
+      {
+        "isexperimental": false, 
+	"is_luci": true
+      }, 
+      "setup_build"
+    ], 
+    [
+      "buildbucket", 
+      {
+        "build": {
+	  "bucket": "luci.chromium.ci", 
+          "id": "8944439658040712928"
+	} 
+      }, 
+      "setup_build"
+    ]
   ], 
   "sourceStamp": {
     "branch": "master", 
