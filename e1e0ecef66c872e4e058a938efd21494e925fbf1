@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2fec205b_8137f0ac",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-07T23:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae476c7_ddf20ec9",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b31d40_26ba5fc0",
         "filename": "appengine/monorail/api/converters.py",
         "patchSetId": 5
@@ -65,6 +83,24 @@
       "writtenOn": "2018-06-07T21:02:53Z",
       "side": 1,
       "message": "It would be better if this treated enum values as enums rather than ints.\n\nif status \u003d\u003d tracker_pb2.ApprovalStatus.NOT_SET:\n  return issue_objects.ApprovalStatus.NOT_SET\n\nreturn issue_objects.ApprovalStatus(int(status))",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b424731f_997384d8",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-07T23:02:00Z",
+      "side": 1,
+      "message": "I\u0027m assuming \"issue_objects\" -\u003e \"issue_objects_pb2\"\n\nThis was my first option too, but I could not get anything like ApprovalStatus(int(status)) to work for me.\n\nThe error I got was:\n logging.info(issue_objects_pb2.ApprovalStatus(int(status)))\nTypeError: \u0027EnumTypeWrapper\u0027 object is not callable\n\nissue_objects_pb2.ApprovalStatus.NOT_SET is also not valid. The error I get is:\n\u0027EnumTypeWrapper\u0027 object has no attribute \u0027NOT_SET\u0027\n\nissue_objects_pb2.NOT_SET is how it\u0027s done in the developer guide.\n\n\nBut I just came across this:\nhttps://stackoverflow.com/questions/11502113/how-to-get-top-level-protobuf-enum-value-name-by-number-in-python?utm_medium\u003dorganic\u0026utm_source\u003dgoogle_rich_qa\u0026utm_campaign\u003dgoogle_rich_qa\n\nSo I\u0027m using the issue_objects_pb2.Value() method to avoid having numbers in the code.",
+      "parentUuid": "53b31d40_26ba5fc0",
       "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
