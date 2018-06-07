@@ -19,7 +19,25 @@
       "got_revision_cp", 
       "refs/heads/master@{#306253}", 
       "Annotation(bot_update)"
-    ] 
+    ], 
+    [
+      "$recipe_engine/runtime", 
+      {
+        "isexperimental": false, 
+        "is_luci": true
+      }, 
+      "setup_build"
+    ], 
+    [
+      "buildbucket", 
+      {
+        "build": {
+          "bucket": "luci.chromium.ci", 
+          "id": "8944439658040712928"
+        } 
+      }, 
+      "setup_build"
+    ]
   ], 
   "sourceStamp": {
     "branch": "master", 
@@ -141,34 +159,34 @@
         1417473528.554072, 
         1417473537.641876
       ]
-    },
+    }, 
     {
-      "isFinished": true,
-      "isStarted": true,
+      "isFinished": true, 
+      "isStarted": true, 
       "logs": [
         [
-          "stdio",
+          "stdio", 
           "http://build.chromium.org/p/chromium.win/builders/XP%20Tests%20%281%29/builds/34239/steps/browser_tests%20on%20Windows-XP-SP3/logs/stdio"
-        ],
+        ], 
         [
-          "reason",
+          "reason", 
           "http://build.chromium.org/p/chromium.win/builders/XP%20Tests%20%281%29/builds/34239/steps/browser_tests%20on%20Windows-XP-SP3/logs/stdio"
         ]
-      ],
-      "name": "Failure reason",
+      ], 
+      "name": "Failure reason", 
       "results": [
-        2,
+        2, 
         [
-          "failed",
+          "failed", 
           "Failure reason"
         ]
-      ],
-      "step_number": 3,
+      ], 
+      "step_number": 3, 
       "text": [
         "Failure reason"
-      ],
+      ], 
       "times": [
-        1417470721.764065,
+        1417470721.764065, 
         1417473526.554072
       ]
     }
