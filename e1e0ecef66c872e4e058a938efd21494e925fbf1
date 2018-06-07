@@ -16,6 +16,58 @@
       "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c008f595_5b53bdfa",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-07T21:02:53Z",
+      "side": 1,
+      "message": "Yep, that is right.",
+      "parentUuid": "8132a037_dfe87cdd",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae476c7_ddf20ec9",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-07T21:02:53Z",
+      "side": 1,
+      "message": "Please add a one-line docstring.",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b31d40_26ba5fc0",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-07T21:02:53Z",
+      "side": 1,
+      "message": "It would be better if this treated enum values as enums rather than ints.\n\nif status \u003d\u003d tracker_pb2.ApprovalStatus.NOT_SET:\n  return issue_objects.ApprovalStatus.NOT_SET\n\nreturn issue_objects.ApprovalStatus(int(status))",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
