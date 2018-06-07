@@ -83,6 +83,8 @@ def _SchemaResponseToDicts(schema):
       'TIMESTAMP': _TimestampTypeConversion
   }
 
+  #TODO: write bigquery_helper tests.
+
   schema_dicts = []
   for schema_field in schema:
     schema_dicts.append({
@@ -200,7 +202,15 @@ def QueryRequest(client, project_id, query, timeout=_TIMEOUT_MS):
       'queryParameters': []
   }
   request = client.jobs().query(projectId=project_id, body=body)
-  response = request.execute(num_retries=_REQUEST_RETRIES)
+  #response = request.execute(num_retries=_REQUEST_RETRIES)
+
+  import json
+  import os
+  file_path = os.path.expanduser('~/tmp/bigquery_dump.json')
+  #with open(file_path, 'w') as f:
+  #  json.dump(response, f)
+  with open(file_path) as f:
+    response = json.load(f)
 
   if response.get('errors'):
     logging.error('QueryRequest reported errors: %s', response.get('errors'))
