@@ -1,0 +1,154 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import datetime
+
+from gae_libs.testcase import TestCase
+from model.flake.detection.flake import Flake
+from model.flake.detection.flake_occurrence import BuildConfiguration
+from model.flake.detection.flake_occurrence import CQFalseRejectionFlakeOccurrence  # pylint: disable=line-too-long
+
+
+class CQFalseRejectionFlakeOccurrenceTest(TestCase):
+
+  def testGetId(self):
+    step_name = 'step'
+    test_name = 'test'
+    build_id = 123
+    self.assertEqual(
+<<<<<<< HEAD
+        '123@step@test',
+        CQFalseRejectionFlakeOccurrence.GetId(
+            build_id=build_id, step_name=step_name, test_name=test_name))
+=======
+        'step@test@123',
+        CQFalseRejectionFlakeOccurrence.GetId(
+            step_name=step_name, test_name=test_name, build_id=build_id))
+>>>>>>> Add flake_issue model
+
+  def testGet(self):
+    luci_project = 'chromium'
+    step_name = 'step'
+    test_name = 'test'
+
+<<<<<<< HEAD
+    # Create parent Flake entity.
+=======
+>>>>>>> Add flake_issue model
+    normalized_step_name = Flake.NormalizeStepName(step_name)
+    normalized_test_name = Flake.NormalizeTestName(test_name)
+    flake = Flake.Create(
+        luci_project=luci_project,
+        normalized_step_name=normalized_step_name,
+        normalized_test_name=normalized_test_name)
+    flake.put()
+
+<<<<<<< HEAD
+    # Create the build configuration.
+=======
+>>>>>>> Add flake_issue model
+    luci_bucket = 'try'
+    luci_builder = 'luci builder'
+    legacy_master_name = 'buildbot master'
+    build_configuration = BuildConfiguration(
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder=luci_builder,
+        legacy_master_name=legacy_master_name)
+
+<<<<<<< HEAD
+    # Create a flake occurrence that is associated with the Flake entity and the
+    # build configuration.
+=======
+>>>>>>> Add flake_issue model
+    build_id = 123
+    reference_succeeded_build_id = 456
+    time_happened = datetime.datetime(2018, 1, 1)
+    flake_occurrence = CQFalseRejectionFlakeOccurrence(
+<<<<<<< HEAD
+        build_id=build_id,
+        step_name=step_name,
+        test_name=test_name,
+        build_configuration=build_configuration,
+        reference_succeeded_build_id=reference_succeeded_build_id,
+        time_happened=time_happened,
+        id=CQFalseRejectionFlakeOccurrence.GetId(build_id, step_name,
+                                                 test_name),
+=======
+        step_name=step_name,
+        test_name=test_name,
+        build_id=build_id,
+        build_configuration=build_configuration,
+        reference_succeeded_build_id=reference_succeeded_build_id,
+        time_happened=time_happened,
+        id=CQFalseRejectionFlakeOccurrence.GetId(step_name,test_name,build_id),
+>>>>>>> Add flake_issue model
+        parent=flake.key)
+    flake_occurrence.put()
+
+    self.assertEqual(
+        flake_occurrence,
+        CQFalseRejectionFlakeOccurrence.Get(
+<<<<<<< HEAD
+            build_id=build_id,
+            step_name=step_name,
+            test_name=test_name,
+=======
+            step_name=step_name,
+            test_name=test_name,
+            build_id=build_id,
+>>>>>>> Add flake_issue model
+            parent_flake_key=flake.key))
+
+  def testCreate(self):
+    luci_project = 'chromium'
+    step_name = 'step'
+    test_name = 'test'
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+    flake = Flake.Create(luci_project, step_name, test_name)
+=======
+>>>>>>> Add flake_issue model
+
+    normalized_step_name = Flake.NormalizeStepName(step_name)
+    normalized_test_name = Flake.NormalizeTestName(test_name)
+    flake = Flake.Create(
+        luci_project=luci_project,
+        normalized_step_name=normalized_step_name,
+        normalized_test_name=normalized_test_name)
+<<<<<<< HEAD
+=======
+>>>>>>> Add flake_issue model
+>>>>>>> Add flake_issue model
+    flake.put()
+
+    build_id = 123
+    luci_bucket = 'try'
+    luci_builder = 'luci builder'
+    legacy_master_name = 'buildbot master'
+    reference_succeeded_build_id = 456
+    time_happened = datetime.datetime(2018, 1, 1)
+
+    flake_occurrence = CQFalseRejectionFlakeOccurrence.Create(
+        build_id=build_id,
+        step_name=step_name,
+        test_name=test_name,
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder=luci_builder,
+        legacy_master_name=legacy_master_name,
+        reference_succeeded_build_id=reference_succeeded_build_id,
+        time_happened=time_happened,
+        parent_flake_key=flake.key)
+    flake_occurrence.put()
+
+    fetched_flake_occurrence = CQFalseRejectionFlakeOccurrence.Get(
+<<<<<<< HEAD
+        build_id, step_name, test_name, parent_flake_key=flake.key)
+=======
+        step_name, test_name, build_id, parent_flake_key=flake.key)
+>>>>>>> Add flake_issue model
+    self.assertEqual(flake_occurrence, fetched_flake_occurrence)
+    self.assertTrue(fetched_flake_occurrence.time_detected)
