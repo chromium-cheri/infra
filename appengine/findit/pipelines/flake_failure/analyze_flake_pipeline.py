@@ -14,6 +14,7 @@ from infra_api_clients import crrev
 from libs import analysis_status
 from libs import time_util
 from libs.structured_object import StructuredObject
+from model.flake import triggering_sources
 from pipelines.delay_pipeline import DelayPipeline
 from pipelines.flake_failure.create_and_submit_revert_pipeline import (
     CreateAndSubmitRevertInput)
@@ -97,6 +98,21 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
     analysis.Update(error=error, end_time=time_util.GetUTCNow(), status=status)
 
     # TODO(crbug.com/847644): If error is set, report to ts_mon.
+
+    # Monitor completion of pipeline. 'trigger' and 'source' aren't actually of
+    # interest, but necessary to mark 'operation' as 'completed'.
+    trigger_action = ('manual' if
+                      analysis.triggering_source == triggering_sources.FINDIT_UI
+                      else 'auto')
+    flake_source = ('cq'
+                    if 'tryserver' in (analysis.original_master_name or
+                                       analysis.master_name) else 'waterfall')
+
+    monitoring.flakes.increment({
+        'operation': 'completed',
+        'trigger': trigger_action,
+        'source': flake_source,
+    })
 
   def RunImpl(self, parameters):
     analysis_urlsafe_key = parameters.analysis_urlsafe_key
