@@ -12,6 +12,7 @@ tracker configuration.
 
 import collections
 import logging
+import time
 
 from framework import exceptions
 from framework import framework_bizobj
@@ -742,6 +743,23 @@ def UsersInvolvedInTemplate(template):
   return result
 
 
+def MakeApprovalDelta(
+    status, setter_id, approver_ids_add, approver_ids_remove,
+    subfield_vals_add, subfield_vals_remove, set_on=int(time.time())):
+  approval_delta = tracker_pb2.ApprovalDelta(
+      approver_ids_add=approver_ids_add,
+      approver_ids_remove=approver_ids_remove,
+      subfield_vals_add=subfield_vals_add,
+      subfield_vals_remove=subfield_vals_remove
+  )
+  if status is not None:
+    approval_delta.status = status
+    approval_delta.set_on = set_on
+    approval_delta.setter_id = setter_id
+
+  return approval_delta
+
+
 def MakeIssueDelta(
     status, owner_id, cc_ids_add, cc_ids_remove, comp_ids_add, comp_ids_remove,
     labels_add, labels_remove, field_vals_add, field_vals_remove, fields_clear,
@@ -1120,6 +1138,7 @@ def MakeFieldClearedAmendment(field_id, config):
   return MakeAmendment(
       tracker_pb2.FieldID.CUSTOM, '----', [], [],
       custom_field_name=fd.field_name)
+
 
 
 def MakeApprovalStatusAmendment(new_status):
