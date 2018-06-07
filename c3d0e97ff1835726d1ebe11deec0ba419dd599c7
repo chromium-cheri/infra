@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bc75703_2416725a",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-07T10:59:22Z",
+      "side": 1,
+      "message": "nit: \"is a no-op\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "c3d0e97ff1835726d1ebe11deec0ba419dd599c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c49f661_73d67994",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-07T10:59:22Z",
+      "side": 1,
+      "message": "so to clarify, these are the \"original\" step/test names, before being normalized, correct? If so it may be worth mentioning in the comments.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "c3d0e97ff1835726d1ebe11deec0ba419dd599c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6750c183_7a9de04d",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-07T10:59:22Z",
+      "side": 1,
+      "message": "nit: because of the confusion around step_name vs normalized_step_name vs canonical_step name, it may be worth specifying which (or if it doesn\u0027t matter) in the docstring here wbich should help debugging later on if issues arise. same with Create",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "c3d0e97ff1835726d1ebe11deec0ba419dd599c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

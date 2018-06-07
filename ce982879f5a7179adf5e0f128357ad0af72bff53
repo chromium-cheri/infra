@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8f88ebdb_bfb27cf2",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-07T10:59:22Z",
+      "side": 1,
+      "message": "Yes the definition of Normalize is flexible depending on the application, so it\u0027s better to keep this one specific to this model for now as it is easy to confuse which Normalize function to use for what",
+      "parentUuid": "18ee33e6_e51c5999",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "ce982879f5a7179adf5e0f128357ad0af72bff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72eb0e02_fbe03b96",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 4
