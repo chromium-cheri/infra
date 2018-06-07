@@ -22,6 +22,30 @@
       "revId": "0cc49c18469f180d8a3f23c91c5e7c5557d3dda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038e0146_ab6b95b7",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-07T18:28:10Z",
+      "side": 1,
+      "message": "There was a request to move this module to a general place for reuse by other python GAE apps. To make that happen, we have to make it self-contained.",
+      "parentUuid": "a32780f0_8b5c1ca3",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 57
+      },
+      "revId": "0cc49c18469f180d8a3f23c91c5e7c5557d3dda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
