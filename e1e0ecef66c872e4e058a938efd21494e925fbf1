@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8132a037_dfe87cdd",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-07T17:18:39Z",
+      "side": 1,
+      "message": "I did this so the tags would match the protorpc ApprovalStatus tags.\n\nIn tracker_pb2.ApprovalValue.status, I made the default value ApprovalStatus.NOT_SET.\nSince protorpc enums default to the value assigned to 0, I moved NOT_SET to 0.",
+      "revId": "e1e0ecef66c872e4e058a938efd21494e925fbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
