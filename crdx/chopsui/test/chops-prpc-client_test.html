@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<title>ChopsPrpcClient</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<link rel="import" href="/elements/chops-prpc-client.html">
+
+<test-fixture id="chops-prpc-client-test">
+  <template>
+    <chops-prpc-client></chops-prpc-client>
+  </template>
+</test-fixture>
+
+<script>
+  'use strict';
+
+  suite('chops-prpc-client', function() {
+    let element;
+    setup(function() {
+      element = fixture('chops-prpc-client-test');
+
+    });
+
+    test('Simple call', function(done) {
+      element.service = 'serviceName';
+      element.method = 'methodName';
+      element.call();
+      assert.true(element.loading);
+      done();
+    });
+
+  });
+</script>
+
