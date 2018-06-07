@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebc54b64_b5ca54e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "nit: Our standard commit message format is as follows:\n\n\u003c50 character \"summary\" or title line\u003e\n\u003cblank line\u003e\n\u003cas many 72-character wide paragraphs as you like to explain the change\u003e\n\u003cblank line\u003e\n\u003cBug: line\u003e\n\nYou can run \"git commit --amend\" or use the \"Edit\" button in the web UI to change the commit message.",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe27a380_f1a44c09",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "Run \u0027git checkout origin/master -- module-besearch.yaml\u0027 to reset this file to how it was before. While removing these lines is super helpful for watching the log output, we don\u0027t want to commit this change.",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8209ac95_ae3d91bc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "nit: before submitting the change, remove all the logging (here and in other files) that we used to investigate the bug.",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a819101_58a47127",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "Same as app.yaml",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6ded93_1c4b254a",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "nit: remove this comment",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa3d474_4092b592",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "nit: Indent this line two spaces back to where it was.",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74483b33_5fb6daab",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-07T17:55:34Z",
+      "side": 1,
+      "message": "Make sure these two lines get outdented two spaces back to where they were. In fact, this *may* be the cause of the secondary bug we were observing.",
+      "revId": "00a35ad22389b70bfed05faa39799aded909984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
