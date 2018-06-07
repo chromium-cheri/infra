@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f15744_65d09766",
+        "filename": "appengine/findit/waterfall/test/data/completed_build.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-07T19:56:24Z",
+      "side": 1,
+      "message": "\u003e Found 100 Spacey/TrailingSpace warnings in this file\nFixed",
+      "parentUuid": "8da51585_ab4abe5a",
+      "revId": "347ff5f4390c31d3325ba7fdb9029b0eecab933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

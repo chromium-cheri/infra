@@ -45,6 +45,54 @@
       "revId": "b175d253c55caaf7aa0fb86a3e890778ddb92db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563fec9f_d09f56ca",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-07T19:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb1434f_d3de7e83",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 45
+      },
+      "revId": "b175d253c55caaf7aa0fb86a3e890778ddb92db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60d8197e_6f0c6fff",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-07T19:56:24Z",
+      "side": 1,
+      "message": "I think the cast may be counterproductive. We don\u0027t want .is_luci to be False when it\u0027s not specified (i.e. the runtime property is missing). None is better than a false \u0027False\u0027.",
+      "parentUuid": "cee6c492_d0b60dea",
+      "range": {
+        "startLine": 359,
+        "startChar": 23,
+        "endLine": 359,
+        "endChar": 45
+      },
+      "revId": "b175d253c55caaf7aa0fb86a3e890778ddb92db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
