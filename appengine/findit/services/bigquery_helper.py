@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Factilitates interacting with Bigquery through the REST API."""
 
+import datetime
 import httplib2
 import json
 import logging
@@ -70,11 +71,19 @@ def _SchemaResponseToDicts(schema):
       return None
     return val.lower() == 'true'
 
+  def _TimestampTypeConversion(val, nullable=False):
+    if nullable and val is None:
+      return None
+    return datetime.datetime.utcfromtimestamp(float(val))
+
   known_types = {
       'INTEGER': _IntegerTypeConversion,
       'STRING': _StringTypeConversion,
-      'BOOLEAN': _BooleanTypeConversion
+      'BOOLEAN': _BooleanTypeConversion,
+      'TIMESTAMP': _TimestampTypeConversion
   }
+
+  #TODO: write bigquery_helper tests.
 
   schema_dicts = []
   for schema_field in schema:
@@ -193,7 +202,15 @@ def QueryRequest(client, project_id, query, timeout=_TIMEOUT_MS):
       'queryParameters': []
   }
   request = client.jobs().query(projectId=project_id, body=body)
-  response = request.execute(num_retries=_REQUEST_RETRIES)
+  #response = request.execute(num_retries=_REQUEST_RETRIES)
+
+  import json
+  import os
+  file_path = os.path.expanduser('~/tmp/bigquery_dump.json')
+  #with open(file_path, 'w') as f:
+  #  json.dump(response, f)
+  with open(file_path) as f:
+    response = json.load(f)
 
   if response.get('errors'):
     logging.error('QueryRequest reported errors: %s', response.get('errors'))
