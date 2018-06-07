@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed09033e_f30123bf",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-07T23:04:06Z",
+      "side": 1,
+      "message": "remove this one",
+      "range": {
+        "startLine": 108,
+        "startChar": 68,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "c5d530e4bac06ef004f91ba3e742ab63791c4d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
