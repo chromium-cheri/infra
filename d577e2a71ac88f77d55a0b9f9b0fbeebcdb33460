@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee4ac653_aae742ca",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a444918_98f9d5f6",
+      "revId": "d577e2a71ac88f77d55a0b9f9b0fbeebcdb33460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43844665_46054711",
         "filename": "appengine/monorail/framework/profiler.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-08T20:29:41Z",
       "side": 1,
       "message": "Is it OK that this only counts phases that take longer than 30ms?   For fast phases, there is an early return on line 156.",
+      "revId": "d577e2a71ac88f77d55a0b9f9b0fbeebcdb33460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e3c4c5_0bdaf513",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:33:09Z",
+      "side": 1,
+      "message": "I think that\u0027s probably fine. The intent is to locate slow phases. If we get that down to where 30ms is a slow one we\u0027re in good shape :)",
+      "parentUuid": "43844665_46054711",
       "revId": "d577e2a71ac88f77d55a0b9f9b0fbeebcdb33460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
