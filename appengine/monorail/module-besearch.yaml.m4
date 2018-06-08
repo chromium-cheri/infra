@@ -10,10 +10,25 @@ runtime: python27
 api_version: 1
 threadsafe: no
 
+ifdef(`PROD', `
+instance_class: B8
+manual_scaling:
+  instances: 100
+')
+
+ifdef(`STAGING', `
 instance_class: F4
 automatic_scaling:
   min_idle_instances: 40
   max_pending_latency: 0.2s
+')
+
+ifdef(`DEMO', `
+instance_class: F4
+automatic_scaling:
+  min_idle_instances: 1
+  max_pending_latency: 0.2s
+')
 
 handlers:
 - url: /_ah/warmup

@@ -11,15 +11,25 @@ threadsafe: no
 
 default_expiration: "3600d"
 
+ifdef(`PROD', `
 instance_class: F4
 automatic_scaling:
   min_idle_instances: 25
   max_pending_latency: 0.2s
+')
+
+ifdef(`STAGING', `
+instance_class: F4
+automatic_scaling:
+  min_idle_instances: 25
+  max_pending_latency: 0.2s
+')
+
+ifdef(`DEMO', `
+instance_class: F4
+')
 
 handlers:
-- url: /_ah/spi/.*
-  script: monorailapp.endpoints
-
 - url: /robots.txt
   static_files: static/robots.txt
   upload: static/robots.txt
@@ -39,10 +49,6 @@ handlers:
 - url: /static
   static_dir: static
 
-- url: /_ah/mail/.+
-  script: monorailapp.app
-  login: admin
-
 - url: /_ah/warmup
   script: monorailapp.app
   login: admin
@@ -53,8 +59,6 @@ handlers:
 
 inbound_services:
 - warmup
-- mail
-- mail_bounce
 
 libraries:
 - name: endpoints
