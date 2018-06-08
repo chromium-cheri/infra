@@ -14,6 +14,7 @@ from proto import tracker_pb2
 from testing import fake
 from testing import testing_helpers
 from tracker import tracker_bizobj
+from services import service_manager
 
 
 class ConverterFunctionsTest(unittest.TestCase):
@@ -24,6 +25,23 @@ class ConverterFunctionsTest(unittest.TestCase):
         111L: testing_helpers.Blank(display_name='one@example.com'),
         222L: testing_helpers.Blank(display_name='two@example.com'),
         }
+
+    self.fd_1 = tracker_pb2.FieldDef(
+        field_name='FirstField', field_id=1,
+        field_type=tracker_pb2.FieldTypes.STR_TYPE,
+        applicable_type='')
+    self.fd_2 = tracker_pb2.FieldDef(
+        field_name='SecField', field_id=2,
+        field_type=tracker_pb2.FieldTypes.INT_TYPE,
+        applicable_type='')
+    self.fd_3 = tracker_pb2.FieldDef(
+        field_name='LegalApproval', field_id=3,
+        field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE,
+        applicable_type='')
+    self.fd_4 = tracker_pb2.FieldDef(
+        field_name='UserField', field_id=4,
+        field_type=tracker_pb2.FieldTypes.USER_TYPE,
+        applicable_type='')
 
   def testConvertApprovalValues_Empty(self):
     """We handle the case where an issue has no approval values."""
@@ -100,19 +118,7 @@ class ConverterFunctionsTest(unittest.TestCase):
         phase_id=1
     )
 
-    fd_1 = tracker_pb2.FieldDef(
-        field_name='FirstField', field_id=1,
-        field_type=tracker_pb2.FieldTypes.STR_TYPE,
-        applicable_type='')
-    fd_2 = tracker_pb2.FieldDef(
-        field_name='SecField', field_id=2,
-        field_type=tracker_pb2.FieldTypes.INT_TYPE,
-        applicable_type='')
-    fd_3 = tracker_pb2.FieldDef(
-        field_name='LegalApproval', field_id=3,
-        field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE,
-        applicable_type='')
-    self.config.field_defs = [fd_1, fd_2, fd_3]
+    self.config.field_defs = [self.fd_1, self.fd_2, self.fd_3]
     fv_1 = tracker_bizobj.MakeFieldValue(
         1, None, 'string', None, None, None, False)
     fv_2 = tracker_bizobj.MakeFieldValue(
@@ -135,12 +141,12 @@ class ConverterFunctionsTest(unittest.TestCase):
         ),
         subfield_values=[
             issue_objects_pb2.FieldValue(
-                field_ref=common_pb2.FieldRef(field_name='FirstField'),
+                field_ref=common_pb2.FieldRef(field_name=self.fd_1.field_name),
                 value='string',
                 is_derived=False
             ),
             issue_objects_pb2.FieldValue(
-                field_ref=common_pb2.FieldRef(field_name='SecField'),
+                field_ref=common_pb2.FieldRef(field_name=self.fd_2.field_name),
                 value='34',
                 is_derived=False
             )
@@ -350,3 +356,51 @@ class ConverterFunctionsTest(unittest.TestCase):
         rank=2
     )
     self.assertEqual(expected, actual)
+
+  def testIngestApprovalDelta(self):
+    pass
+
+  def testIngestApprovalStatus(self):
+    actual = converters.IngestApprovalStatus(issue_objects_pb2.NOT_SET)
+    self.assertEqual(actual, tracker_pb2.ApprovalStatus.NOT_SET)
+
+    actual = converters.IngestApprovalStatus(issue_objects_pb2.NOT_APPROVED)
+    self.assertEqual(actual, tracker_pb2.ApprovalStatus.NOT_APPROVED)
+
+  def testIngestFieldValues(self):
+    cnxn = fake.MonorailConnection()
+    services = service_manager.Services(
+        user = fake.UserService()
+    )
+    services.user.TestAddUser('user1@example.com', 111L)
+
+    config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+
+    config.field_defs = [self.fd_1, self.fd_2, self.fd_4]
+
+    field_values = [
+      issue_objects_pb2.FieldValue(
+          value='string',
+          field_ref=common_pb2.FieldRef(field_name=self.fd_1.field_name)
+      ),
+      issue_objects_pb2.FieldValue(
+          value='34',
+          field_ref=common_pb2.FieldRef(field_name=self.fd_2.field_name)
+      ),
+      issue_objects_pb2.FieldValue(
+          value='user1@example.com',
+          field_ref=common_pb2.FieldRef(field_name=self.fd_4.field_name)
+        )
+    ]
+
+    actual = converters.IngestFieldValues(
+        cnxn, services.user, field_values, config)
+    self.assertEqual(
+        actual,
+        [
+            tracker_pb2.FieldValue(
+                str_value='string', field_id=1, derived=False),
+            tracker_pb2.FieldValue(int_value=34, field_id=2, derived=False),
+            tracker_pb2.FieldValue(user_id=111L, field_id=4, derived=False)
+        ]
+    )
