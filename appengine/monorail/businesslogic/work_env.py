@@ -84,6 +84,7 @@ class WorkEnv(object):
       raise permissions.PermissionException(
           'User is not allowed to view this project')
 
+
   def _AssertPermInProject(self, perm, project):
     """Make sure the user may use perm in the given project."""
     permitted = self.mr.perms.CanUsePerm(
@@ -202,7 +203,6 @@ class WorkEnv(object):
     with self.mr.profiler.Phase('getting project %r' % project_id):
       project = self.services.project.GetProject(
           self.mr.cnxn, project_id, use_cache=use_cache)
-
     self._AssertUserCanViewProject(project)
     return project
 
@@ -222,6 +222,7 @@ class WorkEnv(object):
     with self.mr.profiler.Phase('getting project %r' % project_name):
       project = self.services.project.GetProjectByName(
           self.mr.cnxn, project_name, use_cache=use_cache)
+
     if not project:
       raise exceptions.NoSuchProjectException()
 
