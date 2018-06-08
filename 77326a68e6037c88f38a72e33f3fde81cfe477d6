@@ -16,6 +16,24 @@
       "revId": "77326a68e6037c88f38a72e33f3fde81cfe477d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe183fa_295044ce",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-08T21:36:03Z",
+      "side": 1,
+      "message": "Whoops, let me add that now.",
+      "parentUuid": "866ffde9_ca867ad0",
+      "revId": "77326a68e6037c88f38a72e33f3fde81cfe477d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
