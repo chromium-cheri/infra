@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1756117a_f09c9e5b",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:30:02Z",
+      "side": 1,
+      "message": "Sure, if you would like to. That would be necessary after this lands.",
+      "parentUuid": "f03283ab_3b75628c",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7411e2ca_abc6226e",
         "filename": "appengine/monorail/app.yaml.m4",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-08T19:11:25Z",
       "side": 1,
       "message": "Is 100 instances what we want? We usually run far fewer than that - last 7 day graph shows a range of 5-15 with some spikes.",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e270edf4_380c4e4e",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:30:02Z",
+      "side": 1,
+      "message": "What graph says that? I was looking at viceroy: https://screenshot.googleplex.com/rNTHtHD0E8c https://viceroy.corp.google.com/chrome_infra/Appengine/monorail_prod?duration\u003d7d#_VG_CZ5IGefu \"default\" module varies ~33-~80 instances over past 7 days. \n\nRegardless, 100 is high/over-provisioned, but that\u0027s with built-in padding for the spikes. With manual_scaling, GAE won\u0027t create new instances to cover spikes.\n\nRegardless-er, at this point (after further reading) I\u0027m not convinced that manual_scaling will help our latency any more than min_idle_instances with automatic_scaling already does. They both have the effect of keeping a fixed set of resident instances live regardless of load. \n\nI\u0027ll alter this CL so the PROD template still uses automatic_scaling with the current min_idle_instances setting, but we\u0027ll still generate separate config yaml files from templates. We can land that, and then try different config settings under load separately. SG?",
+      "parentUuid": "7411e2ca_abc6226e",
       "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "89c5e29c_b35ac593",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:30:02Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "c06b63a1_71f68837",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3197b97_f03e3a8a",
         "filename": "appengine/monorail/framework/warmup.py",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-08T19:11:25Z",
       "side": 1,
       "message": "Optional idea: these could be combined into a base class to save code (but not that many lines, so plz feel free to disregard)",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f8a395_ce71b9ce",
+        "filename": "appengine/monorail/framework/warmup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:30:02Z",
+      "side": 1,
+      "message": "eh, probably want to log/monitor/report starts and stops separately at some point. And start could contain some init stuff so it only returns once that\u0027s done.",
+      "parentUuid": "d3197b97_f03e3a8a",
       "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e3bae9_0944758e",
+        "filename": "appengine/monorail/module-besearch.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-08T20:30:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eecf76ac_eae02f0a",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
