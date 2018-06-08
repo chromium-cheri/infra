@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91bbb8d9_7edccb6a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-08T22:58:39Z",
+      "side": 1,
+      "message": "Here failure_info is a dict rather than a dto (sorry I don\u0027t remember why) so should use failure_info.get(\u0027parent_mastername\u0027) instead. Same for parent_buildername",
+      "range": {
+        "startLine": 445,
+        "startChar": 23,
+        "endLine": 445,
+        "endChar": 53
+      },
+      "revId": "eea3dd720a9562019392ec2f439d0ea4d080a0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
