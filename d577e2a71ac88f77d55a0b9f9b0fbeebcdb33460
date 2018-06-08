@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a444918_98f9d5f6",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-08T20:29:41Z",
+      "side": 1,
+      "message": "Typo: fpr -\u003e for.",
+      "revId": "d577e2a71ac88f77d55a0b9f9b0fbeebcdb33460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43844665_46054711",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-08T20:29:41Z",
+      "side": 1,
+      "message": "Is it OK that this only counts phases that take longer than 30ms?   For fast phases, there is an early return on line 156.",
+      "revId": "d577e2a71ac88f77d55a0b9f9b0fbeebcdb33460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
