@@ -154,6 +154,30 @@
       "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f20f0f0e_23baca5f",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-08T23:27:54Z",
+      "side": 1,
+      "message": "Makes sense to me. If we later discover that we don\u0027t like what Gerrit does when only start line/char are specified, then we could change what Tricium sends later on.",
+      "parentUuid": "ce729573_77f11dd9",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
