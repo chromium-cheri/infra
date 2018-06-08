@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<title>ChopsPrpcClient</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script src="../chops-rpc.js"></script>
+
+<script>
+  'use strict';
+
+  suite('chops-prpc-client', function() {
+
+    test('Simple call', function() {
+      const client = new ChopsPrpcClient();
+      assert.isOk(client);
+    });
+
+    test('constructor defaults', function() {
+      const client = new ChopsPrpcClient();
+      assert.equal(client.host, document.location.host);
+      assert.equal(client.accessToken, null);
+      assert.equal(client.insecure, false);
+    });
+
+    test('call returns a ChopsRpcCall', function() {
+      sinon.stub(window, 'fetch');
+
+      console.log('what')
+      console.log(window.fetch)
+      window.fetch();
+
+      // LEFT OFF: writing this test
+
+      window.fetch.restore();
+    });
+
+  });
+
+  suite('RPCCodes', function() {
+    test('they exist', function() {
+      assert.isOk(RPCCodes);
+      assert.equal(RPCCodes.ALREADY_EXISTS, 6);
+    });
+  });
+
+  suite('GrpcError', function() {
+    test('construction', function() {
+      const error = new GrpcError(13, 'description');
+      assert.equal(error.name, 'GrpcError');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code = 13 desc = description');
+    });
+  });
+
+  suite('HttpError', function() {
+    test('construction', function() {
+      const error = new HttpError(13, 'description');
+      assert.equal(error.name, 'HttpError');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code = 13 desc = description');
+    });
+  });
+</script>
