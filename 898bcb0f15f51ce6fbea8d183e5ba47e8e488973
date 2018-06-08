@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "f03283ab_3b75628c",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-08T19:11:25Z",
+      "side": 1,
+      "message": "Non-code-related suggestion: once this lands can an announcement be sent to monorail-eng@ about new deployment practices? Happy to help with that too.",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7411e2ca_abc6226e",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-08T19:11:25Z",
+      "side": 1,
+      "message": "Is 100 instances what we want? We usually run far fewer than that - last 7 day graph shows a range of 5-15 with some spikes.",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06b63a1_71f68837",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-08T19:11:25Z",
+      "side": 1,
+      "message": "For demo versions that are accessed infrequently, is keeping 1 instance around even necessary? I don\u0027t mind a small wait to access a demo link.",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3197b97_f03e3a8a",
+        "filename": "appengine/monorail/framework/warmup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-08T19:11:25Z",
+      "side": 1,
+      "message": "Optional idea: these could be combined into a base class to save code (but not that many lines, so plz feel free to disregard)",
+      "revId": "898bcb0f15f51ce6fbea8d183e5ba47e8e488973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eecf76ac_eae02f0a",
         "filename": "appengine/monorail/module-besearch.yaml.m4",
         "patchSetId": 1
