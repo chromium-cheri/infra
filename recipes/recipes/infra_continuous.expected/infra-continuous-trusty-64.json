@@ -21,8 +21,12 @@
     ],
     "env_prefixes": {
       "PATH": [
-        "RECIPE_PACKAGE_REPO[depot_tools]",
         "/opt/infra-system/bin"
+      ]
+    },
+    "env_suffixes": {
+      "PATH": [
+        "RECIPE_PACKAGE_REPO[depot_tools]"
       ]
     },
     "infra_step": true,
@@ -179,8 +183,6 @@
       "python",
       "-u",
       "[START_DIR]/infra/build/build.py",
-      "--service-account-json",
-      "/creds/service_accounts/service-account-cipd-builder.json",
       "--no-rebuild",
       "--upload",
       "--json-output",
@@ -188,7 +190,7 @@
       "--builder",
       "infra-continuous-trusty-64",
       "--tags",
-      "buildbot_build:chromium.infra/infra-continuous-trusty-64/123",
+      "luci_build:luci.infra-internal.prod/infra-continuous-trusty-64/123",
       "git_repository:https://chromium.googlesource.com/infra/infra",
       "git_revision:5e03a58dc0850e5137a8ebbce29610670c756aed"
     ],
