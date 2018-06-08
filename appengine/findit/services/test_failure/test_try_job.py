@@ -296,8 +296,6 @@ def GetParametersToScheduleTestTryJob(master_name,
 
   parent_mastername = failure_info.parent_mastername or master_name
   parent_buildername = failure_info.parent_buildername or builder_name
-  parameters['dimensions'] = waterfall_config.GetTrybotDimensions(
-      parent_mastername, parent_buildername)
   parameters['cache_name'] = swarmbot_util.GetCacheName(parent_mastername,
                                                         parent_buildername)
   return RunTestTryJobParameters.FromSerializable(parameters)
