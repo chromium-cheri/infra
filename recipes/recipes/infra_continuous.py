@@ -126,6 +126,14 @@ def RunSteps(api, buildername, official):
     raise ValueError(
         'This recipe is not intended for builder %s. ' % buildername)
 
+  if api.runtime.is_experimental:
+    official = False
+
+  # TODO(tandrii): remove upload rights from buildbot's creds and then
+  # remove this failsafe.
+  if not api.runtime.is_luci:  # pragma: no cover
+    raise ValueError('Running this recipe on buildbot is no longer supported.')
+
   # Prefix the system binary path to PATH so that all Python invocations will
   # use the system Python. This will ensure that packages built will be built
   # aginst the system Python's paths.
@@ -214,13 +222,31 @@ def build_main(api, buildername, official, project_name, repo_url, rev):
 
 def GenTests(api):
 
-  def test(name, is_luci=False, is_experimental=False, **properties):
+  def test(name, is_luci=True, is_experimental=False, **properties):
     default = {
       'path_config': 'generic',
       'buildername': 'infra-continuous-trusty-64',
       'buildnumber': 123,
-      'mastername': 'chromium.infra',
       'repository': 'https://chromium.googlesource.com/infra/infra',
+      'buildbucket': json.dumps({
+        "build": {
+          "bucket": "luci.infra-internal.prod",
+          "created_by": "user:luci-scheduler@appspot.gserviceaccount.com",
+          "created_ts": 1527292217677440,
+          "id": "8945511751514863184",
+          "project": "infra-internal",
+          "tags": [
+            "builder:infra-internal-continuous-trusty-32",
+            ("buildset:commit/gitiles/chrome-internal.googlesource.com/" +
+              "infra/infra_internal/" +
+              "+/2d72510e447ab60a9728aeea2362d8be2cbd7789"),
+            "gitiles_ref:refs/heads/master",
+            "scheduler_invocation_id:9110941813804031728",
+            "user_agent:luci-scheduler",
+          ],
+        },
+        "hostname": "cr-buildbucket.appspot.com"
+      }),
     }
     for k, v in default.iteritems():
       properties.setdefault(k, v)
@@ -247,39 +273,16 @@ def GenTests(api):
     api.platform.name('win'))
 
   yield test(
-      'infra-internal-continuous',
-      buildername='infra-internal-continuous-trusty-32',
-      official=True,
-      mastername='internal.infra',
-      repository=
-          'https://chrome-internal.googlesource.com/infra/infra_internal')
+    'infra-internal-continuous-trusty-64',
+    buildername='infra-internal-continuous-trusty-64',
+    official=True,
+    repository=
+        'https://chrome-internal.googlesource.com/infra/infra_internal')
 
-  for official in [True, False]:
-    yield test(
-        'infra-internal-continuous-luci' + ('-official' if official else ''),
-        is_luci=True,
-        is_experimental=True,
-        buildername='infra-internal-continuous-trusty-32',
-        official=official,
-        repository=
-            'https://chrome-internal.googlesource.com/infra/infra_internal',
-        buildbucket=json.dumps({
-          "build": {
-            "bucket": "luci.infra-internal.ci",
-            "created_by": "user:luci-scheduler@appspot.gserviceaccount.com",
-            "created_ts": 1527292217677440,
-            "id": "8945511751514863184",
-            "project": "infra-internal",
-            "tags": [
-              "builder:infra-internal-continuous-trusty-32",
-              ("buildset:commit/gitiles/chrome-internal.googlesource.com/" +
-                "infra/infra_internal/" +
-                "+/2d72510e447ab60a9728aeea2362d8be2cbd7789"),
-              "gitiles_ref:refs/heads/master",
-              "scheduler_invocation_id:9110941813804031728",
-              "user_agent:luci-scheduler",
-            ],
-          },
-          "hostname": "cr-buildbucket.appspot.com"
-        }),
-      )
+  yield test(
+    'infra-internal-continuous-trusty-64-experimental',
+    buildername='infra-internal-continuous-trusty-64',
+    official=True,
+    is_experimental=True,
+    repository=
+        'https://chrome-internal.googlesource.com/infra/infra_internal')
