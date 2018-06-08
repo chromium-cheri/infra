@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25bbca99_63e43c78",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-08T20:37:17Z",
+      "side": 1,
+      "message": "In the original code (test_try_job.py) these are parent_mastername and parent_buildername, should we do the same here?",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 449,
+        "endChar": 33
+      },
+      "revId": "9216ef25e6f7be17e2f7124f7b9aa836871dc79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
