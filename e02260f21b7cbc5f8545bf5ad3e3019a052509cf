@@ -34,6 +34,24 @@
       "revId": "e02260f21b7cbc5f8545bf5ad3e3019a052509cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f26b71_6f1d4645",
+        "filename": "appengine/findit/model/test/isolated_target_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-08T21:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ec573a_c0b7b968",
+      "revId": "e02260f21b7cbc5f8545bf5ad3e3019a052509cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
