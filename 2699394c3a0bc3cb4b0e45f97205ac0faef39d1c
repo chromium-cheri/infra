@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "632bb2d2_9d2a1675",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-08T00:39:07Z",
+      "side": 1,
+      "message": "This statement may not be strictly true: they could be a googler on a non-google/corp machine.",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "2699394c3a0bc3cb4b0e45f97205ac0faef39d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
