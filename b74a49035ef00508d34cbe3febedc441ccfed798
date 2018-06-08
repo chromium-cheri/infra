@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6413f81c_658426ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5eab136_32ab9daa",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "481828ca_4e2d986e",
         "filename": "go/src/infra/tricium/functions/pylint/Makefile",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8004a0c7_0dbb6b04",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "481828ca_4e2d986e",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0943d380_1e41cea2",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1acc73_751717d7",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "697092e2_485a5091",
         "filename": "go/src/infra/tricium/functions/pylint/Makefile",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ae0a18_b81efe11",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697092e2_485a5091",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "33bd1739_e723f0f0",
+        "filename": "go/src/infra/tricium/functions/pylint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c01df49_f38a637f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3f3daa_6dea380c",
         "filename": "go/src/infra/tricium/functions/pylint/cipd.yaml",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2018-06-08T23:27:54Z",
       "side": 1,
       "message": "As discussed:\n\nI believe that this would work fine assuming this is only run on 64-bit Linux.\n\nAn alternative to bundling python together would be to specify the python cipd package separately in the analyzer definition. One possible (minor?) advantage of this might be that the package would be smaller.",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffc3df46_95b9e908",
+        "filename": "go/src/infra/tricium/functions/pylint/cipd.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f3f3daa_6dea380c",
       "range": {
         "startLine": 7,
         "startChar": 29,
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "30743fec_52b53682",
+        "filename": "go/src/infra/tricium/functions/pylint/cipd.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Got rid of it. Now python and pylint are by themselves.",
+      "parentUuid": "2f043005_99c8a281",
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1ba371_d776cca7",
         "filename": "go/src/infra/tricium/functions/pylint/out/tricium/data/results.json",
         "patchSetId": 3
@@ -171,6 +333,24 @@
       "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f9f853_33d1ab7c",
+        "filename": "go/src/infra/tricium/functions/pylint/out/tricium/data/results.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1ba371_d776cca7",
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "6c1d6645_b6d21a79",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e9b139_af57fb48",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6baf472_df170cf1",
         "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
         "patchSetId": 3
@@ -240,6 +444,30 @@
       "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff3f561_c36b760e",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6baf472_df170cf1",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 85
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "b26729ee_2645d39d",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478a5c02_55c41be3",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbc03ec_88c14001",
         "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
         "patchSetId": 3
@@ -286,6 +538,30 @@
       "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a1a9aed_c8a2c1d4",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-08T23:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbc03ec_88c14001",
+      "range": {
+        "startLine": 94,
+        "startChar": 75,
+        "endLine": 96,
+        "endChar": 61
+      },
+      "revId": "b74a49035ef00508d34cbe3febedc441ccfed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
