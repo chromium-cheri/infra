@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ebb727_3749ffee",
+        "filename": "appengine/findit/model/test/isolated_target_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-08T20:30:05Z",
+      "side": 1,
+      "message": "Try to urlparse the build_url, and then check if str(build_id) is in the parse_result.path\n\nThat way we make sure that the property returns a valid url containing the build.",
+      "revId": "e02260f21b7cbc5f8545bf5ad3e3019a052509cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
