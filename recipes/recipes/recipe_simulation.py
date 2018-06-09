@@ -53,11 +53,17 @@ def RunSteps(api, project_under_test, auth_with_account):
   # This requires getting the refs.cfg from luci_config, reading the local
   # patched version, etc.
   result = api.luci_config.get_project_config(project_under_test, 'recipes.cfg')
-  path = api.json.loads(result['content']).get('recipes_path', '').split('/')
+  cfg_path = result['url'].split(result['revision'])[-1]
+  recipes_path = api.json.loads(result['content']).get('recipes_path', '')
 
   api.step(
       'recipe simulation test', [
-          root_dir.join(*([project_under_test] + path + ['recipes.py'])),
+          root_dir.join(
+              project_under_test,
+              *(recipes_path.split('/') + ['recipes.py'])),
+          '--package', root_dir.join(
+              project_under_test,
+              *cfg_path.split('/')),
           '--use-bootstrap', 'test', 'run',
       ])
 
@@ -74,7 +80,8 @@ def GenTests(api):
       api.luci_config.get_projects(('build',)) +
       api.luci_config.get_project_config(
           'build', 'recipes.cfg',
-          '{"recipes_path": "foobar"}')
+          '{"recipes_path": "foobar"}',
+          path='infra/config/')
   )
 
   yield (
@@ -89,5 +96,6 @@ def GenTests(api):
       api.luci_config.get_projects(('build',)) +
       api.luci_config.get_project_config(
           'build', 'recipes.cfg',
-          '{"recipes_path": "foobar"}')
+          '{}',
+          path='custom/config/dir/')
   )
