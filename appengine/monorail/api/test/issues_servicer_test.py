@@ -88,7 +88,7 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual('proj', actual.blocked_on_issue_refs[0].project_name)
     self.assertEqual(2, actual.blocked_on_issue_refs[0].local_id)
 
-  def testDoDeleteIssueComment_Normal(self):
+  def testDeleteIssueComment_Normal(self):
     """We can delete a comment."""
     request = issues_pb2.DeleteIssueCommentRequest(
         project_name='proj', local_id=1, comment_id=11, delete=True)
@@ -99,3 +99,11 @@ class IssuesServicerTest(unittest.TestCase):
         self.issues_svcr.DeleteIssueComment, mc, request)
 
     self.assertTrue(isinstance(response, empty_pb2.Empty))
+
+  def testUpdateApproval(self):
+    """We can update an approval."""
+    request = issues_pb2.UpdateApproval()
+    request.issue_ref.project_name = 'proj'
+    request.issue_ref.local_id = 1
+    _mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
