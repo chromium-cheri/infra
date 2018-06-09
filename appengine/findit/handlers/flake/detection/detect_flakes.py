@@ -2,12 +2,22 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from gae_libs.appengine_util import IsStaging
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
+from services.flake_detection import detect_cq_false_rejection_flakes
 
 
 class DetectCQFalseRejectionFlakes(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
-  def HandleGet(self):  # pragma: no cover
+  def HandleGet(self):
+    # Only triggers detections on staging for experimental and debugging
+    # purposes.
+
+    ## TODO: use task queue, and set miximum as 1.
+    if not IsStaging():
+      return {'return_code': 200}
+
+    detect_cq_false_rejection_flakes.QueryAndStoreFlakes()
     return {'return_code': 200}
