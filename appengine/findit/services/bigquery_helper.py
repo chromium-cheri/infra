@@ -202,6 +202,8 @@ def QueryRequest(client, project_id, query, timeout=_TIMEOUT_MS):
   request = client.jobs().query(projectId=project_id, body=body)
   response = request.execute(num_retries=_REQUEST_RETRIES)
 
+  print response
+
   if response.get('errors'):
     logging.error('QueryRequest reported errors: %s', response.get('errors'))
     return False, []
