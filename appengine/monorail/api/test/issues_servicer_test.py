@@ -17,6 +17,7 @@ from components.prpc import server
 from api import issues_servicer
 from api.api_proto import issues_pb2
 from api.api_proto import issue_objects_pb2
+from api.api_proto import common_pb2
 from framework import authdata
 from framework import monorailcontext
 from testing import fake
@@ -88,7 +89,7 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual('proj', actual.blocked_on_issue_refs[0].project_name)
     self.assertEqual(2, actual.blocked_on_issue_refs[0].local_id)
 
-  def testDoDeleteIssueComment_Normal(self):
+  def testDeleteIssueComment_Normal(self):
     """We can delete a comment."""
     request = issues_pb2.DeleteIssueCommentRequest(
         project_name='proj', local_id=1, comment_id=11, delete=True)
@@ -99,3 +100,24 @@ class IssuesServicerTest(unittest.TestCase):
         self.issues_svcr.DeleteIssueComment, mc, request)
 
     self.assertTrue(isinstance(response, empty_pb2.Empty))
+
+  def testUpdateApproval(self):
+    """We can update an approval."""
+
+    issue_ref = common_pb2.IssueRef(project_name='proj', local_id=1)
+    field_ref = common_pb2.FieldRef(field_name='LegalApproval')
+    # TODO
+    approval_delta = issue_objects_pb2.ApprovalDelta()
+
+    request = issues_pb2.UpdateApprovalRequest(
+        issue_ref=issue_ref, field_ref=field_ref, approval_delta=approval_delta,
+        comment_content='Well, actually'
+    )
+    request.issue_ref.project_name = 'proj'
+    request.issue_ref.local_id = 1
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+
+    response = self.CallWrapped(self.issues_svcr.UpdateApproval, mc, request)
+
+    _actual = response.issue

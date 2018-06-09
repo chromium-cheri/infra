@@ -559,6 +559,8 @@ class WorkEnv(object):
       send_notifications.PrepareAndSendApprovalChangeNotification(
           issue_id, approval_id, self.mc.request.host, comment_pb.id)
 
+    return approval_value, comment_pb
+
   def UpdateIssue(self, issue, delta, comment_content, send_email=True):
     """Update an issue, TODO: iff the signed in user may edit it.
 
