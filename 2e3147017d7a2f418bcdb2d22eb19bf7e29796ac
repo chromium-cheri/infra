@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9f8592_5a4409a2",
+        "filename": "recipes/recipes/sync_submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-11T21:35:03Z",
+      "side": 1,
+      "message": "please add api.runtime(is_luci\u003dTrue) here and in other tests below. This is also useful in showing expectation diff for bbot vs luci.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "2e3147017d7a2f418bcdb2d22eb19bf7e29796ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
