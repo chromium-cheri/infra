@@ -7,6 +7,7 @@ from recipe_engine.recipe_api import Property
 DEPS = [
   'sync_submodules',
   'recipe_engine/properties',
+  'recipe_engine/runtime',
 ]
 
 
@@ -31,6 +32,11 @@ def RunSteps(api, enable_recurse_deps, disable_path_prefix):
 
 def GenTests(api):
   yield api.test('basic') + api.properties(buildername='foo_builder')
+  yield (
+      api.test('basic_experimental') +
+      api.properties(buildername='foo_builder') +
+      api.step_data('git diff-index', retcode=1) +
+      api.runtime(is_luci=True, is_experimental=True))
   yield (
       api.test('basic_with_diff') +
       api.properties(buildername='foo_builder') +
