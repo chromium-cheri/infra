@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "a1f000f5_98648be5",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-11T21:24:46Z",
+      "side": 1,
+      "message": "Can this be a more standard term such as \"Discard\" or \"Cancel\"?",
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec075db_522a0fbc",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-11T21:24:46Z",
+      "side": 1,
+      "message": "Can we remove the \"(Optional)\"?  How about \"Comment to explain this change\"?",
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80c5b789_ba969b3e",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 2
