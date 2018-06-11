@@ -17,7 +17,7 @@ from libs import time_util
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from services import culprit_action
 from services import gerrit
-from services.flake_failure import data_point_util
+from services import git
 from services.flake_failure import flake_constants
 from services.flake_failure import pass_rate_util
 from services.parameters import CreateRevertCLParameters
@@ -105,6 +105,11 @@ def CreateAndSubmitRevert(parameters, runner_id):
         'Not reverting: RevertCulprit wasn\'t able to create a revert.')
     return False
 
+  if not CanSubmitRevert(culprit.revision):
+    analysis.Update(has_created_autorevert=True)
+    analysis.LogInfo('Not reverting: CanSubmitRevert returned false.')
+    return False
+
   submit_revert_paramters = SubmitRevertCLParameters(
       cl_key=culprit.key.urlsafe(),
       revert_status=revert_status,
@@ -114,6 +119,7 @@ def CreateAndSubmitRevert(parameters, runner_id):
   if submit_revert_status != gerrit.COMMITTED:
     analysis.LogInfo(
         'Not reverting: CommitRevert wasn\'t able to submit the revert')
+    analysis.Update(has_created_autorevert=True)
     return False
 
   analysis.Update(
@@ -157,6 +163,10 @@ def CanRevertForAnalysis(analysis):
           previous_data_point.pass_rate,
           flake_constants.PASS_RATE_TEST_NOT_FOUND) and
       gerrit.WasCulpritCommittedWithinTime(culprit.repo_name, culprit.revision))
+
+
+def CanSubmitRevert(revision):
+  return not git.GetLaterChangesBySameAuthor(revision)
 
 
 def CulpritAddedNewFlakyTest(analysis, culprit_commit_position):

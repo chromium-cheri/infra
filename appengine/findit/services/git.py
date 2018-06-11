@@ -45,17 +45,7 @@ def PullChangeLogs(start_revision, end_revision):
     }
   """
   if not start_revision:
-    # If cannot find any last_pass to be used as start_revision, return empty
-    # change logs.
-    # Unlike end_revision is None which indicates something is wrong in Findit,
-    # start_revision is None is an unfortunate corner case that failure(s) in
-    # current build kept happening in too many previous builds continuously, and
-    # Findit should end the analysis gracefully.
     return {}
-
-  # End revision is the chromium_revision of the current failed build, it should
-  # not be None.
-  assert end_revision, 'No end_revision when pull change logs'
 
   git_repo = CachedGitilesRepository(FinditHttpClient(), _CHROMIUM_REPO_URL)
   change_logs = {}
@@ -146,3 +136,17 @@ def CountRecentCommits(repo_url,
       else:
         return count
   return count
+
+
+def GetLaterChangesBySameAuthor(revision):
+  """Gets changes that are written by the same author of the original cl."""
+  git_repo = CachedGitilesRepository(FinditHttpClient(), _CHROMIUM_REPO_URL)
+  original_cl_change_log = git_repo.GetChangeLog(revision)
+  author_email = original_cl_change_log.author.email
+  changes_with_the_same_author = []
+
+  later_changes = PullChangeLogs(revision, None)
+  for change_log in later_changes:
+    if change_log.author.email == author_email:
+      changes_with_the_same_author.append(change_log.revision)
+  return changes_with_the_same_author
