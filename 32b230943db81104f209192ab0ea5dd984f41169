@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c5b789_ba969b3e",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-11T21:10:17Z",
+      "side": 1,
+      "message": "Feel free to act on this info now or eventually:\n\nSome of these statuses can only be set to/changed from by approvers:\nNA, Approved, NotApproved.\n\nNotSet should only be the status at the beginning. Once someone changes it, no one can change it back to NotSet.\n\nSo, NotSet should never be given as an option.\nAnd ideally, unless you\u0027re an approver, NA, Approved, NotApproved should be disabled.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
