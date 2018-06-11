@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83f8489_4826c671",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-11T19:03:21Z",
+      "side": 0,
+      "message": "This looks like a change we probably don\u0027t want to commit. Could we add these lines back?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "7f473334aef452afb7eedffd75f88e31f2726002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce0fac5_bc3a8fe1",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-11T19:03:21Z",
+      "side": 0,
+      "message": "Same as in the other .yaml file. Is removing these lines intentional?",
+      "revId": "7f473334aef452afb7eedffd75f88e31f2726002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
