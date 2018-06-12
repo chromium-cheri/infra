@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c8adf17_ccc6b890",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-12T02:29:41Z",
+      "side": 1,
+      "message": "got tired of this copy-pasta https://chromium-review.googlesource.com/#/c/infra/luci/recipes-py/+/1096658",
+      "revId": "37709f53e0bb017ef14481ccc712beaf99de4def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
