@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "037f68fa_a59bf11c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T23:25:09Z",
+      "side": 1,
+      "message": "Optional: No need to explicitly write \"multiples of 8\" in the comment here.",
+      "range": {
+        "startLine": 154,
+        "startChar": 33,
+        "endLine": 154,
+        "endChar": 52
+      },
+      "revId": "c3256817f647ebf496d080c6f3858735ba9f3666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7563701e_fb3a409c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T23:25:09Z",
+      "side": 1,
+      "message": "Yep - my understanding of the replacement is that it\u0027s \"replace this range with this text\". We should explicitly supply the range to replace. In some cases it could be the same as the range for the comment itself, but in some cases it could be different.\n\nGerrit REST API reference:\nhttps://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#fix-suggestion-info\n\nSo for example, if the range is the same as the comment range, then I\u0027d expect the replacement should be empty string here.\n\nTricium Replacement message definition: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/data.proto?l\u003d164",
+      "revId": "c3256817f647ebf496d080c6f3858735ba9f3666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
