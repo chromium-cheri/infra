@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9688537a_df61733c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T23:30:33Z",
+      "side": 1,
+      "message": "(This can be edited in the Gerrit UI)",
+      "parentUuid": "9ef8fa78_559c11e8",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac2c6fa2_ba08095f",
         "filename": "go/src/infra/tricium/functions/pylint/.gitignore",
         "patchSetId": 4
