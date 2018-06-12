@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb5e348_2d48e7c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T17:05:46Z",
+      "side": 1,
+      "message": "For consistency with other CL summaries, the period can be removed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2c6fa2_ba08095f",
+        "filename": "go/src/infra/tricium/functions/pylint/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T17:05:46Z",
+      "side": 1,
+      "message": "Maybe pylint_parser could be added here too.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a3d479_867e009f",
+        "filename": "go/src/infra/tricium/functions/pylint/out/tricium/data/results.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T17:05:46Z",
+      "side": 1,
+      "message": "This file should not be committed.",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91506793_1c5e5974",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T17:05:46Z",
+      "side": 1,
+      "message": "To make the connection here clearer, you could optionally add: \"so we don\u0027t need to look at the error returned by Wait\".",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae9d0d7_9a734de6",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-12T17:05:46Z",
+      "side": 1,
+      "message": "Explicitly referencing other implementation details in a comment like this makes me feel a bit uneasy, because sometimes parts of code are updated and people forget to update comments.\n\nRather than this comment here, what do you think about adding a comment in the function comment (above the declaration) saying that this function must send true into the done channel when function is finished?",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
