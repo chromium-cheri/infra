@@ -160,9 +160,12 @@ def _UpdateFirstFailureOnTestLevel(master_name, builder_name,
                                  step_name, http_client)
 
     if not step or not step.log_data:
-      raise Exception(
-          'Failed to get swarming test results for build %s/%s/%d.' %
-          (master_name, builder_name, build_number))
+      # Step might not run in the build or run into an exception, keep
+      # trying previous builds.
+      logging.warning(
+          'Failed to get swarming test results for build %s/%s/%d/%s.' %
+          (master_name, builder_name, build_number, step_name))
+      continue
 
     if step.log_data.lower() == 'flaky':
       failed_test_log = {}

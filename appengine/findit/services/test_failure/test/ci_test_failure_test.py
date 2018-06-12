@@ -8,7 +8,6 @@ import os
 
 from common.findit_http_client import FinditHttpClient
 from model.wf_step import WfStep
-from services import step_util
 from services import swarmed_test_util
 from services import swarming
 from services.parameters import TestFailureInfo
@@ -420,10 +419,26 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
         }
     }
     failed_step = TestFailedStep.FromSerializable(failed_step_serializable)
-    with self.assertRaises(Exception):
-      ci_test_failure._UpdateFirstFailureOnTestLevel(
-          master_name, builder_name, build_number, step_name, failed_step,
-          [223, 222, 221], FinditHttpClient())
+    ci_test_failure._UpdateFirstFailureOnTestLevel(master_name, builder_name,
+                                                   build_number, step_name,
+                                                   failed_step, [223, 222, 221],
+                                                   FinditHttpClient())
+    expected_failed_step = {
+        'current_failure': 223,
+        'first_failure': 223,
+        'last_pass': 221,
+        'supported': True,
+        'list_isolated_data': None,
+        'tests': {
+            'Unittest2.Subtest1': {
+                'current_failure': 223,
+                'first_failure': 223,
+                'last_pass': 221,
+                'base_test_name': 'Unittest2.Subtest1'
+            }
+        }
+    }
+    self.assertEqual(expected_failed_step, failed_step.ToSerializable())
 
   def testUpdateFailureInfoBuildsUpdateBuilds(self):
     failed_steps = {
