@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36297617_854ccec5",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "Sgtm, done",
+      "parentUuid": "f955e4cf_31109ac2",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db8e09cb_2c88eb79",
         "filename": "crdx/chopsui/chops-prpc-client.js",
         "patchSetId": 11
@@ -69,6 +93,30 @@
       "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d4c014_9979a6d8",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "Great idea, done",
+      "parentUuid": "ae3af667_d2048d8e",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,54 @@
     },
     {
       "key": {
+        "uuid": "67304c15_3f36722a",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "Are messages a JS object? Can messages be empty?",
+      "parentUuid": "e38884b6_9df2a9e0",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd66fff4_ab494ac9",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "I saw your earlier comment about that and forgot to address it - I\u0027ll move that argument to the constructor to be consistent but it feels awkward in the following way.\n\nIn Monorail we have a bunch of different types of objects, like issues, users, etc. Each of these objects has their own API service, like IssueService, UserService, etc. Therefore on a complicated page that needs to load n types of objects, that page will need to instantiate n nearly identical RpcClients. It seems cleaner to me, if all those classes will only differ by one string variable, just to combine them all into one class.",
+      "parentUuid": "08ee7515_e165ed6f",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff5db52_296dccad",
         "filename": "crdx/chopsui/chops-prpc-client.js",
         "patchSetId": 11
@@ -129,6 +225,30 @@
       "writtenOn": "2018-06-12T14:03:39Z",
       "side": 1,
       "message": "is the plan to do communication in binary?",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2e9ee4_4b7cf6a8",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "I\u0027m unclear what we want here. Should I call response.json() and return that?",
+      "parentUuid": "eff5db52_296dccad",
       "range": {
         "startLine": 59,
         "startChar": 16,
@@ -161,6 +281,30 @@
       "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0ab5a4_d1918e10",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "My strategy was for the latter channel to be purposefully uncaught errors that should be caught in development like missing arguments. We throw run-time errors as Error though, so this wouldn\u0027t work entirely. Simplified to reject with all errors.",
+      "parentUuid": "451a4d2f_766412ab",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +351,54 @@
       "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007b44ee_3d1d5c73",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62d0435_32f9c66b",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 18
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55693a0_8f8efd54",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-12T18:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e494130b_9f6ae846",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
