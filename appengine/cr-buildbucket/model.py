@@ -144,6 +144,8 @@ class Build(ndb.Model):
   tags = ndb.StringProperty(repeated=True)
   # immutable arbitrary build parameters.
   parameters = ndb.JsonProperty()
+  # like parameters, but includes server-computed values.
+  parameters_actual = ndb.JsonProperty()
   # PubSub message parameters for build status change notifications.
   pubsub_callback = ndb.StructuredProperty(PubSubCallback, indexed=False)
   # id of the original build that this build was derived from.
