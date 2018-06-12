@@ -7,6 +7,7 @@ package driver
 import (
 	"encoding/base64"
 	"fmt"
+	"strconv"
 
 	"github.com/golang/protobuf/proto"
 	ds "go.chromium.org/gae/service/datastore"
@@ -104,6 +105,7 @@ func swarmingTags(c context.Context, worker string, runID int64) []string {
 	}
 	tags := []string{
 		"tricium:1",
+		"run_id:" + strconv.FormatInt(runID, 10),
 		"function:" + function,
 		"platform:" + platform,
 	}

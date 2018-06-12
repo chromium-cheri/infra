@@ -68,7 +68,7 @@ func TestHelperFunctions(t *testing.T) {
 		ctx := triciumtest.Context()
 
 		So(ds.Put(ctx, &track.AnalyzeRequest{
-			ID:            1,
+			ID:            123,
 			Project:       "my-luci-config-project-id",
 			GitURL:        "http://my-gerrit.com/my-project",
 			GitRef:        "refs/changes/97/597/2",
@@ -78,7 +78,7 @@ func TestHelperFunctions(t *testing.T) {
 		}), ShouldBeNil)
 
 		So(ds.Put(ctx, &track.AnalyzeRequest{
-			ID:      2,
+			ID:      321,
 			Project: "another-luci-config-project-id",
 			GitURL:  "http://my-nongerrit.com/repo-url",
 			GitRef:  "refs/foo",
@@ -86,8 +86,9 @@ func TestHelperFunctions(t *testing.T) {
 		}), ShouldBeNil)
 
 		Convey("Swarming tags include Gerrit details for Gerrit requests", func() {
-			So(swarmingTags(ctx, "Spacey_UBUNTU", 1), ShouldResemble, []string{
+			So(swarmingTags(ctx, "Spacey_UBUNTU", 123), ShouldResemble, []string{
 				"tricium:1",
+				"run_id:123",
 				"function:Spacey",
 				"platform:UBUNTU",
 				"gerrit_project:my-project",
@@ -99,8 +100,9 @@ func TestHelperFunctions(t *testing.T) {
 		})
 
 		Convey("Swarming tags omit Gerrit details for non-Gerrit requests", func() {
-			So(swarmingTags(ctx, "Pylint_UBUNTU", 2), ShouldResemble, []string{
+			So(swarmingTags(ctx, "Pylint_UBUNTU", 321), ShouldResemble, []string{
 				"tricium:1",
+				"run_id:321",
 				"function:Pylint",
 				"platform:UBUNTU",
 			})
@@ -108,8 +110,9 @@ func TestHelperFunctions(t *testing.T) {
 		})
 
 		Convey("Swarming tags omit Gerrit details if run not found", func() {
-			So(swarmingTags(ctx, "Spacey_UBUNTU", 3), ShouldResemble, []string{
+			So(swarmingTags(ctx, "Spacey_UBUNTU", 789), ShouldResemble, []string{
 				"tricium:1",
+				"run_id:789",
 				"function:Spacey",
 				"platform:UBUNTU",
 			})
