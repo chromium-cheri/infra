@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b975fa54_6d3c0eda",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-12T21:57:53Z",
+      "side": 1,
+      "message": "Changed to \"Cancel\".",
+      "parentUuid": "a1f000f5_98648be5",
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec075db_522a0fbc",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "32b230943db81104f209192ab0ea5dd984f41169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02461f23_4450c194",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-12T21:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec075db_522a0fbc",
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "32b230943db81104f209192ab0ea5dd984f41169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713290aa_8871ec28",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-12T21:57:53Z",
+      "side": 1,
+      "message": "Thanks! This is useful to know. Changed the code to do this.",
+      "parentUuid": "80c5b789_ba969b3e",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "32b230943db81104f209192ab0ea5dd984f41169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
