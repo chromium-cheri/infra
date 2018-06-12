@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "076e9264_0e825d04",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "Nit: need space after colon.",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e04778_c15c4f88",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "It\u0027s confusing to use local variable \"labels\" here given that one of the function parameters is named \"labels\".  Also, \"label\" sounds like it would be the entire key-value label, when really LabelsByPrefix() returns just the value part of those labels.",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bc7efb_0ad77a6e",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "I think this code creates field values for all key-value labels, even if they are not enums.  You could limit it to only emums by checking \"lower_field_name in enum_names_by_lower\".",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f66c85_5073e8d0",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e520f455_c1fb4887",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "You could add is_derived\u003dfv.derived here.  We don\u0027t currently have any derived field values, but a lot of the code supports it and we could offer them in the future.",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6110aa90_aee2feb7",
+        "filename": "appengine/monorail/api/test/converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-12T22:50:02Z",
+      "side": 1,
+      "message": "Try some key-value labels that are not enums.",
+      "revId": "6f22aa8a35e993029964f402b3ff089e612cec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
