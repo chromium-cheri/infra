@@ -41,7 +41,7 @@ class SwarmbucketTest(testing.AppengineTestCase):
     mock_fetch.return_value = collections.namedtuple(
         'Result', ['content', 'status_code', 'headers'])(
             status_code=200, content=_MOCK_TASK_DEF_RESPONSE, headers={})
-    dimensions = swarmbucket.GetDimensionsForBuilder('Linux x64')
+    dimensions = swarmbucket.GetDimensionsForBuilder('Linux x64', http_client_appengine.HttpClientAppengine())
     self.assertEqual(['cpu:x86-64', 'os:Ubuntu-14.04', 'pool:Chrome.LUCI'],
                      dimensions)
 
@@ -50,5 +50,5 @@ class SwarmbucketTest(testing.AppengineTestCase):
     mock_fetch.return_value = collections.namedtuple(
         'Result', ['content', 'status_code', 'headers'])(
             status_code=501, content=_MOCK_TASK_DEF_RESPONSE, headers={})
-    dimensions = swarmbucket.GetDimensionsForBuilder('Linux x64')
+    dimensions = swarmbucket.GetDimensionsForBuilder('Linux x64', http_client_appengine.HttpClientAppengine())
     self.assertFalse(dimensions)

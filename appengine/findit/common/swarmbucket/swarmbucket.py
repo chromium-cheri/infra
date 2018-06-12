@@ -5,18 +5,18 @@
 
 import json
 
-from common.findit_http_client import FinditHttpClient
 
 _DEFAULT_SWARMBUCKET_SERVICE_URL = ('https://cr-buildbucket.appspot.com'
                                     '/_ah/api/swarmbucket/v1')
 _DEFAULT_WATERFALL_BUCKET = 'luci.chromium.ci'
 
 
-def _CallSwarmbucketAPI(base_url, api_name, request_data):
+def _CallSwarmbucketAPI(base_url, api_name, request_data, http_client):
+  print 'calling', api_name, request_data
   endpoint = '%s/%s' % (base_url, api_name)
   data = json.dumps(request_data)
   headers = {'Content-Type': 'application/json; charset=UTF-8'}
-  status_code, content, _response_headers = FinditHttpClient().Post(
+  status_code, content, _response_headers = http_client.Post(
       endpoint, data, headers=headers)
   if status_code == 200:
     return json.loads(content)
@@ -24,6 +24,7 @@ def _CallSwarmbucketAPI(base_url, api_name, request_data):
 
 
 def GetDimensionsForBuilder(builder,
+                            http_client,
                             bucket=_DEFAULT_WATERFALL_BUCKET,
                             service_url=_DEFAULT_SWARMBUCKET_SERVICE_URL):
   """Gets the dimensions for replicating builder's configuration.
@@ -36,14 +37,14 @@ def GetDimensionsForBuilder(builder,
         production service url.
   Returns: A list of colon separated strings of the form "key:value".
   """
-  request = {
+  request = {'build_request':{
       'bucket': bucket,
       'parameters_json': json.dumps({
           'builder_name': builder
       })
-  }
+  }}
 
-  response = _CallSwarmbucketAPI(service_url, 'get_task_def', request)
+  response = _CallSwarmbucketAPI(service_url, 'get_task_def', request, http_client)
   # The response to get task definition contains a single key('task_definition')
   # and its value is a serialized dict that contains, among other things, a
   # 'properties' key wich in turn contains a 'dimensions' key.
