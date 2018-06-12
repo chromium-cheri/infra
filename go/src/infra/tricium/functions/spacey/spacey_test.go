@@ -184,3 +184,58 @@ func TestMergingSimilarComments(t *testing.T) {
 		So(mergeComments(organizedComments, "test.file"), ShouldResemble, inputComments)
 	})
 }
+
+func TestTrailingSpaceSuggestions(t *testing.T) {
+	Convey("Suggest to get rid of trailing space at the end of a line", t, func() {
+		So(checkTrailingSpace("test.file", "code    ", 1), ShouldResemble, &tricium.Data_Comment{
+			Path:      "test.file",
+			Category:  "Spacey/TrailingSpace",
+			Message:   "Found trailing space",
+			StartLine: 1,
+			EndLine:   1,
+			StartChar: 4,
+			EndChar:   7,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "code",
+						},
+					},
+				},
+			},
+		})
+	})
+}
+
+func TestWhitespaceMixSuggestions(t *testing.T) {
+	Convey("Suggest getting rid of whitespace mix by using either all tabs or all spaces", t, func() {
+		So(checkSpaceMix("test.file", "        \tsome code", 1), ShouldResemble, &tricium.Data_Comment{
+			Path:      "test.file",
+			Category:  "Spacey/SpaceMix",
+			Message:   "Found mix of white space characters",
+			StartLine: 1,
+			EndLine:   1,
+			StartChar: 0,
+			EndChar:   8,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "                some code",
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\t\tsome code",
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
+		})
+	})
+}
