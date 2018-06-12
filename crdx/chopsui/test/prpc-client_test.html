@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<title>PrpcClient Test</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<script type="module">
+  'use strict';
+  import PrpcClient, {
+    RPCCodes,
+    GrpcError,
+    HttpError,
+  } from "../prpc-client.js";
+
+  suite('PrpcClient', function() {
+
+    test('constructor defaults', function() {
+      const client = new PrpcClient('service');
+      assert.equal(client.host, document.location.host);
+      assert.equal(client.accessToken, null);
+      assert.equal(client.insecure, false);
+    });
+
+    test('call returns a Promise', function() {
+      const client = new PrpcClient('service');
+      const fetchStub = sinon.stub(window, 'fetch');
+      const response = new Response();
+      response.headers['X-Prpc-Grpc-Code'] = 0;
+      fetchStub.returns(new Promise((resolve, reject) => resolve(response)));
+      const returnVal = client.call('service', 'method');
+      assert.isTrue(returnVal instanceof Promise);
+      window.fetch.restore();
+    });
+
+    // TODO(jeffcarp): Write more tests.
+  });
+
+  suite('RPCCodes', function() {
+    test('they exist', function() {
+      assert.isOk(RPCCodes);
+      assert.equal(RPCCodes.ALREADY_EXISTS, 6);
+    });
+  });
+
+  suite('GrpcError', function() {
+    test('constructor', function() {
+      const error = new GrpcError(13, 'description');
+      assert.equal(error.name, 'GrpcError');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code = 13 desc = description');
+    });
+  });
+
+  suite('HttpError', function() {
+    test('constructor', function() {
+      const error = new HttpError(13, 'description');
+      assert.equal(error.name, 'HttpError');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code = 13 desc = description');
+    });
+  });
+</script>
