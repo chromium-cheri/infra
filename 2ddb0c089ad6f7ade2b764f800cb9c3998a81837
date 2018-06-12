@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "67ee6598_c4710965",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "i see. Indeed, you are right. It is better not to have service at the class level. Moreover, the go equivalent of this class actually accepts service as a Call parameter https://godoc.org/go.chromium.org/luci/grpc/prpc#Client.Call\n\nsorry about that!",
+      "parentUuid": "fd66fff4_ab494ac9",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eff5db52_296dccad",
         "filename": "crdx/chopsui/chops-prpc-client.js",
         "patchSetId": 11

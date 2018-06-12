@@ -2,6 +2,253 @@
   "comments": [
     {
       "key": {
+        "uuid": "3cda5e3f_93935720",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "http://usejsdoc.org/tags-returns.html suggests to describe the return value here, not in separate block",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd5359d_5c23089b",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "a part of this comment is jsdoc and a part is not. Why inconsistency? jsdoc defines a way to document parameters (http://usejsdoc.org/tags-param.html) and return values.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bc921e_ead21245",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "this part of the code seems unnecessary. Why call cannot be an async function?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9b2e10_1291b291",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "Nothing wrong happened at the HTTP level. I think ProtocolError would be a more accurate name for this error.",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a136f57_796414ae",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "i think you meant `new RPCCode(...)`\n\nregardless, I think it would be more memory-efficient to do a lookup in a hash object than recreating a new RPC code each time. Then the error handling code is simpler too (no need to try..catch)",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2badbb1_f6703298",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "let\u0027s use same protocol for input/output, for simplicity. `json()` here",
+      "range": {
+        "startLine": 87,
+        "startChar": 36,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b48d7f1_f47e5d7f",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "how is this error message more useful than the one we caught? it does not tell, for example, what was wrong with the response",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b28fc77_bc89c5d9",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "did you mean to remove this?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 3
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1130b51b_630e90c4",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "this behavior does not match docs in L24",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36d0915_5f72cda5",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 7
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c778f55_67906dfa",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "also\n\n  \u0027accept\u0027: \u0027application/json\u0027",
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ed57be8_5b8459bf",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 12
@@ -18,6 +265,75 @@
         "startChar": 12,
         "endLine": 119,
         "endChar": 35
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e5e900_9c73439f",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "body is not a header",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f208adf8_e02feced",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "headers.authorization",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54eeca7_077b66f2",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "this is not how @enum works, it seems. The example in http://usejsdoc.org/tags-enum.html implies that the documented symbol should be a variable which is a JSON object which has a property per enum member. \n\nbesides, how do you expect a client to check error code?\n\n  try {\n     // make RPC\n  } catch (err) {\n    if err.code \u003d\u003d \u003chow do I check that it is NotFound\u003e {\n    }\n  }\n\nthe RPCCode class can be used for values though, so that RpcCodes.NOT_FOUND is an instance of RpcCode, for example.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 17
       },
       "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -64,6 +380,121 @@
         "startChar": 8,
         "endLine": 146,
         "endChar": 13
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d586f598_cd619614",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "at this point, this is NaN, so this error message wouldn\u0027t be useful",
+      "range": {
+        "startLine": 147,
+        "startChar": 65,
+        "endLine": 147,
+        "endChar": 69
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e1307e_eedae451",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "this is false because code is a number",
+      "range": {
+        "startLine": 150,
+        "startChar": 9,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83a6203_efc769df",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "i think it would be simpler if we had a hash object that maps a numeric code to a name and toString() would simply read the name from there",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 5
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe91eec_6307b455",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "why is this needed? why a client cannot use https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof\n\nsame for HttpError.name",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 28
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d069b4_f70c10f5",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T20:52:48Z",
+      "side": 1,
+      "message": "status\n\nor httpStatus if HttpError is renamed to ProtocolError",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 18
       },
       "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
