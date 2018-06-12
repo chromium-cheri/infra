@@ -43,7 +43,8 @@ def ConvertApproval(approval_value, users_by_id, config, phase=None):
   if fd:
     approval_name = fd.field_name
 
-  field_ref = common_pb2.FieldRef(field_name=approval_name)
+  field_ref = common_pb2.FieldRef(
+      field_name=approval_name, type=ConvertFieldType(fd.field_type))
   approver_refs = ConvertUserRefs(approval_value.approver_ids, [], users_by_id)
   setter_ref = ConvertUserRef(approval_value.setter_id, None, users_by_id)
 
@@ -63,6 +64,7 @@ def ConvertApproval(approval_value, users_by_id, config, phase=None):
       status=status, set_on=set_on, setter_ref=setter_ref,
       subfield_values=subfield_values, phase_ref=phase_ref)
   return result
+
 
 
 def ConvertStatusRef(explicit_status, derived_status, config):
@@ -146,10 +148,21 @@ def ConvertIssueRefs(issue_ids, related_refs_dict):
   return [ConvertIssueRef(related_refs_dict[iid]) for iid in issue_ids]
 
 
-def ConvertFieldValueItem(field_name, value, is_derived=False):
+def ConvertFieldType(field_type):
+  """Use the given protorpc FieldTypes enum to create a protoc FieldType."""
+  return common_pb2.FieldType.Value(field_type.name)
+
+
+def ConvertFieldRef(field_name, field_type):
+  """Convert a field name and protorpc FieldType into a protoc FieldRef."""
+  return common_pb2.FieldRef(field_name=field_name,
+                             type=ConvertFieldType(field_type))
+
+
+def ConvertFieldValueItem(field_name, value, field_type, is_derived=False):
   """Convert one field value view item into a protoc FieldValue."""
   fv = issue_objects_pb2.FieldValue(
-      field_ref=common_pb2.FieldRef(field_name=field_name),
+      field_ref=ConvertFieldRef(field_name, field_type),
       value=str(value.val),
       is_derived=is_derived)
   return fv
@@ -160,9 +173,12 @@ def ConvertFieldValueViews(field_value_views):
   """Convert FieldValueView objects to protoc FieldValue objects."""
   result = []
   for fvv in field_value_views:
-    result.extend([ConvertFieldValueItem(fvv.field_name, item)
+    result.extend([ConvertFieldValueItem(fvv.field_name, item,
+                                         fvv.fd.field_type)
                    for item in fvv.values])
-    result.extend([ConvertFieldValueItem(fvv.field_name, item, is_derived=True)
+    result.extend([ConvertFieldValueItem(fvv.field_name, item,
+                                         fvv.fd.field_type,
+                                         is_derived=True)
                    for item in fvv.derived_values])
   return result
 
