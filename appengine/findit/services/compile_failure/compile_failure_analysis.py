@@ -210,6 +210,13 @@ def HeuristicAnalysisForCompile(heuristic_params):
       failure_info, FinditHttpClient())
 
   # 3. Gets change_logs.
+  # Allows no start revision to pull change logs, but end revision must be there
+  # Lacking end_revision indicates something is wrong in Findit,
+  # while start_revision is None is an unfortunate corner case that failure(s)
+  # in current build kept happening in too many previous builds continuously
+  # and Findit should end the analysis gracefully.
+  assert failure_info.chromium_revision, (
+      'No end_revision when pulling change logs.')
   change_logs = git.PullChangeLogs(
       ci_failure.GetGoodRevision(failure_info), failure_info.chromium_revision)
 
