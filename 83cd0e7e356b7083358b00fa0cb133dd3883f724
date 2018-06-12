@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ef8fa78_559c11e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-12T18:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb5e348_2d48e7c4",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac2c6fa2_ba08095f",
         "filename": "go/src/infra/tricium/functions/pylint/.gitignore",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6cfd39f9_a1e0677b",
+        "filename": "go/src/infra/tricium/functions/pylint/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-12T18:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2c6fa2_ba08095f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9a3d479_867e009f",
         "filename": "go/src/infra/tricium/functions/pylint/out/tricium/data/results.json",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc7f2e9_a3f45ce5",
+        "filename": "go/src/infra/tricium/functions/pylint/out/tricium/data/results.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-12T18:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a3d479_867e009f",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "d4eda78f_ff64ba38",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-12T18:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91506793_1c5e5974",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae9d0d7_9a734de6",
         "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
         "patchSetId": 4
@@ -96,6 +180,24 @@
       "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e83334_08a24beb",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-12T18:07:48Z",
+      "side": 1,
+      "message": "You\u0027re right! I hadn\u0027t thought about it that way. I\u0027ll change that.",
+      "parentUuid": "5ae9d0d7_9a734de6",
+      "revId": "83cd0e7e356b7083358b00fa0cb133dd3883f724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
