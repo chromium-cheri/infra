@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5801e3f0_c2053328",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-12T01:20:34Z",
+      "side": 1,
+      "message": "This line is a little bit confusing, the function name indicates it turns a link, but it seems that what gets actually returned is text. May move the text part to this file?",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db8a5da_7e8b0bde",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-12T01:20:34Z",
+      "side": 1,
+      "message": "Can we assert the exact body content? I think the text is what the users will see, so we need to make sure every single character in the body is expected.",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fde59b7_ca385ad6",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-12T01:20:34Z",
+      "side": 1,
+      "message": "Can we replace \\n\\n with two actually new lines and use .format to fill the variables? I think it will make it easier to read.",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e531155_45b9581f",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-12T01:20:34Z",
+      "side": 1,
+      "message": "Do we still needs the lstrip()?",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
