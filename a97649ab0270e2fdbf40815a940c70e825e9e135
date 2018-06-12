@@ -22,6 +22,30 @@
       "revId": "a97649ab0270e2fdbf40815a940c70e825e9e135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359a5879_ef1c3801",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-12T00:44:26Z",
+      "side": 1,
+      "message": "I think it should be hours, even though it\u0027s 1. Here is the documentation:\n\n[TYPE]: Daily intervals must include the every prefix.\nExample: schedule: every 12 hours\n\n[INTERVAL_VALUE]: An integer value and the corresponding unit of time. Valid values for the unit of time:\nminutes or mins\nhours\n\nMy plan is to first test it on staging by manually triggering the cron job, and then runs them automatically every hour. 5 minutes is too frequent for testing and debugging purpose.",
+      "parentUuid": "ce44253b_d7a1d846",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "a97649ab0270e2fdbf40815a940c70e825e9e135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
