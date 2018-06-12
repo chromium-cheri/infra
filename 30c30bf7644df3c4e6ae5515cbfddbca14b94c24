@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36b4deb3_668e0a88",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-12T18:31:12Z",
+      "side": 1,
+      "message": "pulling",
+      "range": {
+        "startLine": 218,
+        "startChar": 63,
+        "endLine": 218,
+        "endChar": 67
+      },
+      "revId": "30c30bf7644df3c4e6ae5515cbfddbca14b94c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da52da9d_b642dcb5",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-12T18:31:12Z",
+      "side": 1,
+      "message": "is it possible to make this function more consistent with that for reverting test culprits? This can be left as a TODO, likely some refactoring to use a shared revert service",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 54
+      },
+      "revId": "30c30bf7644df3c4e6ae5515cbfddbca14b94c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
