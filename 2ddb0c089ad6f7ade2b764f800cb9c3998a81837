@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f955e4cf_31109ac2",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "is it a convention to have very long names that try to capture entire context? can it be \"PrpcClient\"? it is unlikely there will be non-chops prpc, used in our code",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db8e09cb_2c88eb79",
         "filename": "crdx/chopsui/chops-prpc-client.js",
         "patchSetId": 11
@@ -18,6 +41,168 @@
         "startChar": 4,
         "endLine": 33,
         "endChar": 5
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae3af667_d2048d8e",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "can we make it so that rpc code themselves have toString() that return names? and valueOf returns the code\n\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString",
+      "parentUuid": "db8e09cb_2c88eb79",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ee7515_e165ed6f",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "let\u0027s specify it in the constructor, like clients in other languages do",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38884b6_9df2a9e0",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "this method is missing the request message itself",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff5db52_296dccad",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "is the plan to do communication in binary?",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451a4d2f_766412ab",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "why have two channels of errors if we can have one? two would require two error handling pieces of code in all clients",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e494130b_9f6ae846",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "it should never be null. and we have a check below. This default doesn\u0027t seem to be good",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62d0435_32f9c66b",
+        "filename": "crdx/chopsui/chops-prpc-client.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-12T14:03:39Z",
+      "side": 1,
+      "message": "the meaning of this field/parameter depends on the type, sometimes it is an RPC code, sometimes it is an HTTP status. This is confusing. Let\u0027s not conflate two different things, but define \"code\" in GrpcError and \"status\" in HTTPError",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 18
       },
       "revId": "2ddb0c089ad6f7ade2b764f800cb9c3998a81837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
