@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ad68c9_50645ef7",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-13T19:58:38Z",
+      "side": 1,
+      "message": "I was about to recommend to switch to f.WriteString(json) to save you an allocation, then I looked at the implementation and then became sad.",
+      "revId": "60861b7cf63245af54e1419aea8b7c3debacd9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
