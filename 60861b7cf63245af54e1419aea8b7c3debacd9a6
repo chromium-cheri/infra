@@ -16,6 +16,24 @@
       "revId": "60861b7cf63245af54e1419aea8b7c3debacd9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f9b98f_91b82f4b",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T20:54:55Z",
+      "side": 1,
+      "message": "Well, even if it\u0027s just converting it to []byte in WriteString, I do still think that `f.WriteString(json)` looks slightly nicer than `f.Write([]byte(json))`.\n\nSo, I changed it anyway.",
+      "parentUuid": "92ad68c9_50645ef7",
+      "revId": "60861b7cf63245af54e1419aea8b7c3debacd9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
