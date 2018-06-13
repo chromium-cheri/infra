@@ -81,14 +81,12 @@ CIPD_PACKAGE_BUILDERS = {
     'linux-s390x'
   ],
   'infra-packager-mac-64': ['native'],
-  'infra-packager-win-32': ['native'],
-  'infra-packager-win-64': ['native'],
+  'infra-packager-win-64': ['native', 'windows-386'],
 
   'infra-internal-packager-linux-32': ['native'],
   'infra-internal-packager-linux-64': ['native', 'linux-arm', 'linux-arm64'],
   'infra-internal-packager-mac-64': ['native'],
-  'infra-internal-packager-win-32': ['native'],
-  'infra-internal-packager-win-64': ['native'],
+  'infra-internal-packager-win-64': ['native', 'windows-386'],
 }
 
 
