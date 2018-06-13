@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 """Provides utility functions for interacting with LogDog streams."""
 
-
 import urlparse
 
 
