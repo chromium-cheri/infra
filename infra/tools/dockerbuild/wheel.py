@@ -336,6 +336,12 @@ SPECS = {s.spec.tag: s for s in (
         'linux-mips64',
       ],
   ),
+  SourceOrPrebuilt('PyYAML', '3.11',
+      packaged=[
+        'windows-x86',
+        'windows-x64',
+      ],
+  ),
   SourceOrPrebuilt('PyYAML', '3.12',
       packaged=[
         'windows-x86',
