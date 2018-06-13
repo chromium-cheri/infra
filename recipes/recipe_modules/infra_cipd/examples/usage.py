@@ -6,6 +6,7 @@ import json
 
 
 DEPS = [
+  'recipe_engine/buildbucket',
   'recipe_engine/context',
   'recipe_engine/json',
   'recipe_engine/path',
@@ -60,8 +61,8 @@ def GenTests(api):
       path_config='generic',
       buildername='native',
       buildnumber=5,
-      buildbucket=buildbucket_prop_value,
     ) +
+    api.buildbucket.ci_build('infra-internal', 'ci', 'native') +
     api.runtime(is_luci=True, is_experimental=False))
   yield (
     api.test('luci-cross') +
@@ -71,8 +72,8 @@ def GenTests(api):
       goarch='arm64',
       buildername='cross',
       buildnumber=5,
-      buildbucket=buildbucket_prop_value,
     ) +
+    api.buildbucket.ci_build('infra-internal', 'ci', 'cross') +
     api.runtime(is_luci=True, is_experimental=False))
   yield (
     api.test('buildbot-legacy') +
@@ -88,6 +89,6 @@ def GenTests(api):
     api.properties(
       path_config='generic',
       buildername='just-build-and-test',
-      buildbucket=buildbucket_prop_value,
     ) +
+    api.buildbucket.ci_build('infra-internal', 'ci', 'just-build-and-test') +
     api.runtime(is_luci=True, is_experimental=False))
