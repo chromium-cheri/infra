@@ -76,6 +76,24 @@
     },
     {
       "key": {
+        "uuid": "68889977_40eff791",
+        "filename": "go/src/infra/tricium/functions/pylint/cipd.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-13T18:05:01Z",
+      "side": 1,
+      "message": "I do not have strong opinions either way. One advantage of including pylint itself is that it locks the version too.",
+      "parentUuid": "ccb35eef_22dc4cd8",
+      "revId": "da03009154c095a22d070499b6ea7f16d2c987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2802cc6_e75ab040",
         "filename": "go/src/infra/tricium/functions/pylint/pylint.infra_testing",
         "patchSetId": 1
