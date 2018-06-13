@@ -244,8 +244,12 @@ class V2BuildsTest(unittest.TestCase):
   def test_build_to_v2_no_builder_name(self):
     build = mkbuild()
     del build.parameters[model.BUILDER_PARAMETER]
-    with self.assertRaises(builds.UnsupportedBuild):
-      builds.build_to_v2_partial(build)
+    build_v2 = builds.build_to_v2_partial(build)
+    self.assertEqual(build_v2.builder, build_pb2.Builder.ID(
+        project='chromium',
+        bucket='master.tryserver.chromium.linux',
+        builder='',
+    ))
 
   def test_two_gitiles_commits(self):
     build = mkbuild(tags=[
