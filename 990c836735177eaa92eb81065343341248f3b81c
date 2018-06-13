@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06fa16c_a10252e4",
+        "filename": "appengine/monorail/api/api_proto/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-13T01:29:57Z",
+      "side": 1,
+      "message": "I did not think it would be a good idea for an empty FieldType to default to an actual type. I think it would be easier to catch badly formed FieldTypes if they defaulted to NONE.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "990c836735177eaa92eb81065343341248f3b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
