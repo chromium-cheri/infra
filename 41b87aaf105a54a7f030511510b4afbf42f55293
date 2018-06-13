@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "183ce0f1_5dca6e5b",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-13T17:48:43Z",
+      "side": 1,
+      "message": "so, how a builder without builder name will be handled by the rest of the code?",
+      "range": {
+        "startLine": 151,
+        "startChar": 68,
+        "endLine": 151,
+        "endChar": 73
+      },
+      "revId": "41b87aaf105a54a7f030511510b4afbf42f55293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
