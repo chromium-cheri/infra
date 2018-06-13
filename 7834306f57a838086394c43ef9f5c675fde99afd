@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f88e37f3_debdbe4f",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "This looks good, and good eye catching the typo there :-)",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 38
+      },
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bcaaa2d_954bacac",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Period at end of line",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f82c72_ced6dd3c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Note, numOther is not actually used below.\n\nWe could potentially keep it just for consistency with the above, but then again I think it\u0027s good practice to \"if you\u0027re not using it, remove it\".",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 11
+      },
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c837940_98d3910c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Period at end of line",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd72113_4b2aabe0",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Period at end of line",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec128a7_705ba133",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "EndChar is exclusive, so I think this should be len(line).\n\nSee: https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#comment-range",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6931b80e_98dfc5b2",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "The slightly more idiomatic way of doing this in Go:\n\ns :\u003d \" \"\nif tabs {\n  s \u003d \"\\t\"\n}\n\nSide note, in Go, short names are usually preferred, especially in short functions.\nMore about naming principles: https://talks.golang.org/2014/names.slide#1",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573ea934_a5fd351e",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Instead of using bytes.Buffer and a loop to build up a string here, it might be simpler to do this:\n\n    return strings.Repeat(s, n) + line\n\nSee: https://golang.org/pkg/strings/#Repeat",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bbf4afe_a6b08655",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Note: In a short function like this, blank lines are often unnecessary since they don\u0027t help readability very much.",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31b4c82_b38f374c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:41:17Z",
+      "side": 1,
+      "message": "Since making suggestions are part of the normal \"core\" functionality of this analyzer now, I think that it makes sense to put this test below in TestCheckTrailingSpace, and in fact I think that this could  be removed, since I don\u0027t think it really covers something different from the test below.\n\nSame for TestWhitespaceMixSuggestions.",
+      "revId": "7834306f57a838086394c43ef9f5c675fde99afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
