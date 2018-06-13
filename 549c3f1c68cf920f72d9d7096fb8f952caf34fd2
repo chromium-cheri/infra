@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc28056_73263d9d",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T19:49:01Z",
+      "side": 1,
+      "message": "Potentially we could add tests for marshal/unmarshal here if they were extracted out, but I don\u0027t think it\u0027s necessary; note also, the manual tests for git-file-isolator also exercise the read/unmarshal write/marshal code path.",
+      "revId": "549c3f1c68cf920f72d9d7096fb8f952caf34fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
