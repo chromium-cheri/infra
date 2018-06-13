@@ -108,6 +108,20 @@ func TestCheckTrailingSpace(t *testing.T) {
 	})
 }
 
+func TestCheckTrailingLines(t *testing.T) {
+	Convey("Finds trailing lines at the end of a file", t, func() {
+		So(analyzeFile("some code\nsome more code\n\n\n", "file.path"), ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  "Spacey/TrailingLines",
+				Message:   "Found empty lines at the end of the file",
+				Path:      "file.path",
+				StartLine: 3,
+				EndLine:   5,
+			},
+		})
+	})
+}
+
 func TestMergingSimilarComments(t *testing.T) {
 	Convey("Merges multiple similar comments (TrailingSpace) together into one", t, func() {
 		inputComments := []*tricium.Data_Comment{

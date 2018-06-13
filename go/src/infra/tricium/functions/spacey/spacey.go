@@ -14,6 +14,7 @@ import (
 	"unicode"
 
 	"infra/tricium/api/v1"
+	"strings"
 )
 
 const (
@@ -59,23 +60,22 @@ func main() {
 			}
 		}()
 
-		scanner := bufio.NewScanner(file)
-		pos := 1
-		var comments []*tricium.Data_Comment
-		for scanner.Scan() {
-			line := scanner.Text()
-			if c := checkSpaceMix(p, line, pos); c != nil {
-				comments = append(comments, c)
-			}
-			if c := checkTrailingSpace(p, line, pos); c != nil {
-				comments = append(comments, c)
-			}
-			pos++
-		}
-		if err := scanner.Err(); err != nil {
-			log.Fatalf("Failed to read file: %v, path: %s", err, p)
+		// The file is read into a byte buffer so that the analyzeFile function
+		// can be tested without having to load in a file.
+		fileInfo, err := file.Stat()
+		if err != nil {
+			log.Fatalf("Failed to get file info: %v, path: %s", err, p)
 		}
 
+		fileSize := fileInfo.Size()
+		byteBuf := make([]byte, fileSize)
+
+		_, err2 := file.Read(byteBuf)
+		if err2 != nil {
+			log.Fatalf("Failed to read file: %v, path: %s", err, p)
+			// TODO(diegomtzg): Should these errors call return so that execution stops?
+		}
+		comments := analyzeFile(string(byteBuf), p)
 		commentFreqs := organizeCommentsByCategory(comments)
 		output.Comments = mergeComments(commentFreqs, p)
 	}
@@ -86,6 +86,48 @@ func main() {
 		log.Fatalf("Failed to write RESULTS data: %v", err)
 	}
 	log.Printf("Wrote RESULTS data, path: %q, value: %v\n", path, output)
+}
+
+func analyzeFile(fileString string, path string) []*tricium.Data_Comment {
+	scanner := bufio.NewScanner(strings.NewReader(fileString))
+	pos, start, end := 1, 1, 1
+	var comments []*tricium.Data_Comment
+	var adjacentEmptyLines int
+	for scanner.Scan() {
+		line := scanner.Text()
+
+		if len(line) == 0 {
+			end = pos
+			adjacentEmptyLines++
+		} else {
+			start, end = pos, pos // Reset
+			adjacentEmptyLines = 0
+		}
+
+		if c := checkSpaceMix(path, line, pos); c != nil {
+			comments = append(comments, c)
+		}
+		if c := checkTrailingSpace(path, line, pos); c != nil {
+			comments = append(comments, c)
+		}
+		pos++
+	}
+	if err := scanner.Err(); err != nil {
+		log.Fatalf("Failed to read file: %v, path: %s", err, path)
+	}
+
+	// Trailing empty lines at the end of the file
+	if adjacentEmptyLines > 0 {
+		comments = append(comments, &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "TrailingLines"),
+			Message:   "Found empty line(s) at the end of the file",
+			Path:      path,
+			StartLine: int32(start + 1),
+			EndLine:   int32(end + 1),
+		})
+	}
+
+	return comments
 }
 
 // checkSpaceMix looks for a mix of white space characters in the start of the provided line.
