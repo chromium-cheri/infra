@@ -47,12 +47,23 @@ handlers:
   script: monorailapp.app
   login: admin
 
+- url: /_task/.*
+  script: monorailapp.app
+  login: admin
+
+- url: /_cron/.*
+  script: monorailapp.app
+  login: admin
+
+- url: /_backend/.*
+  script: monorailapp.app
+  login: admin
+
 - url: /.*
   script: monorailapp.app
   secure: always
 
 inbound_services:
-- warmup
 - mail
 - mail_bounce
 
