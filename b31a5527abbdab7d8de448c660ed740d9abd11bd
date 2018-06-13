@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6362f68_a208c3c6",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-13T17:50:02Z",
+      "side": 1,
+      "message": "Is this indentation intentional? It changes this line and the line below it to be run during the with mr.profiler.Phase(\u0027finishing config work\u0027): clause.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 8
+      },
+      "revId": "b31a5527abbdab7d8de448c660ed740d9abd11bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
