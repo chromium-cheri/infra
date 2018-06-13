@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c859d126_a95a2395",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-06-13T12:38:28Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me from https://pypi.org/project/PyYAML/3.11/#files, whether Windows wheels are available via PyPI. Do I need to manually build/upload the Windows version somewhere?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 8
+      },
+      "revId": "a6d8e3426456d1b56ad3ff4164ea59ef39a26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
