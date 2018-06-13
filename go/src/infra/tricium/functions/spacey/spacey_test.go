@@ -11,6 +11,78 @@ import (
 	"infra/tricium/api/v1"
 )
 
+func TestTrailingSpaceSuggestions(t *testing.T) {
+	Convey("Suggest to get rid of trailing space at the end of a line", t, func() {
+		So(checkTrailingSpace("test.file", "code    ", 1), ShouldResemble, &tricium.Data_Comment{
+			Path:      "test.file",
+			Category:  "Spacey/TrailingSpace",
+			Message:   "Found trailing space",
+			StartLine: 1,
+			EndLine:   1,
+			StartChar: 4,
+			EndChar:   7,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     7,
+						},
+					},
+					Description: "Get rid of trailing space",
+				},
+			},
+		})
+	})
+}
+
+func TestWhitespaceMixSuggestions(t *testing.T) {
+	Convey("Suggest getting rid of whitespace mix by using either all tabs or all spaces", t, func() {
+		So(checkSpaceMix("test.file", "        \tsome code", 1), ShouldResemble, &tricium.Data_Comment{
+			Path:      "test.file",
+			Category:  "Spacey/SpaceMix",
+			Message:   "Found mix of white space characters",
+			StartLine: 1,
+			EndLine:   1,
+			StartChar: 0,
+			EndChar:   8,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "                some code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     17,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\t\tsome code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     17,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
+		})
+	})
+}
+
+// The following tests test the suggestions further.
 func TestCheckSpaceMix(t *testing.T) {
 	Convey("Finds tab + single space mix", t, func() {
 		So(checkSpaceMix("test.file", "\t code", 1), ShouldResemble, &tricium.Data_Comment{
@@ -21,6 +93,34 @@ func TestCheckSpaceMix(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   1,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "         code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\tcode",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
 		})
 	})
 
@@ -33,6 +133,34 @@ func TestCheckSpaceMix(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   2,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "          code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     6,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\tcode",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     6,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
 		})
 	})
 
@@ -45,6 +173,34 @@ func TestCheckSpaceMix(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   1,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "         code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\tcode",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
 		})
 	})
 
@@ -57,6 +213,34 @@ func TestCheckSpaceMix(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   2,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "        ...",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with spaces",
+				},
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "\t...",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Replace all whitespace at the beginning of the line with tabs",
+				},
+			},
 		})
 	})
 
@@ -87,6 +271,21 @@ func TestCheckTrailingSpace(t *testing.T) {
 			EndLine:   1,
 			StartChar: 4,
 			EndChar:   4,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     4,
+						},
+					},
+					Description: "Get rid of trailing space",
+				},
+			},
 		})
 	})
 
@@ -99,6 +298,21 @@ func TestCheckTrailingSpace(t *testing.T) {
 			EndLine:   1,
 			StartChar: 4,
 			EndChar:   5,
+			Suggestions: []*tricium.Data_Suggestion{
+				{
+					Replacements: []*tricium.Data_Replacement{
+						{
+							Replacement: "code",
+							Path:        "test.file",
+							StartLine:   1,
+							EndLine:     1,
+							StartChar:   0,
+							EndChar:     5,
+						},
+					},
+					Description: "Get rid of trailing space",
+				},
+			},
 		})
 	})
 
