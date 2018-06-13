@@ -22,6 +22,30 @@
       "revId": "fd5411c189444fcbd5b6d4a8beb4ce25b93539ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1feadef_e69ef400",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-13T01:00:09Z",
+      "side": 1,
+      "message": "I spent some time researching this topic, and the answers I can find are pretty conclusive:\n\nCron jobs run independently of each other. Therefore, there is no guarantee that they will run either sequentially or simultaneously.",
+      "parentUuid": "51241dee_b5df5b92",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "fd5411c189444fcbd5b6d4a8beb4ce25b93539ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
