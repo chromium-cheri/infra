@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1991ccff_d390d394",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-13T19:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5801e3f0_c2053328",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5db8a5da_7e8b0bde",
         "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-12T01:20:34Z",
       "side": 1,
       "message": "Can we assert the exact body content? I think the text is what the users will see, so we need to make sure every single character in the body is expected.",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946a4f1c_ade80d96",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-13T19:21:51Z",
+      "side": 1,
+      "message": "I think this would make the test too strict, the text returned would be\n\n\u0027\\nFindit has detected a flake at test t\\nCulprit (50.0% confidence): None\\nAnalysis: https://findit-for-me.appspot.com/waterfall/flake?key\u003dagx0ZXN0YmVkLXRlc3RyRAsSF01hc3RlckZsYWtlQW5hbHlzaXNSb290Ig5tL2IvMTAwL3MvZEE9PQwLEhNNYXN0ZXJGbGFrZUFuYWx5c2lzGAEM\\n\\nPlease revert the culprit if appropriate, or disable the test and find the\\nappropriate owner.\\n\\nhttps://bugs.chromium.org/p/chromium/issues/entry?status\u003dUnconfirmed\u0026labels\u003dPri-1,Test-Findit-Wrong\u0026components\u003dTools%3ETest%3EFindit%3EFlakiness\u0026summary\u003d%5BFindit%5D%20Flake%20Analyzer%20-%20Wrong%20result%20for%20t\u0026comment\u003dLink%20to%20Analysis%3A%20https://findit-for-me.appspot.com/waterfall/flake?key\u003dagx0ZXN0YmVkLXRlc3RyRAsSF01hc3RlckZsYWtlQW5hbHlzaXNSb290Ig5tL2IvMTAwL3MvZEE9PQwLEhNNYXN0ZXJGbGFrZUFuYWx5c2lzGAEM\u0027\n\n\nThis is very difficult to debug if there is 1 character wrong somewhere",
+      "parentUuid": "5db8a5da_7e8b0bde",
       "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cf457dc2_fb769a47",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-13T19:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fde59b7_ca385ad6",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e531155_45b9581f",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fc42ac_ed0af5f0",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-13T19:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e531155_45b9581f",
+      "revId": "055a964cbddb7fa0dd7108a1e84f9a28c429394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
