@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49771974_1588e719",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-13T16:53:52Z",
+      "side": 1,
+      "message": "Are these new lines intentional? \n\nIf you didn\u0027t intend to edit app.yaml, you can run \u0027git checkout origin/master -- app.yaml\u0027 to reset this file.",
+      "revId": "2b9a9431a94ef76c4a77e54289f5d2c5b9ae8f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e1e2d5_4f2c7677",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-13T16:53:52Z",
+      "side": 1,
+      "message": "(If these changes were unintentional) And here you can run \u0027git checkout origin/master -- module-besearch.yaml\u0027 to reset this file.",
+      "revId": "2b9a9431a94ef76c4a77e54289f5d2c5b9ae8f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
