@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83718eae_3de7db47",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-13T23:38:31Z",
+      "side": 1,
+      "message": "we.GetProjectByName takes the project_name as an argument.\n\nwhile mr.project is the Project PB.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "36a6936f03613f58280eaa6d4d03e57f86b1ae6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
