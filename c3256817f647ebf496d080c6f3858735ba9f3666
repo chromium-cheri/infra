@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d2bed80_fa39438f",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-13T17:50:56Z",
+      "side": 1,
+      "message": "I feel that it\u0027s important to clarify that anything like 7 spaces or less gets automatically turned to no spaces. I don\u0027t believe that to be very clear from the code itself, wouldn\u0027t you agree?",
+      "parentUuid": "037f68fa_a59bf11c",
+      "range": {
+        "startLine": 154,
+        "startChar": 33,
+        "endLine": 154,
+        "endChar": 52
+      },
+      "revId": "c3256817f647ebf496d080c6f3858735ba9f3666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7563701e_fb3a409c",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "c3256817f647ebf496d080c6f3858735ba9f3666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26e28cd_5e1f3c01",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-13T17:50:56Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ve added these fields to replace the entire line.",
+      "parentUuid": "7563701e_fb3a409c",
+      "revId": "c3256817f647ebf496d080c6f3858735ba9f3666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
