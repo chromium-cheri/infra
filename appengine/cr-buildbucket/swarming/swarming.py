@@ -1158,8 +1158,12 @@ class SubNotify(webapp2.RequestHandler):
             build_id,
             task_url,
             redeliver=True)
-      self.stop('Build for a swarming task not found\nBuild: %s\nTask: %s',
-                build_id, task_url)
+
+      # This (often) happens when the build creation handler created a task, but
+      # not the build. No build, no problem.
+      logging.warning('Build %d for a swarming task %s not found', build_id,
+                      task_url)
+      self.abort(200)
 
     # Ensure the loaded build is associated with the task.
     if build.swarming_hostname != hostname:
