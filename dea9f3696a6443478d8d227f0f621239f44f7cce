@@ -836,6 +836,30 @@
     },
     {
       "key": {
+        "uuid": "e5429cf2_54d7a98a",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "there is only one value that isNan in js: it is `NaN`\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isNaN\nits string representation is \"NaN\".\n\nI think what you really want to display is the value of \"code\" before it was overwritten in 145",
+      "parentUuid": "fc86209d_e713c69a",
+      "range": {
+        "startLine": 147,
+        "startChar": 65,
+        "endLine": 147,
+        "endChar": 69
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e1307e_eedae451",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 12

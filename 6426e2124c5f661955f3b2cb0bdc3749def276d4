@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb3809f_e4248ffa",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "this works only in browser, but ideally it works in nodejs too. It is easy to support both:\n\n(function() {\n  const global \u003d this;\n\n  ...\n})();\n\nglobal there is \"window\" in browser and something else in non-browsers",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ec1bab_51c4a671",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "protobuf",
+      "range": {
+        "startLine": 29,
+        "startChar": 35,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f436d8c7_c34e2e6e",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "we are currently not actually taking advantage of async/await. it would be simpler if call() itself is async. Besides, I am not sure this works. Promise function is not supposed to return a promise (chicken and egg problem).\n\n  async call(service, method, message) {\n    ...\n\n    let response;\n    try {\n      response \u003d await fetch(url, options);\n    } catch (err) {\n      throw new ProtocolError(response.status, `fetch error: ${err}`);\n    }\n    ...\n\n    return responseObj;\n  }",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f18bc7_a778e586",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "if fetch fails, response is undefined, so this will crash.\n\nI am not sure about the value of this try..catch block. If fetch fails, that\u0027s an http error (not exactly a protocol error), so it seems we can do just\n\n  const response \u003d await fetch(url, options);",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2984b4a5_2848f773",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "the second parameter in GrpcError is description. It is not JSON, but text.\nperhaps we should call response.text() if code is not ok",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 52
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53defb3_611f7af1",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "this is not needed if async/await are used correctly",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0854e926_07943660",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "see my comment on the previous patchset",
+      "range": {
+        "startLine": 123,
+        "startChar": 67,
+        "endLine": 123,
+        "endChar": 74
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29cbd137_14073927",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "imagine that gRPC changes and they introduce a new status code. Ideally we don\u0027t fail here, but the client code fails because the error code is unexpected.\n\nwith the suggestion to return a number, i believe this is not needed. But a potential \"getCodeName\" function would return something like undefined if the code is unexpected",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 7
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3458a435_d5f74fbe",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "I\u0027d expect this function to return a number. It is faster to compare numbers rather than strings.\n\nthen this function becomes so small, it can be inlined. All it would do is parse a number, so it seems it would be just Number.parseInt",
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99050137_e3b2f327",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "this creates a new object each time it is called? seems wasteful.\n\ncan we make it a global, frozen const?",
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e4a419_10d5d14b",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "is the expectation that the client code would look like\n\n  if err.code \u003d\u003d \u0027NOT_FOUND\u0027?\n\nthis is requires users to hardcode code names and compares strings (which is slower than numbers). Enums are usually numbers. Please consider:\n\n\n/** @enum ..... */\nconst RpcCode \u003d Object.freeze({\n  OK: 0,\n  CANCELED: 1,\n  UNKNOWN: 2,\n  INVALID_ARGUMENT: 3,\n  DEADLINE_EXCEEDED: 4,\n  NOT_FOUND: 5,\n  ALREADY_EXISTS: 6,\n  PERMISSION_DENIED: 7,\n  RESOURCE_EXHAUSTED: 8,\n  FAILED_PRECONDITION: 9,\n  ABORTED: 10,\n  OUT_OF_RANGE: 11,\n  UNIMPLEMENTED: 12,\n  INTERNAL: 13,\n  UNAVAILABLE: 14,\n  DATA_LOSS: 15,\n  UNAUTHENTICATED: 16,\n});\n\nconst codeNames \u003d {};\nfor (const name in RpcCode) {\n  codeNames[name] \u003d name;\n}\n\nfunc getCodeName(rpcCode) {\n  return codeNames[rpcCode];\n}\n\n(that\u0027s why I suggested to design public API first, so that you don\u0027t waste time on implementing non-approved API :))",
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ee3bef_0789d2d9",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "for convenience, this could also have codeName",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 15
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f69a7ee_81bad40c",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "since this is computed, should this be a property?\n\nsame below",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 18
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fa51b2_ea1a2356",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-13T15:06:25Z",
+      "side": 1,
+      "message": "nit: \n\n  Object.assign(window.chops.rpc, {PrpcClient, ProtocolError, GrpcError});",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 41
+      },
+      "revId": "6426e2124c5f661955f3b2cb0bdc3749def276d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
