@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c1b3b2_d81174e9",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:44:58Z",
+      "side": 1,
+      "message": "Optional nit: Usually extra details about a function are in a separate paragraph from the summary line (like for parsePylintLine below).",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 78
+      },
+      "revId": "579f9668b3af298815234c168657160b636cd485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9f39e7_a10d12e4",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T18:44:58Z",
+      "side": 1,
+      "message": "constant (msgRegex)",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "revId": "579f9668b3af298815234c168657160b636cd485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
