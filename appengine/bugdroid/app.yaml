@@ -5,10 +5,14 @@ threadsafe: true
 instance_class: F4
 
 handlers:
-- url: /_ah/spi/.*
+- url: /_ah/api/.*
   secure: always
   script: bugdroidapp.endpoint_list
 
 libraries:
 - name: endpoints
   version: 1.0
+- name: webapp2
+  version: "2.5.2"
+- name: webob
+  version: "1.2.3"
