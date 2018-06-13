@@ -16,6 +16,24 @@
       "revId": "020418e02e769583df0dd54fca992fb940d5da96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9937cec9_d79f8d8a",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-13T17:42:13Z",
+      "side": 1,
+      "message": "SGTM; sorting this part; although below I\u0027d like to keep the order as project, change, cl number, patchset number.",
+      "parentUuid": "12a02fa2_f69d19e6",
+      "revId": "020418e02e769583df0dd54fca992fb940d5da96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
