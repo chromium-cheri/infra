@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<title>PrpcClient Test</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<!-- prpc-client.js assigns classes to window.chops.rpc -->
+<script src="../prpc-client.js"></script>
+<script>
+  'use strict';
+  const PrpcClient = window.chops.rpc.PrpcClient;
+
+  suite('PrpcClient', function() {
+
+    test('constructor defaults', function() {
+      const client = new PrpcClient();
+      assert.equal(client.host, document.location.host);
+      assert.equal(client.accessToken, null);
+      assert.equal(client.insecure, false);
+    });
+
+    test('call required args', function() {
+      const client = new PrpcClient();
+      assert.throws(() => {
+        client.call(null, 'method', {});
+      }, 'missing required argument');
+      assert.throws(() => {
+        client.call('service', null, {});
+      }, 'missing required argument');
+      assert.throws(() => {
+        client.call('service', 'method');
+      }, 'missing required argument');
+    });
+
+    test('happy path', function() {
+      const client = new PrpcClient('host', 'access-token');
+      const fetchStub = sinon.stub(window, 'fetch');
+      const response = new Response('{}');
+      response.headers['X-Prpc-Grpc-Code'] = '0';
+      fetchStub.returns(new Promise((resolve, reject) => resolve(response)));
+
+      const returnVal = client.call('service', 'method', {});
+      assert.isTrue(returnVal instanceof Promise);
+      expect(fetchStub).to.have.been.calledWith(
+          'https://host/prpc/service/method', {
+            method: 'POST',
+            headers: {
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'authorization': 'Bearer access-token',
+            },
+            body: '{}',
+          });
+
+      window.fetch.restore();
+    });
+
+    // TODO(jeffcarp): Write more tests.
+  });
+
+  suite('_parseRPCCode', function() {
+
+    let client;
+    setup(() => {
+      client = new PrpcClient('host', 'access-token');
+    });
+
+    test('requires code', function() {
+      assert.throws(() => {
+        client._parseRPCCode();
+      }, 'missing required argument: rpcCode');
+    });
+
+    test('code must be a number', function() {
+      assert.throws(() => {
+        client._parseRPCCode('rutabaga');
+      }, 'must be a number');
+    });
+
+    test('code must be a valid gRPC code', function() {
+      assert.throws(() => {
+        client._parseRPCCode(20);
+      }, 'does not exist');
+    });
+
+    test('codesToNames', function() {
+      assert.equal(client.rpcCodesToNames[0], 'OK');
+      assert.equal(client.rpcCodesToNames[2], 'UNKNOWN');
+      assert.equal(client.rpcCodesToNames[10], 'ABORTED');
+    });
+  });
+
+  suite('GrpcError', function() {
+    const GrpcError = window.chops.rpc.GrpcError;
+
+    test('constructor', function() {
+      const error = new GrpcError(13, 'description');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code = 13 desc = description');
+    });
+  });
+
+  suite('ProtocolError', function() {
+    const ProtocolError = window.chops.rpc.ProtocolError;
+
+    test('constructor', function() {
+      const error = new ProtocolError(400, 'description');
+      assert.equal(error.httpStatus, 400);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'status = 400 desc = description');
+    });
+  });
+</script>
