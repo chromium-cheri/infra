@@ -174,6 +174,24 @@
       "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eed5a24_7caf7887",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-14T18:38:49Z",
+      "side": 1,
+      "message": "Sounds reasonable. I don\u0027t think there\u0027s a need for any more comments.",
+      "parentUuid": "e3d1c61d_0992b1a6",
+      "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
