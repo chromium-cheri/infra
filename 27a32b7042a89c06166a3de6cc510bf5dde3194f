@@ -520,6 +520,24 @@
     },
     {
       "key": {
+        "uuid": "dfe1c26f_a59998ec",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:41:20Z",
+      "side": 1,
+      "message": "fyi fetch is being updated to send {credentials: \u0027same-origin\u0027} by default:\nhttps://github.com/whatwg/fetch/pull/585\n\nSo re: Vadim\u0027s point - soon (and already in FF) using cookies for pRPC will be trivial since it\u0027ll be the default behavior.\n\nTo be super clear, what is the attack vector we\u0027re preventing? Is it XSSI?\n\nGoing forward we could make the client default to {credentials: \u0027omit\u0027} and allow users to override that option in the way you suggested above.",
+      "parentUuid": "b21420eb_7bf7922f",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
