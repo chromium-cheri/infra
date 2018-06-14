@@ -256,6 +256,24 @@
     },
     {
       "key": {
+        "uuid": "4e34dc8d_fa89fe29",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T16:12:36Z",
+      "side": 1,
+      "message": "shortcuts for fetch generally SGTM.\n\nI am a bit worried about using cookies for RPC auth. +Vadim. I was under impression that it is sort of anti-pattern and because it enables XSS (no such problems with oauth2.0), so by having explicit support for cookie-auth in this library, I feel like we invite a developer to do that, although FWIU we should discourage that.\n\nI understand that Monorail might have its own reasons to do that. I hope no one else has to do that \u003d\u003e I hope monorail will be the only one needing the shortcut \u003d\u003e monorail codebase might be a better place for it. WDYT?",
+      "parentUuid": "4c8c2dd4_102c5d9d",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
