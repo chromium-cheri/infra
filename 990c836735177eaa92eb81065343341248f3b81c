@@ -22,6 +22,47 @@
       "revId": "990c836735177eaa92eb81065343341248f3b81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9839a6_56f335a9",
+        "filename": "appengine/monorail/api/api_proto/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T05:39:14Z",
+      "side": 1,
+      "message": "Let\u0027s name it something other than NONE because that is too close to the python None keyword.  How about NO_TYPE?",
+      "parentUuid": "d06fa16c_a10252e4",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "990c836735177eaa92eb81065343341248f3b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7261abc_eaf50766",
+        "filename": "appengine/monorail/api/api_proto/users_prpc_pb2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T05:39:14Z",
+      "side": 1,
+      "message": "Why did these generated files change so much? It looks like the out-dated version of the protoc plugin.",
+      "revId": "990c836735177eaa92eb81065343341248f3b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
