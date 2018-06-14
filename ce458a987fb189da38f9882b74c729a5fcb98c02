@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "8b8063af_1ed7d265",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c49bc33_98193e68",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eaccbac_a5f60efb",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/app.infra_testing",
         "patchSetId": 18
@@ -424,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "ff1c3d2d_4b5c7af9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "Matter of opinion :) I prefer here because this is what is read/written from/to datastore, and hence semantics is important. fleet.BotSummary itself can be used outside of botSummaryEntity, in which case its meaning might differ.",
+      "parentUuid": "3aed823a_3149e465",
+      "range": {
+        "startLine": 115,
+        "startChar": 53,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "358f1900_fb0371be",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -471,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "b78032cb_b3ae51a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "Right. i meant that you should efine fleet.BotSummary not in Go, but in a nearby .proto file, which then generates corresponding Go struct.\nexample:\n  https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/scheduler/appengine/internal/triggers.proto\n which is then used in https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/scheduler/appengine/engine/job.go?g\u003d0\u0026l\u003d315",
+      "parentUuid": "cdf719bd_9c58568d",
+      "range": {
+        "startLine": 115,
+        "startChar": 75,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bb4f10_aa480481",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -506,6 +578,30 @@
       "side": 1,
       "message": "I thought \"kind\" is recommended on all items stored in the datastore? I copied this from milo, but I saw the same pattern in some other apps.\n\nThis does help keeping semantically different entities separate...\nany downsides?",
       "parentUuid": "51bb4f10_aa480481",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bda4f06_5ab8e183",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "$kind is fine. I mean that struct name and $kind name are different (botSummaryEntity vs fleetbotsummary)",
+      "parentUuid": "1eed9966_a5da5b1a",
       "range": {
         "startLine": 118,
         "startChar": 1,
@@ -647,6 +743,30 @@
       "side": 1,
       "message": "My approach here was to use Annotated errors to provide a full-context error to users. It is then the responsibility of the original error annotator / return site to ensure that no self / Swarming error information leaks.\n\nIf there is a way to enforce this more uniformly at the API function level, I\u0027m happy to follow that. I do want to provide a detailed error back though.",
       "parentUuid": "12c8341a_4800b98f",
+      "range": {
+        "startLine": 152,
+        "startChar": 45,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de62f8b1_5ef4a030",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "annotated errors have InternalReason method on them. Perhaps, swarming errors should be annotated with InternalReason, while .Reason should be generic \"unexpected error from swarming\". Then, you can log the full stack to AppEngine logs (incl. internal reasons) and this line of code as is.",
+      "parentUuid": "7985c027_bbe84ef8",
       "range": {
         "startLine": 152,
         "startChar": 45,
@@ -976,6 +1096,30 @@
     },
     {
       "key": {
+        "uuid": "5d6c7617_e980c0c6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "oops, my bad.",
+      "parentUuid": "58c9cecb_2ffdd59f",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d0971ac_3621753a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -1152,6 +1296,30 @@
       "side": 1,
       "message": "I don\u0027t understand this comment. Swarming\u0027s client bindings already have a \"list of keys --\u003e list of values\" type for this, so I must iterate that to find they key I need.",
       "parentUuid": "3a8455d3_cabd31aa",
+      "range": {
+        "startLine": 242,
+        "startChar": 24,
+        "endLine": 242,
+        "endChar": 34
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee190d2_3d7fb219",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-14T02:32:43Z",
+      "side": 1,
+      "message": "yeah I also wanted to suggest the same thing, but using that type means construct a map to do 1 lookup, which is less efficient than current code.",
+      "parentUuid": "18208ec7_0bc51f9f",
       "range": {
         "startLine": 242,
         "startChar": 24,
