@@ -46,6 +46,53 @@
       "revId": "fd5411c189444fcbd5b6d4a8beb4ce25b93539ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c479aa70_07ccf72d",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:23:08Z",
+      "side": 1,
+      "message": "Better to add it somewhere in the code so that it is more clear why we have to go with a taskqueue instead of bare cronjob.",
+      "parentUuid": "f1feadef_e69ef400",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "fd5411c189444fcbd5b6d4a8beb4ce25b93539ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da712855_3d3b6cb6",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:23:08Z",
+      "side": 1,
+      "message": "We should have the retry_parameters set up properly like above. Otherwise, retry is endless and will cause trouble for us.\n\nQuestion here is: if a run failed with exceptions, should we bail out or should we retry? if retry, how many and how long backoff it should be?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "fd5411c189444fcbd5b6d4a8beb4ce25b93539ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
