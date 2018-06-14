@@ -22,11 +22,11 @@ from pipelines.flake_failure.determine_approximate_pass_rate_pipeline import (
 from pipelines.flake_failure.determine_approximate_pass_rate_pipeline import (
     DetermineApproximatePassRatePipeline)
 from pipelines.flake_failure.get_isolate_sha_pipeline import (
-    GetIsolateShaOutput)
-from pipelines.flake_failure.get_isolate_sha_pipeline import (
     GetIsolateShaForCommitPositionParameters)
 from pipelines.flake_failure.get_isolate_sha_pipeline import (
     GetIsolateShaForCommitPositionPipeline)
+from pipelines.flake_failure.get_isolate_sha_pipeline import (
+    GetIsolateShaOutput)
 from services import issue_tracking_service
 from services import swarmed_test_util
 from services import swarming
@@ -89,6 +89,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     expected_isolate_sha_input = GetIsolateShaForCommitPositionParameters(
         analysis_urlsafe_key=analysis.key.urlsafe(),
         commit_position=recent_commit_position,
+        dimensions=None,
         revision=recent_revision,
         upper_bound_build_number=recent_build_number)
 
