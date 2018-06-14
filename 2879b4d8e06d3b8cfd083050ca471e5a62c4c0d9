@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dc885ee_1a5af3d1",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T19:18:40Z",
+      "side": 1,
+      "message": "This is only about identifying a culprit CL? How about identifying a regression range?",
+      "range": {
+        "startLine": 149,
+        "startChar": 38,
+        "endLine": 149,
+        "endChar": 53
+      },
+      "revId": "2879b4d8e06d3b8cfd083050ca471e5a62c4c0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
