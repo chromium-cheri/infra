@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2961bcf5_d1fd9559",
+        "filename": "appengine/monorail/api/api_proto/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-14T05:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9839a6_56f335a9",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "990c836735177eaa92eb81065343341248f3b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7261abc_eaf50766",
         "filename": "appengine/monorail/api/api_proto/users_prpc_pb2.py",
         "patchSetId": 6
@@ -60,6 +84,24 @@
       "writtenOn": "2018-06-14T05:39:14Z",
       "side": 1,
       "message": "Why did these generated files change so much? It looks like the out-dated version of the protoc plugin.",
+      "revId": "990c836735177eaa92eb81065343341248f3b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b846ef_6cca835f",
+        "filename": "appengine/monorail/api/api_proto/users_prpc_pb2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-14T05:51:54Z",
+      "side": 1,
+      "message": "sorry, just fixed my syncing issues today. This should stop happening.",
+      "parentUuid": "e7261abc_eaf50766",
       "revId": "990c836735177eaa92eb81065343341248f3b81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
