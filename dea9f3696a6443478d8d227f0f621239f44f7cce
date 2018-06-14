@@ -601,6 +601,30 @@
     },
     {
       "key": {
+        "uuid": "b4a64b12_1c0ed980",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T00:07:14Z",
+      "side": 1,
+      "message": "Adding check for `message instanceof Object` for now, lmk if there\u0027s a better way to do that",
+      "parentUuid": "762b3d2e_a8b7f3db",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f208adf8_e02feced",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 12
@@ -857,6 +881,30 @@
       "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0807b67f_bc6d0b5c",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T00:07:14Z",
+      "side": 1,
+      "message": "Haha TIL, sgtm will preserve the original code and print that",
+      "parentUuid": "e5429cf2_54d7a98a",
+      "range": {
+        "startLine": 147,
+        "startChar": 65,
+        "endLine": 147,
+        "endChar": 69
+      },
+      "revId": "dea9f3696a6443478d8d227f0f621239f44f7cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
