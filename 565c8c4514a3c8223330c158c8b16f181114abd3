@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61f2431f_164c4535",
+        "filename": "recipes/recipe_modules/third_party_packages/examples/ninja.expected/new_on_windows-386.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-14T23:21:52Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "d61fdae6_c5f7ca5c",
+      "revId": "565c8c4514a3c8223330c158c8b16f181114abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2459571c_7c12a0b5",
         "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-14T16:24:20Z",
       "side": 1,
       "message": "Hey, no fair. :)",
+      "revId": "565c8c4514a3c8223330c158c8b16f181114abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac6b11e_fcb17f2f",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-14T23:21:52Z",
+      "side": 1,
+      "message": "I know, but in my defense I don\u0027t think there\u0027s another (easy) way to do this from a recipe module, it\u0027s different in recipes.",
+      "parentUuid": "2459571c_7c12a0b5",
       "revId": "565c8c4514a3c8223330c158c8b16f181114abd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
