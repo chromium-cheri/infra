@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d61fdae6_c5f7ca5c",
+        "filename": "recipes/recipe_modules/third_party_packages/examples/ninja.expected/new_on_windows-386.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1144260
+      },
+      "writtenOn": "2018-06-14T16:24:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right.",
+      "revId": "565c8c4514a3c8223330c158c8b16f181114abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2459571c_7c12a0b5",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1144260
+      },
+      "writtenOn": "2018-06-14T16:24:20Z",
+      "side": 1,
+      "message": "Hey, no fair. :)",
+      "revId": "565c8c4514a3c8223330c158c8b16f181114abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
