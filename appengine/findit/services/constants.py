@@ -5,6 +5,7 @@
 INVALID_FAILURE_LOG = 'invalid'
 FLAKY_FAILURE_LOG = 'flaky'
 WRONG_FORMAT_LOG = 'not in desired test result formats'
+TOO_LARGE_LOG = 'too large'
 
 # Swarming task states.
 STATE_PENDING = 'PENDING'

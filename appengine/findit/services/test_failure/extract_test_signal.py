@@ -38,7 +38,7 @@ def ExtractSignalsForTestFailure(failure_info, http_client):
     step = (
         WfStep.Get(master_name, builder_name, build_number, step_name) or
         WfStep.Create(master_name, builder_name, build_number, step_name))
-    if step.log_data:
+    if step.log_data and step.log_data.lower() != constants.TOO_LARGE_LOG:
       failure_log = step.log_data
     else:
       json_formatted_log = True
