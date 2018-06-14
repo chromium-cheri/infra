@@ -274,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "ff08bab3_d81c3e97",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T16:17:57Z",
+      "side": 1,
+      "message": "OK, good point, it probably should be in the monorail codebase rather than broadly reusable.  We will have XSRF protection implemented there too to go along with our use of cookies.",
+      "parentUuid": "4e34dc8d_fa89fe29",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
