@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "accf8bc4_10532d17",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:10:06Z",
+      "side": 1,
+      "message": "flake occurrences for the",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "1db128aadefe9276b092b3a83e3bcd09461ef27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f58518_04f5f3b8",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:10:06Z",
+      "side": 1,
+      "message": "fine to keep it the same line as above.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "1db128aadefe9276b092b3a83e3bcd09461ef27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96daaba_c9412b0e",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:10:06Z",
+      "side": 1,
+      "message": "nit: this link",
+      "range": {
+        "startLine": 30,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "1db128aadefe9276b092b3a83e3bcd09461ef27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
