@@ -46,6 +46,30 @@
       "revId": "2879b4d8e06d3b8cfd083050ca471e5a62c4c0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee9270a2_a3be07fc",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T21:40:02Z",
+      "side": 1,
+      "message": "First, analysis status and result status are different. One is about the progress of an analysis, while the other is about the finding by the analysis.\n\n1. For analyses erred out due to exception: could there be a regression range being identified?\n2. For analyses completed without any errors: could they have an identified regression range but not an identified culprit?",
+      "parentUuid": "c4c31d7c_c7fb2d84",
+      "range": {
+        "startLine": 149,
+        "startChar": 38,
+        "endLine": 149,
+        "endChar": 53
+      },
+      "revId": "2879b4d8e06d3b8cfd083050ca471e5a62c4c0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
