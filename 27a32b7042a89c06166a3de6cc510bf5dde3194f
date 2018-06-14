@@ -203,6 +203,23 @@
     },
     {
       "key": {
+        "uuid": "b1f5ea88_3fd9be28",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T02:55:38Z",
+      "side": 1,
+      "message": "For the monorail FLT pages, I was thinking that we would use cookie-based auth.  So, we need some way to include the option credentials: \u0027include\u0027.  We could do that with a variable in this class or we could make our own subclass.  What do you think?\nhttps://developers.google.com/web/updates/2015/03/introduction-to-fetch#sending_credentials_with_a_fetch_request",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
