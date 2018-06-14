@@ -238,6 +238,24 @@
     },
     {
       "key": {
+        "uuid": "4c8c2dd4_102c5d9d",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T16:00:20Z",
+      "side": 1,
+      "message": "I imagine that there will be three main use cases: no-auth, cookies, and oauth.  So, it would be great if an app could get a PrpcClient that is configured for one of those use cases with one line of code.  If the construct accepts an alternative fetch(), then just define those alternatives in this file so that they can be reused too, and/or define functions that help call the constructor with the right alternative fetch().",
+      "parentUuid": "b53e3b4c_03025d93",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
