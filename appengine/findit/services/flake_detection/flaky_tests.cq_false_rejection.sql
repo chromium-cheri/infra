@@ -236,7 +236,7 @@ WITH
   FROM
     `test-results-hrd.events.test_results`
   WHERE
-    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 day)
+    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 day)
     # Only builds going through buildbucket have build ids, including:
     # 1. All Luci-based builds.
     # 2. A subset of buildbot-based builds, e.g. all CQ builds.
