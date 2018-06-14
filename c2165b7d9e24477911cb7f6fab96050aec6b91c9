@@ -16,6 +16,24 @@
       "revId": "c2165b7d9e24477911cb7f6fab96050aec6b91c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e246bc3e_ea0d73d2",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-14T22:58:06Z",
+      "side": 1,
+      "message": "it just occurred to me that this could also be done with radio buttons",
+      "parentUuid": "f5ef7f7c_2d6ec9d3",
+      "revId": "c2165b7d9e24477911cb7f6fab96050aec6b91c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
