@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5518cf8_4f913e82",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll keep this. We\u0027ve always erred on too little documentation of the actual API. If this forces me to document the API better, I\u0027m happy.",
+      "parentUuid": "d2f08f2b_ad84e043",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6e131c5_047d95f3",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
         "patchSetId": 18
@@ -30,6 +48,30 @@
       "writtenOn": "2018-06-02T07:26:41Z",
       "side": 1,
       "message": "perhaps you want to specify an error per dut_id, perhaps inside BotResponse message? Presumably, there will be multiple concurrent queries either to data store or swarming server, so there could be different errors.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c49bc33_98193e68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "I started with that approach, which led to a much more complicated API as well as implementation. The clients need to know what to do with the multiple errors encountered etc.\n\nI realized that clients really don\u0027t need to handle partial summaries. If this call errors out at any point, something is wrong with the refresh pipeline / this app\u0027s internals that the client can not deal with on their own. If anything goes wrong here, the best thing clients can do is retry / bail with the informative error that we\u0027ll try to return.\n\nThat said, if we find the need for partial responses, SummarizeBotsResponse will have to include error information and the API itself will not error out in case of partial success. This call is extensible in that sense in the future.",
+      "parentUuid": "b6e131c5_047d95f3",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3a6391e9_4ded4cd0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Ack, Coming in the next patch set, to allow some sense of continuity between the major review responses.",
+      "parentUuid": "f9a77075_4770cd21",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1947333_5d86ed6d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -93,6 +153,30 @@
       "writtenOn": "2018-06-02T02:41:00Z",
       "side": 1,
       "message": "👍",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5418439_d72161a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1947333_5d86ed6d",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -128,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "a02834a2_0aab98d7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b79bf3_ca5276c9",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce706390_2e2a44b0",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -148,6 +256,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b46b45_8b85860e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce706390_2e2a44b0",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "d890c4aa_ecfac9f5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Ack, package restructuring in a follow up patchset to allow some measure of continuity for review responses.",
+      "parentUuid": "3259f347_10ae495b",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d55c85d_928ab2f2",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -194,6 +350,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de1440f_74f5cb25",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d55c85d_928ab2f2",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 52
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "3aed823a_3149e465",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Doesn\u0027t that comment belong with the fleet.BotSummary definition? Added a hint here anyway...",
+      "parentUuid": "58d1011f_f2709d4d",
+      "range": {
+        "startLine": 115,
+        "startChar": 53,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "358f1900_fb0371be",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -243,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "cdf719bd_9c58568d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "cproto does not implement proto.Marshaler interface. The generated go struct for the protobuf message does not have a Marshal() function.",
+      "parentUuid": "358f1900_fb0371be",
+      "range": {
+        "startLine": 115,
+        "startChar": 75,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bb4f10_aa480481",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -254,6 +482,30 @@
       "writtenOn": "2018-06-02T02:41:00Z",
       "side": 1,
       "message": "is this because you\u0027ve renamed smth and want to be able to reference old items?\ncan you just delete old items?",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eed9966_a5da5b1a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "I thought \"kind\" is recommended on all items stored in the datastore? I copied this from milo, but I saw the same pattern in some other apps.\n\nThis does help keeping semantically different entities separate...\nany downsides?",
+      "parentUuid": "51bb4f10_aa480481",
       "range": {
         "startLine": 118,
         "startChar": 1,
@@ -289,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "6673e850_83dac0a6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c087f6fa_e6b1c1d1",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71eb2573_eda3249a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -312,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "1ea84e5a_92abc02f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "As above, cproto generated structs do not implement proto.Marshaler interface.\nI think it\u0027s better to use json (de)serializer than implement custom Marshal().",
+      "parentUuid": "71eb2573_eda3249a",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c8341a_4800b98f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -323,6 +623,30 @@
       "writtenOn": "2018-06-02T07:26:41Z",
       "side": 1,
       "message": "are you sure nothing potential private will be exposed here? and same on line 162.",
+      "range": {
+        "startLine": 152,
+        "startChar": 45,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7985c027_bbe84ef8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "My approach here was to use Annotated errors to provide a full-context error to users. It is then the responsibility of the original error annotator / return site to ensure that no self / Swarming error information leaks.\n\nIf there is a way to enforce this more uniformly at the API function level, I\u0027m happy to follow that. I do want to provide a detailed error back though.",
+      "parentUuid": "12c8341a_4800b98f",
       "range": {
         "startLine": 152,
         "startChar": 45,
@@ -358,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "57bbf985_4ed8ef5b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "4db7da5a_d5a23977",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9454a47_81c686ad",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -378,6 +726,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221f9b6e_fc4bb5c2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9454a47_81c686ad",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 53
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -404,6 +776,30 @@
     },
     {
       "key": {
+        "uuid": "20048318_96574248",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848b8eee_5ab759d5",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e7d6175_20d34d11",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -427,6 +823,30 @@
     },
     {
       "key": {
+        "uuid": "1c05c60d_bc42211d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7d6175_20d34d11",
+      "range": {
+        "startLine": 178,
+        "startChar": 36,
+        "endLine": 178,
+        "endChar": 69
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f12b5b5_593e1e8f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -441,6 +861,24 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27976bda_b2d65a3c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f12b5b5_593e1e8f",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -467,6 +905,30 @@
     },
     {
       "key": {
+        "uuid": "0a056ca0_71c53cdd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b53568_e43e7ce0",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bd9a50f_b1ebd4f9",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -487,6 +949,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c9cecb_2ffdd59f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Nack. Used in the error annotation below.",
+      "parentUuid": "3bd9a50f_b1ebd4f9",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -513,6 +999,30 @@
     },
     {
       "key": {
+        "uuid": "f5c1cca4_0eae5166",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0971ac_3621753a",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 63
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de79f020_cf10e119",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -533,6 +1043,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31e5907_ac659719",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de79f020_cf10e119",
+      "range": {
+        "startLine": 220,
+        "startChar": 38,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -559,6 +1093,30 @@
     },
     {
       "key": {
+        "uuid": "71ac333e_a97f6dfe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c587b6_8186e9ec",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a8455d3_cabd31aa",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -570,6 +1128,30 @@
       "writtenOn": "2018-06-05T18:27:06Z",
       "side": 1,
       "message": "For dimensions, just use strpair.\nhttps://godoc.org/go.chromium.org/luci/common/data/strpair",
+      "range": {
+        "startLine": 242,
+        "startChar": 24,
+        "endLine": 242,
+        "endChar": 34
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18208ec7_0bc51f9f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment. Swarming\u0027s client bindings already have a \"list of keys --\u003e list of values\" type for this, so I must iterate that to find they key I need.",
+      "parentUuid": "3a8455d3_cabd31aa",
       "range": {
         "startLine": 242,
         "startChar": 24,
@@ -605,6 +1187,30 @@
     },
     {
       "key": {
+        "uuid": "f63b754f_65a0d8c7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14d2501_edd8d0ef",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1386dfc_a2fb0685",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
@@ -628,6 +1234,30 @@
     },
     {
       "key": {
+        "uuid": "1ccad7d6_d9f78d77",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1386dfc_a2fb0685",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 48
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a989f04_cfc0272e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
         "patchSetId": 18
@@ -642,6 +1272,24 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159ebd1a_ba91b26d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a989f04_cfc0272e",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -665,6 +1313,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485e320a_bd5cff72",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Nack\n- GoImports doesn\u0027t do this for me.\n- That leads to subjective judgements of what is/isn\u0027t almost stdlib. For instance, what do I do about \"google.golang.org/grpc/codes\" or about \"github.com/golang/protobuf/proto\"?",
+      "parentUuid": "5c0ae346_1db2b26a",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -702,6 +1374,24 @@
     },
     {
       "key": {
+        "uuid": "416c9112_e2ccf239",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Ack.\nI added that comment because I intend (at least now) to not validate more fields than the dut id in this humungous test.\n\nOther fields should be validated in tests that don\u0027t quite test so many cases.",
+      "parentUuid": "34a93207_d751312f",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be39f075_6ed3fd2b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
         "patchSetId": 18
@@ -722,6 +1412,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89abbad4_d4bf2eb9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Nack.\n\nThis looks like:\n\n  TestRefreshAndSummarizeBots\n    In testing context\n      with no swarming duts available\n        ...\n\nwhich is better than\n\n  TestRefreshAndSummarizeBots\n    TestRefreshAndSummarizeBots\n      with no swarming duts available\n        ...",
+      "parentUuid": "be39f075_6ed3fd2b",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -748,6 +1462,30 @@
     },
     {
       "key": {
+        "uuid": "35b8d45f_177ae554",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Nack.\nI was doing that earlier, but decided to do it this way because\n- I can set FailureHalts, and that way ensure that failures don\u0027t lead to null pointer dereference related noise due to following Conveys (leads to a large dump of all threads...)\n- In error cases, it was hard to distinguish between these two expectations -- did I just return a spurious error? Or did I return one wrong element. All I can see is that one of the assertions fail.",
+      "parentUuid": "9c4d9168_2e636530",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f222c8e5_f77847a9",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 18
@@ -765,6 +1503,24 @@
     },
     {
       "key": {
+        "uuid": "6b4f45ba_2f56c1ab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done, good point.",
+      "parentUuid": "f222c8e5_f77847a9",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be398b95_3624aa9b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 18
@@ -779,6 +1535,24 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381ef38c_eb41eac7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "This was working out fine in my tiny prpc calls. But good demonstration of your point on line 37.\n\nI no longer store the context, so I really get 60 seconds from the time I make the call.",
+      "parentUuid": "be398b95_3624aa9b",
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -805,6 +1579,30 @@
     },
     {
       "key": {
+        "uuid": "13296f64_3e3d80b6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "This has to be AsSelf.\nListing the bots in a given pool on Swarming requires special privileges. This app is authorized to make that API call, most users (even those intending to use this app) aren\u0027t.\n\nAlso, this app generates summaries spanning all the refreshed bots, that is then exposed to users via other API calls. So, authorization has to be restricted by this app itself. (can\u0027t delegate to Swarming).\n\n- All RPCs should ideally restrict access based on Swarming pools.\n\nI don\u0027t have to do this now because:\n- I\u0027m starting by keeping this restricted to a small set of administrative users. \n- This app hard-codes a single Swarming pool to hit. So right now the access is all or nothing.\n  - It is true that luci-auth\u0027s groups are enforcing that a subset of the users have access to the Swarming pool have access to this app. This is brittle in the long term. \n\n- If I decide to make it more generally available (there is a future plan to base a UI on this app), I\u0027ll have to hit Swarming even in the Summarize* calls and make sure that user has access to the Swarming pools for which summary information is being returned. But each API method would have to do this check itself, since only the method knows what information is being summarized together.",
+      "parentUuid": "1782dc1e_7f10d234",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea975229_e7438e63",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 18
@@ -825,6 +1623,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df533c6b_a6210959",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea975229_e7438e63",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -920,6 +1742,30 @@
       "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8a12b8b_f15c5949",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-14T01:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3721b1f2_dbb00d41",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
