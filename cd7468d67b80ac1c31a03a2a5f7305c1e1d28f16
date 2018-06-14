@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b4a5532_45fd5419",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-14T18:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18f2013_614edfb6",
+      "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "072a4f97_8755a632",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 3
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "a66db51a_dca36ae4",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-14T18:28:02Z",
+      "side": 1,
+      "message": "Yup, agreed.",
+      "parentUuid": "c7705024_36ea43e3",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd8fa579_eabecc94",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 3
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d3f08bbc_cb6f82ca",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-14T18:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8fa579_eabecc94",
+      "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21c555d0_125bc78d",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 3
@@ -93,6 +153,24 @@
       "writtenOn": "2018-06-14T18:12:09Z",
       "side": 1,
       "message": "General thoughts about the design of analyzeFile:\n\nI think it may be mixing levels of abstraction. What I mean is, the parts where it\u0027s calling checkSpaceMix and checkTrailingSpace are relatively high level (\"check this kind of thing then check that kind of thing\") but in the same function body there\u0027s specific logic for keeping track of number of adjacent blank lines, and filling the fields of a specific comment, which is relatively low level.\n\n(http://principles-wiki.net/principles:single_level_of_abstraction)\n\nOne possible alternative would be to load all lines into a slice of lines, then at the end of the function pass the slice of lines to a separate checkTrailingLines function. The checkTrailingLines would handle the details of counting adjacent lines\n\nThe downside of that approach is that we\u0027re reading the whole file at once and iterating through the lines twice. In practice, the performance is probably still very similar, so performance probably isn\u0027t really an issue. Anyway, this is possibly a tradeoff between readability and performance; what do you think?",
+      "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d1c61d_0992b1a6",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-06-14T18:28:02Z",
+      "side": 1,
+      "message": "I do agree that it seems as though we\u0027re mixing different layers of abstraction, but my thinking is that the task of analyzing a file itself intrinsically mixes layers of abstraction since the analysis requires creating the comments that were found in the file. I also think that keeping track of the number of adjacent blank lines isn\u0027t really low level, it\u0027s similar to checking space mix or trailing spaces, only that it involves looking at several lines instead of one.\n\nOn the other hand, I don\u0027t really think that the function is very hard to read, and going with the approach you suggested would mean both iterating over the lines twice and having to allocate a slice big enough for all the lines of the file, which could be problematic with very large files.\n\nI could maybe add some clarifying comments to make the function more readable, but I think we should keep it as is, what do you say?",
+      "parentUuid": "21c555d0_125bc78d",
       "revId": "cd7468d67b80ac1c31a03a2a5f7305c1e1d28f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
