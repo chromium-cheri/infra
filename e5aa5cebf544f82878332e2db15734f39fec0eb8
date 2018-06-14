@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c74dd60_89bcda6a",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T21:58:52Z",
+      "side": 1,
+      "message": "Could we validate the cases before just logging a warning? Could it happen that everything is all good (test step exists, failed but no exception) but Findit still fails to get the log?\n\nIMO, newly-added test steps or those run into exceptions should be rare.",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "e5aa5cebf544f82878332e2db15734f39fec0eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
