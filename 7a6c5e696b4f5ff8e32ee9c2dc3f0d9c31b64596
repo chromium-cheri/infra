@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2a79a1_2aa3a617",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:18:18Z",
+      "side": 1,
+      "message": "this is not clear",
+      "range": {
+        "startLine": 267,
+        "startChar": 23,
+        "endLine": 267,
+        "endChar": 40
+      },
+      "revId": "7a6c5e696b4f5ff8e32ee9c2dc3f0d9c31b64596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b16f90f_50655cb7",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:18:18Z",
+      "side": 1,
+      "message": "I\u0027m fine with this change as a quick workaround. But do we consider other options?\n\nFor example, with the key, just create a copy of the original MasterFlakeAnalysis, reset relevant fields that were for the original analysis result, and then kick off an analysis to go with the new MasterFlakeAnalysis.",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "7a6c5e696b4f5ff8e32ee9c2dc3f0d9c31b64596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fafb5d0_fb78d452",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:18:18Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 333,
+        "startChar": 8,
+        "endLine": 333,
+        "endChar": 29
+      },
+      "revId": "7a6c5e696b4f5ff8e32ee9c2dc3f0d9c31b64596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
