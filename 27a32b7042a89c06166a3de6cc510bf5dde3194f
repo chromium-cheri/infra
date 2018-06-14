@@ -292,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "b21420eb_7bf7922f",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T17:43:02Z",
+      "side": 1,
+      "message": "+1 to make it non-trivial to enable cookies in generic pRPC client impl, since it is easy to shoot oneself in the foot with them.",
+      "parentUuid": "ff08bab3_d81c3e97",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
