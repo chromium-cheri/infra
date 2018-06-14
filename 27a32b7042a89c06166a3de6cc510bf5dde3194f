@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77297885_c6f024df",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "oops, I meant RpcCodes[name] here",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62aef932_2c8ebb08",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "nit: jsdoc uses capitalized \"Object\" http://usejsdoc.org/tags-type.html uses\nindeed, I see window.Object, not window.object\n\nbelow too",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38ccba6_0e7a1789",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "pRPC protocol",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef413935_43a8c8a3",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "nit: note that the function itself never throws an exception, but it may return a promise rejected with any of these errors",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e4040d_ee880686",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "nit: Promise, see http://usejsdoc.org/tags-returns.html",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3054626a_91ab1570",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "err isn\u0027t defined",
+      "range": {
+        "startLine": 104,
+        "startChar": 57,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509a69ed_6ad99ed2",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "pRPC always prepends `)]}\u0027`, so we\u0027d need to strip them\nsee https://godoc.org/go.chromium.org/luci/grpc/prpc#hdr-Protocol",
+      "range": {
+        "startLine": 108,
+        "startChar": 37,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d7991a_c11deb14",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "response text isn\u0027t json if rpcCode is not ok, so this line needs to be after L110 if statement. Consider inlining too",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97fffa87_384c32b9",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "nit: this could be just one line\n\n  return this.insecure \u003d\u003d\u003d true ? \u0027https:\u0027 : \u0027http:\u0027;\n\nmaybe inline, save to a variable in L90? i don\u0027t see how this could be reused for any other purposes than generating a request URL (so it is unlikely to be reused)",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 5
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6f5351_5b5783d6",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "what is \"Data class\"? Google didn\u0027t help me finding what is it\nhttps://www.google.com/search?q\u003djs+data+class",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31efb88f_bec6c73f",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T01:25:12Z",
+      "side": 1,
+      "message": "ProtocolError seems having nothing to do with this? E.g. if an HTTP 200 response does not contain an X-Prpc-Grpc-Code header, it is a protocol error.\n\nI think it represents a violation of the pRPC protocol.",
+      "range": {
+        "startLine": 175,
+        "startChar": 29,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
