@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f7324b9_bd073483",
+        "filename": "appengine/cr-buildbucket/proto/build_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:21:23Z",
+      "side": 1,
+      "message": "yes, this is annoying. Including for development. I use make to run tests, but it also recompiles protos, so in such cases, I have to revert my luci-go checkout to an older commit. I will think how to fix this.",
+      "parentUuid": "f302662b_6bc18d67",
+      "revId": "5796332ffd54176b69175fc8e66ea80a1d3de127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "670af87b_9b6df383",
         "filename": "appengine/cr-buildbucket/proto/rpc_prpc_pb2.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "5796332ffd54176b69175fc8e66ea80a1d3de127",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dba0306_8eadbaf3",
+        "filename": "appengine/cr-buildbucket/proto/rpc_prpc_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:21:23Z",
+      "side": 1,
+      "message": "because \"transitive\" in L9",
+      "parentUuid": "670af87b_9b6df383",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 14
+      },
+      "revId": "5796332ffd54176b69175fc8e66ea80a1d3de127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
