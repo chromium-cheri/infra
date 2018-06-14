@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ef7f7c_2d6ec9d3",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-14T22:57:14Z",
+      "side": 1,
+      "message": "You can implement this later, sorry if I\u0027ve already mentioned this:\nenums (and all field values) can either be single of multi valued.\n\nI think it\u0027s fine to keep other field type values in on input box like it is now, but for enums\na single-value enum should show up as a selection menu, while the multi-valued one should look like what we have now with checkboxes.",
+      "revId": "c2165b7d9e24477911cb7f6fab96050aec6b91c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
