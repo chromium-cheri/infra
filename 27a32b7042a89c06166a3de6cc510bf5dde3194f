@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce8a8760_8af43977",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Thanks for catching, added a test that would have caught that",
+      "parentUuid": "77297885_c6f024df",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62aef932_2c8ebb08",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093b2e2a_7822f4d3",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "There\u0027s\nwindow.Object\nwindow.String\nwindow.Number\n\nBut for JSDoc:\n\nObject\nstring\nnumber\n\nI\u0027m confused about JSDoc\u0027s approach to capitalization...\n\n(fixed s/object/Object/)",
+      "parentUuid": "62aef932_2c8ebb08",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "41ac06d9_1b0c2d5d",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Added that and kept HTTP in parenthesis since the meaning wouldn\u0027t be immediately obvious to me",
+      "parentUuid": "a38ccba6_0e7a1789",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef413935_43a8c8a3",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -91,6 +163,30 @@
       "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fead0d_b1e42b7e",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "After looking there isn\u0027t a clear answer on how to document what errors an async function rejects with. Since I can find no better alternative directive, I\u0027m going to keep the @throws, add an @async at the top, and add a note to interpret the @throws differently.\n\nThere is some discussion here:\nhttps://github.com/jsdoc3/jsdoc/issues/1467",
+      "parentUuid": "ef413935_43a8c8a3",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a02de7b2_b5e06658",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e4040d_ee880686",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3054626a_91ab1570",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -137,6 +257,30 @@
       "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4cb307_b4e57286",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Good catch, fixed and added a test case that would have caught this",
+      "parentUuid": "3054626a_91ab1570",
+      "range": {
+        "startLine": 104,
+        "startChar": 57,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +324,48 @@
     },
     {
       "key": {
+        "uuid": "42d621d0_c013c91f",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d7991a_c11deb14",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcbf1073_8dbe69af",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Done\n\nAlso to be precise for the record that prefix is to prevent XSSI, not CSRF",
+      "parentUuid": "509a69ed_6ad99ed2",
+      "range": {
+        "startLine": 108,
+        "startChar": 37,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97fffa87_384c32b9",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -200,6 +386,30 @@
       "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f95a408e_3031bd3c",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Done (fyi your ternary statement was reversed, un-reversed it)",
+      "parentUuid": "97fffa87_384c32b9",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 5
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -333,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "afa0680c_b618f5ac",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Here are about 537,000,000 results for \"data class\":\nhttps://www.google.com/search?q\u003d\"data+class\"\u0026",
+      "parentUuid": "6d6f5351_5b5783d6",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31efb88f_bec6c73f",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -353,6 +587,30 @@
       "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc411ab3_70f787f6",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31efb88f_bec6c73f",
+      "range": {
+        "startLine": 175,
+        "startChar": 29,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
