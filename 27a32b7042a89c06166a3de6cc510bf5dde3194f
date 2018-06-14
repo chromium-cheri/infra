@@ -220,6 +220,24 @@
     },
     {
       "key": {
+        "uuid": "b53e3b4c_03025d93",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T15:42:55Z",
+      "side": 1,
+      "message": "you bring important points: authorization bearer tokens is not necessarily the authorization mechanism clients want to use. Indeed, \"authorization\" header, oauth2.0 are not part of pRPC protocol, so strictly speaking, we should not have explicit support for them here. More broadly, authorization might be not necessarily the only thing we may want to adjust in requests. \n\nI am thinking, anything in a making a request should be modifiable. In Go we achieve that by accepting a user-provided http.Client which accepts a request and sends it. By specifying a custom http.RoundTripper, a client can change anything in the request before it is sent.\n\nWDTYT adding the layer of indirection at the fetch() level? e.g. accept \"fetch\" function in constructor. Default it to the global fetch function. Remove the explicit support for accesstoken. Clients can stick a token or set credentials option like this:\n\n  const prpc \u003d PrpcClient(fetch\u003d(url, options) \u003d\u003e {\n    options.credentials \u003d \u0027include\u0027;\n    return fetch(url, options);\n  });",
+      "parentUuid": "b1f5ea88_3fd9be28",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
