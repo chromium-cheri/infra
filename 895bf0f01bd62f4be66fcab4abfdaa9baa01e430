@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "388699f2_2b691a76",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T18:47:13Z",
+      "side": 1,
+      "message": "what is this?... is this an exception? How can we have both an exception and swarming_task_id?",
+      "range": {
+        "startLine": 471,
+        "startChar": 31,
+        "endLine": 471,
+        "endChar": 44
+      },
+      "revId": "895bf0f01bd62f4be66fcab4abfdaa9baa01e430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
