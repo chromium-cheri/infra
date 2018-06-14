@@ -22,6 +22,30 @@
       "revId": "895bf0f01bd62f4be66fcab4abfdaa9baa01e430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c744ee1a_a4849ba8",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T18:53:59Z",
+      "side": 1,
+      "message": "L271, where results is defined, explains what is this\n\nthe exception is the overall result of build creation, for the user. Swarming task creation is done non-transactionally with build creation. We create a task first, and then, if we ultimately return an exception and not build, the task result won\u0027t be used for anything.",
+      "parentUuid": "388699f2_2b691a76",
+      "range": {
+        "startLine": 471,
+        "startChar": 31,
+        "endLine": 471,
+        "endChar": 44
+      },
+      "revId": "895bf0f01bd62f4be66fcab4abfdaa9baa01e430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
