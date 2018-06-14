@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "458bb146_81990f7b",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:43:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "120e4bcf22f7f422fa77b87812dba7d17df49062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4837d289_9e07c631",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:43:33Z",
+      "side": 1,
+      "message": "could be merge into one:\nresults \u003d []\nfor d in dimensions:\n  if not dimensions_whitelist or d.get(\u0027key\u0027) in dimensions_whitelist:\n    results.append(\u0027%s:%s\u0027 % (d.get(\u0027key\u0027, \u0027\u0027), d.get(\u0027value\u0027, \u0027\u0027)))\nreturn results",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "120e4bcf22f7f422fa77b87812dba7d17df49062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555cb53d_7180182a",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:43:33Z",
+      "side": 1,
+      "message": "shouldn\u0027t this one be an integer?",
+      "range": {
+        "startLine": 200,
+        "startChar": 19,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "120e4bcf22f7f422fa77b87812dba7d17df49062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
