@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaa504b3_7c43f259",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:31:46Z",
+      "side": 1,
+      "message": "Move closer to where they are used.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "d6955ee602c67a6a232441ce25c68360596c50bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445e7a2d_75685915",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T05:31:46Z",
+      "side": 1,
+      "message": "If there are too many rows, it seems better to do ndb.multi_put or in some other approaches. IIRC, an entity group has limitation on update frequency, so I\u0027d suggest checking out the App Engine documentation. Since we use parent Flake and child FlakeOccurrence, we might hit that limitation if the same test has a lot of flake occurrences.\n\nAnother option is to group flake occurrences by the normalized step/test name first, and then save all entities of the same group in one transaction.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "d6955ee602c67a6a232441ce25c68360596c50bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
