@@ -538,6 +538,24 @@
     },
     {
       "key": {
+        "uuid": "b135d54f_8a064da3",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-14T18:56:40Z",
+      "side": 1,
+      "message": "\u003e To be super clear, what is the attack vector we\u0027re preventing?\n\nThinking about this more - I think XSRF would be easy if we don\u0027t require XSRF tokens for every request. We\u0027ll need to enforce on the Monorail v2API side that every request has an XSRF token. We can discourage cookie usage in this client by making the default behavior omit cookies.",
+      "parentUuid": "dfe1c26f_a59998ec",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
