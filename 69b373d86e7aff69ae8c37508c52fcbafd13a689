@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03cdfe5f_5e93c2a2",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "ninja",
+      "range": {
+        "startLine": 14,
+        "startChar": 64,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44d4dad_a3758c28",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "This gives sneaky remote code execution eventually everywhere to anyone with upload access to \u0027chrome_internal/third_party/sdk/windows\u0027. Can we pin this somehow for now?",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "badc8805_6b571ba4",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure with will work on Buildbot. Depends on where CIPD credentials are setup by the third_party_packages recipe.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "579e985b_2a19e6b7",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "I have a feeling this \u0027git_\u0027 here was cargo-culted from the recipes that builds git binary itself... What \u0027git_release_tag\u0027 is and where does it come from?",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace374d1_aa9f2a11",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "what does this resolve to for real?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee88143_b41d5600",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-14T23:55:51Z",
+      "side": 1,
+      "message": "Let\u0027s make it \u0027copy\u0027.",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
