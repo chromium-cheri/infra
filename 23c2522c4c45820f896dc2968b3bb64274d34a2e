@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20e5b21_fc34e7b8",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-14T21:06:36Z",
+      "side": 1,
+      "message": "Get dimensions from here?",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "23c2522c4c45820f896dc2968b3bb64274d34a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84932c49_0445c6fe",
+        "filename": "appengine/findit/pipelines/flake_failure/test/analyze_flake_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-14T21:06:36Z",
+      "side": 1,
+      "message": "in test values use something like [\u0027os:testOS\u0027] or something, to make it clear that dimensions is a list of strings where each string is a colon-separated pair of strings.",
+      "range": {
+        "startLine": 333,
+        "startChar": 55,
+        "endLine": 333,
+        "endChar": 56
+      },
+      "revId": "23c2522c4c45820f896dc2968b3bb64274d34a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
