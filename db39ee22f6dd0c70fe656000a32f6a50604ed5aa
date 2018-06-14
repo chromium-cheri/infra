@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "926add02_af88cfe1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:18:50Z",
+      "side": 1,
+      "message": "I\u0027m fine with the approach in this CL as a quick workaround. But the later solution need some design review? Also there are options provided by one CL owner in the bug filed by thestig@. Those options should be evaluated as well: for example, CL1 has a dependency on CL2 and CL2 should not be reverted.",
+      "range": {
+        "startLine": 9,
+        "startChar": 119,
+        "endLine": 9,
+        "endChar": 216
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a548efd6_cc52852b",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:18:50Z",
+      "side": 1,
+      "message": "Should the assertion happen earlier to avoid unused work in #209?",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 50
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b5c413_ea77a815",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:18:50Z",
+      "side": 1,
+      "message": "Could we optimize this and also avoid the filtering below?\n\nhttps://chromium.googlesource.com/chromium/src.git/+log/171ecd1ad92d18a8e1c15ba531a4eee6fb07d939..master?author\u003dfindit-for-me@appspot.gserviceaccount.com",
+      "range": {
+        "startLine": 149,
+        "startChar": 18,
+        "endLine": 149,
+        "endChar": 48
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3364ff2e_13ae56e6",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:18:50Z",
+      "side": 1,
+      "message": "This is intended?",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98134ae_db55b999",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:18:50Z",
+      "side": 1,
+      "message": "same here: should we assert earlier?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 49
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
