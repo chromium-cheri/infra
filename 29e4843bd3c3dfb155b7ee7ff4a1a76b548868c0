@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67a7abed_21626d7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:41:45Z",
+      "side": 1,
+      "message": "What\u0027s the side effect of this?",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6dd7afb_f4f52be4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:41:45Z",
+      "side": 1,
+      "message": "Do we have an idea how large it is? What logs are they? Could they be truncated instead?",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd50e003_8823d694",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:41:45Z",
+      "side": 1,
+      "message": "Why it is True? It is not clear in the function name.",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e7de35_79489f39",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-14T22:41:45Z",
+      "side": 1,
+      "message": "Is it possible to truncate the data instead? For example, do we need to save all the output of the 4 runs of a failed test?\n\nIf we still want to save all of them, could we compress it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
