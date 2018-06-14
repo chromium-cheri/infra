@@ -33,6 +33,9 @@ class GetIsolateShaForCommitPositionParameters(StructuredObject):
   # The exact commit position being requested for analysis.
   commit_position = int
 
+  # Dimensions of the bot that will be used to trigger try jobs.
+  dimensions = ListOfBasestring
+
   # The exact revision corresponding to commit_position being requested.
   revision = basestring
 
