@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a388f791_e9d9d4fd",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "nit: https://google.github.io/styleguide/jsguide.html#jsdoc-enum-and-typedef-comments suggests that enum names should be singular",
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8838a6e_322f2d93",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "the prefix is there only if code is ok, so I this should be after the if statement. perhaps we can just inline this.\n\nbtw, ideally we check that response text actually start with this. If we deal with an incorrect server implementation that failed to include the prefix, this error message would be confusing.",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809eca20_985f8983",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "test functions can be async. I believe it is simpler this way https://chromium-review.googlesource.com/c/infra/gerrit-plugins/buildbucket/+/1019549/9/test/cr-buildbucket-client_test.html#37",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

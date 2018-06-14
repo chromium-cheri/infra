@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1b801254_b6ac964b",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "nice",
+      "parentUuid": "b3fead0d_b1e42b7e",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29e4040d_ee880686",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -354,6 +378,30 @@
       "side": 1,
       "message": "Done\n\nAlso to be precise for the record that prefix is to prevent XSSI, not CSRF",
       "parentUuid": "509a69ed_6ad99ed2",
+      "range": {
+        "startLine": 108,
+        "startChar": 37,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0787a01_36b32172",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "thanks! https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1101513 corrects the docs",
+      "parentUuid": "bcbf1073_8dbe69af",
       "range": {
         "startLine": 108,
         "startChar": 37,
@@ -556,6 +604,24 @@
     },
     {
       "key": {
+        "uuid": "25eada56_19807690",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "Vadim, WDYT about {credentials: \u0027same-origin\u0027} by default? is this insecure?",
+      "parentUuid": "b135d54f_8a064da3",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
@@ -591,6 +657,30 @@
       "side": 1,
       "message": "Here are about 537,000,000 results for \"data class\":\nhttps://www.google.com/search?q\u003d\"data+class\"\u0026",
       "parentUuid": "6d6f5351_5b5783d6",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6f490ca_1c218fb4",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T19:16:24Z",
+      "side": 1,
+      "message": "i see what you meant, thanks",
+      "parentUuid": "afa0680c_b618f5ac",
       "range": {
         "startLine": 149,
         "startChar": 5,
