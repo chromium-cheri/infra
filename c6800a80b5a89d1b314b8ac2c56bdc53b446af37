@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1601ec10_f8ce0769",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T22:35:03Z",
+      "side": 1,
+      "message": "Need one-line docstring.",
+      "revId": "c6800a80b5a89d1b314b8ac2c56bdc53b446af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7196ca_3d2e4968",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T22:35:03Z",
+      "side": 1,
+      "message": "Do you need this if-statement?  ApplyFieldValueChanges should be a no-op that returns [] in this case.",
+      "revId": "c6800a80b5a89d1b314b8ac2c56bdc53b446af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61f1efd_5c155a85",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-14T22:35:03Z",
+      "side": 1,
+      "message": "This can fit on one line.",
+      "revId": "c6800a80b5a89d1b314b8ac2c56bdc53b446af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
