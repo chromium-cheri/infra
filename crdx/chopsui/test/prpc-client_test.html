@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<title>PrpcClient Test</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<!-- prpc-client.js assigns classes to window.chops.rpc -->
+<script src="../prpc-client.js"></script>
+<script>
+  'use strict';
+  const PrpcClient = window.chops.rpc.PrpcClient;
+
+  suite('PrpcClient.constructor', function() {
+
+    test('constructor defaults', function() {
+      const client = new PrpcClient();
+      assert.equal(client.host, document.location.host);
+      assert.equal(client.accessToken, null);
+      assert.equal(client.insecure, false);
+    });
+  });
+
+  suite('PrpcClient.call', function() {
+    let client, fetchStub;
+    setup(() => {
+      client = new PrpcClient();
+      fetchStub = sinon.stub(window, 'fetch');
+    });
+
+    teardown(() => {
+      window.fetch.restore();
+    });
+
+    test('required args: service', function(done) {
+      const rejected = (err) => {
+        assert.include(err.message, 'missing required argument: service');
+        done();
+      };
+      client.call(null, 'method', {}).then(Error, rejected);
+    });
+
+    test('required args: method', function(done) {
+      const rejected = (err) => {
+        assert.include(err.message, 'missing required argument: method');
+        done();
+      };
+      client.call('service', null, {}).then(Error, rejected);
+    });
+
+    test('required args: message', function(done) {
+      const rejected = (err) => {
+        assert.include(err.message, 'missing required argument: message');
+        done();
+      };
+      client.call('service', 'method').then(Error, rejected);
+    });
+
+    test('message must be an object', function(done) {
+      const rejected = (err) => {
+        assert.include(err.message, 'must be a protobuf object');
+        done();
+      };
+      client.call('service', 'method', 'rutabaga').then(Error, rejected);
+    });
+
+    test('happy path', function(done) {
+      client = new PrpcClient('host', 'access-token');
+      fetchStub.returns(new Promise((resolve, reject) => {
+        const response = new Response(')]}\'{"rutabaga": "response"}');
+        response.headers['X-Prpc-Grpc-Code'] = '0';
+        resolve(response);
+      }));
+
+      const message = { rutabaga: 'request' };
+      const promise = client.call('service', 'method', message);
+      expect(fetchStub).to.have.been.calledWith(
+          'https://host/prpc/service/method', {
+            method: 'POST',
+            headers: {
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'authorization': 'Bearer access-token',
+            },
+            body: '{"rutabaga":"request"}',
+          });
+
+      promise.then(message => {
+        assert.deepEqual(message, {rutabaga: 'response'});
+        done();
+      });
+    });
+
+    test('gRPC non-OK message', function(done) {
+      client = new PrpcClient('host', 'access-token');
+      fetchStub.returns(new Promise((resolve, reject) => {
+        const response = new Response(')]}\'{"rutabaga": "response"}');
+        response.headers['X-Prpc-Grpc-Code'] = '5';
+        resolve(response);
+      }));
+
+      const message = { rutabaga: 'request' };
+      const promise = client.call('service', 'method', message);
+      expect(fetchStub).to.have.been.calledWith(
+          'https://host/prpc/service/method', {
+            method: 'POST',
+            headers: {
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'authorization': 'Bearer access-token',
+            },
+            body: '{"rutabaga":"request"}',
+          });
+
+      promise.catch(err => {
+        assert.instanceOf(err, window.chops.rpc.GrpcError);
+        assert.equal(err.code, 5);
+        assert.equal(err.codeName, 'NOT_FOUND');
+        assert.equal(err.description, '{"rutabaga": "response"}');
+        assert.equal(err.message, 'code: 5 desc: {"rutabaga": "response"}');
+        done();
+      });
+    });
+
+    test('NaN gRPC code', function(done) {
+      client = new PrpcClient('host', 'access-token');
+      fetchStub.returns(new Promise((resolve, reject) => {
+        const response = new Response(')]}\'{"rutabaga": "response"}');
+        response.headers['X-Prpc-Grpc-Code'] = 'rutabaga';
+        resolve(response);
+      }));
+
+      const message = { rutabaga: 'request' };
+      const promise = client.call('service', 'method', message);
+      expect(fetchStub).to.have.been.calledWith(
+          'https://host/prpc/service/method', {
+            method: 'POST',
+            headers: {
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'authorization': 'Bearer access-token',
+            },
+            body: '{"rutabaga":"request"}',
+          });
+
+      promise.catch(err => {
+        assert.instanceOf(err, window.chops.rpc.ProtocolError);
+        assert.equal(err.httpStatus, 200);
+        assert.equal(err.description, 'Invalid X-Prpc-Grpc-Code response header');
+        done();
+      });
+    });
+  });
+
+  suite('GrpcError', function() {
+    test('constructor', function() {
+      const error = new window.chops.rpc.GrpcError(13, 'description');
+      assert.equal(error.code, 13);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'code: 13 desc: description');
+    });
+  });
+
+  suite('ProtocolError', function() {
+    test('constructor', function() {
+      const error = new window.chops.rpc.ProtocolError(400, 'description');
+      assert.equal(error.httpStatus, 400);
+      assert.equal(error.description, 'description');
+      assert.equal(error.message, 'status: 400 desc: description');
+    });
+  });
+</script>
