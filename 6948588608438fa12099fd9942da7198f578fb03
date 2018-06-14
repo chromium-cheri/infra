@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0689de59_2a948111",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-14T17:39:33Z",
+      "side": 1,
+      "message": "in the bug, \"/var/lib/docker/a\" has device \"none\". This should imply that this CL is noop. Why it is not?",
+      "range": {
+        "startLine": 236,
+        "startChar": 31,
+        "endLine": 236,
+        "endChar": 52
+      },
+      "revId": "6948588608438fa12099fd9942da7198f578fb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
