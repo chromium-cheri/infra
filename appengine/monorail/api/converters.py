@@ -83,6 +83,8 @@ def ConvertApprovalStatus(status):
   return issue_objects_pb2.ApprovalStatus.Value(status.name)
 
 
+# TODO(jojwang): monorail:3895, we need to use user.emails
+# for creating UserRefs that will be seen by project members.
 def ConvertUserRef(explicit_user_id, derived_user_id, users_by_id):
   """Use the given user IDs to create a UserRef."""
   user_id = explicit_user_id or derived_user_id
