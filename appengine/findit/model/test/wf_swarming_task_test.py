@@ -149,13 +149,14 @@ class WfSwarmingTaskTest(unittest.TestCase):
         },
         'virtual/high-contrast-mode/paint/high-contrast-mode/image-filter-none/'
         'gradient-noinvert.html': {
-            'total_run': 1,
+            'total_run': 2,
             'num_expected_results': 1,
-            'num_unexpected_results': 0,
+            'num_unexpected_results': 1,
             'results': {
                 'passes': {},
                 'failures': {
-                    'TEXT': 1
+                    'TEXT': 1,
+                    'FAILURE': 1
                 },
                 'skips': {},
                 'unknowns': {},
@@ -190,14 +191,16 @@ class WfSwarmingTaskTest(unittest.TestCase):
         },
         'virtual/high-contrast-mode/paint/high-contrast-mode/'
         'image-filter-all/text-on-backgrounds.html': {
-            'total_run': 1,
+            'total_run': 2,
             'num_expected_results': 1,
-            'num_unexpected_results': 0,
+            'num_unexpected_results': 1,
             'results': {
                 'passes': {
                     'PASS': 1
                 },
-                'failures': {},
+                'failures': {
+                    'FAIL': 1
+                },
                 'skips': {},
                 'unknowns': {},
             }
@@ -208,7 +211,6 @@ class WfSwarmingTaskTest(unittest.TestCase):
 
     expected_classified_tests = {
         'flaky_tests': [
-            'bluetooth/requestDevice/chooser/new-scan-device-changed.html',
             'virtual/high-contrast-mode/paint/high-contrast-mode/'
             'image-filter-none/gradient-noinvert.html',
             'virtual/high-contrast-mode/paint/high-contrast-mode/'
@@ -219,6 +221,7 @@ class WfSwarmingTaskTest(unittest.TestCase):
             'virtual/spv2/fast/css/error-in-last-decl.html'
         ],
         'unknown_tests': [
+            'bluetooth/requestDevice/chooser/new-scan-device-changed.html',
             'bluetooth/requestDevice/chooser/unknown-status-test.html'
         ]
     }

@@ -145,16 +145,20 @@ class WfSwarmingTask(BaseBuildModel, BaseSwarmingTask):
     tests = defaultdict(list)
     for classified_test_result in self.classified_test_results:
       test_name = classified_test_result.test_name
-      if (classified_test_result.num_expected_results > 0 or
-          classified_test_result.passes):
+      if (classified_test_result.num_expected_results ==
+          classified_test_result.total_run or classified_test_result.unknowns):
+        # For tests that failed in build but passed all runs in deflake task,
+        # treat them as unknown since we will not do any further analyses on
+        # them.
+        tests['unknown_tests'].append(test_name)
+      elif (classified_test_result.num_expected_results > 0 or
+            classified_test_result.passes):
         # There are expected or successful runs for a test that failed on
         # waterfall, classifies the test as a flake.
         tests['flaky_tests'].append(test_name)
-      elif classified_test_result.unknowns:
-        tests['unknown_tests'].append(test_name)
       else:
         # Here we consider a 'non-flaky' test to be 'reliable'.
-        # If the test has skiping results, there should be failure in its
+        # If the test has skipping results, there should be failure in its
         # dependency, considers it to be failed as well.
         tests['reliable_tests'].append(test_name)
     return tests
