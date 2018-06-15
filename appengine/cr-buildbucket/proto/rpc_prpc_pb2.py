@@ -297,10 +297,8 @@ FILE_DESCRIPTOR_SET.ParseFromString(
 _INDEX = {
     f.name: {
         'descriptor': f,
-        'services': {s.name: s
-                     for s in f.service},
-    }
-    for f in FILE_DESCRIPTOR_SET.file
+        'services': {s.name: s for s in f.service},
+    } for f in FILE_DESCRIPTOR_SET.file
 }
 
 BuildsServiceDescription = {

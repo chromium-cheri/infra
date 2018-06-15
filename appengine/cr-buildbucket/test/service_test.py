@@ -81,10 +81,13 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         parameters={
             model.BUILDER_PARAMETER:
                 'infra',
-            'changes': [{
-                'author': 'nodir@google.com',
-                'message': 'buildbucket: initial commit'
-            }]
+            'changes':
+                [
+                    {
+                        'author': 'nodir@google.com',
+                        'message': 'buildbucket: initial commit'
+                    }
+                ]
         },
         canary=False,
     )
@@ -147,8 +150,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def add(self, bucket, **request_fields):
     return service.add(
-        service.BuildRequest(self.chromium_project_id, bucket,
-                             **request_fields))
+        service.BuildRequest(
+            self.chromium_project_id, bucket, **request_fields))
 
   def test_add(self):
     params = {model.BUILDER_PARAMETER: 'linux_rel'}
@@ -167,31 +170,33 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_add_update_builders(self):
     recently = self.now - datetime.timedelta(minutes=1)
     while_ago = self.now - datetime.timedelta(minutes=61)
-    ndb.put_multi([
-        model.Builder(id='chromium:try:linux_rel', last_scheduled=recently),
-        model.Builder(id='chromium:try:mac_rel', last_scheduled=while_ago),
-    ])
+    ndb.put_multi(
+        [
+            model.Builder(id='chromium:try:linux_rel', last_scheduled=recently),
+            model.Builder(id='chromium:try:mac_rel', last_scheduled=while_ago),
+        ])
 
-    service.add_many_async([
-        service.BuildRequest(
-            project='chromium',
-            bucket='try',
-            parameters={model.BUILDER_PARAMETER: 'linux_rel'},
-            canary_preference=model.CanaryPreference.PROD,
-        ),
-        service.BuildRequest(
-            project='chromium',
-            bucket='try',
-            parameters={model.BUILDER_PARAMETER: 'mac_rel'},
-            canary_preference=model.CanaryPreference.PROD,
-        ),
-        service.BuildRequest(
-            project='chromium',
-            bucket='try',
-            parameters={model.BUILDER_PARAMETER: 'win_rel'},
-            canary_preference=model.CanaryPreference.PROD,
-        ),
-    ]).get_result()
+    service.add_many_async(
+        [
+            service.BuildRequest(
+                project='chromium',
+                bucket='try',
+                parameters={model.BUILDER_PARAMETER: 'linux_rel'},
+                canary_preference=model.CanaryPreference.PROD,
+            ),
+            service.BuildRequest(
+                project='chromium',
+                bucket='try',
+                parameters={model.BUILDER_PARAMETER: 'mac_rel'},
+                canary_preference=model.CanaryPreference.PROD,
+            ),
+            service.BuildRequest(
+                project='chromium',
+                bucket='try',
+                parameters={model.BUILDER_PARAMETER: 'win_rel'},
+                canary_preference=model.CanaryPreference.PROD,
+            ),
+        ]).get_result()
 
     builders = model.Builder.query().fetch()
     self.assertEqual(len(builders), 3)
@@ -262,24 +267,25 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     swarming.create_task_async.side_effect = create_task_async
 
-    (_, ex0), (_, ex1) = service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket=self.chromium_bucket.name,
-            parameters={
-                model.BUILDER_PARAMETER: 'infra',
-                'i': 1
-            },
-        ),
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket=self.chromium_bucket.name,
-            parameters={
-                model.BUILDER_PARAMETER: 'infra',
-                'i': 2
-            },
-        )
-    ]).get_result()
+    (_, ex0), (_, ex1) = service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket=self.chromium_bucket.name,
+                parameters={
+                    model.BUILDER_PARAMETER: 'infra',
+                    'i': 1
+                },
+            ),
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket=self.chromium_bucket.name,
+                parameters={
+                    model.BUILDER_PARAMETER: 'infra',
+                    'i': 2
+                },
+            )
+        ]).get_result()
 
     self.assertIsNone(ex0)
     self.assertIsNone(ex1)
@@ -318,24 +324,25 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     swarming.create_task_async.side_effect = create_task_async
 
-    (b0, ex0), (b1, ex1) = service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket=self.chromium_bucket.name,
-            parameters={
-                model.BUILDER_PARAMETER: 'infra',
-                'i': 0
-            },
-        ),
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket=self.chromium_bucket.name,
-            parameters={
-                model.BUILDER_PARAMETER: 'infra',
-                'i': 1
-            },
-        )
-    ]).get_result()
+    (b0, ex0), (b1, ex1) = service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket=self.chromium_bucket.name,
+                parameters={
+                    model.BUILDER_PARAMETER: 'infra',
+                    'i': 0
+                },
+            ),
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket=self.chromium_bucket.name,
+                parameters={
+                    model.BUILDER_PARAMETER: 'infra',
+                    'i': 1
+                },
+            )
+        ]).get_result()
 
     self.assertIsNone(ex0)
     self.assertEqual(b0.bucket, self.chromium_bucket.name)
@@ -451,27 +458,27 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def test_add_many(self):
     self.mock_cannot(acl.Action.ADD_BUILD, bucket='forbidden')
-    results = service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        ),
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        ),
-    ]).get_result()
+    results = service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a'],
+            ),
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a'],
+            ),
+        ]).get_result()
     self.assertEqual(len(results), 2)
     self.assertIsNotNone(results[0][0])
     self.assertIsNone(results[0][1])
     self.assertIsNotNone(results[1][0])
     self.assertIsNone(results[1][1])
 
-    self.assertEqual(results,
-                     sorted(
-                         results, key=lambda (b, _): b.key.id(), reverse=True))
+    self.assertEqual(
+        results, sorted(results, key=lambda (b, _): b.key.id(), reverse=True))
     results.reverse()
 
     index = model.TagIndex.get_by_id('buildset:a')
@@ -483,18 +490,19 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertEqual(index.entries[1].bucket, results[0][0].bucket)
 
   def test_add_many_invalid_input(self):
-    results = service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        ),
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a', 'x'],
-        ),
-    ]).get_result()
+    results = service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a'],
+            ),
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a', 'x'],
+            ),
+        ]).get_result()
     self.assertEqual(len(results), 2)
     self.assertIsNotNone(results[0][0])
     self.assertIsNone(results[0][1])
@@ -512,18 +520,19 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_add_many_auth_error(self):
     self.mock_cannot(acl.Action.ADD_BUILD, bucket='forbidden')
     with self.assertRaises(auth.AuthorizationError):
-      service.add_many_async([
-          service.BuildRequest(
-              project=self.chromium_project_id,
-              bucket='chromium',
-              tags=['buildset:a'],
-          ),
-          service.BuildRequest(
-              project='forbidden',
-              bucket='forbidden',
-              tags=['buildset:a'],
-          ),
-      ]).get_result()
+      service.add_many_async(
+          [
+              service.BuildRequest(
+                  project=self.chromium_project_id,
+                  bucket='chromium',
+                  tags=['buildset:a'],
+              ),
+              service.BuildRequest(
+                  project='forbidden',
+                  bucket='forbidden',
+                  tags=['buildset:a'],
+              ),
+          ]).get_result()
 
     index = model.TagIndex.get_by_id('buildset:a')
     self.assertIsNone(index)
@@ -560,48 +569,52 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     swarming.create_task_async.side_effect = mock_create_task_async
     add_to_tag_index_async.side_effect = Exception('contention')
     swarming.cancel_task_async.side_effect = [
-        future(None), future_exception(Exception())]
+        future(None), future_exception(Exception())
+    ]
 
     with self.assertRaisesRegexp(Exception, 'contention'):
-      service.add_many_async([
-          service.BuildRequest(
-              project=self.chromium_project_id,
-              bucket='chromium',
-              parameters={model.BUILDER_PARAMETER: 'infra'},
-              tags=['buildset:a'],
-          ),
-          service.BuildRequest(
-              project=self.chromium_project_id,
-              bucket='chromium',
-              parameters={model.BUILDER_PARAMETER: 'infra'},
-              tags=['buildset:a'],
-          ),
-      ]).get_result()
+      service.add_many_async(
+          [
+              service.BuildRequest(
+                  project=self.chromium_project_id,
+                  bucket='chromium',
+                  parameters={model.BUILDER_PARAMETER: 'infra'},
+                  tags=['buildset:a'],
+              ),
+              service.BuildRequest(
+                  project=self.chromium_project_id,
+                  bucket='chromium',
+                  parameters={model.BUILDER_PARAMETER: 'infra'},
+                  tags=['buildset:a'],
+              ),
+          ]).get_result()
 
     swarming.cancel_task_async.assert_any_call('swarming.example.com', '1')
     swarming.cancel_task_async.assert_any_call('swarming.example.com', '2')
 
   def test_add_too_many_to_index(self):
-    service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        ) for _ in xrange(2000)
-    ]).get_result()
+    service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a'],
+            ) for _ in xrange(2000)
+        ]).get_result()
     index = model.TagIndex.get_by_id('buildset:a')
     self.assertIsNotNone(index)
     self.assertTrue(index.permanently_incomplete)
     self.assertEqual(len(index.entries), 0)
 
     # One more for coverage.
-    service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        )
-    ]).get_result()
+    service.add_many_async(
+        [
+            service.BuildRequest(
+                project=self.chromium_project_id,
+                bucket='chromium',
+                tags=['buildset:a'],
+            )
+        ]).get_result()
 
   ################################### RETRY ####################################
 
@@ -659,8 +672,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertEqual(build.status_changed_time, utils.utcnow())
     self.assertEqual(build.complete_time, utils.utcnow())
     self.assertEqual(build.result, model.BuildResult.CANCELED)
-    self.assertEqual(build.cancelation_reason,
-                     model.CancelationReason.CANCELED_EXPLICITLY)
+    self.assertEqual(
+        build.cancelation_reason, model.CancelationReason.CANCELED_EXPLICITLY)
 
   def test_cancel_is_idempotent(self):
     self.test_build.put()
@@ -697,8 +710,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.swarming_task_id = 'deadbeef'
     self.test_build.put()
     service.cancel(self.test_build.key.id())
-    cancel_task_async.assert_called_with('chromium-swarm.appspot.com',
-                                         'deadbeef')
+    cancel_task_async.assert_called_with(
+        'chromium-swarm.appspot.com', 'deadbeef')
 
   def test_cancel_result_details(self):
     self.test_build.put()
@@ -1463,8 +1476,9 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       service.validate_url(123)
 
   def start(self, url=None, lease_key=None, canary=False):
-    self.test_build = service.start(self.test_build.key.id(), lease_key or
-                                    self.test_build.lease_key, url, canary)
+    self.test_build = service.start(
+        self.test_build.key.id(), lease_key or self.test_build.lease_key, url,
+        canary)
 
   def test_start(self):
     self.lease()
@@ -1576,8 +1590,9 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.put()
 
     new_expiration_date = utils.utcnow() + datetime.timedelta(minutes=1)
-    exc_regex = ('Build was marked as timed out '
-                 'because it did not complete for 2 days')
+    exc_regex = (
+        'Build was marked as timed out '
+        'because it did not complete for 2 days')
     with self.assertRaisesRegexp(errors.BuildIsCompletedError, exc_regex):
       service.heartbeat(
           self.test_build.key.id(),
@@ -1587,24 +1602,25 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_heartbeat_batch(self):
     self.lease()
     new_expiration_date = utils.utcnow() + datetime.timedelta(minutes=1)
-    results = service.heartbeat_batch([
-        {
-            'build_id': self.test_build.key.id(),
-            'lease_key': self.test_build.lease_key,
-            'lease_expiration_date': new_expiration_date
-        },
-        {
-            'build_id': 42,
-            'lease_key': 42,
-            'lease_expiration_date': new_expiration_date,
-        },
-    ])
+    results = service.heartbeat_batch(
+        [
+            {
+                'build_id': self.test_build.key.id(),
+                'lease_key': self.test_build.lease_key,
+                'lease_expiration_date': new_expiration_date
+            },
+            {
+                'build_id': 42,
+                'lease_key': 42,
+                'lease_expiration_date': new_expiration_date,
+            },
+        ])
 
     self.assertEqual(len(results), 2)
 
     self.test_build = self.test_build.key.get()
-    self.assertEqual(results[0],
-                     (self.test_build.key.id(), self.test_build, None))
+    self.assertEqual(
+        results[0], (self.test_build.key.id(), self.test_build, None))
 
     self.assertIsNone(results[1][1])
     self.assertTrue(isinstance(results[1][2], errors.BuildNotFoundError))
@@ -1620,8 +1636,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   ################################### COMPLETE #################################
 
   def succeed(self, **kwargs):
-    self.test_build = service.succeed(self.test_build.key.id(),
-                                      self.test_build.lease_key, **kwargs)
+    self.test_build = service.succeed(
+        self.test_build.key.id(), self.test_build.lease_key, **kwargs)
 
   def test_succeed(self):
     self.lease()
@@ -1660,8 +1676,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_fail(self):
     self.lease()
     self.start()
-    self.test_build = service.fail(self.test_build.key.id(),
-                                   self.test_build.lease_key)
+    self.test_build = service.fail(
+        self.test_build.key.id(), self.test_build.lease_key)
     self.assertEqual(self.test_build.status, model.BuildStatus.COMPLETED)
     self.assertEqual(self.test_build.status_changed_time, utils.utcnow())
     self.assertEqual(self.test_build.result, model.BuildResult.FAILURE)
@@ -1742,8 +1758,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     completed_build.put()
     self.assertIsNotNone(self.test_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
-    service._task_delete_many_builds(self.test_build.bucket,
-                                     model.BuildStatus.SCHEDULED)
+    service._task_delete_many_builds(
+        self.test_build.bucket, model.BuildStatus.SCHEDULED)
     self.assertIsNone(self.test_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
 
@@ -1769,8 +1785,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     )
     completed_build.put()
 
-    service._task_delete_many_builds(self.test_build.bucket,
-                                     model.BuildStatus.STARTED)
+    service._task_delete_many_builds(
+        self.test_build.bucket, model.BuildStatus.STARTED)
     self.assertIsNotNone(self.test_build.key.get())
     self.assertIsNone(started_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
@@ -1803,17 +1819,17 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_delete_many_builds_auth_error(self):
     self.mock_cannot(acl.Action.DELETE_SCHEDULED_BUILDS)
     with self.assertRaises(auth.AuthorizationError):
-      service.delete_many_builds(self.test_build.bucket,
-                                 model.BuildStatus.SCHEDULED)
+      service.delete_many_builds(
+          self.test_build.bucket, model.BuildStatus.SCHEDULED)
 
   def test_delete_many_builds_schedule_task(self):
-    service.delete_many_builds(self.test_build.bucket,
-                               model.BuildStatus.SCHEDULED)
+    service.delete_many_builds(
+        self.test_build.bucket, model.BuildStatus.SCHEDULED)
 
   def test_delete_many_completed_builds(self):
     with self.assertRaises(errors.InvalidInputError):
-      service.delete_many_builds(self.test_build.bucket,
-                                 model.BuildStatus.COMPLETED)
+      service.delete_many_builds(
+          self.test_build.bucket, model.BuildStatus.COMPLETED)
 
   @mock.patch('swarming.cancel_task_transactionally_async', autospec=True)
   def test_delete_many_swarmbucket_builds(self, cancel_task_async):
@@ -1822,8 +1838,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.swarming_task_id = 'deadbeef'
     self.test_build.put()
 
-    service._task_delete_many_builds(self.test_build.bucket,
-                                     model.BuildStatus.SCHEDULED)
+    service._task_delete_many_builds(
+        self.test_build.bucket, model.BuildStatus.SCHEDULED)
 
     cancel_task_async.assert_called_with('swarming.example.com', 'deadbeef')
 

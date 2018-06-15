@@ -94,41 +94,51 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         'name': 'buildbucket:${bucket}:${builder}',
         'priority': '100',
         'expiration_secs': '3600',
-        'properties': {
-            'execution_timeout_secs':
-                '3600',
-            'extra_args': [
-                'cook',
-                '-repository',
-                '${repository}',
-                '-revision',
-                '${revision}',
-                '-recipe',
-                '${recipe}',
-                '-properties',
-                '${properties_json}',
-                '-logdog-project',
-                '${project}',
-            ],
-            'caches': [{
-                'path': '${cache_dir}/builder',
-                'name': 'builder_${builder_hash}'
-            },],
-            'cipd_input': {
-                'packages': [
+        'properties':
+            {
+                'execution_timeout_secs':
+                    '3600',
+                'extra_args':
+                    [
+                        'cook',
+                        '-repository',
+                        '${repository}',
+                        '-revision',
+                        '${revision}',
+                        '-recipe',
+                        '${recipe}',
+                        '-properties',
+                        '${properties_json}',
+                        '-logdog-project',
+                        '${project}',
+                    ],
+                'caches':
+                    [
+                        {
+                            'path': '${cache_dir}/builder',
+                            'name': 'builder_${builder_hash}'
+                        },
+                    ],
+                'cipd_input':
                     {
-                        'package_name': 'infra/test/bar/${os_ver}',
-                        'path': '.',
-                        'version': 'latest',
+                        'packages':
+                            [
+                                {
+                                    'package_name': 'infra/test/bar/${os_ver}',
+                                    'path': '.',
+                                    'version': 'latest',
+                                },
+                                {
+                                    'package_name':
+                                        'infra/test/foo/${platform}',
+                                    'path':
+                                        'third_party',
+                                    'version':
+                                        'stable',
+                                },
+                            ],
                     },
-                    {
-                        'package_name': 'infra/test/foo/${platform}',
-                        'path': 'third_party',
-                        'version': 'stable',
-                    },
-                ],
-            },
-        }
+            }
     }
 
     self.patch(
@@ -148,34 +158,40 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     resp = self.call_api('get_builders').json_body
     self.assertEqual(
         resp, {
-            'buckets': [{
-                'name':
-                    'luci.chromium.try',
-                'swarming_hostname':
-                    'swarming.example.com',
-                'builders': [
+            'buckets':
+                [
                     {
                         'name':
-                            'linux_chromium_rel_ng',
-                        'category':
-                            'Chromium',
-                        'properties_json':
-                            json.dumps({
-                                'foo': 'bar',
-                                'baz': 1
-                            }),
-                        'swarming_dimensions': [
-                            'baz:baz', 'builder:linux_chromium_rel_ng',
-                            'foo:bar'
-                        ],
-                    },
-                    {
-                        'name': 'win_chromium_rel_ng',
-                        'category': 'Chromium',
-                        'properties_json': json.dumps({}),
-                    },
+                            'luci.chromium.try',
+                        'swarming_hostname':
+                            'swarming.example.com',
+                        'builders':
+                            [
+                                {
+                                    'name':
+                                        'linux_chromium_rel_ng',
+                                    'category':
+                                        'Chromium',
+                                    'properties_json':
+                                        json.dumps({
+                                            'foo': 'bar',
+                                            'baz': 1
+                                        }),
+                                    'swarming_dimensions':
+                                        [
+                                            'baz:baz',
+                                            'builder:linux_chromium_rel_ng',
+                                            'foo:bar'
+                                        ],
+                                },
+                                {
+                                    'name': 'win_chromium_rel_ng',
+                                    'category': 'Chromium',
+                                    'properties_json': json.dumps({}),
+                                },
+                            ]
+                    }
                 ]
-            }]
         })
 
   def test_get_builders_with_bucket_filtering(self):
@@ -207,34 +223,40 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     resp = self.call_api('get_builders', req).json_body
     self.assertEqual(
         resp, {
-            'buckets': [{
-                'name':
-                    'luci.chromium.try',
-                'swarming_hostname':
-                    'swarming.example.com',
-                'builders': [
+            'buckets':
+                [
                     {
                         'name':
-                            'linux_chromium_rel_ng',
-                        'category':
-                            'Chromium',
-                        'properties_json':
-                            json.dumps({
-                                'foo': 'bar',
-                                'baz': 1
-                            }),
-                        'swarming_dimensions': [
-                            'baz:baz', 'builder:linux_chromium_rel_ng',
-                            'foo:bar'
-                        ],
-                    },
-                    {
-                        'name': 'win_chromium_rel_ng',
-                        'category': 'Chromium',
-                        'properties_json': json.dumps({}),
-                    },
+                            'luci.chromium.try',
+                        'swarming_hostname':
+                            'swarming.example.com',
+                        'builders':
+                            [
+                                {
+                                    'name':
+                                        'linux_chromium_rel_ng',
+                                    'category':
+                                        'Chromium',
+                                    'properties_json':
+                                        json.dumps({
+                                            'foo': 'bar',
+                                            'baz': 1
+                                        }),
+                                    'swarming_dimensions':
+                                        [
+                                            'baz:baz',
+                                            'builder:linux_chromium_rel_ng',
+                                            'foo:bar'
+                                        ],
+                                },
+                                {
+                                    'name': 'win_chromium_rel_ng',
+                                    'category': 'Chromium',
+                                    'properties_json': json.dumps({}),
+                                },
+                            ]
+                    }
                 ]
-            }]
         })
 
   def test_get_builders_with_bucket_filtering_limit(self):
@@ -245,118 +267,145 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
 
   def test_get_task_def(self):
     req = {
-        'build_request': {
-            'bucket':
-                'luci.chromium.try',
-            'parameters_json':
-                json.dumps({
-                    model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
-                }),
-        },
+        'build_request':
+            {
+                'bucket':
+                    'luci.chromium.try',
+                'parameters_json':
+                    json.dumps(
+                        {
+                            model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
+                        }),
+            },
     }
     resp = self.call_api('get_task_def', req).json_body
     actual_task_def = json.loads(resp['task_definition'])
     expected_task_def = {
         'name':
             'buildbucket:luci.chromium.try:linux_chromium_rel_ng',
-        'tags': [
-            'build_address:luci.chromium.try/linux_chromium_rel_ng/0',
-            'buildbucket_bucket:luci.chromium.try',
-            'buildbucket_build_id:1',
-            'buildbucket_hostname:cr-buildbucket.appspot.com',
-            'buildbucket_template_canary:0',
-            'buildbucket_template_revision:rev',
-            'builder:linux_chromium_rel_ng',
-            'recipe_name:presubmit',
-            'recipe_repository:https://example.com',
-        ],
+        'tags':
+            [
+                'build_address:luci.chromium.try/linux_chromium_rel_ng/0',
+                'buildbucket_bucket:luci.chromium.try',
+                'buildbucket_build_id:1',
+                'buildbucket_hostname:cr-buildbucket.appspot.com',
+                'buildbucket_template_canary:0',
+                'buildbucket_template_revision:rev',
+                'builder:linux_chromium_rel_ng',
+                'recipe_name:presubmit',
+                'recipe_repository:https://example.com',
+            ],
         'priority':
             '100',
         'expiration_secs':
             '3600',
-        'properties': {
-            'env': [{
-                'key': 'BUILDBUCKET_EXPERIMENTAL',
-                'value': 'FALSE',
-            }],
-            'extra_args': [
-                'cook', '-repository', 'https://example.com', '-revision',
-                'HEAD', '-recipe', 'presubmit', '-properties',
-                json.dumps(
-                    {
-                        'buildbucket': {
-                            'hostname': 'cr-buildbucket.appspot.com',
-                            'build': {
-                                'project': 'chromium',
-                                'bucket': 'luci.chromium.try',
-                                'created_by': 'anonymous:anonymous',
-                                'created_ts': 1448841600000000,
-                                'id': '1',
-                                'tags': [],
+        'properties':
+            {
+                'env': [{
+                    'key': 'BUILDBUCKET_EXPERIMENTAL',
+                    'value': 'FALSE',
+                }],
+                'extra_args':
+                    [
+                        'cook', '-repository', 'https://example.com',
+                        '-revision', 'HEAD', '-recipe', 'presubmit',
+                        '-properties',
+                        json.dumps(
+                            {
+                                'buildbucket':
+                                    {
+                                        'hostname':
+                                            'cr-buildbucket.appspot.com',
+                                        'build':
+                                            {
+                                                'project':
+                                                    'chromium',
+                                                'bucket':
+                                                    'luci.chromium.try',
+                                                'created_by':
+                                                    'anonymous:anonymous',
+                                                'created_ts':
+                                                    1448841600000000,
+                                                'id':
+                                                    '1',
+                                                'tags': [],
+                                            },
+                                    },
+                                '$recipe_engine/runtime':
+                                    {
+                                        'is_experimental': False,
+                                        'is_luci': True,
+                                    },
+                                'foo': 'bar',
+                                'baz': 1,
+                                'buildername': 'linux_chromium_rel_ng',
+                                'buildnumber': 0,
                             },
-                        },
-                        '$recipe_engine/runtime': {
-                            'is_experimental': False,
-                            'is_luci': True,
-                        },
-                        'foo': 'bar',
-                        'baz': 1,
-                        'buildername': 'linux_chromium_rel_ng',
-                        'buildnumber': 0,
-                    },
-                    sort_keys=True), '-logdog-project', 'chromium'
-            ],
-            'execution_timeout_secs':
-                '3600',
-            'cipd_input': {
-                'packages': [
+                            sort_keys=True), '-logdog-project', 'chromium'
+                    ],
+                'execution_timeout_secs':
+                    '3600',
+                'cipd_input':
                     {
-                        'path': '.',
-                        'package_name': 'infra/test/bar/${os_ver}',
-                        'version': 'latest',
+                        'packages':
+                            [
+                                {
+                                    'path': '.',
+                                    'package_name': 'infra/test/bar/${os_ver}',
+                                    'version': 'latest',
+                                },
+                                {
+                                    'path':
+                                        'third_party',
+                                    'package_name':
+                                        'infra/test/foo/${platform}',
+                                    'version':
+                                        'stable',
+                                },
+                            ],
                     },
-                    {
-                        'path': 'third_party',
-                        'package_name': 'infra/test/foo/${platform}',
-                        'version': 'stable',
-                    },
-                ],
+                'dimensions':
+                    [
+                        {
+                            'key': 'baz',
+                            'value': 'baz'
+                        },
+                        {
+                            'key': 'builder',
+                            'value': 'linux_chromium_rel_ng'
+                        },
+                        {
+                            'key': 'foo',
+                            'value': 'bar'
+                        },
+                    ],
+                'caches':
+                    [
+                        {
+                            'path':
+                                'cache/builder',
+                            'name':
+                                (
+                                    'builder_980988014eb33bf5578a0f44e123402888e39083523bfd921'
+                                    '4fea0c8a080db17'),
+                        }
+                    ]
             },
-            'dimensions': [
-                {
-                    'key': 'baz',
-                    'value': 'baz'
-                },
-                {
-                    'key': 'builder',
-                    'value': 'linux_chromium_rel_ng'
-                },
-                {
-                    'key': 'foo',
-                    'value': 'bar'
-                },
-            ],
-            'caches': [{
-                'path':
-                    'cache/builder',
-                'name': (
-                    'builder_980988014eb33bf5578a0f44e123402888e39083523bfd921'
-                    '4fea0c8a080db17'),
-            }]
-        },
     }
     self.assertEqual(actual_task_def, expected_task_def)
 
   def test_get_task_def_bad_request(self):
     req = {
-        'build_request': {
-            'bucket':
-                ')))',
-            'parameters_json':
-                json.dumps({
-                    model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
-                }),
-        },
+        'build_request':
+            {
+                'bucket':
+                    ')))',
+                'parameters_json':
+                    json.dumps(
+                        {
+                            model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
+                        }),
+            },
     }
     self.call_api('get_task_def', req, status=400)
 
@@ -368,37 +417,42 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     self.call_api('get_task_def', req, status=400)
 
     req = {
-        'build_request': {
-            'bucket': 'luci.chromium.try',
-            'parameters_json': '{}'
-        },
+        'build_request':
+            {
+                'bucket': 'luci.chromium.try',
+                'parameters_json': '{}'
+            },
     }
     self.call_api('get_task_def', req, status=400)
 
   def test_get_task_def_builder_not_found(self):
     req = {
-        'build_request': {
-            'bucket':
-                'luci.chromium.try',
-            'parameters_json':
-                json.dumps({
-                    model.BUILDER_PARAMETER: 'not-existing-builder',
-                }),
-        },
+        'build_request':
+            {
+                'bucket':
+                    'luci.chromium.try',
+                'parameters_json':
+                    json.dumps(
+                        {
+                            model.BUILDER_PARAMETER: 'not-existing-builder',
+                        }),
+            },
     }
     self.call_api('get_task_def', req, status=404)
 
   def test_get_task_def_forbidden(self):
     req = {
         'build_id': '8982540789124571952',
-        'build_request': {
-            'bucket':
-                'secret.bucket',
-            'parameters_json':
-                json.dumps({
-                    model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
-                }),
-        }
+        'build_request':
+            {
+                'bucket':
+                    'secret.bucket',
+                'parameters_json':
+                    json.dumps(
+                        {
+                            model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
+                        }),
+            }
     }
 
     self.call_api('get_task_def', req, status=403)

@@ -21,7 +21,8 @@ from proto.config import service_config_pb2
 from swarming import swarmingcfg
 import config
 
-LUCI_CHROMIUM_TRY_CONFIG_TEXT = ('''name: "luci.chromium.try"
+LUCI_CHROMIUM_TRY_CONFIG_TEXT = (
+    '''name: "luci.chromium.try"
 acls {
   group: "all"
 }
@@ -38,7 +39,8 @@ swarming {
 }
 ''')
 
-LUCI_DART_TRY_CONFIG_TEXT = ('''name: "luci.dart.try"
+LUCI_DART_TRY_CONFIG_TEXT = (
+    '''name: "luci.dart.try"
 swarming {
   builders {
     name: "release"
@@ -84,14 +86,16 @@ acls {
 }
 ''')
 
-MASTER_TRYSERVER_V8_CONFIG_TEXT = ('''name: "master.tryserver.v8"
+MASTER_TRYSERVER_V8_CONFIG_TEXT = (
+    '''name: "master.tryserver.v8"
 acls {
   role: WRITER
   group: "v8-team"
 }
 ''')
 
-MASTER_TRYSERVER_TEST_CONFIG_TEXT = ('''name: "master.tryserver.test"
+MASTER_TRYSERVER_TEST_CONFIG_TEXT = (
+    '''name: "master.tryserver.test"
 acls {
   role: WRITER
   identity: "user:root@google.com"
@@ -240,7 +244,8 @@ class ConfigTest(testing.AppengineTestCase):
 
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets(self, get_project_configs):
-    chromium_buildbucket_cfg = parse_cfg('''
+    chromium_buildbucket_cfg = parse_cfg(
+        '''
       acl_sets {
         name: "public"
         acls {
@@ -295,7 +300,8 @@ class ConfigTest(testing.AppengineTestCase):
       }
       ''')
 
-    dart_buildbucket_cfg = parse_cfg('''
+    dart_buildbucket_cfg = parse_cfg(
+        '''
       buckets {
         name: "luci.dart.try"
         swarming {
@@ -313,7 +319,8 @@ class ConfigTest(testing.AppengineTestCase):
       }
       ''')
 
-    v8_buildbucket_cfg = parse_cfg('''
+    v8_buildbucket_cfg = parse_cfg(
+        '''
       buckets {
         name: "master.tryserver.v8"
         acls {
@@ -323,7 +330,8 @@ class ConfigTest(testing.AppengineTestCase):
       }
       ''')
 
-    test_buildbucket_cfg = parse_cfg('''
+    test_buildbucket_cfg = parse_cfg(
+        '''
       buckets {
         name: "master.tryserver.test"
         acls {
@@ -402,7 +410,8 @@ class ConfigTest(testing.AppengineTestCase):
 
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets_with_existing(self, get_project_configs):
-    chromium_buildbucket_cfg = parse_cfg('''
+    chromium_buildbucket_cfg = parse_cfg(
+        '''
       buckets {
         name: "master.tryserver.chromium.linux"
         acls {
@@ -428,7 +437,8 @@ class ConfigTest(testing.AppengineTestCase):
       }
       ''')
 
-    v8_buildbucket_cfg = parse_cfg('''
+    v8_buildbucket_cfg = parse_cfg(
+        '''
       buckets {
         name: "master.tryserver.chromium.linux"
         acls {
@@ -528,8 +538,8 @@ class ConfigTest(testing.AppengineTestCase):
     bucket.put()
 
     get_project_configs.return_value = {
-        'chromium': ('new!', None,
-                     config_component.ConfigFormatError('broken!')),
+        'chromium':
+            ('new!', None, config_component.ConfigFormatError('broken!')),
     }
 
     config.cron_update_buckets()
@@ -577,7 +587,8 @@ class ConfigTest(testing.AppengineTestCase):
 
   def test_validate_buildbucket_cfg_success(self):
     self.cfg_validation_test(
-        parse_cfg('''
+        parse_cfg(
+            '''
       acl_sets {
         name: "public"
         acls {
@@ -623,7 +634,8 @@ class ConfigTest(testing.AppengineTestCase):
         autospec=True,
         side_effect=flatten_builder)
 
-    cfg = parse_cfg('''
+    cfg = parse_cfg(
+        '''
       acl_sets {
         name: "public"
         acls {
@@ -667,7 +679,8 @@ class ConfigTest(testing.AppengineTestCase):
 
   def test_validate_buildbucket_cfg_fail(self):
     self.cfg_validation_test(
-        parse_cfg('''
+        parse_cfg(
+            '''
       acl_sets {}
       acl_sets {
         name: "^"
@@ -700,17 +713,21 @@ class ConfigTest(testing.AppengineTestCase):
       }
       buckets {}
       buckets { name: "luci.x" }
-      '''), [
+      '''),
+        [
             errmsg('ACL set #1 (): name is unspecified'),
-            errmsg('ACL set #2 (^): invalid name "^" does not match regex '
-                   '\'^[a-z0-9_]+$\''),
+            errmsg(
+                'ACL set #2 (^): invalid name "^" does not match regex '
+                '\'^[a-z0-9_]+$\''),
             errmsg('ACL set #2 (^): acl #1: group or identity must be set'),
             errmsg('ACL set #4 (a): duplicate name "a"'),
-            errmsg('Bucket a: acl #1: either group or identity must be set, '
-                   'not both'),
+            errmsg(
+                'Bucket a: acl #1: either group or identity must be set, '
+                'not both'),
             errmsg('Bucket a: acl #2: group or identity must be set'),
-            errmsg('Bucket a: undefined ACL set "does_not_exist". '
-                   'It must be defined in the same file'),
+            errmsg(
+                'Bucket a: undefined ACL set "does_not_exist". '
+                'It must be defined in the same file'),
             errmsg('Bucket b: acl #1: Identity has invalid format: ldap'),
             errmsg('Bucket b: acl #2: invalid group: ;%:'),
             errmsg('Bucket #3: invalid name: Bucket not specified'),
@@ -722,16 +739,17 @@ class ConfigTest(testing.AppengineTestCase):
 
   def test_validate_buildbucket_cfg_unsorted(self):
     self.cfg_validation_test(
-        parse_cfg('''
+        parse_cfg(
+            '''
       buckets { name: "c" }
       buckets { name: "b" }
       buckets { name: "a" }
       '''), [
-            validation_context.Message(
-                severity=logging.WARNING, text='Bucket b: out of order'),
-            validation_context.Message(
-                severity=logging.WARNING, text='Bucket a: out of order'),
-        ])
+                validation_context.Message(
+                    severity=logging.WARNING, text='Bucket b: out of order'),
+                validation_context.Message(
+                    severity=logging.WARNING, text='Bucket a: out of order'),
+            ])
 
   def test_validate_buildbucket_cfg_duplicate_names(self):
     config.Bucket(
@@ -743,16 +761,18 @@ class ConfigTest(testing.AppengineTestCase):
     ).put()
 
     self.cfg_validation_test(
-        parse_cfg('''
+        parse_cfg(
+            '''
           buckets { name: "a" }
           buckets { name: "a" }
           buckets { name: "master.tryserver.chromium.linux" }
           buckets { name: "master.tryserver.v8" }
       '''), [
-            errmsg('Bucket a: duplicate bucket name'),
-            errmsg('Bucket master.tryserver.v8: '
-                   'this name is already reserved by another project'),
-        ])
+                errmsg('Bucket a: duplicate bucket name'),
+                errmsg(
+                    'Bucket master.tryserver.v8: '
+                    'this name is already reserved by another project'),
+            ])
 
   @mock.patch('components.config.get_config_set_location', autospec=True)
   def test_get_buildbucket_cfg_url(self, get_config_set_location):
@@ -760,8 +780,10 @@ class ConfigTest(testing.AppengineTestCase):
         'https://chromium.googlesource.com/chromium/src/+/infra/config')
 
     url = config.get_buildbucket_cfg_url('chromium')
-    self.assertEqual(url, ('https://chromium.googlesource.com/chromium/src/+/'
-                           'refs/heads/infra/config/testbed-test.cfg'))
+    self.assertEqual(
+        url, (
+            'https://chromium.googlesource.com/chromium/src/+/'
+            'refs/heads/infra/config/testbed-test.cfg'))
 
   def test_is_swarming_config(self):
     cfg = project_config_pb2.Bucket()

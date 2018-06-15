@@ -1,2 +1,8 @@
 [style]
 based_on_style = chromium
+
+# Docs and full list of knobs:
+# https://github.com/google/yapf#knobs
+split_before_dict_set_generator = false
+split_before_first_argument = true
+blank_line_before_module_docstring = true

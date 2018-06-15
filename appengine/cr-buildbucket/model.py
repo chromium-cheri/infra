@@ -229,8 +229,9 @@ class Build(ndb.Model):
     assert not is_started or self.start_time
     assert not self.start_time or self.start_time >= self.create_time
     assert not self.complete_time or self.complete_time >= self.create_time
-    assert (not self.complete_time or not self.start_time or
-            self.complete_time >= self.start_time)
+    assert (
+        not self.complete_time or not self.start_time or
+        self.complete_time >= self.start_time)
 
     self.experimental = bool(self.experimental)
     self.initial_tags = sorted(set(self.initial_tags))

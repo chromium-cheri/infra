@@ -2,6 +2,7 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+
 """Copies .proto files from buildbucket Go.
 
 This ugly script copies files from
@@ -26,8 +27,8 @@ THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 GO_PROTO_DIR = os.path.normpath(
     os.path.join(
         THIS_DIR,
-        *('../../../go/src/go.chromium.org/luci/buildbucket/proto/').split('/'))
-)
+        *('../../../go/src/go.chromium.org/luci/buildbucket/proto/'
+         ).split('/')))
 
 
 def modify_proto(src, dest):

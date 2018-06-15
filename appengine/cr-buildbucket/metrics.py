@@ -91,8 +91,8 @@ def _incrementer(metric_suffix, description, fields):
   """
 
   def mk_metric(metric_prefix):
-    return gae_ts_mon.CounterMetric(metric_prefix + metric_suffix, description,
-                                    fields)
+    return gae_ts_mon.CounterMetric(
+        metric_prefix + metric_suffix, description, fields)
 
   metric_prod = mk_metric(_METRIC_PREFIX_PROD)
   metric_exp = mk_metric(_METRIC_PREFIX_EXPERIMENTAL)
@@ -134,28 +134,31 @@ def _adder(metric_suffix, description, fields, bucketer, units, value_fn):
 
 
 def _duration_adder(metric_suffix, description, value_fn):
-  return _adder(metric_suffix, description,
-                _build_fields('bucket', 'builder', 'result', 'failure_reason',
-                              'cancelation_reason', 'canary'), BUCKETER_48_HR,
-                gae_ts_mon.MetricsDataUnits.SECONDS, value_fn)
+  return _adder(
+      metric_suffix, description,
+      _build_fields(
+          'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
+          'canary'), BUCKETER_48_HR, gae_ts_mon.MetricsDataUnits.SECONDS,
+      value_fn)
 
 
-inc_created_builds = _incrementer('created', 'Build creation',
-                                  _build_fields('bucket', 'builder',
-                                                'user_agent'))
-inc_started_builds = _incrementer('started', 'Build start',
-                                  _build_fields('bucket', 'builder', 'canary'))
+inc_created_builds = _incrementer(
+    'created', 'Build creation', _build_fields(
+        'bucket', 'builder', 'user_agent'))
+inc_started_builds = _incrementer(
+    'started', 'Build start', _build_fields('bucket', 'builder', 'canary'))
 inc_completed_builds = _incrementer(
     'completed',
     'Build completion, including success, failure and cancellation',
-    _build_fields('bucket', 'builder', 'result', 'failure_reason',
-                  'cancelation_reason', 'canary'))
-inc_lease_expirations = _incrementer('lease_expired', 'Build lease expirations',
-                                     _build_fields('bucket', 'builder',
-                                                   'status'))
-inc_leases = _incrementer('leases',
-                          'Successful build leases or lease extensions',
-                          _build_fields('bucket', 'builder'))
+    _build_fields(
+        'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
+        'canary'))
+inc_lease_expirations = _incrementer(
+    'lease_expired', 'Build lease expirations',
+    _build_fields('bucket', 'builder', 'status'))
+inc_leases = _incrementer(
+    'leases', 'Successful build leases or lease extensions',
+    _build_fields('bucket', 'builder'))
 
 inc_heartbeat_failures = gae_ts_mon.CounterMetric(
     'buildbucket/builds/heartbeats', 'Failures to extend a build lease',
@@ -186,9 +189,9 @@ BUILD_COUNT_EXPERIMENTAL = gae_ts_mon.GaugeMetric(
 
 MAX_AGE_SCHEDULED = gae_ts_mon.FloatMetric(
     'buildbucket/builds/max_age_scheduled',
-    'Age of the oldest SCHEDULED build.',
-    (_build_fields('bucket', 'builder') +
-     [gae_ts_mon.BooleanField('must_be_never_leased')]),
+    'Age of the oldest SCHEDULED build.', (
+        _build_fields('bucket', 'builder') +
+        [gae_ts_mon.BooleanField('must_be_never_leased')]),
     units=gae_ts_mon.MetricsDataUnits.SECONDS)
 SEQUENCE_NUMBER_GEN_DURATION_MS = gae_ts_mon.CumulativeDistributionMetric(
     'buildbucket/sequence_number/gen_duration',
@@ -282,10 +285,11 @@ def update_global_metrics():
   latency_query_queue = []
   for key in model.Builder.query().iter(keys_only=True):
     _, bucket, builder = key.id().split(':', 2)
-    latency_query_queue.extend([
-        (bucket, builder, True),
-        (bucket, builder, False),
-    ])
+    latency_query_queue.extend(
+        [
+            (bucket, builder, True),
+            (bucket, builder, False),
+        ])
     for status in (model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED):
       for experimental in (False, True):
         count_query_queue.append((bucket, builder, status, experimental))

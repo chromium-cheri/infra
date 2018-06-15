@@ -1,6 +1,7 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+
 """Utility functions for build tags, colon-delimeted key-value pairs.
 
 Many short functions are annotated with "pragma: no cover" because they are
@@ -101,8 +102,8 @@ def validate_tags(tags, mode, builder=None):
   seen_gitiles_commit = False
   for t in tags:  # pragma: no branch
     if not isinstance(t, basestring):
-      raise errors.InvalidInputError('Invalid tag "%s": must be a string' %
-                                     (t,))
+      raise errors.InvalidInputError(
+          'Invalid tag "%s": must be a string' % (t,))
     if ':' not in t:
       raise errors.InvalidInputError(
           'Invalid tag "%s": does not contain ":"' % t)
@@ -126,13 +127,13 @@ def validate_tags(tags, mode, builder=None):
       if mode == 'new':  # pragma: no branch
         if builder is not None and v != builder:
           raise errors.InvalidInputError(
-              'Tag "%s" conflicts with builder_name parameter "%s"' % (t,
-                                                                       builder))
+              'Tag "%s" conflicts with builder_name parameter "%s"' %
+              (t, builder))
         if seen_builder_tag is None:
           seen_builder_tag = t
         elif t != seen_builder_tag:  # pragma: no branch
-          raise errors.InvalidInputError('Tag "%s" conflicts with tag "%s"' %
-                                         (t, seen_builder_tag))
+          raise errors.InvalidInputError(
+              'Tag "%s" conflicts with tag "%s"' % (t, seen_builder_tag))
     if mode != 'search' and k in RESERVED_KEYS:
       raise errors.InvalidInputError('Tag "%s" is reserved' % k)
 
@@ -146,8 +147,8 @@ def validate_buildset(bs):
   if bs.startswith('commit/gitiles/'):
     m = RE_BUILDSET_GITILES_COMMIT.match(bs)
     if not m:
-      raise errors.InvalidInputError('does not match regex "%s"' %
-                                     (RE_BUILDSET_GITILES_COMMIT.pattern))
+      raise errors.InvalidInputError(
+          'does not match regex "%s"' % (RE_BUILDSET_GITILES_COMMIT.pattern))
     project = m.group(2)
     if project.startswith('a/'):
       raise errors.InvalidInputError('gitiles project must not start with "a/"')
