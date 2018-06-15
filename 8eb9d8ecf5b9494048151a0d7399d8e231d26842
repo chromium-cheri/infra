@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "ec7454bf_0a30b14e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T21:58:14Z",
+      "side": 1,
+      "message": "The log_data is used when extract signals, what happens is when extracting signals we try to get the log from step first since it\u0027s already processed, and it\u0027ll try to retrieve the log if the step doesn\u0027t have the log (or in the new case the log is too big).",
+      "parentUuid": "b1bf8ec6_8fec454d",
+      "range": {
+        "startLine": 9,
+        "startChar": 125,
+        "endLine": 9,
+        "endChar": 142
+      },
+      "revId": "8eb9d8ecf5b9494048151a0d7399d8e231d26842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e48f662_66733b9e",
         "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
         "patchSetId": 3
