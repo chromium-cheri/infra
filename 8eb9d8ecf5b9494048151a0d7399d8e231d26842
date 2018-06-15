@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "853ca34d_d1ce88c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:36:15Z",
+      "side": 1,
+      "message": "What\u0027s this change\u0027s impact on analysis output?",
+      "range": {
+        "startLine": 9,
+        "startChar": 125,
+        "endLine": 9,
+        "endChar": 142
+      },
+      "revId": "8eb9d8ecf5b9494048151a0d7399d8e231d26842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e48f662_66733b9e",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:36:15Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "8eb9d8ecf5b9494048151a0d7399d8e231d26842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

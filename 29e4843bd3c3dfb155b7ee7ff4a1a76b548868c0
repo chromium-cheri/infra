@@ -187,6 +187,30 @@
       "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d28185c_2283b583",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:36:15Z",
+      "side": 1,
+      "message": "What does\"duplicated\" mean here? It is not clear to me yet.\n\nMy question is: for a failed test on Waterfall, it has 4 runs and each run has a stdout/stderr, do we save the 4 stdout/stderr of the same test or do we save only 1?",
+      "parentUuid": "f2d34378_a536d689",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
