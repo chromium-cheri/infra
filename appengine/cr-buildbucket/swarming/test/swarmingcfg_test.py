@@ -59,14 +59,14 @@ class ProjectCfgTest(testing.AppengineTestCase):
               name: "foo"
               properties: "a:b'"
               properties_j: "x:true"
-            }
+            },
           }
           builders {
             name: "release cipd"
             recipe {
               cipd_package: "some/package"
               name: "foo"
-            }
+            },
           }
         ''', '', [])
 
@@ -132,7 +132,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
             recipe {
               name: "meeper"
               repository: "https://example.com"
-            }
+            },
           }
           builders {
             name: "meep"
@@ -163,7 +163,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
             recipe {
               repository: "https://x.com"
               name: "foo"
-            }
+            },
           }
         ''', '', [
         'builder_defaults: do not specify default name',
@@ -221,7 +221,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
           builders {
             name: "rel"
             caches { path: "a" name: "a" }
-            caches { path: "a" name: "a" }
+            caches { path: "a" name: "a" },
           }
         ''', '', [
         'builder rel: cache #2: duplicate name',
@@ -249,7 +249,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               name: "foo"
               properties: "a:b"
               properties: "x:y"
-           }
+           },
           }
           builders { name: "debug" }
           builders {
@@ -257,7 +257,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
             recipe {
               properties: "a:c"
               properties_j: "x:null"
-            }
+            },
           }
         ''', '', [])
 
@@ -269,7 +269,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
             recipe {
               name: "foo"
               properties: "a"
-            }
+            },
           }
           builders { name: "debug" }
         ''', '', [
@@ -286,7 +286,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               name: "foo"
               repository: "https://example.com"
               cipd_package: "some/package"
-            }
+            },
           }
         ''', '', [
         ('builder debug: recipe: specify either cipd_package '
@@ -300,14 +300,14 @@ class ProjectCfgTest(testing.AppengineTestCase):
             recipe {
               name: "foo"
               repository: "https://example.com"
-            }
+            },
           }
           builders {
             name: "debug"
             recipe {
               repository: "-"
               cipd_package: "some/package"
-            }
+            },
           }
         ''', '', [])
 
@@ -425,7 +425,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               name: "foo"
               properties: "a:b'"
               properties_j: "x:true"
-            }
+            },
           }
           builder_mixins {
             name: "b"
@@ -444,7 +444,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
                 name: "release"
                 mixins: "b"
                 mixins: "c"
-              }
+              },
             }
           }
         ''', [])
@@ -488,7 +488,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               caches {
                 name: "build_chromium"
                 path: "out"
-              }
+              },
             }
             builders {
               name: "builder"
@@ -504,9 +504,9 @@ class ProjectCfgTest(testing.AppengineTestCase):
               caches {
                 name: "a"
                 path: "a"
-              }
+              },
             }
-          }
+          },
         }
       ''', '''
         name: "builder"
@@ -567,7 +567,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               properties_j: "pj1:\\\"base\\\""
               properties_j: "pj2:\\\"base\\\""
               properties_j: "pj3:\\\"base\\\""
-            }
+            },
           }
           builder_mixins {
             name: "first"
@@ -589,7 +589,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               name: "first"
               properties: "p2:first"
               properties_j: "pj2:\\\"first\\\""
-            }
+            },
           }
           builder_mixins {
             name: "second"
@@ -608,7 +608,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               properties_j: "p2:null"
               properties_j: "pj2:null"
               properties_j: "pj3:\\\"second\\\""
-            }
+            },
           }
           buckets {
             name: "bucket"
@@ -618,7 +618,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
                 name: "builder"
                 mixins: "first"
                 mixins: "second"
-              }
+              },
             }
           }
         ''', '''
@@ -676,12 +676,12 @@ class ProjectCfgTest(testing.AppengineTestCase):
                 recipe {
                   repository: "https://x.com"
                   name: "foo"
-                }
+                },
               }
               builders {
                 name: "release"
                 mixins: "builder"
-              }
+              },
             }
           }
         ''', '''
@@ -708,7 +708,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
               builders {
                 name: "ng-1000"
                 mixins: "mixme"
-              }
+              },
             }
           }
       ''', '''

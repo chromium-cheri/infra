@@ -64,7 +64,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         builders {
           name: "win_chromium_rel_ng"
           category: "Chromium"
-        }
+        },
       }
     '''
     config.Bucket(
@@ -128,7 +128,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                     },
                 ],
             },
-        }
+        },
     }
 
     self.patch(
@@ -174,8 +174,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         'category': 'Chromium',
                         'properties_json': json.dumps({}),
                     },
-                ]
-            }]
+                ],
+            }],
         })
 
   def test_get_builders_with_bucket_filtering(self):
@@ -190,7 +190,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         hostname: "swarming.example.com"
         builders {
           name: "a"
-        }
+        },
       }
     '''
     config.Bucket(
@@ -233,8 +233,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         'category': 'Chromium',
                         'properties_json': json.dumps({}),
                     },
-                ]
-            }]
+                ],
+            }],
         })
 
   def test_get_builders_with_bucket_filtering_limit(self):
@@ -342,7 +342,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                 'name': (
                     'builder_980988014eb33bf5578a0f44e123402888e39083523bfd921'
                     '4fea0c8a080db17'),
-            }]
+            }],
         },
     }
     self.assertEqual(actual_task_def, expected_task_def)
@@ -398,7 +398,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                 json.dumps({
                     model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
                 }),
-        }
+        },
     }
 
     self.call_api('get_task_def', req, status=403)

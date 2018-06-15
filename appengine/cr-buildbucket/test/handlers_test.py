@@ -57,7 +57,7 @@ class TaskBackfillTagIndexTest(HandlerTest):
             id=i,
             bucket='chromium',
             create_time=self.now - datetime.timedelta(minutes=i))
-        for i in xrange(1, 11)
+        for i in xrange(1, 11),
     ])
     self.post({
         'action': 'start',
@@ -131,7 +131,7 @@ class TaskBackfillTagIndexTest(HandlerTest):
             id=i,
             bucket='chromium',
             create_time=self.now - datetime.timedelta(minutes=i))
-        for i in xrange(1, 150)
+        for i in xrange(1, 150),
     ])
     self.post({
         'action': 'start',
@@ -157,7 +157,7 @@ class TaskBackfillTagIndexTest(HandlerTest):
             id=i, bucket='chromium', tags=[
                 'buildset:%d' % (i % 3),
                 'a:b',
-            ]) for i in xrange(50, 60)
+            ]) for i in xrange(50, 60),
     ])
 
     with self.entry_limit(5):
@@ -214,7 +214,7 @@ class TaskBackfillTagIndexTest(HandlerTest):
   def test_segment_full(self, enqueue_tasks):
     ndb.put_multi([
         model.Build(id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
-        for i in xrange(50, 52)
+        for i in xrange(50, 52),
     ])
     self.post({
         'action': 'segment',
@@ -243,7 +243,7 @@ class TaskBackfillTagIndexTest(HandlerTest):
   def test_segment_attempt_2(self, enqueue_tasks):
     ndb.put_multi([
         model.Build(id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
-        for i in xrange(50, 60)
+        for i in xrange(50, 60),
     ])
 
     with self.entry_limit(1):

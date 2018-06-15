@@ -227,7 +227,7 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
 
     futs = [
         self._add_index_entries_async(payload['tag'] + ':' + tag_value, entries)
-        for tag_value, entries in payload['new_entries'].iteritems()
+        for tag_value, entries in payload['new_entries'].iteritems(),
     ]
     ndb.Future.wait_all(futs)
 

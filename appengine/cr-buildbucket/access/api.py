@@ -44,7 +44,7 @@ class AccessServicer(object):
     }
     permitted = {
         bucket: create_resource_permissions(role.get_result())
-        for bucket, role in roles.iteritems()
+        for bucket, role in roles.iteritems(),
     }
     logging.debug('Permitted: %s', permitted)
     return access_pb2.PermittedActionsResponse(
@@ -64,17 +64,17 @@ class AccessServicer(object):
                     access_pb2.DescriptionResponse.ResourceDescription.Action(
                         comment=description,)
                     for action, description in
-                    acl.ACTION_DESCRIPTIONS.iteritems()
+                    acl.ACTION_DESCRIPTIONS.iteritems(),
                 },
                 roles={
                     project_config_pb2.Acl.Role.Name(role):
                     access_pb2.DescriptionResponse.ResourceDescription.Role(
                         allowed_actions=[
-                            action.name for action in acl.ACTIONS_FOR_ROLE[role]
+                            action.name for action in acl.ACTIONS_FOR_ROLE[role],
                         ],
                         comment=description,
                     )
-                    for role, description in acl.ROLE_DESCRIPTIONS.iteritems()
+                    for role, description in acl.ROLE_DESCRIPTIONS.iteritems(),
                 },
-            )
+            ),
         ],)

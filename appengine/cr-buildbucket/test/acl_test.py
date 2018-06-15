@@ -120,14 +120,14 @@ class AclTest(testing.AppengineTestCase):
             name='available_bucket1',
             acls=[
                 Acl(role=Acl.READER, group='xxx'),
-                Acl(role=Acl.WRITER, group='yyy')
+                Acl(role=Acl.WRITER, group='yyy'),
             ],
         ),
         Bucket(
             name='available_bucket2',
             acls=[
                 Acl(role=Acl.READER, group='xxx'),
-                Acl(role=Acl.WRITER, group='zzz')
+                Acl(role=Acl.WRITER, group='zzz'),
             ],
         ),
         Bucket(

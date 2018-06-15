@@ -93,7 +93,7 @@ class BigQueryExportTest(testing.AppengineTestCase):
     ).put()
     self.queue.add([
         taskqueue.Task(method='PULL', payload=json.dumps({
-            'id': b.key.id()
+            'id': b.key.id(),
         })) for b in builds
     ])
 
@@ -156,13 +156,13 @@ class BigQueryExportTest(testing.AppengineTestCase):
             id=i + 1,
             status=model.BuildStatus.COMPLETED,
             result=model.BuildResult.SUCCESS,
-            complete_time=datetime.datetime(2018, 1, 1)) for i in xrange(3)
+            complete_time=datetime.datetime(2018, 1, 1)) for i in xrange(3),
     ]
     ndb.put_multi(builds)
 
     tasks = [
         taskqueue.Task(method='PULL', payload=json.dumps({
-            'id': b.key.id()
+            'id': b.key.id(),
         })) for b in builds
     ]
     self.queue.add(tasks)
@@ -207,12 +207,12 @@ class BigQueryExportTest(testing.AppengineTestCase):
             id=i + 1,
             status=model.BuildStatus.COMPLETED,
             result=model.BuildResult.SUCCESS,
-            complete_time=datetime.datetime(2018, 1, 1)) for i in xrange(3)
+            complete_time=datetime.datetime(2018, 1, 1)) for i in xrange(3),
     ]
     ndb.put_multi(builds)
     tasks = [
         taskqueue.Task(method='PULL', payload=json.dumps({
-            'id': b.key.id()
+            'id': b.key.id(),
         })) for b in builds
     ]
     self.queue.add(tasks)
@@ -224,7 +224,7 @@ class BigQueryExportTest(testing.AppengineTestCase):
                 'reason': 'bad',
                 'message': ':('
             }],
-        }]
+        }],
     }
 
     bq._process_pull_task_batch(self.queue.name, 'builds')

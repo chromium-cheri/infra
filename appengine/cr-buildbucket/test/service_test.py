@@ -85,7 +85,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
                 'author': 'nodir@google.com',
                 'message': 'buildbucket: initial commit'
             }]
-        },
+,        },
         canary=False,
     )
 
@@ -279,7 +279,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
                 'i': 2
             },
         )
-    ]).get_result()
+,    ]).get_result()
 
     self.assertIsNone(ex0)
     self.assertIsNone(ex1)
@@ -335,7 +335,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
                 'i': 1
             },
         )
-    ]).get_result()
+,    ]).get_result()
 
     self.assertIsNone(ex0)
     self.assertEqual(b0.bucket, self.chromium_bucket.name)
@@ -588,7 +588,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
             bucket='chromium',
             tags=['buildset:a'],
         ) for _ in xrange(2000)
-    ]).get_result()
+,    ]).get_result()
     index = model.TagIndex.get_by_id('buildset:a')
     self.assertIsNotNone(index)
     self.assertTrue(index.permanently_incomplete)
@@ -601,7 +601,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
             bucket='chromium',
             tags=['buildset:a'],
         )
-    ]).get_result()
+,    ]).get_result()
 
   ################################### RETRY ####################################
 

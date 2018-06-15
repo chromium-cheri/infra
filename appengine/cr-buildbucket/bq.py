@@ -40,7 +40,7 @@ def enqueue_bq_export_async(build):  # pragma: no cover
   yield enqueue_pull_task_async('bq-export-experimental'
                                 if build.experimental else 'bq-export-prod',
                                 json.dumps({
-                                    'id': build.key.id()
+                                    'id': build.key.id(),
                                 }))
 
 

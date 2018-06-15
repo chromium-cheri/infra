@@ -83,23 +83,23 @@ A bucket entry in buildbucket config may have `swarming` key, for example:
           recipe {
             repository: "https://chromium.googlesource.com/chromium/tools/build"
             name: "chromium"
-          }
+          },
         }
         builders {
           name: "Linux-Release"
           dimensions {
             key: "os"
             value: "Linux"
-          }
+          },
         }
         builders {
           name: "Windows-Release"
           dimensions {
             key: "os"
             value: "Windows"
-          }
+          },
         }
-      }
+      },
     }
 
 For the format and documentation see `Swarming` message in the

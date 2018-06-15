@@ -1082,6 +1082,7 @@ FailureDetails = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_FAILUREDETAILS,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.FailureDetails)
+        ,
     ))
 _sym_db.RegisterMessage(FailureDetails)
 
@@ -1100,10 +1101,12 @@ Step = _reflection.GeneratedProtocolMessageType(
                         DESCRIPTOR=_STEP_COMMAND_ENVIRONENTRY,
                         __module__='annotations_pb2'
                         # @@protoc_insertion_point(class_scope:milo.Step.Command.EnvironEntry)
+                        ,
                     )),
                 DESCRIPTOR=_STEP_COMMAND,
                 __module__='annotations_pb2'
                 # @@protoc_insertion_point(class_scope:milo.Step.Command)
+                ,
             )),
         Substep=_reflection.GeneratedProtocolMessageType(
             'Substep',
@@ -1112,6 +1115,7 @@ Step = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_STEP_SUBSTEP,
                 __module__='annotations_pb2'
                 # @@protoc_insertion_point(class_scope:milo.Step.Substep)
+                ,
             )),
         Progress=_reflection.GeneratedProtocolMessageType(
             'Progress',
@@ -1120,6 +1124,7 @@ Step = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_STEP_PROGRESS,
                 __module__='annotations_pb2'
                 # @@protoc_insertion_point(class_scope:milo.Step.Progress)
+                ,
             )),
         Property=_reflection.GeneratedProtocolMessageType(
             'Property',
@@ -1128,10 +1133,12 @@ Step = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_STEP_PROPERTY,
                 __module__='annotations_pb2'
                 # @@protoc_insertion_point(class_scope:milo.Step.Property)
+                ,
             )),
         DESCRIPTOR=_STEP,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.Step)
+        ,
     ))
 _sym_db.RegisterMessage(Step)
 _sym_db.RegisterMessage(Step.Command)
@@ -1147,6 +1154,7 @@ Link = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_LINK,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.Link)
+        ,
     ))
 _sym_db.RegisterMessage(Link)
 
@@ -1157,6 +1165,7 @@ LogdogStream = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_LOGDOGSTREAM,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.LogdogStream)
+        ,
     ))
 _sym_db.RegisterMessage(LogdogStream)
 
@@ -1167,6 +1176,7 @@ IsolateObject = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_ISOLATEOBJECT,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.IsolateObject)
+        ,
     ))
 _sym_db.RegisterMessage(IsolateObject)
 
@@ -1177,6 +1187,7 @@ DMLink = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_DMLINK,
         __module__='annotations_pb2'
         # @@protoc_insertion_point(class_scope:milo.DMLink)
+        ,
     ))
 _sym_db.RegisterMessage(DMLink)
 

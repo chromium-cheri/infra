@@ -127,7 +127,7 @@ class SwarmbucketApi(remote.Service):
                           swarmingcfg.read_properties(builder.recipe)),
                       swarming_dimensions=[
                           '%s:%s' % (k, v)
-                          for k, v in swarmingcfg.read_dimensions(builder)
+                          for k, v in swarmingcfg.read_dimensions(builder),
                       ])
                   for builder in bucket.swarming.builders
               ],

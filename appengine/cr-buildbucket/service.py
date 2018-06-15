@@ -444,7 +444,7 @@ def add_many_async(build_request_list):
             model.TagIndexEntry(build_id=b.key.id(), bucket=b.bucket))
     return [
         _add_to_tag_index_async(tag, entries)
-        for tag, entries in index_entries.iteritems()
+        for tag, entries in index_entries.iteritems(),
     ]
 
   @ndb.tasklet
@@ -468,7 +468,7 @@ def add_many_async(build_request_list):
         (b, swarming.cancel_task_async(b.swarming_hostname, b.swarming_task_id))
         for i, b in new_builds.iteritems()
         if (b.swarming_hostname and b.swarming_task_id
-            and (cancel_all or results[i][1]))
+            and (cancel_all or results[i][1])),
     ]
     for b, fut in futures:
       try:

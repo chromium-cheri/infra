@@ -110,7 +110,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
             'topic': 'projects/foo/topic/bar',
             'user_data': 'hello',
             'auth_token': 'secret',
-        }
+        },
     }
     resp = self.call_api('put', req).json_body
     add.assert_called_once_with(
@@ -185,7 +185,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
             'topic': 'projects/foo/topic/bar',
             'user_data': 'hello',
             'auth_token': 'secret',
-        }
+        },
     }
     resp = self.call_api('retry', req).json_body
     retry.assert_called_once_with(

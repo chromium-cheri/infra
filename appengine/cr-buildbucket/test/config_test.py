@@ -33,7 +33,7 @@ swarming {
     recipe {
       repository: "https://example.com"
       name: "x"
-    }
+    },
   }
 }
 ''')
@@ -46,7 +46,7 @@ swarming {
     recipe {
       repository: "https://example.com"
       name: "x"
-    }
+    },
   }
 }
 ''')
@@ -250,14 +250,14 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: READER
           group: "all"
-        }
+        },
       }
       builder_mixins {
         name: "recipe-x"
         recipe {
           repository: "https://example.com"
           name: "x"
-        }
+        },
       }
       buckets {
         name: "luci.chromium.try"
@@ -269,7 +269,7 @@ class ConfigTest(testing.AppengineTestCase):
           builders {
             name: "release"
             dimensions: "os:Linux"
-          }
+          },
         }
       }
       buckets {
@@ -279,7 +279,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: SCHEDULER
           group: "tryjob-access"
-        }
+        },
       }
 
       buckets {
@@ -291,7 +291,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: SCHEDULER
           group: "tryjob-access"
-        }
+        },
       }
       ''')
 
@@ -304,11 +304,11 @@ class ConfigTest(testing.AppengineTestCase):
             recipe {
               repository: "https://example.com"
               name: "x"
-            }
+            },
           }
           builders {
             name: "release"
-          }
+          },
         }
       }
       ''')
@@ -319,7 +319,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: WRITER
           group: "v8-team"
-        }
+        },
       }
       ''')
 
@@ -329,7 +329,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: WRITER
           identity: "root@google.com"
-        }
+        },
       }
       ''')
 
@@ -412,7 +412,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: SCHEDULER
           group: "tryjob-access"
-        }
+        },
       }
 
       buckets {
@@ -424,7 +424,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: SCHEDULER
           group: "tryjob-access"
-        }
+        },
       }
       ''')
 
@@ -434,7 +434,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: WRITER
           group: "v8-team"
-        }
+        },
       }
 
       buckets {
@@ -442,7 +442,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: WRITER
           group: "v8-team"
-        }
+        },
       }
       ''')
     get_project_configs.return_value = {
@@ -565,7 +565,7 @@ class ConfigTest(testing.AppengineTestCase):
             revision='deadbeef',
             config_content='name: "bucket"\n',
             config_content_binary=text_to_binary('name: "bucket"\n'),
-        )
+        ),
     ]
     self.assertEqual(actual, expected)
 
@@ -583,14 +583,14 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: READER
           group: "all"
-        }
+        },
       }
       buckets {
         name: "good.name"
         acls {
           role: WRITER
           group: "writers"
-        }
+        },
       }
       buckets {
         name: "good.name2"
@@ -602,7 +602,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: READER
           identity: "user:b@a.com"
-        }
+        },
       }
       '''), [])
 
@@ -629,13 +629,13 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: READER
           group: "all"
-        }
+        },
       }
       builder_mixins {
         name: "m"
         recipe {
           repository: "https://chromium.googlesource.com/infra/infra"
-        }
+        },
       }
       buckets {
         name: "luci.chromium.continuous"
@@ -650,9 +650,9 @@ class ConfigTest(testing.AppengineTestCase):
             mixins: "m"
             recipe {
               name: "r"
-            }
+            },
           }
-        }
+        },
       }
       ''')
     self.cfg_validation_test(copy.deepcopy(cfg), [])
@@ -671,7 +671,7 @@ class ConfigTest(testing.AppengineTestCase):
       acl_sets {}
       acl_sets {
         name: "^"
-        acls {}
+        acls {},
       }
       acl_sets { name: "a" }
       acl_sets { name: "a" }
@@ -685,7 +685,7 @@ class ConfigTest(testing.AppengineTestCase):
         }
         acls {
           role: READER
-        }
+        },
       }
       buckets {
         name: "b"
@@ -696,7 +696,7 @@ class ConfigTest(testing.AppengineTestCase):
         acls {
           role: READER
           group: ";%:"
-        }
+        },
       }
       buckets {}
       buckets { name: "luci.x" }

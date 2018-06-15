@@ -326,7 +326,7 @@ def apply_if_tags(task):
       return {
           k: walk(v)
           for k, v in obj.iteritems()
-          if k != tag_string and keep(v)
+          if k != tag_string and keep(v),
       }
     if isinstance(obj, list):
       return [walk(i) for i in obj if keep(i)]
@@ -518,7 +518,7 @@ def _create_task_def_async(swarming_cfg, builder_cfg, build, build_number,
   # Render task template.
   task_template_params = {
       k: v or ''
-      for k, v in task_template_params.iteritems()
+      for k, v in task_template_params.iteritems(),
   }
   task = format_obj(task_template, task_template_params)
 

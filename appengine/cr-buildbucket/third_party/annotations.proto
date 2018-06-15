@@ -85,7 +85,7 @@ message Step {
       // The substep is a separate LogDog annotation stream.
       LogdogStream annotation_stream = 2;
     }
-  }
+,  }
   // Substeps that this Step is composed of.
   repeated Substep substep = 5;
 

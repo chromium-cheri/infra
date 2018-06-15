@@ -112,7 +112,7 @@ class SwarmingTest(BaseTest):
           caches {
             path: "out"
             name: "build_chromium"
-          }
+          },
         }
         builders {
           name: "linux_chromium_rel_ng cipd"
@@ -143,7 +143,7 @@ class SwarmingTest(BaseTest):
           caches {
             path: "out"
             name: "build_chromium"
-          }
+          },
         }
       }
     '''
@@ -232,47 +232,47 @@ class SwarmingTest(BaseTest):
   def test_validate_build_parameters(self):
     bad = [
         {
-            'properties': []
+            'properties': [],
         },
         {
             'properties': {
                 'buildername': 'bar'
-            }
+            },
         },
         {
             'properties': {
-                'blamelist': ['a@example.com']
+                'blamelist': ['a@example.com'],
             }
         },
         {
             'changes': 0
         },
         {
-            'changes': [0]
+            'changes': [0],
         },
         {
             'changes': [{
                 'author': 0
-            }]
+            }],
         },
         {
             'changes': [{
-                'author': {}
-            }]
+                'author': {},
+            }],
         },
         {
             'changes': [{
                 'author': {
                     'email': 0
-                }
-            }]
+                },
+            }],
         },
         {
             'changes': [{
                 'author': {
                     'email': ''
-                }
-            }]
+                },
+            }],
         },
         {
             'changes': [{
@@ -280,19 +280,19 @@ class SwarmingTest(BaseTest):
                     'email': 'a@example.com'
                 },
                 'repo_url': 0
-            }]
+            }],
         },
         {
-            'swarming': []
+            'swarming': [],
         },
         {
             'swarming': {
                 'junk': 1
-            }
+            },
         },
         {
             'swarming': {
-                'recipe': []
+                'recipe': [],
             }
         },
     ]
@@ -311,7 +311,7 @@ class SwarmingTest(BaseTest):
             'changes': [{
                 'author': {
                     'email': 'a@example.com'
-                }
+                },
             }],
         })
 
@@ -568,7 +568,7 @@ class SwarmingTest(BaseTest):
                     'email': 'bob@example.com'
                 },
                 'repo_url': 'https://chromium.googlesource.com/chromium/src',
-            }]
+            }],
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -609,7 +609,7 @@ class SwarmingTest(BaseTest):
             ],
             'service_account':
                 'robot@example.com',
-        }
+        },
     }
 
     swarming.create_task_async(build, 1).get_result()
@@ -804,7 +804,7 @@ class SwarmingTest(BaseTest):
             audience=[auth.Identity('user', 'test@localhost')],
             impersonate=auth.Identity('user', 'john@example.com'),
             tags=['buildbucket:bucket:luci.chromium.try'],
-        )
+        ),
     ])
 
   def test_create_task_async_experimental(self):
@@ -831,7 +831,7 @@ class SwarmingTest(BaseTest):
             ],
             'service_account':
                 'robot@example.com',
-        }
+        },
     }
 
     swarming.create_task_async(build, 1).get_result()
@@ -920,7 +920,7 @@ class SwarmingTest(BaseTest):
                 'priority:108',
                 'recipe_name:recipe',
                 'recipe_repository:https://example.com/repo',
-            ]
+            ],
         }
     }
 
@@ -1045,7 +1045,7 @@ class SwarmingTest(BaseTest):
                         'version': 'stable',
                     },
                 ],
-            }
+            },
         },
         'pubsub_topic':
             'projects/testbed-test/topics/swarming',
@@ -1130,7 +1130,7 @@ class SwarmingTest(BaseTest):
                 'priority:108',
                 'recipe_name:recipe',
                 'recipe_repository:https://example.com/repo',
-            ]
+            ],
         }
     }
 
@@ -1156,7 +1156,7 @@ class SwarmingTest(BaseTest):
                         'name': 'bob'
                     },
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1191,7 +1191,7 @@ class SwarmingTest(BaseTest):
                 'priority:108',
                 'recipe_name:bob',
                 'recipe_repository:https://example.com/repo',
-            ]
+            ],
         }
     }
 
@@ -1209,7 +1209,7 @@ class SwarmingTest(BaseTest):
             model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
             'swarming': {
                 'override_builder_cfg': [],
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1223,7 +1223,7 @@ class SwarmingTest(BaseTest):
                 'override_builder_cfg': {
                     'name': 'x',
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1237,7 +1237,7 @@ class SwarmingTest(BaseTest):
                 'override_builder_cfg': {
                     'mixins': ['x'],
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1251,7 +1251,7 @@ class SwarmingTest(BaseTest):
                 'override_builder_cfg': {
                     'blabla': 'x',
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1266,7 +1266,7 @@ class SwarmingTest(BaseTest):
                 'override_builder_cfg': {
                     'dimensions': ['pool:'],
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1281,7 +1281,7 @@ class SwarmingTest(BaseTest):
                 'override_builder_cfg': {
                     'build_numbers': False,
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1310,7 +1310,7 @@ class SwarmingTest(BaseTest):
                         'name': 'bob'
                     },
                 },
-            }
+            },
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
@@ -1341,7 +1341,7 @@ class SwarmingTest(BaseTest):
                 'priority:108',
                 'recipe_name:bob',
                 'recipe_repository:https://example.com/repo',
-            ]
+            ],
         }
     }
 
@@ -1771,12 +1771,12 @@ class SwarmingTest(BaseTest):
                             'name': 'p2',
                             'value': '"s"'
                         },
-                    ]
+                    ],
                 }
             },
             {},
             {
-                'step': {}
+                'step': {},
             },
             {
                 'step': {
@@ -1789,7 +1789,7 @@ class SwarmingTest(BaseTest):
                             'name': 'p3',
                             'value': '2'
                         },
-                    ]
+                    ],
                 }
             },
         ],
@@ -1830,8 +1830,8 @@ class SubNotifyTest(BaseTest):
                             'created_ts': 1448841600000000,
                             'swarming_hostname': 'chromium-swarm.appspot.com',
                             'build_id': 1L,
-                        })
-                })
+                        }),
+                }),
         }), ('chromium-swarm.appspot.com', datetime.datetime(2015, 11, 30),
              'deadbeef', 1))
 
@@ -1848,7 +1848,7 @@ class SubNotifyTest(BaseTest):
                 json.dumps({
                     'created_ts': 1448841600000,
                     'swarming_hostname': 'chromium-swarm.appspot.com',
-                })
+                }),
         },
 
         # Bad swarming hostname.
@@ -1863,7 +1863,7 @@ class SubNotifyTest(BaseTest):
             'task_id': 'deadbeef',
             'userdata': json.dumps({
                 'swarming_hostname': 1,
-            })
+            }),
         },
 
         # Bad creation time
@@ -1873,7 +1873,7 @@ class SubNotifyTest(BaseTest):
             'userdata':
                 json.dumps({
                     'swarming_hostname': 'chromium-swarm.appspot.com',
-                })
+                }),
         },
         {
             'task_id':
@@ -1882,7 +1882,7 @@ class SubNotifyTest(BaseTest):
                 json.dumps({
                     'created_ts': 'foo',
                     'swarming_hostname': 'chromium-swarm.appspot.com',
-                })
+                }),
         },
     ]
 
@@ -1918,8 +1918,8 @@ class SubNotifyTest(BaseTest):
                                     1448841600000000,
                                 'swarming_hostname':
                                     'chromium-swarm.appspot.com',
-                            })
-                    })
+                            }),
+                    }),
             }
         })
     load_task_result_async.return_value = future({
@@ -1959,8 +1959,8 @@ class SubNotifyTest(BaseTest):
                                     1448841600000000,
                                 'swarming_hostname':
                                     'chromium-swarm.appspot.com.au',
-                            })
-                    })
+                            }),
+                    }),
             }
         })
 
@@ -1993,8 +1993,8 @@ class SubNotifyTest(BaseTest):
                                     1448841600000000,
                                 'swarming_hostname':
                                     'chromium-swarm.appspot.com',
-                            })
-                    })
+                            }),
+                    }),
             }
         })
 
@@ -2017,8 +2017,8 @@ class SubNotifyTest(BaseTest):
                                     1448841600000000,
                                 'swarming_hostname':
                                     'chromium-swarm.appspot.com',
-                            })
-                    })
+                            }),
+                    }),
             }
         })
     with self.assert_bad_message(expect_redelivery=False):
@@ -2040,8 +2040,8 @@ class SubNotifyTest(BaseTest):
                                     1448841600000000,
                                 'swarming_hostname':
                                     'chromium-swarm.appspot.com',
-                            })
-                    })
+                            }),
+                    }),
             }
         })
     with self.assert_bad_message(expect_redelivery=False):
@@ -2057,7 +2057,7 @@ class SubNotifyTest(BaseTest):
     self.handler.request = mock.Mock(
         json={'message': {
             'messageId': '1',
-            'data': b64json(msg_data)
+            'data': b64json(msg_data),
         }})
 
     with self.assert_bad_message(expect_redelivery=True):
