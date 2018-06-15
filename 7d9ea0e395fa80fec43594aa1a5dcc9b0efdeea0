@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "904b6a83_ac7891cd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-06-15T18:01:12Z",
+      "side": 1,
+      "message": "I don\u0027t know what this means. It\u0027s quite vague.",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930673e8_5e919251",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-06-15T18:01:12Z",
+      "side": 1,
+      "message": "is this the id of a swarming bot, or of a dut? are those concepts interchangable? they seem to be potentially different (e.g. if a DUT moves between different drones, or a DUT with a given hostname is retired and then a new DUT of a different model takes its place)",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee232246_75c326db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-06-15T18:01:12Z",
+      "side": 1,
+      "message": "should we use seconds instead of minutes throughout this?\n\nI can imagine a scenario where the 1-minute granularity is actually longer than we want.",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ab4dc4_ce430f9e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-06-15T18:01:12Z",
+      "side": 1,
+      "message": "minutes vs seconds",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
