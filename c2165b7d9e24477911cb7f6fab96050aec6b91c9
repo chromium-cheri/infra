@@ -34,6 +34,24 @@
       "revId": "c2165b7d9e24477911cb7f6fab96050aec6b91c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7b3c4b_d92b68dd",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-15T00:02:56Z",
+      "side": 1,
+      "message": "That makes sense. I think at some point I\u0027ll separate out the widgets for the different field types into their own elements, and I\u0027ll handle multi vs. single input then.",
+      "parentUuid": "e246bc3e_ea0d73d2",
+      "revId": "c2165b7d9e24477911cb7f6fab96050aec6b91c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
