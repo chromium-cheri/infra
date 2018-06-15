@@ -22,6 +22,30 @@
       "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dca042f_ebe91822",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T17:35:15Z",
+      "side": 1,
+      "message": "yeah, this is the ugliest part. But without SPLIT_BEFORE_DICT_SET_GENERATOR setting, yapf reformatted\n\n    self.assertEqual({e.build_id for e in shard0.entries},\n                     {b.key.id() for b in shard0_builds})\n\nas \n\n    self.assertEqual({e.build_id\n                      for e in shard0.entries},\n                     {b.key.id()\n                      for b in shard0_builds})\n\nI believe we have this kind of code more often than a long dict values",
+      "parentUuid": "bd3275fd_749d9c59",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
