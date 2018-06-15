@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62827c10_065d39a9",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "see my previous comment: \"the prefix is there only if code is ok\"\nhttps://cr-buildbucket.appspot.com/rpcexplorer/services/buildbucket.v2.Builds/GetBuild?request\u003d{%20%20%20%20%22id%22:%20%221%22}\n(that\u0027s why I suggested inlining)",
+      "revId": "c8f8bd6d88a0e19af628cdae020dbe3abd0f9d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3094a8_8c88860b",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "Promise.resolve(response)",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "c8f8bd6d88a0e19af628cdae020dbe3abd0f9d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

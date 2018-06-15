@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "063be0a5_f159e3f7",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "options\u003dnull\n\n?",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faea009d_f165a308",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "nit: consider \n\n  this.insecure \u003d options.hasOwnProperty(\u0027insecure\u0027) \u0026\u0026 !!options.insecure;",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f940b4d_4c9bf4ee",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "consider including code name in parens so that humans do not have to memorize codes",
+      "range": {
+        "startLine": 182,
+        "startChar": 32,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31790024_f8995b38",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "nit: trailing comma, here and in other places",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aedd2ec_12ac6521",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "this test (as is) should fail because error response body is plain text without XSSI prefix",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55956364_1d298ccb",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "consider making this test more realistic. The response body is text, not an object",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 73
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de371af_1f6e43b9",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T22:32:44Z",
+      "side": 1,
+      "message": "it should be async",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
