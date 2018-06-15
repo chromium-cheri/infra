@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "208d33d2_75628223",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-15T21:27:56Z",
+      "side": 1,
+      "message": "Go env can be bootstrapped by any python and doesn\u0027t leave virtualenv artifacts, so also fine to do before systemenv.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "0e3c048dc7a522adc330cdbff8339b00b247fdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

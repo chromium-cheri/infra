@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9aabc17_0fcc1f92",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-15T21:27:56Z",
+      "side": 0,
+      "message": "bot_update doesn\u0027t run runhooks, so we don\u0027t need to care about system python env.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 54
+      },
+      "revId": "aa55ce02f2fc5c86b58bb01ad1ca317ac5233aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
