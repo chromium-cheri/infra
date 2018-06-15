@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a67fe152_6b1adda1",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T16:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4900b6ce_ddacad65",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55f1708d_d4f23330",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42757f45_27a99d97",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T16:57:01Z",
+      "side": 1,
+      "message": "findit_api is checking flaky tests from swarming task directly and will not be impacted by this change.",
+      "parentUuid": "55f1708d_d4f23330",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 60
+      },
+      "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
