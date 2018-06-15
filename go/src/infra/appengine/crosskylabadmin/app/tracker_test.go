@@ -43,8 +43,10 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			pool: swarmingBotPool,
 		}
 		server := trackerServerImpl{
-			swarmingClientHook: func(context.Context, string) (SwarmingClient, error) {
-				return &fsc, nil
+			&swarmingClientFactory{
+				swarmingClientHook: func(context.Context, string) (SwarmingClient, error) {
+					return &fsc, nil
+				},
 			},
 		}
 
