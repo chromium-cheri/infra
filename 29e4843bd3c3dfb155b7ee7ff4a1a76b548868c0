@@ -235,6 +235,30 @@
       "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3c6166_03e9b3d1",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T17:33:55Z",
+      "side": 1,
+      "message": "Could that handle the case that a test run output include some timestamp, memory address, or some equivalences that changes in each run?\n\nhttps://logs.chromium.org/v/?s\u003dchromium%2Fbuildbucket%2Fcr-buildbucket.appspot.com%2F8943643239453309136%2F%2B%2Fsteps%2Fbrowser_tests_on_Mac-10.11%2F0%2Flogs%2FCastChannelAPITest.TestOpenError%2F0",
+      "parentUuid": "742ba522_b0ab6b1e",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
