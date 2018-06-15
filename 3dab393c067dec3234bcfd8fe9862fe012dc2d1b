@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06d79319_c079f36f",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-15T21:51:46Z",
+      "side": 1,
+      "message": "is the entity being too large the only reason for getting this exception?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "3dab393c067dec3234bcfd8fe9862fe012dc2d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca3f259_3c89c87c",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-15T21:51:46Z",
+      "side": 1,
+      "message": "is this really necessary?",
+      "range": {
+        "startLine": 93,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "3dab393c067dec3234bcfd8fe9862fe012dc2d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
