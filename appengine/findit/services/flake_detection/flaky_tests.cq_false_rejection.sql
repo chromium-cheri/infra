@@ -236,7 +236,11 @@ WITH
   FROM
     `test-results-hrd.events.test_results`
   WHERE
-    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 day)
+    # According to https://cloud.google.com/bigquery/docs/partitioned-tables,
+    # _PARTITIONTIME is always the start of each day, so to make sure all data
+    # within the past 1 day is included, _PARTITIONTIME needs to be greater than
+    # the timestamp of 2 days ago.
+    _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 day)
     # Only builds going through buildbucket have build ids, including:
     # 1. All Luci-based builds.
     # 2. A subset of buildbot-based builds, e.g. all CQ builds.
