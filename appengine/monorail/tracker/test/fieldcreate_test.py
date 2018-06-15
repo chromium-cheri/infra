@@ -112,7 +112,7 @@ class FieldCreateTest(unittest.TestCase):
     self.assertEqual('', fd.applicable_predicate)
     self.assertEqual([], fd.admin_ids)
 
-  def testProcessFormData_RejectApprover(self):
+  def testProcessFormData_RejectNoApprover(self):
     post_data = fake.PostData(
         name=['approvalField'],
         field_type=['approval_type'],
