@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c7ba2ab_d04797c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:28:02Z",
+      "side": 1,
+      "message": "Does this need updating?",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4900b6ce_ddacad65",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:28:02Z",
+      "side": 1,
+      "message": "reproducible",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f1708d_d4f23330",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T15:28:02Z",
+      "side": 1,
+      "message": "Does this mean that those non-reproducible flakes won\u0027t be flagged as \"Flaky\" on SoM anymore?",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 60
+      },
+      "revId": "f44a02f32fc820e159286dc332034b99f6eada5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
