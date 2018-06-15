@@ -180,7 +180,7 @@
       "-json-output",
       "/path/to/tmp/json",
       "-install-mode",
-      "symlink"
+      "copy"
     ],
     "name": "build linux-386",
     "~followup_annotations": [
