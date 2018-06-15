@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182f6ed0_06e0cc9f",
+        "filename": "appengine/monorail/elements/flt/mr-dropdown/mr-dropdown.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-15T23:25:45Z",
+      "side": 1,
+      "message": "\u003chr\u003e does not require a closing tag.",
+      "revId": "7f5f5d37a152a0e0e5c0e872b42353d3e8fa131d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
