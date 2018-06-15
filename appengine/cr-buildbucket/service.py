@@ -92,34 +92,36 @@ def fix_max_builds(max_builds):
   return min(MAX_RETURN_BUILDS, max_builds)
 
 
-_BuildRequestBase = collections.namedtuple('_BuildRequestBase', [
-    'project',
-    'bucket',
-    'tags',
-    'parameters',
-    'lease_expiration_date',
-    'client_operation_id',
-    'pubsub_callback',
-    'retry_of',
-    'canary_preference',
-    'experimental',
-])
+_BuildRequestBase = collections.namedtuple(
+    '_BuildRequestBase', [
+        'project',
+        'bucket',
+        'tags',
+        'parameters',
+        'lease_expiration_date',
+        'client_operation_id',
+        'pubsub_callback',
+        'retry_of',
+        'canary_preference',
+        'experimental',
+    ])
 
 
 class BuildRequest(_BuildRequestBase):
   """A request to add a new build. Immutable."""
 
-  def __new__(cls,
-              project,
-              bucket,
-              tags=None,
-              parameters=None,
-              lease_expiration_date=None,
-              client_operation_id=None,
-              pubsub_callback=None,
-              retry_of=None,
-              canary_preference=model.CanaryPreference.AUTO,
-              experimental=None):
+  def __new__(
+      cls,
+      project,
+      bucket,
+      tags=None,
+      parameters=None,
+      lease_expiration_date=None,
+      client_operation_id=None,
+      pubsub_callback=None,
+      retry_of=None,
+      canary_preference=model.CanaryPreference.AUTO,
+      experimental=None):
     """Creates an BuildRequest. Does not perform validation.
 
     Args:
@@ -173,18 +175,19 @@ class BuildRequest(_BuildRequestBase):
 
     # Normalize.
     normalized_tags = sorted(set(self.tags or []))
-    return BuildRequest(self.project, self.bucket, normalized_tags,
-                        self.parameters, self.lease_expiration_date,
-                        self.client_operation_id, self.pubsub_callback,
-                        self.retry_of, self.canary_preference,
-                        self.experimental)
+    return BuildRequest(
+        self.project, self.bucket, normalized_tags, self.parameters,
+        self.lease_expiration_date, self.client_operation_id,
+        self.pubsub_callback, self.retry_of, self.canary_preference,
+        self.experimental)
 
   def _client_op_memcache_key(self, identity=None):
     if self.client_operation_id is None:  # pragma: no cover
       return None
-    return ('client_op/%s/%s/add_build' %
-            ((identity or auth.get_current_identity()).to_bytes(),
-             self.client_operation_id))
+    return (
+        'client_op/%s/%s/add_build' % (
+            (identity or auth.get_current_identity()).to_bytes(),
+            self.client_operation_id))
 
   def create_build(self, build_id, created_by, now):
     """Converts the request to a build."""
@@ -273,8 +276,9 @@ def add_many_async(build_request_list):
   ctx = ndb.get_context()
   new_builds = {}  # {i: model.Build}
 
-  logging.info('%s is creating %d builds', auth.get_current_identity(),
-               len(build_request_list))
+  logging.info(
+      '%s is creating %d builds', auth.get_current_identity(),
+      len(build_request_list))
 
   def pending_reqs():
     for i, r in enumerate(build_request_list):
@@ -465,10 +469,13 @@ def add_many_async(build_request_list):
   @ndb.tasklet
   def cancel_swarming_tasks_async(cancel_all):
     futures = [
-        (b, swarming.cancel_task_async(b.swarming_hostname, b.swarming_task_id))
+        (
+            b,
+            swarming.cancel_task_async(b.swarming_hostname, b.swarming_task_id))
         for i, b in new_builds.iteritems()
-        if (b.swarming_hostname and b.swarming_task_id
-            and (cancel_all or results[i][1]))
+        if (
+            b.swarming_hostname and b.swarming_task_id and
+            (cancel_all or results[i][1]))
     ]
     for b, fut in futures:
       try:
@@ -476,8 +483,8 @@ def add_many_async(build_request_list):
       except Exception:
         # This is best effort.
         logging.exception(
-            'could not cancel swarming task\nTask: %s/%s',
-            b.swarming_hostname, b.swarming_task_id)
+            'could not cancel swarming task\nTask: %s/%s', b.swarming_hostname,
+            b.swarming_task_id)
 
   validate_and_normalize()
   yield check_access_async()
@@ -554,10 +561,11 @@ def unregister_builders():
     ndb.delete_multi(keys)
 
 
-def retry(build_id,
-          lease_expiration_date=None,
-          client_operation_id=None,
-          pubsub_callback=None):
+def retry(
+    build_id,
+    lease_expiration_date=None,
+    client_operation_id=None,
+    pubsub_callback=None):
   """Adds a build with same bucket, parameters and tags as the given one."""
   build = model.Build.get_by_id(build_id)
   if not build:
@@ -626,9 +634,9 @@ def _fetch_page(query, page_size, start_cursor, predicate=None):
         break
     if not more:
       break
-  logging.debug('fetch_page: fetched %d pages in %dms, skipped %d entities',
-                pages, (utils.utcnow() - started).total_seconds() * 1000,
-                skipped)
+  logging.debug(
+      'fetch_page: fetched %d pages in %dms, skipped %d entities', pages,
+      (utils.utcnow() - started).total_seconds() * 1000, skipped)
 
   curs_str = None
   if more:
@@ -668,21 +676,22 @@ class StatusFilter(messages.Enum):
 class SearchQuery(object):
   """Argument for search. Mutable."""
 
-  def __init__(self,
-               buckets=None,
-               tags=None,
-               status=None,
-               result=None,
-               failure_reason=None,
-               cancelation_reason=None,
-               created_by=None,
-               max_builds=None,
-               start_cursor=None,
-               retry_of=None,
-               canary=None,
-               create_time_low=None,
-               create_time_high=None,
-               include_experimental=None):
+  def __init__(
+      self,
+      buckets=None,
+      tags=None,
+      status=None,
+      result=None,
+      failure_reason=None,
+      cancelation_reason=None,
+      created_by=None,
+      max_builds=None,
+      start_cursor=None,
+      retry_of=None,
+      canary=None,
+      create_time_low=None,
+      create_time_high=None,
+      include_experimental=None):
     """Initializes SearchQuery.
 
     Args:
@@ -799,8 +808,9 @@ def search(q):
     try:
       search_start_time = utils.utcnow()
       results = _tag_index_search(q)
-      logging.info('tag index search took %dms',
-                   (utils.utcnow() - search_start_time).total_seconds() * 1000)
+      logging.info(
+          'tag index search took %dms',
+          (utils.utcnow() - search_start_time).total_seconds() * 1000)
       return results
     except (errors.InvalidIndexEntryOrder, errors.TagIndexIncomplete) as ex:
       if isinstance(ex, errors.InvalidIndexEntryOrder):
@@ -813,8 +823,9 @@ def search(q):
   assert can_use_query_search
   search_start_time = utils.utcnow()
   results = _query_search(q)
-  logging.info('query search took %dms',
-               (utils.utcnow() - search_start_time).total_seconds() * 1000)
+  logging.info(
+      'query search took %dms',
+      (utils.utcnow() - search_start_time).total_seconds() * 1000)
   return results
 
 
@@ -851,8 +862,8 @@ def _query_search(q):
   if q.status_is_v2:
     dq = dq.filter(model.Build.status_v2 == q.status)
   elif q.status == StatusFilter.INCOMPLETE:
-    expected_statuses_v1 = (model.BuildStatus.SCHEDULED,
-                            model.BuildStatus.STARTED)
+    expected_statuses_v1 = (
+        model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED)
     dq = dq.filter(model.Build.incomplete == True)
   elif q.status is not None:
     s = model.BuildStatus.lookup_by_number(q.status.number)
@@ -928,8 +939,9 @@ def _tag_index_search(q):
   if not idx or not idx.entries:
     logging.info('no index/entries for tag %s', indexed_tag)
     return [], None
-  logging.info('using TagIndex(%s); last build id = %s', indexed_tag,
-               idx.entries[-1].build_id)
+  logging.info(
+      'using TagIndex(%s); last build id = %s', indexed_tag,
+      idx.entries[-1].build_id)
 
   _check_tag_index_entry_order(idx)
 
@@ -989,8 +1001,8 @@ def _tag_index_search(q):
   elif q.status == StatusFilter.INCOMPLETE:
     scalar_filters.append(('incomplete', True))
   elif q.status is not None:
-    scalar_filters.append(('status',
-                           model.BuildStatus.lookup_by_number(q.status.number)))
+    scalar_filters.append(
+        ('status', model.BuildStatus.lookup_by_number(q.status.number)))
 
   # Find the builds.
   result = []  # ordered by build id by ascending.
@@ -1118,8 +1130,9 @@ def peek(buckets, max_builds=None, start_cursor=None):
   # Check once again locally because an ndb query may return an entity not
   # satisfying the query.
   def local_predicate(b):
-    return (b.status == model.BuildStatus.SCHEDULED and not b.is_leased and
-            b.bucket in active_buckets)
+    return (
+        b.status == model.BuildStatus.SCHEDULED and not b.is_leased and
+        b.bucket in active_buckets)
 
   return _fetch_page(q, max_builds, start_cursor, predicate=local_predicate)
 
@@ -1303,8 +1316,9 @@ def heartbeat_async(build_id, lease_key, lease_expiration_date):
       msg = ''
       if (build.result == model.BuildResult.CANCELED and
           build.cancelation_reason == model.CancelationReason.TIMEOUT):
-        msg = ('Build was marked as timed out '
-               'because it did not complete for %s' % model.BUILD_TIMEOUT)
+        msg = (
+            'Build was marked as timed out '
+            'because it did not complete for %s' % model.BUILD_TIMEOUT)
       raise errors.BuildIsCompletedError(msg)
     _check_lease(build, lease_key)
     build.lease_expiration_date = lease_expiration_date
@@ -1349,13 +1363,14 @@ def heartbeat_batch(heartbeats):
   return [get_result(h, f) for h, f in futures]
 
 
-def _complete(build_id,
-              lease_key,
-              result,
-              result_details,
-              failure_reason=None,
-              url=None,
-              new_tags=None):
+def _complete(
+    build_id,
+    lease_key,
+    result,
+    result_details,
+    failure_reason=None,
+    url=None,
+    new_tags=None):
   """Marks a build as completed. Used by succeed and fail methods."""
   validate_lease_key(lease_key)
   validate_url(url)
@@ -1416,12 +1431,13 @@ def succeed(build_id, lease_key, result_details=None, url=None, new_tags=None):
       new_tags=new_tags)
 
 
-def fail(build_id,
-         lease_key,
-         result_details=None,
-         failure_reason=None,
-         url=None,
-         new_tags=None):
+def fail(
+    build_id,
+    lease_key,
+    result_details=None,
+    failure_reason=None,
+    url=None,
+    new_tags=None):
   """Marks a build as failed. Idempotent.
 
   Args:
@@ -1482,8 +1498,8 @@ def cancel(build_id, result_details=None):
     futs = [build.put_async(), events.on_build_completing_async(build)]
     if build.swarming_hostname and build.swarming_task_id is not None:
       futs.append(
-          swarming.cancel_task_transactionally_async(build.swarming_hostname,
-                                                     build.swarming_task_id))
+          swarming.cancel_task_transactionally_async(
+              build.swarming_hostname, build.swarming_task_id))
     _fut_results(*futs)
     return True, build
 
@@ -1603,8 +1619,8 @@ def _task_delete_many_builds(bucket, status, tags=None, created_by=None):
     futs = [key.delete_async()]
     if build.swarming_hostname and build.swarming_task_id:
       futs.append(
-          swarming.cancel_task_transactionally_async(build.swarming_hostname,
-                                                     build.swarming_task_id))
+          swarming.cancel_task_transactionally_async(
+              build.swarming_hostname, build.swarming_task_id))
     yield futs
     raise ndb.Return(True)
 
@@ -1616,8 +1632,8 @@ def _task_delete_many_builds(bucket, status, tags=None, created_by=None):
   assert status in (model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED)
   tags = tags or []
   created_by = parse_identity(created_by)
-  q = model.Build.query(model.Build.bucket == bucket,
-                        model.Build.status == status)
+  q = model.Build.query(
+      model.Build.bucket == bucket, model.Build.status == status)
   for t in tags:
     q = q.filter(model.Build.tags == t)
   if created_by:
@@ -1688,8 +1704,8 @@ def _add_to_tag_index_async(tag, new_entries):
       # idx.entries is sorted by descending.
       # Build ids are monotonically decreasing, so most probably new entries
       # will be added to the end.
-      fast_path = (not idx.entries or
-                   idx.entries[-1].build_id > new_entries[0].build_id)
+      fast_path = (
+          not idx.entries or idx.entries[-1].build_id > new_entries[0].build_id)
       idx.entries.extend(new_entries)
       if not fast_path:
         # Atypical case

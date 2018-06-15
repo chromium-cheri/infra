@@ -9,9 +9,8 @@ import sys
 
 REPO_ROOT_DIR = os.path.abspath(
     os.path.join(os.path.realpath(__file__), '..', '..', '..', '..'))
-sys.path.insert(0,
-                os.path.join(REPO_ROOT_DIR, 'luci', 'appengine',
-                             'third_party_local'))
+sys.path.insert(
+    0, os.path.join(REPO_ROOT_DIR, 'luci', 'appengine', 'third_party_local'))
 
 from components import auth
 from components import utils
@@ -83,8 +82,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     self.assertEqual(resp['build']['bucket'], self.test_build.bucket)
     self.assertEqual(resp['build']['lease_expiration_ts'], self.future_ts)
     self.assertEqual(resp['build']['status'], 'SCHEDULED')
-    self.assertEqual(resp['build']['parameters_json'],
-                     '{"buildername": "linux_rel"}')
+    self.assertEqual(
+        resp['build']['parameters_json'], '{"buildername": "linux_rel"}')
 
   @mock.patch('service.get', autospec=True)
   def test_get_auth_error(self, get):
@@ -106,11 +105,12 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         'client_operation_id': '42',
         'bucket': self.test_build.bucket,
         'tags': self.test_build.tags,
-        'pubsub_callback': {
-            'topic': 'projects/foo/topic/bar',
-            'user_data': 'hello',
-            'auth_token': 'secret',
-        }
+        'pubsub_callback':
+            {
+                'topic': 'projects/foo/topic/bar',
+                'user_data': 'hello',
+                'auth_token': 'secret',
+            }
     }
     resp = self.call_api('put', req).json_body
     add.assert_called_once_with(
@@ -155,8 +155,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
             lease_expiration_date=self.future_date,
             tags=[],
         ))
-    self.assertEqual(resp['build']['lease_expiration_ts'],
-                     req['lease_expiration_ts'])
+    self.assertEqual(
+        resp['build']['lease_expiration_ts'], req['lease_expiration_ts'])
 
   def test_put_with_malformed_parameters_json(self):
     req = {
@@ -181,11 +181,12 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     req = {
         'id': build.key.id(),
         'client_operation_id': '42',
-        'pubsub_callback': {
-            'topic': 'projects/foo/topic/bar',
-            'user_data': 'hello',
-            'auth_token': 'secret',
-        }
+        'pubsub_callback':
+            {
+                'topic': 'projects/foo/topic/bar',
+                'user_data': 'hello',
+                'auth_token': 'secret',
+            }
     }
     resp = self.call_api('retry', req).json_body
     retry.assert_called_once_with(
@@ -226,46 +227,50 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     ).put()
 
     add_many_async.return_value = future(
-        [(self.test_build, None), (build2, None),
-         (None, errors.InvalidInputError('Just bad'))])
+        [
+            (self.test_build, None), (build2, None),
+            (None, errors.InvalidInputError('Just bad'))
+        ])
     req = {
-        'builds': [
-            {
-                'bucket': self.test_build.bucket,
-                'tags': self.test_build.tags,
-                'client_operation_id': '0',
-            },
-            {
-                'bucket': build2.bucket,
-                'client_operation_id': '1',
-            },
-            {
-                'bucket': 'bad name',
-                'client_operation_id': '2',
-            },
-        ],
+        'builds':
+            [
+                {
+                    'bucket': self.test_build.bucket,
+                    'tags': self.test_build.tags,
+                    'client_operation_id': '0',
+                },
+                {
+                    'bucket': build2.bucket,
+                    'client_operation_id': '1',
+                },
+                {
+                    'bucket': 'bad name',
+                    'client_operation_id': '2',
+                },
+            ],
     }
     resp = self.call_api('put_batch', req).json_body
-    add_many_async.assert_called_once_with([
-        service.BuildRequest(
-            bucket=self.test_build.bucket,
-            project=self.test_bucket.project_id,
-            tags=self.test_build.tags,
-            client_operation_id='0',
-        ),
-        service.BuildRequest(
-            bucket=build2.bucket,
-            project=self.test_bucket.project_id,
-            tags=[],
-            client_operation_id='1',
-        ),
-        service.BuildRequest(
-            bucket='bad name',
-            project=None,
-            tags=[],
-            client_operation_id='2',
-        ),
-    ])
+    add_many_async.assert_called_once_with(
+        [
+            service.BuildRequest(
+                bucket=self.test_build.bucket,
+                project=self.test_bucket.project_id,
+                tags=self.test_build.tags,
+                client_operation_id='0',
+            ),
+            service.BuildRequest(
+                bucket=build2.bucket,
+                project=self.test_bucket.project_id,
+                tags=[],
+                client_operation_id='1',
+            ),
+            service.BuildRequest(
+                bucket='bad name',
+                project=None,
+                tags=[],
+                client_operation_id='2',
+            ),
+        ])
 
     res0 = resp['results'][0]
     self.assertEqual(res0['client_operation_id'], '0')
@@ -380,8 +385,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     self.assertIsNone(res.get('error'))
     self.assertEqual(res['build']['id'], str(self.test_build.key.id()))
     self.assertEqual(res['build']['lease_key'], str(self.test_build.lease_key))
-    self.assertEqual(res['build']['lease_expiration_ts'],
-                     req['lease_expiration_ts'])
+    self.assertEqual(
+        res['build']['lease_expiration_ts'], req['lease_expiration_ts'])
 
   def test_lease_with_negative_expiration_date(self):
     req = {
@@ -427,8 +432,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         'canary': True,
     }
     res = self.call_api('start', req).json_body
-    start.assert_called_once_with(req['id'], req['lease_key'], req['url'],
-                                  req['canary'])
+    start.assert_called_once_with(
+        req['id'], req['lease_key'], req['url'], req['canary'])
     self.assertEqual(int(res['build']['id']), req['id'])
     self.assertEqual(res['build']['url'], req['url'])
 
@@ -454,8 +459,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         'lease_expiration_ts': self.future_ts,
     }
     res = self.call_api('heartbeat', req).json_body
-    heartbeat.assert_called_once_with(req['id'], req['lease_key'],
-                                      self.future_date)
+    heartbeat.assert_called_once_with(
+        req['id'], req['lease_key'], self.future_date)
     self.assertEqual(int(res['build']['id']), req['id'])
     self.assertEqual(
         res['build']['lease_expiration_ts'],
@@ -471,30 +476,37 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         lease_expiration_date=self.future_date,
     )
 
-    heartbeat_batch.return_value = [(self.test_build.key.id(), self.test_build,
-                                     None), (build2.key.id(), None,
-                                             errors.LeaseExpiredError())]
+    heartbeat_batch.return_value = [
+        (self.test_build.key.id(), self.test_build, None),
+        (build2.key.id(), None, errors.LeaseExpiredError())
+    ]
     req = {
-        'heartbeats': [{
-            'build_id': self.test_build.key.id(),
-            'lease_key': 42,
-            'lease_expiration_ts': self.future_ts,
-        }, {
-            'build_id': build2.key.id(),
-            'lease_key': 42,
-            'lease_expiration_ts': self.future_ts,
-        }],
+        'heartbeats':
+            [
+                {
+                    'build_id': self.test_build.key.id(),
+                    'lease_key': 42,
+                    'lease_expiration_ts': self.future_ts,
+                }, {
+                    'build_id': build2.key.id(),
+                    'lease_key': 42,
+                    'lease_expiration_ts': self.future_ts,
+                }
+            ],
     }
     res = self.call_api('heartbeat_batch', req).json_body
-    heartbeat_batch.assert_called_with([{
-        'build_id': self.test_build.key.id(),
-        'lease_key': 42,
-        'lease_expiration_date': self.future_date,
-    }, {
-        'build_id': build2.key.id(),
-        'lease_key': 42,
-        'lease_expiration_date': self.future_date,
-    }])
+    heartbeat_batch.assert_called_with(
+        [
+            {
+                'build_id': self.test_build.key.id(),
+                'lease_key': 42,
+                'lease_expiration_date': self.future_date,
+            }, {
+                'build_id': build2.key.id(),
+                'lease_key': 42,
+                'lease_expiration_date': self.future_date,
+            }
+        ])
 
     result1 = res['results'][0]
     self.assertEqual(int(result1['build_id']), self.test_build.key.id())
@@ -508,14 +520,18 @@ class EndpointsApiTest(testing.EndpointsTestCase):
   def test_heartbeat_batch_with_internal_server_error(self, heartbeat_batch):
     self.test_build.lease_expiration_date = self.future_date
 
-    heartbeat_batch.return_value = [(self.test_build.key.id(), None,
-                                     ValueError())]
+    heartbeat_batch.return_value = [
+        (self.test_build.key.id(), None, ValueError())
+    ]
     req = {
-        'heartbeats': [{
-            'build_id': self.test_build.key.id(),
-            'lease_key': 42,
-            'lease_expiration_ts': self.future_ts,
-        }],
+        'heartbeats':
+            [
+                {
+                    'build_id': self.test_build.key.id(),
+                    'lease_key': 42,
+                    'lease_expiration_ts': self.future_ts,
+                }
+            ],
     }
     self.call_api('heartbeat_batch', req, status=500)
 
@@ -551,8 +567,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     res = self.call_api('succeed', req).json_body
     _, kwargs = service.succeed.call_args
     self.assertEqual(kwargs['result_details'], self.test_build.result_details)
-    self.assertEqual(res['build']['result_details_json'],
-                     req['result_details_json'])
+    self.assertEqual(
+        res['build']['result_details_json'], req['result_details_json'])
     self.assertIn('bot_id:bot42', res['build']['tags'])
 
   ####### FAIL #################################################################
@@ -580,8 +596,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         new_tags=['bot_id:bot42'])
     self.assertEqual(int(res['build']['id']), req['id'])
     self.assertEqual(res['build']['failure_reason'], req['failure_reason'])
-    self.assertEqual(res['build']['result_details_json'],
-                     req['result_details_json'])
+    self.assertEqual(
+        res['build']['result_details_json'], req['result_details_json'])
 
   ####### CANCEL ###############################################################
 
@@ -606,8 +622,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     res = self.call_api('cancel', req).json_body
     cancel.assert_called_once_with(
         req['id'], result_details=self.test_build.result_details)
-    self.assertEqual(res['build']['result_details_json'],
-                     req['result_details_json'])
+    self.assertEqual(
+        res['build']['result_details_json'], req['result_details_json'])
 
   def test_cancel_bad_details(self):
     req = {
@@ -751,11 +767,12 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     enqueue_task.assert_called_once_with(
         'backfill-tag-index',
         '/internal/task/buildbucket/backfill-tag-index/tag:buildset-start',
-        utils.encode_to_json({
-            'action': 'start',
-            'tag': 'buildset',
-            'shards': 64,
-        }))
+        utils.encode_to_json(
+            {
+                'action': 'start',
+                'tag': 'buildset',
+                'shards': 64,
+            }))
 
   def test_backfill_tag_index_fails(self):
     auth.bootstrap_group(auth.ADMIN_GROUP, [auth.Anonymous])

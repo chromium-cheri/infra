@@ -32,8 +32,9 @@ import notifications
 import service
 import swarming
 
-README_MD = ('https://chromium.googlesource.com/infra/infra/+/master/'
-             'appengine/cr-buildbucket/README.md')
+README_MD = (
+    'https://chromium.googlesource.com/infra/infra/+/master/'
+    'appengine/cr-buildbucket/README.md')
 
 
 class MainHandler(webapp2.RequestHandler):  # pragma: no cover
@@ -107,8 +108,9 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
     space_size = space_end - space_start
     seg_size = max(1, int(math.ceil(space_size / shards)))
 
-    logging.info('build space [%d..%d), size %d, %d shards, segment size %d',
-                 space_start, space_end, space_size, shards, seg_size)
+    logging.info(
+        'build space [%d..%d), size %d, %d shards, segment size %d',
+        space_start, space_end, space_size, shards, seg_size)
 
     next_seg_start = space_start
     tasks = []
@@ -116,16 +118,18 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       seg_start = next_seg_start
       seg_end = min(space_end, seg_start + seg_size)
       next_seg_start = seg_end
-      tasks.append((None, 'tag:{tag}-seg:{seg_index}-percent:0', {
-          'action': 'segment',
-          'tag': tag,
-          'job_id': self.request.headers['X-AppEngine-TaskName'],
-          'iteration': 0,
-          'seg_index': len(tasks),
-          'seg_start': seg_start,
-          'seg_end': seg_end,
-          'started_ts': utils.datetime_to_timestamp(utils.utcnow()),
-      }))
+      tasks.append(
+          (
+              None, 'tag:{tag}-seg:{seg_index}-percent:0', {
+                  'action': 'segment',
+                  'tag': tag,
+                  'job_id': self.request.headers['X-AppEngine-TaskName'],
+                  'iteration': 0,
+                  'seg_index': len(tasks),
+                  'seg_start': seg_start,
+                  'seg_end': seg_end,
+                  'started_ts': utils.datetime_to_timestamp(utils.utcnow()),
+              }))
     self._recurse(tasks)
     logging.info('enqueued %d segment tasks for tag %s', len(tasks), tag)
 
@@ -176,8 +180,8 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
         if k == payload['tag']:
           new_entries[v].append([b.bucket, b.key.id()])
           entry_count += 1
-    logging.info('collected %d entries from %d builds', entry_count,
-                 build_count)
+    logging.info(
+        'collected %d entries from %d builds', entry_count, build_count)
 
     if new_entries:  # pragma: no branch
       logging.info(
@@ -200,18 +204,22 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       percent = 100 * (p['start_from'] - payload['seg_start']) / seg_len
 
       try:
-        self._recurse([(
-            '{job_id}-{seg_index}-{iteration}',
-            'tag:{tag}-seg:{seg_index}-percent:%d' % percent,
-            p,
-        )])
+        self._recurse(
+            [
+                (
+                    '{job_id}-{seg_index}-{iteration}',
+                    'tag:{tag}-seg:{seg_index}-percent:%d' % percent,
+                    p,
+                )
+            ])
       except taskqueue.TaskAlreadyExistsError:  # pragma: no cover
         pass
       return
 
     started_time = utils.timestamp_to_datetime(payload['started_ts'])
-    logging.info('segment %d is done in %s', payload['seg_index'],
-                 utils.utcnow() - started_time)
+    logging.info(
+        'segment %d is done in %s', payload['seg_index'],
+        utils.utcnow() - started_time)
 
   def flush(self, payload):
     """Saves new tag index entries.
@@ -221,12 +229,14 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       new_entries: a dict {tag_value: [[bucket, id}]]} of new index entries to
         add. Required.
     """
-    logging.info('flushing %d tag entries in %d TagIndex entities',
-                 sum(len(es) for es in payload['new_entries'].itervalues()),
-                 len(payload['new_entries']))
+    logging.info(
+        'flushing %d tag entries in %d TagIndex entities',
+        sum(len(es) for es in payload['new_entries'].itervalues()),
+        len(payload['new_entries']))
 
     futs = [
-        self._add_index_entries_async(payload['tag'] + ':' + tag_value, entries)
+        self._add_index_entries_async(
+            payload['tag'] + ':' + tag_value, entries)
         for tag_value, entries in payload['new_entries'].iteritems()
     ]
     ndb.Future.wait_all(futs)
@@ -242,8 +252,9 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
         updated += 1
     logging.info('updated %d TagIndex entities', updated)
     if retry_entries:
-      logging.warning('failed to update %d TagIndex entities, retrying...',
-                      len(retry_entries))
+      logging.warning(
+          'failed to update %d TagIndex entities, retrying...',
+          len(retry_entries))
       p = payload.copy()
       p['new_entries'] = retry_entries
       self._recurse([(None, 'tag:{tag}-flush', p)])
@@ -262,8 +273,10 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       if build_id not in existing:
         if len(idx.entries) >= model.TagIndex.MAX_ENTRY_COUNT:
           logging.warning(
-              ('refusing to store more than %d entries in TagIndex(%s); '
-               'marking as incomplete.'), model.TagIndex.MAX_ENTRY_COUNT, tag)
+              (
+                  'refusing to store more than %d entries in TagIndex(%s); '
+                  'marking as incomplete.'), model.TagIndex.MAX_ENTRY_COUNT,
+              tag)
           idx.permanently_incomplete = True
           idx.entries = []
           yield idx.put_async()
@@ -297,10 +310,11 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       name = name_fmt and name_fmt.format(**payload)
       path_suffix = path_suffix_fmt.format(**payload)
       assert '/' not in path_suffix
-      tasks.append((name,
-                    posixpath.join(
-                        posixpath.dirname(self.request.path), path_suffix),
-                    utils.encode_to_json(payload)))
+      tasks.append(
+          (
+              name,
+              posixpath.join(posixpath.dirname(self.request.path), path_suffix),
+              utils.encode_to_json(payload)))
       if len(tasks) > 90:
         # enqueue_tasks accepts up to 100
         enqueue_tasks(queue_name, tasks)
@@ -385,7 +399,8 @@ def enqueue_tasks(queue_name, tasks):  # pragma: no cover
 
   tasks must be a list of tuples (name, url, payload).
   """
-  taskqueue.Queue(queue_name).add([
-      taskqueue.Task(name=name, url=url, payload=payload)
-      for name, url, payload in tasks
-  ])
+  taskqueue.Queue(queue_name).add(
+      [
+          taskqueue.Task(name=name, url=url, payload=payload)
+          for name, url, payload in tasks
+      ])
