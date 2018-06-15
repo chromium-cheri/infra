@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17662589_85ceb564",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-15T02:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03cdfe5f_5e93c2a2",
+      "range": {
+        "startLine": 14,
+        "startChar": 64,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e44d4dad_a3758c28",
         "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a82dec2e_8d506d62",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-15T02:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44d4dad_a3758c28",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "579e985b_2a19e6b7",
         "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
         "patchSetId": 3
@@ -91,6 +139,30 @@
       "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7796feae_d1f6d2ea",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-15T02:58:39Z",
+      "side": 1,
+      "message": "Currently it\u0027s only being used by tests, I\u0027ve changed the name to ninja_release_tag.",
+      "parentUuid": "579e985b_2a19e6b7",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "9d6d0394_92d2d234",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-15T02:58:39Z",
+      "side": 1,
+      "message": "This finds the latest tag in REPO_URL that starts with the prefix \u0027v\u0027.",
+      "parentUuid": "ace374d1_aa9f2a11",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee88143_b41d5600",
         "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
         "patchSetId": 3
@@ -137,6 +233,30 @@
       "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61ffdf7_c20c625d",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-15T02:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee88143_b41d5600",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "69b373d86e7aff69ae8c37508c52fcbafd13a689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
