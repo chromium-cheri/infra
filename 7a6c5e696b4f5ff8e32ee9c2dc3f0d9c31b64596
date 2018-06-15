@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "2392d245_bfae801c",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-06-15T19:53:47Z",
+      "side": 1,
+      "message": "The current implementation still relies on initialize_flake_pipeline.NeedANewAnalysis. If that needs to be moved out it should be handled in a separate CL, as this one is to fix support for rerun of cq requested flakes",
+      "parentUuid": "a2f9e4d3_2e681d51",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "7a6c5e696b4f5ff8e32ee9c2dc3f0d9c31b64596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fafb5d0_fb78d452",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 3
