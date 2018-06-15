@@ -30,11 +30,13 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     self.patch(
         'components.utils.utcnow',
         autospec=True,
-        return_value=datetime.datetime(2015, 11, 30))
+        return_value=datetime.datetime(2015, 11, 30)
+    )
 
     self.patch(
         'google.appengine.api.app_identity.get_default_version_hostname',
-        return_value='cr-buildbucket.appspot.com')
+        return_value='cr-buildbucket.appspot.com'
+    )
 
     auth_testing.reset_local_state()
     auth.bootstrap_group('all', [auth.Anonymous])
@@ -133,7 +135,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
 
     self.patch(
         'swarming.swarming.get_task_template_async',
-        return_value=future(('rev', self.task_template, False)))
+        return_value=future(('rev', self.task_template, False))
+    )
 
   def test_get_builders(self):
     secret_cfg = 'name: "secret"'
@@ -176,7 +179,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                     },
                 ]
             }]
-        })
+        }
+    )
 
   def test_get_builders_with_bucket_filtering(self):
     # Add a second bucket with a different name.
@@ -235,7 +239,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                     },
                 ]
             }]
-        })
+        }
+    )
 
   def test_get_builders_with_bucket_filtering_limit(self):
     req = {
@@ -282,29 +287,28 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
             'extra_args': [
                 'cook', '-repository', 'https://example.com', '-revision',
                 'HEAD', '-recipe', 'presubmit', '-properties',
-                json.dumps(
-                    {
-                        'buildbucket': {
-                            'hostname': 'cr-buildbucket.appspot.com',
-                            'build': {
-                                'project': 'chromium',
-                                'bucket': 'luci.chromium.try',
-                                'created_by': 'anonymous:anonymous',
-                                'created_ts': 1448841600000000,
-                                'id': '1',
-                                'tags': [],
-                            },
+                json.dumps({
+                    'buildbucket': {
+                        'hostname': 'cr-buildbucket.appspot.com',
+                        'build': {
+                            'project': 'chromium',
+                            'bucket': 'luci.chromium.try',
+                            'created_by': 'anonymous:anonymous',
+                            'created_ts': 1448841600000000,
+                            'id': '1',
+                            'tags': [],
                         },
-                        '$recipe_engine/runtime': {
-                            'is_experimental': False,
-                            'is_luci': True,
-                        },
-                        'foo': 'bar',
-                        'baz': 1,
-                        'buildername': 'linux_chromium_rel_ng',
-                        'buildnumber': 0,
                     },
-                    sort_keys=True), '-logdog-project', 'chromium'
+                    '$recipe_engine/runtime': {
+                        'is_experimental': False,
+                        'is_luci': True,
+                    },
+                    'foo': 'bar',
+                    'baz': 1,
+                    'buildername': 'linux_chromium_rel_ng',
+                    'buildnumber': 0,
+                },
+                           sort_keys=True), '-logdog-project', 'chromium'
             ],
             'execution_timeout_secs':
                 '3600',
@@ -341,7 +345,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                     'cache/builder',
                 'name': (
                     'builder_980988014eb33bf5578a0f44e123402888e39083523bfd921'
-                    '4fea0c8a080db17'),
+                    '4fea0c8a080db17'
+                ),
             }]
         },
     }
@@ -412,8 +417,10 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
             swarming=project_config_pb2.Swarming(
                 builders=[
                     project_config_pb2.Builder(name='b'),
-                ],),
-        ))
+                ],
+            ),
+        )
+    )
 
     seq = sequence.NumberSequence(id='a/b', next_number=10)
     seq.put()
