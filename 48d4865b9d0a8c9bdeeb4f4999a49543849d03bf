@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2c86698_b481efe1",
+        "filename": "appengine/cr-buildbucket/access/access_pb2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T18:52:48Z",
+      "side": 1,
+      "message": "i should, but i can\u0027t https://github.com/google/yapf/issues/357",
+      "parentUuid": "ea87538b_28ed451c",
+      "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd3275fd_749d9c59",
         "filename": "appengine/cr-buildbucket/acl.py",
         "patchSetId": 5
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8678c8eb_3021fad2",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T18:52:48Z",
+      "side": 1,
+      "message": "found each_dict_entry_on_separate_line :)\nmuch nicer now! look at https://chromium-review.googlesource.com/c/infra/infra/+/1102673/5..7/appengine/cr-buildbucket/swarming/test/swarming_test.py#248\n\nit required me to add missing trailing commas in LOOOOOOT of places manually",
+      "parentUuid": "e19d3a16_9161acb1",
+      "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38fb7331_a1190637",
         "filename": "appengine/cr-buildbucket/bq.py",
         "patchSetId": 5
@@ -97,6 +133,24 @@
       "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a89798_776586b7",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-15T18:52:48Z",
+      "side": 1,
+      "message": "there is a setting for that, but I\u0027ve disabled it for the sake of coalesce_brackets setting so that \n\n  f({\n      \u0027a\u0027: 0,\n      \u0027b\u0027: 0,\n  })\n\nis not formatted to\n\n  f(\n      {\n          \u0027a\u0027: 0,\n         \u0027b\u0027: 0,\n      },\n  )",
+      "parentUuid": "38fb7331_a1190637",
+      "revId": "48d4865b9d0a8c9bdeeb4f4999a49543849d03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
