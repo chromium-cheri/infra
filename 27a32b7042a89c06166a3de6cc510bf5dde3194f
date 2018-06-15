@@ -640,6 +640,24 @@
     },
     {
       "key": {
+        "uuid": "e6fac255_992fa0d8",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T20:35:07Z",
+      "side": 1,
+      "message": "@everyone: I implemented Nodir\u0027s suggestion for \"bring-your-own-fetch\" in patchset 21, PTAL:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1091169/21/crdx/chopsui/prpc-client.js#64\n\nTest:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1091169/21/crdx/chopsui/test/prpc-client_test.html#154\n\nResolving this convo, plz add new feedback to that patchset, thanks.",
+      "parentUuid": "df8e706c_a59bad3d",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19

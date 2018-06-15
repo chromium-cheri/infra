@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "424d9661_736e305e",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T20:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a388f791_e9d9d4fd",
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8838a6e_322f2d93",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 20
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c96e0f85_ba33f480",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T20:35:07Z",
+      "side": 1,
+      "message": "Added a condition to check that rawResponseText.startsWith(XSSIPrefix).\n\nI opted not to inline things because otherwise all the GrpcError messages would have started with the XSSI prefix, which is distracting.",
+      "parentUuid": "a8838a6e_322f2d93",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "809eca20_985f8983",
         "filename": "crdx/chopsui/test/prpc-client_test.html",
         "patchSetId": 20
@@ -62,6 +104,30 @@
       "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce0cef6_7a2cbc98",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T20:35:07Z",
+      "side": 1,
+      "message": "👍 converted everything to async",
+      "parentUuid": "809eca20_985f8983",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "acd1962314cffd5c626d3b953ea6edbe7d2d6b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
