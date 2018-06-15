@@ -22,6 +22,30 @@
       "revId": "5395b2357b23ebcb4739ec67686252fb0e8e73f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfbf1d0_ffe5b98b",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T22:21:32Z",
+      "side": 1,
+      "message": "sgtm, done",
+      "parentUuid": "55d851c7_81f21eba",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "5395b2357b23ebcb4739ec67686252fb0e8e73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
