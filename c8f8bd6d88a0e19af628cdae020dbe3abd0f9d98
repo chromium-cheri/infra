@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "21863ced_a3adb6c8",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Got it, misunderstood. Fixed.",
+      "parentUuid": "62827c10_065d39a9",
+      "revId": "c8f8bd6d88a0e19af628cdae020dbe3abd0f9d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be3094a8_8c88860b",
         "filename": "crdx/chopsui/test/prpc-client_test.html",
         "patchSetId": 23
@@ -39,6 +57,30 @@
       "revId": "c8f8bd6d88a0e19af628cdae020dbe3abd0f9d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d22588_e363c16d",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3094a8_8c88860b",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "c8f8bd6d88a0e19af628cdae020dbe3abd0f9d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

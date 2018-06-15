@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "478eff73_dc5d4819",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063be0a5_f159e3f7",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faea009d_f165a308",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09b2386_ce81d341",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Added but opted for Boolean(options.insecure) to be more consistent and clearer",
+      "parentUuid": "faea009d_f165a308",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0960ccf5_6ac6be22",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f940b4d_4c9bf4ee",
+      "range": {
+        "startLine": 182,
+        "startChar": 32,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31790024_f8995b38",
         "filename": "crdx/chopsui/test/prpc-client_test.html",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53eac1d_e9fb5e34",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31790024_f8995b38",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "5a8e8a76_ea6de05c",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55956364_1d298ccb",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 73
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9de371af_1f6e43b9",
         "filename": "crdx/chopsui/test/prpc-client_test.html",
         "patchSetId": 24
@@ -151,6 +271,30 @@
       "writtenOn": "2018-06-15T22:32:44Z",
       "side": 1,
       "message": "it should be async",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d8ec73_2319e043",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-15T23:51:22Z",
+      "side": 1,
+      "message": "This fn doesn\u0027t call anything that returns a promise, is it necessary? The tests are fine without it.",
+      "parentUuid": "9de371af_1f6e43b9",
       "range": {
         "startLine": 147,
         "startChar": 22,
