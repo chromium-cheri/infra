@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57e6efd9_3fc5deb6",
+        "filename": "recipes/recipe_modules/third_party_packages/cmake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-15T23:13:00Z",
+      "side": 1,
+      "message": "this should be moved into some reusable function somewhere...",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "1e5dab2772c17927b3f4e22ced5ea0289919d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
