@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76b0350d_330246a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T22:21:03Z",
+      "side": 1,
+      "message": "Before implementing this I\u0027ve checked both cases and there is no dependencies info for either of them. And from my experience, it seems I also need to rebase the depending CL to land it. I can confirm with gerrit team.",
+      "parentUuid": "926add02_af88cfe1",
+      "range": {
+        "startLine": 9,
+        "startChar": 119,
+        "endLine": 9,
+        "endChar": 216
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a548efd6_cc52852b",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84cbc9b2_34fc92a6",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T22:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a548efd6_cc52852b",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 50
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9ee58283_f577fbfb",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T22:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b5c413_ea77a815",
+      "range": {
+        "startLine": 149,
+        "startChar": 18,
+        "endLine": 149,
+        "endChar": 48
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3364ff2e_13ae56e6",
         "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "64144e13_a0e3ef82",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T22:21:03Z",
+      "side": 1,
+      "message": "Oops, corrected.",
+      "parentUuid": "3364ff2e_13ae56e6",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d98134ae_db55b999",
         "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cc427a_1cfbd845",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-15T22:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98134ae_db55b999",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 49
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
