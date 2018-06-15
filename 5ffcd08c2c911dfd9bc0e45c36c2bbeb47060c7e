@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1e5e554_15fb6e55",
+        "filename": "appengine/findit/model/wf_swarming_task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-15T00:44:49Z",
+      "side": 1,
+      "message": "They are still flaky test occurrences and they should be flagged as \"Flaky\" on SoM in paticular.\n\nIt is more of that they might be transient so that we don\u0027t want to kick off flake analysis immediately.\n\nEventually, all such flake occurrences should be reported to the new flake detection Yuke is working on.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 153,
+        "endChar": 48
+      },
+      "revId": "5ffcd08c2c911dfd9bc0e45c36c2bbeb47060c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
