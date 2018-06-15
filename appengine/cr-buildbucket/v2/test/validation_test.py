@@ -27,7 +27,6 @@ class BaseTestCase(unittest.TestCase):
 
 # Order of test classes must match the order of functions in validation.py
 
-
 ################################################################################
 # Validation of common.proto messages.
 
@@ -122,22 +121,19 @@ class SearchBuildsRequestTests(BaseTestCase):
     msg = rpc_pb2.SearchBuildsRequest(
         predicate=rpc_pb2.BuildPredicate(
             builder=build_pb2.BuilderID(
-                project='chromium', bucket='try', builder='linux-rel'),
-        ))
+                project='chromium', bucket='try', builder='linux-rel'),))
     self.assert_valid(msg)
 
   def test_empty(self):
     msg = rpc_pb2.SearchBuildsRequest()
     self.assert_invalid(
-        msg,
-        r'predicate: builder or gerrit_changes is required')
+        msg, r'predicate: builder or gerrit_changes is required')
 
   def test_bad_page_size(self):
     msg = rpc_pb2.SearchBuildsRequest(
         predicate=rpc_pb2.BuildPredicate(
             builder=build_pb2.BuilderID(
-                project='chromium', bucket='try', builder='linux-rel'),
-        ),
+                project='chromium', bucket='try', builder='linux-rel'),),
         page_size=-1,
     )
     self.assert_invalid(msg, r'page_size: must be not be negative')
@@ -154,18 +150,15 @@ class BuildPredicateTests(BaseTestCase):
 
   def test_empty(self):
     msg = rpc_pb2.BuildPredicate()
-    self.assert_invalid(
-        msg, r'builder or gerrit_changes is required')
+    self.assert_invalid(msg, r'builder or gerrit_changes is required')
 
   def test_invalid_builder_id(self):
     msg = rpc_pb2.BuildPredicate(builder=build_pb2.BuilderID())
-    self.assert_invalid(
-        msg, r'builder\.project: not specified')
+    self.assert_invalid(msg, r'builder\.project: not specified')
 
   def test_gerrit_changes(self):
     msg = rpc_pb2.BuildPredicate(gerrit_changes=[common_pb2.GerritChange()])
-    self.assert_invalid(
-        msg, r'gerrit_changes\[0\].host: not specified')
+    self.assert_invalid(msg, r'gerrit_changes\[0\].host: not specified')
 
   def test_invalid_tags(self):
     msg = rpc_pb2.BuildPredicate(

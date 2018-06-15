@@ -115,32 +115,33 @@ class AclTest(testing.AppengineTestCase):
     is_group_member.side_effect = lambda g, _=None: g in ('xxx', 'yyy')
     is_admin.return_value = False
 
-    config.get_buckets_async.return_value = future([
-        Bucket(
-            name='available_bucket1',
-            acls=[
-                Acl(role=Acl.READER, group='xxx'),
-                Acl(role=Acl.WRITER, group='yyy')
-            ],
-        ),
-        Bucket(
-            name='available_bucket2',
-            acls=[
-                Acl(role=Acl.READER, group='xxx'),
-                Acl(role=Acl.WRITER, group='zzz')
-            ],
-        ),
-        Bucket(
-            name='available_bucket3',
-            acls=[
-                Acl(role=Acl.READER, identity='user:a@example.com'),
-            ],
-        ),
-        Bucket(
-            name='not_available_bucket',
-            acls=[Acl(role=Acl.WRITER, group='zzz')],
-        ),
-    ])
+    config.get_buckets_async.return_value = future(
+        [
+            Bucket(
+                name='available_bucket1',
+                acls=[
+                    Acl(role=Acl.READER, group='xxx'),
+                    Acl(role=Acl.WRITER, group='yyy')
+                ],
+            ),
+            Bucket(
+                name='available_bucket2',
+                acls=[
+                    Acl(role=Acl.READER, group='xxx'),
+                    Acl(role=Acl.WRITER, group='zzz')
+                ],
+            ),
+            Bucket(
+                name='available_bucket3',
+                acls=[
+                    Acl(role=Acl.READER, identity='user:a@example.com'),
+                ],
+            ),
+            Bucket(
+                name='not_available_bucket',
+                acls=[Acl(role=Acl.WRITER, group='zzz')],
+            ),
+        ])
 
     availble_buckets = acl.get_acessible_buckets()
     availble_buckets = acl.get_acessible_buckets()  # memcache coverage.

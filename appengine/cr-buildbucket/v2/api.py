@@ -78,8 +78,8 @@ def api_method(fn):
       # Require that all RPC requests have "fields" field mask.
       if req.HasField('fields'):
         try:
-          mask = protoutil.Mask.from_field_mask(req.fields,
-                                                res_class.DESCRIPTOR)
+          mask = protoutil.Mask.from_field_mask(
+              req.fields, res_class.DESCRIPTOR)
         except ValueError as ex:
           raise InvalidArgument('invalid fields: %s' % ex)
 
@@ -125,8 +125,9 @@ def build_predicate_to_search_query(predicate):
       tags=[buildtags.unparse(p.key, p.value) for p in predicate.tags],
       created_by=predicate.created_by or None,
       include_experimental=predicate.include_experimental,
-      status=(service.StatusFilter.COMPLETED if
-              predicate.status == common_pb2.ENDED_MASK else predicate.status),
+      status=(
+          service.StatusFilter.COMPLETED
+          if predicate.status == common_pb2.ENDED_MASK else predicate.status),
   )
 
   # Filter by builder.
@@ -165,8 +166,8 @@ class BuildsApi(object):
       build_v1 = service.get(req.id)
     else:
       bucket = v1_bucket(req.builder)
-      tag = buildtags.build_address_tag(bucket, req.builder.builder,
-                                        req.build_number)
+      tag = buildtags.build_address_tag(
+          bucket, req.builder.builder, req.build_number)
       build_v1, _ = service.search(
           service.SearchQuery(
               buckets=[bucket],

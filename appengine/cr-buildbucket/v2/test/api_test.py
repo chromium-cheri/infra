@@ -46,11 +46,12 @@ class BaseTestCase(testing.AppengineTestCase):
 
     self.api = api.BuildsApi()
 
-  def call(self,
-           method,
-           req,
-           expected_code=prpc.StatusCode.OK,
-           expected_details=None):
+  def call(
+      self,
+      method,
+      req,
+      expected_code=prpc.StatusCode.OK,
+      expected_details=None):
     ctx = prpc_context.ServicerContext()
     res = method(req, ctx)
     self.assertEqual(ctx.code, expected_code)
@@ -94,8 +95,8 @@ class ApiMethodDecoratorTests(BaseTestCase):
     self.assertEqual(ctx.details, expected_details)
 
   def test_authorization_error_handling(self):
-    self.error_handling_test(auth.AuthorizationError(),
-                             prpc.StatusCode.NOT_FOUND, 'not found')
+    self.error_handling_test(
+        auth.AuthorizationError(), prpc.StatusCode.NOT_FOUND, 'not found')
 
   def test_status_code_error_handling(self):
     self.error_handling_test(
@@ -108,9 +109,10 @@ class ApiMethodDecoratorTests(BaseTestCase):
         self.api.GetBuild,
         req,
         expected_code=prpc.StatusCode.INVALID_ARGUMENT,
-        expected_details=('invalid fields: invalid path "invalid": '
-                          'field "invalid" does not exist in message '
-                          'buildbucket.v2.Build'))
+        expected_details=(
+            'invalid fields: invalid path "invalid": '
+            'field "invalid" does not exist in message '
+            'buildbucket.v2.Build'))
 
   @mock.patch('service.get', autospec=True)
   def test_trimming_exclude(self, service_get):
@@ -124,11 +126,12 @@ class ApiMethodDecoratorTests(BaseTestCase):
 
   @mock.patch('service.get', autospec=True)
   def test_trimming_include(self, service_get):
-    service_get.return_value = self.new_build_v1(parameters={
-        'properties': {
-            'a': 'b',
-        },
-    })
+    service_get.return_value = self.new_build_v1(
+        parameters={
+            'properties': {
+                'a': 'b',
+            },
+        })
     req = rpc_pb2.GetBuildRequest(
         id=1, fields=field_mask_pb2.FieldMask(paths=['input.properties']))
     res = self.call(self.api.GetBuild, req)

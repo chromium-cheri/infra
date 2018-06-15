@@ -198,8 +198,8 @@ _STEP_COMMAND_ENVIRONENTRY = _descriptor.Descriptor(
     extensions=[],
     nested_types=[],
     enum_types=[],
-    options=_descriptor._ParseOptions(descriptor_pb2.MessageOptions(),
-                                      _b('8\001')),
+    options=_descriptor._ParseOptions(
+        descriptor_pb2.MessageOptions(), _b('8\001')),
     is_extendable=False,
     syntax='proto3',
     extension_ranges=[],

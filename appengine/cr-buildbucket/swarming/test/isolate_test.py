@@ -23,9 +23,10 @@ class IsolateTest(testing.AppengineTestCase):
 
   def test_fetch_content(self):
     expected = 'foo'
-    net.json_request_async.return_value = future({
-        'content': base64.b64encode(zlib.compress(expected)),
-    })
+    net.json_request_async.return_value = future(
+        {
+            'content': base64.b64encode(zlib.compress(expected)),
+        })
 
     actual = isolate.fetch_async(self.loc).get_result()
     self.assertEqual(expected, actual)
@@ -54,17 +55,19 @@ class IsolateTest(testing.AppengineTestCase):
       isolate.fetch_async(self.loc).get_result()
 
   def test_fetch_content_cannot_decompress(self):
-    net.json_request_async.return_value = future({
-        'content': base64.b64encode('~'),
-    })
+    net.json_request_async.return_value = future(
+        {
+            'content': base64.b64encode('~'),
+        })
     with self.assertRaises(isolate.Error):
       isolate.fetch_async(self.loc).get_result()
 
   def test_fetch_via_url(self):
     expected = 'foo'
-    net.json_request_async.return_value = future({
-        'url': 'https://example.com/file?a=b',
-    })
+    net.json_request_async.return_value = future(
+        {
+            'url': 'https://example.com/file?a=b',
+        })
     net.request_async.return_value = future(zlib.compress(expected))
 
     actual = isolate.fetch_async(self.loc).get_result()
@@ -75,9 +78,10 @@ class IsolateTest(testing.AppengineTestCase):
     )
 
   def test_fetch_via_url_error(self):
-    net.json_request_async.return_value = future({
-        'url': 'https://example.com/file',
-    })
+    net.json_request_async.return_value = future(
+        {
+            'url': 'https://example.com/file',
+        })
     net.request_async.side_effect = net.Error('error', 500, None)
 
     with self.assertRaises(isolate.Error):

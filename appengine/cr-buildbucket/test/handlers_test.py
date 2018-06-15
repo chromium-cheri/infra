@@ -52,87 +52,94 @@ class TaskBackfillTagIndexTest(HandlerTest):
 
   @mock.patch('handlers.enqueue_tasks')
   def test_start(self, enqueue_tasks):
-    ndb.put_multi([
-        model.Build(
-            id=i,
-            bucket='chromium',
-            create_time=self.now - datetime.timedelta(minutes=i))
-        for i in xrange(1, 11)
-    ])
+    ndb.put_multi(
+        [
+            model.Build(
+                id=i,
+                bucket='chromium',
+                create_time=self.now - datetime.timedelta(minutes=i))
+            for i in xrange(1, 11)
+        ])
     self.post({
         'action': 'start',
         'tag': 'buildset',
         'shards': 3,
     })
 
-    enqueue_tasks.assert_called_with('backfill-tag-index', [
-        (
-            None,
-            self.task_url + 'tag:buildset-seg:0-percent:0',
-            utils.encode_to_json({
-                'action': 'segment',
-                'tag': 'buildset',
-                'job_id': 'taskname',
-                'iteration': 0,
-                'seg_index': 0,
-                'seg_start': 1,
-                'seg_end': 4,
-                'started_ts': utils.datetime_to_timestamp(self.now),
-            }),
-        ),
-        (
-            None,
-            self.task_url + 'tag:buildset-seg:1-percent:0',
-            utils.encode_to_json({
-                'action': 'segment',
-                'tag': 'buildset',
-                'job_id': 'taskname',
-                'iteration': 0,
-                'seg_index': 1,
-                'seg_start': 4,
-                'seg_end': 7,
-                'started_ts': utils.datetime_to_timestamp(self.now),
-            }),
-        ),
-        (
-            None,
-            self.task_url + 'tag:buildset-seg:2-percent:0',
-            utils.encode_to_json({
-                'action': 'segment',
-                'tag': 'buildset',
-                'job_id': 'taskname',
-                'iteration': 0,
-                'seg_index': 2,
-                'seg_start': 7,
-                'seg_end': 10,
-                'started_ts': utils.datetime_to_timestamp(self.now),
-            }),
-        ),
-        (
-            None,
-            self.task_url + 'tag:buildset-seg:3-percent:0',
-            utils.encode_to_json({
-                'action': 'segment',
-                'tag': 'buildset',
-                'job_id': 'taskname',
-                'iteration': 0,
-                'seg_index': 3,
-                'seg_start': 10,
-                'seg_end': 11,
-                'started_ts': utils.datetime_to_timestamp(self.now),
-            }),
-        ),
-    ])
+    enqueue_tasks.assert_called_with(
+        'backfill-tag-index', [
+            (
+                None,
+                self.task_url + 'tag:buildset-seg:0-percent:0',
+                utils.encode_to_json(
+                    {
+                        'action': 'segment',
+                        'tag': 'buildset',
+                        'job_id': 'taskname',
+                        'iteration': 0,
+                        'seg_index': 0,
+                        'seg_start': 1,
+                        'seg_end': 4,
+                        'started_ts': utils.datetime_to_timestamp(self.now),
+                    }),
+            ),
+            (
+                None,
+                self.task_url + 'tag:buildset-seg:1-percent:0',
+                utils.encode_to_json(
+                    {
+                        'action': 'segment',
+                        'tag': 'buildset',
+                        'job_id': 'taskname',
+                        'iteration': 0,
+                        'seg_index': 1,
+                        'seg_start': 4,
+                        'seg_end': 7,
+                        'started_ts': utils.datetime_to_timestamp(self.now),
+                    }),
+            ),
+            (
+                None,
+                self.task_url + 'tag:buildset-seg:2-percent:0',
+                utils.encode_to_json(
+                    {
+                        'action': 'segment',
+                        'tag': 'buildset',
+                        'job_id': 'taskname',
+                        'iteration': 0,
+                        'seg_index': 2,
+                        'seg_start': 7,
+                        'seg_end': 10,
+                        'started_ts': utils.datetime_to_timestamp(self.now),
+                    }),
+            ),
+            (
+                None,
+                self.task_url + 'tag:buildset-seg:3-percent:0',
+                utils.encode_to_json(
+                    {
+                        'action': 'segment',
+                        'tag': 'buildset',
+                        'job_id': 'taskname',
+                        'iteration': 0,
+                        'seg_index': 3,
+                        'seg_start': 10,
+                        'seg_end': 11,
+                        'started_ts': utils.datetime_to_timestamp(self.now),
+                    }),
+            ),
+        ])
 
   @mock.patch('handlers.enqueue_tasks')
   def test_start_many_shards(self, enqueue_tasks):
-    ndb.put_multi([
-        model.Build(
-            id=i,
-            bucket='chromium',
-            create_time=self.now - datetime.timedelta(minutes=i))
-        for i in xrange(1, 150)
-    ])
+    ndb.put_multi(
+        [
+            model.Build(
+                id=i,
+                bucket='chromium',
+                create_time=self.now - datetime.timedelta(minutes=i))
+            for i in xrange(1, 150)
+        ])
     self.post({
         'action': 'start',
         'tag': 'buildset',
@@ -152,45 +159,52 @@ class TaskBackfillTagIndexTest(HandlerTest):
 
   @mock.patch('handlers.enqueue_tasks')
   def test_segment_partial(self, enqueue_tasks):
-    ndb.put_multi([
-        model.Build(
-            id=i, bucket='chromium', tags=[
-                'buildset:%d' % (i % 3),
-                'a:b',
-            ]) for i in xrange(50, 60)
-    ])
+    ndb.put_multi(
+        [
+            model.Build(
+                id=i, bucket='chromium', tags=[
+                    'buildset:%d' % (i % 3),
+                    'a:b',
+                ]) for i in xrange(50, 60)
+        ])
 
     with self.entry_limit(5):
-      self.post({
-          'action': 'segment',
-          'tag': 'buildset',
-          'job_id': 'jobid',
-          'iteration': 0,
-          'seg_index': 0,
-          'seg_start': 50,
-          'seg_end': 60,
-          'started_ts': utils.datetime_to_timestamp(self.now),
-      })
+      self.post(
+          {
+              'action': 'segment',
+              'tag': 'buildset',
+              'job_id': 'jobid',
+              'iteration': 0,
+              'seg_index': 0,
+              'seg_start': 50,
+              'seg_end': 60,
+              'started_ts': utils.datetime_to_timestamp(self.now),
+          })
 
-    enqueue_tasks.assert_any_call('backfill-tag-index', [(
-        None,
-        self.task_url + 'tag:buildset-flush',
-        utils.encode_to_json({
-            'action': 'flush',
-            'tag': 'buildset',
-            'new_entries': {
-                '0': [
-                    ['chromium', 51],
-                    ['chromium', 54],
-                ],
-                '1': [['chromium', 52],],
-                '2': [
-                    ['chromium', 50],
-                    ['chromium', 53],
-                ],
-            },
-        }),
-    )])
+    enqueue_tasks.assert_any_call(
+        'backfill-tag-index', [
+            (
+                None,
+                self.task_url + 'tag:buildset-flush',
+                utils.encode_to_json(
+                    {
+                        'action': 'flush',
+                        'tag': 'buildset',
+                        'new_entries':
+                            {
+                                '0': [
+                                    ['chromium', 51],
+                                    ['chromium', 54],
+                                ],
+                                '1': [['chromium', 52],],
+                                '2': [
+                                    ['chromium', 50],
+                                    ['chromium', 53],
+                                ],
+                            },
+                    }),
+            )
+        ])
 
     expected_next_payload = {
         'action': 'segment',
@@ -204,47 +218,59 @@ class TaskBackfillTagIndexTest(HandlerTest):
         'started_ts': utils.datetime_to_timestamp(self.now),
     }
     enqueue_tasks.assert_any_call(
-        'backfill-tag-index',
-        [('jobid-0-1', self.task_url + 'tag:buildset-seg:0-percent:50',
-          utils.encode_to_json(expected_next_payload))])
+        'backfill-tag-index', [
+            (
+                'jobid-0-1', self.task_url + 'tag:buildset-seg:0-percent:50',
+                utils.encode_to_json(expected_next_payload))
+        ])
 
     self.post(expected_next_payload)
 
   @mock.patch('handlers.enqueue_tasks')
   def test_segment_full(self, enqueue_tasks):
-    ndb.put_multi([
-        model.Build(id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
-        for i in xrange(50, 52)
-    ])
-    self.post({
-        'action': 'segment',
-        'tag': 'buildset',
-        'seg_index': 0,
-        'seg_start': 50,
-        'seg_end': 60,
-        'started_ts': utils.datetime_to_timestamp(self.now),
-    })
+    ndb.put_multi(
+        [
+            model.Build(
+                id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
+            for i in xrange(50, 52)
+        ])
+    self.post(
+        {
+            'action': 'segment',
+            'tag': 'buildset',
+            'seg_index': 0,
+            'seg_start': 50,
+            'seg_end': 60,
+            'started_ts': utils.datetime_to_timestamp(self.now),
+        })
 
     self.assertEqual(enqueue_tasks.call_count, 1)
-    enqueue_tasks.assert_called_with('backfill-tag-index', [(
-        None,
-        self.task_url + 'tag:buildset-flush',
-        utils.encode_to_json({
-            'action': 'flush',
-            'tag': 'buildset',
-            'new_entries': {
-                '0': [['chromium', 51]],
-                '2': [['chromium', 50]],
-            },
-        }),
-    )])
+    enqueue_tasks.assert_called_with(
+        'backfill-tag-index', [
+            (
+                None,
+                self.task_url + 'tag:buildset-flush',
+                utils.encode_to_json(
+                    {
+                        'action': 'flush',
+                        'tag': 'buildset',
+                        'new_entries':
+                            {
+                                '0': [['chromium', 51]],
+                                '2': [['chromium', 50]],
+                            },
+                    }),
+            )
+        ])
 
   @mock.patch('handlers.enqueue_tasks')
   def test_segment_attempt_2(self, enqueue_tasks):
-    ndb.put_multi([
-        model.Build(id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
-        for i in xrange(50, 60)
-    ])
+    ndb.put_multi(
+        [
+            model.Build(
+                id=i, bucket='chromium', tags=['buildset:%d' % (i % 3)])
+            for i in xrange(50, 60)
+        ])
 
     with self.entry_limit(1):
       headers = {
@@ -263,21 +289,25 @@ class TaskBackfillTagIndexTest(HandlerTest):
           },
           headers=headers)
 
-    enqueue_tasks.assert_any_call('backfill-tag-index', [(
-        'jobid-0-1',
-        self.task_url + 'tag:buildset-seg:0-percent:10',
-        utils.encode_to_json({
-            'action': 'segment',
-            'tag': 'buildset',
-            'job_id': 'jobid',
-            'iteration': 1,
-            'seg_index': 0,
-            'seg_start': 50,
-            'seg_end': 60,
-            'start_from': 51,
-            'started_ts': utils.datetime_to_timestamp(self.now),
-        }),
-    )])
+    enqueue_tasks.assert_any_call(
+        'backfill-tag-index', [
+            (
+                'jobid-0-1',
+                self.task_url + 'tag:buildset-seg:0-percent:10',
+                utils.encode_to_json(
+                    {
+                        'action': 'segment',
+                        'tag': 'buildset',
+                        'job_id': 'jobid',
+                        'iteration': 1,
+                        'seg_index': 0,
+                        'seg_start': 50,
+                        'seg_end': 60,
+                        'start_from': 51,
+                        'started_ts': utils.datetime_to_timestamp(self.now),
+                    }),
+            )
+        ])
 
   def test_flush(self):
     model.TagIndex(
@@ -291,15 +321,17 @@ class TaskBackfillTagIndexTest(HandlerTest):
             model.TagIndexEntry(bucket='chormium', build_id=1),
             model.TagIndexEntry(bucket='chormium', build_id=100),
         ]).put()
-    self.post({
-        'action': 'flush',
-        'tag': 'buildset',
-        'new_entries': {
-            '0': [['chromium', 51]],
-            '1': [['chromium', 52]],
-            '2': [['chromium', 50]],
-        },
-    })
+    self.post(
+        {
+            'action': 'flush',
+            'tag': 'buildset',
+            'new_entries':
+                {
+                    '0': [['chromium', 51]],
+                    '1': [['chromium', 52]],
+                    '2': [['chromium', 50]],
+                },
+        })
 
     idx0 = model.TagIndex.get_by_id('buildset:0')
     self.assertIsNotNone(idx0)
@@ -327,18 +359,19 @@ class TaskBackfillTagIndexTest(HandlerTest):
         return future_exception(Exception('transient error'))
       return orig_add(tag, entries)
 
-    with mock.patch(
-        'handlers.TaskBackfillTagIndex._add_index_entries_async',
-        side_effect=add):
-      self.post({
-          'action': 'flush',
-          'tag': 'buildset',
-          'new_entries': {
-              '0': [['chromium', 51]],
-              '1': [['chromium', 52]],
-              '2': [['chromium', 50]],
-          },
-      })
+    with mock.patch('handlers.TaskBackfillTagIndex._add_index_entries_async',
+                    side_effect=add):
+      self.post(
+          {
+              'action': 'flush',
+              'tag': 'buildset',
+              'new_entries':
+                  {
+                      '0': [['chromium', 51]],
+                      '1': [['chromium', 52]],
+                      '2': [['chromium', 50]],
+                  },
+          })
 
     idx0 = model.TagIndex.get_by_id('buildset:0')
     self.assertIsNotNone(idx0)
@@ -350,26 +383,31 @@ class TaskBackfillTagIndexTest(HandlerTest):
     self.assertEqual(len(idx2.entries), 1)
     self.assertEqual(idx2.entries[0].build_id, 50)
 
-    enqueue_tasks.assert_called_with('backfill-tag-index', [(
-        None,
-        self.task_url + 'tag:buildset-flush',
-        utils.encode_to_json({
+    enqueue_tasks.assert_called_with(
+        'backfill-tag-index', [
+            (
+                None,
+                self.task_url + 'tag:buildset-flush',
+                utils.encode_to_json(
+                    {
+                        'action': 'flush',
+                        'tag': 'buildset',
+                        'new_entries': {
+                            '1': [['chromium', 52]],
+                        },
+                    }),
+            )
+        ])
+
+  def test_flush_too_many(self):
+    self.post(
+        {
             'action': 'flush',
             'tag': 'buildset',
             'new_entries': {
-                '1': [['chromium', 52]],
+                '0': [['chromium', i] for i in xrange(1, 2001)],
             },
-        }),
-    )])
-
-  def test_flush_too_many(self):
-    self.post({
-        'action': 'flush',
-        'tag': 'buildset',
-        'new_entries': {
-            '0': [['chromium', i] for i in xrange(1, 2001)],
-        },
-    })
+        })
 
     idx0 = model.TagIndex.get_by_id('buildset:0')
     self.assertIsNotNone(idx0)
@@ -377,10 +415,11 @@ class TaskBackfillTagIndexTest(HandlerTest):
     self.assertEqual(len(idx0.entries), 0)
 
     # Again, for code coverage.
-    self.post({
-        'action': 'flush',
-        'tag': 'buildset',
-        'new_entries': {
-            '0': [['chromium', 1]],
-        },
-    })
+    self.post(
+        {
+            'action': 'flush',
+            'tag': 'buildset',
+            'new_entries': {
+                '0': [['chromium', 1]],
+            },
+        })

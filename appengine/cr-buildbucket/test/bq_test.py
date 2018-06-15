@@ -52,10 +52,10 @@ class BigQueryExportTest(testing.AppengineTestCase):
     ndb.transactional(  # pylint: disable=no-value-for-parameter
         lambda: bq.enqueue_bq_export_async(build).get_result())()
 
-    enqueue_pull_task_async.assert_called_once_with('bq-export-prod',
-                                                    json.dumps({
-                                                        'id': 1
-                                                    }))
+    enqueue_pull_task_async.assert_called_once_with(
+        'bq-export-prod', json.dumps({
+            'id': 1
+        }))
 
   def test_cron_export_builds_to_bq(self):
     builds = [
@@ -91,17 +91,20 @@ class BigQueryExportTest(testing.AppengineTestCase):
         annotation_binary=ann_step.SerializeToString(),
         annotation_url='logdog://logdog.example.com/project/prefix/+/name',
     ).put()
-    self.queue.add([
-        taskqueue.Task(method='PULL', payload=json.dumps({
-            'id': b.key.id()
-        })) for b in builds
-    ])
+    self.queue.add(
+        [
+            taskqueue.Task(
+                method='PULL', payload=json.dumps({
+                    'id': b.key.id()
+                })) for b in builds
+        ])
 
     bq._process_pull_task_batch(self.queue.name, 'builds')
     net.json_request.assert_called_once_with(
-        url=('https://www.googleapis.com/bigquery/v2/'
-             'projects/testbed-test/datasets/builds/tables/'
-             'completed_BETA/insertAll'),
+        url=(
+            'https://www.googleapis.com/bigquery/v2/'
+            'projects/testbed-test/datasets/builds/tables/'
+            'completed_BETA/insertAll'),
         method='POST',
         payload={
             'kind':
@@ -110,16 +113,17 @@ class BigQueryExportTest(testing.AppengineTestCase):
                 True,
             'ignoreUnknownValues':
                 False,
-            'rows': [
-                {
-                    'insertId': '1',
-                    'json': mock.ANY
-                },
-                {
-                    'insertId': '2',
-                    'json': mock.ANY
-                },
-            ],
+            'rows':
+                [
+                    {
+                        'insertId': '1',
+                        'json': mock.ANY
+                    },
+                    {
+                        'insertId': '2',
+                        'json': mock.ANY
+                    },
+                ],
         },
         scopes=bqh.INSERT_ROWS_SCOPE,
         deadline=5 * 60,
@@ -149,8 +153,8 @@ class BigQueryExportTest(testing.AppengineTestCase):
   @mock.patch('v2.build_to_v2_partial', autospec=True)
   @mock.patch(
       'google.appengine.api.taskqueue.Queue.delete_tasks', autospec=True)
-  def test_cron_export_builds_to_bq_exception(self, delete_tasks,
-                                              build_to_v2_partial):
+  def test_cron_export_builds_to_bq_exception(
+      self, delete_tasks, build_to_v2_partial):
     builds = [
         mkbuild(
             id=i + 1,
@@ -218,13 +222,14 @@ class BigQueryExportTest(testing.AppengineTestCase):
     self.queue.add(tasks)
 
     net.json_request.return_value = {
-        'insertErrors': [{
-            'index': 1,
-            'errors': [{
-                'reason': 'bad',
-                'message': ':('
-            }],
-        }]
+        'insertErrors':
+            [{
+                'index': 1,
+                'errors': [{
+                    'reason': 'bad',
+                    'message': ':('
+                }],
+            }]
     }
 
     bq._process_pull_task_batch(self.queue.name, 'builds')

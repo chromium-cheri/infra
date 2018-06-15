@@ -23,12 +23,12 @@ import errors
 import sequence
 
 
-def swarmbucket_api_method(request_message_class, response_message_class,
-                           **kwargs):
+def swarmbucket_api_method(
+    request_message_class, response_message_class, **kwargs):
   """Defines a swarmbucket API method."""
 
-  endpoints_decorator = auth.endpoints_method(request_message_class,
-                                              response_message_class, **kwargs)
+  endpoints_decorator = auth.endpoints_method(
+      request_message_class, response_message_class, **kwargs)
 
   def decorator(fn):
     fn = auth.public(fn)
@@ -135,8 +135,8 @@ class SwarmbucketApi(remote.Service):
           ))
     return res
 
-  @swarmbucket_api_method(GetTaskDefinitionRequestMessage,
-                          GetTaskDefinitionResponseMessage)
+  @swarmbucket_api_method(
+      GetTaskDefinitionRequestMessage, GetTaskDefinitionResponseMessage)
   def get_task_def(self, request):
     """Returns a swarming task definition for a build request."""
     try:
@@ -147,8 +147,8 @@ class SwarmbucketApi(remote.Service):
       identity = auth.get_current_identity()
       if not acl.can_view_build(build_request):
         raise endpoints.ForbiddenException(
-            '%s cannot view builds in bucket %s' % (identity,
-                                                    build_request.bucket))
+            '%s cannot view builds in bucket %s' %
+            (identity, build_request.bucket))
 
       build = build_request.create_build(1, identity, utils.utcnow())
       task_def = swarming.prepare_task_def_async(
@@ -171,8 +171,8 @@ class SwarmbucketApi(remote.Service):
 
     if not any(b.name == request.builder for b in bucket.swarming.builders):
       raise endpoints.BadRequestException(
-          'builder "%s" not found in bucket "%s"' % (request.builder,
-                                                     request.bucket))
+          'builder "%s" not found in bucket "%s"' %
+          (request.builder, request.bucket))
 
     seq_name = sequence.builder_seq_name(request.bucket, request.builder)
     try:

@@ -106,16 +106,17 @@ def put_request_messages_to_build_requests(requests):
   bucket_entities = dict(zip(buckets, ndb.get_multi(bucket_keys)))
   return [
       service.BuildRequest(
-          project=(bucket_entities[r.bucket].project_id
-                   if bucket_entities[r.bucket] else None),
+          project=(
+              bucket_entities[r.bucket].project_id
+              if bucket_entities[r.bucket] else None),
           bucket=r.bucket,
           tags=r.tags,
           parameters=parse_json_object(r.parameters_json, 'parameters_json'),
           lease_expiration_date=parse_datetime(r.lease_expiration_ts),
           client_operation_id=r.client_operation_id,
           pubsub_callback=pubsub_callback_from_message(r.pubsub_callback),
-          canary_preference=(r.canary_preference or
-                             model.CanaryPreference.AUTO),
+          canary_preference=(
+              r.canary_preference or model.CanaryPreference.AUTO),
           experimental=r.experimental,
       ) for r in requests
   ]
@@ -143,20 +144,20 @@ def catch_errors(fn, response_message_class):
       assert hasattr(response_message_class, 'error')
       return response_message_class(error=exception_to_error_message(ex))
     except auth.AuthorizationError as ex:
-      logging.warning('Authorization error.\n%s\nPeer: %s\nIP: %s', ex.message,
-                      auth.get_peer_identity().to_bytes(),
-                      svc.request_state.remote_address)
+      logging.warning(
+          'Authorization error.\n%s\nPeer: %s\nIP: %s', ex.message,
+          auth.get_peer_identity().to_bytes(), svc.request_state.remote_address)
       raise endpoints.ForbiddenException(ex.message)
 
   return decorated
 
 
-def buildbucket_api_method(request_message_class, response_message_class,
-                           **kwargs):
+def buildbucket_api_method(
+    request_message_class, response_message_class, **kwargs):
   """Defines a buildbucket API method."""
 
-  init_auth = auth.endpoints_method(request_message_class,
-                                    response_message_class, **kwargs)
+  init_auth = auth.endpoints_method(
+      request_message_class, response_message_class, **kwargs)
 
   def decorator(fn):
     fn = catch_errors(fn, response_message_class)
@@ -436,8 +437,8 @@ class BuildBucketApi(remote.Service):
   @auth.public
   def start(self, request):
     """Marks a build as started."""
-    build = service.start(request.id, request.lease_key, request.url,
-                          bool(request.canary))
+    build = service.start(
+        request.id, request.lease_key, request.url, bool(request.canary))
     return build_to_response_message(build)
 
   ####### HEARTBEAT ############################################################
@@ -454,8 +455,9 @@ class BuildBucketApi(remote.Service):
   @auth.public
   def heartbeat(self, request):
     """Updates build lease."""
-    build = service.heartbeat(request.id, request.lease_key,
-                              parse_datetime(request.lease_expiration_ts))
+    build = service.heartbeat(
+        request.id, request.lease_key,
+        parse_datetime(request.lease_expiration_ts))
     return build_to_response_message(build)
 
   class HeartbeatBatchRequestMessage(messages.Message):
@@ -485,11 +487,13 @@ class BuildBucketApi(remote.Service):
   @auth.public
   def heartbeat_batch(self, request):
     """Updates multiple build leases."""
-    heartbeats = [{
-        'build_id': h.build_id,
-        'lease_key': h.lease_key,
-        'lease_expiration_date': parse_datetime(h.lease_expiration_ts),
-    } for h in request.heartbeats]
+    heartbeats = [
+        {
+            'build_id': h.build_id,
+            'lease_key': h.lease_key,
+            'lease_expiration_date': parse_datetime(h.lease_expiration_ts),
+        } for h in request.heartbeats
+    ]
 
     def to_message((build_id, build, ex)):
       msg = self.HeartbeatBatchResponseMessage.OneHeartbeatResult(
@@ -525,8 +529,8 @@ class BuildBucketApi(remote.Service):
     build = service.succeed(
         request.id,
         request.lease_key,
-        result_details=parse_json_object(request.result_details_json,
-                                         'result_details_json'),
+        result_details=parse_json_object(
+            request.result_details_json, 'result_details_json'),
         url=request.url,
         new_tags=request.new_tags)
     return build_to_response_message(build)
@@ -551,8 +555,8 @@ class BuildBucketApi(remote.Service):
     build = service.fail(
         request.id,
         request.lease_key,
-        result_details=parse_json_object(request.result_details_json,
-                                         'result_details_json'),
+        result_details=parse_json_object(
+            request.result_details_json, 'result_details_json'),
         failure_reason=request.failure_reason,
         url=request.url,
         new_tags=request.new_tags,
@@ -574,8 +578,8 @@ class BuildBucketApi(remote.Service):
     """Cancels a build."""
     build = service.cancel(
         request.id,
-        result_details=parse_json_object(request.result_details_json,
-                                         'result_details_json'),
+        result_details=parse_json_object(
+            request.result_details_json, 'result_details_json'),
     )
     return build_to_response_message(build)
 
@@ -604,8 +608,8 @@ class BuildBucketApi(remote.Service):
   def cancel_batch(self, request):
     """Cancels builds."""
     res = self.CancelBatchResponseMessage()
-    result_details = parse_json_object(request.result_details_json,
-                                       'result_details_json')
+    result_details = parse_json_object(
+        request.result_details_json, 'result_details_json')
     for build_id in request.build_ids:
       one_res = res.OneResult(build_id=build_id)
       try:
@@ -701,14 +705,16 @@ class BuildBucketApi(remote.Service):
     """Backfills TagIndex entites from builds."""
     if request.shards <= 0:
       raise endpoints.BadRequestException('shards must be positive')
-    enqueue_task('backfill-tag-index',
-                 ('/internal/task/buildbucket/backfill-tag-index/tag:%s-start' %
-                  request.tag),
-                 utils.encode_to_json({
-                     'action': 'start',
-                     'tag': request.tag,
-                     'shards': request.shards,
-                 }))
+    enqueue_task(
+        'backfill-tag-index', (
+            '/internal/task/buildbucket/backfill-tag-index/tag:%s-start' %
+            request.tag),
+        utils.encode_to_json(
+            {
+                'action': 'start',
+                'tag': request.tag,
+                'shards': request.shards,
+            }))
     return message_types.VoidMessage()
 
 

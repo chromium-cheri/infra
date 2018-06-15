@@ -86,24 +86,27 @@ class V2BuildsTest(unittest.TestCase):
         },
         result_details={
             'properties': output_properties,
-            'swarming': {
-                'task_result': {
-                    'bot_dimensions': [
+            'swarming':
+                {
+                    'task_result':
                         {
-                            'key': 'os',
-                            'value': ['Ubuntu', 'Trusty']
-                        },
-                        {
-                            'key': 'pool',
-                            'value': ['luci.chromium.try']
-                        },
-                        {
-                            'key': 'id',
-                            'value': ['bot1']
-                        },
-                    ],
+                            'bot_dimensions':
+                                [
+                                    {
+                                        'key': 'os',
+                                        'value': ['Ubuntu', 'Trusty']
+                                    },
+                                    {
+                                        'key': 'pool',
+                                        'value': ['luci.chromium.try']
+                                    },
+                                    {
+                                        'key': 'id',
+                                        'value': ['bot1']
+                                    },
+                                ],
+                        }
                 }
-            }
         },
         experimental=True,
         swarming_hostname='swarming.example.com',
@@ -179,13 +182,15 @@ class V2BuildsTest(unittest.TestCase):
     tags = [
         'builder:excluded',
         'buildset:bs',
-        ('buildset:commit/gitiles/chromium.googlesource.com/'
-         'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b7'),
+        (
+            'buildset:commit/gitiles/chromium.googlesource.com/'
+            'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b7'),
         ('buildset:patch/gerrit/chromium-review.googlesource.com/677784/5'),
         'swarming_dimension:os:Ubuntu',
         'swarming_dimension:pool:luci.chromium.try',
-        ('swarming_tag:buildbucket_template_revision:'
-         '8f8d0f72e3689c4e4a943c52a8805c24563c8b2d'),
+        (
+            'swarming_tag:buildbucket_template_revision:'
+            '8f8d0f72e3689c4e4a943c52a8805c24563c8b2d'),
         ('swarming_tag:excluded:1'),
         'swarming_tag:priority:100',
         'build_address:bucket/builder/1',
@@ -241,18 +246,24 @@ class V2BuildsTest(unittest.TestCase):
     self.assertEqual(len(msg.tags), 0)
 
   def test_two_gitiles_commits(self):
-    build = mkbuild(tags=[
-        ('buildset:commit/gitiles/chromium.googlesource.com/'
-         'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b7'),
-        ('buildset:commit/gitiles/chromium.googlesource.com/'
-         'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b8'),
-    ])
+    build = mkbuild(
+        tags=[
+            (
+                'buildset:commit/gitiles/chromium.googlesource.com/'
+                'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b7'
+            ),
+            (
+                'buildset:commit/gitiles/chromium.googlesource.com/'
+                'infra/luci/luci-go/+/b7a757f457487cd5cfe2dae83f65c5bc10e288b8'
+            ),
+        ])
     err_pattern = r'more than one commits/gitiles/ buildset'
     with self.assertRaisesRegexp(builds.MalformedBuild, err_pattern):
       builds.build_to_v2_partial(build)
 
 
 class TestStatusConversion(unittest.TestCase):
+
   def compare(self, build_v1, build_v2, test_to_v1=True):
     actual_v2 = build_pb2.Build()
     builds.status_to_v2(build_v1, actual_v2)
@@ -269,9 +280,7 @@ class TestStatusConversion(unittest.TestCase):
     self.assertEqual(actual_v1.cancelation_reason, build_v1.cancelation_reason)
 
   def test_empty(self):
-    self.compare(
-        model.Build(),
-        build_pb2.Build(status=common_pb2.SCHEDULED))
+    self.compare(model.Build(), build_pb2.Build(status=common_pb2.SCHEDULED))
 
   def test_started(self):
     self.compare(
@@ -301,8 +310,7 @@ class TestStatusConversion(unittest.TestCase):
         build_pb2.Build(
             status=common_pb2.INFRA_FAILURE,
             infra_failure_reason=build_pb2.InfraFailureReason(
-                resource_exhaustion=False,
-            )),
+                resource_exhaustion=False,)),
         test_to_v1=False)
 
   def test_infra_failure(self):
@@ -314,8 +322,7 @@ class TestStatusConversion(unittest.TestCase):
         build_pb2.Build(
             status=common_pb2.INFRA_FAILURE,
             infra_failure_reason=build_pb2.InfraFailureReason(
-                resource_exhaustion=False,
-            )))
+                resource_exhaustion=False,)))
 
   def test_canceled(self):
     self.compare(
