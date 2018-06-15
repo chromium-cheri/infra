@@ -622,6 +622,24 @@
     },
     {
       "key": {
+        "uuid": "df8e706c_a59bad3d",
+        "filename": "crdx/chopsui/prpc-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-15T00:52:13Z",
+      "side": 1,
+      "message": "\u003e To be super clear, what is the attack vector we\u0027re preventing? Is it XSSI?\n\nXSRF. As you noted, we\u0027ll need to send XSRF token in every request (either as part of the request body or via a header, NOT a cookie).\n\n\u003e Vadim, WDYT about {credentials: \u0027same-origin\u0027} by default? is this insecure?\n\nThe backend will still have to check XSRF tokens, since {credentials: \u0027same-origin\u0027} applies only to requests made by us on our own page. Some rogue page still can make cross-site request that will transparently pick up cookies (e.g. via \u003cform\u003e submission).",
+      "parentUuid": "25eada56_19807690",
+      "revId": "27a32b7042a89c06166a3de6cc510bf5dde3194f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d6f5351_5b5783d6",
         "filename": "crdx/chopsui/prpc-client.js",
         "patchSetId": 19
