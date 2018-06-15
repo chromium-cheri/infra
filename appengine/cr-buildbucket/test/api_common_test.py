@@ -18,7 +18,8 @@ class ApiCommonTests(testing.AppengineTestCase):
   def setUp(self):
     super(ApiCommonTests, self).setUp()
     self.patch(
-        'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1))
+        'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1)
+    )
     self.test_build = model.Build(
         id=1,
         bucket='chromium',

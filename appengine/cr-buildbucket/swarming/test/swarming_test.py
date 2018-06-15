@@ -33,7 +33,8 @@ import errors
 import model
 
 LINUX_CHROMIUM_REL_NG_CACHE_NAME = (
-    'builder_980988014eb33bf5578a0f44e123402888e39083523bfd9214fea0c8a080db17')
+    'builder_980988014eb33bf5578a0f44e123402888e39083523bfd9214fea0c8a080db17'
+)
 
 
 class BaseTest(testing.AppengineTestCase):
@@ -44,21 +45,27 @@ class BaseTest(testing.AppengineTestCase):
     self.patch(
         'notifications.enqueue_tasks_async',
         autospec=True,
-        return_value=future(None))
+        return_value=future(None)
+    )
     self.patch(
-        'bq.enqueue_pull_task_async', autospec=True, return_value=future(None))
+        'bq.enqueue_pull_task_async', autospec=True, return_value=future(None)
+    )
 
     self.now = datetime.datetime(2015, 11, 30)
     self.patch(
-        'components.utils.utcnow', autospec=True, side_effect=lambda: self.now)
+        'components.utils.utcnow', autospec=True, side_effect=lambda: self.now
+    )
 
     self.settings = service_config_pb2.SettingsCfg(
         swarming=service_config_pb2.SwarmingSettings(
-            milo_hostname='milo.example.com',),)
+            milo_hostname='milo.example.com',
+        ),
+    )
     self.patch(
         'config.get_settings_async',
         autospec=True,
-        return_value=future(self.settings))
+        return_value=future(self.settings)
+    )
 
 
 class SwarmingTest(BaseTest):
@@ -79,7 +86,8 @@ class SwarmingTest(BaseTest):
     self.patch(
         'components.net.json_request_async',
         autospec=True,
-        side_effect=json_request_async)
+        side_effect=json_request_async
+    )
 
     bucket_cfg_text = '''
       name: "luci.chromium.try"
@@ -153,7 +161,8 @@ class SwarmingTest(BaseTest):
     self.patch(
         'config.get_bucket_async',
         autospec=True,
-        return_value=future(('chromium', self.bucket_cfg)))
+        return_value=future(('chromium', self.bucket_cfg))
+    )
 
     self.task_template = {
         'name':
@@ -163,8 +172,10 @@ class SwarmingTest(BaseTest):
         'expiration_secs':
             '3600',
         'tags': [
-            ('log_location:logdog://luci-logdog-dev.appspot.com/${project}/'
-             'buildbucket/${hostname}/${build_id}/+/annotations'),
+            (
+                'log_location:logdog://luci-logdog-dev.appspot.com/${project}/'
+                'buildbucket/${hostname}/${build_id}/+/annotations'
+            ),
             'luci_project:${project}',
         ],
         'properties': {
@@ -217,17 +228,20 @@ class SwarmingTest(BaseTest):
         template = self.task_template
       else:
         template = self.task_template_canary
-      return future(('template_rev', json.dumps(template)
-                     if template is not None else None))
+      return future((
+          'template_rev', json.dumps(template) if template is not None else None
+      ))
 
     self.patch(
         'components.config.get_self_config_async',
-        side_effect=get_self_config_async)
+        side_effect=get_self_config_async
+    )
 
     self.patch('components.auth.delegate_async', return_value=future('blah'))
     self.patch(
         'google.appengine.api.app_identity.get_default_version_hostname',
-        return_value='cr-buildbucket.appspot.com')
+        return_value='cr-buildbucket.appspot.com'
+    )
 
   def test_validate_build_parameters(self):
     bad = [
@@ -313,7 +327,8 @@ class SwarmingTest(BaseTest):
                     'email': 'a@example.com'
                 }
             }],
-        })
+        }
+    )
 
   def test_shared_cache(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -328,24 +343,26 @@ class SwarmingTest(BaseTest):
 
     task_def = swarming.prepare_task_def_async(build).get_result()
 
-    self.assertEqual(task_def['properties']['caches'], [
-        {
-            'path': 'cache/a',
-            'name': 'a'
-        },
-        {
-            'path': 'cache/builder',
-            'name': 'shared_builder_cache'
-        },
-        {
-            'path': 'cache/git_cache',
-            'name': 'git_chromium'
-        },
-        {
-            'path': 'cache/out',
-            'name': 'build_chromium'
-        },
-    ])
+    self.assertEqual(
+        task_def['properties']['caches'], [
+            {
+                'path': 'cache/a',
+                'name': 'a'
+            },
+            {
+                'path': 'cache/builder',
+                'name': 'shared_builder_cache'
+            },
+            {
+                'path': 'cache/git_cache',
+                'name': 'git_chromium'
+            },
+            {
+                'path': 'cache/out',
+                'name': 'build_chromium'
+            },
+        ]
+    )
 
   def test_recipe_cipd_package(self):
     build = mkBuild(
@@ -361,7 +378,8 @@ class SwarmingTest(BaseTest):
         {
             'package_name': (
                 'infra/recipe_bundles/chromium.googlesource.com/chromium/tools'
-                '/build'),
+                '/build'
+            ),
             'path':
                 'kitchen-checkout',
             'version':
@@ -420,46 +438,50 @@ class SwarmingTest(BaseTest):
     )
 
     task_def = swarming.prepare_task_def_async(build).get_result()
-    self.assertEqual(task_def['properties']['dimensions'], [
-        {
-            'key': 'builder',
-            'value': 'linux_chromium_rel_ng'
-        },
-        {
-            'key': 'cores',
-            'value': '8'
-        },
-        {
-            'key': 'os',
-            'value': 'Ubuntu'
-        },
-        {
-            'key': 'pool',
-            'value': 'Chrome'
-        },
-    ])
+    self.assertEqual(
+        task_def['properties']['dimensions'], [
+            {
+                'key': 'builder',
+                'value': 'linux_chromium_rel_ng'
+            },
+            {
+                'key': 'cores',
+                'value': '8'
+            },
+            {
+                'key': 'os',
+                'value': 'Ubuntu'
+            },
+            {
+                'key': 'pool',
+                'value': 'Chrome'
+            },
+        ]
+    )
 
     # But don't override if "builder" dimension is already set.
     builder_cfg.dimensions.append('builder:custom')
     task_def = swarming.prepare_task_def_async(build).get_result()
-    self.assertEqual(task_def['properties']['dimensions'], [
-        {
-            'key': 'builder',
-            'value': 'custom'
-        },
-        {
-            'key': 'cores',
-            'value': '8'
-        },
-        {
-            'key': 'os',
-            'value': 'Ubuntu'
-        },
-        {
-            'key': 'pool',
-            'value': 'Chrome'
-        },
-    ])
+    self.assertEqual(
+        task_def['properties']['dimensions'], [
+            {
+                'key': 'builder',
+                'value': 'custom'
+            },
+            {
+                'key': 'cores',
+                'value': '8'
+            },
+            {
+                'key': 'os',
+                'value': 'Ubuntu'
+            },
+            {
+                'key': 'pool',
+                'value': 'Chrome'
+            },
+        ]
+    )
 
   def test_is_migrating_builder_prod_async_no_master_name(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -467,7 +489,8 @@ class SwarmingTest(BaseTest):
     build = mkBuild()
     self.assertIsNone(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
     self.assertFalse(net.json_request_async.called)
 
   def test_is_migrating_builder_prod_async_no_host(self):
@@ -475,10 +498,12 @@ class SwarmingTest(BaseTest):
     build = mkBuild(
         parameters={'properties': {
             'mastername': 'tryserver.chromium.linux',
-        }})
+        }}
+    )
     self.assertIsNone(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
     self.assertFalse(net.json_request_async.called)
 
   def test_is_migrating_builder_prod_async_prod(self):
@@ -487,23 +512,27 @@ class SwarmingTest(BaseTest):
     build = mkBuild(
         parameters={'properties': {
             'mastername': 'tryserver.chromium.linux',
-        }})
+        }}
+    )
     self.json_response = {'luci_is_prod': True, 'bucket': 'luci.chromium.try'}
     self.assertTrue(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
     self.assertTrue(net.json_request_async.called)
 
   def test_is_migrating_builder_prod_async_mastername_in_builder(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
     builder_cfg.luci_migration_host = 'migration.example.com'
     builder_cfg.recipe.properties_j.append(
-        'mastername:"tryserver.chromium.linux"')
+        'mastername:"tryserver.chromium.linux"'
+    )
     build = mkBuild()
     self.json_response = {'luci_is_prod': True, 'bucket': 'luci.chromium.try'}
     self.assertTrue(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
     self.assertTrue(net.json_request_async.called)
 
   def test_is_migrating_builder_prod_async_404(self):
@@ -512,12 +541,14 @@ class SwarmingTest(BaseTest):
     build = mkBuild(
         parameters={'properties': {
             'mastername': 'tryserver.chromium.linux',
-        }})
+        }}
+    )
 
     self.net_err_response = net.NotFoundError('nope', 404, 'can\'t find it')
     self.assertIsNone(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
 
   def test_is_migrating_builder_prod_async_500(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -525,12 +556,14 @@ class SwarmingTest(BaseTest):
     build = mkBuild(
         parameters={'properties': {
             'mastername': 'tryserver.chromium.linux',
-        }})
+        }}
+    )
 
     self.net_err_response = net.Error('BOOM', 500, 'IT\'S BAD')
     self.assertIsNone(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
 
   def test_is_migrating_builder_prod_async_no_is_prod_in_response(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -538,23 +571,27 @@ class SwarmingTest(BaseTest):
     build = mkBuild(
         parameters={'properties': {
             'mastername': 'tryserver.chromium.linux',
-        }})
+        }}
+    )
 
     self.net_err_response = None
     self.json_response = {'foo': True}
     self.assertIsNone(
         swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result())
+                                                  build).get_result()
+    )
 
   def test_create_task_async(self):
     self.patch(
         'components.auth.get_current_identity',
         autospec=True,
-        return_value=auth.Identity('user', 'john@example.com'))
+        return_value=auth.Identity('user', 'john@example.com')
+    )
     self.patch(
         'swarming.swarming._is_migrating_builder_prod_async',
         autospec=True,
-        return_value=future(True))
+        return_value=future(True)
+    )
 
     build = mkBuild(
         parameters={
@@ -601,8 +638,10 @@ class SwarmingTest(BaseTest):
                 'builder:linux_chromium_rel_ng',
                 'buildertag:yes',
                 'commontag:yes',
-                ('log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
-                 'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'),
+                (
+                    'log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
+                    'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'
+                ),
                 'priority:108',
                 'recipe_name:recipe',
                 'recipe_repository:https://example.com/repo',
@@ -617,7 +656,8 @@ class SwarmingTest(BaseTest):
     # Test swarming request.
     self.assertEqual(
         net.json_request_async.call_args[0][0],
-        'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new')
+        'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
+    )
     actual_task_def = net.json_request_async.call_args[1]['payload']
     expected_task_def = {
         'name':
@@ -636,8 +676,10 @@ class SwarmingTest(BaseTest):
             'builder:linux_chromium_rel_ng',
             'buildertag:yes',
             'commontag:yes',
-            ('log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
-             'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'),
+            (
+                'log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
+                'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'
+            ),
             'luci_project:chromium',
             'recipe_name:recipe',
             'recipe_repository:https://example.com/repo',
@@ -658,44 +700,42 @@ class SwarmingTest(BaseTest):
                 '-recipe',
                 'recipe',
                 '-properties',
-                json.dumps(
-                    {
-                        'a':
-                            'b',
-                        'blamelist': ['bob@example.com'],
-                        'buildbucket': {
-                            'hostname': 'cr-buildbucket.appspot.com',
-                            'build': {
-                                'project':
-                                    'chromium',
-                                'bucket':
-                                    'luci.chromium.try',
-                                'created_by':
-                                    'user:john@example.com',
-                                'created_ts':
-                                    utils.datetime_to_timestamp(
-                                        build.create_time),
-                                'id':
-                                    '1',
-                                'tags': [],
-                            },
-                        },
-                        'buildername':
-                            'linux_chromium_rel_ng',
-                        'buildnumber':
-                            1,
-                        'predefined-property':
-                            'x',
-                        'predefined-property-bool':
-                            True,
-                        'repository':
-                            'https://chromium.googlesource.com/chromium/src',
-                        '$recipe_engine/runtime': {
-                            'is_experimental': False,
-                            'is_luci': True,
+                json.dumps({
+                    'a':
+                        'b',
+                    'blamelist': ['bob@example.com'],
+                    'buildbucket': {
+                        'hostname': 'cr-buildbucket.appspot.com',
+                        'build': {
+                            'project':
+                                'chromium',
+                            'bucket':
+                                'luci.chromium.try',
+                            'created_by':
+                                'user:john@example.com',
+                            'created_ts':
+                                utils.datetime_to_timestamp(build.create_time),
+                            'id':
+                                '1',
+                            'tags': [],
                         },
                     },
-                    sort_keys=True),
+                    'buildername':
+                        'linux_chromium_rel_ng',
+                    'buildnumber':
+                        1,
+                    'predefined-property':
+                        'x',
+                    'predefined-property-bool':
+                        True,
+                    'repository':
+                        'https://chromium.googlesource.com/chromium/src',
+                    '$recipe_engine/runtime': {
+                        'is_experimental': False,
+                        'is_luci': True,
+                    },
+                },
+                           sort_keys=True),
                 '-logdog-project',
                 'chromium',
             ],
@@ -749,13 +789,12 @@ class SwarmingTest(BaseTest):
         'pubsub_topic':
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
-            json.dumps(
-                {
-                    'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
-                    'swarming_hostname': 'chromium-swarm.appspot.com',
-                    'build_id': 1L,
-                },
-                sort_keys=True),
+            json.dumps({
+                'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
+                'swarming_hostname': 'chromium-swarm.appspot.com',
+                'build_id': 1L,
+            },
+                       sort_keys=True),
         'service_account':
             'robot@example.com',
         'numerical_value_for_coverage_in_format_obj':
@@ -771,41 +810,52 @@ class SwarmingTest(BaseTest):
             'swarming_dimension:os:Ubuntu',
             'swarming_dimension:pool:Chrome',
             'swarming_hostname:chromium-swarm.appspot.com',
-            ('swarming_tag:build_address:luci.chromium.try/'
-             'linux_chromium_rel_ng/1'),
+            (
+                'swarming_tag:build_address:luci.chromium.try/'
+                'linux_chromium_rel_ng/1'
+            ),
             'swarming_tag:builder:linux_chromium_rel_ng',
             'swarming_tag:buildertag:yes',
             'swarming_tag:commontag:yes',
-            ('swarming_tag:log_location:logdog://luci-logdog-dev.appspot.com/'
-             'chromium/buildbucket/cr-buildbucket.appspot.com/1/+/annotations'),
+            (
+                'swarming_tag:log_location:logdog://luci-logdog-dev.appspot.com/'
+                'chromium/buildbucket/cr-buildbucket.appspot.com/1/+/annotations'
+            ),
             'swarming_tag:priority:108',
             'swarming_tag:recipe_name:recipe',
             'swarming_tag:recipe_repository:https://example.com/repo',
             'swarming_task_id:deadbeef',
-        })
+        }
+    )
     self.assertEqual(
-        build.url,
-        ('https://milo.example.com'
-         '/p/chromium/builders/luci.chromium.try/linux_chromium_rel_ng/1'))
+        build.url, (
+            'https://milo.example.com'
+            '/p/chromium/builders/luci.chromium.try/linux_chromium_rel_ng/1'
+        )
+    )
 
     self.assertEqual(build.service_account, 'robot@example.com')
 
     self.assertEqual(build.logdog_hostname, 'luci-logdog-dev.appspot.com')
     self.assertEqual(build.logdog_project, 'chromium')
-    self.assertEqual(build.logdog_prefix,
-                     'buildbucket/cr-buildbucket.appspot.com/1')
     self.assertEqual(
-        build.parameters_actual['properties']['predefined-property'], 'x')
+        build.logdog_prefix, 'buildbucket/cr-buildbucket.appspot.com/1'
+    )
+    self.assertEqual(
+        build.parameters_actual['properties']['predefined-property'], 'x'
+    )
 
     # Test delegation token params.
-    self.assertEqual(auth.delegate_async.mock_calls, [
-        mock.call(
-            services=[u'https://chromium-swarm.appspot.com'],
-            audience=[auth.Identity('user', 'test@localhost')],
-            impersonate=auth.Identity('user', 'john@example.com'),
-            tags=['buildbucket:bucket:luci.chromium.try'],
-        )
-    ])
+    self.assertEqual(
+        auth.delegate_async.mock_calls, [
+            mock.call(
+                services=[u'https://chromium-swarm.appspot.com'],
+                audience=[auth.Identity('user', 'test@localhost')],
+                impersonate=auth.Identity('user', 'john@example.com'),
+                tags=['buildbucket:bucket:luci.chromium.try'],
+            )
+        ]
+    )
 
   def test_create_task_async_experimental(self):
     build = mkBuild(
@@ -929,7 +979,8 @@ class SwarmingTest(BaseTest):
     # Test swarming request.
     self.assertEqual(
         net.json_request_async.call_args[0][0],
-        'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new')
+        'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
+    )
     actual_task_def = net.json_request_async.call_args[1]['payload']
     expected_task_def = {
         'name':
@@ -947,8 +998,10 @@ class SwarmingTest(BaseTest):
             'builder:linux_chromium_rel_ng',
             'buildertag:yes',
             'commontag:yes',
-            ('log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
-             'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'),
+            (
+                'log_location:logdog://luci-logdog-dev.appspot.com/chromium/'
+                'buildbucket/cr-buildbucket.appspot.com/1/+/annotations'
+            ),
             'luci_project:chromium',
             'recipe_name:recipe',
             'recipe_repository:https://example.com/repo',
@@ -969,34 +1022,32 @@ class SwarmingTest(BaseTest):
                 '-recipe',
                 'recipe',
                 '-properties',
-                json.dumps(
-                    {
-                        'buildbucket': {
-                            'hostname': 'cr-buildbucket.appspot.com',
-                            'build': {
-                                'project':
-                                    'chromium',
-                                'bucket':
-                                    'luci.chromium.try',
-                                'created_by':
-                                    'user:john@example.com',
-                                'created_ts':
-                                    utils.datetime_to_timestamp(
-                                        build.create_time),
-                                'id':
-                                    '1',
-                                'tags': [],
-                            },
+                json.dumps({
+                    'buildbucket': {
+                        'hostname': 'cr-buildbucket.appspot.com',
+                        'build': {
+                            'project':
+                                'chromium',
+                            'bucket':
+                                'luci.chromium.try',
+                            'created_by':
+                                'user:john@example.com',
+                            'created_ts':
+                                utils.datetime_to_timestamp(build.create_time),
+                            'id':
+                                '1',
+                            'tags': [],
                         },
-                        '$recipe_engine/runtime': {
-                            'is_experimental': False,
-                            'is_luci': True,
-                        },
-                        'buildername': 'linux_chromium_rel_ng',
-                        'predefined-property': 'x',
-                        'predefined-property-bool': True,
                     },
-                    sort_keys=True),
+                    '$recipe_engine/runtime': {
+                        'is_experimental': False,
+                        'is_luci': True,
+                    },
+                    'buildername': 'linux_chromium_rel_ng',
+                    'predefined-property': 'x',
+                    'predefined-property-bool': True,
+                },
+                           sort_keys=True),
                 '-logdog-project',
                 'chromium',
             ],
@@ -1050,13 +1101,12 @@ class SwarmingTest(BaseTest):
         'pubsub_topic':
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
-            json.dumps(
-                {
-                    'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
-                    'swarming_hostname': 'chromium-swarm.appspot.com',
-                    'build_id': 1L,
-                },
-                sort_keys=True),
+            json.dumps({
+                'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
+                'swarming_hostname': 'chromium-swarm.appspot.com',
+                'build_id': 1L,
+            },
+                       sort_keys=True),
         'service_account':
             'robot@example.com',
         'numerical_value_for_coverage_in_format_obj':
@@ -1078,7 +1128,8 @@ class SwarmingTest(BaseTest):
             'swarming_tag:recipe_name:recipe',
             'swarming_tag:recipe_repository:https://example.com/repo',
             'swarming_task_id:deadbeef',
-        })
+        }
+    )
 
   def test_create_task_async_no_canary_template_explicit(self):
     build = mkBuild(
@@ -1095,7 +1146,8 @@ class SwarmingTest(BaseTest):
 
   @mock.patch('swarming.swarming.should_use_canary_template', autospec=True)
   def test_create_task_async_no_canary_template_implicit(
-      self, should_use_canary_template):
+      self, should_use_canary_template
+  ):
     should_use_canary_template.return_value = True
     self.task_template_canary = None
     self.bucket_cfg.swarming.task_template_canary_percentage.value = 54
@@ -1351,8 +1403,10 @@ class SwarmingTest(BaseTest):
     self.json_response = {'ok': True}
     swarming.cancel_task('chromium-swarm.appspot.com', 'deadbeef')
     net.json_request_async.assert_called_with(
-        ('https://chromium-swarm.appspot.com/'
-         '_ah/api/swarming/v1/task/deadbeef/cancel'),
+        (
+            'https://chromium-swarm.appspot.com/'
+            '_ah/api/swarming/v1/task/deadbeef/cancel'
+        ),
         method='POST',
         scopes=net.EMAIL_SCOPE,
         delegation_token=None,
@@ -1376,8 +1430,10 @@ class SwarmingTest(BaseTest):
                 step=annotations_pb2.Step(
                     name='bot_update',
                     status=annotations_pb2.SUCCESS,
-                ),),
-        ],)
+                ),
+            ),
+        ],
+    )
     ann_url = 'logdog://url'
 
     load_build_run_result_async.return_value = future((None, None))
@@ -1583,8 +1639,9 @@ class SwarmingTest(BaseTest):
           case.get('build_run_result'),
           case.get('build_run_result_error', None),
       ))
-      swarming._sync_build_async(1, case['task_result'], 'luci.chromium.ci',
-                                 'linux-rel').get_result()
+      swarming._sync_build_async(
+          1, case['task_result'], 'luci.chromium.ci', 'linux-rel'
+      ).get_result()
 
       build = build.key.get()
       self.assertEqual(build.status, case['status'])
@@ -1598,10 +1655,14 @@ class SwarmingTest(BaseTest):
       actual_annotations = ann_key.get()
       self.assertEqual(expected_annotations is None, actual_annotations is None)
       if actual_annotations:
-        self.assertEqual(actual_annotations.annotation_url,
-                         expected_annotations.annotation_url)
-        self.assertEqual(actual_annotations.annotation_binary,
-                         expected_annotations.annotation_binary)
+        self.assertEqual(
+            actual_annotations.annotation_url,
+            expected_annotations.annotation_url
+        )
+        self.assertEqual(
+            actual_annotations.annotation_binary,
+            expected_annotations.annotation_binary
+        )
 
   @mock.patch('swarming.isolate.fetch_async')
   def test_load_build_run_result_async(self, fetch_isolate_async):
@@ -1626,7 +1687,8 @@ class SwarmingTest(BaseTest):
                         's': 2048
                     },
                 },
-            })),
+            })
+        ),
         # build-run-result.json
         future(json.dumps(expected)),
     ]
@@ -1645,13 +1707,15 @@ class SwarmingTest(BaseTest):
             'isolate.example.com',
             'default-gzip',
             'badcoffee',
-        ))
+        )
+    )
     fetch_isolate_async.assert_any_call(
         isolate.Location(
             'isolate.example.com',
             'default-gzip',
             'deadbeef',
-        ))
+        )
+    )
 
   @mock.patch('swarming.isolate.fetch_async')
   def test_load_build_run_result_async_too_large(self, fetch_isolate_async):
@@ -1663,7 +1727,8 @@ class SwarmingTest(BaseTest):
                     's': 1 + (1 << 20),
                 },
             },
-        }))
+        })
+    )
     actual, error = swarming._load_build_run_result_async({
         'id': 'taskid',
         'outputs_ref': {
@@ -1686,7 +1751,8 @@ class SwarmingTest(BaseTest):
                     's': 2048
                 },
             },
-        }))
+        })
+    )
     actual, error = swarming._load_build_run_result_async({
         'id': 'taskid',
         'outputs_ref': {
@@ -1745,17 +1811,21 @@ class SwarmingTest(BaseTest):
     )
 
     self.assertEqual(
-        swarming._generate_build_url('milo.example.com', build, 3),
-        ('https://milo.example.com/p/chromium/builders/'
-         'luci.chromium.try/linux_chromium_rel_ng/3'))
+        swarming._generate_build_url('milo.example.com', build, 3), (
+            'https://milo.example.com/p/chromium/builders/'
+            'luci.chromium.try/linux_chromium_rel_ng/3'
+        )
+    )
 
     self.assertEqual(
         swarming._generate_build_url('milo.example.com', build, None),
-        ('https://milo.example.com/p/chromium/builds/b1'))
+        ('https://milo.example.com/p/chromium/builds/b1')
+    )
 
     self.assertEqual(
         swarming._generate_build_url(None, build, 54),
-        ('https://swarming.example.com/task?id=deadbeef'))
+        ('https://swarming.example.com/task?id=deadbeef')
+    )
 
   def test_extract_properties(self):
     annotations = {
@@ -1832,8 +1902,11 @@ class SubNotifyTest(BaseTest):
                             'build_id': 1L,
                         })
                 })
-        }), ('chromium-swarm.appspot.com', datetime.datetime(2015, 11, 30),
-             'deadbeef', 1))
+        }), (
+            'chromium-swarm.appspot.com', datetime.datetime(2015, 11, 30),
+            'deadbeef', 1
+        )
+    )
 
   def test_unpack_msg_with_err(self):
     with self.assert_bad_message():
@@ -1921,7 +1994,8 @@ class SubNotifyTest(BaseTest):
                             })
                     })
             }
-        })
+        }
+    )
     load_task_result_async.return_value = future({
         'task_id': 'deadbeef',
         'state': 'COMPLETED',
@@ -1962,7 +2036,8 @@ class SubNotifyTest(BaseTest):
                             })
                     })
             }
-        })
+        }
+    )
 
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
@@ -1996,7 +2071,8 @@ class SubNotifyTest(BaseTest):
                             })
                     })
             }
-        })
+        }
+    )
 
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
@@ -2020,7 +2096,8 @@ class SubNotifyTest(BaseTest):
                             })
                     })
             }
-        })
+        }
+    )
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
 
@@ -2043,7 +2120,8 @@ class SubNotifyTest(BaseTest):
                             })
                     })
             }
-        })
+        }
+    )
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
 
@@ -2058,7 +2136,8 @@ class SubNotifyTest(BaseTest):
         json={'message': {
             'messageId': '1',
             'data': b64json(msg_data)
-        }})
+        }}
+    )
 
     with self.assert_bad_message(expect_redelivery=True):
       self.handler.post()
@@ -2083,7 +2162,8 @@ class SubNotifyTest(BaseTest):
         json={'message': {
             'messageId': '1',
             'data': b64json({}),
-        }})
+        }}
+    )
 
     self.handler.post()
     self.handler.post()
@@ -2205,7 +2285,8 @@ class TestApplyIfTags(BaseTest):
                 'a': 'b',
                 'b': 'c',
             },
-        })
+        }
+    )
 
   def test_drop_clause(self):
     obj = {
@@ -2232,7 +2313,8 @@ class TestApplyIfTags(BaseTest):
             'some key': ['value', {
                 'other_key': 100,
             }],
-        })
+        }
+    )
 
   def test_parse_ts_without_usecs(self):
     actual = swarming._parse_ts('2018-02-23T04:22:45')
