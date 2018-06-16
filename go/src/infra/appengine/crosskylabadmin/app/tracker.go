@@ -25,25 +25,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
 	"golang.org/x/net/context"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // trackerServerImpl implements the fleet.TrakerServer interface.
 type trackerServerImpl struct {
-	// swarmingClientHook provides a way to override the swarming client bindings.
-	// Tests should override swarmingClientHook to return a fake SwarmingClient.
-	// If nil, a real SwarmingClient will be used.
-	swarmingClientHook func(c context.Context, host string) (SwarmingClient, error)
-}
-
-// swarmingClient creats a SwarmingClient. All trackerServerImpl methods should
-// use swarmingClient to obtain a SwarmingClient.
-func (tsi *trackerServerImpl) swarmingClient(c context.Context, host string) (SwarmingClient, error) {
-	if tsi.swarmingClientHook != nil {
-		return tsi.swarmingClientHook(c, host)
-	}
-	return NewSwarmingClient(c, host)
+	*swarmingClientFactory
 }
 
 const (
@@ -261,11 +247,4 @@ func dropDuplicateSelectors(sels []*fleet.BotSelector) []*fleet.BotSelector {
 		usels = append(usels, s)
 	}
 	return usels
-}
-
-func grpcfy(err error) error {
-	if err != nil {
-		return status.Errorf(codes.Internal, err.Error())
-	}
-	return nil
 }
