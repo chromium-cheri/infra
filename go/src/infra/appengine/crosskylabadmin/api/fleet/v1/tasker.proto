@@ -47,6 +47,14 @@ service Tasker {
     // partially succeeded rpc call.
     rpc EnsureBackgroundTasks(EnsureBackgroundTasksRequest) returns
             (TaskerTasksResponse);
+
+    // ListScheduledTasks lists currently outstanding tasks created by the
+    // Tasker, i.e., tasks that have been scheduled against Swarming but have
+    // not yet executed.
+    // Note that Swarming may execute some of the returned tasks concurrently
+    // with this RPC.
+    rpc ListScheduledTasks(ListScheduledTasksRequest) returns
+            (TaskerTasksResponse);
 }
 
 // TaskerTasksResponse is returned by various Tasker rpcs to report the tasks
@@ -150,4 +158,18 @@ message EnsureBackgroundTasksRequest {
     // override the default priority in special cases (e.g., you need to
     // override some incorrectly created high-priority normal jobs).
     int32 priority = 4;
+}
+
+// ListScheduledTasksRequest specifies the Tasker created tasks to list.
+message ListScheduledTasksRequest {
+    // selectors whitelists the bots to query tasks for.
+    // Bots selected via repeated selectors are unioned together.
+    //
+    // If no selectors are provided, all bots are selected.
+    repeated BotSelector selectors = 1;
+
+    // types specifies the tasks to query.
+    //
+    // If no types are provided, all types are queried.
+    repeated TaskType types = 2;
 }

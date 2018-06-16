@@ -18,12 +18,8 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 
-// BotSelector is used in various fleet RPCs to filter the Swarming bots that
-// the RPC applies to.
-//
-// For example, it is used to select the bots to summarize by the Tracker RPCs,
-// and to select the bots against which admin tasks are managed by the Tasker
-// RPCs.
+// BotSelector is used to whitelist Swarming bots to select for various Tracker
+// rpcs.
 type BotSelector struct {
 	// dut_ids selects bots by the dut_id dimension.
 	DutId                string   `protobuf:"bytes,1,opt,name=dut_id,json=dutId" json:"dut_id,omitempty"`
@@ -36,7 +32,7 @@ func (m *BotSelector) Reset()         { *m = BotSelector{} }
 func (m *BotSelector) String() string { return proto.CompactTextString(m) }
 func (*BotSelector) ProtoMessage()    {}
 func (*BotSelector) Descriptor() ([]byte, []int) {
-	return fileDescriptor_common_7b4bc98591c62dac, []int{0}
+	return fileDescriptor_common_0ad372e457f42604, []int{0}
 }
 func (m *BotSelector) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_BotSelector.Unmarshal(m, b)
@@ -68,10 +64,10 @@ func init() {
 }
 
 func init() {
-	proto.RegisterFile("infra/appengine/crosskylabadmin/api/fleet/v1/common.proto", fileDescriptor_common_7b4bc98591c62dac)
+	proto.RegisterFile("infra/appengine/crosskylabadmin/api/fleet/v1/common.proto", fileDescriptor_common_0ad372e457f42604)
 }
 
-var fileDescriptor_common_7b4bc98591c62dac = []byte{
+var fileDescriptor_common_0ad372e457f42604 = []byte{
 	// 139 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0xb2, 0xcc, 0xcc, 0x4b, 0x2b,
 	0x4a, 0xd4, 0x4f, 0x2c, 0x28, 0x48, 0xcd, 0x4b, 0xcf, 0xcc, 0x4b, 0xd5, 0x4f, 0x2e, 0xca, 0x2f,

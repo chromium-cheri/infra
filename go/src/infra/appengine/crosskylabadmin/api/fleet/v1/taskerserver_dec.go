@@ -66,3 +66,18 @@ func (s *DecoratedTasker) EnsureBackgroundTasks(c context.Context, req *EnsureBa
 	}
 	return
 }
+
+func (s *DecoratedTasker) ListScheduledTasks(c context.Context, req *ListScheduledTasksRequest) (rsp *TaskerTasksResponse, err error) {
+	var newCtx context.Context
+	if s.Prelude != nil {
+		newCtx, err = s.Prelude(c, "ListScheduledTasks", req)
+	}
+	if err == nil {
+		c = newCtx
+		rsp, err = s.Service.ListScheduledTasks(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "ListScheduledTasks", rsp, err)
+	}
+	return
+}

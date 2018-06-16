@@ -17,6 +17,7 @@ package app
 import (
 	"fmt"
 
+	"go.chromium.org/luci/common/errors"
 	"golang.org/x/net/context"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -43,7 +44,21 @@ func (*taskerServerImpl) TriggerRepairOnRepairFailed(context.Context, *fleet.Tri
 	return nil, fmt.Errorf("Not Implemented")
 }
 
-func (*taskerServerImpl) EnsureBackgroundTasks(context.Context, *fleet.EnsureBackgroundTasksRequest) (resp *fleet.TaskerTasksResponse, err error) {
+func (*taskerServerImpl) EnsureBackgroundTasks(c context.Context, req *fleet.EnsureBackgroundTasksRequest) (resp *fleet.TaskerTasksResponse, err error) {
+	defer func() {
+		err = grpcfy(err)
+	}()
+
+	bses, err := getBotSummariesFromDatastore(c, req.Selectors)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain requested bots from datastore").Err()
+	}
+	for _, bse := range bses {
+		ensureBackgroundTasksForBot(c, req, bse.DutID)
+	}
+}
+
+func (*taskerServerImpl) ListScheduledTasks(context.Context, *fleet.ListScheduledTasksRequest) (resp *fleet.TaskerTasksResponse, err error) {
 	defer func() {
 		err = grpcfy(err)
 	}()

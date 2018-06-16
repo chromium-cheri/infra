@@ -53,5 +53,10 @@ func TestTasker(t *testing.T) {
 			_, err := server.EnsureBackgroundTasks(c, nil)
 			So(err, ShouldNotBeNil)
 		})
+
+		Convey("ListScheduledTasks returns internal error", func() {
+			_, err := server.ListScheduledTasks(c, nil)
+			So(err, ShouldNotBeNil)
+		})
 	})
 }
