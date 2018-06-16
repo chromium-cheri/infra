@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b50f533a_df97f945",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-16T00:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "904b6a83_ac7891cd",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930673e8_5e919251",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-15T18:01:12Z",
       "side": 1,
       "message": "is this the id of a swarming bot, or of a dut? are those concepts interchangable? they seem to be potentially different (e.g. if a DUT moves between different drones, or a DUT with a given hostname is retired and then a new DUT of a different model takes its place)",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cb7ae5_4a5fc696",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-16T00:10:19Z",
+      "side": 1,
+      "message": "dut_id and bot_id are different and named as such.\nAll of the API selects bots via dut_id here because the admin tasks etc apply to DUTs.",
+      "parentUuid": "930673e8_5e919251",
       "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6e0064fd_6b551920",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-16T00:10:19Z",
+      "side": 1,
+      "message": "Done\nI don\u0027t feel strongly about this, but we are unlikely to define a DUT sitting \"idle\" within seconds.",
+      "parentUuid": "ee232246_75c326db",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ab4dc4_ce430f9e",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4275b9_3f96adfb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-16T00:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ab4dc4_ce430f9e",
+      "revId": "7d9ea0e395fa80fec43594aa1a5dcc9b0efdeea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
