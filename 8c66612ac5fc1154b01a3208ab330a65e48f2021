@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3299e977_9f1ae538",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-16T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aedd2ec_12ac6521",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55956364_1d298ccb",
         "filename": "crdx/chopsui/test/prpc-client_test.html",
         "patchSetId": 24
@@ -304,6 +328,30 @@
       "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30eb49de_ab3bc18d",
+        "filename": "crdx/chopsui/test/prpc-client_test.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-16T00:11:46Z",
+      "side": 1,
+      "message": "it is not important, feel free to ignore.\n\nreturning a non-promise does not match signature of a real fetch. This test would start failing if someone changed prpc-client.js to use .then because the return value would have \"then\" property (because it is not a promise). It *happens* to pass because await can accept a non-promise (`await 1` returns 1)",
+      "parentUuid": "10d8ec73_2319e043",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "8c66612ac5fc1154b01a3208ab330a65e48f2021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
