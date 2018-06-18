@@ -1,0 +1,36 @@
+<link rel="import" href="../../bower_components/polymer-redux/polymer-redux.html">
+<script src="../../node_modules/redux/dist/redux.js"></script>
+
+<script>
+  // TODO(zhangtiff): Once we have more actions, split this into a separate
+  // file.
+  const UPDATE_ID = 'UPDATE_ID';
+
+  const FAKE_SUMMARIES = [
+    'This is a test launch issue',
+    'Autofill credit card icons',
+    `Launch Chrome with this really long feature name that could be a lot longer
+     except that there will probably be some sort of limit on how long someone can
+     make a feature summary`,
+    'Chrome Feature',
+  ];
+
+  const initial = {
+    id: 0,
+    summary: '',
+  };
+  const reducer = (state, action) => {
+    switch (action.type) {
+      case UPDATE_ID:
+        return Object.assign({}, state, {
+          id: action.id,
+          summary: FAKE_SUMMARIES[action.id % FAKE_SUMMARIES.length],
+        });
+      default:
+        return state;
+    }
+  };
+  const store = Redux.createStore(reducer, initial);
+
+  ReduxMixin = PolymerRedux(store);
+</script>
