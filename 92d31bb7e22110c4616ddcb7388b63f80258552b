@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0341f5ec_ccf5d3f6",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-18T23:53:30Z",
+      "side": 1,
+      "message": "BuildbotBuildID",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "92d31bb7e22110c4616ddcb7388b63f80258552b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

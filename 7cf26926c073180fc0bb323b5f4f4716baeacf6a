@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76d466e_fae550c4",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-18T23:53:30Z",
+      "side": 1,
+      "message": "It seems here and below there\u0027s some duplicated functionality with ParseBuild in scheduling below. What are your thoughts on pulling ParseBuild someplace shared and using that here? (It\u0027s true that part of the parse work in ParseBuild would be unused.)",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40eb65df_aac263c8",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-18T23:53:30Z",
+      "side": 1,
+      "message": "IIUC this is deprecated too; to confirm, is there a particular reason we\u0027re not also replacing this deprecated use here? (e.g. waiting for separate CL, or there\u0027s insufficient need)",
+      "range": {
+        "startLine": 396,
+        "startChar": 15,
+        "endLine": 396,
+        "endChar": 27
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf91c2a2_d0c09386",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-18T23:53:30Z",
+      "side": 1,
+      "message": "BuildbotBuildID",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9bc761_c6aa5d1c",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-18T23:53:30Z",
+      "side": 1,
+      "message": "hit max",
+      "range": {
+        "startLine": 219,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 26
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
