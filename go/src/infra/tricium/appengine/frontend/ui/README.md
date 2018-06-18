@@ -11,10 +11,12 @@ Run `make test` to run the tests from the command line.
 
 ### Building
 
-The frontend elements can be compiled together into a single
-file for faster loading by using `vulcanize`. This can be done
-with `make build`.
+Run `make build` or `polymer build`.
 
 ### Linting
 
-Run `make lint`. Changes should be "lint clean".
+Run `make lint`. This runs both eslint and polymer lint. Changes should be "lint clean".
+
+### Local devserver
+
+Run `make serve` or `polymer serve`.

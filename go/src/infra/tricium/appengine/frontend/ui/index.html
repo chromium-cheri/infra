@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <title>Tricium</title>
-<script src="/bower_components/webcomponentsjs/webcomponents-loader.js"></script>
-<script>
-function loadNonVulcanized() {
-  const link = document.createElement('link');
-  link.rel = 'import';
-  link.href = 'elements/tricium-app.html';
-  document.documentElement.appendChild(link);
-}
-</script>
-<link rel="import" href="/elements/tricium-app.vulcanized.html" onerror="loadNonVulcanized()">
+<script src="/node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+<script type="module" src="/src/tricium-app.js"></script>
 <style>
 body {
   font-family: sans-serif;
@@ -19,7 +11,7 @@ body {
   text-align: right;
 }
 </style>
-<tricium-app></tricium-app>
+<tricium-app user="{{.User}}"></tricium-app>
 <footer>
   <hr>
   <p id="version-footer">
