@@ -16,6 +16,7 @@ import logging
 
 from api.api_proto import common_pb2
 from api.api_proto import issue_objects_pb2
+from framework import exceptions
 from framework import framework_constants
 from tracker import attachment_helpers
 from tracker import field_helpers
@@ -366,6 +367,76 @@ def ConvertCommentList(issue, comments, users_by_id, config, logged_in_user_id):
         issue, c, users_by_id, config, description_nums,
         logged_in_user_id)
     for c in comments]
+  return result
+
+
+def IngestUserRef(user_ref):
+  """Return ID of specified user or raise NoSuchUserException."""
+  # TODO(jrobbins): Handle both specified user_ids and specified email
+  # addresses, with autocreate option.
+  # TODO(jrobbins): Validate that the provided user_ids match existing users
+  # or raise NoSuchUserException.
+  # Note: user_id can be specified as 0 to clear the issue owner.
+  return user_ref.user_id
+
+
+def IngestComponentRefs(comp_refs, config):
+  """Return IDs of specified components or raise NoSuchComponentException."""
+  result = []
+  for comp_ref in comp_refs:
+    cd = tracker_bizobj.FindComponentDef(comp_ref.path, config)
+    if cd:
+      result.append(cd.component_id)
+    else:
+      raise exceptions.NoSuchComponentException()
+  return result
+
+
+def IngestIssueDelta(cnxn, user_service, delta, config):
+  """Ingest a protoc IssueDelta and create a protorpc IssueDelta."""
+  status = None
+  if delta.HasField('status'):
+    status = delta.status.value
+  owner_id = None
+  if delta.HasField('owner_ref'):
+    owner_id = IngestUserRef(delta.owner_ref)
+  summary = None
+  if delta.HasField('summary'):
+    summary = delta.summary.value
+
+  cc_ids_add = [IngestUserRef(ref) for ref in delta.cc_refs_add]
+  cc_ids_remove = [IngestUserRef(ref) for ref in delta.cc_refs_remove]
+
+  comp_ids_add = IngestComponentRefs(delta.comp_refs_add, config)
+  comp_ids_remove = IngestComponentRefs(delta.comp_refs_remove, config)
+
+  labels_add = [lab_ref.label for lab_ref in delta.label_refs_add]
+  labels_remove = [lab_ref.label for lab_ref in delta.label_refs_remove]
+
+  field_vals_add = IngestFieldValues(
+      cnxn, user_service, delta.field_vals_add, config)
+  field_vals_remove = IngestFieldValues(
+      cnxn, user_service, delta.field_vals_remove, config)
+  fields_clear = []
+  for field_ref in delta.fields_clear:
+    fd = tracker_bizobj.FindFieldDef(field_ref.field_name, config)
+    if fd:
+      fields_clear.append(fd.field_id)
+    else:
+      raise exceptions.NoSuchFieldDefException()
+
+  # TODO(jrobbins): handle related issues
+  blocked_on_add = []
+  blocked_on_remove = []
+  blocking_add = []
+  blocking_remove = []
+  merged_into = None
+
+  result = tracker_bizobj.MakeIssueDelta(
+      status, owner_id, cc_ids_add, cc_ids_remove, comp_ids_add,
+      comp_ids_remove, labels_add, labels_remove, field_vals_add,
+      field_vals_remove, fields_clear, blocked_on_add, blocked_on_remove,
+      blocking_add, blocking_remove, merged_into, summary)
   return result
 
 
