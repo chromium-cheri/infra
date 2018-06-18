@@ -15,6 +15,7 @@
 package app
 
 import (
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -50,7 +51,7 @@ func TestTasker(t *testing.T) {
 		})
 
 		Convey("EnsureBackgroundTasks returns internal error", func() {
-			_, err := server.EnsureBackgroundTasks(c, nil)
+			_, err := server.EnsureBackgroundTasks(c, &fleet.EnsureBackgroundTasksRequest{})
 			So(err, ShouldNotBeNil)
 		})
 	})
