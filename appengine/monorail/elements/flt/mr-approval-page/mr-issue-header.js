@@ -1,21 +1,12 @@
 'use strict';
 
-const FAKE_SUMMARIES = [
-  'This is a test launch issue',
-  'Autofill credit card icons',
-  `Launch Chrome with this really long feature name that could be a lot longer
-   except that there will probably be some sort of limit on how long someone can
-   make a feature summary`,
-  'Chrome Feature',
-];
-
 /**
  * `<mr-issue-header>`
  *
  * The header for a given launch issue.
  *
  */
-class MrIssueHeader extends Polymer.Element {
+class MrIssueHeader extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-issue-header';
   }
@@ -28,16 +19,17 @@ class MrIssueHeader extends Polymer.Element {
           return new Date();
         },
       },
-      issueId: Number,
+      issueId: {
+        type: Number,
+        observer: '_issueIdChanged',
+      },
       reporter: {
         type: String,
         value: 'reporter@chromium.org',
       },
       summary: {
         type: String,
-        value: 'Autofill credit card icons',
-        computed: '_mockSummary(issueId)',
-        notify: true,
+        statePath: 'summary',
       },
       you: String,
       _flipperCount: {
@@ -59,6 +51,13 @@ class MrIssueHeader extends Polymer.Element {
     };
   }
 
+  _issueIdChanged(id) {
+    this.dispatch({
+      type: UPDATE_ID,
+      id: id,
+    });
+  }
+
   _computeFlipperIndex(i, count) {
     return i % count + 1;
   }
@@ -69,10 +68,6 @@ class MrIssueHeader extends Polymer.Element {
 
   _computePrevId(id) {
     return id - 1;
-  }
-
-  _mockSummary(id) {
-    return FAKE_SUMMARIES[id % FAKE_SUMMARIES.length];
   }
 }
 
