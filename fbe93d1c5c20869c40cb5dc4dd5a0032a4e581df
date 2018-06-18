@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94e447bd_5e41a311",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-18T20:32:26Z",
+      "side": 1,
+      "message": "FYI: One detail that we didn\u0027t discuss, but that I discovered seemed to be important, is the solution name.  I initially assumed that it didn\u0027t matter.  But apparently it becomes the name of the sub-directory under which the root repo gets stored.  For infra and tools/build it didn\u0027t seem to matter.  But for chromium/src the DEPS file specifies storing the gclient_gn_args file at a path under \"src/\", so in that case it seems the solution name must be \"src\".",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
