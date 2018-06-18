@@ -192,11 +192,10 @@ def GetParametersToScheduleCompileTryJob(master_name,
                                          failure_info,
                                          signals,
                                          heuristic_result,
-                                         urlsafe_try_job_key,
-                                         force_buildbot=False):
+                                         urlsafe_try_job_key):
   parameters = try_job_service.PrepareParametersToScheduleTryJob(
       master_name, builder_name, build_number, failure_info, heuristic_result,
-      urlsafe_try_job_key, force_buildbot)
+      urlsafe_try_job_key)
 
   parameters['good_revision'] = _GetGoodRevisionCompile(
       master_name, builder_name, build_number, failure_info)
@@ -345,8 +344,7 @@ def ScheduleCompileTryJob(parameters, runner_id):
   properties = GetBuildProperties(parameters)
   additional_parameters = {'compile_targets': parameters.compile_targets}
   tryserver_mastername, tryserver_buildername = (
-      waterfall_config.GetWaterfallTrybot(master_name, builder_name,
-                                          parameters.force_buildbot))
+      waterfall_config.GetWaterfallTrybot(master_name, builder_name))
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,

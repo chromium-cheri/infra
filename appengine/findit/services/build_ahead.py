@@ -163,9 +163,7 @@ def TriggerBuildAhead(wf_master, wf_builder, bot):
               wf_builder,
           # TODO(robertocn): Remove this hack. This prop is still required for
           # chromium_tests recipe module to configure the recipe correctly.
-          'mastername':
-              waterfall_config.GetWaterfallTrybot(
-                  wf_master, wf_builder, force_buildbot=True)[0],
+          'mastername': wf_master,
           'suspected_revisions': [],
       },
       tags=[],

@@ -356,9 +356,7 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
   # TODO(crbug.com/787096): Remove these two lines once we have a better way of
   # telling the recipe how to configure the builder.
   if tryserver_buildername == 'findit_variable':
-    # Get the matching buildbot try master.
-    properties['mastername'] = waterfall_config.GetWaterfallTrybot(
-        master_name, builder_name, force_buildbot=True)[0]
+    properties['mastername'] = master_name
 
   try_job = buildbucket_client.TryJob(
       tryserver_mastername, tryserver_buildername, properties, [],
@@ -429,8 +427,7 @@ def PrepareParametersToScheduleTryJob(master_name,
                                       build_number,
                                       failure_info,
                                       heuristic_result,
-                                      urlsafe_try_job_key,
-                                      force_buildbot=False):
+                                      urlsafe_try_job_key):
   parameters = {}
 
   parameters['build_key'] = {
@@ -446,7 +443,7 @@ def PrepareParametersToScheduleTryJob(master_name,
   # Dimensions should be obtained dynamically via the swarmbucket api if the
   # original failure happened on a LUCI builder. Fallback to the static mapping
   # otherwise.
-  if failure_info['is_luci'] and not force_buildbot:
+  if failure_info['is_luci']:
     parameters['dimensions'] = swarmbucket.GetDimensionsForBuilder(
         failure_info['buildbucket_bucket'], match_buildername)
   else:
@@ -460,7 +457,6 @@ def PrepareParametersToScheduleTryJob(master_name,
       'chromium_revision']
   parameters['suspected_revisions'] = GetSuspectsFromHeuristicResult(
       heuristic_result)
-  parameters['force_buildbot'] = force_buildbot
   parameters['urlsafe_try_job_key'] = urlsafe_try_job_key
   return parameters
 
