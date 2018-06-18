@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d898510_28c68ecb",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-18T18:56:59Z",
+      "side": 1,
+      "message": "Why do these need to be google.protobuf.StringValue?",
+      "revId": "cf7006b78eaed7a116ecf70ecad8f873fb60ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ddc25e_32957e46",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-18T18:56:59Z",
+      "side": 1,
+      "message": "I see the FindX functions as a way to find just one \u0027X\u0027.\nIf we use it to find a bunch it\u0027s  O(n^2).\n\nWe could build dict that\u0027s {comp.path.lower(): comp.component_id} and bring it down to O(n).",
+      "revId": "cf7006b78eaed7a116ecf70ecad8f873fb60ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fae6095_653d4282",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-18T18:56:59Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "revId": "cf7006b78eaed7a116ecf70ecad8f873fb60ad5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
