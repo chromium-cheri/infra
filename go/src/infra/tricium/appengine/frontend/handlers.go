@@ -99,6 +99,7 @@ func analyzeHandler(ctx *router.Context) {
 		default:
 			w.WriteHeader(http.StatusInternalServerError)
 		}
+		return
 	}
 	logging.Infof(c, "[frontend] Successfully completed analyze")
 	w.WriteHeader(http.StatusOK)
