@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb26a752_76314d68",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-18T17:37:55Z",
+      "side": 0,
+      "message": "Does this change impact older version of Chrome crashes? Mind filing a bug with label Restricted-View-Google to continue the discussion?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "823846825d2a71a00aa36b7783be441eea201891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
