@@ -35,7 +35,7 @@ class AbsolutePath(config_types.BasePath):
 class SyncSubmodulesApi(recipe_api.RecipeApi):
   def __call__(self, source, dest, source_ref='refs/heads/master',
                dest_ref='refs/heads/master', extra_submodules=None,
-               deps_path_prefix=None, enable_recurse_deps=False,
+               deps_path_prefix=None,
                disable_path_prefix=False):
     """
     Args:
@@ -47,15 +47,15 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
           submodules.
       deps_path_prefix: path prefix used to filter out DEPS. DEPS with the
           prefix are included.
-      enable_recurse_deps: enable collecting submodules for recurse deps repos
       disable_path_prefix: disable filtering out DEPS by path prefix.
     """
 
     if extra_submodules is None:  # pragma: nocover
       extra_submodules = []
 
+    solution_name = Humanish(source)
     if deps_path_prefix is None:
-      deps_path_prefix = '%s/' % Humanish(source)
+      deps_path_prefix = '%s/' % solution_name
 
     # remote_run creates a temporary directory for our pwd, but that means big
     # checkouts get thrown away every build, and take 15 minutes to re-fetch
@@ -74,18 +74,22 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
 
     # Populate the git cache, get the path to the mirror.
     git_cache = self.m.infra_paths.default_git_cache_dir
-    self.m.git(
-        'cache', 'populate', '--cache-dir=%s' % git_cache, '--ignore-locks',
-        source)
-    mirror_dir = self.m.git(
-        'cache', 'exists', '--cache-dir=%s' % git_cache, '--quiet', source,
-        stdout=self.m.raw_io.output(),
-        step_test_data=lambda:
-            self.m.raw_io.test_api.stream_output('/foo')).stdout.strip()
 
-    # Checkout the source repository.
-    self.m.git.checkout(
-        mirror_dir, ref=source_ref, dir_path=checkout_dir, submodules=False)
+    with self.m.context(cwd=checkout_dir):
+      # Retrieve/refresh the source solution.
+      self.m.gclient.use_mirror = True
+      src_cfg = self.m.gclient.make_config(CACHE_DIR=git_cache)
+      soln = src_cfg.solutions.add()
+      soln.name = solution_name
+      soln.url = source
+      self.m.gclient.c = src_cfg
+      self.m.bot_update.ensure_checkout()
+
+      # Create a temp file, run `gclient revinfo` pointing the JSON output
+      # there, so that we can pass the file name to the subprocess.
+      revinfo_file_name = self.m.path.mkstemp('revinfo')
+      self.m.gclient(
+          'get revinfo', ('revinfo', '--output-json=%s' % revinfo_file_name))
 
     # Checkout the gitlink overlay repository.
     overlay_repo_dir = self.m.path['start_dir'].join('overlay')
@@ -97,16 +101,16 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
         'python',
         self.resource('deps2submodules.py'),
         '--path-prefix', deps_path_prefix,
-        self.m.path.join(checkout_dir, 'DEPS'),
+        revinfo_file_name,
     ]
-    if enable_recurse_deps:
-      deps2submodules_cmd.append('--enable-recurse-deps')
     if disable_path_prefix:
       deps2submodules_cmd.append('--disable-path-prefix')
     for extra_submodule in extra_submodules:
       deps2submodules_cmd.extend(['--extra-submodule', extra_submodule])
     with self.m.context(cwd=overlay_repo_dir):
       self.m.step('deps2submodules', deps2submodules_cmd)
+      self.m.file.rmglob(
+          'clean up temp revinfo', self.m.path['tmp_base'], 'revinfo*')
 
       # Check whether deps2submodules changed anything.
       try:
