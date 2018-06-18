@@ -26,6 +26,13 @@ import (
 	"golang.org/x/net/context"
 )
 
+const (
+	maxConcurrentSwarmingCalls = 10
+
+	dutIDDimensionKey = "dut_id"
+	poolDimensionKey  = "pool"
+)
+
 // swarmingClientFactory implements a single method to obtain a SwarmingClient instance.
 type swarmingClientFactory struct {
 	// swarmingClientHook provides a way to override the swarming client bindings.
@@ -72,7 +79,7 @@ func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
 // Use dims to restrict to dimensions beyond pool.
 func (sc *swarmingClientImpl) ListAliveBotsInPool(c context.Context, pool string, dims strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error) {
 	bis := []*swarming.SwarmingRpcsBotInfo{}
-	dims.Set("pool", pool)
+	dims.Set(poolDimensionKey, pool)
 	call := sc.Bots.List().Dimensions(dims.Format()...).IsDead("FALSE")
 	for {
 		ic, _ := context.WithTimeout(c, 60*time.Second)
@@ -87,4 +94,33 @@ func (sc *swarmingClientImpl) ListAliveBotsInPool(c context.Context, pool string
 		call = call.Cursor(response.Cursor)
 	}
 	return bis, nil
+}
+
+func (sc *swarmingClientImpl) CreateTask(c context.Context, pool string, dutID string, cmd []string, expirationSecs int64) error {
+	dims := []*swarming.SwarmingRpcsStringPair{
+		&swarming.SwarmingRpcsStringPair{
+			Key:   poolDimensionKey,
+			Value: pool,
+		},
+		&swarming.SwarmingRpcsStringPair{
+			Key:   dutIDDimensionKey,
+			Value: dutID,
+		},
+	}
+	srtp := &swarming.SwarmingRpcsTaskProperties{
+		Command:    cmd,
+		Dimensions: dims,
+	}
+	srts := &swarming.SwarmingRpcsTaskSlice{
+		Properties:     srtp,
+		ExpirationSecs: expirationSecs,
+		// There are no fallback task slices.
+		// Wait around until the first slice can run.
+		WaitForCapacity: true,
+	}
+	srntr := &swarming.SwarmingRpcsNewTaskRequest{
+		TaskSlices: []*swarming.SwarmingRpcsTaskSlice{srts},
+	}
+	_ = srntr
+	return nil
 }
