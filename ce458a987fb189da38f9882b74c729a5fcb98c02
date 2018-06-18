@@ -543,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "ce1d06bd_8436cb7a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-18T14:03:51Z",
+      "side": 1,
+      "message": "Still don\u0027t get this.\nThis fleet.BotSummary _is_ defined in a .proto file, as part of the API. The proto instance itself is crafted using Swarming\u0027s response. \n\nThe question here is how to store it in the datastore. I would have liked to simply serialize it to proto binary format and store that, but that is not possible since the generated code doesn\u0027t implement Marshal(), so I use json (just like milo does).\n\nAm I missing something?",
+      "parentUuid": "b78032cb_b3ae51a5",
+      "range": {
+        "startLine": 115,
+        "startChar": 75,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bb4f10_aa480481",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
