@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baadc45a_26465b11",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-18T23:55:34Z",
+      "side": 1,
+      "message": "we have to serve node_modules?",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4172e482_cf171574",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-18T23:55:34Z",
+      "side": 1,
+      "message": "If these type constants (or at least their values) are global, should they be more specific e.g. UPDATE_ISSUE_ID? I can imagine us having to do a lot of coordination, like \"should the issue detail page use UPDATE_ISSUE_ID too, or should it get it\u0027s own action ID?\n\nAnd naming conventions - verb_noun? noun_verb? Perhaps we don\u0027t need to settle these now but it\u0027s something we\u0027ll have to sort out soon before we implement too many other actions.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00d293a4_c50b09b8",
+        "filename": "appengine/monorail/elements/mixins/redux-mixin.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-18T23:55:34Z",
+      "side": 1,
+      "message": "blank line btw const declarations?",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
