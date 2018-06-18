@@ -36,10 +36,7 @@ func mainPageHandler(ctx *router.Context) {
 	mainPage := template.Must(template.ParseFiles("index.html"))
 	if err = mainPage.Execute(w, args); err != nil {
 		logging.WithError(err).Errorf(c, "Failed to render main page.")
-		w.WriteHeader(http.StatusInternalServerError)
-		return
 	}
-	w.WriteHeader(http.StatusOK)
 }
 
 func templateArgs(c context.Context, r *http.Request) (map[string]interface{}, error) {
