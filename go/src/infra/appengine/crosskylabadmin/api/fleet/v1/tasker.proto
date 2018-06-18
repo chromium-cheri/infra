@@ -131,7 +131,7 @@ message TriggerRepairOnRepairFailedRequest {
     // a constant priority controlled by Tasker config. priority may be used to
     // override the default priority in special cases (e.g., you need to
     // override some incorrectly created high-priority normal jobs).
-    int64 priority = 3;
+    int32 priority = 3;
 }
 
 // EnsureBackgroundTasksRequest is used to specify background tasks to manage
@@ -161,5 +161,5 @@ message EnsureBackgroundTasksRequest {
     // a constant priority controlled by Tasker config. priority may be used to
     // override the default priority in special cases (e.g., you need to
     // override some incorrectly created high-priority normal jobs).
-    int64 priority = 4;
+    int32 priority = 4;
 }
