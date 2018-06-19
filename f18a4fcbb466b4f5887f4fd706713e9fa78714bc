@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad160fa0_fd518e75",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "seems to be still json below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983f0965_bb9a101e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "since this implements grpc service, this is required :) also, there is nothing prpc specific here, and error is definitely gRPC one.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0035e4c_b1d449b5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "food for thought: do you care about returning sorted list?",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abacb6cb_2d46d893",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "bss :\u003d make([]*fleet.BotSummary, 0len(bses))\nfor i, bse :\u003d range bses {\nif bss[i], err :\u003d ...; err !\u003d nil {\n   ...\n}\n\nwill be shorter :)",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 4
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b204f0_09f4c79e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "minor: move after first if block, since otherwise you are allocating empty slice, which isn\u0027t necessary for GetAll()",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763e6fba_1e4fb287",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "why not run getting many at once?\n\nfor _, s :\u003d sels{\n  ...\n  bses \u003d append(bses, \u0026botSummaryEntity{ ...})\n}\nif err :\u003d datastore.Get(c, bses); err !\u003d nil {...}\nreturn bses, nil",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 47
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeba4a8b_6acaf42e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "if you allow this func to modify sels in place, you could avoid one allocation:\n\nr :\u003d sels[:0]\nknown :\u003d stringset.New()\nfor _, s :\u003d range sels{\n  if known.Add(s.DutId){\n    r \u003d append(r, s)\n  }\n}\nreturn r",
+      "range": {
+        "startLine": 254,
+        "startChar": 28,
+        "endLine": 254,
+        "endChar": 32
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

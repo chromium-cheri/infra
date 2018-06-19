@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b218620_ac837f20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T01:59:09Z",
+      "side": 1,
+      "message": "i realize we\u0027ve not decided which it should be, but currently it\u0027s json.",
+      "range": {
+        "startLine": 36,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "b1146934363571b6943ecaef6fae9d0f84856af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
