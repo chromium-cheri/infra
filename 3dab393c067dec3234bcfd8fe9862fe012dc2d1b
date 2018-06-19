@@ -93,6 +93,30 @@
       "revId": "3dab393c067dec3234bcfd8fe9862fe012dc2d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f1d3a44_367d642d",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T18:57:29Z",
+      "side": 1,
+      "message": "I think this is an expensive operation if the log is large.",
+      "parentUuid": "340702cf_0d703d15",
+      "range": {
+        "startLine": 93,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "3dab393c067dec3234bcfd8fe9862fe012dc2d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
