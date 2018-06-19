@@ -567,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "90070236_be23733d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-19T02:56:16Z",
+      "side": 1,
+      "message": "Unlike python, the generated proto instance doesn\u0027t come with Marshallers.  Instead you just use the proto library.\n\nYou can marshal a protobuf message using this:\nhttps://godoc.org/github.com/golang/protobuf/proto#Marshal",
+      "parentUuid": "ce1d06bd_8436cb7a",
+      "range": {
+        "startLine": 115,
+        "startChar": 75,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fe372_e1f66d3d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
