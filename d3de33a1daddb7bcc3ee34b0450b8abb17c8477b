@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63eb8070_1f6d63c4",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T05:33:35Z",
+      "side": 1,
+      "message": "you need to first bump version in setup.py and then see new hash in https://chromium.googlesource.com/infra/infra/packages/infra_libs\nand then paste it here.",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "d3de33a1daddb7bcc3ee34b0450b8abb17c8477b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
