@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c97e02eb_85f9d1a0",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-19T20:57:54Z",
+      "side": 1,
+      "message": "Can you extend this comment to mention that actual uploads happen only on *packager* builders, and the rest are just for verifying packages can be built at all?",
+      "range": {
+        "startLine": 38,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "bfd4ecb8b08721275f445e2296b624ca3eb8b8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
