@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6391c403_79bc4715",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-19T20:44:01Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this part, from the comment above, the master_name should be buildbot trybot masters, and master_name here is the name of the target master on waterfall?",
+      "range": {
+        "startLine": 359,
+        "startChar": 31,
+        "endLine": 359,
+        "endChar": 42
+      },
+      "revId": "4ea00a4ebc27a66cc24a0c2353e07063556379c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
