@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecd95b6c_708ec3b8",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T19:11:09Z",
+      "side": 1,
+      "message": "This table is not partitioned. So we are good. But it might worth adding a note.",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "5fd89b768cf93466e30a2f86eb14cd109489f51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c10450b_38b1b1b1",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T19:11:09Z",
+      "side": 1,
+      "message": "Do we need to increase it to 2? cr-buildbucket.builds.completed_BETA is partitioned by create_time here.",
+      "range": {
+        "startLine": 138,
+        "startChar": 62,
+        "endLine": 138,
+        "endChar": 76
+      },
+      "revId": "5fd89b768cf93466e30a2f86eb14cd109489f51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
