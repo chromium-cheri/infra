@@ -5,6 +5,7 @@
 from google.appengine.ext import ndb
 
 from libs import gtest_name_util
+from model.flake.detection.flake_issue import FlakeIssue
 
 
 class Flake(ndb.Model):
@@ -26,19 +27,13 @@ class Flake(ndb.Model):
   # 'ColorSpaceTest.testNullTransform'.
   normalized_test_name = ndb.StringProperty(required=True)
 
+  # TODO: add comments
+  flake_issue_key = ndb.KeyProperty(FlakeIssue)
+
   @staticmethod
   def GetId(luci_project, normalized_step_name, normalized_test_name):
     return '%s@%s@%s' % (luci_project, normalized_step_name,
                          normalized_test_name)
-
-  @classmethod
-  def Get(cls, luci_project, normalized_step_name, normalized_test_name):
-    """Gets a Flake entity for a flaky test if it exists."""
-    return cls.get_by_id(
-        cls.GetId(
-            luci_project=luci_project,
-            normalized_step_name=normalized_step_name,
-            normalized_test_name=normalized_test_name))
 
   @classmethod
   def Create(cls, luci_project, normalized_step_name, normalized_test_name):
