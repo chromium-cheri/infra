@@ -13,6 +13,7 @@ class MrApprovalPage extends Polymer.Element {
 
   static get properties() {
     return {
+      client: Object,
       summary: String,
       issueId: {
         type: Number,
@@ -32,6 +33,26 @@ class MrApprovalPage extends Polymer.Element {
         computed: '_computeUserMenuItems(_user, loginUrl, logoutUrl)',
       },
     };
+  }
+
+  ready() {
+    super.ready();
+    const client = new window.chops.rpc.PrpcClient({
+      insecure: Boolean(location.hostname === 'localhost'),
+      fetchImpl: (url, options) => {
+	options.credentials = 'same-origin';
+	return fetch(url, options);
+      },
+    });
+    function getIssue() {
+      const message = {
+	trace: {token: window.CS_env.token},
+	issue_ref: {project_name: 'monorail', local_id: '50',}
+      };
+      const data = client.call('monorail.Issues', 'GetIssue', message);
+      console.log(data);
+    }
+    getIssue();
   }
 
   _computeIssueId(id) {
