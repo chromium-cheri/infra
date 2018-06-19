@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e247bb8_b747fedc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-19T02:39:02Z",
+      "side": 1,
+      "message": "why do you need extra channels? ie why isn\u0027t this not good enough:\n\nvar mutex sync.Lock \nvar result []*swarming.SwarmingRpcsBotInfo\nreturn result, parallel.WorkPool(..., ...{\n  for _, sel :\u003d range sels {\n    sel :\u003d sel\n    work \u003c- func(){\n      bs, err :\u003d sc.ListAliveBotsInPool(c, ..., strpair.Map{\n\t\tdutIDDimensionKey: []string{sel.DutId},\n      })\n      if err !\u003d nil {\n\treturn errors.Annotate(err, \"failed to get bots in pool %s with dimensions %s\", swarmingBotPool, dims).Err()\n      }\n      mutex.Lock()\n      defer mutex.Unlock()\n      result \u003d append(result, bs...)\n    }\n  }\n})\n\nOnce deadline or cancellation happens), sc.ListAliveBotsInPool will return immediately. Or was there something else you\u0027ve tried to do?",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "a8580cdfdbac52547c10752b1866f772814440b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
