@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ff1e136_718e17e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T21:15:36Z",
+      "side": 1,
+      "message": "This is true only before the 3420 branch, right?",
+      "range": {
+        "startLine": 11,
+        "startChar": 87,
+        "endLine": 11,
+        "endChar": 132
+      },
+      "revId": "2e4bbe5b01658da5dd54140a0192a4751f2f06df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf92a72_54bb56a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T21:15:36Z",
+      "side": 1,
+      "message": "Link to bug 854264 here too",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "2e4bbe5b01658da5dd54140a0192a4751f2f06df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
