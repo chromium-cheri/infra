@@ -34,6 +34,17 @@ class MrApprovalPage extends Polymer.Element {
     };
   }
 
+  ready() {
+    super.ready();
+    let message = {
+      trace: {token: window.CS_env.token},
+      issue_ref: {project_name: 'monorail', local_id: '50',}
+    };
+    let data = window.PrpcClient.call(
+	'monorail.Issues', 'GetIssue', message);
+    console.log(data);
+  }
+
   _computeIssueId(id) {
     return id * 1;
   }
