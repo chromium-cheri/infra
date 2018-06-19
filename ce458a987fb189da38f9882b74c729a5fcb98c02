@@ -567,6 +567,29 @@
     },
     {
       "key": {
+        "uuid": "447fe372_e1f66d3d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-19T02:51:56Z",
+      "side": 1,
+      "message": "This looks like a typo, did you mean fleetBotSummary?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51bb4f10_aa480481",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
