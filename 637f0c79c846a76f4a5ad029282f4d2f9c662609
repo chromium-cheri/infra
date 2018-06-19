@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "388ede06_d4d1a251",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-19T23:39:23Z",
+      "side": 1,
+      "message": "I think we could probably delete the fields that aren\u0027t the ones required for using the token here. CS_env, I think, is probbly not a pattern we generally want to keep in the new frontend.",
+      "revId": "637f0c79c846a76f4a5ad029282f4d2f9c662609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
