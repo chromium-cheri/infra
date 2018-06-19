@@ -52,6 +52,8 @@ class IssueEntryTest(unittest.TestCase):
     self.user = self.services.user.TestAddUser('to_pass_tests', 0L)
     self.services.features.TestAddHotlist(
         name='dontcare', summary='', owner_ids=[0L])
+    self.template = testing_helpers.DefaultTemplates()[1]
+    self.services.template.GetTemplateByName = Mock(return_value=self.template)
 
     # Set-up for testing hotlist parsing.
     # Scenario:
@@ -75,9 +77,6 @@ class IssueEntryTest(unittest.TestCase):
         is_private=False)
 
     self.mox = mox.Mox()
-    template_set = tracker_pb2.TemplateSet(
-        templates=testing_helpers.DefaultTemplates())
-    self.services.template.GetProjectTemplates = Mock(return_value=template_set)
 
   def tearDown(self):
     self.testbed.deactivate()
@@ -125,40 +124,39 @@ class IssueEntryTest(unittest.TestCase):
     self.assertTrue(page_data['must_edit_summary'])
 
   def testGatherPageData_Approvals(self):
-     user = self.services.user.TestAddUser('user@invalid', 100)
-     mr = testing_helpers.MakeMonorailRequest(
-         path='/p/proj/issues/entry', services=self.services)
-     mr.auth.user_view = framework_views.MakeUserView(
-         'cnxn', self.services.user, 100)
+    user = self.services.user.TestAddUser('user@invalid', 100)
+    mr = testing_helpers.MakeMonorailRequest(
+        path='/p/proj/issues/entry', services=self.services)
+    mr.auth.user_view = framework_views.MakeUserView(
+        'cnxn', self.services.user, 100)
 
-     self.mox.StubOutWithMock(self.services.user, 'GetUser')
-     self.services.user.GetUser(
-         mox.IgnoreArg(), mox.IgnoreArg()).MultipleTimes().AndReturn(user)
-     self.mox.ReplayAll()
-     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
-     config.field_defs = [
-         tracker_bizobj.MakeFieldDef(
-             24, mr.project_id, 'UXReview',
-             tracker_pb2.FieldTypes.APPROVAL_TYPE, None, '', False, False,
-             False, None, None, '', False, '', '',
-             tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)]
-     self.services.config.StoreConfig(mr.cnxn, config)
-     templates = testing_helpers.DefaultTemplates()
-     templates[1].phases = [tracker_pb2.Phase(
-         phase_id=1, rank=4, name='Canary')]
-     templates[1].approval_values = [tracker_pb2.ApprovalValue(
-         approval_id=24, phase_id=1,
-         status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW)]
-     template_set = tracker_pb2.TemplateSet(templates=templates)
-     self.services.template.GetProjectTemplates.return_value = template_set
+    self.mox.StubOutWithMock(self.services.user, 'GetUser')
+    self.services.user.GetUser(
+        mox.IgnoreArg(), mox.IgnoreArg()).MultipleTimes().AndReturn(user)
+    self.mox.ReplayAll()
+    config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
+    config.field_defs = [
+    tracker_bizobj.MakeFieldDef(
+        24, mr.project_id, 'UXReview',
+        tracker_pb2.FieldTypes.APPROVAL_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)]
+    self.services.config.StoreConfig(mr.cnxn, config)
+    template = tracker_pb2.TemplateDef()
+    template.phases = [tracker_pb2.Phase(
+        phase_id=1, rank=4, name='Canary')]
+    template.approval_values = [tracker_pb2.ApprovalValue(
+        approval_id=24, phase_id=1,
+        status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW)]
+    self.services.template.GetTemplateByName = Mock(return_value=template)
 
-     page_data = self.servlet.GatherPageData(mr)
-     self.mox.VerifyAll()
-     self.assertEqual(page_data['approvals'][0].field_name, 'UXReview')
-     self.assertEqual(page_data['initial_phases'][0],
-                           tracker_pb2.Phase(phase_id=1, name='Canary', rank=4))
-     self.assertEqual(page_data['prechecked_approvals'], ['24_phase_0'])
-     self.assertEqual(page_data['required_approval_ids'], [24])
+    page_data = self.servlet.GatherPageData(mr)
+    self.mox.VerifyAll()
+    self.assertEqual(page_data['approvals'][0].field_name, 'UXReview')
+    self.assertEqual(page_data['initial_phases'][0],
+           tracker_pb2.Phase(phase_id=1, name='Canary', rank=4))
+    self.assertEqual(page_data['prechecked_approvals'], ['24_phase_0'])
+    self.assertEqual(page_data['required_approval_ids'], [24])
 
   def testGatherPageData_DefaultOwnerAvailability(self):
     user = self.services.user.TestAddUser('user@invalid', 100)
@@ -201,10 +199,7 @@ class IssueEntryTest(unittest.TestCase):
     self.mox.ReplayAll()
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
     self.services.config.StoreConfig(mr.cnxn, config)
-    templates = testing_helpers.DefaultTemplates()
-    templates[1].summary_must_be_edited = False
-    template_set = tracker_pb2.TemplateSet(templates=templates)
-    self.services.template.GetProjectTemplates.return_value = template_set
+    self.template.summary_must_be_edited = False
 
     page_data = self.servlet.GatherPageData(mr)
     self.mox.VerifyAll()

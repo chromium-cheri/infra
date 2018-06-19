@@ -829,7 +829,8 @@ def MakeFieldUserViews(cnxn, template, user_service):
 class ConfigView(template_helpers.PBProxy):
   """Make it easy to display most fields of a ProjectIssueConfig in EZT."""
 
-  def __init__(self, mr, services, config):
+  # TODO(CL): Remove `services` if possible
+  def __init__(self, mr, services, config, template):
     """Gather data for the issue section of a project admin page.
 
     Args:
@@ -838,6 +839,7 @@ class ConfigView(template_helpers.PBProxy):
       services: Persist services with ProjectService, ConfigService, and
           UserService included.
       config: ProjectIssueConfig for the current project..
+      template (TemplateDef): the current template.
 
     Returns:
       Project info in a dict suitable for EZT.
@@ -856,6 +858,7 @@ class ConfigView(template_helpers.PBProxy):
       else:
         self.closed_statuses.append(item)
 
+    '''
     template_set = services.template.GetProjectTemplates(mr.cnxn,
         config.project_id)
     self.templates = [
@@ -863,6 +866,8 @@ class ConfigView(template_helpers.PBProxy):
         for tmpl in template_set.templates]
     for index, template in enumerate(self.templates):
       template.index = index
+    '''
+    self.template_view = IssueTemplateView(mr, template, services.user, config)
 
     self.field_names = [  # TODO(jrobbins): field-level controls
         fd.field_name for fd in config.field_defs if not fd.is_deleted]
