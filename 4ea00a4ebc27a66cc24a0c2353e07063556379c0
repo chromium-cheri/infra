@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ca3ff6b2_10ccd792",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T23:30:56Z",
+      "side": 1,
+      "message": "Would you mind checking this with Luci folks or Dirk?\n\nThis change means that something was already changed on recipe side. It seems better to understand what happened there first.\n\nIf any mastername works, I would not even set it.",
+      "range": {
+        "startLine": 166,
+        "startChar": 10,
+        "endLine": 166,
+        "endChar": 34
+      },
+      "revId": "4ea00a4ebc27a66cc24a0c2353e07063556379c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6391c403_79bc4715",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "After removing the static mapping, tryserver.* seem no longer relevant. I have tried, and the recipe doesn\u0027t seem to care that we use the target mastername as the mastername property. (Which makes sense as we want to replicate the configuration of the target builder rather than the configuration of a buildbot tryserver.",
       "parentUuid": "6391c403_79bc4715",
+      "range": {
+        "startLine": 359,
+        "startChar": 31,
+        "endLine": 359,
+        "endChar": 42
+      },
+      "revId": "4ea00a4ebc27a66cc24a0c2353e07063556379c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68fe49d3_d341744d",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T23:30:56Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "parentUuid": "3d34a9f2_644b6a16",
       "range": {
         "startLine": 359,
         "startChar": 31,
