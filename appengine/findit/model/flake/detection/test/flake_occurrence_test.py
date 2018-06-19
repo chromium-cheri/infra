@@ -7,7 +7,8 @@ import datetime
 from gae_libs.testcase import TestCase
 from model.flake.detection.flake import Flake
 from model.flake.detection.flake_occurrence import BuildConfiguration
-from model.flake.detection.flake_occurrence import CQFalseRejectionFlakeOccurrence  # pylint: disable=line-too-long
+from model.flake.detection.flake_occurrence import (
+    CQFalseRejectionFlakeOccurrence)
 
 
 class CQFalseRejectionFlakeOccurrenceTest(TestCase):
@@ -50,6 +51,7 @@ class CQFalseRejectionFlakeOccurrenceTest(TestCase):
     build_id = 123
     reference_succeeded_build_id = 456
     time_happened = datetime.datetime(2018, 1, 1)
+    gerrit_change_id = 98765
     flake_occurrence = CQFalseRejectionFlakeOccurrence(
         build_id=build_id,
         step_name=step_name,
@@ -57,6 +59,7 @@ class CQFalseRejectionFlakeOccurrenceTest(TestCase):
         build_configuration=build_configuration,
         reference_succeeded_build_id=reference_succeeded_build_id,
         time_happened=time_happened,
+        gerrit_change_id=gerrit_change_id,
         id=CQFalseRejectionFlakeOccurrence.GetId(build_id, step_name,
                                                  test_name),
         parent=flake.key)
@@ -89,6 +92,7 @@ class CQFalseRejectionFlakeOccurrenceTest(TestCase):
     legacy_master_name = 'buildbot master'
     reference_succeeded_build_id = 456
     time_happened = datetime.datetime(2018, 1, 1)
+    gerrit_change_id = 98765
 
     flake_occurrence = CQFalseRejectionFlakeOccurrence.Create(
         build_id=build_id,
@@ -100,6 +104,7 @@ class CQFalseRejectionFlakeOccurrenceTest(TestCase):
         legacy_master_name=legacy_master_name,
         reference_succeeded_build_id=reference_succeeded_build_id,
         time_happened=time_happened,
+        gerrit_change_id=gerrit_change_id,
         parent_flake_key=flake.key)
     flake_occurrence.put()
 

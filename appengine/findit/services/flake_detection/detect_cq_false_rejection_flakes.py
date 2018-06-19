@@ -44,6 +44,7 @@ def _StoreFlakeOccurrence(row):
   legacy_master_name = row['legacy_master_name']
   reference_succeeded_build_id = row['reference_succeeded_build_id']
   time_happened = row['test_start_msec']
+  gerrit_change_id = row['gerrit_change_id']
 
   flake_occurrence = CQFalseRejectionFlakeOccurrence.Get(
       build_id=build_id,
@@ -61,6 +62,7 @@ def _StoreFlakeOccurrence(row):
         legacy_master_name=legacy_master_name,
         reference_succeeded_build_id=reference_succeeded_build_id,
         time_happened=time_happened,
+        gerrit_change_id=gerrit_change_id,
         parent_flake_key=flake.key)
     flake_occurrence.put()
 
