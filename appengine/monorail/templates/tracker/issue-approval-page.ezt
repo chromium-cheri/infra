@@ -2,6 +2,8 @@
 <title>Approval Issue</title>
 <meta name=viewport content="width=device-width, user-scalable=no">
 
+<script src="/bower_components/chopsui/prpc-client.js?version=[app_version]" nonce="[nonce]"></script>
+
 [if-any dev_mode]
 <link rel="import" href="/elements/flt/mr-approval-page/mr-approval-page.html?version=[app_version]" nonce="[nonce]">
 [else]
