@@ -46,6 +46,30 @@
       "revId": "823846825d2a71a00aa36b7783be441eea201891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98249b5d_7d090e99",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-19T20:57:40Z",
+      "side": 0,
+      "message": "As discussed offline, make the CL description more clear regarding the impact of this CL. And link to bug 854264 too.",
+      "parentUuid": "007d8bf2_1cc7357c",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "823846825d2a71a00aa36b7783be441eea201891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
