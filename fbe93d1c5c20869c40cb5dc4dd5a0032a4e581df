@@ -22,6 +22,69 @@
       "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67c86aeb_24580b6d",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-06-19T18:20:34Z",
+      "side": 1,
+      "message": "I think you should use api.path[\u0027cache\u0027].join(sanitized_buildername)\n\nhttps://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/path/api.py?l\u003d16",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c739245_ff4d4ffe",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-06-19T18:20:34Z",
+      "side": 1,
+      "message": "Maybe you can use the recipe_engine/json module? [1]\nhttps://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/json/api.py?l\u003d33",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e656de38_c3177d57",
+        "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-06-19T18:20:34Z",
+      "side": 1,
+      "message": "Is this the only expectation change?\nI would\u0027ve thought passing the JSON file as a parameter would\u0027ve triggered more changes...",
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
