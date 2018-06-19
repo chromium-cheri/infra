@@ -34,6 +34,26 @@ class MrApprovalPage extends Polymer.Element {
     };
   }
 
+  ready() {
+    super.ready();
+    const client = new window.chops.rpc.PrpcClient({
+      insecure: Boolean(location.hostname === 'localhost'),
+      fetchImpl: (url, options) => {
+        options.credentials = 'same-origin';
+        return fetch(url, options);
+      },
+    });
+    function getIssue() {
+      const message = {
+        trace: {token: window.CS_env.token},
+        issue_ref: {project_name: 'monorail', local_id: '50',}
+      };
+      const data = client.call('monorail.Issues', 'GetIssue', message);
+      console.log(data);
+    }
+    getIssue();
+  }
+
   _computeIssueId(id) {
     return id * 1;
   }
