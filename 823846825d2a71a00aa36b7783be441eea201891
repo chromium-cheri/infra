@@ -22,6 +22,30 @@
       "revId": "823846825d2a71a00aa36b7783be441eea201891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007d8bf2_1cc7357c",
+        "filename": "appengine/findit/libs/deps/chrome_dependency_fetcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-06-19T20:06:23Z",
+      "side": 0,
+      "message": "I think it will only impact those crashes in internal clank dependencies, which should be rare cases",
+      "parentUuid": "cb26a752_76314d68",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "823846825d2a71a00aa36b7783be441eea201891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
