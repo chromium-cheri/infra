@@ -59,12 +59,12 @@ def api_method(fn):
 
   Handles auth.AuthorizationError and StatusCodeError.
 
-  Adds fourth method argument to the method, a protoutil.Mask.
+  IF default_field_masks.MASKS defines a field maks for the RPC method,
+  adds fourth method argument to the method, a protoutil.Mask.
   If request has "fields" field, treats it as a FieldMask, parses it to a
   protoutil.Mask and passes that.
   After the method returns a response, the response is trimmed according to the
   mask. Requires request message to have "fields" field of type FieldMask.
-  The default field masks are defined in default_field_masks.MASKS.
   """
 
   method_desc = METHODS_BY_NAME[fn.__name__]
@@ -74,20 +74,24 @@ def api_method(fn):
   @functools.wraps(fn)
   def decorated(self, req, ctx):
     try:
-      mask = default_mask
-      # Require that all RPC requests have "fields" field mask.
-      if req.HasField('fields'):
-        try:
-          mask = protoutil.Mask.from_field_mask(
-              req.fields, res_class.DESCRIPTOR
-          )
-        except ValueError as ex:
-          raise InvalidArgument('invalid fields: %s' % ex)
+      if default_mask:
+        mask = default_mask
+        # Require that all RPC requests have "fields" field mask.
+        if req.HasField('fields'):
+          try:
+            mask = protoutil.Mask.from_field_mask(
+                req.fields, res_class.DESCRIPTOR
+            )
+          except ValueError as ex:
+            raise InvalidArgument('invalid fields: %s' % ex)
 
       try:
-        res = fn(self, req, ctx, mask)
-        if mask:  # pragma: no branch
-          mask.trim(res)
+        if default_mask:
+          res = fn(self, req, ctx, mask)
+          if mask:  # pragma: no branch
+            mask.trim(res)
+        else:
+          res = fn(self, req, ctx)
         return res
       except auth.AuthorizationError:
         raise NotFound()
@@ -198,3 +202,9 @@ class BuildsApi(object):
         builds=builds_to_v2(builds_v1, mask.submask('builds.*')),
         next_page_token=cursor,
     )
+
+  @api_method
+  def Batch(self, req, ctx):
+    """Executes multiple requests in a batch."""
+    # TODO(nodir): implement.
+    ctx.set_code(prpc.StatusCode.UNIMPLEMENTED)
