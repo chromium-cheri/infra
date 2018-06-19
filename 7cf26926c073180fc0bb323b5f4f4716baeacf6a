@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8cca3b4a_1bfaa7ef",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-19T16:51:21Z",
+      "side": 1,
+      "message": "scheduling package doc says\n\n\u003e // Other packages of luci-migration app must not depend on the fact that this\n\u003e // functionality is implemented in this app.\n\nso I try to keep them as loosely coupled as possible. If we want to improve the quality of this code, we should switch to BQ, in which case there will be no code sharing. This is outside of the scope. If we ever do that, I\u0027d prefer we inlined the shared code back because shared code used by only one thing is unnecessary complexity.\n\nIn an earlier version of this CL I wrote \"all of this code should die, that\u0027s why I keep changes to min. A better change would be to use bq\" \nhttps://chromium-review.googlesource.com/c/infra/infra/+/1105303#message-5492c1f6441bc4e6914039737b1272a5d26ce45a\nbut forgot to include in this CL.\n\nall tryjobs.go and scheduling.go need different sets of properties",
+      "parentUuid": "a76d466e_fae550c4",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40eb65df_aac263c8",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973b5eee_78463957",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-19T16:51:21Z",
+      "side": 1,
+      "message": "oops :) good catch. done",
+      "parentUuid": "40eb65df_aac263c8",
+      "range": {
+        "startLine": 396,
+        "startChar": 15,
+        "endLine": 396,
+        "endChar": 27
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4505f99c_37681ffc",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-19T16:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf91c2a2_d0c09386",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff9bc761_c6aa5d1c",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccebf294_d3c1bcb8",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-19T16:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9bc761_c6aa5d1c",
+      "range": {
+        "startLine": 219,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 26
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
