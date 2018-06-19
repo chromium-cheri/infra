@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bc3ac2d6_99bd5fa3",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-06-19T17:21:58Z",
+      "side": 1,
+      "message": "OK, sgtm.",
+      "parentUuid": "8cca3b4a_1bfaa7ef",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "7cf26926c073180fc0bb323b5f4f4716baeacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40eb65df_aac263c8",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
