@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee5c40cf_1dd89517",
+        "filename": "recipes/recipe_modules/windows_sdk/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-20T18:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634a5a31_3c27c961",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f46c77_a9e0c7eb",
         "filename": "recipes/recipe_modules/windows_sdk/api.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f8db126d_a032927b",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-20T18:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f46c77_a9e0c7eb",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a80bb78_c03da16b",
         "filename": "recipes/recipe_modules/windows_sdk/api.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-06-20T18:31:14Z",
       "side": 1,
       "message": "can we skip this and have the only mechanism to adjust be the property? Or is this needed for something?\n\nI would at least document that the preferred method is to set the property",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0784e4e_94ebdc25",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-20T18:53:14Z",
+      "side": 1,
+      "message": "I was thinking possibly for testing new SDK versions?",
+      "parentUuid": "7a80bb78_c03da16b",
       "range": {
         "startLine": 24,
         "startChar": 26,
@@ -91,6 +163,30 @@
       "revId": "6b559cd364e20380beb16c818c0618b741115459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd23078c_fa8ae32c",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-20T18:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec396150_b7170cac",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
