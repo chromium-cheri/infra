@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42cd9bc1_6a3766fe",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-20T17:28:24Z",
+      "side": 1,
+      "message": "Nit: this above and below can be `const`",
+      "revId": "49aa478d14b97195499b784714e2bd03d480231e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e021d0be_a892218c",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-20T17:28:24Z",
+      "side": 1,
+      "message": "Nit: indentation looks one too far here",
+      "revId": "49aa478d14b97195499b784714e2bd03d480231e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
