@@ -45,6 +45,30 @@
       "revId": "9d3ce4159a8f21ee3db8c5c26c34147c0e67e184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cfbebc8_a6ae5fa7",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-20T00:18:43Z",
+      "side": 1,
+      "message": "I actually de-duped the entities using their keys in _StoreMultipleLocalEntities:\n\n  key_to_local_entities \u003d {}\n  for entity in local_entities:\n    key_to_local_entities[entity.key] \u003d entity\n\n  unique_entity_keys \u003d key_to_local_entities.keys()\n\nThough this approach is more efficient, but I do agree it\u0027s less readable and has more rooms for bugs. If not considering the duplicate flake test names, do you still prefer to go with entity groups?",
+      "parentUuid": "98cafb79_249c01b6",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "9d3ce4159a8f21ee3db8c5c26c34147c0e67e184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
