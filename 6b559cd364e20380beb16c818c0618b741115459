@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "634a5a31_3c27c961",
+        "filename": "recipes/recipe_modules/windows_sdk/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T18:31:14Z",
+      "side": 1,
+      "message": "let\u0027s use the module style for this, e.g. https://chromium.googlesource.com/infra/luci/recipes-py.git/+/master/recipe_modules/path/__init__.py#14\n\n  \u0027$infra/windows_sdk\u0027: {\n    \u0027version\u0027: \u0027uploaded:2018-06-13\u0027\n  }\n\nWe\u0027d like to eventually remove all globally-scoped properties (except for the ones that the recipe itself defines directly)",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f46c77_a9e0c7eb",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T18:31:14Z",
+      "side": 1,
+      "message": "document the default",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a80bb78_c03da16b",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T18:31:14Z",
+      "side": 1,
+      "message": "can we skip this and have the only mechanism to adjust be the property? Or is this needed for something?\n\nI would at least document that the preferred method is to set the property",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec396150_b7170cac",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T18:31:14Z",
+      "side": 1,
+      "message": "since this is an internal method let\u0027s make these non-optional and resolve them in __call__",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
