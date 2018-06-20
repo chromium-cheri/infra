@@ -187,6 +187,7 @@ class TemplateCreateTest(unittest.TestCase):
     self.assertIsNone(url)
 
   def testProcessFormData_Accept(self):
+    self.services.template.FindTemplateByName = Mock(return_value=None)
     post_data = fake.PostData(
       name=['secondtemplate'],
       members_only=['on'],
@@ -219,6 +220,7 @@ class TemplateCreateTest(unittest.TestCase):
     self.assertIsNone(self.mr.errors.phase_approvals)
 
   def testProcessFormData_AcceptPhases(self):
+    self.services.template.FindTemplateByName = Mock(return_value=None)
     post_data = fake.PostData(
       name=['secondtemplate'],
       members_only=['on'],

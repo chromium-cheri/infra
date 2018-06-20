@@ -52,7 +52,8 @@ class IssueAdminBase(servlet.Servlet):
       Dict of values used by EZT for rendering the page.
     """
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
-    config_view = tracker_views.ConfigView(mr, self.services, config)
+    config_view = tracker_views.ConfigView(mr, self.services, config,
+        template=None, load_all_templates=True)
     return {
         'admin_tab_mode': self._PROCESS_SUBTAB,
         'config': config_view,
