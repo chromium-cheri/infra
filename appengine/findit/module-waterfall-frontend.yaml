@@ -51,7 +51,7 @@ handlers:
   secure: always
 
 # Endpoints handler.
-- url: /_ah/api/.*
+- url: /_ah/spi/.*
   script: main.api_application
   secure: always
 
