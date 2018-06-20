@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b9646993_f89a1644",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T20:12:35Z",
+      "side": 1,
+      "message": "yeah, but we can just as easily change the property to the build/job",
+      "parentUuid": "f0784e4e_94ebdc25",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "6b559cd364e20380beb16c818c0618b741115459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec396150_b7170cac",
         "filename": "recipes/recipe_modules/windows_sdk/api.py",
         "patchSetId": 4
