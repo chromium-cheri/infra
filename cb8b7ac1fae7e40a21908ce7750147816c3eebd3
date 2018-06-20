@@ -22,6 +22,30 @@
       "revId": "cb8b7ac1fae7e40a21908ce7750147816c3eebd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde28e22_d0f812c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-20T22:35:28Z",
+      "side": 1,
+      "message": "Yeah, when I uploaded to staging I noticed some of the CSS was a little off:\nhttps://16108-267c3b4-tainted-smut-dot-findit-for-me-staging.appspot.com/\n\nNote that the initial deployment causes about a 40 second outage for /_ah/api endpoints (see http://g/luci-announce/E5qpMIAGpiU for more information), and because you have two modules serving /_ah/api it might end up being slightly longer since both default and waterfall-frontend have to be migrated to 100% traffic.\n\nLet me know if you need more info or if you need any help with the deployment.\n\nThanks!",
+      "parentUuid": "aa8e5d41_d2d092ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "cb8b7ac1fae7e40a21908ce7750147816c3eebd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
