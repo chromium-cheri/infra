@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34513142_b91d3e17",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "docstring",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9481e84b_fa619d9f",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "There\u0027s only one step in here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed734944_94da8eb0",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "This seems like a mistake to me; not only would it prevent callers from intentionally caching it (e.g. path[\u0027cache\u0027].join(\u0027something\u0027)), but the folder itself doesn\u0027t indicate where it came from (something with \u0027windows_sdk\u0027 in the path might be reasonable... at least codesearch would find this module)",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d05ec1_7824ae3b",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "docstring",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bff0f4_a23e9a3a",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "since this is hard-coded above, why not call ensure_sdk here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea06c4ec_c8d289e7",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "does https://chromium.googlesource.com/infra/luci/recipes-py.git/+/master/recipe_modules/path/api.py#370 not help here? I.e. append the ../../crap to a path, call path.abspath, then call abs_to_path to get a Path back?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e382ad78_a01a9a60",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "who would start them? why is it OK for us to kill all of them? Why wouldn\u0027t they be running under e.g. wine (which I assume the platform check is for?)",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3138c9ea_d4afae76",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-20T05:36:08Z",
+      "side": 1,
+      "message": "`self.m.platform.is_win`",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
