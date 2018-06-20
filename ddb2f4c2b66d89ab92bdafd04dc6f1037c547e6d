@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "875b6473_06bef3e5",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-20T18:16:55Z",
+      "side": 1,
+      "message": "I don\u0027t think that helps here because paths in the JSON file are stored as lists of components that are relative to the root.",
+      "parentUuid": "4279dbf0_7df16a87",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "ddb2f4c2b66d89ab92bdafd04dc6f1037c547e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e382ad78_a01a9a60",
         "filename": "recipes/recipe_modules/windows_sdk/api.py",
         "patchSetId": 3
