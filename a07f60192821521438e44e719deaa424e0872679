@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "07ab85e3_7c6f03a4",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-20T17:41:36Z",
+      "side": 1,
+      "message": "Yup, I\u0027ve noticed both Polymer 3 and lit-element switch to named imports, which makes things a pain for trying to import without a build system, so that\u0027s a factor here. \n\nThis is a quote from https://github.com/material-components/material-components-web-components\n\n\"The Material Web Components are published on npm using JavaScript Modules. This means it can take advantage of the standard native JavaScript module loader available in all current major browsers.\n\nHowever, since the Material Web Components use npm convention to reference dependencies by name, a light transform to rewrite specifiers to URLs is required to get it to run in the browser. The polymer-cli\u0027s development server polymer serve automatically handles this transform.\"\n\nWe can\u0027t really start using polymer serve for our development since we use App Engine, and I don\u0027t really want to use magic ath rewriting that much anyways. So it does seem like we might end up needing to use something like Webpack inthe future if we use Polymer 3/lit-element regardless.",
+      "parentUuid": "d6d2d759_3df42597",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
