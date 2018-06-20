@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fad10fb_5872de62",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-20T21:34:36Z",
+      "side": 1,
+      "message": "I feel it would be cleaner if this is one object:\n\n  _thread_local.request_cache \u003d {\u0027req_id\u0027: req_id, \u0027cache\u0027: cache}",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 37
+      },
+      "revId": "348c6c61a52e5c6ae0e90a787b512fcca0f802d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
