@@ -257,9 +257,15 @@ runOnLoad(function() {
   function updateForm(new_type) {
     var choices_row = document.getElementById('choices_row');
     choices_row.style.display = (new_type == 'enum_type') ? '' : 'none';
-    // TODO(jojwang): monorail:3774, remove this when phases can have labels.
-    document.getElementById(
-        'phase_row').style.display = (new_type == 'enum_type') ? 'none' : '';
+
+
+    // For now, phases and approvals cannot have labels.
+    let phase_row = document.getElementById('phase_row');
+    phase_row.style.display = (new_type == 'enum_type' || 'approval_type') ? 'none' : '';
+    let subfield_row = document.getElementById('subfield_row');
+    if (subfield_row) {
+       subfield_row.style.display = (new_type == 'enum_type' || 'approval_type') ? 'none' : '';
+    }
 
     var int_row = document.getElementById('int_row');
     int_row.style.display = (new_type == 'int_type') ? '' : 'none';
@@ -282,13 +288,7 @@ runOnLoad(function() {
     document.getElementById(
         'importance_row').style.display = approval_row_hide;
     document.getElementById(
-        'phase_row').style.display = approval_row_hide;
-    document.getElementById(
         'applicable_row').style.display = approval_row_hide;
-    let subfield_row = document.getElementById('subfield_row');
-    if (subfield_row) {
-       subfield_row.style.display = approval_row_hide;
-    }
     document.getElementById('approval_row').style.display = approval_row_display;
     document.getElementById('approval_row2').style.display = approval_row_display;
   }
