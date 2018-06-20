@@ -165,21 +165,30 @@ def _GetPhasesAndApprovalsFromParsed(
   return phases, approvals
 
 
-def GatherApprovalsPageData(approval_values, tmpl_phases):
+def GatherApprovalsPageData(approval_values, tmpl_phases, config):
   """Create the page data necessary for filling in the launch-gates-table."""
   # TODO(jojwang): monorail:3576, replace this sort by adding order_by
   # when fetching phases at config_svc:488
-  phases = tmpl_phases[:]
-  phases.sort(key=lambda phase: phase.rank)
+  deleted_approval_ids = [fd.field_id for fd in config.field_defs if
+                          fd.is_deleted and
+                          fd.field_type is tracker_pb2.FieldTypes.APPROVAL_TYPE]
+  tmpl_phases.sort(key=lambda phase: phase.rank)
+  phases = []
   required_approval_ids = []
   prechecked_approvals = []
 
   phase_idx_by_id = {
-        phase.phase_id:idx for idx, phase in enumerate(phases)}
+        phase.phase_id:idx for idx, phase in enumerate(tmpl_phases)}
   for av in approval_values:
-    if av.phase_id:
+    if av.approval_id in deleted_approval_ids:
+      continue
+    # approval is part of a phase and that phase can be found.
+    elif phase_idx_by_id.get(av.phase_id) is not None:
+      idx = phase_idx_by_id.get(av.phase_id)
       prechecked_approvals.append(
-          '%d_phase_%d' % (av.approval_id, phase_idx_by_id.get(av.phase_id)))
+          '%d_phase_%d' % (av.approval_id, idx))
+      if tmpl_phases[idx] not in phases:
+        phases.append(tmpl_phases[idx])
     else:
       prechecked_approvals.append('%d' % av.approval_id)
     if av.status is tracker_pb2.ApprovalStatus.NEEDS_REVIEW:
