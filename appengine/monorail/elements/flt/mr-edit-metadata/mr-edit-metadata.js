@@ -6,7 +6,7 @@
  * Editing form for either an approval or the overall issue.
  *
  */
-class MrEditMetadata extends Polymer.Element {
+class MrEditMetadata extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-edit-metadata';
   }
@@ -18,7 +18,10 @@ class MrEditMetadata extends Polymer.Element {
       users: Array,
       statuses: Array,
       status: String,
-      summary: String,
+      issue: {
+        type: Object,
+        statePath: 'issue',
+      },
       priority: String,
       priorities: Array,
       blockedOn: Array,

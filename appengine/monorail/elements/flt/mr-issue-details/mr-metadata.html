@@ -1,11 +1,13 @@
 <link rel="import" href="../../../bower_components/polymer/polymer.html">
 
 <link rel="import" href="../../../bower_components/chopsui/chops-dialog.html">
+<link rel="import" href="../../../bower_components/chopsui/chops-timestamp.html">
 <link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
 
 <link rel="import" href="../mr-edit-metadata/mr-edit-metadata.html">
 <link rel="import" href="../shared/mr-flt-styles.html">
+<link rel="import" href="../../mixins/redux-mixin.html">
 
 <dom-module id="mr-metadata">
   <template>
@@ -71,12 +73,27 @@
       }
     </style>
     <table>
+      <tr>
+        <th>Owner:</th>
+        <td>
+          <a
+            hidden$="[[!issue.ownerRef.displayName]]"
+            href$="/u/[[issue.ownerRef.displayName]]"
+            title$="[[issue.ownerRef.displayName]]"
+          >
+            [[issue.ownerRef.displayName]]
+          </a>
+          <span hidden$="[[issue.ownerRef.displayName]]">
+            ---
+          </span>
+        </td>
+      </tr>
       <template is="dom-repeat" items="[[users]]" as="user">
         <tr>
           <th>[[user.name]]:</th>
           <td>
             <template is="dom-repeat" items="[[user.values]]">
-              <a href$="[[item]]" title$="[[item]]">[[item]]</a><br />
+              <a href$="/u/[[item]]" title$="[[item]]">[[item]]</a><br />
             </template>
           </td>
         </tr>
@@ -92,7 +109,13 @@
       <tr>
         <th>Status:</th>
         <td>
-          [[status]]
+          [[issue.statusRef.status]]
+          <em hidden$="[[!issue.statusRef.meansOpen]]">
+            (Open)
+          </em>
+          <em hidden$="[[issue.statusRef.meansOpen]]">
+            (Closed)
+          </em>
         </td>
       </tr>
 
@@ -165,6 +188,12 @@
           </td>
         </tr>
       </template>
+      <tr>
+        <th>Modified:</th>
+        <td>
+          <chops-timestamp timestamp="[[issue.modifiedTimestamp]]" short></chops-timestamp>
+        </td>
+      </tr>
     </table>
 
     <div class="labels-container">
