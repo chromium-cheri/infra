@@ -69,6 +69,30 @@
       "revId": "9d3ce4159a8f21ee3db8c5c26c34147c0e67e184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ec5fb7_a305cf55",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-20T00:48:05Z",
+      "side": 1,
+      "message": "oh, I see. In that case, you may want to add comments there to explain why.\nIt\u0027s your call on which way to go. It depends on how you do bug filing.",
+      "parentUuid": "7cfbebc8_a6ae5fa7",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "9d3ce4159a8f21ee3db8c5c26c34147c0e67e184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
