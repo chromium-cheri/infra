@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "03fb42ad_218413af",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-20T16:03:05Z",
+      "side": 1,
+      "message": "The word \"webpack\" makes me want to run away screaming. :)\n\nDoesn\u0027t that xss vector also apply to Bower (it does pull transitive deps we don\u0027t reference directly AFAIK), which we\u0027ve been using this whole time?",
+      "parentUuid": "837ccf5c_8ba0f0b8",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
