@@ -3,6 +3,21 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/infra_gclient_with_go"
+    ],
+    "infra_step": true,
+    "name": "ensure builder dir"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_MODULE[depot_tools::bot_update]/resources/bot_update.py",
       "--spec-path",
       "cache_dir = '[GIT_CACHE]'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
@@ -19,10 +34,10 @@
       "--revision",
       "infra@c14d891d44f0afff64e56ed7c9702df1d807b1ee"
     ],
+    "cwd": "[CACHE]/infra_gclient_with_go",
     "env_prefixes": {
       "PATH": [
-        "RECIPE_PACKAGE_REPO[depot_tools]",
-        "/opt/infra-system/bin"
+        "RECIPE_PACKAGE_REPO[depot_tools]"
       ]
     },
     "infra_step": true,
@@ -72,13 +87,15 @@
       "RECIPE_PACKAGE_REPO[depot_tools]/gclient.py",
       "runhooks"
     ],
-    "cwd": "[START_DIR]/infra",
-    "env": {
-      "PATH": "<PATH>:RECIPE_PACKAGE_REPO[depot_tools]"
-    },
+    "cwd": "[CACHE]/infra_gclient_with_go",
     "env_prefixes": {
       "PATH": [
         "/opt/infra-system/bin"
+      ]
+    },
+    "env_suffixes": {
+      "PATH": [
+        "RECIPE_PACKAGE_REPO[depot_tools]"
       ]
     },
     "name": "gclient runhooks"
@@ -87,10 +104,27 @@
     "cmd": [
       "python",
       "-u",
+      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
+      "go",
+      "version"
+    ],
+    "cwd": "[CACHE]/infra_gclient_with_go",
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "init infra go env"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "test.py",
       "test"
     ],
-    "cwd": "[START_DIR]/infra",
+    "cwd": "[CACHE]/infra_gclient_with_go/infra",
     "env_prefixes": {
       "PATH": [
         "/opt/infra-system/bin"
@@ -102,24 +136,9 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/go/env.py",
-      "go",
-      "version"
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "name": "go third parties"
-  },
-  {
-    "cmd": [
+      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
       "python",
-      "-u",
-      "[START_DIR]/infra/go/env.py",
-      "python",
-      "[START_DIR]/infra/go/deps.py",
+      "[CACHE]/infra_gclient_with_go/infra/go/deps.py",
       "bundle",
       "--service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json"
@@ -135,9 +154,9 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/go/env.py",
+      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
       "python",
-      "[START_DIR]/infra/go/test.py"
+      "[CACHE]/infra_gclient_with_go/infra/go/test.py"
     ],
     "env_prefixes": {
       "PATH": [
@@ -150,7 +169,7 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/build/build.py",
+      "[CACHE]/infra_gclient_with_go/infra/build/build.py",
       "--builder",
       "infra-continuous-trusty-64"
     ],
@@ -165,7 +184,7 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/build/test_packages.py"
+      "[CACHE]/infra_gclient_with_go/infra/build/test_packages.py"
     ],
     "env_prefixes": {
       "PATH": [
@@ -178,7 +197,7 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/build/build.py",
+      "[CACHE]/infra_gclient_with_go/infra/build/build.py",
       "--service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json",
       "--no-rebuild",
@@ -213,128 +232,6 @@
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@",
       "@@@STEP_LINK@infra/tools/some_tool/os-bitness abcdefabcdef63ad814cd1dfffe2fcfc9f81299c@http://example.com/not-implemented-yet@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "rmcontents",
-      "[START_DIR]/infra/go/bin"
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "infra_step": true,
-    "name": "clean go bin"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[START_DIR]/infra/go/env.py",
-      "go",
-      "install",
-      "go.chromium.org/luci/client/cmd/..."
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "name": "build luci-go"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "listdir",
-      "[START_DIR]/infra/go/bin"
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "infra_step": true,
-    "name": "listing go bin",
-    "stdout": "/path/to/tmp/",
-    "~followup_annotations": [
-      "@@@STEP_LOG_LINE@listdir@[START_DIR]/infra/go/bin/file 1@@@",
-      "@@@STEP_LOG_LINE@listdir@[START_DIR]/infra/go/bin/file 2@@@",
-      "@@@STEP_LOG_END@listdir@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_PACKAGE_REPO[depot_tools]/upload_to_google_storage.py",
-      "-b",
-      "chromium-luci",
-      "[START_DIR]/infra/go/bin/file 1",
-      "[START_DIR]/infra/go/bin/file 2"
-    ],
-    "env": {
-      "DEPOT_TOOLS_GSUTIL_BIN_DIR": "[CACHE]/gsutil"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "name": "upload go bin"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copy",
-      "[START_DIR]/infra/go/bin/file 1.sha1",
-      "/path/to/tmp/"
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "infra_step": true,
-    "name": "file 1 sha1",
-    "~followup_annotations": [
-      "@@@STEP_TEXT@0123456789abcdeffedcba987654321012345678@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copy",
-      "[START_DIR]/infra/go/bin/file 2.sha1",
-      "/path/to/tmp/"
-    ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "infra_step": true,
-    "name": "file 2 sha1",
-    "~followup_annotations": [
-      "@@@STEP_TEXT@0123456789abcdeffedcba987654321012345678@@@"
     ]
   },
   {

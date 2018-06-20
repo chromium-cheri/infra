@@ -5,11 +5,16 @@
 
 """Tests for converting internal protorpc to external protoc."""
 
+from mock import Mock, patch
 import unittest
+
+from google.protobuf import wrappers_pb2
 
 from api import converters
 from api.api_proto import common_pb2
 from api.api_proto import issue_objects_pb2
+from api.api_proto import issues_pb2
+from framework import exceptions
 from proto import tracker_pb2
 from testing import fake
 from testing import testing_helpers
@@ -22,8 +27,12 @@ class ConverterFunctionsTest(unittest.TestCase):
   def setUp(self):
     self.config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
     self.users_by_id = {
-        111L: testing_helpers.Blank(display_name='one@example.com'),
-        222L: testing_helpers.Blank(display_name='two@example.com'),
+        111L: testing_helpers.Blank(
+            display_name='one@example.com', banned=False),
+        222L: testing_helpers.Blank(
+            display_name='two@example.com', banned=False),
+        333L: testing_helpers.Blank(
+            display_name='banned@example.com', banned=True),
         }
 
     self.services = service_manager.Services(
@@ -47,6 +56,10 @@ class ConverterFunctionsTest(unittest.TestCase):
     self.fd_4 = tracker_pb2.FieldDef(
         field_name='UserField', field_id=4,
         field_type=tracker_pb2.FieldTypes.USER_TYPE,
+        applicable_type='')
+    self.fd_5 = tracker_pb2.FieldDef(
+        field_name='Pre', field_id=5,
+        field_type=tracker_pb2.FieldTypes.ENUM_TYPE,
         applicable_type='')
 
   def testConvertApprovalValues_Empty(self):
@@ -76,14 +89,13 @@ class ConverterFunctionsTest(unittest.TestCase):
     av_12 = tracker_pb2.ApprovalValue(  # Note: no approval def, no phase.
         approval_id=12, status=tracker_pb2.ApprovalStatus.NOT_SET,
         setter_id=111L, set_on=now, approver_ids=[111L])
-    av_12.subfield_values.append(tracker_pb2.FieldValue(
-        field_id=1, int_value=123))
     phase_21 = tracker_pb2.Phase(phase_id=21, name='Stable', rank=1)
     actual = converters.ConvertApprovalValues(
         [av_11, av_12], [phase_21], self.users_by_id, self.config)
 
     expected_av_1 = issue_objects_pb2.Approval(
-        field_ref=common_pb2.FieldRef(field_name='Accessibility'),
+        field_ref=common_pb2.FieldRef(
+            field_name='Accessibility', type=common_pb2.APPROVAL_TYPE),
         approver_refs=[
             common_pb2.UserRef(user_id=111L, display_name='one@example.com'),
             common_pb2.UserRef(user_id=222L, display_name='two@example.com'),
@@ -95,7 +107,8 @@ class ConverterFunctionsTest(unittest.TestCase):
         phase_ref=issue_objects_pb2.PhaseRef(phase_name='Stable'))
 
     expected_av_2 = issue_objects_pb2.Approval(
-        field_ref=common_pb2.FieldRef(field_name=''),
+        field_ref=common_pb2.FieldRef(
+            field_name='', type=common_pb2.APPROVAL_TYPE),
         approver_refs=[
             common_pb2.UserRef(user_id=111L, display_name='one@example.com'),
             ],
@@ -103,11 +116,6 @@ class ConverterFunctionsTest(unittest.TestCase):
         set_on=now,
         setter_ref=common_pb2.UserRef(
             user_id=111L, display_name='one@example.com'),
-        subfield_values=[
-            issue_objects_pb2.FieldValue(
-                field_ref=common_pb2.FieldRef(field_name='EstDays'),
-                value='123'),
-            ],
         phase_ref=issue_objects_pb2.PhaseRef(),
         )
 
@@ -125,18 +133,14 @@ class ConverterFunctionsTest(unittest.TestCase):
     )
 
     self.config.field_defs = [self.fd_1, self.fd_2, self.fd_3]
-    fv_1 = tracker_bizobj.MakeFieldValue(
-        1, None, 'string', None, None, None, False)
-    fv_2 = tracker_bizobj.MakeFieldValue(
-        2, 34, None, None, None, None, False)
-    approval_value.subfield_values = [fv_1, fv_2]
 
     phase = tracker_pb2.Phase(phase_id=1, name='Canary')
 
     actual = converters.ConvertApproval(
         approval_value, self.users_by_id, self.config, phase=phase)
     expected = issue_objects_pb2.Approval(
-        field_ref=common_pb2.FieldRef(field_name='LegalApproval'),
+        field_ref=common_pb2.FieldRef(
+            field_name='LegalApproval', type=common_pb2.APPROVAL_TYPE),
         approver_refs=[common_pb2.UserRef(
             user_id=111L, display_name='one@example.com', is_derived=False)
           ],
@@ -145,18 +149,6 @@ class ConverterFunctionsTest(unittest.TestCase):
         setter_ref=common_pb2.UserRef(
             user_id=222L, display_name='two@example.com', is_derived=False
         ),
-        subfield_values=[
-            issue_objects_pb2.FieldValue(
-                field_ref=common_pb2.FieldRef(field_name='FirstField'),
-                value='string',
-                is_derived=False
-            ),
-            issue_objects_pb2.FieldValue(
-                field_ref=common_pb2.FieldRef(field_name='SecField'),
-                value='34',
-                is_derived=False
-            )
-        ],
         phase_ref=issue_objects_pb2.PhaseRef(phase_name='Canary')
     )
 
@@ -264,41 +256,82 @@ class ConverterFunctionsTest(unittest.TestCase):
          common_pb2.IssueRef(project_name='proj', local_id=2)],
         actual)
 
-  def testConvertFieldValueItem(self):
+  def testConvertFieldType(self):
+    self.assertEqual(
+        common_pb2.STR_TYPE,
+        converters.ConvertFieldType(tracker_pb2.FieldTypes.STR_TYPE))
+
+    self.assertEqual(
+        common_pb2.URL_TYPE,
+        converters.ConvertFieldType(tracker_pb2.FieldTypes.URL_TYPE))
+
+  def testConvertFieldRef(self):
+    actual = converters.ConvertFieldRef(
+        'SomeName', tracker_pb2.FieldTypes.ENUM_TYPE)
+    self.assertEqual(
+        actual,
+        common_pb2.FieldRef(field_name='SomeName', type=common_pb2.ENUM_TYPE))
+
+  def testConvertFieldValue(self):
     """We can convert one FieldValueView item to a protoc FieldValue."""
-    ffv = testing_helpers.Blank(val=123)
-    actual = converters.ConvertFieldValueItem('Size', ffv)
+    actual = converters.ConvertFieldValue(
+        'Size', 123, tracker_pb2.FieldTypes.INT_TYPE, phase_name='Canary')
     expected = issue_objects_pb2.FieldValue(
-        field_ref=common_pb2.FieldRef(field_name='Size'),
-        value='123')
+        field_ref=common_pb2.FieldRef(
+            field_name='Size', type=common_pb2.INT_TYPE),
+        value='123',
+        phase_ref=issue_objects_pb2.PhaseRef(phase_name='Canary'))
     self.assertEqual(expected, actual)
 
-    actual = converters.ConvertFieldValueItem('Size', ffv, is_derived=True)
+    actual = converters.ConvertFieldValue(
+        'Size', 123, tracker_pb2.FieldTypes.INT_TYPE, 'Legal', '',
+        is_derived=True)
     expected = issue_objects_pb2.FieldValue(
-        field_ref=common_pb2.FieldRef(field_name='Size'),
-        value='123', is_derived=True)
+        field_ref=common_pb2.FieldRef(
+            field_name='Size', type=common_pb2.INT_TYPE, approval_name='Legal'),
+        value='123',
+        is_derived=True)
     self.assertEqual(expected, actual)
 
-  def testConvertFieldValueViews(self):
-    ffv_1 = testing_helpers.Blank(
-        field_name='Size', values=[testing_helpers.Blank(val=123)],
-        derived_values=[])
-    ffv_2 = testing_helpers.Blank(
-        field_name='Channels', values=[testing_helpers.Blank(val='Beta')],
-        derived_values=[testing_helpers.Blank(val='Dev')])
-    actual = converters.ConvertFieldValueViews([ffv_1, ffv_2])
+  def testConvertFieldValues(self):
+    self.fd_2.approval_id = 3
+    self.config.field_defs = [
+        self.fd_1, self.fd_2, self.fd_3, self.fd_4, self.fd_5]
+    fv_1 = tracker_bizobj.MakeFieldValue(
+        1, None, 'string', None, None, None, False)
+    fv_2 = tracker_bizobj.MakeFieldValue(
+        2, 34, None, None, None, None, False)
+    labels = ['Pre-label', 'not-label-enum', 'prenot-label']
+    der_labels =  ['Pre-label2']
+    phases = [tracker_pb2.Phase(name='Canary', phase_id=17)]
+    fv_1.phase_id=17
+
+    actual = converters.ConvertFieldValues(
+        self.config, labels, der_labels, [fv_1, fv_2], {}, phases=phases)
+
     expected = [
       issue_objects_pb2.FieldValue(
-          field_ref=common_pb2.FieldRef(field_name='Size'),
-          value='123'),
+          field_ref=common_pb2.FieldRef(
+              field_name='FirstField',
+              type=common_pb2.STR_TYPE),
+          value='string',
+          phase_ref=issue_objects_pb2.PhaseRef(phase_name='Canary')),
       issue_objects_pb2.FieldValue(
-          field_ref=common_pb2.FieldRef(field_name='Channels'),
-          value='Beta'),
+          field_ref=common_pb2.FieldRef(
+              field_name='SecField',
+              type=common_pb2.INT_TYPE,
+              approval_name='LegalApproval'),
+          value='34'),
       issue_objects_pb2.FieldValue(
-          field_ref=common_pb2.FieldRef(field_name='Channels'),
-          value='Dev', is_derived=True),
+          field_ref=common_pb2.FieldRef(
+              field_name='Pre', type=common_pb2.ENUM_TYPE),
+          value='label'),
+      issue_objects_pb2.FieldValue(
+          field_ref=common_pb2.FieldRef(
+              field_name='Pre', type=common_pb2.ENUM_TYPE),
+          value='label2', is_derived=True),
       ]
-    self.assertEqual(expected, actual)
+    self.assertItemsEqual(expected, actual)
 
   def testConvertIssue(self):
     """We can convert a protorpc Issue to a protoc Issue."""
@@ -363,13 +396,275 @@ class ConverterFunctionsTest(unittest.TestCase):
     )
     self.assertEqual(expected, actual)
 
+  def testConvertAmendment(self):
+    """We can convert various kinds of Amendments."""
+    amend = tracker_pb2.Amendment(
+        field=tracker_pb2.FieldID.SUMMARY, newvalue='new', oldvalue='old')
+    actual = converters.ConvertAmendment(amend, self.users_by_id)
+    self.assertEqual('Summary', actual.field_name)
+    self.assertEqual('new', actual.new_or_delta_value)
+    self.assertEqual('old', actual.old_value)
+
+    amend = tracker_pb2.Amendment(
+        field=tracker_pb2.FieldID.OWNER, added_user_ids=[111L])
+    actual = converters.ConvertAmendment(amend, self.users_by_id)
+    self.assertEqual('Owner', actual.field_name)
+    self.assertEqual('one@example.com', actual.new_or_delta_value)
+    self.assertEqual('', actual.old_value)
+
+    amend = tracker_pb2.Amendment(
+        field=tracker_pb2.FieldID.CC,
+        added_user_ids=[111L], removed_user_ids=[222L])
+    actual = converters.ConvertAmendment(amend, self.users_by_id)
+    self.assertEqual('Cc', actual.field_name)
+    self.assertEqual(
+      '-two@example.com one@example.com', actual.new_or_delta_value)
+    self.assertEqual('', actual.old_value)
+
+    amend = tracker_pb2.Amendment(
+        field=tracker_pb2.FieldID.CUSTOM, custom_field_name='EstDays',
+        newvalue='12')
+    actual = converters.ConvertAmendment(amend, self.users_by_id)
+    self.assertEqual('EstDays', actual.field_name)
+    self.assertEqual('12', actual.new_or_delta_value)
+    self.assertEqual('', actual.old_value)
+
+  @patch('tracker.attachment_helpers.SignAttachmentID')
+  def testConvertAttachment(self, mock_SignAttachmentID):
+    mock_SignAttachmentID.return_value = 2
+    attach = tracker_pb2.Attachment(
+        attachment_id=1, mimetype='image/png', filename='example.png',
+        filesize=12345)
+
+    actual = converters.ConvertAttachment(attach, 'proj')
+
+    expected = issue_objects_pb2.Attachment(
+        attachment_id=1, filename='example.png',
+        size=12345, content_type='image/png',
+        thumbnail_url='attachment?aid=1&signed_aid=2&inline=1&thumb=1',
+        view_url='attachment?aid=1&signed_aid=2&inline=1',
+        download_url='attachment?aid=1&signed_aid=2')
+    self.assertEqual(expected, actual)
+
+  def testConvertComment(self):
+    """We can convert a protorpc IssueComment to a protoc Comment."""
+    now = 1234567890
+    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, project_name='proj')
+    comment = tracker_pb2.IssueComment(
+        id=101, project_id=789, user_id=111L, timestamp=now,
+        content='a comment', sequence=12)
+
+    # Normal comment.
+    actual = converters.ConvertComment(
+        issue, comment, self.users_by_id, self.config, {}, None)
+    expected = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=12, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='a comment', is_spam=False)
+    self.assertEqual(expected, actual)
+
+    # Comment that was deleted and now viewed by comment author.
+    comment.deleted_by = 111L
+    actual = converters.ConvertComment(
+        issue, comment, self.users_by_id, self.config, {}, 111L)
+    expected = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=12, is_deleted=True,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='a comment', is_spam=False)
+    self.assertEqual(expected, actual)
+
+    # Comment that was deleted and now viewed by some other user.
+    actual = converters.ConvertComment(
+        issue, comment, self.users_by_id, self.config, {}, 222L)
+    expected = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=12, is_deleted=True,
+        timestamp=now, is_spam=False)
+    self.assertEqual(expected, actual)
+    comment.deleted_by = None
+
+    # Description.
+    comment.is_description = True
+    actual = converters.ConvertComment(
+        issue, comment, self.users_by_id, self.config, {101: 1}, None)
+    expected = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=12, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='a comment', is_spam=False, description_num=1)
+    self.assertEqual(expected, actual)
+    comment.is_description = False
+
+    # Comment on an approval.
+    self.config.field_defs.append(tracker_pb2.FieldDef(
+        field_id=11, project_id=789, field_name='Accessibility',
+        field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE,
+        applicable_type='Launch'))
+    self.config.approval_defs.append(tracker_pb2.ApprovalDef(
+        approval_id=11, approver_ids=[111L], survey='survey 1'))
+    comment.approval_id = 11
+    actual = converters.ConvertComment(
+        issue, comment, self.users_by_id, self.config, {}, None)
+    expected = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=12, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='a comment', is_spam=False,
+        approval_ref=common_pb2.FieldRef(field_name='Accessibility'))
+    self.assertEqual(expected, actual)
+
+  def testConvertCommentList(self):
+    """We can convert a list of comments."""
+    now = 1234567890
+    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, project_name='proj')
+    comment_0 = tracker_pb2.IssueComment(
+        id=100, project_id=789, user_id=111L, timestamp=now,
+        content='a description', sequence=0, is_description=True)
+    comment_1 = tracker_pb2.IssueComment(
+        id=101, project_id=789, user_id=222L, timestamp=now,
+        content='a comment', sequence=1)
+    comment_2 = tracker_pb2.IssueComment(
+        id=102, project_id=789, user_id=222L, timestamp=now,
+        content='deleted comment', sequence=2, deleted_by=111L)
+    comment_3 = tracker_pb2.IssueComment(
+        id=103, project_id=789, user_id=111L, timestamp=now,
+        content='another desc', sequence=3, is_description=True)
+
+    actual = converters.ConvertCommentList(
+        issue, [comment_0, comment_1, comment_2, comment_3], self.users_by_id,
+        self.config, 222L)
+
+    expected_0 = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=0, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='a description', is_spam=False,
+        description_num=1)
+    expected_1 = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=1, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=222L, display_name='two@example.com'),
+        timestamp=now, content='a comment', is_spam=False)
+    expected_2 = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=2, is_deleted=True,
+        commenter=common_pb2.UserRef(
+            user_id=222L, display_name='two@example.com'),
+        timestamp=now, content='deleted comment', is_spam=False)
+    expected_3 = issue_objects_pb2.Comment(
+        project_name='proj', local_id=1, sequence_num=3, is_deleted=False,
+        commenter=common_pb2.UserRef(
+            user_id=111L, display_name='one@example.com'),
+        timestamp=now, content='another desc', is_spam=False,
+        description_num=2)
+    self.assertEqual(expected_0, actual[0])
+    self.assertEqual(expected_1, actual[1])
+    self.assertEqual(expected_2, actual[2])
+    self.assertEqual(expected_3, actual[3])
+
+  def testIngestUserRefs(self):
+    """We can look up user IDs for protoc UserRefs."""
+    self.assertEqual([0], converters.IngestUserRefs([common_pb2.UserRef()]))
+
+    ref = common_pb2.UserRef(user_id=111L, display_name='user1@example.com')
+    self.assertEqual([111L], converters.IngestUserRefs([ref]))
+
+  def testIngestComponentRefs(self):
+    """We can look up component IDs for a list of protoc UserRefs."""
+    self.assertEqual([], converters.IngestComponentRefs([], self.config))
+
+    self.config.component_defs = [
+      tracker_pb2.ComponentDef(component_id=1, path='UI'),
+      tracker_pb2.ComponentDef(component_id=2, path='DB')]
+    refs = [common_pb2.ComponentRef(path='UI'),
+            common_pb2.ComponentRef(path='DB')]
+    self.assertEqual(
+        [1, 2], converters.IngestComponentRefs(refs, self.config))
+
+  def testIngestIssueDelta_Empty(self):
+    """An empty protorpc IssueDelta makes an empty protoc IssueDelta."""
+    delta = issues_pb2.IssueDelta()
+    actual = converters.IngestIssueDelta(
+        self.cnxn, 'user svc', delta, self.config)
+    expected = tracker_pb2.IssueDelta()
+    self.assertEqual(expected, actual)
+
+  def testIngestIssueDelta_BuiltInFields(self):
+    """We can create a protorpc IssueDelta from a protoc IssueDelta."""
+    self.config.component_defs = [
+      tracker_pb2.ComponentDef(component_id=1, path='UI')]
+    delta = issues_pb2.IssueDelta(
+        status=wrappers_pb2.StringValue(value='Fixed'),
+        owner_ref=common_pb2.UserRef(user_id=222L),
+        summary=wrappers_pb2.StringValue(value='New summary'),
+        cc_refs_add=[common_pb2.UserRef(user_id=333L)],
+        comp_refs_add=[common_pb2.ComponentRef(path='UI')],
+        label_refs_add=[common_pb2.LabelRef(label='Hot')])
+    actual = converters.IngestIssueDelta(
+        self.cnxn, 'user svc', delta, self.config)
+    expected = tracker_pb2.IssueDelta(
+        status='Fixed', owner_id=222L, summary='New summary',
+        cc_ids_add=[333L], comp_ids_add=[1],
+        labels_add=['Hot'])
+    self.assertEqual(expected, actual)
+
+  def testIngestIssueDelta_InvalidComponent(self):
+    """We reject a protorpc IssueDelta that has an invalid component."""
+    self.config.component_defs = [
+      tracker_pb2.ComponentDef(component_id=1, path='UI')]
+    delta = issues_pb2.IssueDelta(
+        comp_refs_add=[common_pb2.ComponentRef(path='XYZ')])
+    with self.assertRaises(exceptions.NoSuchComponentException):
+      converters.IngestIssueDelta(
+          self.cnxn, 'user svc', delta, self.config)
+
+  def testIngestIssueDelta_CustomFields(self):
+    """We can create a protorpc IssueDelta from a protoc IssueDelta."""
+    self.config.field_defs = [self.fd_1, self.fd_2, self.fd_3, self.fd_4]
+    delta = issues_pb2.IssueDelta(
+        field_vals_add=[
+            issue_objects_pb2.FieldValue(
+                value='string', field_ref=common_pb2.FieldRef(
+                    field_name='FirstField'))],
+        field_vals_remove=[
+            issue_objects_pb2.FieldValue(
+                value='34', field_ref=common_pb2.FieldRef(
+                    field_name='SecField'))],
+        fields_clear=[common_pb2.FieldRef(field_name='FirstField')])
+    actual = converters.IngestIssueDelta(
+        self.cnxn, self.services.user, delta, self.config)
+    self.assertEqual(actual.field_vals_add, [tracker_pb2.FieldValue(
+        str_value='string', field_id=1, derived=False)])
+    self.assertEqual(actual.field_vals_remove, [tracker_pb2.FieldValue(
+        int_value=34, field_id=2, derived=False)])
+    self.assertEqual(actual.fields_clear, [1])
+
+  def testIngestIssueDelta_InvalidCustomFields(self):
+    """We can create a protorpc IssueDelta from a protoc IssueDelta."""
+    # TODO(jrobbins): add and remove.
+    delta = issues_pb2.IssueDelta(
+        fields_clear=[common_pb2.FieldRef(field_name='FirstField')])
+    with self.assertRaises(exceptions.NoSuchFieldDefException):
+      converters.IngestIssueDelta(
+          self.cnxn, self.services.user, delta, self.config)
+
+  def testIngestIssueDelta_RelatedIssues(self):
+    """We can create a protorpc IssueDelta from a protoc IssueDelta."""
+    # TODO(jrobbins): handle related issues.
+    pass
+
+  def testIngestIssueDelta_InvalidRelatedIssues(self):
+    """We can create a protorpc IssueDelta from a protoc IssueDelta."""
+    # TODO(jrobbins): handle related issues.
+    pass
+
   def testIngestApprovalDelta(self):
     self.services.user.TestAddUser('user1@example.com', 111L)
     self.services.user.TestAddUser('user2@example.com', 222L)
 
     self.config.field_defs = [self.fd_1, self.fd_2, self.fd_3, self.fd_4]
 
-    approval_delta = issue_objects_pb2.ApprovalDelta(
+    approval_delta = issues_pb2.ApprovalDelta(
         status=issue_objects_pb2.APPROVED,
         approver_refs_add=[common_pb2.UserRef(user_id=111L)],
         approver_refs_remove=[common_pb2.UserRef(user_id=222L)],
@@ -381,6 +676,7 @@ class ConverterFunctionsTest(unittest.TestCase):
             issue_objects_pb2.FieldValue(
                 value='34', field_ref=common_pb2.FieldRef(
                     field_name='SecField'))],
+        fields_clear=[common_pb2.FieldRef(field_name='FirstField')]
         )
 
     actual = converters.IngestApprovalDelta(
@@ -394,6 +690,7 @@ class ConverterFunctionsTest(unittest.TestCase):
         str_value='string', field_id=1, derived=False)])
     self.assertEqual(actual.subfield_vals_remove, [tracker_pb2.FieldValue(
         int_value=34, field_id=2, derived=False)])
+    self.assertEqual(actual.subfields_clear, [1])
 
     # test a NOT_SET status is registered as None.
     approval_delta.status = issue_objects_pb2.NOT_SET

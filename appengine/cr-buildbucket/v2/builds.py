@@ -1,6 +1,7 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+
 """Provides functions specific to v2 builds."""
 
 import logging
@@ -14,16 +15,11 @@ import buildtags
 import model
 
 __all__ = [
-    'UnsupportedBuild',
     'MalformedBuild',
     'build_to_v2_partial',
     'status_to_v1',
     'status_to_v2',
 ]
-
-
-class UnsupportedBuild(Exception):
-  """A build cannot be converted to v2 format."""
 
 
 class MalformedBuild(Exception):
@@ -35,25 +31,29 @@ def build_to_v2_partial(build):
 
   The returned build does not include steps.
 
-  May raise UnsupportedBuild or MalformedBuild.
+  May raise MalformedBuild.
   """
   result_details = build.result_details or {}
+  params = (
+      build.parameters_actual
+      if build.parameters_actual is not None else build.parameters
+  )
   ret = build_pb2.Build(
       id=build.key.id(),
       builder=_get_builder_id(build),
       number=result_details.get('properties', {}).get('buildnumber') or 0,
       created_by=build.created_by.to_bytes(),
-      view_url=build.url,
       create_time=_dt2ts(build.create_time),
       start_time=_dt2ts(build.start_time),
       end_time=_dt2ts(build.complete_time),
       update_time=_dt2ts(build.update_time),
       input=build_pb2.Build.Input(
-          properties=_dict_to_struct(build.parameters.get('properties')),
+          properties=_dict_to_struct(params.get('properties')),
           experimental=build.experimental,
       ),
       output=build_pb2.Build.Output(
-          properties=_dict_to_struct(result_details.get('properties')),),
+          properties=_dict_to_struct(result_details.get('properties')),
+      ),
       infra=build_pb2.BuildInfra(
           buildbucket=build_pb2.BuildInfra.Buildbucket(canary=build.canary),
           swarming=build_pb2.BuildInfra.Swarming(
@@ -145,20 +145,15 @@ def _parse_tags(dest_msg, tags):
 
 
 def _get_builder_id(build):
-  builder = (build.parameters or {}).get(model.BUILDER_PARAMETER)
-  if not builder:
-    raise UnsupportedBuild(
-        'does not have %s parameter' % model.BUILDER_PARAMETER)
-
   bucket = build.bucket
   # in V2, we drop "luci.{project}." prefix.
   luci_prefix = 'luci.%s.' % build.project
   if bucket.startswith(luci_prefix):
     bucket = bucket[len(luci_prefix):]
-  return build_pb2.Builder.ID(
+  return build_pb2.BuilderID(
       project=build.project,
       bucket=bucket,
-      builder=builder,
+      builder=(build.parameters or {}).get(model.BUILDER_PARAMETER) or '',
   )
 
 

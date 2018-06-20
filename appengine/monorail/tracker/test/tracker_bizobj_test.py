@@ -65,6 +65,17 @@ class BizobjTest(unittest.TestCase):
     issue.cc_ids.extend([4, 5, 6])
     self.assertEquals(tracker_bizobj.GetCcIds(issue), [4, 5, 6, 1, 2, 3])
 
+  def testGetApproverIds(self):
+    issue = tracker_pb2.Issue()
+    self.assertEqual(tracker_bizobj.GetApproverIds(issue), [])
+
+    av_1 = tracker_pb2.ApprovalValue(approver_ids=[111L, 222L])
+    av_2 = tracker_pb2.ApprovalValue()
+    av_3 = tracker_pb2.ApprovalValue(approver_ids=[222L, 333L])
+    issue.approval_values = [av_1, av_2, av_3]
+    self.assertItemsEqual(
+        tracker_bizobj.GetApproverIds(issue), [111L, 222L, 333L])
+
   def testGetLabels(self):
     issue = tracker_pb2.Issue()
     self.assertEquals(tracker_bizobj.GetLabels(issue), [])
@@ -174,17 +185,6 @@ class BizobjTest(unittest.TestCase):
 
   def testFindPhase_None(self):
     self.assertIsNone(tracker_bizobj.FindPhase('ghost_phase', []))
-
-  def testFindIssueTemplate_Normal(self):
-    template = tracker_bizobj.MakeIssueTemplate(
-        'template', 'summary', 'Available', 111L, 'content', [], [], [], [])
-    templates = testing_helpers.DefaultTemplates()
-    templates.append(template)
-    self.assertEqual(
-        template, tracker_bizobj.FindIssueTemplate('template', templates))
-
-  def testFindIssueTemplate_Empty(self):
-    self.assertIsNone(tracker_bizobj.FindIssueTemplate('template', []))
 
   def testGetGrantedPerms_Empty(self):
     config = tracker_pb2.ProjectIssueConfig()
@@ -891,23 +891,26 @@ class BizobjTest(unittest.TestCase):
       1, None, 'added str', None, None, None, False)
     removed_fv = tracker_bizobj.MakeFieldValue(
       1, None, 'removed str', None, None, None, False)
+    clear_fvs = [24]
     actual = tracker_bizobj.MakeApprovalDelta(
         tracker_pb2.ApprovalStatus.APPROVED, 111L, [222L], [],
-        [added_fv], [removed_fv], set_on=1234)
+        [added_fv], [removed_fv], clear_fvs, set_on=1234)
     self.assertEqual(actual.status, tracker_pb2.ApprovalStatus.APPROVED)
     self.assertEqual(actual.setter_id, 111L)
     self.assertEqual(actual.set_on, 1234)
     self.assertEqual(actual.subfield_vals_add, [added_fv])
     self.assertEqual(actual.subfield_vals_remove, [removed_fv])
+    self.assertEqual(actual.subfields_clear, clear_fvs)
 
   def testMakeApprovalDelta_WithNones(self):
     added_fv = tracker_bizobj.MakeFieldValue(
       1, None, 'added str', None, None, None, False)
     removed_fv = tracker_bizobj.MakeFieldValue(
       1, None, 'removed str', None, None, None, False)
+    clear_fields = [2]
     actual = tracker_bizobj.MakeApprovalDelta(
         None, 111L, [222L], [],
-        [added_fv], [removed_fv])
+        [added_fv], [removed_fv], clear_fields)
     self.assertIsNone(actual.status)
     self.assertIsNone(actual.setter_id)
     self.assertIsNone(actual.set_on)

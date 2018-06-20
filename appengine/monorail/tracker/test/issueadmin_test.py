@@ -5,12 +5,14 @@
 
 """Tests for the issue admin pages."""
 
-import mock
 import mox
 import unittest
 
+from mock import Mock, patch
+
 from framework import permissions
 from framework import urls
+from proto import tracker_pb2
 from services import service_manager
 from services import template_svc
 from testing import fake
@@ -29,7 +31,7 @@ class TestBase(unittest.TestCase):
         config=fake.ConfigService(),
         user=fake.UserService(),
         issue=fake.IssueService(),
-        template=mock.Mock(spec=template_svc.TemplateService),
+        template=Mock(spec=template_svc.TemplateService),
         features=fake.FeaturesService())
     self.servlet = servlet_factory('req', 'res', services=self.services)
     self.project = self.services.project.TestAddProject(
@@ -47,6 +49,8 @@ class TestBase(unittest.TestCase):
     self.test_templates.append(self.test_template)
     self.services.template.GetProjectTemplates\
         .return_value = self.test_templates
+    self.services.template.GetTemplateSetForProject\
+        .return_value = [(12345, 'Test template', 0)]
 
   def tearDown(self):
     self.mox.UnsetStubs()

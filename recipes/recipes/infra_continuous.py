@@ -24,8 +24,9 @@ DEPS = [
   'recipe_engine/runtime',
   'recipe_engine/step',
 
-  'infra_system',
+  'infra_checkout',
   'infra_cipd',
+  'infra_system',
 ]
 
 
@@ -75,10 +76,10 @@ CIPD_PACKAGE_BUILDERS = {
     'native',
     'linux-arm',
     'linux-arm64',
-    'linux-mips64'
+    'linux-mips64',
     'linux-ppc64',
     'linux-ppc64le',
-    'linux-s390x'
+    'linux-s390x',
   ],
   'infra-packager-mac-64': ['native'],
   'infra-packager-win-32': ['native'],
@@ -92,42 +93,9 @@ CIPD_PACKAGE_BUILDERS = {
 }
 
 
-# Set of builders that build and upload LUCI binaries to Google Storage, for
-# clients that don't use CIPD (like chromium/src hooks).
-LEGACY_LUCI_BUILDERS = {
-  'infra-continuous-trusty-64',
-  'infra-continuous-mac-10.13-64',
-  'infra-continuous-win-64',
-}
-
-
 # A builder responsible for calling "deps.py bundle" to generate cipd bundles
 # with vendored go code. We need only one.
 GO_DEPS_BUNDLING_BUILDER = 'infra-continuous-trusty-64'
-
-
-def build_luci(api):
-  go_bin = api.path['checkout'].join('go', 'bin')
-  go_env = api.path['checkout'].join('go', 'env.py')
-  api.file.rmcontents('clean go bin', go_bin)
-
-  api.python(
-      'build luci-go', go_env,
-      ['go', 'install', 'go.chromium.org/luci/client/cmd/...'])
-
-  absfiles = api.file.listdir('listing go bin', go_bin,
-                              test_data=['file 1', 'file 2'])
-  with api.context(env={
-      'DEPOT_TOOLS_GSUTIL_BIN_DIR': api.path['cache'].join('gsutil')}):
-    api.python(
-        'upload go bin',
-        api.depot_tools.upload_to_google_storage_path,
-        ['-b', 'chromium-luci'] + absfiles)
-  for abspath in absfiles:
-    sha1 = api.file.read_text(
-        '%s sha1' % str(abspath.pieces[-1]), str(abspath) + '.sha1',
-        test_data='0123456789abcdeffedcba987654321012345678')
-    api.step.active_result.presentation.step_text = sha1
 
 
 PROPERTIES = {
@@ -138,15 +106,21 @@ PROPERTIES = {
 
 
 def RunSteps(api, buildername, official):
-  if buildername.startswith('infra-internal-continuous'):
+  if (buildername.startswith('infra-internal-continuous') or
+      buildername.startswith('infra-internal-packager')):
     project_name = 'infra_internal'
     repo_url = 'https://chrome-internal.googlesource.com/infra/infra_internal'
-  elif buildername.startswith('infra-continuous'):
+  elif (buildername.startswith('infra-continuous') or
+      buildername.startswith('infra-packager')):
     project_name = 'infra'
     repo_url = 'https://chromium.googlesource.com/infra/infra'
   else:  # pragma: no cover
     raise ValueError(
         'This recipe is not intended for builder %s. ' % buildername)
+
+  co = api.infra_checkout.checkout(
+      gclient_config_name=project_name,
+      internal=(project_name=='infra_internal'))
 
   # Prefix the system binary path to PATH so that all Python invocations will
   # use the system Python. This will ensure that packages built will be built
@@ -157,15 +131,14 @@ def RunSteps(api, buildername, official):
   # package containing a reference to the Python that was used to create it. In
   # order to control for this, we ensure that the Python is a system Python,
   # which resides at a fixed path.
-  api.gclient.set_config(project_name)
   with api.infra_system.system_env():
-    bot_update_step = api.bot_update.ensure_checkout()
-    api.gclient.runhooks()
+    co.gclient_runhooks()
+    co.ensure_go_env()
 
     # Whatever is checked out by bot_update. It is usually equal to
     # api.properties['revision'] except when the build was triggered manually
     # ('revision' property is missing in that case).
-    rev = bot_update_step.presentation.properties['got_revision']
+    rev = co.bot_update_step.presentation.properties['got_revision']
     build_main(api, buildername, official, project_name, repo_url, rev)
 
 
@@ -187,13 +160,6 @@ def build_main(api, buildername, official, project_name, repo_url, rev):
         api.python(
             'ccompute config test',
             'ccompute/scripts/ccompute_config.py', ['test'])
-
-    # This downloads Go third parties, so that the next step doesn't have junk
-    # output in it.
-    api.python(
-        'go third parties',
-        api.path['checkout'].join('go', 'env.py'),
-        ['go', 'version'])
 
     # Call 'deps.py bundle' to package dependencies specified in deps.lock into
     # a CIPD package. This is not strictly necessary, but it significantly
@@ -229,9 +195,6 @@ def build_main(api, buildername, official, project_name, repo_url, rev):
       api.infra_cipd.test(skip_if_cross_compiling=True)
       if official:
         api.infra_cipd.upload(api.infra_cipd.tags(repo_url, rev))
-
-  if official and buildername in LEGACY_LUCI_BUILDERS:
-    build_luci(api)
 
 
 def GenTests(api):
@@ -277,31 +240,33 @@ def GenTests(api):
           'https://chrome-internal.googlesource.com/infra/infra_internal')
 
   for official in [True, False]:
-    yield test(
+    yield (
+      test(
         'infra-internal-continuous-luci' + ('-official' if official else ''),
         is_luci=True,
         is_experimental=True,
         buildername='infra-internal-continuous-trusty-32',
         official=official,
         repository=
-            'https://chrome-internal.googlesource.com/infra/infra_internal',
-        buildbucket=json.dumps({
-          "build": {
-            "bucket": "luci.infra-internal.ci",
-            "created_by": "user:luci-scheduler@appspot.gserviceaccount.com",
-            "created_ts": 1527292217677440,
-            "id": "8945511751514863184",
-            "project": "infra-internal",
-            "tags": [
-              "builder:infra-internal-continuous-trusty-32",
-              ("buildset:commit/gitiles/chrome-internal.googlesource.com/" +
-                "infra/infra_internal/" +
-                "+/2d72510e447ab60a9728aeea2362d8be2cbd7789"),
-              "gitiles_ref:refs/heads/master",
-              "scheduler_invocation_id:9110941813804031728",
-              "user_agent:luci-scheduler",
-            ],
-          },
-          "hostname": "cr-buildbucket.appspot.com"
-        }),
+            'https://chrome-internal.googlesource.com/infra/infra_internal') +
+      api.buildbucket.ci_build(
+        'infra-internal', 'ci', 'infra-internal-continuous-trusty-32',
+        git_repo=(
+          'https://chrome-internal.googlesource.com/infra/infra_internal'))
       )
+
+  for official in [True, False]:
+    yield (
+      test(
+        'infra-internal-packager' + ('-official' if official else ''),
+        is_luci=True,
+        is_experimental=True,
+        buildername='infra-internal-packager-linux-32',
+        official=official,
+        repository=
+            'https://chrome-internal.googlesource.com/infra/infra_internal') +
+      api.buildbucket.ci_build(
+        'infra-internal', 'prod', 'infra-internal-packager-linux-32',
+        git_repo=(
+          'https://chrome-internal.googlesource.com/infra/infra_internal'))
+    )

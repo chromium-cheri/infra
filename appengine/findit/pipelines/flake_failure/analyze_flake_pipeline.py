@@ -13,7 +13,9 @@ from gae_libs.pipelines import pipeline
 from infra_api_clients import crrev
 from libs import analysis_status
 from libs import time_util
+from libs.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
+from model import result_status
 from pipelines.delay_pipeline import DelayPipeline
 from pipelines.flake_failure.create_and_submit_revert_pipeline import (
     CreateAndSubmitRevertInput)
@@ -56,11 +58,14 @@ class AnalyzeFlakeInput(StructuredObject):
   # The urlsafe key to the MasterFlakeAnalysis in progress.
   analysis_urlsafe_key = basestring
 
+  # Information on the exact commit position to analyze.
+  analyze_commit_position_parameters = NextCommitPositionOutput
+
   # The lower/upper bound commit positions not to exceed.
   commit_position_range = IntRange
 
-  # Information on the exact commit position to analyze.
-  analyze_commit_position_parameters = NextCommitPositionOutput
+  # Dimensions of the bot that will be used to trigger try jobs.
+  dimensions = ListOfBasestring
 
   # A flag indicating this pipeline was triggered by a human request.
   manually_triggered = bool
@@ -99,9 +104,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
     # TODO(crbug.com/847644): If error is set, report to ts_mon.
 
     # Monitor completion of pipeline.
-    monitoring.completed_pipelines.increment({
-        'type': 'flake'
-    })
+    monitoring.completed_pipelines.increment({'type': 'flake'})
 
   def RunImpl(self, parameters):
     analysis_urlsafe_key = parameters.analysis_urlsafe_key
@@ -125,6 +128,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
       if culprit_commit_position is None:
         # No culprit was identified. No further action.
         analysis.LogInfo('Analysis completed with no findings')
+        analysis.Update(result_status=result_status.NOT_FOUND_UNTRIAGED)
 
         # Report events to BQ.
         yield ReportAnalysisEventPipeline(
@@ -145,7 +149,8 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
       # Update the analysis' culprit.
       analysis.Update(
           confidence_in_culprit=confidence_score,
-          culprit_urlsafe_key=culprit.key.urlsafe())
+          culprit_urlsafe_key=culprit.key.urlsafe(),
+          result_status=result_status.FOUND_UNTRIAGED)
 
       # Determine the test's location for filing bugs.
       culprit_data_point = analysis.FindMatchingDataPointWithCommitPosition(
@@ -215,6 +220,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                 GetIsolateShaForCommitPositionParameters,
                 analysis_urlsafe_key=analysis_urlsafe_key,
                 commit_position=commit_position_to_analyze,
+                dimensions=parameters.dimensions,
                 revision=revision_to_analyze,
                 upper_bound_build_number=analysis.build_number))
 
@@ -242,6 +248,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                 analysis_urlsafe_key=analysis_urlsafe_key,
                 analyze_commit_position_parameters=next_commit_position_output,
                 commit_position_range=parameters.commit_position_range,
+                dimensions=parameters.dimensions,
                 manually_triggered=parameters.manually_triggered,
                 retries=0,
                 step_metadata=parameters.step_metadata))

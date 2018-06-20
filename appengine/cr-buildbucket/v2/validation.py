@@ -19,6 +19,7 @@ import errors
 class Error(Exception):
   """Raised on validation errors."""
 
+
 ################################################################################
 # Validation of common.proto messages.
 # The order of functions must match the order of messages in common.proto.
@@ -52,7 +53,7 @@ def validate_tags(string_pairs, mode):
 
 
 def validate_builder_id(builder_id):
-  """Validates build_pb2.Builder.ID."""
+  """Validates build_pb2.BuilderID."""
   _check_fields_truth(builder_id, ('project', 'bucket', 'builder'))
 
 
@@ -95,6 +96,7 @@ def validate_build_predicate(predicate):
 
 ################################################################################
 # Internals.
+
 
 def _validate_paged_request(req):
   """Validates req.page_size."""

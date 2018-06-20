@@ -82,6 +82,7 @@ class WorkEnv(object):
       raise permissions.PermissionException(
           'User is not allowed to view this project')
 
+
   def _AssertPermInProject(self, perm, project):
     """Make sure the user may use perm in the given project."""
     permitted = self.mc.perms.CanUsePerm(
@@ -200,7 +201,6 @@ class WorkEnv(object):
     with self.mc.profiler.Phase('getting project %r' % project_id):
       project = self.services.project.GetProject(
           self.mc.cnxn, project_id, use_cache=use_cache)
-
     self._AssertUserCanViewProject(project)
     return project
 
@@ -535,7 +535,8 @@ class WorkEnv(object):
     issue, approval_value = self.services.issue.GetIssueApproval(
         self.mc.cnxn, issue_id, approval_id)
 
-    self._AssertUserCanViewIssue(issue)
+    self._AssertPermInIssue(issue, permissions.EDIT_ISSUE)
+    config = self.GetProjectConfig(issue.project_id)
 
     if approval_delta.status:
       if not permissions.CanUpdateApprovalStatus(
@@ -554,13 +555,15 @@ class WorkEnv(object):
         'updating approval for issue %r, aprpoval %r' % (
             issue_id, approval_id)):
       comment_pb = self.services.issue.DeltaUpdateIssueApproval(
-          self.mc.cnxn, self.mc.auth.user_id, issue, approval_value,
+          self.mc.cnxn, self.mc.auth.user_id, config, issue, approval_value,
           approval_delta, comment=comment_content)
       send_notifications.PrepareAndSendApprovalChangeNotification(
-          issue_id, approval_id, self.mc.request.host, comment_pb.id)
+          issue_id, approval_id, framework_helpers.GetHostPort(), comment_pb.id)
+
+    return approval_value, comment_pb
 
   def UpdateIssue(self, issue, delta, comment_content, send_email=True):
-    """Update an issue, TODO: iff the signed in user may edit it.
+    """Update an issue with a set of changes and add a comment.
 
     Args:
       issue: Existing Issue PB for the issue to be modified.
@@ -571,8 +574,7 @@ class WorkEnv(object):
     Returns:
       Nothing.
     """
-    self._AssertUserCanViewIssue(issue)
-
+    self._AssertPermInIssue(issue, permissions.EDIT_ISSUE)
     config = self.GetProjectConfig(issue.project_id)
     old_owner_id = tracker_bizobj.GetOwnerId(issue)
 
