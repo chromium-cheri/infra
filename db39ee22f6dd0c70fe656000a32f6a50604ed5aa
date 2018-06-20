@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "13cb876d_7a21d53b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-20T19:38:45Z",
+      "side": 1,
+      "message": "The dependencies are gone because a manual rebase was done in the later patchsets of the conflicting CL. If we could check earlier patchsets of the conflicting CL, the dependencies should be there as the author mentioned in the bug report.",
+      "parentUuid": "76b0350d_330246a8",
+      "range": {
+        "startLine": 9,
+        "startChar": 119,
+        "endLine": 9,
+        "endChar": 216
+      },
+      "revId": "db39ee22f6dd0c70fe656000a32f6a50604ed5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a548efd6_cc52852b",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 3
