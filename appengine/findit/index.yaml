@@ -207,10 +207,11 @@ indexes:
       direction: desc
 
 # Flake detection
-- kind: FlakeOccurrence
+- kind: CQFalseRejectionFlakeOccurrence
   ancestor: yes
   properties:
-  - name: time_reported
+  - name: has_been_reported_to_monorail
+  - name: time_happened
 
 # Isolated build index
 - kind: IsolatedTarget
