@@ -8,7 +8,6 @@
   window.CS_env = {
       'token': '[format "js"][xhr_token][end]',
       'projectName': '[format "js"][projectname][end]',
-      'localId': '[format "js"][local_id][end]',
   };
   window.prpcClient = new window.chops.rpc.PrpcClient({
       insecure: Boolean(location.hostname === 'localhost'),

@@ -8,16 +8,16 @@ const PRIORITY_REGEX = /priority-(.+)/i;
  * The metadata view for a single issue. Contains information such as the owner.
  *
  */
-class MrMetadata extends Polymer.Element {
+class MrMetadata extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-metadata';
   }
 
   static get properties() {
     return {
-      id: {
-        type: Number,
-        value: 1111,
+      issue: {
+        type: Object,
+        statePath: 'issue',
       },
       links: {
         type: Array,
@@ -67,7 +67,6 @@ class MrMetadata extends Polymer.Element {
       users: {
         type: Array,
         value: [
-          {name: 'Owner', values: ['owner@chromium.org']},
           {name: 'TL', values: ['techlead@chromium.org']},
           {name: 'PM', values: ['pm@chromium.org']},
           {

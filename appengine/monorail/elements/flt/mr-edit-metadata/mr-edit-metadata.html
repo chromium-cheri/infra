@@ -1,4 +1,5 @@
 <link rel="import" href="../../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../mixins/redux-mixin.html">
 
 <dom-module id="mr-edit-metadata">
   <template>
@@ -51,7 +52,7 @@
     <div class="input-grid">
       <template is="dom-if" if="[[!isApproval]]">
         <label for="summaryInput">Summary:</label>
-        <input id="summaryInput" value$="[[summary]]" />
+        <input id="summaryInput" value$="[[issue.summary]]" />
       </template>
       <template is="dom-if" if="[[statuses]]">
         <label for="statusInput">Status:</label>
