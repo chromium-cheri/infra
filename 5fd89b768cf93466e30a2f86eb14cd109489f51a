@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5136d7ef_8853381e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-20T02:23:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd95b6c_708ec3b8",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "5fd89b768cf93466e30a2f86eb14cd109489f51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c10450b_38b1b1b1",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5fd89b768cf93466e30a2f86eb14cd109489f51a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b506434_6e87102c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-20T02:23:10Z",
+      "side": 1,
+      "message": "cr-buildbucket.builds.completed_BETA is partitioned, but it\u0027s different from test-results table because it\u0027s NOT partitioned by ingestion time:\nhttps://cloud.google.com/bigquery/docs/partitioned-tables\n\nFollowing example illustrates the difference.\nI ran the queries locally on June 20th 2:00AM UTC.\n\nFirst of all, for test-results table, which is partitioned by ingestion time, the _PARTITIONTIME is always the start of each day UTC.\n\nSELECT COUNT(*)\nFROM `test-results-hrd.events.test_results`\nWHERE _PARTITIONTIME \u003e\u003d TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)\n\nreturns 0. It makes sense because the latest partition time should be June 20th 12:00AM UTC.\n\nHowever, for cr-buildbucket table, which is NOT partitioned by ingestion time.\n\nSELECT COUNT(*)\nFROM `cr-buildbucket.builds.completed_BETA`\nWHERE create_time \u003e\u003d TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)\n\nreturns 1830.\n\nSo, for cr-buildbucket table, we don\u0027t need to increase it to two days, the partition makes the query execution more efficient under the hood, but shouldn\u0027t affect how users write queries.",
+      "parentUuid": "4c10450b_38b1b1b1",
+      "range": {
+        "startLine": 138,
+        "startChar": 62,
+        "endLine": 138,
+        "endChar": 76
+      },
+      "revId": "5fd89b768cf93466e30a2f86eb14cd109489f51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
