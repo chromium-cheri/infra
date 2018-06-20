@@ -795,6 +795,7 @@ class IssueTemplateView(template_helpers.PBProxy):
       setattr(self, 'label%d' % i, '')
 
     field_user_views = MakeFieldUserViews(mr.cnxn, template, user_service)
+
     self.field_values = []
     for fv in template.field_values:
       self.field_values.append(template_helpers.EZTItem(
@@ -829,7 +830,8 @@ def MakeFieldUserViews(cnxn, template, user_service):
 class ConfigView(template_helpers.PBProxy):
   """Make it easy to display most fields of a ProjectIssueConfig in EZT."""
 
-  def __init__(self, mr, services, config):
+  # TODO(CL): Remove `services` if possible
+  def __init__(self, mr, services, config, template=None, load_all_templates=False):
     """Gather data for the issue section of a project admin page.
 
     Args:
@@ -838,6 +840,8 @@ class ConfigView(template_helpers.PBProxy):
       services: Persist services with ProjectService, ConfigService, and
           UserService included.
       config: ProjectIssueConfig for the current project..
+      template (TemplateDef, optional): the current template.
+      load_all_templates (boolean): default False. If true loads self.templates.
 
     Returns:
       Project info in a dict suitable for EZT.
@@ -856,13 +860,22 @@ class ConfigView(template_helpers.PBProxy):
       else:
         self.closed_statuses.append(item)
 
-    template_set = services.template.GetProjectTemplates(mr.cnxn,
+    template_set = services.template.GetTemplateSetForProject(mr.cnxn,
         config.project_id)
-    self.templates = [
-        IssueTemplateView(mr, tmpl, services.user, config)
-        for tmpl in template_set.templates]
-    for index, template in enumerate(self.templates):
-      template.index = index
+    # TODO(CL): Filter can_view templates here
+    self.template_names = [ts[1] for ts in template_set]
+
+    if load_all_templates:
+      templates = services.template.GetProjectTemplates(mr.cnxn,
+          config.project_id)
+      self.templates = [
+          IssueTemplateView(mr, tmpl, services.user, config)
+          for tmpl in templates]
+      for index, template_view in enumerate(self.templates):
+        template_view.index = index
+
+    if template:
+      self.template_view = IssueTemplateView(mr, template, services.user, config)
 
     self.field_names = [  # TODO(jrobbins): field-level controls
         fd.field_name for fd in config.field_defs if not fd.is_deleted]

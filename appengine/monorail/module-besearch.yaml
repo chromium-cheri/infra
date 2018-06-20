@@ -23,8 +23,6 @@ handlers:
 - url: /_backend/.*
   script: monorailapp.app
 
-inbound_services:
-- warmup
 
 libraries:
 - name: endpoints
