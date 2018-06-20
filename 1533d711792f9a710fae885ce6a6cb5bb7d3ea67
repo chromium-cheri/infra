@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1cc5949_0ed478a6",
+        "filename": "crdx/chopsui/chops-timestamp.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-20T20:56:05Z",
+      "side": 1,
+      "message": "Noting that I did a Codesearch to find that chops-timestamp wasn\u0027t used by anyone except Monorail before making this change. https://cs.chromium.org/search/?q\u003dchops-timestamp\u0026sq\u003dpackage:chromium\u0026type\u003dcs \n\nI think using timestamp strings is a bit more practical than having users directly add date objects since in most cases people will want to make a timestamp based on some sort of data representation of a timestamp.",
+      "revId": "1533d711792f9a710fae885ce6a6cb5bb7d3ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
