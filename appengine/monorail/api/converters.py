@@ -16,11 +16,12 @@ import logging
 
 from api.api_proto import common_pb2
 from api.api_proto import issue_objects_pb2
+from framework import exceptions
 from framework import framework_constants
+from tracker import attachment_helpers
 from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_helpers
-from tracker import tracker_views
 from proto import tracker_pb2
 
 
@@ -43,16 +44,13 @@ def ConvertApproval(approval_value, users_by_id, config, phase=None):
   if fd:
     approval_name = fd.field_name
 
-  field_ref = common_pb2.FieldRef(field_name=approval_name)
+  field_ref = ConvertFieldRef(
+      approval_name, tracker_pb2.FieldTypes.APPROVAL_TYPE)
   approver_refs = ConvertUserRefs(approval_value.approver_ids, [], users_by_id)
   setter_ref = ConvertUserRef(approval_value.setter_id, None, users_by_id)
 
   status = ConvertApprovalStatus(approval_value.status)
   set_on = approval_value.set_on
-
-  fv_views = tracker_views.MakeAllFieldValueViews(
-      config, [], [], approval_value.subfield_values, users_by_id)
-  subfield_values = ConvertFieldValueViews(fv_views)
 
   phase_ref = issue_objects_pb2.PhaseRef()
   if phase:
@@ -61,7 +59,7 @@ def ConvertApproval(approval_value, users_by_id, config, phase=None):
   result = issue_objects_pb2.Approval(
       field_ref=field_ref, approver_refs=approver_refs,
       status=status, set_on=set_on, setter_ref=setter_ref,
-      subfield_values=subfield_values, phase_ref=phase_ref)
+      phase_ref=phase_ref)
   return result
 
 
@@ -146,25 +144,84 @@ def ConvertIssueRefs(issue_ids, related_refs_dict):
   return [ConvertIssueRef(related_refs_dict[iid]) for iid in issue_ids]
 
 
-def ConvertFieldValueItem(field_name, value, is_derived=False):
+def ConvertFieldValue(field_name, value, field_type, approval_name=None,
+                      phase_name=None, is_derived=False):
   """Convert one field value view item into a protoc FieldValue."""
   fv = issue_objects_pb2.FieldValue(
-      field_ref=common_pb2.FieldRef(field_name=field_name),
-      value=str(value.val),
+      field_ref=ConvertFieldRef(field_name, field_type),
+      value=str(value),
       is_derived=is_derived)
+  if phase_name:
+    fv.phase_ref.phase_name = phase_name
+  if approval_name:
+    fv.field_ref.approval_name = approval_name
+
   return fv
 
 
-# TODO(jrobbins): Refactor this to avoid needing to use view objects.
-def ConvertFieldValueViews(field_value_views):
-  """Convert FieldValueView objects to protoc FieldValue objects."""
-  result = []
-  for fvv in field_value_views:
-    result.extend([ConvertFieldValueItem(fvv.field_name, item)
-                   for item in fvv.values])
-    result.extend([ConvertFieldValueItem(fvv.field_name, item, is_derived=True)
-                   for item in fvv.derived_values])
-  return result
+def ConvertFieldType(field_type):
+  """Use the given protorpc FieldTypes enum to create a protoc FieldType."""
+  return common_pb2.FieldType.Value(field_type.name)
+
+
+def ConvertFieldRef(field_name, field_type):
+  """Convert a field name and protorpc FieldType into a protoc FieldRef."""
+  return common_pb2.FieldRef(field_name=field_name,
+                             type=ConvertFieldType(field_type))
+
+
+def ConvertFieldValues(
+    config, labels, derived_labels, field_values, users_by_id, phases=None):
+  """Convert lists of labels and field_values to protoc FieldValues."""
+  fvs = []
+  phase_names_by_id = {phase.phase_id: phase.name for phase in phases or []}
+  fds_by_id = {fd.field_id:fd for fd in config.field_defs}
+  enum_names_by_lower = {
+      fd.field_name.lower(): fd.field_name for fd in config.field_defs
+      if fd.field_type == tracker_pb2.FieldTypes.ENUM_TYPE}
+
+  labels_by_prefix = tracker_bizobj.LabelsByPrefix(
+      labels, enum_names_by_lower.keys())
+  der_labels_by_prefix = tracker_bizobj.LabelsByPrefix(
+      derived_labels, enum_names_by_lower.keys())
+
+  for lower_field_name, values in labels_by_prefix.iteritems():
+    field_name = enum_names_by_lower.get(lower_field_name)
+    if not field_name:
+      continue
+    fvs.extend(
+        [ConvertFieldValue(
+            field_name, value, tracker_pb2.FieldTypes.ENUM_TYPE) for
+         value in values])
+
+  for lower_field_name, values in der_labels_by_prefix.iteritems():
+    field_name = enum_names_by_lower.get(lower_field_name)
+    if not field_name:
+      continue
+    fvs.extend(
+        [ConvertFieldValue(
+            field_name, value, tracker_pb2.FieldTypes.ENUM_TYPE,
+            is_derived=True) for value in values])
+
+  for fv in field_values:
+    value = tracker_bizobj.GetFieldValue(fv, users_by_id)
+    field_def = fds_by_id.get(fv.field_id)
+    field_name = ''
+    field_type = None
+    approval_name = None
+    if field_def:
+      field_name = field_def.field_name
+      field_type = field_def.field_type
+      if field_def.approval_id is not None:
+        approval_def = fds_by_id.get(field_def.approval_id)
+        if approval_def:
+          approval_name = approval_def.field_name
+
+    fvs.append(ConvertFieldValue(
+        field_name, value, field_type, approval_name=approval_name,
+        phase_name=phase_names_by_id.get(fv.phase_id), is_derived=fv.derived))
+
+  return fvs
 
 
 def ConvertIssue(issue, users_by_id, related_refs, config):
@@ -198,10 +255,9 @@ def ConvertIssue(issue, users_by_id, related_refs, config):
   if issue.merged_into:
     merged_into_issue_ref = ConvertIssueRef(related_refs[issue.merged_into])
 
-  field_value_views = tracker_views.MakeAllFieldValueViews(
-      config, issue.labels, issue.derived_labels, issue.field_values,
-      users_by_id)
-  field_values = ConvertFieldValueViews(field_value_views)
+  field_values = ConvertFieldValues(
+      config, issue.labels, issue.derived_labels,
+      issue.field_values, users_by_id, phases=issue.phases)
   approval_values = ConvertApprovalValues(
       issue.approval_values, issue.phases, users_by_id, config)
   reporter_ref = ConvertUserRef(issue.reporter_id, None, users_by_id)
@@ -231,8 +287,173 @@ def ConvertPhaseDef(phase):
   return phase_def
 
 
+def ConvertAmendment(amendment, users_by_id):
+  """Convert a protorpc Amendment to a protoc Amendment."""
+  field_name = tracker_bizobj.GetAmendmentFieldName(amendment)
+  new_value = tracker_bizobj.AmendmentString(amendment, users_by_id)
+  result = issue_objects_pb2.Amendment(
+      field_name=field_name, new_or_delta_value=new_value,
+      old_value=amendment.oldvalue)
+  return result
+
+
+def ConvertAttachment(attach, project_name):
+  """Convert a protorpc Attachment to a protoc Attachment."""
+  size, thumbnail_url, view_url, download_url = None, None, None, None
+  if not attach.deleted:
+    size = attach.filesize
+    download_url = attachment_helpers.GetDownloadURL(attach.attachment_id)
+    view_url = attachment_helpers.GetViewURL(attach, download_url, project_name)
+    thumbnail_url = attachment_helpers.GetThumbnailURL(attach, download_url)
+
+  result = issue_objects_pb2.Attachment(
+      attachment_id=attach.attachment_id, filename=attach.filename,
+      size=size, content_type=attach.mimetype,
+      is_deleted=attach.deleted, thumbnail_url=thumbnail_url,
+      view_url=view_url, download_url=download_url)
+  return result
+
+
+def ConvertComment(
+    issue, comment, users_by_id, config, description_nums,
+    logged_in_user_id):
+  """Convert a protorpc IssueComment to a protoc Comment."""
+  # TODO(jrobbins): Refactor these permission checks into WE.
+  is_deleted = bool(comment.deleted_by or users_by_id[comment.user_id].banned)
+  deletable_by_me = comment.user_id == logged_in_user_id  # TODO: CanDelete().
+  is_viewable = not is_deleted or deletable_by_me
+  inbound_message_visible = comment.user_id == logged_in_user_id
+
+  # TODO(jrobbins): Tell client which comments the current user can delete.
+  result = issue_objects_pb2.Comment(
+      project_name=issue.project_name,
+      local_id=issue.local_id,
+      sequence_num=comment.sequence,
+      is_deleted=is_deleted,
+      timestamp=comment.timestamp,
+      is_spam=comment.is_spam)
+
+  if is_viewable:
+    result.commenter.CopyFrom(
+        ConvertUserRef(comment.user_id, None, users_by_id))
+    result.content = comment.content
+    if inbound_message_visible and comment.inbound_message:
+      result.inbound_message = comment.inbound_message
+    result.amendments.extend([
+        ConvertAmendment(amend, users_by_id)
+        for amend in comment.amendments])
+    result.attachments.extend([
+        ConvertAttachment(attach, issue.project_name)
+        for attach in comment.attachments])
+    if comment.id in description_nums:
+      result.description_num = description_nums[comment.id]
+
+  fd = tracker_bizobj.FindFieldDefByID(comment.approval_id, config)
+  if fd:
+    result.approval_ref.field_name = fd.field_name
+
+  return result
+
+
+def ConvertCommentList(issue, comments, users_by_id, config, logged_in_user_id):
+  """Convert a list of protorpc IssueComments to protoc Comments."""
+  description_nums = {}
+  for comment in comments:
+    if comment.is_description:
+      description_nums[comment.id] = len(description_nums) + 1
+
+  result = [
+    ConvertComment(
+        issue, c, users_by_id, config, description_nums,
+        logged_in_user_id)
+    for c in comments]
+  return result
+
+
+def IngestUserRefs(user_refs):
+  """Return IDs of specified users or raise NoSuchUserException."""
+  # TODO(jrobbins): Handle both specified user_ids and specified email
+  # addresses, with autocreate option.
+  # TODO(jrobbins): Validate that the provided user_ids match existing users
+  # or raise NoSuchUserException.
+  # Note: user_id can be specified as 0 to clear the issue owner.
+  return [user_ref.user_id for user_ref in user_refs]
+
+
+def IngestComponentRefs(comp_refs, config):
+  """Return IDs of specified components or raise NoSuchComponentException."""
+  cids_by_path = {cd.path.lower(): cd.component_id
+                  for cd in config.component_defs}
+  result = []
+  for comp_ref in comp_refs:
+    cid = cids_by_path.get(comp_ref.path.lower())
+    if cid:
+      result.append(cid)
+    else:
+      raise exceptions.NoSuchComponentException()
+  return result
+
+
+def IngestFieldRefs(field_refs, config):
+  """Return IDs of specified fields or raise NoSuchFieldDefException."""
+  fids_by_name = {fd.field_name.lower(): fd.field_id
+                  for fd in config.field_defs}
+  result = []
+  for field_ref in field_refs:
+    fid = fids_by_name.get(field_ref.field_name.lower())
+    if fid:
+      result.append(fid)
+    else:
+      raise exceptions.NoSuchFieldDefException()
+  return result
+
+
+def IngestIssueDelta(cnxn, user_service, delta, config):
+  """Ingest a protoc IssueDelta and create a protorpc IssueDelta."""
+  status = None
+  if delta.HasField('status'):
+    status = delta.status.value
+  owner_id = None
+  if delta.HasField('owner_ref'):
+    owner_id = IngestUserRefs([delta.owner_ref])[0]
+  summary = None
+  if delta.HasField('summary'):
+    summary = delta.summary.value
+
+  cc_ids_add = IngestUserRefs(delta.cc_refs_add)
+  cc_ids_remove = IngestUserRefs(delta.cc_refs_remove)
+
+  comp_ids_add = IngestComponentRefs(delta.comp_refs_add, config)
+  comp_ids_remove = IngestComponentRefs(delta.comp_refs_remove, config)
+
+  labels_add = [lab_ref.label for lab_ref in delta.label_refs_add]
+  labels_remove = [lab_ref.label for lab_ref in delta.label_refs_remove]
+
+  field_vals_add = IngestFieldValues(
+      cnxn, user_service, delta.field_vals_add, config)
+  field_vals_remove = IngestFieldValues(
+      cnxn, user_service, delta.field_vals_remove, config)
+  fields_clear = IngestFieldRefs(delta.fields_clear, config)
+
+  # TODO(jrobbins): handle related issues
+  blocked_on_add = []
+  blocked_on_remove = []
+  blocking_add = []
+  blocking_remove = []
+  merged_into = None
+
+  result = tracker_bizobj.MakeIssueDelta(
+      status, owner_id, cc_ids_add, cc_ids_remove, comp_ids_add,
+      comp_ids_remove, labels_add, labels_remove, field_vals_add,
+      field_vals_remove, fields_clear, blocked_on_add, blocked_on_remove,
+      blocking_add, blocking_remove, merged_into, summary)
+  return result
+
+
 def IngestApprovalDelta(cnxn, user_service, approval_delta, setter_id, config):
   """Ingest a protoc ApprovalDelta and create a protorpc ApprovalDelta."""
+  fids_by_name = {fd.field_name.lower(): fd.field_id for
+                       fd in config.field_defs}
 
   approver_ids_add = [
       ref.user_id for ref in approval_delta.approver_refs_add]
@@ -242,6 +463,9 @@ def IngestApprovalDelta(cnxn, user_service, approval_delta, setter_id, config):
       cnxn, user_service, approval_delta.field_vals_add, config)
   sub_fvs_remove = IngestFieldValues(
       cnxn, user_service, approval_delta.field_vals_remove, config)
+  sub_fields_clear = [fids_by_name.get(clear.field_name.lower()) for
+                      clear in approval_delta.fields_clear
+                      if clear.field_name.lower() in fids_by_name]
 
   # protoc ENUMs default to the zero value (in this case: NOT_SET).
   # NOT_SET should only be allowed when an issue is first created.
@@ -252,8 +476,8 @@ def IngestApprovalDelta(cnxn, user_service, approval_delta, setter_id, config):
     status = IngestApprovalStatus(approval_delta.status)
 
   return tracker_bizobj.MakeApprovalDelta(
-      status, setter_id, approver_ids_add,
-      approver_ids_remove, sub_fvs_add, sub_fvs_remove)
+      status, setter_id, approver_ids_add, approver_ids_remove,
+      sub_fvs_add, sub_fvs_remove, sub_fields_clear)
 
 
 def IngestApprovalStatus(approval_status):

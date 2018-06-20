@@ -40,6 +40,15 @@ def GetCcIds(issue):
   return issue.cc_ids + issue.derived_cc_ids
 
 
+def GetApproverIds(issue):
+  """Get the Approvers' ids of an isuses approval_values."""
+  approver_ids = []
+  for av in issue.approval_values:
+    approver_ids.extend(av.approver_ids)
+
+  return list(set(approver_ids))
+
+
 def GetLabels(issue):
   """Get the labels of an issue, whether explicit or derived."""
   return issue.labels + issue.derived_labels
@@ -138,15 +147,6 @@ def FindPhase(name, phases):
   for phase in phases:
     if phase.name.lower() == name.lower():
       return phase
-
-  return None
-
-
-def FindIssueTemplate(template_name, project_templates):
-  """Find the specified issue template, or return None."""
-  for template in project_templates:
-    if template.name == template_name:
-      return template
 
   return None
 
@@ -745,12 +745,13 @@ def UsersInvolvedInTemplate(template):
 
 def MakeApprovalDelta(
     status, setter_id, approver_ids_add, approver_ids_remove,
-    subfield_vals_add, subfield_vals_remove, set_on=None):
+    subfield_vals_add, subfield_vals_remove, subfields_clear, set_on=None):
   approval_delta = tracker_pb2.ApprovalDelta(
       approver_ids_add=approver_ids_add,
       approver_ids_remove=approver_ids_remove,
       subfield_vals_add=subfield_vals_add,
-      subfield_vals_remove=subfield_vals_remove
+      subfield_vals_remove=subfield_vals_remove,
+      subfields_clear=subfields_clear
   )
   if status is not None:
     approval_delta.status = status
@@ -784,6 +785,54 @@ def MakeIssueDelta(
     delta.summary = summary
 
   return delta
+
+
+def ApplyFieldValueChanges(issue, config, fvs_add, fvs_remove, fields_clear):
+  """Updates the PB issue's field_values and returns an amendments list."""
+  (field_vals, update_fields_add,
+   update_fields_remove) = MergeFields(
+       issue.field_values, fvs_add, fvs_remove,
+       config.field_defs)
+
+  amendments = []
+  if update_fields_add or update_fields_remove:
+    issue.field_values = field_vals
+    for fd in config.field_defs:
+      added_values_this_field = [
+          fv for fv in update_fields_add if fv.field_id == fd.field_id]
+      if added_values_this_field:
+        amendments.append(MakeFieldAmendment(
+            fd.field_id, config,
+            [GetFieldValue(fv, {})
+             for fv in added_values_this_field],
+            old_values=[]))
+      removed_values_this_field = [
+          fv for fv in update_fields_remove if fv.field_id == fd.field_id]
+      if removed_values_this_field:
+        amendments.append(MakeFieldAmendment(
+            fd.field_id, config, [],
+            old_values=[GetFieldValue(fv, {})
+                        for fv in removed_values_this_field]))
+
+  if fields_clear:
+    field_clear_set = set(fields_clear)
+    revised_fields = []
+    for fd in config.field_defs:
+      if fd.field_id not in field_clear_set:
+        revised_fields.extend(
+            fv for fv in issue.field_values if fv.field_id == fd.field_id)
+      else:
+        amendments.append(
+            MakeFieldClearedAmendment(fd.field_id, config))
+        if fd.field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
+          prefix = fd.field_name.lower() + '-'
+          filtered_labels = [
+              lab for lab in issue.labels
+              if not lab.lower().startswith(prefix)]
+          issue.labels = filtered_labels
+
+    issue.field_values = revised_fields
+  return amendments
 
 
 def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
@@ -851,48 +900,10 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
         update_labels_add, update_labels_remove))
 
   # compute the set of custom fields added and removed
-  (field_vals, update_fields_add,
-   update_fields_remove) = MergeFields(
-       issue.field_values, delta.field_vals_add, delta.field_vals_remove,
-       config.field_defs)
-
-  if update_fields_add or update_fields_remove:
-    issue.field_values = field_vals
-    for fd in config.field_defs:
-      added_values_this_field = [
-          fv for fv in update_fields_add if fv.field_id == fd.field_id]
-      if added_values_this_field:
-        amendments.append(MakeFieldAmendment(
-            fd.field_id, config,
-            [GetFieldValue(fv, {})
-             for fv in added_values_this_field],
-            old_values=[]))
-      removed_values_this_field = [
-          fv for fv in update_fields_remove if fv.field_id == fd.field_id]
-      if removed_values_this_field:
-        amendments.append(MakeFieldAmendment(
-            fd.field_id, config, [],
-            old_values=[GetFieldValue(fv, {})
-                        for fv in removed_values_this_field]))
-
-  if delta.fields_clear:
-    field_clear_set = set(delta.fields_clear)
-    revised_fields = []
-    for fd in config.field_defs:
-      if fd.field_id not in field_clear_set:
-        revised_fields.extend(
-            fv for fv in issue.field_values if fv.field_id == fd.field_id)
-      else:
-        amendments.append(
-            MakeFieldClearedAmendment(fd.field_id, config))
-        if fd.field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
-          prefix = fd.field_name.lower() + '-'
-          filtered_labels = [
-              lab for lab in issue.labels
-              if not lab.lower().startswith(prefix)]
-          issue.labels = filtered_labels
-
-    issue.field_values = revised_fields
+  fv_amendments = ApplyFieldValueChanges(
+      issue, config, delta.field_vals_add, delta.field_vals_remove,
+      delta.fields_clear)
+  amendments.extend(fv_amendments)
 
   if delta.blocked_on_add or delta.blocked_on_remove:
     old_blocked_on = issue.blocked_on_iids

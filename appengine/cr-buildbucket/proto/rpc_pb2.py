@@ -21,13 +21,14 @@ DESCRIPTOR = _descriptor.FileDescriptor(
     package='buildbucket.v2',
     syntax='proto3',
     serialized_pb=_b(
-        '\n\trpc.proto\x12\x0e\x62uildbucket.v2\x1a google/protobuf/field_mask.proto\x1a\x0c\x63ommon.proto\x1a\x0b\x62uild.proto\"\x8c\x01\n\x0fGetBuildRequest\x12\n\n\x02id\x18\x01 \x01(\x03\x12+\n\x07\x62uilder\x18\x02 \x01(\x0b\x32\x1a.buildbucket.v2.Builder.ID\x12\x14\n\x0c\x62uild_number\x18\x03 \x01(\x05\x12*\n\x06\x66ields\x18\x64 \x01(\x0b\x32\x1a.google.protobuf.FieldMask\"\x9b\x01\n\x13SearchBuildsRequest\x12\x31\n\tpredicate\x18\x01 \x01(\x0b\x32\x1e.buildbucket.v2.BuildPredicate\x12*\n\x06\x66ields\x18\x64 \x01(\x0b\x32\x1a.google.protobuf.FieldMask\x12\x11\n\tpage_size\x18\x65 \x01(\x05\x12\x12\n\npage_token\x18\x66 \x01(\t\"V\n\x14SearchBuildsResponse\x12%\n\x06\x62uilds\x18\x01 \x03(\x0b\x32\x15.buildbucket.v2.Build\x12\x17\n\x0fnext_page_token\x18\x64 \x01(\t\"\xa7\x02\n\x0e\x42uildPredicate\x12+\n\x07\x62uilder\x18\x01 \x01(\x0b\x32\x1a.buildbucket.v2.Builder.ID\x12&\n\x06status\x18\x02 \x01(\x0e\x32\x16.buildbucket.v2.Status\x12\x34\n\x0egerrit_changes\x18\x03 \x03(\x0b\x32\x1c.buildbucket.v2.GerritChange\x12\x12\n\ncreated_by\x18\x05 \x01(\t\x12(\n\x04tags\x18\x06 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x12.\n\x0b\x63reate_time\x18\x07 \x01(\x0b\x32\x19.buildbucket.v2.TimeRange\x12\x1c\n\x14include_experimental\x18\x08 \x01(\x08\x32\xab\x01\n\x06\x42uilds\x12\x44\n\x08GetBuild\x12\x1f.buildbucket.v2.GetBuildRequest\x1a\x15.buildbucket.v2.Build\"\x00\x12[\n\x0cSearchBuilds\x12#.buildbucket.v2.SearchBuildsRequest\x1a$.buildbucket.v2.SearchBuildsResponse\"\x00\x42\x36Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3'
+        '\n\trpc.proto\x12\x0e\x62uildbucket.v2\x1a google/protobuf/field_mask.proto\x1a\x0c\x63ommon.proto\x1a\x0b\x62uild.proto\"\x8b\x01\n\x0fGetBuildRequest\x12\n\n\x02id\x18\x01 \x01(\x03\x12*\n\x07\x62uilder\x18\x02 \x01(\x0b\x32\x19.buildbucket.v2.BuilderID\x12\x14\n\x0c\x62uild_number\x18\x03 \x01(\x05\x12*\n\x06\x66ields\x18\x64 \x01(\x0b\x32\x1a.google.protobuf.FieldMask\"\x9b\x01\n\x13SearchBuildsRequest\x12\x31\n\tpredicate\x18\x01 \x01(\x0b\x32\x1e.buildbucket.v2.BuildPredicate\x12*\n\x06\x66ields\x18\x64 \x01(\x0b\x32\x1a.google.protobuf.FieldMask\x12\x11\n\tpage_size\x18\x65 \x01(\x05\x12\x12\n\npage_token\x18\x66 \x01(\t\"V\n\x14SearchBuildsResponse\x12%\n\x06\x62uilds\x18\x01 \x03(\x0b\x32\x15.buildbucket.v2.Build\x12\x17\n\x0fnext_page_token\x18\x64 \x01(\t\"\xa6\x02\n\x0e\x42uildPredicate\x12*\n\x07\x62uilder\x18\x01 \x01(\x0b\x32\x19.buildbucket.v2.BuilderID\x12&\n\x06status\x18\x02 \x01(\x0e\x32\x16.buildbucket.v2.Status\x12\x34\n\x0egerrit_changes\x18\x03 \x03(\x0b\x32\x1c.buildbucket.v2.GerritChange\x12\x12\n\ncreated_by\x18\x05 \x01(\t\x12(\n\x04tags\x18\x06 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x12.\n\x0b\x63reate_time\x18\x07 \x01(\x0b\x32\x19.buildbucket.v2.TimeRange\x12\x1c\n\x14include_experimental\x18\x08 \x01(\x08\x32\xab\x01\n\x06\x42uilds\x12\x44\n\x08GetBuild\x12\x1f.buildbucket.v2.GetBuildRequest\x1a\x15.buildbucket.v2.Build\"\x00\x12[\n\x0cSearchBuilds\x12#.buildbucket.v2.SearchBuildsRequest\x1a$.buildbucket.v2.SearchBuildsResponse\"\x00\x42\x36Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3'
     ),
     dependencies=[
         google_dot_protobuf_dot_field__mask__pb2.DESCRIPTOR,
         common__pb2.DESCRIPTOR,
         build__pb2.DESCRIPTOR,
-    ])
+    ]
+)
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 _GETBUILDREQUEST = _descriptor.Descriptor(
@@ -52,7 +53,8 @@ _GETBUILDREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='builder',
             full_name='buildbucket.v2.GetBuildRequest.builder',
@@ -68,7 +70,8 @@ _GETBUILDREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='build_number',
             full_name='buildbucket.v2.GetBuildRequest.build_number',
@@ -84,7 +87,8 @@ _GETBUILDREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='fields',
             full_name='buildbucket.v2.GetBuildRequest.fields',
@@ -100,7 +104,8 @@ _GETBUILDREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -111,7 +116,7 @@ _GETBUILDREQUEST = _descriptor.Descriptor(
     extension_ranges=[],
     oneofs=[],
     serialized_start=91,
-    serialized_end=231,
+    serialized_end=230,
 )
 
 _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
@@ -136,7 +141,8 @@ _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='fields',
             full_name='buildbucket.v2.SearchBuildsRequest.fields',
@@ -152,7 +158,8 @@ _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='page_size',
             full_name='buildbucket.v2.SearchBuildsRequest.page_size',
@@ -168,7 +175,8 @@ _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='page_token',
             full_name='buildbucket.v2.SearchBuildsRequest.page_token',
@@ -184,7 +192,8 @@ _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -194,8 +203,8 @@ _SEARCHBUILDSREQUEST = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=234,
-    serialized_end=389,
+    serialized_start=233,
+    serialized_end=388,
 )
 
 _SEARCHBUILDSRESPONSE = _descriptor.Descriptor(
@@ -220,7 +229,8 @@ _SEARCHBUILDSRESPONSE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='next_page_token',
             full_name='buildbucket.v2.SearchBuildsResponse.next_page_token',
@@ -236,7 +246,8 @@ _SEARCHBUILDSRESPONSE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -246,8 +257,8 @@ _SEARCHBUILDSRESPONSE = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=391,
-    serialized_end=477,
+    serialized_start=390,
+    serialized_end=476,
 )
 
 _BUILDPREDICATE = _descriptor.Descriptor(
@@ -272,7 +283,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='status',
             full_name='buildbucket.v2.BuildPredicate.status',
@@ -288,7 +300,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='gerrit_changes',
             full_name='buildbucket.v2.BuildPredicate.gerrit_changes',
@@ -304,7 +317,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='created_by',
             full_name='buildbucket.v2.BuildPredicate.created_by',
@@ -320,7 +334,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='tags',
             full_name='buildbucket.v2.BuildPredicate.tags',
@@ -336,7 +351,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='create_time',
             full_name='buildbucket.v2.BuildPredicate.create_time',
@@ -352,7 +368,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='include_experimental',
             full_name='buildbucket.v2.BuildPredicate.include_experimental',
@@ -368,7 +385,8 @@ _BUILDPREDICATE = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -378,24 +396,26 @@ _BUILDPREDICATE = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=480,
-    serialized_end=775,
+    serialized_start=479,
+    serialized_end=773,
 )
 
-_GETBUILDREQUEST.fields_by_name['builder'].message_type = build__pb2._BUILDER_ID
+_GETBUILDREQUEST.fields_by_name['builder'].message_type = build__pb2._BUILDERID
 _GETBUILDREQUEST.fields_by_name[
-    'fields'].message_type = google_dot_protobuf_dot_field__mask__pb2._FIELDMASK
+    'fields'
+].message_type = google_dot_protobuf_dot_field__mask__pb2._FIELDMASK
 _SEARCHBUILDSREQUEST.fields_by_name['predicate'].message_type = _BUILDPREDICATE
 _SEARCHBUILDSREQUEST.fields_by_name[
-    'fields'].message_type = google_dot_protobuf_dot_field__mask__pb2._FIELDMASK
+    'fields'
+].message_type = google_dot_protobuf_dot_field__mask__pb2._FIELDMASK
 _SEARCHBUILDSRESPONSE.fields_by_name['builds'].message_type = build__pb2._BUILD
-_BUILDPREDICATE.fields_by_name['builder'].message_type = build__pb2._BUILDER_ID
+_BUILDPREDICATE.fields_by_name['builder'].message_type = build__pb2._BUILDERID
 _BUILDPREDICATE.fields_by_name['status'].enum_type = common__pb2._STATUS
-_BUILDPREDICATE.fields_by_name[
-    'gerrit_changes'].message_type = common__pb2._GERRITCHANGE
+_BUILDPREDICATE.fields_by_name['gerrit_changes'
+                              ].message_type = common__pb2._GERRITCHANGE
 _BUILDPREDICATE.fields_by_name['tags'].message_type = common__pb2._STRINGPAIR
-_BUILDPREDICATE.fields_by_name[
-    'create_time'].message_type = common__pb2._TIMERANGE
+_BUILDPREDICATE.fields_by_name['create_time'
+                              ].message_type = common__pb2._TIMERANGE
 DESCRIPTOR.message_types_by_name['GetBuildRequest'] = _GETBUILDREQUEST
 DESCRIPTOR.message_types_by_name['SearchBuildsRequest'] = _SEARCHBUILDSREQUEST
 DESCRIPTOR.message_types_by_name['SearchBuildsResponse'] = _SEARCHBUILDSRESPONSE
@@ -408,7 +428,8 @@ GetBuildRequest = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_GETBUILDREQUEST,
         __module__='rpc_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.GetBuildRequest)
-    ))
+    )
+)
 _sym_db.RegisterMessage(GetBuildRequest)
 
 SearchBuildsRequest = _reflection.GeneratedProtocolMessageType(
@@ -418,7 +439,8 @@ SearchBuildsRequest = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_SEARCHBUILDSREQUEST,
         __module__='rpc_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.SearchBuildsRequest)
-    ))
+    )
+)
 _sym_db.RegisterMessage(SearchBuildsRequest)
 
 SearchBuildsResponse = _reflection.GeneratedProtocolMessageType(
@@ -428,7 +450,8 @@ SearchBuildsResponse = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_SEARCHBUILDSRESPONSE,
         __module__='rpc_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.SearchBuildsResponse)
-    ))
+    )
+)
 _sym_db.RegisterMessage(SearchBuildsResponse)
 
 BuildPredicate = _reflection.GeneratedProtocolMessageType(
@@ -438,11 +461,13 @@ BuildPredicate = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_BUILDPREDICATE,
         __module__='rpc_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.BuildPredicate)
-    ))
+    )
+)
 _sym_db.RegisterMessage(BuildPredicate)
 
 DESCRIPTOR.has_options = True
 DESCRIPTOR._options = _descriptor._ParseOptions(
     descriptor_pb2.FileOptions(),
-    _b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb'))
+    _b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb')
+)
 # @@protoc_insertion_point(module_scope)

@@ -22,14 +22,15 @@ DESCRIPTOR = _descriptor.FileDescriptor(
     package='buildbucket.v2',
     syntax='proto3',
     serialized_pb=_b(
-        '\n\x0b\x62uild.proto\x12\x0e\x62uildbucket.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0c\x63ommon.proto\x1a\nstep.proto\"\xc9\x07\n\x05\x42uild\x12\n\n\x02id\x18\x01 \x01(\x03\x12+\n\x07\x62uilder\x18\x02 \x01(\x0b\x32\x1a.buildbucket.v2.Builder.ID\x12\x0e\n\x06number\x18\x03 \x01(\x05\x12\x12\n\ncreated_by\x18\x04 \x01(\t\x12\x10\n\x08view_url\x18\x05 \x01(\t\x12/\n\x0b\x63reate_time\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12.\n\nstart_time\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12,\n\x08\x65nd_time\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12/\n\x0bupdate_time\x18\t \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12&\n\x06status\x18\x0c \x01(\x0e\x32\x16.buildbucket.v2.Status\x12\x42\n\x14infra_failure_reason\x18\r \x01(\x0b\x32\".buildbucket.v2.InfraFailureReasonH\x00\x12\x35\n\rcancel_reason\x18\x0e \x01(\x0b\x32\x1c.buildbucket.v2.CancelReasonH\x00\x12*\n\x05input\x18\x0f \x01(\x0b\x32\x1b.buildbucket.v2.Build.Input\x12,\n\x06output\x18\x10 \x01(\x0b\x32\x1c.buildbucket.v2.Build.Output\x12#\n\x05steps\x18\x11 \x03(\x0b\x32\x14.buildbucket.v2.Step\x12)\n\x05infra\x18\x12 \x01(\x0b\x32\x1a.buildbucket.v2.BuildInfra\x12(\n\x04tags\x18\x13 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x1a\xb7\x01\n\x05Input\x12+\n\nproperties\x18\x01 \x01(\x0b\x32\x17.google.protobuf.Struct\x12\x35\n\x0egitiles_commit\x18\x02 \x01(\x0b\x32\x1d.buildbucket.v2.GitilesCommit\x12\x34\n\x0egerrit_changes\x18\x03 \x03(\x0b\x32\x1c.buildbucket.v2.GerritChange\x12\x14\n\x0c\x65xperimental\x18\x05 \x01(\x08\x1aO\n\x06Output\x12+\n\nproperties\x18\x01 \x01(\x0b\x32\x17.google.protobuf.Struct\x12\x18\n\x10summary_markdown\x18\x02 \x01(\tB\x0f\n\rstatus_reason\"4\n\x0c\x43\x61ncelReason\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x13\n\x0b\x63\x61nceled_by\x18\x02 \x01(\t\"B\n\x12InfraFailureReason\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x1b\n\x13resource_exhaustion\x18\x02 \x01(\x08\"\xf9\x03\n\nBuildInfra\x12;\n\x0b\x62uildbucket\x18\x01 \x01(\x0b\x32&.buildbucket.v2.BuildInfra.Buildbucket\x12\x35\n\x08swarming\x18\x02 \x01(\x0b\x32#.buildbucket.v2.BuildInfra.Swarming\x12\x31\n\x06logdog\x18\x03 \x01(\x0b\x32!.buildbucket.v2.BuildInfra.LogDog\x1a>\n\x0b\x42uildbucket\x12\x1f\n\x17service_config_revision\x18\x02 \x01(\t\x12\x0e\n\x06\x63\x61nary\x18\x04 \x01(\x08\x1a\xc6\x01\n\x08Swarming\x12\x10\n\x08hostname\x18\x01 \x01(\t\x12\x0f\n\x07task_id\x18\x02 \x01(\t\x12\x1c\n\x14task_service_account\x18\x03 \x01(\t\x12\x10\n\x08priority\x18\x04 \x01(\x05\x12\x33\n\x0ftask_dimensions\x18\x05 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x12\x32\n\x0e\x62ot_dimensions\x18\x06 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x1a;\n\x06LogDog\x12\x10\n\x08hostname\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\x0e\n\x06prefix\x18\x03 \x01(\t\"A\n\x07\x42uilder\x1a\x36\n\x02ID\x12\x0f\n\x07project\x18\x01 \x01(\t\x12\x0e\n\x06\x62ucket\x18\x02 \x01(\t\x12\x0f\n\x07\x62uilder\x18\x03 \x01(\tB6Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3'
+        '\n\x0b\x62uild.proto\x12\x0e\x62uildbucket.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0c\x63ommon.proto\x1a\nstep.proto\"\xbc\x07\n\x05\x42uild\x12\n\n\x02id\x18\x01 \x01(\x03\x12*\n\x07\x62uilder\x18\x02 \x01(\x0b\x32\x19.buildbucket.v2.BuilderID\x12\x0e\n\x06number\x18\x03 \x01(\x05\x12\x12\n\ncreated_by\x18\x04 \x01(\t\x12/\n\x0b\x63reate_time\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12.\n\nstart_time\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12,\n\x08\x65nd_time\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12/\n\x0bupdate_time\x18\t \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12&\n\x06status\x18\x0c \x01(\x0e\x32\x16.buildbucket.v2.Status\x12\x42\n\x14infra_failure_reason\x18\r \x01(\x0b\x32\".buildbucket.v2.InfraFailureReasonH\x00\x12\x35\n\rcancel_reason\x18\x0e \x01(\x0b\x32\x1c.buildbucket.v2.CancelReasonH\x00\x12*\n\x05input\x18\x0f \x01(\x0b\x32\x1b.buildbucket.v2.Build.Input\x12,\n\x06output\x18\x10 \x01(\x0b\x32\x1c.buildbucket.v2.Build.Output\x12#\n\x05steps\x18\x11 \x03(\x0b\x32\x14.buildbucket.v2.Step\x12)\n\x05infra\x18\x12 \x01(\x0b\x32\x1a.buildbucket.v2.BuildInfra\x12(\n\x04tags\x18\x13 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x1a\xb7\x01\n\x05Input\x12+\n\nproperties\x18\x01 \x01(\x0b\x32\x17.google.protobuf.Struct\x12\x35\n\x0egitiles_commit\x18\x02 \x01(\x0b\x32\x1d.buildbucket.v2.GitilesCommit\x12\x34\n\x0egerrit_changes\x18\x03 \x03(\x0b\x32\x1c.buildbucket.v2.GerritChange\x12\x14\n\x0c\x65xperimental\x18\x05 \x01(\x08\x1aO\n\x06Output\x12+\n\nproperties\x18\x01 \x01(\x0b\x32\x17.google.protobuf.Struct\x12\x18\n\x10summary_markdown\x18\x02 \x01(\tB\x0f\n\rstatus_reasonJ\x04\x08\x05\x10\x06\"4\n\x0c\x43\x61ncelReason\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x13\n\x0b\x63\x61nceled_by\x18\x02 \x01(\t\"B\n\x12InfraFailureReason\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x1b\n\x13resource_exhaustion\x18\x02 \x01(\x08\"\xf9\x03\n\nBuildInfra\x12;\n\x0b\x62uildbucket\x18\x01 \x01(\x0b\x32&.buildbucket.v2.BuildInfra.Buildbucket\x12\x35\n\x08swarming\x18\x02 \x01(\x0b\x32#.buildbucket.v2.BuildInfra.Swarming\x12\x31\n\x06logdog\x18\x03 \x01(\x0b\x32!.buildbucket.v2.BuildInfra.LogDog\x1a>\n\x0b\x42uildbucket\x12\x1f\n\x17service_config_revision\x18\x02 \x01(\t\x12\x0e\n\x06\x63\x61nary\x18\x04 \x01(\x08\x1a\xc6\x01\n\x08Swarming\x12\x10\n\x08hostname\x18\x01 \x01(\t\x12\x0f\n\x07task_id\x18\x02 \x01(\t\x12\x1c\n\x14task_service_account\x18\x03 \x01(\t\x12\x10\n\x08priority\x18\x04 \x01(\x05\x12\x33\n\x0ftask_dimensions\x18\x05 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x12\x32\n\x0e\x62ot_dimensions\x18\x06 \x03(\x0b\x32\x1a.buildbucket.v2.StringPair\x1a;\n\x06LogDog\x12\x10\n\x08hostname\x18\x01 \x01(\t\x12\x0f\n\x07project\x18\x02 \x01(\t\x12\x0e\n\x06prefix\x18\x03 \x01(\t\"=\n\tBuilderID\x12\x0f\n\x07project\x18\x01 \x01(\t\x12\x0e\n\x06\x62ucket\x18\x02 \x01(\t\x12\x0f\n\x07\x62uilder\x18\x03 \x01(\tB6Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3'
     ),
     dependencies=[
         google_dot_protobuf_dot_timestamp__pb2.DESCRIPTOR,
         google_dot_protobuf_dot_struct__pb2.DESCRIPTOR,
         common__pb2.DESCRIPTOR,
         step__pb2.DESCRIPTOR,
-    ])
+    ]
+)
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 _BUILD_INPUT = _descriptor.Descriptor(
@@ -54,7 +55,8 @@ _BUILD_INPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='gitiles_commit',
             full_name='buildbucket.v2.Build.Input.gitiles_commit',
@@ -70,7 +72,8 @@ _BUILD_INPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='gerrit_changes',
             full_name='buildbucket.v2.Build.Input.gerrit_changes',
@@ -86,7 +89,8 @@ _BUILD_INPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='experimental',
             full_name='buildbucket.v2.Build.Input.experimental',
@@ -102,7 +106,8 @@ _BUILD_INPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -112,8 +117,8 @@ _BUILD_INPUT = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=809,
-    serialized_end=992,
+    serialized_start=790,
+    serialized_end=973,
 )
 
 _BUILD_OUTPUT = _descriptor.Descriptor(
@@ -138,7 +143,8 @@ _BUILD_OUTPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='summary_markdown',
             full_name='buildbucket.v2.Build.Output.summary_markdown',
@@ -154,7 +160,8 @@ _BUILD_OUTPUT = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -164,8 +171,8 @@ _BUILD_OUTPUT = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=994,
-    serialized_end=1073,
+    serialized_start=975,
+    serialized_end=1054,
 )
 
 _BUILD = _descriptor.Descriptor(
@@ -190,7 +197,8 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='builder',
             full_name='buildbucket.v2.Build.builder',
@@ -206,7 +214,8 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='number',
             full_name='buildbucket.v2.Build.number',
@@ -222,7 +231,8 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='created_by',
             full_name='buildbucket.v2.Build.created_by',
@@ -238,27 +248,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
-        _descriptor.FieldDescriptor(
-            name='view_url',
-            full_name='buildbucket.v2.Build.view_url',
-            index=4,
-            number=5,
-            type=9,
-            cpp_type=9,
-            label=1,
-            has_default_value=False,
-            default_value=_b("").decode('utf-8'),
-            message_type=None,
-            enum_type=None,
-            containing_type=None,
-            is_extension=False,
-            extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='create_time',
             full_name='buildbucket.v2.Build.create_time',
-            index=5,
+            index=4,
             number=6,
             type=11,
             cpp_type=10,
@@ -270,11 +265,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='start_time',
             full_name='buildbucket.v2.Build.start_time',
-            index=6,
+            index=5,
             number=7,
             type=11,
             cpp_type=10,
@@ -286,11 +282,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='end_time',
             full_name='buildbucket.v2.Build.end_time',
-            index=7,
+            index=6,
             number=8,
             type=11,
             cpp_type=10,
@@ -302,11 +299,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='update_time',
             full_name='buildbucket.v2.Build.update_time',
-            index=8,
+            index=7,
             number=9,
             type=11,
             cpp_type=10,
@@ -318,11 +316,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='status',
             full_name='buildbucket.v2.Build.status',
-            index=9,
+            index=8,
             number=12,
             type=14,
             cpp_type=8,
@@ -334,11 +333,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='infra_failure_reason',
             full_name='buildbucket.v2.Build.infra_failure_reason',
-            index=10,
+            index=9,
             number=13,
             type=11,
             cpp_type=10,
@@ -350,11 +350,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='cancel_reason',
             full_name='buildbucket.v2.Build.cancel_reason',
-            index=11,
+            index=10,
             number=14,
             type=11,
             cpp_type=10,
@@ -366,11 +367,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='input',
             full_name='buildbucket.v2.Build.input',
-            index=12,
+            index=11,
             number=15,
             type=11,
             cpp_type=10,
@@ -382,11 +384,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='output',
             full_name='buildbucket.v2.Build.output',
-            index=13,
+            index=12,
             number=16,
             type=11,
             cpp_type=10,
@@ -398,11 +401,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='steps',
             full_name='buildbucket.v2.Build.steps',
-            index=14,
+            index=13,
             number=17,
             type=11,
             cpp_type=10,
@@ -414,11 +418,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='infra',
             full_name='buildbucket.v2.Build.infra',
-            index=15,
+            index=14,
             number=18,
             type=11,
             cpp_type=10,
@@ -430,11 +435,12 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='tags',
             full_name='buildbucket.v2.Build.tags',
-            index=16,
+            index=15,
             number=19,
             type=11,
             cpp_type=10,
@@ -446,7 +452,8 @@ _BUILD = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[
@@ -464,10 +471,11 @@ _BUILD = _descriptor.Descriptor(
             full_name='buildbucket.v2.Build.status_reason',
             index=0,
             containing_type=None,
-            fields=[]),
+            fields=[]
+        ),
     ],
     serialized_start=121,
-    serialized_end=1090,
+    serialized_end=1077,
 )
 
 _CANCELREASON = _descriptor.Descriptor(
@@ -492,7 +500,8 @@ _CANCELREASON = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='canceled_by',
             full_name='buildbucket.v2.CancelReason.canceled_by',
@@ -508,7 +517,8 @@ _CANCELREASON = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -518,8 +528,8 @@ _CANCELREASON = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1092,
-    serialized_end=1144,
+    serialized_start=1079,
+    serialized_end=1131,
 )
 
 _INFRAFAILUREREASON = _descriptor.Descriptor(
@@ -544,7 +554,8 @@ _INFRAFAILUREREASON = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='resource_exhaustion',
             full_name='buildbucket.v2.InfraFailureReason.resource_exhaustion',
@@ -560,7 +571,8 @@ _INFRAFAILUREREASON = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -570,8 +582,8 @@ _INFRAFAILUREREASON = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1146,
-    serialized_end=1212,
+    serialized_start=1133,
+    serialized_end=1199,
 )
 
 _BUILDINFRA_BUILDBUCKET = _descriptor.Descriptor(
@@ -597,7 +609,8 @@ _BUILDINFRA_BUILDBUCKET = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='canary',
             full_name='buildbucket.v2.BuildInfra.Buildbucket.canary',
@@ -613,7 +626,8 @@ _BUILDINFRA_BUILDBUCKET = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -623,8 +637,8 @@ _BUILDINFRA_BUILDBUCKET = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1396,
-    serialized_end=1458,
+    serialized_start=1383,
+    serialized_end=1445,
 )
 
 _BUILDINFRA_SWARMING = _descriptor.Descriptor(
@@ -649,7 +663,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='task_id',
             full_name='buildbucket.v2.BuildInfra.Swarming.task_id',
@@ -665,7 +680,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='task_service_account',
             full_name='buildbucket.v2.BuildInfra.Swarming.task_service_account',
@@ -681,7 +697,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='priority',
             full_name='buildbucket.v2.BuildInfra.Swarming.priority',
@@ -697,7 +714,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='task_dimensions',
             full_name='buildbucket.v2.BuildInfra.Swarming.task_dimensions',
@@ -713,7 +731,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='bot_dimensions',
             full_name='buildbucket.v2.BuildInfra.Swarming.bot_dimensions',
@@ -729,7 +748,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -739,8 +759,8 @@ _BUILDINFRA_SWARMING = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1461,
-    serialized_end=1659,
+    serialized_start=1448,
+    serialized_end=1646,
 )
 
 _BUILDINFRA_LOGDOG = _descriptor.Descriptor(
@@ -765,7 +785,8 @@ _BUILDINFRA_LOGDOG = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='project',
             full_name='buildbucket.v2.BuildInfra.LogDog.project',
@@ -781,7 +802,8 @@ _BUILDINFRA_LOGDOG = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='prefix',
             full_name='buildbucket.v2.BuildInfra.LogDog.prefix',
@@ -797,7 +819,8 @@ _BUILDINFRA_LOGDOG = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -807,8 +830,8 @@ _BUILDINFRA_LOGDOG = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1661,
-    serialized_end=1720,
+    serialized_start=1648,
+    serialized_end=1707,
 )
 
 _BUILDINFRA = _descriptor.Descriptor(
@@ -833,7 +856,8 @@ _BUILDINFRA = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='swarming',
             full_name='buildbucket.v2.BuildInfra.swarming',
@@ -849,7 +873,8 @@ _BUILDINFRA = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='logdog',
             full_name='buildbucket.v2.BuildInfra.logdog',
@@ -865,7 +890,8 @@ _BUILDINFRA = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[
@@ -879,20 +905,20 @@ _BUILDINFRA = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1215,
-    serialized_end=1720,
+    serialized_start=1202,
+    serialized_end=1707,
 )
 
-_BUILDER_ID = _descriptor.Descriptor(
-    name='ID',
-    full_name='buildbucket.v2.Builder.ID',
+_BUILDERID = _descriptor.Descriptor(
+    name='BuilderID',
+    full_name='buildbucket.v2.BuilderID',
     filename=None,
     file=DESCRIPTOR,
     containing_type=None,
     fields=[
         _descriptor.FieldDescriptor(
             name='project',
-            full_name='buildbucket.v2.Builder.ID.project',
+            full_name='buildbucket.v2.BuilderID.project',
             index=0,
             number=1,
             type=9,
@@ -905,10 +931,11 @@ _BUILDER_ID = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='bucket',
-            full_name='buildbucket.v2.Builder.ID.bucket',
+            full_name='buildbucket.v2.BuilderID.bucket',
             index=1,
             number=2,
             type=9,
@@ -921,10 +948,11 @@ _BUILDER_ID = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
         _descriptor.FieldDescriptor(
             name='builder',
-            full_name='buildbucket.v2.Builder.ID.builder',
+            full_name='buildbucket.v2.BuilderID.builder',
             index=2,
             number=3,
             type=9,
@@ -937,7 +965,8 @@ _BUILDER_ID = _descriptor.Descriptor(
             containing_type=None,
             is_extension=False,
             extension_scope=None,
-            options=None),
+            options=None
+        ),
     ],
     extensions=[],
     nested_types=[],
@@ -947,50 +976,35 @@ _BUILDER_ID = _descriptor.Descriptor(
     syntax='proto3',
     extension_ranges=[],
     oneofs=[],
-    serialized_start=1733,
-    serialized_end=1787,
-)
-
-_BUILDER = _descriptor.Descriptor(
-    name='Builder',
-    full_name='buildbucket.v2.Builder',
-    filename=None,
-    file=DESCRIPTOR,
-    containing_type=None,
-    fields=[],
-    extensions=[],
-    nested_types=[
-        _BUILDER_ID,
-    ],
-    enum_types=[],
-    options=None,
-    is_extendable=False,
-    syntax='proto3',
-    extension_ranges=[],
-    oneofs=[],
-    serialized_start=1722,
-    serialized_end=1787,
+    serialized_start=1709,
+    serialized_end=1770,
 )
 
 _BUILD_INPUT.fields_by_name[
-    'properties'].message_type = google_dot_protobuf_dot_struct__pb2._STRUCT
-_BUILD_INPUT.fields_by_name[
-    'gitiles_commit'].message_type = common__pb2._GITILESCOMMIT
-_BUILD_INPUT.fields_by_name[
-    'gerrit_changes'].message_type = common__pb2._GERRITCHANGE
+    'properties'
+].message_type = google_dot_protobuf_dot_struct__pb2._STRUCT
+_BUILD_INPUT.fields_by_name['gitiles_commit'
+                           ].message_type = common__pb2._GITILESCOMMIT
+_BUILD_INPUT.fields_by_name['gerrit_changes'
+                           ].message_type = common__pb2._GERRITCHANGE
 _BUILD_INPUT.containing_type = _BUILD
 _BUILD_OUTPUT.fields_by_name[
-    'properties'].message_type = google_dot_protobuf_dot_struct__pb2._STRUCT
+    'properties'
+].message_type = google_dot_protobuf_dot_struct__pb2._STRUCT
 _BUILD_OUTPUT.containing_type = _BUILD
-_BUILD.fields_by_name['builder'].message_type = _BUILDER_ID
+_BUILD.fields_by_name['builder'].message_type = _BUILDERID
 _BUILD.fields_by_name[
-    'create_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+    'create_time'
+].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
 _BUILD.fields_by_name[
-    'start_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+    'start_time'
+].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
 _BUILD.fields_by_name[
-    'end_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+    'end_time'
+].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
 _BUILD.fields_by_name[
-    'update_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+    'update_time'
+].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
 _BUILD.fields_by_name['status'].enum_type = common__pb2._STATUS
 _BUILD.fields_by_name['infra_failure_reason'].message_type = _INFRAFAILUREREASON
 _BUILD.fields_by_name['cancel_reason'].message_type = _CANCELREASON
@@ -1000,30 +1014,30 @@ _BUILD.fields_by_name['steps'].message_type = step__pb2._STEP
 _BUILD.fields_by_name['infra'].message_type = _BUILDINFRA
 _BUILD.fields_by_name['tags'].message_type = common__pb2._STRINGPAIR
 _BUILD.oneofs_by_name['status_reason'].fields.append(
-    _BUILD.fields_by_name['infra_failure_reason'])
-_BUILD.fields_by_name[
-    'infra_failure_reason'].containing_oneof = _BUILD.oneofs_by_name[
-        'status_reason']
+    _BUILD.fields_by_name['infra_failure_reason']
+)
+_BUILD.fields_by_name['infra_failure_reason'
+                     ].containing_oneof = _BUILD.oneofs_by_name['status_reason']
 _BUILD.oneofs_by_name['status_reason'].fields.append(
-    _BUILD.fields_by_name['cancel_reason'])
-_BUILD.fields_by_name['cancel_reason'].containing_oneof = _BUILD.oneofs_by_name[
-    'status_reason']
+    _BUILD.fields_by_name['cancel_reason']
+)
+_BUILD.fields_by_name['cancel_reason'
+                     ].containing_oneof = _BUILD.oneofs_by_name['status_reason']
 _BUILDINFRA_BUILDBUCKET.containing_type = _BUILDINFRA
-_BUILDINFRA_SWARMING.fields_by_name[
-    'task_dimensions'].message_type = common__pb2._STRINGPAIR
-_BUILDINFRA_SWARMING.fields_by_name[
-    'bot_dimensions'].message_type = common__pb2._STRINGPAIR
+_BUILDINFRA_SWARMING.fields_by_name['task_dimensions'
+                                   ].message_type = common__pb2._STRINGPAIR
+_BUILDINFRA_SWARMING.fields_by_name['bot_dimensions'
+                                   ].message_type = common__pb2._STRINGPAIR
 _BUILDINFRA_SWARMING.containing_type = _BUILDINFRA
 _BUILDINFRA_LOGDOG.containing_type = _BUILDINFRA
 _BUILDINFRA.fields_by_name['buildbucket'].message_type = _BUILDINFRA_BUILDBUCKET
 _BUILDINFRA.fields_by_name['swarming'].message_type = _BUILDINFRA_SWARMING
 _BUILDINFRA.fields_by_name['logdog'].message_type = _BUILDINFRA_LOGDOG
-_BUILDER_ID.containing_type = _BUILDER
 DESCRIPTOR.message_types_by_name['Build'] = _BUILD
 DESCRIPTOR.message_types_by_name['CancelReason'] = _CANCELREASON
 DESCRIPTOR.message_types_by_name['InfraFailureReason'] = _INFRAFAILUREREASON
 DESCRIPTOR.message_types_by_name['BuildInfra'] = _BUILDINFRA
-DESCRIPTOR.message_types_by_name['Builder'] = _BUILDER
+DESCRIPTOR.message_types_by_name['BuilderID'] = _BUILDERID
 
 Build = _reflection.GeneratedProtocolMessageType(
     'Build',
@@ -1036,7 +1050,8 @@ Build = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_BUILD_INPUT,
                 __module__='build_pb2'
                 # @@protoc_insertion_point(class_scope:buildbucket.v2.Build.Input)
-            )),
+            )
+        ),
         Output=_reflection.GeneratedProtocolMessageType(
             'Output',
             (_message.Message,),
@@ -1044,11 +1059,13 @@ Build = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_BUILD_OUTPUT,
                 __module__='build_pb2'
                 # @@protoc_insertion_point(class_scope:buildbucket.v2.Build.Output)
-            )),
+            )
+        ),
         DESCRIPTOR=_BUILD,
         __module__='build_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.Build)
-    ))
+    )
+)
 _sym_db.RegisterMessage(Build)
 _sym_db.RegisterMessage(Build.Input)
 _sym_db.RegisterMessage(Build.Output)
@@ -1060,7 +1077,8 @@ CancelReason = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_CANCELREASON,
         __module__='build_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.CancelReason)
-    ))
+    )
+)
 _sym_db.RegisterMessage(CancelReason)
 
 InfraFailureReason = _reflection.GeneratedProtocolMessageType(
@@ -1070,7 +1088,8 @@ InfraFailureReason = _reflection.GeneratedProtocolMessageType(
         DESCRIPTOR=_INFRAFAILUREREASON,
         __module__='build_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.InfraFailureReason)
-    ))
+    )
+)
 _sym_db.RegisterMessage(InfraFailureReason)
 
 BuildInfra = _reflection.GeneratedProtocolMessageType(
@@ -1084,7 +1103,8 @@ BuildInfra = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_BUILDINFRA_BUILDBUCKET,
                 __module__='build_pb2'
                 # @@protoc_insertion_point(class_scope:buildbucket.v2.BuildInfra.Buildbucket)
-            )),
+            )
+        ),
         Swarming=_reflection.GeneratedProtocolMessageType(
             'Swarming',
             (_message.Message,),
@@ -1092,7 +1112,8 @@ BuildInfra = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_BUILDINFRA_SWARMING,
                 __module__='build_pb2'
                 # @@protoc_insertion_point(class_scope:buildbucket.v2.BuildInfra.Swarming)
-            )),
+            )
+        ),
         LogDog=_reflection.GeneratedProtocolMessageType(
             'LogDog',
             (_message.Message,),
@@ -1100,37 +1121,32 @@ BuildInfra = _reflection.GeneratedProtocolMessageType(
                 DESCRIPTOR=_BUILDINFRA_LOGDOG,
                 __module__='build_pb2'
                 # @@protoc_insertion_point(class_scope:buildbucket.v2.BuildInfra.LogDog)
-            )),
+            )
+        ),
         DESCRIPTOR=_BUILDINFRA,
         __module__='build_pb2'
         # @@protoc_insertion_point(class_scope:buildbucket.v2.BuildInfra)
-    ))
+    )
+)
 _sym_db.RegisterMessage(BuildInfra)
 _sym_db.RegisterMessage(BuildInfra.Buildbucket)
 _sym_db.RegisterMessage(BuildInfra.Swarming)
 _sym_db.RegisterMessage(BuildInfra.LogDog)
 
-Builder = _reflection.GeneratedProtocolMessageType(
-    'Builder',
+BuilderID = _reflection.GeneratedProtocolMessageType(
+    'BuilderID',
     (_message.Message,),
     dict(
-        ID=_reflection.GeneratedProtocolMessageType(
-            'ID',
-            (_message.Message,),
-            dict(
-                DESCRIPTOR=_BUILDER_ID,
-                __module__='build_pb2'
-                # @@protoc_insertion_point(class_scope:buildbucket.v2.Builder.ID)
-            )),
-        DESCRIPTOR=_BUILDER,
+        DESCRIPTOR=_BUILDERID,
         __module__='build_pb2'
-        # @@protoc_insertion_point(class_scope:buildbucket.v2.Builder)
-    ))
-_sym_db.RegisterMessage(Builder)
-_sym_db.RegisterMessage(Builder.ID)
+        # @@protoc_insertion_point(class_scope:buildbucket.v2.BuilderID)
+    )
+)
+_sym_db.RegisterMessage(BuilderID)
 
 DESCRIPTOR.has_options = True
 DESCRIPTOR._options = _descriptor._ParseOptions(
     descriptor_pb2.FileOptions(),
-    _b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb'))
+    _b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb')
+)
 # @@protoc_insertion_point(module_scope)

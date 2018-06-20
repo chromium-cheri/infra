@@ -40,7 +40,6 @@ handlers:
 inbound_services:
 - mail
 - mail_bounce
-- warmup
 
 libraries:
 - name: endpoints

@@ -33,6 +33,7 @@ class MrApprovalCard extends Polymer.Element {
     return {
       title: String,
       approvalComments: Array,
+      gateName: String,
       survey: String,
       surveyTemplate: String,
       urls: Array,
@@ -44,10 +45,6 @@ class MrApprovalCard extends Polymer.Element {
         reflectToAttribute: true,
         computed: '_computeClass(_status)',
       },
-      editing: {
-        type: Boolean,
-        value: false,
-      },
       opened: {
         type: Boolean,
         reflectToAttribute: true,
@@ -58,6 +55,10 @@ class MrApprovalCard extends Polymer.Element {
         value: () => {
           return Object.keys(STATUS_CLASS_MAP);
         },
+      },
+      _availableStatuses: {
+        type: Array,
+        computed: '_filterStatuses(_status, statuses, _isApprovalOwner)',
       },
       _isApprovalOwner: {
         type: Boolean,
@@ -80,22 +81,26 @@ class MrApprovalCard extends Polymer.Element {
   }
 
   edit() {
-    this.editing = true;
+    this.$.editApproval.open();
   }
 
   cancel() {
-    this.editing = false;
+    this.$.editApproval.close();
   }
 
   save() {
-    this.editing = false;
+    const data = this.$.metadataForm.getData();
     let newLabels = Object.assign([], this.labels);
     newLabels.forEach((l) => {
       if (l.name === 'Status') {
-        l.values = [this.$.statusInput.value];
+        l.values = [data.status];
       }
     });
     this.labels = newLabels;
+    this.users = data.users;
+    this.urls = data.urls;
+
+    this.cancel();
   }
 
   toggleCard(evt) {
@@ -113,10 +118,6 @@ class MrApprovalCard extends Polymer.Element {
     return 'expand-more';
   }
 
-  _computeIsSelected(a, b) {
-    return a === b;
-  }
-
   _computeStatus(labels) {
     let status = labels.find((l) => (l.name === 'Status'));
     return status.values[0];
@@ -131,6 +132,16 @@ class MrApprovalCard extends Polymer.Element {
       return u.name == 'Approvers';
     });
     return approvers.values.includes(user);
+  }
+
+  _filterStatuses(status, statuses, isApprover) {
+    return statuses.filter((s) => {
+      // These statuses should only be set by approvers.
+      if (!isApprover && ['NA', 'Approved', 'NotApproved'].includes(s)) {
+        return false;
+      }
+      return s === status || s !== 'NotSet';
+    });
   }
 
   _openUserCards(isApprovalOwner) {
