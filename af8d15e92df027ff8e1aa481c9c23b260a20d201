@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9d8ed052_0557c29a",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-20T22:39:25Z",
+      "side": 1,
+      "message": "Fair point. But could we make the message clear what criteria it is: author of culprit has landed other CLs",
+      "parentUuid": "b2b6f459_f4e510a1",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "af8d15e92df027ff8e1aa481c9c23b260a20d201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e0695e6_67edffec",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 4

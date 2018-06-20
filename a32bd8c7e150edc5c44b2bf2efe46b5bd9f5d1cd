@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e48fdba_a5bcd1ec",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-20T22:39:25Z",
+      "side": 1,
+      "message": "is the given revision the culprit? it is not clear to someone outside Findit.",
+      "range": {
+        "startLine": 144,
+        "startChar": 48,
+        "endLine": 144,
+        "endChar": 55
+      },
+      "revId": "a32bd8c7e150edc5c44b2bf2efe46b5bd9f5d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
