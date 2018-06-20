@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "ac7e78a8_7066272a",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-20T17:16:05Z",
+      "side": 1,
+      "message": "FWIW I think Webpack isn\u0027t too bad though I think I do think the cool thing in the JavaScript world these days is to ditch your build system to use plain NPM scripts (basically just shell scripts). We could probably add file watching without Webpack. \n\nWe could also add bower_components and node_modules to our skip_files rule so they don\u0027t get served in prod, but this would mean that we couldn\u0027t directly load dependencies outside of our Vulcanized bundle(s), which can be an issue for loading things like polyfills. \n\nAlso, since Vulcanize doesn\u0027t support async/await, I believe Joanna ended up loading pRPC client outside of our Vulcanized bundle, and this is something I foresee potentially happening again. \n\nSo thinking about it more, I think we probably will want to eventually find a way to improve our building, but I think this is probably enough of an open question that we shouldn\u0027t necessarily block this CL on that. \n\nAnd it is true that technically we already have an XSS vulnerability in the form of our bower_components... Though I think this isn\u0027t completely solveable unless we started auditing our external deps. So if it\u0027s liveable, I think maybe we should just serve node_modules for now?",
+      "parentUuid": "03fb42ad_218413af",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
