@@ -6,16 +6,16 @@
  * The main entry point for a given launch issue.
  *
  */
-class MrApprovalPage extends Polymer.Element {
+class MrApprovalPage extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-approval-page';
   }
 
   static get properties() {
     return {
-      summary: String,
       issueId: {
         type: Number,
+        observer: '_issueIdChanged',
         computed: '_computeIssueId(queryParams.id)',
       },
       gates: Array,
@@ -32,6 +32,13 @@ class MrApprovalPage extends Polymer.Element {
         computed: '_computeUserMenuItems(_user, loginUrl, logoutUrl)',
       },
     };
+  }
+
+  _issueIdChanged(id) {
+    this.dispatch({
+      type: UPDATE_ISSUE_ID,
+      issueId: id,
+    });
   }
 
   _computeIssueId(id) {
