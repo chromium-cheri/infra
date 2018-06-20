@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc06584d_81264c60",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-20T23:03:05Z",
+      "side": 1,
+      "message": "My previous comment was for this one: it doesn\u0027t help much when it shows up in the log.\n\nThat makes it hard to debug when we have to do that based on the log.",
+      "range": {
+        "startLine": 110,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "8b845dd7377aba1de901264c3bc69c9345a0eadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
