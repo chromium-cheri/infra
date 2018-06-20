@@ -1,0 +1,13 @@
+{
+  "name": "chopsui",
+  "version": "0.0.1",
+  "description": "Shared Chops frontend elements.",
+  "dependencies": {
+    "@polymer/lit-element": "^0.5.2"
+  },
+  "devDependencies": {
+    "lerna": "^2.11.0",
+  },
+  "author": "Chrome Operations team",
+  "license": "ISC"
+}
