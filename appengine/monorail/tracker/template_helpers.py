@@ -165,10 +165,13 @@ def _GetPhasesAndApprovalsFromParsed(
   return phases, approvals
 
 
-def GatherApprovalsPageData(approval_values, tmpl_phases):
+def GatherApprovalsPageData(approval_values, tmpl_phases, config):
   """Create the page data necessary for filling in the launch-gates-table."""
   # TODO(jojwang): monorail:3576, replace this sort by adding order_by
   # when fetching phases at config_svc:488
+  deleted_approval_ids = [fd.field_id for fd in config.field_defs if
+                          fd.is_deleted and
+                          fd.field_type is tracker_pb2.FieldTypes.APPROVAL_TYPE]
   phases = tmpl_phases[:]
   phases.sort(key=lambda phase: phase.rank)
   required_approval_ids = []
@@ -177,7 +180,9 @@ def GatherApprovalsPageData(approval_values, tmpl_phases):
   phase_idx_by_id = {
         phase.phase_id:idx for idx, phase in enumerate(phases)}
   for av in approval_values:
-    if av.phase_id:
+    if av.approval_id in deleted_approval_ids:
+      continue
+    elif av.phase_id:
       prechecked_approvals.append(
           '%d_phase_%d' % (av.approval_id, phase_idx_by_id.get(av.phase_id)))
     else:
