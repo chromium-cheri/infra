@@ -52,6 +52,10 @@ class IssueEntryTest(unittest.TestCase):
     self.user = self.services.user.TestAddUser('to_pass_tests', 0L)
     self.services.features.TestAddHotlist(
         name='dontcare', summary='', owner_ids=[0L])
+    self.template = testing_helpers.DefaultTemplates()[1]
+    self.services.template.GetTemplateByName = Mock(return_value=self.template)
+    self.services.template.GetTemplateSetForProject = Mock(
+        return_value=[(1, 'name', False)])
 
     # Set-up for testing hotlist parsing.
     # Scenario:
@@ -75,9 +79,6 @@ class IssueEntryTest(unittest.TestCase):
         is_private=False)
 
     self.mox = mox.Mox()
-    template_set = tracker_pb2.TemplateSet(
-        templates=testing_helpers.DefaultTemplates())
-    self.services.template.GetProjectTemplates = Mock(return_value=template_set)
 
   def tearDown(self):
     self.testbed.deactivate()
@@ -111,6 +112,7 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry', services=self.services)
     mr.auth.user_view = framework_views.MakeUserView(
         'cnxn', self.services.user, 100)
+    mr.template_name = 'rutabaga'
 
     self.mox.StubOutWithMock(self.services.user, 'GetUser')
     self.services.user.GetUser(
@@ -125,40 +127,40 @@ class IssueEntryTest(unittest.TestCase):
     self.assertTrue(page_data['must_edit_summary'])
 
   def testGatherPageData_Approvals(self):
-     user = self.services.user.TestAddUser('user@invalid', 100)
-     mr = testing_helpers.MakeMonorailRequest(
-         path='/p/proj/issues/entry', services=self.services)
-     mr.auth.user_view = framework_views.MakeUserView(
-         'cnxn', self.services.user, 100)
+    user = self.services.user.TestAddUser('user@invalid', 100)
+    mr = testing_helpers.MakeMonorailRequest(
+        path='/p/proj/issues/entry', services=self.services)
+    mr.auth.user_view = framework_views.MakeUserView(
+        'cnxn', self.services.user, 100)
+    mr.template_name = 'rutabaga'
 
-     self.mox.StubOutWithMock(self.services.user, 'GetUser')
-     self.services.user.GetUser(
-         mox.IgnoreArg(), mox.IgnoreArg()).MultipleTimes().AndReturn(user)
-     self.mox.ReplayAll()
-     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
-     config.field_defs = [
-         tracker_bizobj.MakeFieldDef(
-             24, mr.project_id, 'UXReview',
-             tracker_pb2.FieldTypes.APPROVAL_TYPE, None, '', False, False,
-             False, None, None, '', False, '', '',
-             tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)]
-     self.services.config.StoreConfig(mr.cnxn, config)
-     templates = testing_helpers.DefaultTemplates()
-     templates[1].phases = [tracker_pb2.Phase(
-         phase_id=1, rank=4, name='Canary')]
-     templates[1].approval_values = [tracker_pb2.ApprovalValue(
-         approval_id=24, phase_id=1,
-         status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW)]
-     template_set = tracker_pb2.TemplateSet(templates=templates)
-     self.services.template.GetProjectTemplates.return_value = template_set
+    self.mox.StubOutWithMock(self.services.user, 'GetUser')
+    self.services.user.GetUser(
+        mox.IgnoreArg(), mox.IgnoreArg()).MultipleTimes().AndReturn(user)
+    self.mox.ReplayAll()
+    config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
+    config.field_defs = [
+    tracker_bizobj.MakeFieldDef(
+        24, mr.project_id, 'UXReview',
+        tracker_pb2.FieldTypes.APPROVAL_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)]
+    self.services.config.StoreConfig(mr.cnxn, config)
+    template = tracker_pb2.TemplateDef()
+    template.phases = [tracker_pb2.Phase(
+        phase_id=1, rank=4, name='Canary')]
+    template.approval_values = [tracker_pb2.ApprovalValue(
+        approval_id=24, phase_id=1,
+        status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW)]
+    self.services.template.GetTemplateByName = Mock(return_value=template)
 
-     page_data = self.servlet.GatherPageData(mr)
-     self.mox.VerifyAll()
-     self.assertEqual(page_data['approvals'][0].field_name, 'UXReview')
-     self.assertEqual(page_data['initial_phases'][0],
-                           tracker_pb2.Phase(phase_id=1, name='Canary', rank=4))
-     self.assertEqual(page_data['prechecked_approvals'], ['24_phase_0'])
-     self.assertEqual(page_data['required_approval_ids'], [24])
+    page_data = self.servlet.GatherPageData(mr)
+    self.mox.VerifyAll()
+    self.assertEqual(page_data['approvals'][0].field_name, 'UXReview')
+    self.assertEqual(page_data['initial_phases'][0],
+           tracker_pb2.Phase(phase_id=1, name='Canary', rank=4))
+    self.assertEqual(page_data['prechecked_approvals'], ['24_phase_0'])
+    self.assertEqual(page_data['required_approval_ids'], [24])
 
   def testGatherPageData_DefaultOwnerAvailability(self):
     user = self.services.user.TestAddUser('user@invalid', 100)
@@ -166,6 +168,7 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry', services=self.services)
     mr.auth.user_view = framework_views.MakeUserView(
         'cnxn', self.services.user, 100)
+    mr.template_name = 'rutabaga'
 
     self.mox.StubOutWithMock(self.services.user, 'GetUser')
     self.services.user.GetUser(
@@ -193,6 +196,7 @@ class IssueEntryTest(unittest.TestCase):
     mr = testing_helpers.MakeMonorailRequest(
         path='/p/proj/issues/entry', services=self.services)
     mr.auth.user_view = framework_views.StuffUserView(100, 'user@invalid', True)
+    mr.template_name = 'rutabaga'
     user = self.services.user.TestAddUser('user@invalid', 100)
 
     self.mox.StubOutWithMock(self.services.user, 'GetUser')
@@ -201,10 +205,7 @@ class IssueEntryTest(unittest.TestCase):
     self.mox.ReplayAll()
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
     self.services.config.StoreConfig(mr.cnxn, config)
-    templates = testing_helpers.DefaultTemplates()
-    templates[1].summary_must_be_edited = False
-    template_set = tracker_pb2.TemplateSet(templates=templates)
-    self.services.template.GetProjectTemplates.return_value = template_set
+    self.template.summary_must_be_edited = False
 
     page_data = self.servlet.GatherPageData(mr)
     self.mox.VerifyAll()
@@ -218,6 +219,7 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry?summary=foo', services=self.services)
     mr.auth.user_view = framework_views.StuffUserView(100, 'user@invalid', True)
     user = self.services.user.TestAddUser('user@invalid', 100)
+    mr.template_name = 'rutabaga'
 
     self.mox.StubOutWithMock(self.services.user, 'GetUser')
     self.services.user.GetUser(
@@ -236,7 +238,9 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry', project=self.project)
     mr.auth.user_view = framework_views.StuffUserView(100, 'user@invalid', True)
     mr.perms = permissions.USER_PERMISSIONSET
+    mr.template_name = 'rutabaga'
     post_data = fake.PostData(
+        template_name='rutabaga',
         summary=['fake summary'],
         comment=['fake comment'],
         status=['New'])
@@ -254,7 +258,9 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry')
     mr.auth.user_view = framework_views.StuffUserView(100, 'user@invalid', True)
     mr.perms = permissions.USER_PERMISSIONSET
+    mr.template_name = 'rutabaga'
     post_data = fake.PostData(
+        template_name='rutabaga',
         summary=[issueentry.PLACEHOLDER_SUMMARY],
         comment=['fake comment'],
         status=['New'])
@@ -278,17 +284,18 @@ class IssueEntryTest(unittest.TestCase):
         path='/p/proj/issues/entry')
     mr.perms = permissions.USER_PERMISSIONSET
     mr.auth.user_view = framework_views.StuffUserView(100, 'user@invalid', True)
-    template = testing_helpers.DefaultTemplates()[0]
     post_data = fake.PostData(
+        template_name='rutabaga',
         summary=['Nya nya I modified the summary'],
-        comment=[template.content],
+        comment=[self.template.content],
         status=['New'])
 
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
         mr, component_required=None, fields=[], initial_blocked_on='',
-        initial_blocking='', initial_cc='', initial_comment=template.content,
-        initial_components='', initial_owner='', initial_status='New',
+        initial_blocking='', initial_cc='',
+        initial_comment=self.template.content, initial_components='',
+        initial_owner='', initial_status='New',
         initial_summary='Nya nya I modified the summary', initial_hotlists='',
         labels=[])
     self.mox.ReplayAll()
@@ -298,6 +305,8 @@ class IssueEntryTest(unittest.TestCase):
     self.assertEqual('Template must be filled out.', mr.errors.comment)
     self.assertIsNone(url)
 
+  '''
+  TODO(CL): Test this behavior in GET handler
   def test_SelectTemplate(self):
     templates = testing_helpers.DefaultTemplates()
     mr = testing_helpers.MakeMonorailRequest(
@@ -309,12 +318,14 @@ class IssueEntryTest(unittest.TestCase):
 
     templ = issueentry._SelectTemplate(None, config, True, templates)
     self.assertEquals('Defect report from developer', templ.name)
+  '''
 
   def testProcessFormData_RejectNonexistentHotlist(self):
     mr = testing_helpers.MakeMonorailRequest(
         path='/p/proj/issues/entry', user_info={'user_id': 111L})
     entered_hotlists = 'H3'
-    post_data = fake.PostData(hotlists=[entered_hotlists])
+    post_data = fake.PostData(hotlists=[entered_hotlists],
+        template_name='rutabaga')
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
         mr, component_required=None, fields=[], initial_blocked_on='',
@@ -331,7 +342,8 @@ class IssueEntryTest(unittest.TestCase):
     mr = testing_helpers.MakeMonorailRequest(
         path='/p/proj/issues/entry', user_info={'user_id': 111L})
     entered_hotlists = 'abc:H1'
-    post_data = fake.PostData(hotlists=[entered_hotlists])
+    post_data = fake.PostData(hotlists=[entered_hotlists],
+        template_name='rutabaga')
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
         mr, component_required=None, fields=[], initial_blocked_on='',
@@ -348,7 +360,8 @@ class IssueEntryTest(unittest.TestCase):
     mr = testing_helpers.MakeMonorailRequest(
         path='/p/proj/issues/entry', user_info={'user_id': 111L})
     entered_hotlists = 'U1:H2'
-    post_data = fake.PostData(hotlists=[entered_hotlists])
+    post_data = fake.PostData(hotlists=[entered_hotlists],
+        template_name='rutabaga')
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
         mr, component_required=None, fields=[], initial_blocked_on='',
