@@ -163,6 +163,24 @@
     },
     {
       "key": {
+        "uuid": "5bc0e468_dcfa5c99",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-21T20:37:00Z",
+      "side": 1,
+      "message": "I think trycium is going to use a split serving modes, one for just frontend (ie polymer serve) and another that runs the whole appserver+frontend build.",
+      "parentUuid": "1e64212d_6cc73705",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
