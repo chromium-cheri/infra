@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "8b622a6f_8601dbec",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-21T23:20:04Z",
+      "side": 1,
+      "message": "Another way to express that point being that recipe \"steps\" should be simple, minimal operations, without much conditional logic?\n\nI\u0027m still not entirely clear on the philosophy distinguishing \"recipes\", \"recipe modules\" and \"resources\".  So I\u0027m happy to follow your advice/preferences on how to package/group this stuff.\n\nFrom your last comment here, I start to think maybe the right way to arrange things might be to have deps2submodules do less.  Maybe it should just compute the submodules, and somehow pass the information back to us, and we do the actual file creation and Git operations here(?)\n\nAnyway, I realize now that I maybe should have made my previous comment even a bit stronger (didn\u0027t quite think it all the way through before).  If we do the json generation both here and in the subprocess, won\u0027t that just be terribly confusing to people reading this code in the future (i.e., you, me, and Edward ;-)?!  I.e., we will wonder why we would have done this computation that doesn\u0027t make any use of its results.\n\nSorry if I seem to be beating a dead horse.",
+      "parentUuid": "54bde58b_212418e9",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e656de38_c3177d57",
         "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
         "patchSetId": 1
