@@ -41,6 +41,10 @@ const (
 	swarmingInstance = "chrome-swarming.appspot.com"
 	// Swarming bot pool containing skylab bots.
 	swarmingBotPool = "ChromeOSSkylab"
+	// Expiration time (in seconds) for background tasks created by tasker.
+	backgroundTaskExpirationSecs = 60 * 10
+	// Execution timeout (in seconds) for background tasks created by tasker.
+	backgroundTaskExecutionTimeoutSecs = 60 * 20
 )
 
 func init() {

@@ -31,7 +31,6 @@ import (
 // This function only validates the DutID field, to ensure that the correct bots are updated/summarized.
 // Other tests should verify the other fields of returned bots.
 func TestRefreshAndSummarizeBots(t *testing.T) {
-	t.Parallel()
 	Convey("In testing context", t, FailureHalts, func() {
 		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
 		datastore.GetTestable(c).Consistent(true)
