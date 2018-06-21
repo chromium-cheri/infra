@@ -6,27 +6,23 @@
  * The main entry point for a given launch issue.
  *
  */
-class MrApprovalPage extends Polymer.Element {
+class MrApprovalPage extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-approval-page';
   }
 
   static get properties() {
     return {
-      summary: String,
       issueId: {
         type: Number,
         computed: '_computeIssueId(queryParams.id)',
+        observer: '_issueIdChanged',
       },
       gates: Array,
       loginUrl: String,
       logoutUrl: String,
       queryParams: Object,
       user: String,
-      _user: {
-        type: String,
-        computed: '_computeUser(user, queryParams.you)',
-      },
       _userMenuItems: {
         type: Array,
         computed: '_computeUserMenuItems(_user, loginUrl, logoutUrl)',
@@ -34,28 +30,34 @@ class MrApprovalPage extends Polymer.Element {
     };
   }
 
-  ready() {
-    super.ready();
+  _issueIdChanged(id) {
+    if (!id) return;
+    this.dispatch({
+      type: UPDATE_ISSUE_ID,
+      issueId: id,
+    });
+
     const message = {
       trace: {token: window.CS_env.token},
       issue_ref: {
         project_name: window.CS_env.projectName,
-        local_id: window.CS_env.localId,
-      }
+        local_id: id,
+      },
     };
-    const data = window.prpcClient.call(
-        'monorail.Issues', 'GetIssue', message);
-    console.log(data);
+    window.prpcClient.call(
+      'monorail.Issues', 'GetIssue', message
+    ).then((resp) => {
+      this.dispatch({
+        type: UPDATE_ISSUE_DATA,
+        issue: resp.issue,
+      });
+    }, (error) => {
+      console.error(error);
+    });
   }
 
   _computeIssueId(id) {
     return id * 1;
-  }
-
-  // TODO(zhangtiff): Remove the "you" feature once we have real authentication.
-  _computeUser(user, you) {
-    if (!you) return user;
-    return `${you}@chromium.org`;
   }
 
   _computeUserMenuItems(user, loginUrl, logoutUrl) {

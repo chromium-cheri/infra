@@ -1,0 +1,29 @@
+<link rel="import" href="../../bower_components/polymer-redux/polymer-redux.html">
+<script src="../../node_modules/redux/dist/redux.js"></script>
+<script>
+  const UPDATE_ISSUE_ID = 'UPDATE_ISSUE_ID';
+  const UPDATE_ISSUE_DATA = 'UPDATE_ISSUE_DATA';
+
+  const initial = {
+    issueId: 0,
+    issue: {},
+  };
+
+  const reducer = (state, action) => {
+    switch (action.type) {
+      case UPDATE_ISSUE_ID:
+        return Object.assign({}, state, {
+          issueId: action.issueId,
+        });
+      case UPDATE_ISSUE_DATA:
+        return Object.assign({}, state, {
+          issue: action.issue,
+        });
+      default:
+        return state;
+    }
+  };
+  const store = Redux.createStore(reducer, initial);
+
+  ReduxMixin = PolymerRedux(store);
+</script>
