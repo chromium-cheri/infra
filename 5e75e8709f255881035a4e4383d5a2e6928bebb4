@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06020604_d23fec0d",
+        "filename": "appengine/monorail/elements/mr-user-link/mr-user-link.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-21T17:03:54Z",
+      "side": 1,
+      "message": "Very low priority TODO (IMO), especially since I think doing this properly is blocked on the API UserRef providing more info.\n\nWe don\u0027t always want to link to the user_id profile URL.\nIf the person has permission to view the user\u0027s full email, we should give them a readable URL with the email rather the user ID.\nThis is how we do it now:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/framework/framework_views.py?q\u003duserview+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d82\n\nI will create a bug so we don\u0027t forget.",
+      "revId": "5e75e8709f255881035a4e4383d5a2e6928bebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
