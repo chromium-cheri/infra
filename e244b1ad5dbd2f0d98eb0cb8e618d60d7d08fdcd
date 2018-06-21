@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "060a7fab_7f7da87d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:02:28Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "e244b1ad5dbd2f0d98eb0cb8e618d60d7d08fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a58653_5cbc79ca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:02:28Z",
+      "side": 1,
+      "message": "why not ask id and swarming server host? or do you use some sort of canonical URL?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "e244b1ad5dbd2f0d98eb0cb8e618d60d7d08fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
