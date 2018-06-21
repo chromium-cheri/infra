@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b71b3618_43f9f6fc",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-21T17:36:13Z",
+      "side": 1,
+      "message": "Yeah, sorry, totally forgot about that. But yeah, that is one of the worst things about the current format of .gclient solutions and DEPS files: because DEPS files include entries *relative to the .gclient file*, the DEPS files generally have to know the path to their own repo, which means the .gclient file has to specify a particular name for the solution or everything falls apart. *sigh*",
+      "parentUuid": "94e447bd_5e41a311",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67c86aeb_24580b6d",
         "filename": "recipes/recipe_modules/sync_submodules/api.py",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Ah, right.\nNevermind then, this looks good :)",
       "parentUuid": "b929aee7_8912ddbc",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4426df6_80c6b79e",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-21T17:36:13Z",
+      "side": 1,
+      "message": "By using the json module again to create another temporary file with the same contents. The benefit of this approach is that you don\u0027t leave files laying around the filesystem if the recipe crashes partyway through.",
+      "parentUuid": "50edd6d1_2f36d162",
       "range": {
         "startLine": 90,
         "startChar": 0,
