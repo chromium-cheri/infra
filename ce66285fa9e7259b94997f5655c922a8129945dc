@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "793f3345_60ef197d",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-21T00:30:08Z",
+      "side": 1,
+      "message": "Using a PB class would be fine.   Not having one is probably also OK because I don\u0027t expect that we will change the columns needed.  If we do ever need to change it, we could also change the memcache_prefix or implement _CheckCompatibility().",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88b082b_b87ae979",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-21T00:30:08Z",
+      "side": 1,
+      "message": "Specifying specific indexes could break if TEMPLATE_COLS changes much in the future.  It would be better to specify cols\u003d[\u0027id\u0027, \u0027name\u0027, \u0027members_only\u0027] and then unpack them with\ntemplate_id, template_name, members_only \u003d row\nor even just append(row) below.",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1365ce_2bd1cb3a",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-21T00:30:08Z",
+      "side": 1,
+      "message": "This could call GetTemplatesById(), assuming order of results is not important.",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ee2d23_2428a5b0",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-21T00:30:08Z",
+      "side": 1,
+      "message": "You lost the check for can_view.",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95938465_2a004e3d",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-21T00:30:08Z",
+      "side": 1,
+      "message": "Side note: does this take very long to execute?  Would it be meaningfully faster to have a loop that compares strip()\u0027d lines?",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
