@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "f3c3b0ee_b02d96d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-21T20:14:40Z",
+      "side": 1,
+      "message": "When extracting signal, we will request the log from isolate if step doesn\u0027t have it. We try to reduce the requests to isolate by saving the log to ourselves, and if we can\u0027t, we just send one more request.",
+      "parentUuid": "2ccf0d78_27ca352a",
+      "range": {
+        "startLine": 9,
+        "startChar": 125,
+        "endLine": 9,
+        "endChar": 142
+      },
+      "revId": "8eb9d8ecf5b9494048151a0d7399d8e231d26842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e48f662_66733b9e",
         "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
         "patchSetId": 3

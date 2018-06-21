@@ -331,6 +331,30 @@
       "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d97c81_753c7686",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-21T20:14:40Z",
+      "side": 1,
+      "message": "Parsing the logs seems like extracting signal to me, so I don\u0027t think that kind of logic should belong here.\n\nIn fact, saving log_data in steps is for:\n1. getting logs from step instead of isolate when extract signal\n2. get failed tests when checking previous failed build\n\nSo maybe I can only save failed test names if cannot save names and logs, and when extracting signals, let it request isolate for logs.",
+      "parentUuid": "7fea8b4a_049c9488",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
