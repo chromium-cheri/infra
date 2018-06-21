@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31ab7133_2a619293",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T19:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060a7fab_7f7da87d",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "e244b1ad5dbd2f0d98eb0cb8e618d60d7d08fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a58653_5cbc79ca",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-21T19:02:28Z",
       "side": 1,
       "message": "why not ask id and swarming server host? or do you use some sort of canonical URL?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "e244b1ad5dbd2f0d98eb0cb8e618d60d7d08fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c915aee4_0834f745",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T19:15:18Z",
+      "side": 1,
+      "message": "ask --\u003e This message is used in the responses from RPCs only. This is how clients are returned the link to tasks created for them.\n\nI went back and forth about providing an opaque URL vs Swarming instance + id.\nI don\u0027t expect the clients to do anything with the returned links at this point other than embedding them in a ui / output somewhere.\n\nI don\u0027t want clients messing with the tasks themselves, so I thought providing opaque URLs states that intent.\n\nIf I find myself writing any clients that need to get the ID separately, I\u0027ll update this message.",
+      "parentUuid": "07a58653_5cbc79ca",
       "range": {
         "startLine": 79,
         "startChar": 4,

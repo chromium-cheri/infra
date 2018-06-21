@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e4b777b_4d7442bb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T19:15:18Z",
+      "side": 1,
+      "message": "Cool. I was looking for somethign like that.",
+      "parentUuid": "04d63224_02d31a3c",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66579903_5af7110e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 17
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c3bcdaf1_c8995675",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T19:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66579903_5af7110e",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58be4744_79383f3b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
         "patchSetId": 17
@@ -59,6 +107,24 @@
       "writtenOn": "2018-06-21T19:02:28Z",
       "side": 1,
       "message": "t.parallel()",
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721da9aa_8fff3ac9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T19:15:18Z",
+      "side": 1,
+      "message": "I had to remove that. Seems to confuse the goconvey http server (it mixes up the various cases in the test list) :(",
+      "parentUuid": "58be4744_79383f3b",
       "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
