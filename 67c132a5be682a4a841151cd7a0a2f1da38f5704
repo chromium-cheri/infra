@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4667d22c_4f3af2dc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:54:28Z",
+      "side": 1,
+      "message": "see also hinoka@\u0027s reply to first CL.",
+      "parentUuid": "7935b89b_a321132e",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66579903_5af7110e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 17
@@ -149,6 +173,70 @@
       "side": 1,
       "message": "I had to remove that. Seems to confuse the goconvey http server (it mixes up the various cases in the test list) :(",
       "parentUuid": "58be4744_79383f3b",
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7feeccd6_a447f86c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:54:28Z",
+      "side": 1,
+      "message": "ah, that\u0027s because you are using testing.T to fail the test. That doesn\u0027t work well with convey.",
+      "parentUuid": "721da9aa_8fff3ac9",
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6190a0_43758b39",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:54:28Z",
+      "side": 1,
+      "message": "FYI: mixing testing.T  with GoConvey isn\u0027t really supported.\nIf you want to do logging, GoConvey also has utility Print functions.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c58b0f0_e91571a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T19:54:28Z",
+      "side": 1,
+      "message": "don\u0027t do this with GoConvey, that\u0027s likely the cause of problems with t.parallel()\nInstead use:\n  if the same goroutine as your test GoConvey func, you may even use So(k, ShouldNotBe, \"\"). But you won\u0027t get stack.\n  else (and if you want to get stack), just panic here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 63
+      },
       "revId": "67c132a5be682a4a841151cd7a0a2f1da38f5704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
