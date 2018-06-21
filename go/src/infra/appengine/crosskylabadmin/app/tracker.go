@@ -25,25 +25,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
 	"golang.org/x/net/context"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // trackerServerImpl implements the fleet.TrakerServer interface.
 type trackerServerImpl struct {
-	// swarmingClientHook provides a way to override the swarming client bindings.
-	// Tests should override swarmingClientHook to return a fake SwarmingClient.
-	// If nil, a real SwarmingClient will be used.
-	swarmingClientHook func(c context.Context, host string) (SwarmingClient, error)
-}
-
-// swarmingClient creates a SwarmingClient. All trackerServerImpl methods should
-// use swarmingClient to obtain a SwarmingClient.
-func (tsi *trackerServerImpl) swarmingClient(c context.Context, host string) (SwarmingClient, error) {
-	if tsi.swarmingClientHook != nil {
-		return tsi.swarmingClientHook(c, host)
-	}
-	return NewSwarmingClient(c, host)
+	swarmingClientFactory
 }
 
 const (
@@ -253,7 +239,7 @@ func getBotSummariesFromDatastore(c context.Context, sels []*fleet.BotSelector) 
 
 func filterNotFoundEntities(bses []*fleetBotSummaryEntity, merr errors.MultiError) ([]*fleetBotSummaryEntity, error) {
 	if len(bses) != len(merr) {
-		panic(fmt.Sprintf("Length of bot summary (%d) does not match length of multierror (%d)", len(bses), len(merr)))
+		return nil, fmt.Errorf("Length of bot summary (%d) does not match length of multierror (%d)", len(bses), len(merr))
 	}
 	filtered := make([]*fleetBotSummaryEntity, 0, len(bses))
 	errs := make(errors.MultiError, 0, len(merr))
@@ -283,11 +269,4 @@ func dropDuplicateSelectors(sels []*fleet.BotSelector) []*fleet.BotSelector {
 		usels = append(usels, s)
 	}
 	return usels
-}
-
-func grpcfy(err error) error {
-	if err != nil {
-		return status.Errorf(codes.Internal, err.Error())
-	}
-	return nil
 }
