@@ -77,12 +77,8 @@ def cipd_output(args):
       return None, 'CIPD did not produce a JSON:\n%s' % (stdout,)
 
 
-# NOTE: This should be kept in sync with "cipd_all_targets" from:
-# https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/infra_platform.py
-#
-# Current version was cut from: df3fabbcf94016a8a37b74014bb4604e55faa577
+# List of platforms that support running builds on Kitchen.
 VERIFY_PLATFORMS = set('%s-%s' % parts for parts in (
-    ('linux', '386'),
     ('linux', 'amd64'),
     ('linux', 'arm64'),
     ('linux', 'armv6l'),

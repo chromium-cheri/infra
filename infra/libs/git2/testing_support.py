@@ -92,6 +92,7 @@ class GitEntry(object):
     if right is None:
       return right
 
+    # pylint: disable=unidiomatic-typecheck
     if type(left) != type(right):
       return right
 
