@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "54bde58b_212418e9",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-21T21:57:34Z",
+      "side": 1,
+      "message": "That\u0027s certainly an option. That said, I think that the more logic contained in the recipe the better, and the more \"idiomatic\" the recipe the better as well.",
+      "parentUuid": "fb3a1418_76c73ec4",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e656de38_c3177d57",
         "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
         "patchSetId": 1
