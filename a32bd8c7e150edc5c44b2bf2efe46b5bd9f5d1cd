@@ -22,6 +22,30 @@
       "revId": "a32bd8c7e150edc5c44b2bf2efe46b5bd9f5d1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fa2cf2_25c8691c",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-21T02:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e48fdba_a5bcd1ec",
+      "range": {
+        "startLine": 144,
+        "startChar": 48,
+        "endLine": 144,
+        "endChar": 55
+      },
+      "revId": "a32bd8c7e150edc5c44b2bf2efe46b5bd9f5d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
