@@ -33,6 +33,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c55629a_4702dd32",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-06-21T20:58:54Z",
+      "side": 1,
+      "message": "Yup, this isn\u0027t a reliable way to do this.",
+      "parentUuid": "663db6b2_dff18167",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
