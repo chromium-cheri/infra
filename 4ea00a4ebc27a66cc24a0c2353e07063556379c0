@@ -93,6 +93,30 @@
       "revId": "4ea00a4ebc27a66cc24a0c2353e07063556379c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fb5de3_62a965ee",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-21T04:44:41Z",
+      "side": 1,
+      "message": "I tried many different approaches to remove the property, but it seems there are several places in the recipes code where this is still required.\n\nWhat I have done is added a function to infer this based on the builder name. This should be good enough to allow us to remove the static mappings.  PTAL",
+      "parentUuid": "68fe49d3_d341744d",
+      "range": {
+        "startLine": 359,
+        "startChar": 31,
+        "endLine": 359,
+        "endChar": 42
+      },
+      "revId": "4ea00a4ebc27a66cc24a0c2353e07063556379c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
