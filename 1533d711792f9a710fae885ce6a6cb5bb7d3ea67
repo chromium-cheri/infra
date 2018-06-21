@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "031a4697_b126ad4e",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-metadata.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-21T02:30:47Z",
+      "side": 1,
+      "message": "Thanks for the note! I made a mr-user-link component.",
+      "parentUuid": "472a7a59_e4443505",
+      "range": {
+        "startLine": 81,
+        "startChar": 19,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "1533d711792f9a710fae885ce6a6cb5bb7d3ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1cc5949_0ed478a6",
         "filename": "crdx/chopsui/chops-timestamp.html",
         "patchSetId": 12
