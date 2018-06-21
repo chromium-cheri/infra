@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2696b423_c8a951d8",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-21T07:07:07Z",
+      "side": 1,
+      "message": "Infers",
+      "range": {
+        "startLine": 329,
+        "startChar": 5,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "8107d6fd3e88db19afacea777cc8e6dc99576a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972ab05a_6c2a52e8",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-21T07:07:07Z",
+      "side": 1,
+      "message": "To be safer, let\u0027s make it case-insensitive. Same for below.\n  \u0027win\u0027 in builder_name.lower()\n\nHow about ios and fuchsia?\n\nThis seems quite hacky, but it might work.\n\nWould you mind asking someone familiar with Luci \u0026 recipes to review this piece of code? Maybe jbudorick@ or dpranke@.",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "8107d6fd3e88db19afacea777cc8e6dc99576a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
