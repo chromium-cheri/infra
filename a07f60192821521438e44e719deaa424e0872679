@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "1e64212d_6cc73705",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-21T02:34:41Z",
+      "side": 1,
+      "message": "Alright, so I followed up with both Jeff and Sean a bit about this on chat. At least for now, I don\u0027t think we need to use Webpack or anything of the like but we probably will when we change to Polymer 3 or lit-element.\n\nRe XSS: I added node_modules to skip files because Redux is successfully Vulcanized. So this folder is still served on prod (mostly so we can still have the devserver work without Vulcanizing), but node_modules is empty on prod. \n\nMarking this as resolved but feel free to add additional comments if you need.",
+      "parentUuid": "3e094771_1dfe7f18",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
