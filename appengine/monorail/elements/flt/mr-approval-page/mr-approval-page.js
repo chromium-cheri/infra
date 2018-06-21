@@ -6,27 +6,42 @@
  * The main entry point for a given launch issue.
  *
  */
-class MrApprovalPage extends Polymer.Element {
+class MrApprovalPage extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-approval-page';
   }
 
   static get properties() {
     return {
-      summary: String,
       issueId: {
         type: Number,
         computed: '_computeIssueId(queryParams.id)',
+      },
+      issueLoaded: {
+        type: Boolean,
+        statePath: 'issueLoaded',
+      },
+      projectName: {
+        type: String,
+      },
+      fetchingIssue: {
+        type: Boolean,
+        statePath: 'fetchingIssue',
+      },
+      fetchIssueError: {
+        type: String,
+        statePath: 'fetchIssueError',
       },
       gates: Array,
       loginUrl: String,
       logoutUrl: String,
       queryParams: Object,
-      user: String,
-      _user: {
+      token: {
         type: String,
-        computed: '_computeUser(user, queryParams.you)',
+        statePath: 'token',
+        observer: '_tokenChanged',
       },
+      user: String,
       _userMenuItems: {
         type: Array,
         computed: '_computeUserMenuItems(_user, loginUrl, logoutUrl)',
@@ -34,28 +49,54 @@ class MrApprovalPage extends Polymer.Element {
     };
   }
 
-  ready() {
-    super.ready();
+  static get observers() {
+    return [
+      '_issueIdChanged(issueId, projectName)',
+    ];
+  }
+
+  _issueIdChanged(id, projectName) {
+    if (!id || !projectName || projectName === '') return;
+
+    this.dispatch({
+      type: UPDATE_ISSUE_REF,
+      issueId: id,
+      project_name: projectName,
+    });
+
+    this.dispatch({type: FETCH_ISSUE_START});
+
     const message = {
-      trace: {token: window.CS_env.token},
+      trace: {token: this.token},
       issue_ref: {
-        project_name: window.CS_env.projectName,
-        local_id: window.CS_env.localId,
-      }
+        project_name: projectName,
+        local_id: id,
+      },
     };
-    const data = window.prpcClient.call(
-        'monorail.Issues', 'GetIssue', message);
-    console.log(data);
+    window.prpcClient.call(
+      'monorail.Issues', 'GetIssue', message
+    ).then((resp) => {
+      this.dispatch({
+        type: FETCH_ISSUE_SUCCESS,
+        issue: resp.issue,
+      });
+    }, (error) => {
+      this.dispatch({
+        type: FETCH_ISSUE_FAILURE,
+        error,
+      });
+    });
+  }
+
+  _tokenChanged(token) {
+    this.dispatch({
+      type: UPDATE_TOKEN,
+      token,
+    });
   }
 
   _computeIssueId(id) {
     return id * 1;
-  }
-
-  // TODO(zhangtiff): Remove the "you" feature once we have real authentication.
-  _computeUser(user, you) {
-    if (!you) return user;
-    return `${you}@chromium.org`;
   }
 
   _computeUserMenuItems(user, loginUrl, logoutUrl) {
