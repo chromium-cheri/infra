@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2fe011_06edf0fa",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "nit: I have a feeling this needs a sort(), otherwise the reply is non-determinisitc",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff409bf_d2a8ad7f",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 73,
+        "startChar": 40,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e106da_47dc2267",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "It would be nice to mention somewhere that order or roles is important. Someone will add some new innocent role, and it would become super-admin.",
+      "range": {
+        "startLine": 109,
+        "startChar": 60,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace38b26_0adc0bcf",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "nit: {a for a ...} (set comprehensions)",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddd5190_4bea8a26",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "ugh, here it is again",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91041b82_36a04cd0",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:44:16Z",
+      "side": 1,
+      "message": "please explain in doc string what does this mean",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 37
+      },
+      "revId": "f0d30fe8fc20bcb5de2fd32755faf55809a4c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
