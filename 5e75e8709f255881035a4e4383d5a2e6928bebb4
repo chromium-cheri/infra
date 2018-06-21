@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce4393cf_5dfc8410",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-21T18:46:17Z",
+      "side": 1,
+      "message": "Nope, I just forgot to go back and change this later. Went back and cleaned up the action flow a bit here, and added error/loading screens to represent the new states. \n\nMixing Polymer data binding and Redux is a bit weird I think. We have to be careful to separate properties used to dispatch changes from properties that read those changes. Also, I think having AJAX requests spread out across elements might have the potential to get confusing later on since we\u0027re sort of using _issueIdChanged for now to do the work of middleware. I think this is liveable for now, but maybe something to keep an eye on.",
+      "parentUuid": "99562a72_e137449e",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "5e75e8709f255881035a4e4383d5a2e6928bebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06020604_d23fec0d",
         "filename": "appengine/monorail/elements/mr-user-link/mr-user-link.html",
         "patchSetId": 16
