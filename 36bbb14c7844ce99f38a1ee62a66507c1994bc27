@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95226750_a1750ed8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "It\u0027s either \"the fleet.BotSummary response/message\" (specific), or just \"fleet.BotSummary\" (general instance).",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 79
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272be68c_39f4d560",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "You mean proto",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db820b0_d004f2f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "personally i\u0027d add a method to this\n\nfunc (*fbs fleetBotSummaryEntity) BotSummary() (fleet.BotSummary, error) { ... }\n\nTo unmarshal this.\n\nAnd\nfunc NewFleetBotSummaryEntity(bs *fleet.BotSummary) (fleetBotSummaryEntity, error) { ... }\nfor creating one of these from scratch.\n\nIt could simplify the callsites.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e973dc7_6d3c47c7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/middleware.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "Return the original context here, otherwise this would fail:\n\nc, err :\u003d checkAccess(...)\nif err !\u003d nil {\n  logging.WithError(err).Errorf(c, \"stuff\")  // c is nil, so this never logs.\n}",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca970a72_8460105d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "nit: break between fmt and packaged imports",
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51277053_01b4cf45",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "normally, you\u0027d also return c.Err() whenever c.Done() happens.",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 13
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f53237_85dfc383",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "just use for i, bs :\u003d range bses, and put bs here.",
+      "range": {
+        "startLine": 268,
+        "startChar": 30,
+        "endLine": 268,
+        "endChar": 37
+      },
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a66b53_60319d6c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "I suspect you want to add logging somewhere for errors.  This seems like a good place to put it.\n\nActually I think you\u0027re probably better off using this instead:\nhttps://godoc.org/github.com/luci/luci-go/grpc/grpcutil#GRPCifyAndLogErr",
+      "revId": "36bbb14c7844ce99f38a1ee62a66507c1994bc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

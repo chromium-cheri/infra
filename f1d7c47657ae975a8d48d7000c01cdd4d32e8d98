@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38f0e0ce_830b1d2a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-06-21T19:16:58Z",
+      "side": 1,
+      "message": "I think a goroutine here is a bit excessive, since it\u0027s not doing any other real work while waiting for this to finish.  I\u0027d probably get rid of that layer and just do.\n\nbots :\u003d make([]*swarming.SwarmingRpcsBotInfo, ....)\nerr :\u003d parallel.WorkPool(..., func(...) {\n  for i, sel :\u003d range sels {\n    i :\u003d i\n    sel :\u003d sel\n    workC \u003c- func() error {\n      bot, err :\u003d getFilteredBotsFromSwarming(...)\n      bots[i] \u003d bot\n      return err\n    }\n  }\n})\n\ngetFilteredBotsFromSwarming() already checks for context deadline, so it doesn\u0027t have to be done here.",
+      "revId": "f1d7c47657ae975a8d48d7000c01cdd4d32e8d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
