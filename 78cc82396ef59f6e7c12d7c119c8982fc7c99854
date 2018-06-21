@@ -302,6 +302,30 @@
     },
     {
       "key": {
+        "uuid": "6003d909_9eb63d2d",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-21T02:01:24Z",
+      "side": 1,
+      "message": "The main reason of adding this property is that we don\u0027t always report the new occurrences pulled from bigquery, so it means we need a way to differentiate unreported occurrences from those have already been reported.\n\nAre you mostly concerned with performance? I think given that we already have all the occurrences locally, we can just batch update them using a single put_multi.\n\nBut in any case, if there is an easy way to work this around, I\u0027d love to hear out. Please let me know if you already have ideas in mind, I can think about before our meeting.",
+      "parentUuid": "4b9c206b_83830982",
+      "range": {
+        "startLine": 91,
+        "startChar": 38,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "78cc82396ef59f6e7c12d7c119c8982fc7c99854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4463d4e4_ba12188b",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
