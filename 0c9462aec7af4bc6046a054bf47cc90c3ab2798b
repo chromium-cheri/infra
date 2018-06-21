@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8305bbda_06923f97",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-21T19:33:40Z",
+      "side": 1,
+      "message": "Do you mean in case we want to run the builder on Windows someday, with a \u0027\\\u0027 path separator?  But doesn\u0027t Git always use \u0027/\u0027 regardless?  So writing the .gitmodules file would get a little tricky.\n\nDoes `gclient revinfo` produce json data with \u0027\\\u0027 if we were to run on Windows?\n\nWe also hard-code \u0027/\u0027 elsewhere, including *requiring* it in the main() function of this code.  So if we change this maybe we need to do it more broadly.\n\nAnd if we have a Path object that is suitable for all the needed operations (manipulation and comparisons), maybe it\u0027s better to use that instead of strings.",
+      "parentUuid": "03ce9d06_3d85481c",
+      "revId": "0c9462aec7af4bc6046a054bf47cc90c3ab2798b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a755166_618c8247",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 2

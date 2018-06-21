@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "fb3a1418_76c73ec4",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-21T19:33:40Z",
+      "side": 1,
+      "message": "Maybe instead of using the json module \"again\", can we just *move* (rather than copy) that part of the processing to deps2submodules?  We don\u0027t use the produced json object for anything else in this code.",
+      "parentUuid": "c4426df6_80c6b79e",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e656de38_c3177d57",
         "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
         "patchSetId": 1
