@@ -69,6 +69,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e277bc_2eb3ceab",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-06-21T21:20:05Z",
+      "side": 1,
+      "message": "\u003e Since the findit_variable builder on Luci is neither a CQ bot nor a CI bot, \n\u003e what master name should be passed over?\n\nThe right one ? :)\n\nMore seriously, how are you getting the buildername to use? Can you get the mastername in that context as well?",
+      "parentUuid": "a5dca067_fbd2253c",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
