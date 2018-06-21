@@ -144,6 +144,9 @@ class IssueEntry(servlet.Servlet):
         mr.cnxn, wkp, self.services.user)
     field_views = tracker_views.MakeAllFieldValueViews(
         config, link_or_template_labels, [], wkp.field_values, field_user_views)
+    approval_subfields_present = False
+    if any(fv.field_def.is_approval_subfield for fv in field_views):
+      approval_subfields_present = True
 
     # TODO(jrobbins): remove "or []" after next release.
     (prechecked_approvals, required_approval_ids,
@@ -196,7 +199,7 @@ class IssueEntry(servlet.Servlet):
                       approval_ids],
         'prechecked_approvals': prechecked_approvals,
         'required_approval_ids': required_approval_ids,
-        # TODO(jowjang): monorail:3263, Show approval subfield values.
+        'approval_subfields_present': ezt.boolean(approval_subfields_present),
         }
 
     return page_data
