@@ -15,6 +15,8 @@
 package app
 
 import (
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -22,6 +24,76 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	"golang.org/x/net/context"
 )
+
+func TestEnsureBackgroundTasks(t *testing.T) {
+	Convey("In testing context", t, FailureHalts, func() {
+		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
+		datastore.GetTestable(c).Consistent(true)
+		fsc := &fakeSwarmingClient{
+			t:    t,
+			pool: swarmingBotPool,
+		}
+		server := taskerServerImpl{
+			swarmingClientFactory{
+				swarmingClientHook: func(context.Context, string) (SwarmingClient, error) {
+					return fsc, nil
+				},
+			},
+		}
+
+		Convey("with 2 known bots", func() {
+			setKnownBots(t, c, fsc, []string{"dut_1", "dut_2"})
+
+			Convey("EnsureBackgroundTasks for unknown bot", func() {
+				resp, err := server.EnsureBackgroundTasks(c, &fleet.EnsureBackgroundTasksRequest{
+					Type:      fleet.TaskType_Reset,
+					Selectors: makeBotSelectorForDuts([]string{"dut_3"}),
+				})
+				Convey("succeeds", func() {
+					So(err, ShouldBeNil)
+				})
+				Convey("returns empty bot tasks", func() {
+					So(resp.BotTasks, ShouldBeEmpty)
+				})
+			})
+
+			Convey("EnsureBackgroundTasks(Reset) for known bot", func() {
+				resp, err := server.EnsureBackgroundTasks(c, &fleet.EnsureBackgroundTasksRequest{
+					Type:      fleet.TaskType_Reset,
+					Selectors: makeBotSelectorForDuts([]string{"dut_1"}),
+					TaskCount: 5,
+					Priority:  10,
+				})
+
+				Convey("succeeds", func() {
+					So(err, ShouldBeNil)
+				})
+				Convey("creates expected swarming tasks", func() {
+					So(fsc.taskArgs, ShouldHaveLength, 5)
+					for _, ta := range fsc.taskArgs {
+						So(ta.DutID, ShouldEqual, "dut_1")
+						So(ta.DutState, ShouldEqual, "needs_reset")
+						So(ta.Priority, ShouldEqual, 10)
+
+						cmd := strings.Join(ta.Cmd, " ")
+						So(cmd, ShouldContainSubstring, "-task-name reset")
+					}
+
+				})
+				Convey("returns bot list with requested tasks", func() {
+					So(resp.BotTasks, ShouldHaveLength, 1)
+					botTasks := resp.BotTasks[0]
+					So(botTasks.DutId, ShouldEqual, "dut_1")
+					So(botTasks.Tasks, ShouldHaveLength, 5)
+					for _, t := range botTasks.Tasks {
+						So(t.Type, ShouldEqual, fleet.TaskType_Reset)
+						So(t.TaskUrl, ShouldNotBeNil)
+					}
+				})
+			})
+		})
+	})
+}
 
 func TestTasker(t *testing.T) {
 	Convey("In testing context", t, FailureHalts, func() {
@@ -48,10 +120,18 @@ func TestTasker(t *testing.T) {
 			_, err := server.TriggerRepairOnRepairFailed(c, nil)
 			So(err, ShouldNotBeNil)
 		})
-
-		Convey("EnsureBackgroundTasks returns internal error", func() {
-			_, err := server.EnsureBackgroundTasks(c, nil)
-			So(err, ShouldNotBeNil)
-		})
 	})
+}
+
+func setKnownBots(t *testing.T, c context.Context, fsc *fakeSwarmingClient, duts []string) {
+	fsc.setAvailableDutIDs(duts)
+	server := trackerServerImpl{
+		swarmingClientFactory{
+			swarmingClientHook: func(context.Context, string) (SwarmingClient, error) {
+				return fsc, nil
+			},
+		},
+	}
+	_, err := server.RefreshBots(c, &fleet.RefreshBotsRequest{})
+	So(err, ShouldBeNil)
 }
