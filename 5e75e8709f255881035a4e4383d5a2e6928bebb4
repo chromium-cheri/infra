@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99562a72_e137449e",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-21T17:06:19Z",
+      "side": 1,
+      "message": "In https://docs.google.com/document/d/1xiaHsdOXQpSMPSzjx_s8B6tLY0jrB-9RznabyZf0RmY/edit?ts\u003d5ae24f78 we talked about breaking async Redux operations into three Actions: FOO_STARTED, FOO_SUCCESS, and FOO_FAILURE.  Would that apply here, or has that thinking changed?",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "5e75e8709f255881035a4e4383d5a2e6928bebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06020604_d23fec0d",
         "filename": "appengine/monorail/elements/mr-user-link/mr-user-link.html",
         "patchSetId": 16
