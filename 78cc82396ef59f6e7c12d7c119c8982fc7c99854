@@ -255,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "d5dc9735_3aaa1b55",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-21T01:13:08Z",
+      "side": 1,
+      "message": "Yes, but here is a caveat, for example:\n\ndata pull 1: flake 1 with 3 occurrences with different changes.\nbug filing 1: flake 1 is not filed with a bug because the max limit has reached.\n\n2 hours later... the number of filed bugs during the past 24h has decreased to be below the limit.\n\ndata pull 2: flake 2 with 3 occurrences with different changes.\nbug filing 2: *both* flake 1 and flake 2 should be reported in this case, however, data pull 2 won\u0027t be able to know flake 1 also has new occurrences.\n\nWe can wait for another occurrence of flake 1 to appear again, but that may delay the detection of flake 1 for a few extra hours.",
+      "parentUuid": "f78c23c4_199f80f7",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "78cc82396ef59f6e7c12d7c119c8982fc7c99854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b9c206b_83830982",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
