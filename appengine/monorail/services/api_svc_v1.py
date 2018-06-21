@@ -107,6 +107,7 @@ def monorail_api_method(
         self.increment_request_limit(mar, request, c_id, c_email)
         ret = func(self, mar, *args, **kwargs)
       except exceptions.NoSuchUserException as e:
+        logging.exception(e)
         approximate_http_status = 404
         raise endpoints.NotFoundException(
             'The user does not exist: %s' % str(e))
