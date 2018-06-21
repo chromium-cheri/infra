@@ -46,6 +46,30 @@
       "revId": "a8580cdfdbac52547c10752b1866f772814440b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc93ddcc_fba69440",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-21T17:57:51Z",
+      "side": 1,
+      "message": "from that guideline, i follow this part:\n\n\u003e If you ever find your sync.Mutex locking rules are getting too complex, ask yourself whether using channel(s) might be simpler.\n\nIn this case, mutex use is trivial. Also, this is a lot faster, because all bots get appended under one mutex OP, while in case of channel, you have to acquire/release behind-the-channel mutex 1 per bot. YOu could easily adapt my example to channel to accumulate []*botInfo, but then you need an extra iteration over each item in channel to append it to results.\n\n\nBtw, IIU, parallel.Workpool  has that extra goroutine and channel, it just hides complexity from the user/reader, and that\u0027s why I like it :)",
+      "parentUuid": "62604ff6_e18e4b0d",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "a8580cdfdbac52547c10752b1866f772814440b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
