@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d0660d0_986c0415",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-21T19:52:19Z",
+      "side": 1,
+      "message": "I see this pattern often. Maybe we should add a helper function:\n\ndef async_apply(iter, async_fn):\n  l \u003d list(iter)\n  futs \u003d [async_fn(i) for i in l]\n  return [(i, f.get_result()) for i, f in zip(l, futs)]\n\nThen the change would be\n\nbucket_names \u003d [\n    bucket for bucket, yes in async_apply(request.bucket, user.can_access_bucket_async) if yes\n]\n\n*shrug*",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "7dd115d78641b22cfc07bd2492283d0665c2578b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
