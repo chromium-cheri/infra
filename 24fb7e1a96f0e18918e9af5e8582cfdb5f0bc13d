@@ -51,6 +51,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5dca067_fbd2253c",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-21T21:09:12Z",
+      "side": 1,
+      "message": "A master name has be passed over to the recipes in the findit_variable builder, because a lot of recipe codes depends on a mastername for proper setup. However, Findit uses a target_mastername (one of the main waterfalls) to set up build/test config instead.\n\nSince the findit_variable builder on Luci is neither a CQ bot nor a CI bot, what master name should be passed over?\n\nBefore the Luci migration, we use the tryserver masters accordingly as the old variable builders are under those masters.",
+      "parentUuid": "5c55629a_4702dd32",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
