@@ -307,6 +307,30 @@
       "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fea8b4a_049c9488",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-21T06:47:48Z",
+      "side": 1,
+      "message": "Is is necessary to save all of them if the diff is only timestamp, memory address or other info that changes in each run? What\u0027s the proper approach to deal with the example I mentioned above?\n\nAnother example: https://logs.chromium.org/v/?s\u003dchromium%2Fbuildbucket%2Fcr-buildbucket.appspot.com%2F8943139948156305664%2F%2B%2Fsteps%2Fkeyboard_unittests%2F0%2Flogs%2FKeyboardControllerAnimationTest.FloatingKeyboardEnsureCaretInWorkArea%2F0",
+      "parentUuid": "c10a07ef_c062a4a3",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "29e4843bd3c3dfb155b7ee7ff4a1a76b548868c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
