@@ -37,10 +37,14 @@ import (
 const (
 	// luci-auth group controlling access to admin app APIs.
 	accessGroup = "chromeos-skylab-bot-fleet-access"
-	// Swarming instance hosting skylab bots.
-	swarmingInstance = "chrome-swarming.appspot.com"
+	// Execution timeout (in seconds) for background tasks created by tasker.
+	backgroundTaskExecutionTimeoutSecs = 60 * 20
+	// Expiration time (in seconds) for background tasks created by tasker.
+	backgroundTaskExpirationSecs = 60 * 10
 	// Swarming bot pool containing skylab bots.
 	swarmingBotPool = "ChromeOSSkylab"
+	// Swarming instance hosting skylab bots.
+	swarmingInstance = "chrome-swarming.appspot.com"
 )
 
 func init() {
