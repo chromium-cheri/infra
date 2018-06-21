@@ -92,7 +92,7 @@ class GitEntry(object):
     if right is None:
       return right
 
-    if type(left) != type(right):
+    if type(left) != type(right):  # pylint: disable=unidiomatic-typecheck
       return right
 
     assert isinstance(left, dict), (
