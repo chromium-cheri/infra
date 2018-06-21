@@ -181,6 +181,24 @@
     },
     {
       "key": {
+        "uuid": "533e2eb9_3cb9509b",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-21T21:12:56Z",
+      "side": 1,
+      "message": "I believe Polymer serve does some path rewriting to make named imports for node_modules work. So maybe technically polymer serve would allow you to try out the code locally without additional building. \n\nSo that makes sense though I admit I\u0027m not a big fan of the idea of having two separate development servers and generally making development diverge ever more from prod. We\u0027ll want to compare a few different options in the future later, I think.",
+      "parentUuid": "5bc0e468_dcfa5c99",
+      "revId": "a07f60192821521438e44e719deaa424e0872679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4172e482_cf171574",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 5
