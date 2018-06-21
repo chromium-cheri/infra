@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81556c51_f6a9c031",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "If projectName is an empty string, !projectName will be true, so I think this last part is redundant (although it is clearer)",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 49
+      },
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bec7d94_a97d4256",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "vulcanize!! 😡😭",
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b05e245d_49f539c3",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "Is this to coerce issueId to be a number? I\u0027ve seen Number(x) more frequently, is there a tradeoff between the two?",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3ec7f2_0a3806c5",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "Does wrapping it in flush() change anything?",
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b66193_d15abd91",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "Is there an ID field on issue above? Could you use issue.id?",
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0393fbe3_492c1ef7",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T23:15:30Z",
+      "side": 1,
+      "message": "Is this related to the rest of the CL?",
+      "revId": "6ec0203b86cbd852bfdf99629ae9ed032af18244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
