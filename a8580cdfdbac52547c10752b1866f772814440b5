@@ -22,6 +22,30 @@
       "revId": "a8580cdfdbac52547c10752b1866f772814440b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62604ff6_e18e4b0d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "I think this use case fits channels better than mutexes based on my reading of https://github.com/golang/go/wiki/MutexOrChannel and related posts.\n\nThis is a case of async workers returning their results which is a good use case for channels.\nAs for complexity of the code, your example code is truly simpler because it uses one less goroutine and one less channel; but it also skips my context.Done() handling -- it\u0027ll return mulitple errors on context.Done(), while mine returns a single error.\n\nThat said, I think using channels here is more idiomatic, so I\u0027ll keep it this way.",
+      "parentUuid": "0e247bb8_b747fedc",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "a8580cdfdbac52547c10752b1866f772814440b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63b5060b_04991b57",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/entities.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad160fa0_fd518e75",
+      "range": {
+        "startLine": 36,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "983f0965_bb9a101e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 27
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1e03abbb_e6acdc77",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983f0965_bb9a101e",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0035e4c_b1d449b5",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 27
@@ -68,6 +116,30 @@
       "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49580b33_2992f459",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Hmm. Good question.\nNot yet. I don\u0027t want to spend time sorting the list when I don\u0027t see any use for a stably sorted return list (yet).\nI can start by sorting the response on the client and push it up if that seems to be the norm.",
+      "parentUuid": "b0035e4c_b1d449b5",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "5b2bcca4_5e3bbb83",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b204f0_09f4c79e",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "763e6fba_1e4fb287",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 27
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "5a97e080_cada3097",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Done.\nError handling is more complicated than that, since we want to ignore not-found errors. But allowing datastore.Get to handle multiple entities seems better, especially if Get() can decide to do it concurrently.",
+      "parentUuid": "763e6fba_1e4fb287",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 47
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeba4a8b_6acaf42e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 27
@@ -160,6 +280,30 @@
       "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5d6221_525423be",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-21T17:42:36Z",
+      "side": 1,
+      "message": "Nack\n\nDon\u0027t have reason to believe this will add noticeable performance issues. I\u0027d rather not modify arguments (I\u0027ve taken this call in another place, I don\u0027t like surprising argument modification, unless there is good reason to)",
+      "parentUuid": "aeba4a8b_6acaf42e",
+      "range": {
+        "startLine": 254,
+        "startChar": 28,
+        "endLine": 254,
+        "endChar": 32
+      },
+      "revId": "f18a4fcbb466b4f5887f4fd706713e9fa78714bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
