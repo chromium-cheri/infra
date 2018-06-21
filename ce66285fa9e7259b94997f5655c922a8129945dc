@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "dfc9357b_ca61e5e8",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T22:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1365ce_2bd1cb3a",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6ee2d23_2428a5b0",
         "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
         "patchSetId": 7
@@ -64,6 +82,24 @@
       "writtenOn": "2018-06-21T00:30:08Z",
       "side": 1,
       "message": "You lost the check for can_view.",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3a5404_7912573d",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-21T22:45:31Z",
+      "side": 1,
+      "message": "Re: in-person discussion - moving template permission logic to servlet or view. Leaving this comment unresolved to verify that this behavior is the same after that logic has been implemented.",
+      "parentUuid": "d6ee2d23_2428a5b0",
       "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
