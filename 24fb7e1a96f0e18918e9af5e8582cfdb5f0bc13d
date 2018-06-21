@@ -105,6 +105,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe87290_e039d69d",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-21T21:39:39Z",
+      "side": 1,
+      "message": "We are using the \u0027findit_variable\u0027 builder for *all* tryjobs, and we are getting the dimensions to use on that builder by asking swarmbucket for the dimensions of the builder that had the original failure.\n\nA previous patch on this CL simply set the \u0027mastername\u0027 to the master where the original failure happened (same as \u0027target_mastername\u0027, but it\u0027s unclear if this would have unexpected side effects. i.e. use \u0027chromium\u0027 or \u0027chromium.linux\u0027 etc. instead of \u0027tryserver.something\u0027",
+      "parentUuid": "41e277bc_2eb3ceab",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
