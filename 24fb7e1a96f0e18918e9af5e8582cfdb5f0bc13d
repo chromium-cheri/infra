@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44904cf7_c684074d",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-06-21T19:21:12Z",
+      "side": 1,
+      "message": "I am extraordinarily wary of this. I think it\u0027d work if everything hewed to http://bit.ly/chromium-build-naming, but not everything does. What would need to happen to get the actual tryserver master name?",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663db6b2_dff18167",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-06-21T19:21:12Z",
+      "side": 1,
+      "message": "Android uses tryserver.chromium.android, chromiumos uses tryserver.chromium.chromiumos.",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
