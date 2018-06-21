@@ -87,6 +87,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940b4f09_13d3afce",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-21T21:35:06Z",
+      "side": 1,
+      "message": "(I chimed in here as roberto is in Chrome University)\n\nIt is quite tricky for Findit. I will try my best to explain.\n\nThere are two sets of mastername and buildername to pass over to Findit recipes: \u003cwaterfall_mastername, waterfall_buildername\u003e and \u003cfindit_mastername, findit_buildername\u003e.\n\nFor example:\n\u003cwaterfall_mastername, waterfall_buildername\u003e \u003d (\"chromium.linux\", \"Linux Builder\")\nBefore Findit migrated to Luci: \u003cfindit_mastername, findit_buildername\u003e is a hard-coded value (\"tryserver.chromium.linux\", \"linux_variable_builder\").\n\nAfter Findit migrated to Luci, findit_buildername is always \"findit_variable\", and the code here is to figure out the right findit_mastername.",
+      "parentUuid": "41e277bc_2eb3ceab",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
