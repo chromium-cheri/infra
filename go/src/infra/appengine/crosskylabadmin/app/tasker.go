@@ -15,6 +15,7 @@
 package app
 
 import (
+	"fmt"
 	"net/url"
 	"strings"
 	"sync"
@@ -136,7 +137,7 @@ func ensureBackgroundTasksForBot(c context.Context, sc SwarmingClient, req *flee
 func luciferAdminTaskCmd(ttype fleet.TaskType) []string {
 	return []string{
 		skylabSwarmingWorkerPath,
-		"-task-name", strings.ToLower(ttype.String()),
+		"-task-name", fmt.Sprintf("admin_%s", strings.ToLower(ttype.String())),
 	}
 }
 
