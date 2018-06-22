@@ -57,6 +57,7 @@ func TestEnsureBackgroundTasks(t *testing.T) {
 				})
 			})
 
+			tuFirst := []string{}
 			Convey("EnsureBackgroundTasks(Reset) for known bot", func() {
 				resp, err := server.EnsureBackgroundTasks(c, &fleet.EnsureBackgroundTasksRequest{
 					Type:      fleet.TaskType_Reset,
@@ -88,6 +89,36 @@ func TestEnsureBackgroundTasks(t *testing.T) {
 					for _, t := range botTasks.Tasks {
 						So(t.Type, ShouldEqual, fleet.TaskType_Reset)
 						So(t.TaskUrl, ShouldNotBeNil)
+						tuFirst = append(tuFirst, t.TaskUrl)
+					}
+				})
+			})
+
+			Convey("then another EnsureBackgroundTasks(Reset) with more tasks requested", func() {
+				resp, err := server.EnsureBackgroundTasks(c, &fleet.EnsureBackgroundTasksRequest{
+					Type:      fleet.TaskType_Reset,
+					Selectors: makeBotSelectorForDuts([]string{"dut_1"}),
+					TaskCount: 7,
+					Priority:  10,
+				})
+
+				Convey("succeeds", func() {
+					So(err, ShouldBeNil)
+				})
+				Convey("creates remaining swarming tasks", func() {
+					So(fsc.taskArgs, ShouldHaveLength, 2)
+				})
+				Convey("returns bot list containing tasks created earlier and the new tasks", func() {
+					So(resp.BotTasks, ShouldHaveLength, 1)
+					botTasks := resp.BotTasks[0]
+					So(botTasks.DutId, ShouldEqual, "dut_1")
+					So(botTasks.Tasks, ShouldHaveLength, 5)
+					tuSecond := []string{}
+					for _, t := range botTasks.Tasks {
+						tuSecond = append(tuSecond, t.TaskUrl)
+					}
+					for _, t := range tuFirst {
+						So(t, ShouldBeIn, tuSecond)
 					}
 				})
 			})
