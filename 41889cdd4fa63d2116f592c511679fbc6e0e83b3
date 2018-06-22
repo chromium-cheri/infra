@@ -612,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "4ed4d029_77dfc446",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:13:24Z",
+      "side": 1,
+      "message": "wait, to the contrary! They way it\u0027s currently written, both Convey blocks will be executed independently and regardless of each other. So, you\u0027ll get both \"err is not nil\" and \"resp is nil panic\".\n\nBut, \n  So(err, ShouldBeNil)  # If this fails, next line doesn\u0027t get executed.\n  So(resp.BotTasks, ShouldBeEmpty)\ndoes what you described.",
+      "parentUuid": "30d66ebd_6e92164a",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a510fd07_aae41ee6",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
         "patchSetId": 14
