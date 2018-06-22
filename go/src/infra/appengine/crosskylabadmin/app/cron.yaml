@@ -1,0 +1,5 @@
+cron:
+- description: refresh bots
+	url: /internal/cron/refresh-bots
+	schedule: every 2 minutes
+
