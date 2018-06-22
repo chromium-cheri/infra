@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98a298c9_c9265ef2",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/.eslintrc.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "There\u0027s not a chops one that I know of, but [\"eslint:recommended\", \"google\"] would work fine :-)",
+      "parentUuid": "3b644a63_5eaaa43a",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00a48cce_23742536",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-22T16:54:17Z",
       "side": 1,
       "message": "Would it work to `polymer build` the test directory?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bf5f41_63bb8c25",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "Sounds like a good idea, thanks :-)\n\nThis isn\u0027t quite as easy as just running `polymer build` in the test directory; I think I might need to have a separate polymer.json in the test/ directory. Haven\u0027t got this totally worked out yet.",
+      "parentUuid": "00a48cce_23742536",
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10222adb_b58eb414",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289488c1_4a438c82",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "f600685b_c768a7f0",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/polymer.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "This is supposed to be used in production.\n\nFor local development, I had been thinking of not using a built version, and just using `polymer serve`, which handles the \"bare imports\" fine. Serving this way is a bit slower, but still seems OK.\n\nMight it be better to use a separate \"dev\" built version? What would be the advantages?",
+      "parentUuid": "13bd4c15_8c93e924",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db780b0d_841c89d9",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
         "patchSetId": 4
@@ -121,6 +199,24 @@
       "writtenOn": "2018-06-22T16:54:17Z",
       "side": 1,
       "message": "A pRPC client just landed in chopsui:\nhttps://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js\n\nNot sure if it\u0027s easy to integrate into this app but just fyi in case it makes things easier.",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff631f7_149acb4f",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "Awesome, looks like we should be able to use that here. As far as I understand, chospui is currently a bower package but not npm so must be fetched with bower? Is that how it works?",
+      "parentUuid": "db780b0d_841c89d9",
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +240,24 @@
     },
     {
       "key": {
+        "uuid": "923beb7f_6c753a60",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "It appears to work (e.g. https://16127-565f231-tainted-qyearsley-dot-tricium-dev.appspot.com/feedback/Hello), at least as-is right now. I should confirm this though.\n\nDid you find that using Promises without async/await works alright?",
+      "parentUuid": "e0e53463_79c3f418",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44eac3f7_34cb4901",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
         "patchSetId": 4
@@ -161,6 +275,24 @@
     },
     {
       "key": {
+        "uuid": "3895e64f_57bb1b4b",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "I haven\u0027t found one yet.. I tried doing this in the constructor after calling super(), but the properties are still not all set yet there apparently. Maybe I could ask the Polymer team about this.",
+      "parentUuid": "44eac3f7_34cb4901",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c8e3da8_39bb6956",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/test/tricium-app-test.html",
         "patchSetId": 4
@@ -172,6 +304,24 @@
       "writtenOn": "2018-06-22T16:54:17Z",
       "side": 1,
       "message": "Is this necessary?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8e0096_2094ab93",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/test/tricium-app-test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-22T23:58:12Z",
+      "side": 1,
+      "message": "Definitely not, was just added when initially setting up the tests.",
+      "parentUuid": "9c8e3da8_39bb6956",
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
