@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b644a63_5eaaa43a",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/.eslintrc.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "Does ChOps have an eslint ruleset we use? There is a google one:\nhttps://github.com/google/eslint-config-google#usage",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a48cce_23742536",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "Would it work to `polymer build` the test directory?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289488c1_4a438c82",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "If this is under Development I think this should be a ### header",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ee1228_3d6bc13f",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "Should these refer to the make task for consistency?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb311e77_b8d898a1",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "Same question re: make here",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db780b0d_841c89d9",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "A pRPC client just landed in chopsui:\nhttps://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js\n\nNot sure if it\u0027s easy to integrate into this app but just fyi in case it makes things easier.",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8e3da8_39bb6956",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/test/tricium-app-test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:54:17Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
