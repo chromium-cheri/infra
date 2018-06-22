@@ -35,6 +35,14 @@ type fakeSwarmingClient struct {
 	botInfos map[string]*swarming.SwarmingRpcsBotInfo
 	// tasks accumulates the arguments to CreateTask calls on fakeSwarmingClient
 	taskArgs []*SwarmingCreateTaskArgs
+	// taskIDs accumulates the generated Swarming task ids by CreateTask calls.
+	taskIDs map[*SwarmingCreateTaskArgs]string
+}
+
+// ResetTasks clears away cached information about created tasks.
+func (fsc *fakeSwarmingClient) ResetTasks() {
+	fsc.taskArgs = []*SwarmingCreateTaskArgs{}
+	fsc.taskIDs = map[*SwarmingCreateTaskArgs]string{}
 }
 
 // ListAliveBotsInPool is a fake implementation of SwarmingClient.ListAliveBotsInPool.
@@ -85,7 +93,27 @@ func (fsc *fakeSwarmingClient) CreateTask(c context.Context, args *SwarmingCreat
 	fsc.m.Lock()
 	defer fsc.m.Unlock()
 	fsc.taskArgs = append(fsc.taskArgs, args)
-	return fmt.Sprintf("fake_task_%d", rand.Uint64()), nil
+	tid := fmt.Sprintf("fake_task_%d", rand.Uint64())
+	fsc.taskIDs[args] = tid
+	return tid, nil
+}
+
+func (fsc *fakeSwarmingClient) ListPendingTasks(c context.Context, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	fsc.m.Lock()
+	defer fsc.m.Unlock()
+
+	trs := []*swarming.SwarmingRpcsTaskResult{}
+	for _, ta := range fsc.taskArgs {
+		if tagsMatch(tags, ta.Tags) {
+			trs = append(trs, &swarming.SwarmingRpcsTaskResult{
+				State:  "PENDING",
+				Tags:   tags,
+				TaskId: fsc.taskIDs[ta],
+			})
+
+		}
+	}
+	return trs, nil
 }
 
 // makeBotSelector returns a fleet.BotSelector selecting each of the duts
@@ -96,4 +124,26 @@ func makeBotSelectorForDuts(duts []string) []*fleet.BotSelector {
 		bs = append(bs, &fleet.BotSelector{DutId: d})
 	}
 	return bs
+}
+
+func tagsMatch(ts1 []string, ts2 []string) bool {
+	s1 := tagCounts(ts1)
+	s2 := tagCounts(ts2)
+	if len(s1) != len(s2) {
+		return false
+	}
+	for k, v := range s1 {
+		if s2[k] != v {
+			return false
+		}
+	}
+	return true
+}
+
+func tagCounts(ts []string) map[string]int {
+	s := map[string]int{}
+	for _, t := range ts {
+		s[t] = s[t] + 1
+	}
+	return s
 }
