@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd4a8106_fe1d093b",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:33:38Z",
+      "side": 1,
+      "message": "This can be assert.isTrue",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbde1844_e19c3612",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:33:38Z",
+      "side": 1,
+      "message": "It feels kind of weird to have commented out code in here but I understand it\u0027s temporary. Maybe something more concrete would feel less weird? Like making the assertion pass e.g.:\n\n  // TODO(zhangtiff): Figure out how to propagate Redux state changes\n  assert.notEqual(element.fetchIssueError, \u0027failed request\u0027);",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2526c6e_f656188b",
+        "filename": "appengine/monorail/elements/mixins/redux-mixin.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T16:33:38Z",
+      "side": 1,
+      "message": "Is this file assigning all its variables to window? Could it be wrapped in an IIFE?",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
