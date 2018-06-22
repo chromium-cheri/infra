@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a66f9a_961d4789",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-22T04:38:23Z",
+      "side": 1,
+      "message": "Without this the page loses the template name and the page_data.approvals the approvals of the default template.",
+      "revId": "c3d912bc80a21a2b8230fdd23ab8ece9aca48eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
