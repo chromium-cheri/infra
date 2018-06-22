@@ -74,6 +74,17 @@
         [end]
       </td>
     </tr>
+
+    [if-any approval_subfields]
+      <tr>
+        <th>Subfields:</th>
+	<td>
+	  [for approval_subfields]
+	    <div>[approval_subfields.field_name]</div>
+	  [end]
+	</td>
+      </tr>
+    [end]
   [else]
 
     <tr>
