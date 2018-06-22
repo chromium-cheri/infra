@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "080bab68_7bacd0e5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done, here and elsewhere.",
+      "parentUuid": "ee96c312_927abe5a",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72feb988_f2f12c0b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "15bfd035_57b53c1f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72feb988_f2f12c0b",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67bc8311_9162c0a1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -59,6 +107,24 @@
       "writtenOn": "2018-06-22T00:51:10Z",
       "side": 1,
       "message": "this doesn\u0027t need to be public",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fd6f5a_12c09940",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Keeping it public for two reasons:\n- I\u0027ll move swarming.go to its own sub-package once dust has settled. This will then be public (for the rest of the app), to allow tasker and tracker to use the interface.\n- This wasn\u0027t added in this CL, don\u0027t want to change it here.",
+      "parentUuid": "67bc8311_9162c0a1",
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "f0a9bde8_ebc35507",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "... and the same reason for not making it private :)",
+      "parentUuid": "b7182c45_ac68932e",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5910b640_31050a05",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -93,6 +177,24 @@
       "writtenOn": "2018-06-22T00:51:10Z",
       "side": 1,
       "message": "nit here and elsewhere: add one empty comment line for ease of reading of short func descriptions.",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb7de92_1e775e68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Adding it to new docstrings in this CL, will add it in other places in a separate trivial CL, to avoid unrelated diff here.",
+      "parentUuid": "5910b640_31050a05",
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "39ee7c63_f5031814",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f90a89_8f47848d",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f9ef469_b46139fd",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 14
@@ -142,6 +268,30 @@
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204d02f7_edfb11b9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f9ef469_b46139fd",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "027fd98a_bc1218d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a98db5b_8b97a3b4",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161b0b91_5a02ed30",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 14
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "a22a720c_b7f65bb9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "It\u0027s a CIPD package that is managed on the server via our own puppet setup.\n\nThe long term plan is to hack away at the host deployed stuff and move them to isolate / cipd packages requested within the task.",
+      "parentUuid": "161b0b91_5a02ed30",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c63fe7_786d31a7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 14
@@ -202,6 +400,30 @@
       "writtenOn": "2018-06-22T00:51:10Z",
       "side": 1,
       "message": "why do you think so? \nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/sync/parallel/workPool.go?sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026g\u003d0\u0026l\u003d27\nsuggests otherwise.\n\nIt\u0027s your work items, which may return some error because context deadline was reached.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fc6274_8d5e4acc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "I was referring to what I do on line 134 -- I was checking c.Err() and returning silently from the WorkPool function in that case.\nThen, here I would return c.Err().\n\nAll this was to avoid the large number of \"Context cancelled\" errors the WorkPool items will end up returning (so that the multierror returned to the caller will be very spammy).\n\nThat said, your comment on line 134 makes it clear that I won\u0027t really catch most of the cases this way -- the context is much more likely to be canceled inside CreateTask, so I\u0027ll still spam the caller.\n\nThe right way to fix this would be to go filter out any context cancellation errors from the returned multierror, and only return a single one. I\u0027ll do that later, if the spamming I foresee turns out to be a real problem.\nSimplifying this for now.",
+      "parentUuid": "41c63fe7_786d31a7",
       "range": {
         "startLine": 100,
         "startChar": 1,
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "478f5758_52657b58",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "req.TaskCount is int32 and int and int32 can\u0027t be compared.\nThat said, I had to upcast req.TaskCount to int in a follow up CL, so doing that here already.",
+      "parentUuid": "a41038bb_e68d1b4b",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64fd30a2_e7302c05",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 14
@@ -251,6 +497,24 @@
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd444a5_9fbf26d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fd30a2_e7302c05",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -277,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "df297200_c10db55d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac4bac0_1ddeef7a",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd736253_11e6666d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
         "patchSetId": 14
@@ -288,6 +576,30 @@
       "writtenOn": "2018-06-22T00:51:10Z",
       "side": 1,
       "message": "you seem to really like verbosity in GoConvey HTTP interface :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30d66ebd_6e92164a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Yeah well. I like the test to fail once, early, and closer to the failure.\n\nIn this case, if err is non-nil, the Convey context will stop and not give me a null pointer exception when the next block tries to access resp.BotTasks",
+      "parentUuid": "bd736253_11e6666d",
       "range": {
         "startLine": 52,
         "startChar": 4,
@@ -317,6 +629,24 @@
     },
     {
       "key": {
+        "uuid": "fc4c5e52_023cf61f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a510fd07_aae41ee6",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e9290fe_e07c5662",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
         "patchSetId": 14
@@ -337,6 +667,30 @@
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3a1b0e_2c60ae22",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:03:46Z",
+      "side": 1,
+      "message": "Done.\nDon\u0027t need atomic.GetAndIncrement() because the block is protected by the Mutex m.",
+      "parentUuid": "9e9290fe_e07c5662",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
