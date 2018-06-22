@@ -13,6 +13,7 @@
 // limitations under the License.
 
 //go:generate cproto
+//go:generate mockgen -source tracker.pb.go -destination tracker.mock.pb.go -package fleet
 //go:generate svcdec -type TrackerServer
 //go:generate svcdec -type TaskerServer
 
