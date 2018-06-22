@@ -87,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "13bd4c15_8c93e924",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/polymer.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-22T18:53:26Z",
+      "side": 1,
+      "message": "Is \"default\" supposed to be used in dev, production or both? (for \"dev\" we probably don\u0027t want \"bundle\": true)\n\nIf there are no strong reasons to pick these particular values, I\u0027d recommend going with one of the presets (unless none of those work). https://www.polymer-project.org/3.0/docs/tools/polymer-cli-commands#presets",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db780b0d_841c89d9",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
         "patchSetId": 4
@@ -98,6 +121,40 @@
       "writtenOn": "2018-06-22T16:54:17Z",
       "side": 1,
       "message": "A pRPC client just landed in chopsui:\nhttps://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js\n\nNot sure if it\u0027s easy to integrate into this app but just fyi in case it makes things easier.",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e53463_79c3f418",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-22T18:53:26Z",
+      "side": 1,
+      "message": "async/await don\u0027t play nice with Vulcanize (in polymer 2.0, at least), which I\u0027ve learned the hard way. Are you sure they work with 3.0, or whatever the bundling step does now?",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44eac3f7_34cb4901",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-22T18:53:26Z",
+      "side": 1,
+      "message": "is there no on load callback where this can happen?\n\n_render seems like it shouldn\u0027t do any IO or have side effects.",
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
