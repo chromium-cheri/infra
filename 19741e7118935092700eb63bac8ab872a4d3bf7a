@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "77b4f19a_0b35e005",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-22T23:50:01Z",
+      "side": 1,
+      "message": "Yep, the AbstractTwoLevel cache and distributed invalidation code should do the rest.",
+      "parentUuid": "7bd28b2c_30341e5b",
+      "revId": "19741e7118935092700eb63bac8ab872a4d3bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91c757e7_cff83dd8",
         "filename": "appengine/monorail/services/template_svc.py",
         "patchSetId": 8

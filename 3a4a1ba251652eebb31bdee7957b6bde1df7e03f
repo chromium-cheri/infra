@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86e4d806_07b08b38",
+        "filename": "appengine/monorail/tracker/templatedetail.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-22T23:50:01Z",
+      "side": 1,
+      "message": "You don\u0027t need to check it here because it is checked in AssertBasePermission().",
+      "revId": "3a4a1ba251652eebb31bdee7957b6bde1df7e03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
