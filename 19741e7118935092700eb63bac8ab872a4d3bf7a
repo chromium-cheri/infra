@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7bd28b2c_30341e5b",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T23:41:35Z",
+      "side": 1,
+      "message": "Is that all that needs to be done? I\u0027m not familiar with how invalidation works.\n\nI also added the statement to schema/alter-table-log.txt",
+      "parentUuid": "73352d6d_96ead698",
+      "revId": "19741e7118935092700eb63bac8ab872a4d3bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91c757e7_cff83dd8",
         "filename": "appengine/monorail/services/template_svc.py",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "19741e7118935092700eb63bac8ab872a4d3bf7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af08563_8745b037",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-22T23:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c757e7_cff83dd8",
+      "revId": "19741e7118935092700eb63bac8ab872a4d3bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
