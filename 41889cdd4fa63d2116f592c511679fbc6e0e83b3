@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee96c312_927abe5a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "sorry, didn\u0027t notice earlier: godoc still suggests repeating const name:\n// accessGroup is luci-auth group....",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72feb988_f2f12c0b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "strictly speaking, only ...perRPCCall\nwe\u0027d like, but haven\u0027t implemented yet, per-instance limit.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bc8311_9162c0a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be public",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7182c45_ac68932e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5910b640_31050a05",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "nit here and elsewhere: add one empty comment line for ease of reading of short func descriptions.",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f90a89_8f47848d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "imo, inlining is more readable than distinguishing \"srtp\" and \"srts\" variable names.\n\ndisclaimer: i use tabstop\u003d2 in my editor and in Gerrit codereview :)",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9ef469_b46139fd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "LUCI UI or just milo\nMilo \u003d\u003d LUCI UI",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a98db5b_8b97a3b4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "i think this also deserves to be in global options, to be eventually moved to luci-config.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161b0b91_5a02ed30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "not related to CL, just wondering what kind of CIPD package does this come from? Or is it manually pre-installed stuff on all ChromeOS bots?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c63fe7_786d31a7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "why do you think so? \nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/sync/parallel/workPool.go?sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026g\u003d0\u0026l\u003d27\nsuggests otherwise.\n\nIt\u0027s your work items, which may return some error because context deadline was reached.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a41038bb_e68d1b4b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "why not just 0?",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fd30a2_e7302c05",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "del or uncomment.",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac4bac0_1ddeef7a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "this will almost never happen. Instead, context is most likely to expire while you do sc.CreateTask, resulting in execution of Line 128. If you care to not fail on context expiration, check error kind around line 127. \n\nThat said, I don\u0027t understand why you need this.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd736253_11e6666d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "you seem to really like verbosity in GoConvey HTTP interface :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a510fd07_aae41ee6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "FYI: ShouldHaveLength may be nicer in case of failures:\nSo(\u003cslice\u003e, ShouldHaveLength, \u003clen\u003e)",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9290fe_e07c5662",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T00:51:10Z",
+      "side": 1,
+      "message": "debugging tests won\u0027t be fun if IDs keep changing wildly. Consider storing an int instead:\nreturn fmt.Sprintf(\"fake_task_%d\", atomic.GetAndIncrement(\u0026fsc.taskNum, 1))",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
