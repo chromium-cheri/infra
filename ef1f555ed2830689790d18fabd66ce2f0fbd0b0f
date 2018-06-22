@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64fe82d4_50127ed0",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-22T04:36:53Z",
+      "side": 1,
+      "message": "Not using UpdateIssueApprovalApprovers here since that is for updating one approval in an issue. Here we want to update all approvals of an issue.",
+      "revId": "ef1f555ed2830689790d18fabd66ce2f0fbd0b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
