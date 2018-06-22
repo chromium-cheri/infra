@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "4f4ecde9_40f67e7b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:19:55Z",
+      "side": 1,
+      "message": "SGTM.\n\nThat said, with \":GoRename\" command at your vim-finger-tips, it\u0027s trivial to rename methods.",
+      "parentUuid": "c8fd6f5a_12c09940",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7182c45_ac68932e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -166,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "80b92423_207a48c7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:19:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0a9bde8_ebc35507",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5910b640_31050a05",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -198,6 +234,24 @@
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0a4683_4ad7709b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:19:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4fb7de92_1e775e68",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -389,6 +443,30 @@
     },
     {
       "key": {
+        "uuid": "87771bda_b82e74c8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:19:55Z",
+      "side": 1,
+      "message": "very SGTM.",
+      "parentUuid": "a22a720c_b7f65bb9",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c63fe7_786d31a7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 14
@@ -433,6 +511,30 @@
       "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f344270d_2fd5f7f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-22T18:19:55Z",
+      "side": 1,
+      "message": "I see. I don\u0027t think spam will be an issue because we don\u0027t concatenate all errors from multierror when rendering it. But if it does bite you, I think it\u0027s better to do something like \"return errors.NewMultiError(unique(multierrror))\", where unique does fancy recursive unwrapping of errors before actually sticking them into set.",
+      "parentUuid": "35fc6274_8d5e4acc",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
