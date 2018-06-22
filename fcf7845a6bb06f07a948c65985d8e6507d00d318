@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c90b8f02_18a8cbb1",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-22T18:25:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4a8106_fe1d093b",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbde1844_e19c3612",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page-test.html",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "21526d4a_8cbc931c",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-22T18:25:50Z",
+      "side": 1,
+      "message": "Good point. I added a element.fetchIssueError \u003d \u0027failed request\u0027 and a TODO comment for now since I\u0027m worried that if I flip the assertion I might get confused later.",
+      "parentUuid": "dbde1844_e19c3612",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2526c6e_f656188b",
         "filename": "appengine/monorail/elements/mixins/redux-mixin.html",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e80a81_28b9c4d7",
+        "filename": "appengine/monorail/elements/mixins/redux-mixin.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-22T18:25:50Z",
+      "side": 1,
+      "message": "Wrapped this in an IIFE.",
+      "parentUuid": "c2526c6e_f656188b",
+      "revId": "fcf7845a6bb06f07a948c65985d8e6507d00d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
