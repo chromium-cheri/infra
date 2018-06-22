@@ -2,10 +2,18 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from google.appengine.api import urlfetch_errors
+
 from gae_libs.http import auth_util
 from gae_libs.http import http_client_appengine
 
 from common import monitoring
+
+
+_GAE_RETRIABLE_EXCEPTIONS = [
+    urlfetch_errors.DownloadError,
+    urlfetch_errors.InternalTransientError,
+]
 
 
 class HttpClientMetricsInterceptor(auth_util.AuthenticatingInterceptor):
@@ -40,7 +48,8 @@ class FinditHttpClient(http_client_appengine.HttpClientAppengine):
   """
 
   def __init__(self,
-               interceptor=HttpClientMetricsInterceptor(),
+               interceptor=HttpClientMetricsInterceptor(
+                   retriable_exceptions=_GAE_RETRIABLE_EXCEPTIONS),
                *args,
                **kwargs):
     """Constructor for the http client.
