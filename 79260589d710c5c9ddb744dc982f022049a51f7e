@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da035a51_6f75411d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T23:54:47Z",
+      "side": 1,
+      "message": "Sadly, that was paging over bots, not tasks.\n\nI could write a generic page over interface{}, but I\u0027m not sure it\u0027s better than doing it separately...",
+      "parentUuid": "0364da96_0783d01b",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e91b7f8_2f91cb45",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59168f32_250a2b89",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T23:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e91b7f8_2f91cb45",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 35
+      },
+      "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7ab27bfc_f5a8a300",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T23:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7104e2c2_5ad91c2b",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d152f00f_a4ad83df",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960a10ed_82a508a0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/test_common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T23:54:47Z",
+      "side": 1,
+      "message": "Yeah... I was dithering about it.\nI don\u0027t like mocks. But this is getting unwieldy.\n\nBein\u0027 lazy for now.",
+      "parentUuid": "d152f00f_a4ad83df",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "79260589d710c5c9ddb744dc982f022049a51f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
