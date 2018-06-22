@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "2e2b32b3_0358c514",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:39:35Z",
+      "side": 1,
+      "message": "Yeah, I should have started with private names in the beginning. I\u0027ve been using :GoRename, and it rocks.\nDo you know of a similar one for removing arguments from a function signature? :)",
+      "parentUuid": "4f4ecde9_40f67e7b",
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7182c45_ac68932e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/swarming.go",
         "patchSetId": 14
@@ -726,6 +744,30 @@
       "side": 1,
       "message": "wait, to the contrary! They way it\u0027s currently written, both Convey blocks will be executed independently and regardless of each other. So, you\u0027ll get both \"err is not nil\" and \"resp is nil panic\".\n\nBut, \n  So(err, ShouldBeNil)  # If this fails, next line doesn\u0027t get executed.\n  So(resp.BotTasks, ShouldBeEmpty)\ndoes what you described.",
       "parentUuid": "30d66ebd_6e92164a",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "41889cdd4fa63d2116f592c511679fbc6e0e83b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb062259_fd6acfef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tasker_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T18:39:35Z",
+      "side": 1,
+      "message": "Hmm... let me mull that over.\n(I\u0027ve shared a laundry list of cleanup CLs I\u0027ll send once the initial feature CLs are done).",
+      "parentUuid": "4ed4d029_77dfc446",
       "range": {
         "startLine": 52,
         "startChar": 4,
