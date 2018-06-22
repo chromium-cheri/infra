@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "a5859e87_f6e012d2",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-06-22T16:42:29Z",
+      "side": 1,
+      "message": "Also, is it even possible to invoke a recipe module from within deps2submodules (which is not part of a recipe, but is a separate Python program)?",
+      "parentUuid": "8b622a6f_8601dbec",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e656de38_c3177d57",
         "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
         "patchSetId": 1
