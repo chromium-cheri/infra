@@ -1,0 +1,8 @@
+cron:
+- description: refresh bots
+  url: /internal/cron/refresh-bots
+  schedule: every 5 minutes
+- description: ensure background tasks
+  url: /internal/cron/ensure-background-tasks
+  schedule: every 15 minutes
+
