@@ -922,6 +922,30 @@
     },
     {
       "key": {
+        "uuid": "c01f404f_0d472167",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-22T23:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de62f8b1_5ef4a030",
+      "range": {
+        "startLine": 152,
+        "startChar": 45,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "ce458a987fb189da38f9882b74c729a5fcb98c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db7da5a_d5a23977",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
         "patchSetId": 18
