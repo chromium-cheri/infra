@@ -198,10 +198,10 @@
     'implicit': True,  # Required by cryptography
   },
   'infra_libs': {
-    'version': '1.3.2',
+    'version': '1.4.0',
     'build': '0',
     'repo': 'infra/infra/packages/infra_libs',
-    'rev': '7addaf89f34cdd1e1f8e40dbda29aa99a8754c76',
+    'rev': 'abff98a89dce48393274049230703752f539232c',
   },
   'ipaddress': {
     'version': '1.0.16',
