@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e2a626_0aaff68c",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-22T15:58:22Z",
+      "side": 1,
+      "message": "Could we add docstring?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49465a83_97d5973c",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-22T15:58:22Z",
+      "side": 1,
+      "message": "Is it necessary to encode again? What\u0027s the thought behind that?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17558e9c_c317331e",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-22T15:58:22Z",
+      "side": 1,
+      "message": "Could the same test show up in different iterations as in line #105 above?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450fa473_29fdc820",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-22T15:58:22Z",
+      "side": 1,
+      "message": "Is it necessarily due to entity too large?  If not, could we check for error message etc?",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
