@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "864f6e5b_af1e33df",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-22T13:17:38Z",
+      "side": 1,
+      "message": "What about the setter_id?  It is possible that the setter could be set to one of the approvers and then the list of approvers could later be changed so that it no longer includes that setter.",
+      "revId": "c33d119449031b06b3bf02029dca2d6cc6f1312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
