@@ -30,6 +30,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/internal/cron"
 )
 
 // These are app-wide constants related to the Swarming setup of ChromeOS Skylab.
@@ -60,15 +61,11 @@ func init() {
 	mathrand.SeedRandomly()
 
 	r := router.New()
-	mwAuthenticated := standard.Base().Extend(
-		auth.Authenticate(
-			server.UsersAPIAuthMethod{},
-			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
-		),
-	)
-
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
+	mwBase := standard.Base()
+
+	cron.InitHandlers(r, mwBase)
 
 	api := prpc.Server{
 		UnaryServerInterceptor: grpcmon.NewUnaryServerInterceptor(grpcutil.NewUnaryServerPanicCatcher(nil)),
@@ -81,8 +78,14 @@ func init() {
 		Service: &taskerServerImpl{},
 		Prelude: checkAccess,
 	})
-
 	discovery.Enable(&api)
+
+	mwAuthenticated := mwBase.Extend(
+		auth.Authenticate(
+			server.UsersAPIAuthMethod{},
+			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
+		),
+	)
 	api.InstallHandlers(r, mwAuthenticated)
 	http.DefaultServeMux.Handle("/", r)
 }
