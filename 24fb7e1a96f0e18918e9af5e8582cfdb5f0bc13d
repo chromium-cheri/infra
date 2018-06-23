@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "188b46b6_b9fbea24",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-23T01:10:15Z",
+      "side": 1,
+      "message": "There is no tryserver mastername. We have decided to use Findit\u0027s buildbucket bucket instead.",
+      "parentUuid": "44904cf7_c684074d",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "663db6b2_dff18167",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 3
@@ -141,6 +159,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7012c7_32cd0ace",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-23T01:10:15Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "d6ae1f5d_903b0a0a",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

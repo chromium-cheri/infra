@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3890b54e_2a9b576e",
+        "filename": "appengine/findit/services/test/try_job_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-23T01:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33373f7_ddfff0d0",
+      "range": {
+        "startLine": 573,
+        "startChar": 4,
+        "endLine": 573,
+        "endChar": 38
+      },
+      "revId": "9d07ae65bffee7b4280d98d90c0f7da937b75003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9d4790_45c96ba5",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9d07ae65bffee7b4280d98d90c0f7da937b75003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d24bc4_2bb76810",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-23T01:10:15Z",
+      "side": 1,
+      "message": "It is already hard-coded in https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/waterfall_config.py?rcl\u003de3c8627725c213f7bc64e1832fec9dbee5ba5da0\u0026l\u003d21 \n\nSo it\u0027s not coming from config.",
+      "parentUuid": "2f9d4790_45c96ba5",
+      "range": {
+        "startLine": 351,
+        "startChar": 29,
+        "endLine": 351,
+        "endChar": 49
+      },
+      "revId": "9d07ae65bffee7b4280d98d90c0f7da937b75003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
