@@ -24,6 +24,7 @@ from test import test_util
 from v2 import api
 import buildtags
 import model
+import search
 import service
 
 future = test_util.future
@@ -35,11 +36,11 @@ class BaseTestCase(testing.AppengineTestCase):
   def setUp(self):
     super(BaseTestCase, self).setUp()
 
-    self.patch('acl.can_async', return_value=future(True))
+    self.patch('user.can_async', return_value=future(True))
     self.patch(
-        'acl.get_acessible_buckets',
+        'user.get_acessible_buckets_async',
         autospec=True,
-        return_value=['luci.chromium.try']
+        return_value=future(['luci.chromium.try']),
     )
 
     self.now = datetime.datetime(2015, 1, 1)
@@ -195,8 +196,8 @@ class GetBuildTests(BaseTestCase):
     self.assertEqual(res.id, 54)
     service_get.assert_called_once_with(54)
 
-  @mock.patch('service.search', autospec=True)
-  def test_by_number(self, service_search):
+  @mock.patch('search.search_async', autospec=True)
+  def test_by_number(self, search_async):
     build_v1 = self.new_build_v1(
         project='chromium',
         bucket='luci.chromium.try',
@@ -205,7 +206,7 @@ class GetBuildTests(BaseTestCase):
             buildtags.build_address_tag('luci.chromium.try', 'linux-try', 2),
         ],
     )
-    service_search.return_value = ([build_v1], None)
+    search_async.return_value = future(([build_v1], None))
     builder_id = build_pb2.BuilderID(
         project='chromium', bucket='try', builder='linux-try'
     )
@@ -215,8 +216,8 @@ class GetBuildTests(BaseTestCase):
     self.assertEqual(res.builder, builder_id)
     self.assertEqual(res.number, 2)
 
-    service_search.assert_called_once_with(
-        service.SearchQuery(
+    search_async.assert_called_once_with(
+        search.Query(
             buckets=['luci.chromium.try'],
             tags=['build_address:luci.chromium.try/linux-try/2'],
         )
@@ -248,10 +249,10 @@ class GetBuildTests(BaseTestCase):
 
 class SearchTests(BaseTestCase):
 
-  @mock.patch('service.search', autospec=True)
-  def test_basic(self, service_search):
+  @mock.patch('search.search_async', autospec=True)
+  def test_basic(self, search_async):
     builds_v1 = [self.new_build_v1(id=54), self.new_build_v1(id=55)]
-    service_search.return_value = (builds_v1, 'next page token')
+    search_async.return_value = future((builds_v1, 'next page token'))
 
     req = rpc_pb2.SearchBuildsRequest(
         predicate=rpc_pb2.BuildPredicate(
@@ -262,8 +263,8 @@ class SearchTests(BaseTestCase):
     )
     res = self.call(self.api.SearchBuilds, req)
 
-    service_search.assert_called_once_with(
-        service.SearchQuery(
+    search_async.assert_called_once_with(
+        search.Query(
             buckets=['luci.chromium.try'],
             tags=['builder:linux-try'],
             include_experimental=False,

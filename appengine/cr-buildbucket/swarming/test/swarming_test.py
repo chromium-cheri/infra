@@ -31,6 +31,7 @@ from swarming import swarming
 from test.test_util import future, future_exception, ununicide
 import errors
 import model
+import user
 
 LINUX_CHROMIUM_REL_NG_CACHE_NAME = (
     'builder_980988014eb33bf5578a0f44e123402888e39083523bfd9214fea0c8a080db17'
@@ -41,6 +42,7 @@ class BaseTest(testing.AppengineTestCase):
 
   def setUp(self):
     super(BaseTest, self).setUp()
+    user.clear_request_cache()
 
     self.patch(
         'notifications.enqueue_tasks_async',
@@ -1419,6 +1421,16 @@ class SwarmingTest(BaseTest):
             'status': model.BuildStatus.COMPLETED,
             'result': model.BuildResult.CANCELED,
             'cancelation_reason': model.CancelationReason.CANCELED_EXPLICITLY,
+            'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
+        },
+        {
+            'task_result': {
+                'state': 'NO_RESOURCE',
+                'abandoned_ts': '2018-01-30T00:15:18.162860',
+            },
+            'status': model.BuildStatus.COMPLETED,
+            'result': model.BuildResult.CANCELED,
+            'cancelation_reason': model.CancelationReason.TIMEOUT,
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
     ]

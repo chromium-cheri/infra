@@ -17,12 +17,13 @@ from components import auth
 from components import utils
 import gae_ts_mon
 
-import acl
 import api_common
 import config
 import errors
 import model
+import search
 import service
+import user
 
 
 class ErrorReason(messages.Enum):
@@ -51,7 +52,7 @@ class ErrorMessage(messages.Message):
 
 def exception_to_error_message(ex):
   assert isinstance(ex, errors.Error)
-  assert type(ex) in ERROR_REASON_MAP
+  assert type(ex) in ERROR_REASON_MAP  # pylint: disable=unidiomatic-typecheck
   return ErrorMessage(reason=ERROR_REASON_MAP[type(ex)], message=ex.message)
 
 
@@ -316,7 +317,7 @@ class BuildBucketApi(remote.Service):
       bucket=messages.StringField(2, repeated=True),
       # All specified tags must be present in a build.
       tag=messages.StringField(3, repeated=True),
-      status=messages.EnumField(service.StatusFilter, 4),
+      status=messages.EnumField(search.StatusFilter, 4),
       result=messages.EnumField(model.BuildResult, 5),
       cancelation_reason=messages.EnumField(model.CancelationReason, 6),
       failure_reason=messages.EnumField(model.FailureReason, 7),
@@ -345,8 +346,8 @@ class BuildBucketApi(remote.Service):
   def search(self, request):
     """Searches for builds."""
     assert isinstance(request.tag, list)
-    builds, next_cursor = service.search(
-        service.SearchQuery(
+    builds, next_cursor = search.search_async(
+        search.Query(
             buckets=request.bucket,
             tags=request.tag,
             status=request.status,
@@ -362,7 +363,7 @@ class BuildBucketApi(remote.Service):
             create_time_high=parse_datetime(request.creation_ts_high),
             include_experimental=request.include_experimental,
         )
-    )
+    ).get_result()
     return self.SearchResponseMessage(
         builds=map(api_common.build_to_message, builds),
         next_cursor=next_cursor,
@@ -720,8 +721,8 @@ class BuildBucketApi(remote.Service):
   @auth.public
   def get_bucket(self, request):
     """Returns bucket information."""
-    if not acl.can_access_bucket(request.bucket):
-      raise acl.current_identity_cannot('access bucket %s', request.bucket)
+    if not user.can_access_bucket(request.bucket):
+      raise user.current_identity_cannot('access bucket %s', request.bucket)
     bucket = config.Bucket.get_by_id(request.bucket)
     return BucketMessage(
         name=request.bucket,

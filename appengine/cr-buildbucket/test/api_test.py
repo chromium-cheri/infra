@@ -26,8 +26,10 @@ import api
 import config
 import errors
 import model
+import search
 import service
 import v2
+import user
 
 
 class EndpointsApiTest(testing.EndpointsTestCase):
@@ -42,6 +44,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     super(EndpointsApiTest, self).setUp()
     gae_ts_mon.reset_for_unittest(disable=True)
     auth.disable_process_cache()
+    user.clear_request_cache()
 
     self.patch(
         'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1)
@@ -304,10 +307,10 @@ class EndpointsApiTest(testing.EndpointsTestCase):
 
   ####### SEARCH ###############################################################
 
-  @mock.patch('service.search', autospec=True)
-  def test_search(self, search):
+  @mock.patch('search.search_async', autospec=True)
+  def test_search(self, search_async):
     self.test_build.put()
-    search.return_value = ([self.test_build], 'the cursor')
+    search_async.return_value = future(([self.test_build], 'the cursor'))
 
     time_low = model.BEGINING_OF_THE_WORLD
     time_high = datetime.datetime(2120, 5, 4)
@@ -326,11 +329,11 @@ class EndpointsApiTest(testing.EndpointsTestCase):
 
     res = self.call_api('search', req).json_body
 
-    search.assert_called_once_with(
-        service.SearchQuery(
+    search_async.assert_called_once_with(
+        search.Query(
             buckets=req['bucket'],
             tags=req['tag'],
-            status=service.StatusFilter.COMPLETED,
+            status=search.StatusFilter.COMPLETED,
             result=model.BuildResult.CANCELED,
             failure_reason=None,
             cancelation_reason=model.CancelationReason.CANCELED_EXPLICITLY,

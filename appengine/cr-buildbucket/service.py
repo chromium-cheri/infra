@@ -7,37 +7,32 @@ import contextlib
 import datetime
 import logging
 import random
-import re
 import urlparse
 
 from google.appengine.api import taskqueue
 from google.appengine.api import modules
-from google.appengine.ext import db
 from google.appengine.ext import deferred
 from google.appengine.ext import ndb
-from protorpc import messages
 
 from components import auth
 from components import net
 from components import utils
 import gae_ts_mon
 
-from proto import common_pb2
 from proto.config import project_config_pb2
-import acl
 import buildtags
 import config
 import errors
 import events
-import metrics
 import model
+import search
 import sequence
 import swarming
+import user
 
 MAX_RETURN_BUILDS = 100
 MAX_LEASE_DURATION = datetime.timedelta(hours=2)
 DEFAULT_LEASE_DURATION = datetime.timedelta(minutes=1)
-RE_TAG_INDEX_SEARCH_CURSOR = re.compile('^id>\d+$')
 
 validate_bucket_name = errors.validate_bucket_name
 
@@ -86,15 +81,6 @@ def validate_url(url):
     raise errors.InvalidInputError(
         'Unexpected url scheme: "%s"' % parsed.scheme
     )
-
-
-def fix_max_builds(max_builds):
-  max_builds = max_builds or 10
-  if not isinstance(max_builds, int):
-    raise errors.InvalidInputError('max_builds must be an integer')
-  if max_builds < 0:
-    raise errors.InvalidInputError('max_builds must be positive')
-  return min(MAX_RETURN_BUILDS, max_builds)
 
 
 _BuildRequestBase = collections.namedtuple(
@@ -319,11 +305,11 @@ def add_many_async(build_request_list):
     the exception in results, for backward compatibility.
     """
     buckets = set(r.bucket for _, r in pending_reqs())
-    can_add_futs = {b: acl.can_add_build_async(b) for b in buckets}
+    can_add_futs = {b: user.can_add_build_async(b) for b in buckets}
     yield can_add_futs.values()
     for b, can_fut in can_add_futs.iteritems():
       if not can_fut.get_result():
-        raise acl.current_identity_cannot('add builds to bucket %s', b)
+        raise user.current_identity_cannot('add builds to bucket %s', b)
 
   @ndb.tasklet
   def check_cached_builds_async():
@@ -450,22 +436,6 @@ def add_many_async(build_request_list):
         if not success and build_number is not None:  # pragma: no branch
           yield _try_return_build_number_async(seq_name, build_number)
 
-  def update_tag_indexes_async():
-    """Updates tag indexes.
-
-    For each new build, for each indexed tag, add an entry to a tag index.
-    """
-    index_entries = collections.defaultdict(list)
-    for b in new_builds.itervalues():
-      for t in set(_indexed_tags(b.tags)):
-        index_entries[t].append(
-            model.TagIndexEntry(build_id=b.key.id(), bucket=b.bucket)
-        )
-    return [
-        _add_to_tag_index_async(tag, entries)
-        for tag, entries in index_entries.iteritems()
-    ]
-
   @ndb.tasklet
   def put_and_cache_builds_async():
     """Puts new builds, updates metrics and memcache."""
@@ -512,7 +482,7 @@ def add_many_async(build_request_list):
       # Update tag indexes after swarming tasks are successfully created,
       # as opposed to before, to avoid creating tag index entries for
       # nonexistent builds in case swarming task creation fails.
-      yield update_tag_indexes_async()
+      yield search.update_tag_indexes_async(new_builds.itervalues())
       yield put_and_cache_builds_async()
       success = True
     finally:
@@ -611,489 +581,9 @@ def get(build_id):
   build = model.Build.get_by_id(build_id)
   if not build:
     return None
-  if not acl.can_view_build(build):
-    raise acl.current_identity_cannot('view build %s', build.key.id())
+  if not user.can_view_build(build):
+    raise user.current_identity_cannot('view build %s', build.key.id())
   return build
-
-
-def _fetch_page(query, page_size, start_cursor, predicate=None):
-  assert query
-  assert isinstance(page_size, int)
-  assert start_cursor is None or isinstance(start_cursor, basestring)
-
-  curs = None
-  if start_cursor:
-    try:
-      curs = ndb.Cursor(urlsafe=start_cursor)
-    except db.BadValueError as ex:
-      msg = 'Bad cursor "%s": %s' % (start_cursor, ex)
-      logging.warning(msg)
-      raise errors.InvalidInputError(msg)
-
-  entities = []
-  skipped = 0
-  pages = 0
-  started = utils.utcnow()
-  while len(entities) < page_size:
-    # It is important not to request more than needed in query.fetch_page,
-    # otherwise the cursor we return to the user skips fetched, but not returned
-    # entities, and the user will never see them.
-    to_fetch = page_size - len(entities)
-
-    page, curs, more = query.fetch_page(to_fetch, start_cursor=curs)
-    pages += 1
-    for entity in page:
-      if predicate and not predicate(entity):  # pragma: no cover
-        skipped += 1
-        continue
-      entities.append(entity)
-      if len(entities) >= page_size:
-        break
-    if not more:
-      break
-  logging.debug(
-      'fetch_page: fetched %d pages in %dms, skipped %d entities', pages,
-      (utils.utcnow() - started).total_seconds() * 1000, skipped
-  )
-
-  curs_str = None
-  if more:
-    curs_str = curs.urlsafe()
-  return entities, curs_str
-
-
-def _check_search_acls(buckets, inc_metric=None):
-  if not buckets:
-    raise errors.InvalidInputError('No buckets specified')
-  for bucket in buckets:
-    validate_bucket_name(bucket)
-
-  for bucket in buckets:
-    if not acl.can_search_builds(bucket):
-      if inc_metric:
-        inc_metric.increment(fields={'bucket': bucket})
-      raise acl.current_identity_cannot('search builds in bucket %s', bucket)
-
-
-def _log_inconsistent_search_results(error_message):  # pragma: no cover
-  logging.error(error_message)
-
-
-class StatusFilter(messages.Enum):
-  # A build must have status model.BuildStatus.SCHEDULED.
-  SCHEDULED = model.BuildStatus.SCHEDULED.number
-  # A build must have status model.BuildStatus.STARTED.
-  STARTED = model.BuildStatus.STARTED.number
-  # A build must have status model.BuildStatus.COMPLETED.
-  COMPLETED = model.BuildStatus.COMPLETED.number
-  # A build must have status model.BuildStatus.SCHEDULED or
-  # model.BuildStatus.STARTED.
-  INCOMPLETE = 10
-
-
-class SearchQuery(object):
-  """Argument for search. Mutable."""
-
-  def __init__(
-      self,
-      buckets=None,
-      tags=None,
-      status=None,
-      result=None,
-      failure_reason=None,
-      cancelation_reason=None,
-      created_by=None,
-      max_builds=None,
-      start_cursor=None,
-      retry_of=None,
-      canary=None,
-      create_time_low=None,
-      create_time_high=None,
-      include_experimental=None
-  ):
-    """Initializes SearchQuery.
-
-    Args:
-      buckets (list of str): a list of buckets to search in.
-        A build must be in one of the buckets.
-      tags (list of str): a list of tags that a build must have.
-        All of the |tags| must be present in a build.
-      status (StatusFilter or common_pb2.Status): build status.
-      result (model.BuildResult): build result.
-      failure_reason (model.FailureReason): failure reason.
-      cancelation_reason (model.CancelationReason): build cancelation reason.
-      created_by (str): identity who created a build.
-      max_builds (int): maximum number of builds to return.
-      start_cursor (string): a value of "next" cursor returned by previous
-        search_by_tags call. If not None, return next builds in the query.
-      retry_of (int): value of retry_of attribute.
-      canary (bool): if not None, value of "canary" field.
-        Search by canary_preference is not supported.
-      create_time_low (datetime.datetime): if not None, minimum value of
-        create_time attribute. Inclusive.
-      create_time_high (datetime.datetime): if not None, maximum value of
-        create_time attribute. Exclusive.
-      include_experimental (bool): if true, search results will include
-        experimental builds. Otherwise, experimental builds will be excluded.
-    """
-    self.buckets = buckets
-    self.tags = tags
-    self.status = status
-    self.result = result
-    self.failure_reason = failure_reason
-    self.cancelation_reason = cancelation_reason
-    self.created_by = created_by
-    self.retry_of = retry_of
-    self.canary = canary
-    self.create_time_low = create_time_low
-    self.create_time_high = create_time_high
-    self.max_builds = max_builds
-    self.start_cursor = start_cursor
-    self.include_experimental = include_experimental
-
-  def copy(self):
-    return SearchQuery(**self.__dict__)
-
-  def __eq__(self, other):  # pragma: no cover
-    # "pragma: no cover" because this code is executed
-    # by mock module, not service_test
-    return type(self) == type(other) and self.__dict__ == other.__dict__
-
-  def __ne__(self, other):  # pragma: no cover
-    # "pragma: no cover" because this code is executed
-    # by mock module, not service_test
-    return not self.__eq__(other)
-
-  def __repr__(self):
-    return repr(self.__dict__)
-
-  @property
-  def status_is_v2(self):
-    return isinstance(self.status, int)
-
-
-def search(q):
-  """Searches for builds.
-
-  Args:
-    q (SearchQuery): the query.
-
-  Returns:
-    A tuple:
-      builds (list of Build): query result.
-      next_cursor (string): cursor for the next page.
-        None if there are no more builds.
-  """
-  assert isinstance(q.status, (type(None), StatusFilter, int)), q.status
-  if q.buckets is not None and not isinstance(q.buckets, list):
-    raise errors.InvalidInputError('Buckets must be a list or None')
-  buildtags.validate_tags(q.tags, 'search')
-
-  q = q.copy()
-  if (q.create_time_low is not None and
-      q.create_time_low < model.BEGINING_OF_THE_WORLD):
-    q.create_time_low = None
-  if q.create_time_high is not None:
-    if q.create_time_high <= model.BEGINING_OF_THE_WORLD:
-      return [], None
-    if (q.create_time_low is not None and
-        q.create_time_low >= q.create_time_high):
-      return [], None
-
-  q.tags = q.tags or []
-  q.max_builds = fix_max_builds(q.max_builds)
-  q.created_by = parse_identity(q.created_by)
-  q.status = q.status if q.status != common_pb2.STATUS_UNSPECIFIED else None
-
-  if not q.buckets and q.retry_of is not None:
-    retry_of_build = model.Build.get_by_id(q.retry_of)
-    if retry_of_build:
-      q.buckets = [retry_of_build.bucket]
-  if q.buckets:
-    _check_search_acls(q.buckets)
-    q.buckets = set(q.buckets)
-
-  is_tag_index_cursor = (
-      q.start_cursor and RE_TAG_INDEX_SEARCH_CURSOR.match(q.start_cursor)
-  )
-  can_use_tag_index = (
-      _indexed_tags(q.tags) and (not q.start_cursor or is_tag_index_cursor)
-  )
-  if is_tag_index_cursor and not can_use_tag_index:
-    raise errors.InvalidInputError('invalid cursor')
-  can_use_query_search = not q.start_cursor or not is_tag_index_cursor
-  assert can_use_tag_index or can_use_query_search
-
-  # Try searching using tag index.
-  if can_use_tag_index:
-    try:
-      search_start_time = utils.utcnow()
-      results = _tag_index_search(q)
-      logging.info(
-          'tag index search took %dms',
-          (utils.utcnow() - search_start_time).total_seconds() * 1000
-      )
-      return results
-    except errors.TagIndexIncomplete:
-      if not can_use_query_search:
-        raise
-      logging.info('falling back to querying')
-
-  # Searching using datastore query.
-  assert can_use_query_search
-  search_start_time = utils.utcnow()
-  results = _query_search(q)
-  logging.info(
-      'query search took %dms',
-      (utils.utcnow() - search_start_time).total_seconds() * 1000
-  )
-  return results
-
-
-def _between(value, low, high):  # pragma: no cover
-  # low is inclusive, high is exclusive
-  if low is not None and value < low:
-    return False
-  if high is not None and value >= high:
-    return False
-  return True
-
-
-def _query_search(q):
-  """Searches for builds using NDB query. For args doc, see search().
-
-  Assumes:
-  - arguments are valid
-  - if bool(buckets), permissions are checked.
-  """
-  if not q.buckets:
-    q.buckets = acl.get_acessible_buckets()
-    if q.buckets is not None and len(q.buckets) == 0:
-      return [], None
-  # (buckets is None) means the requester has access to all buckets.
-  assert q.buckets is None or q.buckets
-
-  check_buckets_locally = q.retry_of is not None
-  dq = model.Build.query()
-  for t in q.tags:
-    dq = dq.filter(model.Build.tags == t)
-  filter_if = lambda p, v: dq if v is None else dq.filter(p == v)
-
-  expected_statuses_v1 = None
-  if q.status_is_v2:
-    dq = dq.filter(model.Build.status_v2 == q.status)
-  elif q.status == StatusFilter.INCOMPLETE:
-    expected_statuses_v1 = (
-        model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED
-    )
-    dq = dq.filter(model.Build.incomplete == True)
-  elif q.status is not None:
-    s = model.BuildStatus.lookup_by_number(q.status.number)
-    expected_statuses_v1 = (s,)
-    dq = dq.filter(model.Build.status == s)
-
-  dq = filter_if(model.Build.result, q.result)
-  dq = filter_if(model.Build.failure_reason, q.failure_reason)
-  dq = filter_if(model.Build.cancelation_reason, q.cancelation_reason)
-  dq = filter_if(model.Build.created_by, q.created_by)
-  dq = filter_if(model.Build.retry_of, q.retry_of)
-  dq = filter_if(model.Build.canary, q.canary)
-  if not q.include_experimental:
-    dq = dq.filter(model.Build.experimental == False)
-
-  # buckets is None if the current identity has access to ALL buckets.
-  if q.buckets and not check_buckets_locally:
-    dq = dq.filter(model.Build.bucket.IN(q.buckets))
-
-  id_low, id_high = model.build_id_range(q.create_time_low, q.create_time_high)
-  if id_low is not None:
-    dq = dq.filter(model.Build.key >= ndb.Key(model.Build, id_low))
-  if id_high is not None:
-    dq = dq.filter(model.Build.key < ndb.Key(model.Build, id_high))
-
-  dq = dq.order(model.Build.key)
-
-  def local_predicate(build):
-    if q.status_is_v2:
-      if build.status_v2 != q.status:  # pragma: no cover
-        return False
-    elif expected_statuses_v1 and build.status not in expected_statuses_v1:
-      return False  # pragma: no cover
-    if q.buckets and build.bucket not in q.buckets:
-      return False
-    if not _between(build.create_time, q.create_time_low, q.create_time_high):
-      return False  # pragma: no cover
-    return True
-
-  return _fetch_page(
-      dq, q.max_builds, q.start_cursor, predicate=local_predicate
-  )
-
-
-def _tag_index_search(q):
-  """Searches for builds using TagIndex entities. For args doc, see search().
-
-  Assumes:
-  - arguments are valid
-  - if bool(buckets), permissions are checked.
-
-  Raises:
-    errors.TagIndexIncomplete if the tag index is complete and cannot be used.
-  """
-  assert q.tags
-  assert not q.buckets or isinstance(q.buckets, set)
-
-  # Choose a tag to search by.
-  all_indexed_tags = _indexed_tags(q.tags)
-  assert all_indexed_tags
-  indexed_tag = all_indexed_tags[0]  # choose the most selective tag.
-  indexed_tag_key = buildtags.parse(indexed_tag)[0]
-
-  # Exclude the indexed tag from the tag filter.
-  q = q.copy()
-  q.tags = q.tags[:]
-  q.tags.remove(indexed_tag)
-
-  idx = model.TagIndex.get_by_id(indexed_tag)
-  if idx and idx.permanently_incomplete:
-    raise errors.TagIndexIncomplete('TagIndex(%s) is incomplete' % indexed_tag)
-  if not idx or not idx.entries:
-    logging.info('no index/entries for tag %s', indexed_tag)
-    return [], None
-  logging.info('using TagIndex(%s)', indexed_tag)
-
-  # If buckets were not specified explicitly, permissions were not checked
-  # earlier. In this case, check permissions for each build.
-  check_permissions = not q.buckets
-  has_access_cache = {}
-
-  def has_access(bucket):
-    has = has_access_cache.get(bucket)
-    if has is None:
-      has = acl.can_search_builds(bucket)
-      has_access_cache[bucket] = has
-    return has
-
-  # Sort entries, newest build first, and start from the newest.
-  entries = sorted(idx.entries, key=lambda e: e.build_id)
-  entry_index = 0
-
-  id_low, id_high = model.build_id_range(q.create_time_low, q.create_time_high)
-
-  # Skip entries with build ids that are less or equal to the id in the cursor.
-  if q.start_cursor:
-    # The cursor is a minimum build id, exclusive. Such cursor is resilient
-    # to duplicates and additions of index entries to beginning or end.
-    assert RE_TAG_INDEX_SEARCH_CURSOR.match(q.start_cursor)
-    min_id_exclusive = int(q.start_cursor[len('id>'):])
-    if id_low is not None and id_low > min_id_exclusive:
-      # If the minimum build id requested is greater than the cursor, we need
-      # to skip more entries. Subtract 1 because id_low is inclusive.
-      min_id_exclusive = id_low - 1
-    if id_high is not None and min_id_exclusive >= id_high:
-      # If the min id is greater than the requested max, we should give up.
-      return [], None
-    # TODO(nodir): optimization: use binary search.
-    while entry_index < len(entries):
-      if entries[entry_index].build_id > min_id_exclusive:
-        break
-      entry_index += 1
-    if entry_index == len(entries):
-      # We've skipped everything.
-      return [], None
-
-  # scalar_filters maps a name of a model.Build attribute to a filter value.
-  # Applies only to non-repeated fields.
-  scalar_filters = [
-      ('result', q.result),
-      ('failure_reason', q.failure_reason),
-      ('cancelation_reason', q.cancelation_reason),
-      ('created_by', q.created_by),
-      ('retry_of', q.retry_of),
-      ('canary', q.canary),
-  ]
-  scalar_filters = [(a, v) for a, v in scalar_filters if v is not None]
-  if q.status_is_v2:
-    scalar_filters.append(('status_v2', q.status))
-  elif q.status == StatusFilter.INCOMPLETE:
-    scalar_filters.append(('incomplete', True))
-  elif q.status is not None:
-    scalar_filters.append(
-        ('status', model.BuildStatus.lookup_by_number(q.status.number))
-    )
-
-  # Find the builds.
-  result = []  # ordered by build id by ascending.
-  last_considered_entry = None
-  skipped_entries = 0
-  inconsistent_entries = 0
-  eof = False
-  while len(result) < q.max_builds:
-    fetch_count = q.max_builds - len(result)
-    entries_to_fetch = []  # ordered by build id by ascending.
-    while entry_index < len(entries):
-      e = entries[entry_index]
-      entry_index += 1
-      prev = last_considered_entry
-      last_considered_entry = e
-      if prev and prev.build_id == e.build_id:
-        # Tolerate duplicates.
-        continue
-      if id_low is not None and e.build_id < id_low:
-        # Skip build ids smaller than the ones requested.
-        continue
-      if id_high is not None and e.build_id >= id_high:
-        # Since the index is ordered by ascending build ids, if we exceed
-        # build_id_high, we should stop and not return a cursor.
-        entry_index = len(entries)
-        eof = True
-        break
-      # If we filter by bucket, check it here without fetching the build.
-      # This is not a security check.
-      if q.buckets and e.bucket not in q.buckets:
-        continue
-      if check_permissions and not has_access(e.bucket):
-        continue
-      entries_to_fetch.append(e)
-      if len(entries_to_fetch) >= fetch_count:
-        break
-
-    if not entries_to_fetch:
-      eof = True
-      break
-
-    build_keys = [ndb.Key(model.Build, e.build_id) for e in entries_to_fetch]
-    for e, b in zip(entries_to_fetch, ndb.get_multi(build_keys)):
-      # Check for inconsistent entries.
-      if not (b and b.bucket == e.bucket and idx.key.id() in b.tags):
-        logging.warning('entry with build_id %d is inconsistent', e.build_id)
-        inconsistent_entries += 1
-        continue
-      # Check user-supplied filters.
-      if any(getattr(b, a) != v for a, v in scalar_filters):
-        skipped_entries += 1
-        continue
-      if not _between(b.create_time, q.create_time_low, q.create_time_high):
-        continue  # pragma: no cover
-      if any(t not in b.tags for t in q.tags):
-        skipped_entries += 1
-        continue
-      if b.experimental and not q.include_experimental:
-        continue
-      result.append(b)
-
-  metrics.TAG_INDEX_SEARCH_SKIPPED_BUILDS.add(
-      skipped_entries, fields={'tag': indexed_tag_key}
-  )
-  metrics.TAG_INDEX_INCONSISTENT_ENTRIES.add(
-      inconsistent_entries, fields={'tag': indexed_tag_key}
-  )
-
-  # Return the results.
-  next_cursor = None
-  if not eof and last_considered_entry:
-    next_cursor = 'id>%d' % last_considered_entry.build_id
-  return result, next_cursor
 
 
 def peek(buckets, max_builds=None, start_cursor=None):
@@ -1113,9 +603,13 @@ def peek(buckets, max_builds=None, start_cursor=None):
       next_cursor (str): cursor for the next page.
         None if there are no more builds.
   """
+  if not buckets:
+    raise errors.InvalidInputError('No buckets specified')
   buckets = sorted(set(buckets))
-  _check_search_acls(buckets, inc_metric=PEEK_ACCESS_DENIED_ERROR_COUNTER)
-  max_builds = fix_max_builds(max_builds)
+  search.check_acls_async(
+      buckets, inc_metric=PEEK_ACCESS_DENIED_ERROR_COUNTER
+  ).get_result()
+  max_builds = search.fix_max_builds(max_builds)
 
   # Prune any buckets that are paused.
   bucket_states = _get_bucket_states(buckets)
@@ -1145,15 +639,17 @@ def peek(buckets, max_builds=None, start_cursor=None):
         b.bucket in active_buckets
     )
 
-  return _fetch_page(q, max_builds, start_cursor, predicate=local_predicate)
+  return search.fetch_page_async(
+      q, max_builds, start_cursor, predicate=local_predicate
+  ).get_result()
 
 
 def _get_leasable_build(build_id):
   build = model.Build.get_by_id(build_id)
   if build is None:
     raise errors.BuildNotFoundError()
-  if not acl.can_lease_build(build):
-    raise acl.current_identity_cannot('lease build %s', build.key.id())
+  if not user.can_lease_build(build):
+    raise user.current_identity_cannot('lease build %s', build.key.id())
   return build
 
 
@@ -1218,8 +714,8 @@ def reset(build_id):
   @ndb.transactional
   def txn():
     build = _get_leasable_build(build_id)
-    if not acl.can_reset_build(build):
-      raise acl.current_identity_cannot('reset build %s', build.key.id())
+    if not user.can_reset_build(build):
+      raise user.current_identity_cannot('reset build %s', build.key.id())
     if build.status == model.BuildStatus.COMPLETED:
       raise errors.BuildIsCompletedError('Cannot reset a completed build')
     build.status = model.BuildStatus.SCHEDULED
@@ -1499,8 +995,8 @@ def cancel(build_id, result_details=None):
     build = model.Build.get_by_id(build_id)
     if build is None:
       raise errors.BuildNotFoundError()
-    if not acl.can_cancel_build(build):
-      raise acl.current_identity_cannot('cancel build %s', build.key.id())
+    if not user.can_cancel_build(build):
+      raise user.current_identity_cannot('cancel build %s', build.key.id())
     if build.status == model.BuildStatus.COMPLETED:
       if build.result == model.BuildResult.CANCELED:
         return False, build
@@ -1611,10 +1107,10 @@ def delete_many_builds(bucket, status, tags=None, created_by=None):
     raise errors.InvalidInputError(
         'status can be STARTED or SCHEDULED, not %s' % status
     )
-  if not acl.can_delete_scheduled_builds(bucket):
-    raise acl.current_identity_cannot('delete scheduled builds of %s', bucket)
+  if not user.can_delete_scheduled_builds(bucket):
+    raise user.current_identity_cannot('delete scheduled builds of %s', bucket)
   # Validate created_by prior scheduled a push task.
-  created_by = parse_identity(created_by)
+  created_by = user.parse_identity(created_by)
   deferred.defer(
       _task_delete_many_builds,
       bucket,
@@ -1656,7 +1152,7 @@ def _task_delete_many_builds(bucket, status, tags=None, created_by=None):
 
   assert status in (model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED)
   tags = tags or []
-  created_by = parse_identity(created_by)
+  created_by = user.parse_identity(created_by)
   q = model.Build.query(
       model.Build.bucket == bucket, model.Build.status == status
   )
@@ -1668,8 +1164,8 @@ def _task_delete_many_builds(bucket, status, tags=None, created_by=None):
 
 
 def pause(bucket, is_paused):
-  if not acl.can_pause_buckets(bucket):
-    raise acl.current_identity_cannot('pause bucket of %s', bucket)
+  if not user.can_pause_buckets(bucket):
+    raise user.current_identity_cannot('pause bucket of %s', bucket)
 
   validate_bucket_name(bucket)
   _, cfg = config.get_bucket(bucket)
@@ -1688,62 +1184,6 @@ def pause(bucket, is_paused):
       state.put()
 
   try_set_pause()
-
-
-def parse_identity(identity):
-  if isinstance(identity, basestring):
-    if not identity:  # pragma: no cover
-      return None
-    if ':' not in identity:  # pragma: no branch
-      identity = 'user:%s' % identity
-    try:
-      identity = auth.Identity.from_bytes(identity)
-    except ValueError as ex:
-      raise errors.InvalidInputError('Invalid identity identity: %s' % ex)
-  return identity
-
-
-def _add_to_tag_index_async(tag, new_entries):
-  """Adds index entries to the tag index.
-
-  new_entries must be a list of model.TagIndexEntry and not have duplicates.
-  """
-  if not new_entries:  # pragma: no cover
-    return
-  new_entries.sort(key=lambda e: e.build_id, reverse=True)
-  for i in xrange(len(new_entries) - 1):
-    assert new_entries[i].build_id != new_entries[i + 1].build_id, 'Duplicate!'
-
-  logging.debug('adding %d entries to tag index %s', len(new_entries), tag)
-
-  @ndb.transactional_tasklet
-  def txn_async():
-    idx = (yield model.TagIndex.get_by_id_async(tag)) or model.TagIndex(id=tag)
-    if idx.permanently_incomplete:
-      return
-
-    # Avoid going beyond 1Mb entity size limit by limiting the number of entries
-    new_size = len(idx.entries) + len(new_entries)
-    if new_size > model.TagIndex.MAX_ENTRY_COUNT:
-      idx.permanently_incomplete = True
-      idx.entries = []
-    else:
-      idx.entries.extend(new_entries)
-    yield idx.put_async()
-
-  return txn_async()
-
-
-def _indexed_tags(tags):
-  """Returns a list of tags that must be indexed.
-
-  The order of returned tags is from more selective to less selective.
-  """
-  if not tags:
-    return []
-  return sorted(
-      set(t for t in tags if t.startswith(('buildset:', 'build_address:')))
-  )
 
 
 def _fut_results(*futures):

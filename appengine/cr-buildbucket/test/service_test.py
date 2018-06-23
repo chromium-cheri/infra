@@ -17,19 +17,19 @@ from proto import common_pb2
 from proto.config import project_config_pb2
 from proto.config import service_config_pb2
 from test.test_util import future, future_exception
-import acl
 import api_common
 import config
 import errors
 import model
 import notifications
+import search
 import service
 import swarming
+import user
 import v2
 
 
 class BuildBucketServiceTest(testing.AppengineTestCase):
-  INDEXED_TAG = 'buildset:1'
 
   def __init__(self, *args, **kwargs):
     super(BuildBucketServiceTest, self).__init__(*args, **kwargs)
@@ -37,18 +37,18 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def setUp(self):
     super(BuildBucketServiceTest, self).setUp()
-    self.patch(
-        'service._log_inconsistent_search_results', side_effect=self.fail
-    )
+    user.clear_request_cache()
 
     self.current_identity = auth.Identity('service', 'unittest')
     self.patch(
         'components.auth.get_current_identity',
         side_effect=lambda: self.current_identity
     )
-    self.patch('acl.can_async', return_value=future(True))
+    self.patch('user.can_async', return_value=future(True))
     self.patch(
-        'acl.get_acessible_buckets', autospec=True, return_value=['chromium']
+        'user.get_acessible_buckets_async',
+        autospec=True,
+        return_value=future(['chromium']),
     )
     self.now = datetime.datetime(2015, 1, 1)
     self.patch('components.utils.utcnow', side_effect=lambda: self.now)
@@ -81,7 +81,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         bucket='chromium',
         project=self.chromium_project_id,
         create_time=self.now,
-        tags=[self.INDEXED_TAG],
         parameters={
             model.BUILDER_PARAMETER:
                 'infra',
@@ -115,6 +114,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     self.patch('service._should_update_builder', side_effect=lambda p: p > 0.5)
 
+    self.patch('search.TagIndex.random_shard_index', return_value=0)
+
   def mock_cannot(self, action, bucket=None):
 
     def can_async(requested_bucket, requested_action, _identity=None):
@@ -124,8 +125,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       )
       return future(not match)
 
-    # acl.can_async is patched in setUp()
-    acl.can_async.side_effect = can_async
+    # user.can_async is patched in setUp()
+    user.can_async.side_effect = can_async
 
   def put_many_builds(self, count=100, tags=None):
     tags = tags or []
@@ -138,20 +139,9 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
           create_time=self.now
       )
       self.now += datetime.timedelta(seconds=1)
-      self.put_build(b)
       builds.append(b)
+    ndb.put_multi(builds)
     return builds
-
-  def put_build(self, build):
-    """Puts a build and updates tag index."""
-    build.put()
-
-    index_entry = model.TagIndexEntry(
-        bucket=build.bucket,
-        build_id=build.key.id(),
-    )
-    for t in service._indexed_tags(build.tags):
-      service._add_to_tag_index_async(t, [index_entry]).get_result()
 
   #################################### ADD #####################################
 
@@ -248,7 +238,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertIsNotNone(build.lease_key)
 
   def test_add_with_auth_error(self):
-    self.mock_cannot(acl.Action.ADD_BUILD)
+    self.mock_cannot(user.Action.ADD_BUILD)
     with self.assertRaises(auth.AuthorizationError):
       self.add(bucket=self.test_build.bucket)
 
@@ -424,7 +414,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     build = self.add(bucket='b', tags=['buildset:foo', 'buildset:bar'])
 
     for t in build.tags:
-      index = model.TagIndex.get_by_id(t)
+      index = search.TagIndex.get_by_id(t)
       self.assertIsNotNone(index)
       self.assertEqual(len(index.entries), 1)
       self.assertEqual(index.entries[0].build_id, build.key.id())
@@ -433,22 +423,22 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_buildset_index_with_client_op_id(self):
     build = self.add(bucket='b', tags=['buildset:foo'], client_operation_id='0')
 
-    index = model.TagIndex.get_by_id('buildset:foo')
+    index = search.TagIndex.get_by_id('buildset:foo')
     self.assertIsNotNone(index)
     self.assertEqual(len(index.entries), 1)
     self.assertEqual(index.entries[0].build_id, build.key.id())
     self.assertEqual(index.entries[0].bucket, 'b')
 
   def test_buildset_index_existing(self):
-    model.TagIndex(
+    search.TagIndex(
         id='buildset:foo',
         entries=[
-            model.TagIndexEntry(build_id=int(2**63 - 1), bucket='b'),
-            model.TagIndexEntry(build_id=0, bucket='b'),
+            search.TagIndexEntry(build_id=int(2**63 - 1), bucket='b'),
+            search.TagIndexEntry(build_id=0, bucket='b'),
         ]
     ).put()
     build = self.add(bucket='b', tags=['buildset:foo'])
-    index = model.TagIndex.get_by_id('buildset:foo')
+    index = search.TagIndex.get_by_id('buildset:foo')
     self.assertIsNotNone(index)
     self.assertEqual(len(index.entries), 3)
     self.assertIn(build.key.id(), [e.build_id for e in index.entries])
@@ -457,11 +447,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_buildset_index_failed(self):
     with self.assertRaises(errors.InvalidInputError):
       self.add(bucket='', tags=['buildset:foo'])
-    index = model.TagIndex.get_by_id('buildset:foo')
+    index = search.TagIndex.get_by_id('buildset:foo')
     self.assertIsNone(index)
 
   def test_add_many(self):
-    self.mock_cannot(acl.Action.ADD_BUILD, bucket='forbidden')
+    self.mock_cannot(user.Action.ADD_BUILD, bucket='forbidden')
     results = service.add_many_async([
         service.BuildRequest(
             project=self.chromium_project_id,
@@ -485,7 +475,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     )
     results.reverse()
 
-    index = model.TagIndex.get_by_id('buildset:a')
+    index = search.TagIndex.get_by_id('buildset:a')
     self.assertIsNotNone(index)
     self.assertEqual(len(index.entries), 2)
     self.assertEqual(index.entries[0].build_id, results[1][0].key.id())
@@ -514,14 +504,14 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     self.assertIsInstance(results[1][1], errors.InvalidInputError)
 
-    index = model.TagIndex.get_by_id('buildset:a')
+    index = search.TagIndex.get_by_id('buildset:a')
     self.assertIsNotNone(index)
     self.assertEqual(len(index.entries), 1)
     self.assertEqual(index.entries[0].build_id, results[0][0].key.id())
     self.assertEqual(index.entries[0].bucket, results[0][0].bucket)
 
   def test_add_many_auth_error(self):
-    self.mock_cannot(acl.Action.ADD_BUILD, bucket='forbidden')
+    self.mock_cannot(user.Action.ADD_BUILD, bucket='forbidden')
     with self.assertRaises(auth.AuthorizationError):
       service.add_many_async([
           service.BuildRequest(
@@ -536,7 +526,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
           ),
       ]).get_result()
 
-    index = model.TagIndex.get_by_id('buildset:a')
+    index = search.TagIndex.get_by_id('buildset:a')
     self.assertIsNone(index)
 
   def test_add_many_with_client_op_id(self):
@@ -555,11 +545,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     service.add_many_async([req1, req2]).get_result()
 
     # Build for req1 must be added only once.
-    idx = model.TagIndex.get_by_id('buildset:a')
+    idx = search.TagIndex.get_by_id('buildset:a')
     self.assertEqual(len(idx.entries), 2)
     self.assertEqual(idx.entries[0].bucket, 'chromium')
 
-  @mock.patch('service._add_to_tag_index_async', autospec=True)
+  @mock.patch('search.add_to_tag_index_async', autospec=True)
   def test_add_with_tag_index_contention(self, add_to_tag_index_async):
     self.chromium_bucket.swarming.MergeFrom(self.chromium_swarming)
 
@@ -592,28 +582,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     swarming.cancel_task_async.assert_any_call('swarming.example.com', '1')
     swarming.cancel_task_async.assert_any_call('swarming.example.com', '2')
-
-  def test_add_too_many_to_index(self):
-    service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        ) for _ in xrange(2000)
-    ]).get_result()
-    index = model.TagIndex.get_by_id('buildset:a')
-    self.assertIsNotNone(index)
-    self.assertTrue(index.permanently_incomplete)
-    self.assertEqual(len(index.entries), 0)
-
-    # One more for coverage.
-    service.add_many_async([
-        service.BuildRequest(
-            project=self.chromium_project_id,
-            bucket='chromium',
-            tags=['buildset:a'],
-        )
-    ]).get_result()
 
   ################################### RETRY ####################################
 
@@ -657,7 +625,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertIsNone(service.get(42))
 
   def test_get_with_auth_error(self):
-    self.mock_cannot(acl.Action.VIEW_BUILD)
+    self.mock_cannot(user.Action.VIEW_BUILD)
     self.test_build.put()
     with self.assertRaises(auth.AuthorizationError):
       service.get(self.test_build.key.id())
@@ -691,7 +659,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def test_cancel_with_auth_error(self):
     self.test_build.put()
-    self.mock_cannot(acl.Action.CANCEL_BUILD)
+    self.mock_cannot(user.Action.CANCEL_BUILD)
     with self.assertRaises(auth.AuthorizationError):
       service.cancel(self.test_build.key.id())
 
@@ -721,592 +689,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         self.test_build.key.id(), result_details=result_details
     )
     self.assertEqual(build.result_details, result_details)
-
-  #################################### SEARCH ##################################
-
-  def search(self, **query_attrs):
-    return service.search(service.SearchQuery(**query_attrs))
-
-  def test_search(self):
-    build2 = model.Build(bucket=self.test_build.bucket)
-    self.put_build(build2)
-
-    self.test_build.tags = ['important:true']
-    self.put_build(self.test_build)
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        tags=self.test_build.tags,
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_without_buckets(self):
-    self.mock_cannot(acl.Action.SEARCH_BUILDS, 'other bucket')
-
-    build2 = model.Build(bucket='other bucket', tags=[self.INDEXED_TAG])
-    self.put_build(self.test_build)
-    self.put_build(build2)
-
-    builds, _ = self.search(tags=[self.INDEXED_TAG])
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search()
-    self.assertEqual(builds, [self.test_build])
-
-    # All buckets are available.
-    acl.get_acessible_buckets.return_value = None
-    acl.can_async.side_effect = None
-    builds, _ = self.search()
-    self.assertEqual(builds, [build2, self.test_build])
-    builds, _ = self.search(tags=[self.INDEXED_TAG])
-    self.assertEqual(builds, [build2, self.test_build])
-
-    # No buckets are available.
-    acl.get_acessible_buckets.return_value = []
-    self.mock_cannot(acl.Action.SEARCH_BUILDS)
-    builds, _ = self.search()
-    self.assertEqual(builds, [])
-    builds, _ = self.search(tags=[self.INDEXED_TAG])
-    self.assertEqual(builds, [])
-
-  def test_search_with_auth_error(self):
-    self.mock_cannot(acl.Action.SEARCH_BUILDS)
-    self.put_build(self.test_build)
-
-    with self.assertRaises(auth.AuthorizationError):
-      self.search(buckets=[self.test_build.bucket])
-
-  def test_search_many_tags(self):
-    self.test_build.tags = [self.INDEXED_TAG, 'important:true', 'author:ivan']
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        tags=self.test_build.tags[:2],  # not authored by Ivan.
-    )
-    self.put_build(build2)
-
-    # Search by both tags.
-    builds, _ = self.search(
-        tags=[self.INDEXED_TAG, 'important:true', 'author:ivan'],
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    builds, _ = self.search(
-        tags=['important:true', 'author:ivan'],
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  @mock.patch('acl.get_acessible_buckets', autospec=True)
-  def test_search_by_build_address(self, get_acessible_buckets):
-    build_address = 'build_address:chromium/infra/1'
-    self.test_build.tags = [build_address]
-    self.put_build(self.test_build)
-
-    get_acessible_buckets.return_value = [self.test_build.bucket]
-    builds, _ = self.search(tags=[build_address])
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_bucket(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(bucket='other bucket',)
-    self.put_build(build2)
-
-    builds, _ = self.search(buckets=[self.test_build.bucket])
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_by_status(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
-        create_time=utils.utcnow(),
-        complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
-        canary=False,
-    )
-    self.put_build(build2)
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], status=service.StatusFilter.SCHEDULED
-    )
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=service.StatusFilter.SCHEDULED,
-        tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=service.StatusFilter.COMPLETED,
-        result=model.BuildResult.FAILURE,
-        tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=service.StatusFilter.COMPLETED,
-        result=model.BuildResult.FAILURE
-    )
-    self.assertEqual(builds, [])
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=service.StatusFilter.INCOMPLETE
-    )
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=service.StatusFilter.INCOMPLETE,
-        tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_by_status_v2(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
-        create_time=utils.utcnow(),
-        complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
-        canary=False,
-    )
-    self.put_build(build2)
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], status=common_pb2.SCHEDULED
-    )
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=common_pb2.SCHEDULED,
-        tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        status=common_pb2.FAILURE,
-        tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], status=common_pb2.FAILURE
-    )
-    self.assertEqual(builds, [])
-
-  def test_search_by_created_by(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        tags=[self.INDEXED_TAG],
-        created_by=auth.Identity.from_bytes('user:x@chromium.org')
-    )
-    self.put_build(build2)
-
-    builds, _ = self.search(
-        created_by='x@chromium.org',
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [build2])
-    builds, _ = self.search(
-        created_by='x@chromium.org',
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [build2])
-
-  def test_search_by_creation_time_range(self):
-    too_old = model.BEGINING_OF_THE_WORLD - datetime.timedelta(milliseconds=1)
-    old_time = model.BEGINING_OF_THE_WORLD + datetime.timedelta(milliseconds=1)
-    new_time = datetime.datetime(2012, 12, 5)
-
-    create_time = datetime.datetime(2011, 2, 4)
-    old_build = model.Build(
-        id=model.create_build_ids(create_time, 1)[0],
-        bucket=self.test_build.bucket,
-        tags=[self.INDEXED_TAG],
-        created_by=auth.Identity.from_bytes('user:x@chromium.org'),
-        create_time=create_time,
-    )
-    self.put_build(old_build)
-    self.put_build(self.test_build)
-
-    # Test lower bound
-
-    builds, _ = self.search(
-        create_time_low=too_old,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build, old_build])
-
-    builds, _ = self.search(
-        create_time_low=old_time,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build, old_build])
-
-    builds, _ = self.search(
-        create_time_low=old_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [self.test_build, old_build])
-
-    builds, _ = self.search(
-        create_time_low=new_time,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    builds, _ = self.search(
-        create_time_low=new_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    # Test upper bound
-
-    builds, _ = self.search(
-        create_time_high=too_old,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [])
-
-    builds, _ = self.search(
-        create_time_high=old_time,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [])
-
-    builds, _ = self.search(
-        create_time_high=old_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    builds, _ = self.search(
-        create_time_high=new_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [old_build])
-
-    builds, _ = self.search(
-        create_time_high=(
-            self.test_build.create_time + datetime.timedelta(milliseconds=1)
-        ),
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [self.test_build, old_build])
-
-    # Test both sides bounded
-
-    builds, _ = self.search(
-        create_time_low=new_time,
-        create_time_high=old_time,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [])
-
-    builds, _ = self.search(
-        create_time_low=old_time,
-        create_time_high=new_time,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [old_build])
-
-    builds, _ = self.search(
-        create_time_low=old_time,
-        create_time_high=new_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [old_build])
-
-    # Test reversed bounds
-
-    builds, _ = self.search(
-        create_time_low=new_time,
-        create_time_high=old_time,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [])
-
-  def test_search_by_retry_of(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        retry_of=42,
-        tags=[self.INDEXED_TAG],
-    )
-    self.put_build(build2)
-
-    builds, _ = self.search(retry_of=42)
-    self.assertEqual(builds, [build2])
-    builds, _ = self.search(retry_of=42, tags=[self.INDEXED_TAG])
-    self.assertEqual(builds, [build2])
-
-  def test_search_by_retry_of_and_buckets(self):
-    self.test_build.retry_of = 42
-    self.put_build(self.test_build)
-    self.put_build(model.Build(bucket='other bucket', retry_of=42))
-
-    builds, _ = self.search(
-        retry_of=42,
-        buckets=[self.test_build.bucket],
-    )
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search(
-        retry_of=42,
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_by_retry_of_with_auth_error(self):
-    self.mock_cannot(acl.Action.SEARCH_BUILDS, bucket=self.test_build.bucket)
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        bucket=self.test_build.bucket,
-        retry_of=self.test_build.key.id(),
-    )
-    self.put_build(build2)
-
-    with self.assertRaises(auth.AuthorizationError):
-      # The build we are looking for was a retry of a build that is in a bucket
-      # that we don't have access to.
-      self.search(retry_of=self.test_build.key.id())
-    with self.assertRaises(auth.AuthorizationError):
-      # The build we are looking for was a retry of a build that is in a bucket
-      # that we don't have access to.
-      self.search(retry_of=self.test_build.key.id(), tags=[self.INDEXED_TAG])
-
-  def test_search_by_created_by_with_bad_string(self):
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(created_by='blah')
-
-  def test_search_with_paging_using_datastore_query(self):
-    self.put_many_builds()
-
-    first_page, next_cursor = self.search(
-        buckets=[self.test_build.bucket],
-        max_builds=10,
-    )
-    self.assertEqual(len(first_page), 10)
-    self.assertTrue(next_cursor)
-
-    second_page, _ = self.search(
-        buckets=[self.test_build.bucket],
-        max_builds=10,
-        start_cursor=next_cursor
-    )
-    self.assertEqual(len(second_page), 10)
-    # no cover due to a bug in coverage (http://stackoverflow.com/a/35325514)
-    self.assertTrue(any(new not in first_page for new in second_page)
-                   )  # pragma: no cover
-
-  def test_search_with_paging_using_tag_index(self):
-    self.put_many_builds(20, tags=[self.INDEXED_TAG])
-
-    first_page, first_cursor = self.search(
-        tags=[self.INDEXED_TAG],
-        max_builds=10,
-    )
-    self.assertEqual(len(first_page), 10)
-    self.assertEqual(first_cursor, 'id>%d' % first_page[-1].key.id())
-
-    second_page, second_cursor = self.search(
-        tags=[self.INDEXED_TAG], max_builds=10, start_cursor=first_cursor
-    )
-    self.assertEqual(len(second_page), 10)
-
-    third_page, third_cursor = self.search(
-        tags=[self.INDEXED_TAG], max_builds=10, start_cursor=second_cursor
-    )
-    self.assertEqual(len(third_page), 0)
-    self.assertFalse(third_cursor)
-
-  def test_search_with_bad_tags(self):
-
-    def test_bad_tag(tags):
-      with self.assertRaises(errors.InvalidInputError):
-        self.search(buckets=['bucket'], tags=tags)
-
-    test_bad_tag(['x'])
-    test_bad_tag([1])
-    test_bad_tag({})
-    test_bad_tag(1)
-
-  def test_search_with_bad_buckets(self):
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(buckets={})
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(buckets=[1])
-
-  def test_search_with_non_number_max_builds(self):
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(buckets=['b'], tags=['a:b'], max_builds='a')
-
-  def test_search_with_negative_max_builds(self):
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(buckets=['b'], tags=['a:b'], max_builds=-2)
-
-  def test_search_by_indexed_tag(self):
-    self.put_build(self.test_build)
-
-    secret_build = model.Build(
-        bucket='secret.bucket',
-        tags=[self.INDEXED_TAG],
-    )
-    self.put_build(secret_build)
-
-    different_buildset = model.Build(
-        bucket='secret.bucket',
-        tags=['buildset:2'],
-    )
-    self.put_build(different_buildset)
-
-    different_bucket = model.Build(
-        bucket='another bucket',
-        tags=[self.INDEXED_TAG],
-    )
-    self.put_build(different_bucket)
-
-    self.mock_cannot(acl.Action.SEARCH_BUILDS, 'secret.bucket')
-    builds, _ = self.search(
-        tags=[self.INDEXED_TAG], buckets=[self.test_build.bucket]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_with_dup_tag_entries(self):
-    self.test_build.tags = [self.INDEXED_TAG]
-    self.test_build.put()
-
-    entry = model.TagIndexEntry(
-        bucket=self.test_build.bucket,
-        build_id=self.test_build.key.id(),
-    )
-    model.TagIndex(
-        id=self.INDEXED_TAG,
-        entries=[entry, entry],
-    ).put()
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_with_incomplete_index(self):
-    self.test_build.tags = [self.INDEXED_TAG]
-    self.test_build.put()
-
-    self.put_many_builds(10)  # add unrelated builds
-
-    model.TagIndex(id=self.INDEXED_TAG, permanently_incomplete=True).put()
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    with self.assertRaises(errors.TagIndexIncomplete):
-      self.search(
-          buckets=[self.test_build.bucket],
-          tags=[self.INDEXED_TAG],
-          start_cursor='id>0'
-      )
-
-  def test_search_with_no_tag_index(self):
-    builds, _ = self.search()
-    self.assertEqual(builds, [])
-
-  def test_search_with_inconsistent_entries(self):
-    self.put_build(self.test_build)
-
-    will_be_deleted = model.Build(
-        bucket=self.test_build.bucket, tags=[self.INDEXED_TAG]
-    )
-    self.put_build(will_be_deleted)  # updates index
-    will_be_deleted.key.delete()
-
-    buildset_will_change = model.Build(
-        bucket=self.test_build.bucket, tags=[self.INDEXED_TAG]
-    )
-    self.put_build(buildset_will_change)  # updates index
-    buildset_will_change.tags = []
-    buildset_will_change.put()
-
-    builds, _ = self.search(tags=[self.INDEXED_TAG])
-    self.assertEqual(builds, [self.test_build])
-
-  def test_search_with_tag_index_cursor(self):
-    builds = self.put_many_builds(10)
-    builds.reverse()
-    res, cursor = self.search(
-        tags=[self.INDEXED_TAG], start_cursor='id>%d' % builds[-1].key.id()
-    )
-    self.assertEqual(res, [])
-    self.assertIsNone(cursor)
-
-    builds = self.put_many_builds(10, tags=[self.INDEXED_TAG])
-    builds.reverse()
-    res, cursor = self.search(
-        tags=[self.INDEXED_TAG],
-        buckets=[self.test_build.bucket],
-        create_time_low=builds[5].create_time,
-        start_cursor='id>%d' % builds[7].key.id()
-    )
-    self.assertEqual(res, [])
-    self.assertIsNone(cursor)
-
-    res, cursor = self.search(
-        tags=[self.INDEXED_TAG],
-        buckets=[self.test_build.bucket],
-        create_time_high=builds[7].create_time,
-        start_cursor='id>%d' % builds[5].key.id()
-    )
-    # create_time_high is exclusive
-    self.assertEqual(res, builds[8:])
-    self.assertIsNone(cursor)
-
-  def test_search_with_tag_index_cursor_but_no_inded_tag(self):
-    with self.assertRaises(errors.InvalidInputError):
-      self.search(start_cursor='id>1')
-
-  def test_search_with_experimental(self):
-    self.put_build(self.test_build)
-    build2 = model.Build(
-        id=self.test_build.key.id() - 1,  # newer
-        bucket=self.test_build.bucket,
-        tags=self.test_build.tags,
-        experimental=True,
-    )
-    self.put_build(build2)
-
-    builds, _ = self.search(buckets=[self.test_build.bucket])
-    self.assertEqual(builds, [self.test_build])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], tags=[self.INDEXED_TAG]
-    )
-    self.assertEqual(builds, [self.test_build])
-
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket], include_experimental=True
-    )
-    self.assertEqual(builds, [build2, self.test_build])
-    builds, _ = self.search(
-        buckets=[self.test_build.bucket],
-        tags=[self.INDEXED_TAG],
-        include_experimental=True
-    )
-    self.assertEqual(builds, [build2, self.test_build])
-
-  #################################### PEEK ####################################
 
   def test_peek(self):
     self.test_build.put()
@@ -1347,7 +729,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       service.peek(buckets=[])
 
   def test_peek_with_auth_error(self):
-    self.mock_cannot(acl.Action.SEARCH_BUILDS)
+    self.mock_cannot(user.Action.SEARCH_BUILDS)
     self.test_build.put()
     with self.assertRaises(auth.AuthorizationError):
       service.peek(buckets=[self.test_build.bucket])
@@ -1383,7 +765,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertEqual(self.test_build.leasee, self.current_identity)
 
   def test_lease_build_with_auth_error(self):
-    self.mock_cannot(acl.Action.LEASE_BUILD)
+    self.mock_cannot(user.Action.LEASE_BUILD)
     build = self.test_build
     build.put()
     with self.assertRaises(auth.AuthorizationError):
@@ -1461,7 +843,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def test_reset_with_auth_error(self):
     self.lease()
-    self.mock_cannot(acl.Action.RESET_BUILD)
+    self.mock_cannot(user.Action.RESET_BUILD)
     with self.assertRaises(auth.AuthorizationError):
       service.reset(self.test_build.key.id())
 
@@ -1837,7 +1219,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertIsNotNone(other_build.key.get())
 
   def test_delete_many_builds_auth_error(self):
-    self.mock_cannot(acl.Action.DELETE_SCHEDULED_BUILDS)
+    self.mock_cannot(user.Action.DELETE_SCHEDULED_BUILDS)
     with self.assertRaises(auth.AuthorizationError):
       service.delete_many_builds(
           self.test_build.bucket, model.BuildStatus.SCHEDULED
@@ -1907,7 +1289,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       service.pause('wharbl|gharbl', True)
 
   def test_pause_bucket_auth_error(self):
-    self.mock_cannot(acl.Action.PAUSE_BUCKET)
+    self.mock_cannot(user.Action.PAUSE_BUCKET)
     with self.assertRaises(auth.AuthorizationError):
       service.pause('test', True)
 

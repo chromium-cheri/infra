@@ -5,6 +5,8 @@
 import datetime
 import mock
 
+from google.appengine.ext import ndb
+
 from components import utils
 from testing_utils import testing
 

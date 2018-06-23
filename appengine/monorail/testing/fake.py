@@ -998,10 +998,11 @@ class ConfigService(object):
     self.StoreConfig(cnxn, config)
     return field_id
 
-  def SoftDeleteFieldDef(self, cnxn, project_id, field_id):
+  def SoftDeleteFieldDefs(self, cnxn, project_id, field_ids):
     config = self.GetProjectConfig(cnxn, project_id)
-    fd = tracker_bizobj.FindFieldDefByID(field_id, config)
-    fd.is_deleted = True
+    for fd in config.field_defs:
+      if fd.field_id in field_ids:
+        fd.is_deleted = True
     self.StoreConfig(cnxn, config)
 
   def UpdateFieldDef(
@@ -1291,6 +1292,18 @@ class IssueService(object):
       if issue.reporter_id == user_id:
         ids.append(iid)
     return ids
+
+  def LookupIssueIDs(self, _cnxn, project_local_id_pairs):
+    hits = []
+    misses = []
+    for (project_id, local_id) in project_local_id_pairs:
+      try:
+        issue = self.issues_by_project[project_id][local_id]
+        hits.append(issue.issue_id)
+      except KeyError:
+        misses.append((project_id, local_id))
+
+    return hits, misses
 
   def LookupIssueID(self, _cnxn, project_id, local_id):
     try:

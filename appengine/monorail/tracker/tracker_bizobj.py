@@ -151,15 +151,6 @@ def FindPhase(name, phases):
   return None
 
 
-def FindIssueTemplate(template_name, project_templates):
-  """Find the specified issue template, or return None."""
-  for template in project_templates:
-    if template.name == template_name:
-      return template
-
-  return None
-
-
 def GetGrantedPerms(issue, effective_ids, config):
   """Return a set of permissions granted by user-valued fields in an issue."""
   granted_perms = set()
@@ -738,6 +729,10 @@ def UsersInvolvedInIssues(issues):
     result.update(issue.cc_ids)
     result.update(issue.derived_cc_ids)
     result.update(fv.user_id for fv in issue.field_values if fv.user_id)
+    for av in issue.approval_values:
+      result.update(approver_id for approver_id in av.approver_ids)
+      if av.setter_id:
+        result.update([av.setter_id])
 
   return result
 
