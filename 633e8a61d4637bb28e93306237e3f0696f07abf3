@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7641e64b_64bbdb5f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T00:43:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "827462a5_f576cf75",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d7bae76_707f8d47",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 2
@@ -140,6 +164,30 @@
       "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a64413_b7deee38",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T00:43:10Z",
+      "side": 1,
+      "message": "in retrospect, i think you\u0027ve made the right call. ~1 year ago I\u0027d have done the same, but it seems I got used to gargantuan GO functions lately :(",
+      "parentUuid": "34f0aabb_9c212eda",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
