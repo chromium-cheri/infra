@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c6c5809_ceb90779",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:39:03Z",
+      "side": 1,
+      "message": "It\u0027s non-trivial enough that I want to keep it separate.",
+      "parentUuid": "0e8bf2ec_e1fe1348",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ad4e16e_03c0baf9",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "827462a5_f576cf75",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:39:03Z",
+      "side": 1,
+      "message": "I\u0027ve seen that convention. I find it more confusing than useful. 1 variable on the stack (that the compiler well might optimize away) vs overriding variables names in scope...\n\nI decided to keep them separate, and even add a comment about why sel is declared below.\n\nI think this is more readable.",
+      "parentUuid": "2ad4e16e_03c0baf9",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d7bae76_707f8d47",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-06-23T00:22:05Z",
       "side": 1,
       "message": "by now, this can also be inlined w/o making life more difficult to read. Also, dims can be inlined and the error on line 129 can reference just sel.DutId.",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f0aabb_9c212eda",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:39:03Z",
+      "side": 1,
+      "message": "I think we disagree on the happy size of functions. I want to keep this separate because getBotsFromSwarming() is large enough for me :), this function does a well-named-sub-step of what needs to be done, and its called from multiple goroutines.\n\nLets me read getBotsFromSwarming() without going into details of exactly how getFilteredBotsFromSwarming() is actually implemented.",
+      "parentUuid": "5d7bae76_707f8d47",
       "range": {
         "startLine": 123,
         "startChar": 5,
