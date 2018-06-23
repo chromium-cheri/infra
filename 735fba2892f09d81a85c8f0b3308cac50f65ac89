@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e430b1c_2b63d25e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855bb617_bdd86e8b",
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65f9fdb3_dfc080db",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db6f3d3_381b0e03",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f9fdb3_dfc080db",
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,30 @@
       "writtenOn": "2018-06-23T00:16:29Z",
       "side": 1,
       "message": "you are calling your own API method? That\u0027s weird. Why not call directly the relevant method located in the same app\u0027s code?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b47cad_4b7ba657",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:31:44Z",
+      "side": 1,
+      "message": "For a few reasons:\n\n- iiuc, cron calls the endpoint unauthenticated (context.CurrentUser() is not set). When calling our API, we explicitly call it as the ae service account user.\n- This makes the cron behaviour identical to the same API being called externally.\n- I _think_ that good practice here is to not even call the API directly. Instead use a taskqueue to control the # concurrent cron calls. I haven\u0027t decided if I understand when that is necessary (I can imagine similar failure modes as unix cron -- mulitple cron calls piling up on top of on another. Using taskqueues would mitigate that).",
+      "parentUuid": "199a694e_1572b6d4",
       "range": {
         "startLine": 61,
         "startChar": 1,
@@ -125,6 +185,30 @@
       "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3230c2b7_84fe83c4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-23T00:31:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56d6382e_d219cd70",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
