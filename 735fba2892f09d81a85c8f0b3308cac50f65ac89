@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7de4198c_731b140c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T01:46:43Z",
+      "side": 1,
+      "message": "i see. Let me try to convince you that you can achieve your goals w/o shelling HTTP:\n\nFirst of all, GAE only give long time for cron tasks to execute. I think you have 60s or less for normal requests, so this 5 minute deadline doesn\u0027t translate to 5 minute for API call. This isn\u0027t bad by itself, since your calls are idempotent, so if cron execution frequency if high enough, you\u0027ll catch up.\n\nSecond, you can have smarter SwarmingClient interface which supports 3 modes of operation \n Using auth.AsSelf (for cron\u0027s use case)\n Using auth.AsUser (for API call handling)\n Using your fake implementation (for tests)\nYou set install actual implementation (as a factory) into context. See Milo\u0027s middleware use of say Git package for example (https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/git/client.go?l\u003d47)\n\nThird, what\u0027s wrong with instantiatating trackerServerImpl and calling method on it? You may do the same thing from task queue or from current cronjob.\n\nFinally, task-queue wise, yes you could use task queue. It\u0027s actually quite easy, see https://godoc.org/go.chromium.org/luci/appengine/tq\nI considered suggesting it, but thought to do so later to avoid blocking you by overloading with ideas. I think you can start with cron and improve to TQ later once you start hitting timeouts.",
+      "parentUuid": "d7b47cad_4b7ba657",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "442ed756_675637f3",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
         "patchSetId": 7
