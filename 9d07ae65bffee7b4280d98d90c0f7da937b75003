@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d33373f7_ddfff0d0",
+        "filename": "appengine/findit/services/test/try_job_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-23T00:56:03Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 573,
+        "startChar": 4,
+        "endLine": 573,
+        "endChar": 38
+      },
+      "revId": "9d07ae65bffee7b4280d98d90c0f7da937b75003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9d4790_45c96ba5",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-23T00:56:03Z",
+      "side": 1,
+      "message": "hard-coded it to luci.chromium.findit here so that we could remove the setting in config?",
+      "range": {
+        "startLine": 351,
+        "startChar": 29,
+        "endLine": 351,
+        "endChar": 49
+      },
+      "revId": "9d07ae65bffee7b4280d98d90c0f7da937b75003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -123,6 +123,24 @@
       "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ae1f5d_903b0a0a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-23T00:56:03Z",
+      "side": 1,
+      "message": "Thanks for sorting this out!",
+      "parentUuid": "bfe87290_e039d69d",
+      "revId": "24fb7e1a96f0e18918e9af5e8582cfdb5f0bc13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
