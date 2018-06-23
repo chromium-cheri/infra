@@ -118,7 +118,6 @@ func TestEnsureBackgroundTasks(t *testing.T) {
 						botTasks := resp.BotTasks[0]
 						So(botTasks.DutId, ShouldEqual, "dut_1")
 						So(botTasks.Tasks, ShouldHaveLength, 7)
-						taskURLSecond := []string{}
 						for _, t := range botTasks.Tasks {
 							taskURLSecond = append(taskURLSecond, t.TaskUrl)
 						}
