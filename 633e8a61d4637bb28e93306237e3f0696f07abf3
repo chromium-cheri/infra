@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e8bf2ec_e1fe1348",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T00:22:05Z",
+      "side": 1,
+      "message": "if dropDuplicateSelectors is only used here, you could inline it:\n\nknown :\u003d stringset.New(0)\nfor sel :\u003d range sels{\n  if known.Add(sel){\n     sel :\u003d sel\n     work \u003c- ...\n  } \n}",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad4e16e_03c0baf9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T00:22:05Z",
+      "side": 1,
+      "message": "only use in next line, so don\u0027t declare extra var:\nfor _, sel :\u003d range sels {\n  sel :\u003d sel",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d7bae76_707f8d47",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-23T00:22:05Z",
+      "side": 1,
+      "message": "by now, this can also be inlined w/o making life more difficult to read. Also, dims can be inlined and the error on line 129 can reference just sel.DutId.",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "633e8a61d4637bb28e93306237e3f0696f07abf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
