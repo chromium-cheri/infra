@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "17aa421e_be903130",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/.eslintrc.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-23T03:11:12Z",
+      "side": 1,
+      "message": "We haven\u0027t decided on a Chops ESLint ruleset yet, but this is something we should codify sometime. Here\u0027s Monorail\u0027s config: https://cs.chromium.org/chromium/infra/appengine/monorail/.eslintrc.json (which is the only other project I know of that uses ESLint at all and only recently)",
+      "parentUuid": "98a298c9_c9265ef2",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00a48cce_23742536",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
         "patchSetId": 4
@@ -141,6 +159,29 @@
     },
     {
       "key": {
+        "uuid": "b0496035_d6cf84d5",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-23T03:11:12Z",
+      "side": 1,
+      "message": "It\u0027s sujective and not something I\u0027ve really discussed with people more broadly, but I\u0027ve been using HSL colors in Monorail. It\u0027s documented in the ChopsUI style guide here: https://chopsui-gallery.appspot.com/help/style \n\nI find that HSL ends up saving me a lot of time in making fine color adjustments because it\u0027s each to reason about what the numbers mean as a human.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13bd4c15_8c93e924",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/polymer.json",
         "patchSetId": 4
@@ -223,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "83a62b36_8fab012e",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-23T03:11:12Z",
+      "side": 1,
+      "message": "Yup, chopsui is currently on bower and not npm, but I have started the process of looking into creating an npm (and lit-element) version of chopsui here: https://chromium-review.googlesource.com/c/infra/infra/+/1108482\n\nIf it does end up blocking you, I\u0027m happy to try to work on moving some parts of ChopsUI over sooner rather than later. (Probably can\u0027t work on it next week but maybe after) I think moving the pRPC client, at least, to NPM might be simple enough that it makes more sense to just do it than to make you hack bower support into this.",
+      "parentUuid": "aff631f7_149acb4f",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e53463_79c3f418",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
         "patchSetId": 4
@@ -287,6 +346,24 @@
       "side": 1,
       "message": "I haven\u0027t found one yet.. I tried doing this in the constructor after calling super(), but the properties are still not all set yet there apparently. Maybe I could ask the Polymer team about this.",
       "parentUuid": "44eac3f7_34cb4901",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030a49e3_c2d16a17",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-23T03:11:12Z",
+      "side": 1,
+      "message": "Can you use connectedCallback? \n\nhttps://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks",
+      "parentUuid": "3895e64f_57bb1b4b",
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
