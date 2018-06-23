@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4867704c_599d53b6",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-23T00:42:46Z",
+      "side": 1,
+      "message": "Went without using a PB class because it\u0027s more ergonomic to use (doesn\u0027t require referencing a property every time).",
+      "parentUuid": "793f3345_60ef197d",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b88b082b_b87ae979",
         "filename": "appengine/monorail/services/template_svc.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d20feff_d8960891",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-23T00:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88b082b_b87ae979",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "3ee8f7af_c50c684b",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-23T00:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3a5404_7912573d",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95938465_2a004e3d",
         "filename": "appengine/monorail/tracker/issueentry.py",
         "patchSetId": 7
@@ -117,6 +171,24 @@
       "writtenOn": "2018-06-21T00:30:08Z",
       "side": 1,
       "message": "Side note: does this take very long to execute?  Would it be meaningfully faster to have a loop that compares strip()\u0027d lines?",
+      "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a840f757_e439c58d",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-23T00:42:46Z",
+      "side": 1,
+      "message": "Will make a bug to look into this outside this CL",
+      "parentUuid": "95938465_2a004e3d",
       "revId": "ce66285fa9e7259b94997f5655c922a8129945dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
