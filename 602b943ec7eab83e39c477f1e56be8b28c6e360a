@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca70157b_b944deb7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-25T22:46:05Z",
+      "side": 1,
+      "message": "Great catch! I completely oversaw that.",
+      "parentUuid": "f2a18f75_f7ffa421",
+      "range": {
+        "startLine": 269,
+        "startChar": 93,
+        "endLine": 269,
+        "endChar": 100
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11afaf64_f624f642",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f44c41a_9a9e4b2a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-25T22:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11afaf64_f624f642",
+      "range": {
+        "startLine": 280,
+        "startChar": 142,
+        "endLine": 280,
+        "endChar": 147
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8f8edcf1_81f7a975",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-25T22:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c36bcafa_7e558d68",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 46
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8159831f_218a832d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d45346_4df65d46",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-06-25T22:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8159831f_218a832d",
+      "range": {
+        "startLine": 304,
+        "startChar": 59,
+        "endLine": 304,
+        "endChar": 69
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
