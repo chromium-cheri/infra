@@ -505,8 +505,12 @@ func (c *cookRun) flushResult(result *build.BuildRunResult) (err error) {
 	return m.Marshal(f, result)
 }
 
-// updateEnv updates temp path env variables in env.
+// updateEnv updates temp path env variables in env, and sets git user agent.
 func (c *cookRun) updateEnv(env *environ.Env) error {
+	userAgent := "kitchen for " + c.BuildURL
+	env.Set("GIT_USER_AGENT", userAgent)
+	env.Set("GIT_HTTP_USER_AGENT", userAgent)
+
 	if c.TempDir == "" {
 		// It should have been initialized in c.run.
 		panic("TempDir was not initialized earlier")

@@ -39,15 +39,18 @@ func TestCook(t *testing.T) {
 			defer os.RemoveAll(tdir)
 
 			cook.TempDir = tdir
+			cook.BuildURL = "https://builds.example.com/1"
 			expected := filepath.Join(tdir, "t")
 
 			env := environ.New(nil)
 			So(cook.updateEnv(&env), ShouldBeNil)
 			So(env.Map(), ShouldResemble, map[string]string{
-				"TEMPDIR": expected,
-				"TMPDIR":  expected,
-				"TEMP":    expected,
-				"TMP":     expected,
+				"GIT_USER_AGENT":      "kitchen for https://builds.example.com/1",
+				"GIT_HTTP_USER_AGENT": "kitchen for https://builds.example.com/1",
+				"TEMPDIR":             expected,
+				"TMPDIR":              expected,
+				"TEMP":                expected,
+				"TMP":                 expected,
 				"MAC_CHROMIUM_TMPDIR": expected,
 			})
 		})
