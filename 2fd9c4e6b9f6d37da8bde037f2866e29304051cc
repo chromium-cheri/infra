@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3fd09c_0b097f8e",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-25T21:13:03Z",
+      "side": 1,
+      "message": "I think that condition would always be true because there is no comparison operator after the ||.",
+      "revId": "2fd9c4e6b9f6d37da8bde037f2866e29304051cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644e8cba_1e124c5f",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-25T21:13:03Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "2fd9c4e6b9f6d37da8bde037f2866e29304051cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
