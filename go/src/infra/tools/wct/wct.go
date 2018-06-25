@@ -151,7 +151,7 @@ func main() {
 		debugPort = rand.Intn(portRange) + portMin
 		logging.Infof(ctx, "attempting to start chrome with debug port %d", debugPort)
 		c, err = chromedp.New(ctxt, chromedp.WithLogf(nilLogger),
-			chromedp.WithRunnerOptions(runner.Path(*chromeBin), runner.NoSandbox, runner.Port(debugPort)))
+			chromedp.WithRunnerOptions(runner.Path(*chromeBin), runner.Port(debugPort)))
 		if err == nil {
 			break
 		}
@@ -165,6 +165,7 @@ func main() {
 
 	err = c.Run(ctxt, chromedp.Tasks{
 		chromedp.Navigate(testURL),
+		chromedp.WaitVisible(`#mocha`, chromedp.ByID),
 	})
 	if err != nil {
 		logging.Errorf(ctx, "error running chromedp tasks: %v", err)
