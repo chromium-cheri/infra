@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25217af0_efa7ca19",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T16:28:02Z",
+      "side": 1,
+      "message": "What if a filed bug is merged into another bug which is still open?\n\nMaybe handle that in a separate CL.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "15462d56057d9fa666038067d9cd0218016a742f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
