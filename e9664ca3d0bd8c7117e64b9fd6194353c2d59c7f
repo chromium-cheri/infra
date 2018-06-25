@@ -70,6 +70,30 @@
       "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c26f5c0_003d6d8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-25T22:31:51Z",
+      "side": 1,
+      "message": "It may not have such a big benefit compared with the added complexity. Any bot update operation done in swarming bots should mostly check out code from the local git cache which should be refreshed on every build on the bot, and even builders that rarely get builds will have checkouts that are 24 hours old or newer.",
+      "parentUuid": "6f53e4a4_87abe26c",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
