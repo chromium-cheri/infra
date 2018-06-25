@@ -94,6 +94,30 @@
       "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1af3a2_fc5a3ed1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T22:54:01Z",
+      "side": 1,
+      "message": "Good point! Maybe add this justification to the CL description, i.e. how each bot will have checkouts that are 24H old or even newer. This is still not clear to me yet.",
+      "parentUuid": "9c26f5c0_003d6d8b",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
