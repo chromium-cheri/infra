@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a18f75_f7ffa421",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-25T21:12:47Z",
+      "side": 1,
+      "message": "Consider adding a comment explaining why we set the platform to Android when requesting this information.",
+      "range": {
+        "startLine": 269,
+        "startChar": 93,
+        "endLine": 269,
+        "endChar": 100
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11afaf64_f624f642",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-25T21:12:47Z",
+      "side": 1,
+      "message": "Maybe add a comment saying that at the moment of first scanning a branch, it\u0027s unlikely that there\u0027ll be more than 1000 commits in it, and in subsequent scans, the starting commit is ignored, but instead the last scanned commit is used so even if the commits in the branch exceed 1000 there will be no effect in the auditing.",
+      "range": {
+        "startLine": 280,
+        "startChar": 142,
+        "endLine": 280,
+        "endChar": 147
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36bcafa_7e558d68",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-25T21:12:47Z",
+      "side": 1,
+      "message": "There\u0027s a bit of duplication between this line and 299.",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 46
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8159831f_218a832d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-06-25T21:12:47Z",
+      "side": 1,
+      "message": "We should return nil and a new Error if lastCommit is empty after the loop above.",
+      "range": {
+        "startLine": 304,
+        "startChar": 59,
+        "endLine": 304,
+        "endChar": 69
+      },
+      "revId": "602b943ec7eab83e39c477f1e56be8b28c6e360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
