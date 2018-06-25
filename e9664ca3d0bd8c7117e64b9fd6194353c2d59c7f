@@ -46,6 +46,30 @@
       "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53e4a4_87abe26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T22:19:19Z",
+      "side": 1,
+      "message": "But build-ahead is only in non-peak hours as defined by commits in the repo. Will it help to do bot_update only during peak hours?",
+      "parentUuid": "825d26d1_0649d1c9",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "e9664ca3d0bd8c7117e64b9fd6194353c2d59c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
