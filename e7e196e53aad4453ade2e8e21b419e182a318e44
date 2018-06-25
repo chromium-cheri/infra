@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e242fa_85ff1214",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-25T22:41:21Z",
+      "side": 1,
+      "message": "I think it should be InvalidArgument status code or some other error. The client should be let known that the server doesn\u0027t understand the requested method.",
+      "range": {
+        "startLine": 242,
+        "startChar": 25,
+        "endLine": 242,
+        "endChar": 32
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc26d69_4e4053b0",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-25T22:41:21Z",
+      "side": 1,
+      "message": "Woah, this most likely will break subtly on real gRPC. And maybe even later with pRPC when we add more stuff to the context. Please add \u0027ctx.clone()\u0027 method instead, it will be more future proof.",
+      "range": {
+        "startLine": 244,
+        "startChar": 16,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28185c0c_3e20345b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-25T22:41:21Z",
+      "side": 1,
+      "message": "Is this documented in the public API? I thought it was a cute internal detail.\n\nReal gRPC uses .name, .value attributes: http://avi.im/grpc-errors/#python\n\nI think we should do it too instead of relying on nameless indices.",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
