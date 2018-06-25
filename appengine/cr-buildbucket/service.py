@@ -304,7 +304,7 @@ def add_many_async(build_request_list):
     Raise an exception if at least one request is denied, as opposed to saving
     the exception in results, for backward compatibility.
     """
-    buckets = sorted({r.bucket for _, r in pending_reqs()})
+    buckets = {r.bucket for _, r in pending_reqs()}
     for b, can in utils.async_apply(buckets, user.can_add_build_async):
       if not can:
         raise user.current_identity_cannot('add builds to bucket %s', b)
@@ -317,11 +317,8 @@ def add_many_async(build_request_list):
     with the same client operation id is in memcache.
     Mark resolved requests as done and save found builds in results.
     """
-    with_client_op = ((i, r)
-                      for i, r in pending_reqs()
-                      if r.client_operation_id is not None)
     fetch_build_ids_results = utils.async_apply(
-        with_client_op,
+        (t for t in pending_reqs() if t[1].client_operation_id is not None),
         lambda (_, r): ctx.memcache_get(r._client_op_memcache_key()),
     )
     cached_build_ids = {
