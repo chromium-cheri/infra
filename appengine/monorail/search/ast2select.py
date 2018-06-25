@@ -667,7 +667,6 @@ def _ProcessHotlistCond(cond, alias, _spare_alias, snapshot_mode):
 
 def _ProcessPhaseCond(cond, alias, phase_alias, _snapshot_mode):
   """Convert gate:<phase_name> to SQL."""
-
   cond_str, cond_args = _Compare(
       phase_alias, cond.op, tracker_pb2.FieldTypes.STR_TYPE,
       'name', cond.str_values)
