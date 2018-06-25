@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3d586946_63c3d63a",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T16:45:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a56bd5a0_6215f4a7",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17558e9c_c317331e",
         "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
         "patchSetId": 8
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "For the results I have seen there\u0027s only one element in per_iteration_data, but I couldn\u0027t find a doc mentioning if your case could happen or not.\n\nAlthough look at https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/test_utils/util.py?l\u003d203 it seems this should be fine.",
       "parentUuid": "17558e9c_c317331e",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "c039e7dca2aa7baa6ca1ddb5645cdcb55fc29363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7b7bce_812824a6",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T16:45:54Z",
+      "side": 1,
+      "message": "Could you check this one using https://jsonformatter.curiousconcept.com/ which is handy?\n\nhttps://isolateserver.appspot.com/browse?namespace\u003ddefault-gzip\u0026digest\u003dccd6c50a2084b228daabb59ef613397364c37499\u0026as\u003doutput.json\n\nhttps://screenshot.googleplex.com/scwQa8XwawL.png",
+      "parentUuid": "ce7636d4_a1821619",
       "range": {
         "startLine": 116,
         "startChar": 8,

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16f730e9_00065c0e",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T16:45:54Z",
+      "side": 1,
+      "message": "it is true that the property name will always show up in the message?\n\nFrom what I know, the errors are:\n1. BadRequestError: entity is too big\n2. RequestTooLargeError: The request to API call datastore_v3.Put() was too large.\n3. BadRequestError: appengine/datastore/datastore_rpc.py:1376 check_rpc_success $$ The value of property \"log_data\" is longer than 1048487 bytes.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "cf4ec63c0ef4291a7c52a167496c5f4c33d88dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20100ffe_bf3348ca",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-25T16:45:54Z",
+      "side": 1,
+      "message": "what\u0027s the difference between this one and #55 above?",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "cf4ec63c0ef4291a7c52a167496c5f4c33d88dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
