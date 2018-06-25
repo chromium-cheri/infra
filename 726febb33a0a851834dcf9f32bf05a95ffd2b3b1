@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbbf3d97_7511ad2d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-25T22:10:53Z",
+      "side": 1,
+      "message": "this decorator can also be inside rpc_impl_async, though as you prefer",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "726febb33a0a851834dcf9f32bf05a95ffd2b3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
