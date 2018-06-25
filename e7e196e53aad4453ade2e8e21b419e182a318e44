@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c964498_08a0e9aa",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-25T23:21:00Z",
+      "side": 1,
+      "message": "i don\u0027t know what I was thinking. This is an invalid proto. One of oneof fields MUST be specified.",
+      "parentUuid": "e4e242fa_85ff1214",
+      "range": {
+        "startLine": 242,
+        "startChar": 25,
+        "endLine": 242,
+        "endChar": 32
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dc26d69_4e4053b0",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b5e7f4a3_57f0415b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-25T23:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc26d69_4e4053b0",
+      "range": {
+        "startLine": 244,
+        "startChar": 16,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28185c0c_3e20345b",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6830d121_a5f55438",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-25T23:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28185c0c_3e20345b",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "e7e196e53aad4453ade2e8e21b419e182a318e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
