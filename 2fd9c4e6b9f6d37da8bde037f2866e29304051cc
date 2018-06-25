@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "9a07ef37_52c6bc12",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-25T21:16:29Z",
+      "side": 1,
+      "message": "If new_type !\u003d \u0027enum_type\u0027 then the parens clause evaluates to \u0027approval_type\u0027, which is truth-y in JS, which means RHS always evaluates to \u0027none\u0027.\n\nShould this be (new_type \u003d\u003d \u0027enum_type\u0027 || new_type \u003d\u003d \u0027approval_type\u0027) instead?",
+      "range": {
+        "startLine": 263,
+        "startChar": 31,
+        "endLine": 263,
+        "endChar": 73
+      },
+      "revId": "2fd9c4e6b9f6d37da8bde037f2866e29304051cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "644e8cba_1e124c5f",
         "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
         "patchSetId": 3
@@ -30,6 +53,29 @@
       "writtenOn": "2018-06-25T21:13:03Z",
       "side": 1,
       "message": "Same.",
+      "revId": "2fd9c4e6b9f6d37da8bde037f2866e29304051cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71310382_361e2f07",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-25T21:16:29Z",
+      "side": 1,
+      "message": "and since this function uses the value twice, it\u0027s probably safer to just make a local var out of it and compute it once, up around #260.",
+      "range": {
+        "startLine": 266,
+        "startChar": 35,
+        "endLine": 267,
+        "endChar": 5
+      },
       "revId": "2fd9c4e6b9f6d37da8bde037f2866e29304051cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
