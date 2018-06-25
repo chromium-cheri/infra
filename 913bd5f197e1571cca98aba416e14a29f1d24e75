@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a0d94af_b4d9823b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-25T22:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "935d28f5_9d3731bc",
+      "range": {
+        "startLine": 310,
+        "startChar": 14,
+        "endLine": 310,
+        "endChar": 72
+      },
+      "revId": "913bd5f197e1571cca98aba416e14a29f1d24e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93cc4f29_a7ed50e5",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-25T22:33:14Z",
       "side": 1,
       "message": "this is unreadable.. please split it into multiple comprehensions, it is not big deal if it is 2 lines longer if it improves overall readability",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 5
+      },
+      "revId": "913bd5f197e1571cca98aba416e14a29f1d24e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de145c71_7d2c1bac",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-25T22:47:24Z",
+      "side": 1,
+      "message": "better?",
+      "parentUuid": "93cc4f29_a7ed50e5",
       "range": {
         "startLine": 320,
         "startChar": 4,
