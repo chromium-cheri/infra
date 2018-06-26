@@ -748,11 +748,10 @@ class BuildBucketApi(remote.Service):
     if request.shards <= 0:
       raise endpoints.BadRequestException('shards must be positive')
     enqueue_task(
-        'backfill-tag-index',
-        '%sstart/%s' % (bulkproc.PATH_PREFIX, request.tag),
+        'bulkproc', '%sstart/%s' % (bulkproc.PATH_PREFIX, request.tag),
         utils.encode_to_json({
-            'tag': request.tag,
             'shards': request.shards,
+            'proc': {'backfill_tag_index': {'tag': request.tag}},
         })
     )
     return message_types.VoidMessage()
