@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f90e95_634fc6dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-26T18:22:54Z",
+      "side": 1,
+      "message": "We should land this fix, but this seems more like a workaround -- CachedGitiles should not cache anything if a revision passed over is \u0027master\u0027 instead of a fixed git hash. We should fix that too in a separate CL, but not urgent.",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "f28d1748f14fe790b33b1a909225e208ef239a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
