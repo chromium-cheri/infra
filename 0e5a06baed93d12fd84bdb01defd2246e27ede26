@@ -370,6 +370,23 @@
     },
     {
       "key": {
+        "uuid": "8b398aa8_e2336475",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-26T22:38:21Z",
+      "side": 1,
+      "message": "Yet another option would be to use a lit-html directive that renders a placeholder value while waiting for a promise to resolve. See the \"until(promise, defaultContent)\" example here: https://polymer.github.io/lit-html/guide/writing-templates.html#directives",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c8e3da8_39bb6956",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/test/tricium-app-test.html",
         "patchSetId": 4
