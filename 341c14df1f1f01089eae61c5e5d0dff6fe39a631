@@ -46,6 +46,30 @@
       "revId": "341c14df1f1f01089eae61c5e5d0dff6fe39a631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5332193_b229dab4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-26T18:04:09Z",
+      "side": 1,
+      "message": "i think goimports sometimes work and sometimes not. I suspect it had to do whether I mistakenly run goimports outside of infra\u0027s go/env.py (when saving vim buffer), and once import is named, further runs of goimport do not remove redundancy.",
+      "parentUuid": "6cb7e69e_a0afb887",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "341c14df1f1f01089eae61c5e5d0dff6fe39a631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
