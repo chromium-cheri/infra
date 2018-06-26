@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be3f356_002b8c74",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-26T22:45:00Z",
+      "side": 1,
+      "message": "clarify how this is configured",
+      "range": {
+        "startLine": 2,
+        "startChar": 113,
+        "endLine": 2,
+        "endChar": 146
+      },
+      "revId": "bdb136cb24735ce9ff01b58facd47c9d85ae92cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8124180_56c1b669",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-26T22:45:00Z",
+      "side": 1,
+      "message": "provide step-by-step instructions for this process",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 16,
+        "endChar": 184
+      },
+      "revId": "bdb136cb24735ce9ff01b58facd47c9d85ae92cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
