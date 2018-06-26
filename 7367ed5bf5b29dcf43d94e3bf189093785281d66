@@ -69,6 +69,30 @@
       "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092ac748_b92e0d05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-26T23:43:25Z",
+      "side": 1,
+      "message": "Got it. Yes, this should be fine, since it\u0027ll find the new path based on the discovery document before issuing any HTTP requests.",
+      "parentUuid": "be4e5797_bdb7036a",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
