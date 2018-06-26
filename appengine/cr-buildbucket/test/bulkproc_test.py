@@ -18,6 +18,11 @@ import model
 import search
 import v2
 
+PROC_INDEX_BUILDSET_TAG = {
+    'type': 'backfill_tag_index',
+    'payload': {'tag': 'buildset'},
+}
+
 
 class TestBase(testing.AppengineTestCase):
   path_suffix = ''
@@ -35,7 +40,7 @@ class TestBase(testing.AppengineTestCase):
   def post(self, payload, headers=None):
     assert self.path_suffix
     headers = headers or {}
-    headers['X-AppEngine-QueueName'] = 'backfill-tag-index'
+    headers['X-AppEngine-QueueName'] = 'bulkproc'
     headers['X-AppEngine-TaskName'] = 'taskname'
     task_url = bulkproc.PATH_PREFIX + self.path_suffix
     return self.test_app.post(
@@ -55,61 +60,64 @@ class StartTest(TestBase):
             create_time=self.now - datetime.timedelta(minutes=i)
         ) for i in xrange(1, 11)
     ])
-    self.post({'tag': 'buildset', 'shards': 3})
+    self.post({
+        'shards': 3,
+        'proc': PROC_INDEX_BUILDSET_TAG,
+    })
 
     seg_path_prefix = bulkproc.PATH_PREFIX + 'segment/'
     enqueue_tasks.assert_called_with(
-        'backfill-tag-index', [
+        'bulkproc', [
             (
                 None,
                 seg_path_prefix + 'seg:0-percent:0',
                 utils.encode_to_json({
-                    'tag': 'buildset',
                     'job_id': 'taskname',
                     'iteration': 0,
                     'seg_index': 0,
                     'seg_start': 1,
                     'seg_end': 4,
                     'started_ts': utils.datetime_to_timestamp(self.now),
+                    'proc': PROC_INDEX_BUILDSET_TAG,
                 }),
             ),
             (
                 None,
                 seg_path_prefix + 'seg:1-percent:0',
                 utils.encode_to_json({
-                    'tag': 'buildset',
                     'job_id': 'taskname',
                     'iteration': 0,
                     'seg_index': 1,
                     'seg_start': 4,
                     'seg_end': 7,
                     'started_ts': utils.datetime_to_timestamp(self.now),
+                    'proc': PROC_INDEX_BUILDSET_TAG,
                 }),
             ),
             (
                 None,
                 seg_path_prefix + 'seg:2-percent:0',
                 utils.encode_to_json({
-                    'tag': 'buildset',
                     'job_id': 'taskname',
                     'iteration': 0,
                     'seg_index': 2,
                     'seg_start': 7,
                     'seg_end': 10,
                     'started_ts': utils.datetime_to_timestamp(self.now),
+                    'proc': PROC_INDEX_BUILDSET_TAG,
                 }),
             ),
             (
                 None,
                 seg_path_prefix + 'seg:3-percent:0',
                 utils.encode_to_json({
-                    'tag': 'buildset',
                     'job_id': 'taskname',
                     'iteration': 0,
                     'seg_index': 3,
                     'seg_start': 10,
                     'seg_end': 11,
                     'started_ts': utils.datetime_to_timestamp(self.now),
+                    'proc': PROC_INDEX_BUILDSET_TAG,
                 }),
             ),
         ]
@@ -125,8 +133,8 @@ class StartTest(TestBase):
         ) for i in xrange(1, 150)
     ])
     self.post({
-        'tag': 'buildset',
         'shards': 100,
+        'proc': PROC_INDEX_BUILDSET_TAG,
     })
 
     self.assertEqual(enqueue_tasks.call_count, 2)
@@ -136,13 +144,13 @@ class SegmentTest(TestBase):
   path_suffix = 'segment/rest'
 
   @contextlib.contextmanager
-  def entry_limit(self, limit):
-    orig_entry_limit = bulkproc.TaskSegment.ENTRY_LIMIT
-    bulkproc.TaskSegment.ENTRY_LIMIT = limit
+  def tag_index_entry_limit(self, limit):
+    orig_entry_limit = bulkproc.TaskSegment.TAG_INDEX_ENTRY_LIMIT
+    bulkproc.TaskSegment.TAG_INDEX_ENTRY_LIMIT = limit
     try:
       yield
     finally:
-      bulkproc.TaskSegment.ENTRY_LIMIT = orig_entry_limit
+      bulkproc.TaskSegment.TAG_INDEX_ENTRY_LIMIT = orig_entry_limit
 
   @mock.patch('bulkproc.enqueue_tasks')
   def test_segment_partial(self, enqueue_tasks):
@@ -155,21 +163,21 @@ class SegmentTest(TestBase):
         ) for i in xrange(50, 60)
     ])
 
-    with self.entry_limit(5):
+    with self.tag_index_entry_limit(5):
       self.post({
-          'tag': 'buildset',
           'job_id': 'jobid',
           'iteration': 0,
           'seg_index': 0,
           'seg_start': 50,
           'seg_end': 60,
           'started_ts': utils.datetime_to_timestamp(self.now),
+          'proc': PROC_INDEX_BUILDSET_TAG,
       })
 
     enqueue_tasks.assert_any_call(
-        'backfill-tag-index', [(
+        'bulkproc', [(
             None,
-            bulkproc.PATH_PREFIX + 'flush',
+            bulkproc.PATH_PREFIX + 'flush_tag_index_entries',
             utils.encode_to_json({
                 'tag': 'buildset',
                 'new_entries': {
@@ -188,7 +196,6 @@ class SegmentTest(TestBase):
     )
 
     expected_next_payload = {
-        'tag': 'buildset',
         'job_id': 'jobid',
         'iteration': 1,
         'seg_index': 0,
@@ -196,10 +203,10 @@ class SegmentTest(TestBase):
         'seg_end': 60,
         'start_from': 55,
         'started_ts': utils.datetime_to_timestamp(self.now),
+        'proc': PROC_INDEX_BUILDSET_TAG,
     }
-    print enqueue_tasks.call_args_list
     enqueue_tasks.assert_any_call(
-        'backfill-tag-index',
+        'bulkproc',
         [(
             'jobid-0-1',
             bulkproc.PATH_PREFIX + 'segment/seg:0-percent:50',
@@ -216,19 +223,19 @@ class SegmentTest(TestBase):
         for i in xrange(50, 52)
     ])
     self.post({
-        'tag': 'buildset',
         'seg_index': 0,
         'seg_start': 50,
         'seg_end': 60,
         'started_ts': utils.datetime_to_timestamp(self.now),
+        'proc': PROC_INDEX_BUILDSET_TAG,
     })
 
     self.assertEqual(enqueue_tasks.call_count, 1)
     enqueue_tasks.assert_called_with(
-        'backfill-tag-index',
+        'bulkproc',
         [(
             None,
-            bulkproc.PATH_PREFIX + 'flush',
+            bulkproc.PATH_PREFIX + 'flush_tag_index_entries',
             utils.encode_to_json({
                 'tag': 'buildset',
                 'new_entries': {
@@ -246,29 +253,30 @@ class SegmentTest(TestBase):
         for i in xrange(50, 60)
     ])
 
-    with self.entry_limit(1):
+    with self.tag_index_entry_limit(1):
       headers = {
           'X-AppEngine-TaskExecutionCount': '1',
       }
       self.post(
           {
-              'tag': 'buildset',
               'job_id': 'jobid',
               'iteration': 0,
               'seg_index': 0,
               'seg_start': 50,
               'seg_end': 60,
               'started_ts': utils.datetime_to_timestamp(self.now),
+              'proc': PROC_INDEX_BUILDSET_TAG,
           },
           headers=headers,
       )
 
+    print enqueue_tasks.call_args_list
     enqueue_tasks.assert_any_call(
-        'backfill-tag-index', [(
+        'bulkproc',
+        [(
             'jobid-0-1',
             bulkproc.PATH_PREFIX + 'segment/seg:0-percent:10',
             utils.encode_to_json({
-                'tag': 'buildset',
                 'job_id': 'jobid',
                 'iteration': 1,
                 'seg_index': 0,
@@ -276,13 +284,14 @@ class SegmentTest(TestBase):
                 'seg_end': 60,
                 'start_from': 51,
                 'started_ts': utils.datetime_to_timestamp(self.now),
+                'proc': PROC_INDEX_BUILDSET_TAG,
             }),
-        )]
+        )],
     )
 
 
 class FlushTest(TestBase):
-  path_suffix = 'flush'
+  path_suffix = 'flush_tag_index_entries'
 
   def test_flush(self):
     search.TagIndex(
@@ -355,14 +364,15 @@ class FlushTest(TestBase):
     self.assertEqual(idx2.entries[0].build_id, 50)
 
     enqueue_tasks.assert_called_with(
-        'backfill-tag-index', [(
+        'bulkproc',
+        [(
             None,
-            bulkproc.PATH_PREFIX + 'flush',
+            bulkproc.PATH_PREFIX + 'flush_tag_index_entries',
             utils.encode_to_json({
                 'tag': 'buildset',
                 'new_entries': {'1': [['chromium', 52]]},
             }),
-        )]
+        )],
     )
 
   def test_flush_too_many(self):

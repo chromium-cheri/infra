@@ -24,7 +24,7 @@ import config
 import model
 import search
 
-PATH_PREFIX = '/internal/task/backfill-tag-index/'
+PATH_PREFIX = '/internal/task/bulkproc/'
 
 
 class TaskBase(webapp2.RequestHandler):
@@ -62,17 +62,15 @@ class TaskStart(TaskBase):
   Assumes that build creation rate was about the same forever.
 
   Payload properties:
-    tag: tag to reindex. Required.
     shards: number of workers to create. Must be positive. Required.
+    proc: processor to run, see TaskSegment docstring.
   """
 
   def do(self):
-    tag = self.payload['tag']
     shards = self.payload['shards']
-    assert isinstance(tag, basestring), tag
-    assert tag
     assert isinstance(shards, int)
     assert shards > 0
+    proc = self.payload['proc']
 
     first, = model.Build.query().fetch(1, keys_only=True) or [None]
     if not first:  # pragma: no cover
@@ -102,7 +100,7 @@ class TaskStart(TaskBase):
           None,
           'segment/seg:{seg_index}-percent:0',
           {
-              'tag': tag,
+              'proc': proc,
               'job_id': self.request.headers['X-AppEngine-TaskName'],
               'iteration': 0,
               'seg_index': len(tasks),
@@ -112,18 +110,15 @@ class TaskStart(TaskBase):
           },
       ))
     self._recurse(tasks)
-    logging.info('enqueued %d segment tasks for tag %s', len(tasks), tag)
+    logging.info('enqueued %d segment tasks with proc %r', len(tasks), proc)
 
 
 class TaskSegment(TaskBase):
-  """Processes a chunk of builds in a segment.
+  """A base class for build segment processor tasks.
 
-  When finished, enqueues a flush task to persist new tag index entries.
-  If there are more builds in the segment to process, enqueues itself with a
-  new query cursor.
+  On approaching task timeout, enqueues itself with a new query cursor.
 
   Payload properties:
-    tag: tag to reindex. Required.
     job_id: id of this backfill job. Required.
     iteration: segment task iteration. Required.
     seg_index: index of this shard. Required.
@@ -131,19 +126,45 @@ class TaskSegment(TaskBase):
     seg_end: id of the first build in the next segment. Required.
     start_from: start from this build towards seg_end. Defaults to seg_start.
     started_ts: timestamp when we started to process this segment.
+    proc: processor to run on the segment. A JSON object with properties:
+      type: type of processor. Available types: "backfill_tag_index".
+        Required.
+      payload: payload for processor. Format depends on the type:
+        "backfill_tag_index": a JSON object with a single property "tag" which
+          is the tag to reindex. Required.
   """
 
-  # Maximum number of entries to collect in a single iteration.
-  # This helps avoiding hitting the limit of task size and caps the number of
-  # transactions we need to do in a flush task.
-  ENTRY_LIMIT = 500
   # Maximum number of builds to process in a single iteration.
   # Value 3000 is derived from experimentation on the dev server.
   # It prevents "Exceeded soft private memory limit" error.
   BUILD_LIMIT = 3000
 
+  TAG_INDEX_ENTRY_LIMIT = 1000
+
   def do(self):
     attempt = int(self.request.headers.get('X-AppEngine-TaskExecutionCount', 0))
+    if attempt > 0:
+      logging.warning('attempt %d', attempt)
+
+    seg_start = self.payload['seg_start']
+    seg_end = self.payload['seg_end']
+    start_from = self.payload.get('start_from', seg_start)
+    proc = self.payload['proc']
+
+    if proc['type'] == 'backfill_tag_index':
+      tag = proc['payload']['tag']
+      process = lambda builds: self.backfill_tag_index(tag, builds)
+      keys_only = False
+    else:
+      raise AssertionError('unknown proc type %r' % proc['type'])
+
+    logging.info('range %d-%d', seg_start, seg_end)
+    logging.info('starting from %s', start_from)
+
+    q = model.Build.query(
+        model.Build.key >= ndb.Key(model.Build, start_from),
+        model.Build.key < ndb.Key(model.Build, seg_end)
+    )
 
     seg_start = self.payload['seg_start']
     seg_end = self.payload['seg_end']
@@ -152,53 +173,39 @@ class TaskSegment(TaskBase):
     logging.info('range %d-%d', seg_start, seg_end)
     logging.info('starting from %s', start_from)
 
-    if attempt > 0:
-      logging.warning('attempt %d', attempt)
-
     q = model.Build.query(
         model.Build.key >= ndb.Key(model.Build, start_from),
         model.Build.key < ndb.Key(model.Build, seg_end)
     )
-    iterator = q.iter()
-
-    entry_count = 0
-    build_count = 0
-    new_entries = collections.defaultdict(list)
-
+    iterator = q.iter(keys_only=keys_only)
     # Datastore query timeout is 60 sec. Limit it to 50 sec.
     deadline = utils.utcnow() + datetime.timedelta(seconds=50)
-    while (utils.utcnow() < deadline and entry_count < self.ENTRY_LIMIT and
-           build_count < self.BUILD_LIMIT and iterator.has_next()):
-      b = iterator.next()
-      build_count += 1
-      for t in b.tags:
-        k, v = t.split(':', 1)
-        if k == self.payload['tag']:
-          new_entries[v].append([b.bucket, b.key.id()])
-          entry_count += 1
-    logging.info(
-        'collected %d entries from %d builds', entry_count, build_count
-    )
 
-    if new_entries:  # pragma: no branch
-      logging.info(
-          'enqueuing a task to flush %d tag entries in %d TagIndex entities...',
-          entry_count, len(new_entries)
-      )
-      flush_payload = {
-          'tag': self.payload['tag'],
-          'new_entries': new_entries,
-      }
-      self._recurse([(None, 'flush', flush_payload)])
+    processed_builds = [0]
+
+    def iterate_segment():
+      build_count = 0
+      while (utils.utcnow() < deadline and build_count < self.BUILD_LIMIT and
+             iterator.has_next()):
+        b = iterator.next()
+        build_count += 1
+        yield b
+      processed_builds[0] = build_count
+
+    self._recurse(process(iterate_segment()))
+    logging.info('processed %d builds', processed_builds[0])
+
     if iterator.has_next():
       logging.info('enqueuing a task for the next iteration...')
 
       p = self.payload.copy()
       p['iteration'] += 1
-      p['start_from'] = iterator.next().key.id()
+      p['start_from'] = (
+          iterator.next() if keys_only else iterator.next().key.id()
+      )
 
-      seg_len = seg_end - seg_start
-      percent = 100 * (p['start_from'] - seg_start) / seg_len
+      seg_len = self.payload['seg_end'] - self.payload['seg_start']
+      percent = 100 * (p['start_from'] - self.payload['seg_start']) / seg_len
 
       try:
         self._recurse([(
@@ -216,6 +223,33 @@ class TaskSegment(TaskBase):
         self.payload['seg_index'],
         utils.utcnow() - started_time,
     )
+
+  def backfill_tag_index(self, tag, builds):
+    entry_count = 0
+    new_entries = collections.defaultdict(list)
+
+    for b in builds:
+      for t in b.tags:
+        k, v = t.split(':', 1)
+        if k == tag:
+          new_entries[v].append([b.bucket, b.key.id()])
+          entry_count += 1
+      if entry_count >= self.TAG_INDEX_ENTRY_LIMIT:
+        break
+    logging.info('collected %d entries', entry_count)
+
+    if not new_entries:  # pragna: no cover
+      return []
+
+    logging.info(
+        'enqueuing a task to flush %d tag entries in %d TagIndex entities...',
+        entry_count, len(new_entries)
+    )
+    flush_payload = {
+        'tag': tag,
+        'new_entries': new_entries,
+    }
+    return [(None, 'flush_tag_index_entries', flush_payload)]
 
 
 class TaskFlushTagIndexEntries(TaskBase):
@@ -258,7 +292,7 @@ class TaskFlushTagIndexEntries(TaskBase):
       )
       p = self.payload.copy()
       p['new_entries'] = retry_entries
-      self._recurse([(None, 'flush', p)])
+      self._recurse([(None, 'flush_tag_index_entries', p)])
 
   @staticmethod
   @ndb.transactional_tasklet
@@ -298,16 +332,26 @@ def enqueue_tasks(queue_name, tasks):  # pragma: no cover
 
   tasks must be a list of tuples (name, url, payload).
   """
-  taskqueue.Queue(queue_name).add([
-      taskqueue.Task(name=name, url=url, payload=payload)
-      for name, url, payload in tasks
-  ])
+  if tasks:
+    taskqueue.Queue(queue_name).add([
+        taskqueue.Task(name=name, url=url, payload=payload)
+        for name, url, payload in tasks
+    ])
 
 
 def get_routes():  # pragma: no cover
   """Returns webapp2 routes provided by this module."""
   return [
-      webapp2.Route(PATH_PREFIX + r'start', TaskStart),
-      webapp2.Route(PATH_PREFIX + r'segment/<rest>', TaskSegment),
-      webapp2.Route(PATH_PREFIX + r'flush', TaskFlushTagIndexEntries),
+      webapp2.Route(
+          PATH_PREFIX + r'start',
+          TaskStart,
+      ),
+      webapp2.Route(
+          PATH_PREFIX + r'segment/<rest>',
+          TaskSegment,
+      ),
+      webapp2.Route(
+          PATH_PREFIX + r'flush_tag_index_entries',
+          TaskFlushTagIndexEntries,
+      ),
   ]
