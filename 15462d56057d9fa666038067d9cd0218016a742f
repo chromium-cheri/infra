@@ -22,6 +22,30 @@
       "revId": "15462d56057d9fa666038067d9cd0218016a742f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26244ade_cac194f1",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-26T04:11:09Z",
+      "side": 1,
+      "message": "Yes, it is handled in a separate CL that I\u0027m going to upload.",
+      "parentUuid": "25217af0_efa7ca19",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "15462d56057d9fa666038067d9cd0218016a742f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
