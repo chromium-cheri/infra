@@ -18,6 +18,7 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
 
+	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	log "go.chromium.org/luci/common/logging"
@@ -449,7 +450,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 		}
 	}
 
-	if err := c.updateEnv(&env); err != nil {
+	if err := c.updateEnv(ctx, &env); err != nil {
 		return fail(errors.Annotate(err, "failed to update the environment").Err())
 	}
 
@@ -505,8 +506,24 @@ func (c *cookRun) flushResult(result *build.BuildRunResult) (err error) {
 	return m.Marshal(f, result)
 }
 
-// updateEnv updates temp path env variables in env.
-func (c *cookRun) updateEnv(env *environ.Env) error {
+func (c *cookRun) userAgent(ctx context.Context) string {
+	ver := "<unknown version>"
+	switch info, err := version.GetStartupVersion(); {
+	case err != nil:
+		log.WithError(err).Warningf(ctx, "failed to read kitchen version")
+	case info.InstanceID != "":
+		ver = info.InstanceID
+	}
+	return fmt.Sprintf("kitchen/%s for %s", ver, c.BuildURL)
+}
+
+// updateEnv updates temp path and git user agent env variables in env.
+// ctx is used only for logging.
+func (c *cookRun) updateEnv(ctx context.Context, env *environ.Env) error {
+	userAgent := c.userAgent(ctx)
+	env.Set("GIT_USER_AGENT", userAgent)
+	env.Set("GIT_HTTP_USER_AGENT", userAgent)
+
 	if c.TempDir == "" {
 		// It should have been initialized in c.run.
 		panic("TempDir was not initialized earlier")
