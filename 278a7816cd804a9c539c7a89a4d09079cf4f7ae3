@@ -22,6 +22,30 @@
       "revId": "278a7816cd804a9c539c7a89a4d09079cf4f7ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9c0bd6_1d45ddd0",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-26T23:31:52Z",
+      "side": 1,
+      "message": "this one is actually the documented one https://schacon.github.io/git/git-config.html\nthe other one is not documented",
+      "parentUuid": "f94e982f_3edd5c25",
+      "range": {
+        "startLine": 512,
+        "startChar": 10,
+        "endLine": 512,
+        "endChar": 29
+      },
+      "revId": "278a7816cd804a9c539c7a89a4d09079cf4f7ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
