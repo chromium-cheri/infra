@@ -771,11 +771,14 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     }
     self.call_api('backfill_tag_index', req, status=(200, 204))
     enqueue_task.assert_called_once_with(
-        'backfill-tag-index',
-        '/internal/task/backfill-tag-index/start',
+        'bulkproc',
+        '/internal/task/bulkproc/start',
         utils.encode_to_json({
-            'tag': 'buildset',
             'shards': 64,
+            'proc': {
+                'type': 'backfill_tag_index',
+                'payload': {'tag': 'buildset'},
+            },
         }),
     )
 
