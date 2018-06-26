@@ -24,7 +24,7 @@ import config
 import model
 import search
 
-PATH_PREFIX = '/internal/task/backfill-tag-index/'
+PATH_PREFIX = '/internal/task/bulkproc/'
 
 
 class TaskBase(webapp2.RequestHandler):
@@ -47,6 +47,10 @@ class TaskBase(webapp2.RequestHandler):
     if tasks:  # pragma: no branch
       enqueue_tasks(queue_name, tasks)
 
+  def post(self, **_rest):
+    self.payload = json.loads(self.request.body)
+    self.do()
+
 
 class TaskStart(TaskBase):
   """Splits build space into segments and enqueues TaskSegment for each.
@@ -54,18 +58,15 @@ class TaskStart(TaskBase):
   Assumes that build creation rate was about the same forever.
 
   Payload properties:
-    tag: tag to reindex. Required.
     shards: number of workers to create. Must be positive. Required.
+    proc: processor to run, see TaskSegment docstring.
   """
 
-  def post(self, **_rest):
-    payload = json.loads(self.request.body)
-    tag = payload['tag']
-    shards = payload['shards']
-    assert isinstance(tag, basestring), tag
-    assert tag
+  def do(self):
+    shards = self.payload['shards']
     assert isinstance(shards, int)
     assert shards > 0
+    proc = self.payload['proc']
 
     first, = model.Build.query().fetch(1, keys_only=True) or [None]
     if not first:  # pragma: no cover
@@ -95,7 +96,7 @@ class TaskStart(TaskBase):
           None,
           'segment/seg:{seg_index}-percent:0',
           {
-              'tag': tag,
+              'proc': proc,
               'job_id': self.request.headers['X-AppEngine-TaskName'],
               'iteration': 0,
               'seg_index': len(tasks),
@@ -105,18 +106,21 @@ class TaskStart(TaskBase):
           },
       ))
     self._recurse(tasks)
-    logging.info('enqueued %d segment tasks for tag %s', len(tasks), tag)
+    logging.info('enqueued %d segment tasks with proc %r', len(tasks), proc)
 
 
 class TaskSegment(TaskBase):
-  """Processes a chunk of builds in a segment.
+  """Processes a segment of builds.
 
   When finished, enqueues a flush task to persist new tag index entires.
   If there are more builds in the segment to process, enqueues itself with a
   new query cursor.
 
   Payload properties:
-    tag: tag to reindex. Required.
+    proc: the processor, a JSON object with one of the following properties:
+      backfill_tag_index: a JSON object with property "tag" which is the tag
+        to reindex.
+      Required.
     job_id: id of this backfill job. Required.
     iteration: segment task iteration. Required.
     seg_index: index of this shard. Required.
@@ -135,28 +139,34 @@ class TaskSegment(TaskBase):
   # It prevents "Exceeded soft private memory limit" error.
   BUILD_LIMIT = 3000
 
-  def post(self, **_rest):
-    payload = json.loads(self.request.body)
+  def do(self):
     attempt = int(self.request.headers.get('X-AppEngine-TaskExecutionCount', 0))
 
-    logging.info('range %d-%d', payload['seg_start'], payload['seg_end'])
-    if 'start_from' in payload:
-      logging.info('starting from %s', payload['start_from'])
+    logging.info(
+        'range %d-%d', self.payload['seg_start'], self.payload['seg_end']
+    )
+    if 'start_from' in self.payload:
+      logging.info('starting from %s', self.payload['start_from'])
 
     if attempt > 0:
       logging.warning('attempt %d', attempt)
 
-    start_from = payload.get('start_from', payload['seg_start'])
+    start_from = self.payload.get('start_from', self.payload['seg_start'])
     q = model.Build.query(
         model.Build.key >= ndb.Key(model.Build, start_from),
-        model.Build.key < ndb.Key(model.Build, payload['seg_end'])
+        model.Build.key < ndb.Key(model.Build, self.payload['seg_end'])
     )
-    iterator = q.iter()
 
+    proc = self.payload['proc']
+    if 'backfill_tag_index' in proc:
+      self.backfill_tag_index(proc['backfill_tag_index']['tag'], q)
+
+  def backfill_tag_index(self, tag, query):
     entry_count = 0
     build_count = 0
     new_entries = collections.defaultdict(list)
 
+    iterator = query.iter()
     # Datastore query timeout is 60 sec. Limit it to 50 sec.
     deadline = utils.utcnow() + datetime.timedelta(seconds=50)
     while (utils.utcnow() < deadline and entry_count < self.ENTRY_LIMIT and
@@ -165,7 +175,7 @@ class TaskSegment(TaskBase):
       build_count += 1
       for t in b.tags:
         k, v = t.split(':', 1)
-        if k == payload['tag']:
+        if k == tag:
           new_entries[v].append([b.bucket, b.key.id()])
           entry_count += 1
     logging.info(
@@ -178,19 +188,19 @@ class TaskSegment(TaskBase):
           entry_count, len(new_entries)
       )
       flush_payload = {
-          'tag': payload['tag'],
+          'tag': tag,
           'new_entries': new_entries,
       }
       self._recurse([(None, 'flush', flush_payload)])
     if iterator.has_next():
       logging.info('enqueuing a task for the next iteration...')
 
-      p = payload.copy()
+      p = self.payload.copy()
       p['iteration'] += 1
       p['start_from'] = iterator.next().key.id()
 
-      seg_len = payload['seg_end'] - payload['seg_start']
-      percent = 100 * (p['start_from'] - payload['seg_start']) / seg_len
+      seg_len = self.payload['seg_end'] - self.payload['seg_start']
+      percent = 100 * (p['start_from'] - self.payload['seg_start']) / seg_len
 
       try:
         self._recurse([(
@@ -202,9 +212,9 @@ class TaskSegment(TaskBase):
         pass
       return
 
-    started_time = utils.timestamp_to_datetime(payload['started_ts'])
+    started_time = utils.timestamp_to_datetime(self.payload['started_ts'])
     logging.info(
-        'segment %d is done in %s', payload['seg_index'],
+        'segment %d is done in %s', self.payload['seg_index'],
         utils.utcnow() - started_time
     )
 
@@ -218,24 +228,23 @@ class TaskFlushTagIndexEntries(TaskBase):
       add. Required.
   """
 
-  def post(self):
-    payload = json.loads(self.request.body)
+  def do(self):
     logging.info(
         'flushing %d tag entries in %d TagIndex entities',
-        sum(len(es) for es in payload['new_entries'].itervalues()),
-        len(payload['new_entries'])
+        sum(len(es) for es in self.payload['new_entries'].itervalues()),
+        len(self.payload['new_entries'])
     )
 
     futs = [
         self._add_index_entries_async(
-            payload['tag'] + ':' + tag_value, entries
-        ) for tag_value, entries in payload['new_entries'].iteritems()
+            self.payload['tag'] + ':' + tag_value, entries
+        ) for tag_value, entries in self.payload['new_entries'].iteritems()
     ]
     ndb.Future.wait_all(futs)
 
     retry_entries = {}
     updated = 0
-    for (tag, entries), f in zip(payload['new_entries'].iteritems(), futs):
+    for (tag, entries), f in zip(self.payload['new_entries'].iteritems(), futs):
       ex = f.get_exception()
       if ex:
         logging.warning('failed to update TagIndex for %r: %s', tag, ex)
@@ -248,7 +257,7 @@ class TaskFlushTagIndexEntries(TaskBase):
           'failed to update %d TagIndex entities, retrying...',
           len(retry_entries)
       )
-      p = payload.copy()
+      p = self.payload.copy()
       p['new_entries'] = retry_entries
       self._recurse([(None, 'flush', p)])
 
