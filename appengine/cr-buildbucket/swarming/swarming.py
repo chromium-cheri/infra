@@ -755,6 +755,8 @@ def create_task_async(build, build_number=None):
   )
 
   assert build.swarming_hostname
+  # Format is
+  # https://cs.chromium.org/chromium/infra/luci/appengine/swarming/swarming_rpcs.py?q=TaskRequestMetadata\(
   res = yield _call_api_async(
       impersonate=True,
       hostname=build.swarming_hostname,
@@ -784,6 +786,8 @@ def create_task_async(build, build_number=None):
       'swarming_hostname:%s' % build.swarming_hostname,
       'swarming_task_id:%s' % task_id,
   ])
+  # Format is
+  # https://cs.chromium.org/chromium/infra/luci/appengine/swarming/swarming_rpcs.py?q=TaskRequest\(
   task_req = res.get('request', {})
   for t in task_req.get('tags', []):
     key, value = buildtags.parse(t)
@@ -799,21 +803,31 @@ def create_task_async(build, build_number=None):
 
   build.service_account = task_req.get('service_account')
 
-  # Mark the build as leased.
-  assert 'expiration_secs' in task_def, task_def
-  # task_def['expiration_secs'] is max time for the task to be pending
-  # It is encoded as string.
-  task_expiration = datetime.timedelta(seconds=int(task_def['expiration_secs']))
-  # task_def['properties']['execution_timeout_secs'] is max time for the task
-  # to run.
-  task_expiration += datetime.timedelta(
-      seconds=int(task_def['properties']['execution_timeout_secs'])
-  )
-  task_expiration += datetime.timedelta(hours=1)
-  build.lease_expiration_date = utils.utcnow() + task_expiration
+  # Format is
+  # https://cs.chromium.org/chromium/infra/luci/appengine/swarming/swarming_rpcs.py?q=TaskResult\(
+  task_res = res.get('task_result', {})
+
   build.regenerate_lease_key()
   build.leasee = user.self_identity()
   build.never_leased = False
+  if task_res.get('state') in ('PENDING', 'RUNNING'):
+    # In the current implementation, it cannot be RUNNING but nothing precludes
+    # from this from happening in the future.
+    # Mark the build as leased.
+    # task_def['expiration_secs'] is max time for the task to be pending
+    # It is encoded as string.
+    task_expiration = datetime.timedelta(
+        seconds=int(task_def['expiration_secs'])
+    )
+    # task_def['properties']['execution_timeout_secs'] is max time for the task
+    # to run.
+    task_expiration += datetime.timedelta(
+        seconds=int(task_def['properties']['execution_timeout_secs'])
+    )
+    task_expiration += datetime.timedelta(hours=1)
+    build.lease_expiration_date = utils.utcnow() + task_expiration
+  else:
+    _sync_build_in_memory(build, task_res, None, False)
 
 
 def _generate_build_url(milo_hostname, build, build_number):
@@ -884,6 +898,7 @@ def cancel_task_transactionally_async(hostname, task_id):  # pragma: no cover
 
 
 def _load_task_result_async(hostname, task_id):  # pragma: no cover
+  """Fetches the latest task results from the server."""
   return _call_api_async(
       impersonate=False,
       hostname=hostname,
@@ -1218,6 +1233,7 @@ class SubNotify(webapp2.RequestHandler):
     memcache.set(msg['messageId'], 1, namespace=nc, time=10 * 60)
 
   def _process_msg(self, msg):
+    """Process a single PubSub message."""
     hostname, created_time, task_id, build_id = self.unpack_msg(msg)
     task_url = 'https://%s/task?id=%s' % (hostname, task_id)
 
