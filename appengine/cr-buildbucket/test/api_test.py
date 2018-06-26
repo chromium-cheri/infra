@@ -774,8 +774,11 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         'backfill-tag-index',
         '/internal/task/backfill-tag-index/start',
         utils.encode_to_json({
-            'tag': 'buildset',
             'shards': 64,
+            'proc': {
+                'type': 'backfill_tag_index',
+                'payload': {'tag': 'buildset'},
+            },
         }),
     )
 
