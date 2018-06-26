@@ -19,6 +19,7 @@ import (
 
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/grpcmon"
@@ -30,6 +31,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/cron"
 )
 
 // These are app-wide constants related to the Swarming setup of ChromeOS Skylab.
@@ -60,16 +62,19 @@ func init() {
 	mathrand.SeedRandomly()
 
 	r := router.New()
-	mwAuthenticated := standard.Base().Extend(
-		auth.Authenticate(
-			server.UsersAPIAuthMethod{},
-			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
-		),
-	)
+	dispatcher := &tq.Dispatcher{}
+	mwBase := standard.Base()
 
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
+	initApi(r, mwBase)
+	cron.InitHandlers(r, mwBase, dispatcher)
 
+	dispatcher.InstallRoutes(r, mwBase)
+	http.DefaultServeMux.Handle("/", r)
+}
+
+func initApi(r *router.Router, mwBase router.MiddlewareChain) {
 	api := prpc.Server{
 		UnaryServerInterceptor: grpcmon.NewUnaryServerInterceptor(grpcutil.NewUnaryServerPanicCatcher(nil)),
 	}
@@ -81,10 +86,16 @@ func init() {
 		Service: &taskerServerImpl{},
 		Prelude: checkAccess,
 	})
-
 	discovery.Enable(&api)
+
+	mwAuthenticated := mwBase.Extend(
+		auth.Authenticate(
+			server.UsersAPIAuthMethod{},
+			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
+		),
+	)
 	api.InstallHandlers(r, mwAuthenticated)
-	http.DefaultServeMux.Handle("/", r)
+
 }
 
 // grpcfyRawErrors converts errors to grpc errors.
