@@ -22,6 +22,30 @@
       "revId": "341c14df1f1f01089eae61c5e5d0dff6fe39a631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb7e69e_a0afb887",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-26T17:31:38Z",
+      "side": 1,
+      "message": "I was actually conflicted about this. I know that the new go versioning scheme makes package/\u003cversion\u003e a standard.\nI am guessing that version stripped package references was part of the Go2 deps work (https://blog.golang.org/versioning-proposal), but GoImports is not updated yet?",
+      "parentUuid": "4122827c_f98a683e",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "341c14df1f1f01089eae61c5e5d0dff6fe39a631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
