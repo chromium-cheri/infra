@@ -287,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "353ac713_55024b75",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-06-26T17:14:57Z",
+      "side": 1,
+      "message": "Here\u0027s an example of using the json module: https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/json/examples/full.py?q\u003dapi.json.input\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d57\n\nIn this situation, it would look something like\n\n  revinfo_step \u003d self.m.gclient(..., \u0027--output-json\u0027, self.m.json.output())\n  deps2submodules_cmd \u003d [..., self.m.json.input(revinfo_step.json.output)]",
+      "parentUuid": "a5859e87_f6e012d2",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "fbe93d1c5c20869c40cb5dc4dd5a0032a4e581df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e656de38_c3177d57",
         "filename": "recipes/recipes/sync_submodules.expected/basic_with_recurse_deps.json",
         "patchSetId": 1
