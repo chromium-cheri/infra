@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d99d2765_1cde9e6e",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-26T22:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5c483f_81e2f715",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "573bb587464890dffef692e3e7db603e18e5b013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a519a64_5185cbcf",
         "filename": "appengine/cr-buildbucket/bulkproc.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "573bb587464890dffef692e3e7db603e18e5b013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc49d887_864da8e1",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-26T22:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a519a64_5185cbcf",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "573bb587464890dffef692e3e7db603e18e5b013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
