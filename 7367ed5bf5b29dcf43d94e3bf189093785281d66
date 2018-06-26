@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "168e17e3_e2341915",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-26T23:22:28Z",
+      "side": 1,
+      "message": "No, the external path that clients call is also changing with this CL. Clients call /_ah/api/monorail/v1/groups/settings and the Endpoints v1 proxy knows to send that to the /_ah/spi/monorail/v1/groups/settings handler (note api/spi difference only). Because the Endpoints webapp2 adapter just handles /_ah/api directly, clients won\u0027t notice any change when we switch to it because they were already using /_ah/api. But in the case of this CL, the path /_ah/api/monorail/v1/groups/settings is changing to /_ah/api/monorail/v1/groupsettings, which means paths are changing for clients and clients need to be updated.",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f2e8ac_315e8fa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-26T23:22:28Z",
+      "side": 1,
+      "message": "AppEngine cron? I couldn\u0027t find anything which calls /_ah/api/monorail/v1/groups/settings, but if it uses the URL to make an HTTP request (as opposed to just calling api_svc_v1.MonorailApi.groups_settings_list directly) then it needs to be updated.",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
