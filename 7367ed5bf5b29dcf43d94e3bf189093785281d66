@@ -45,6 +45,30 @@
       "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4e5797_bdb7036a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-26T23:32:26Z",
+      "side": 1,
+      "message": "Sorry, not AppEngine cron, it is borgcon.  Source code:\nhttps://cs.corp.google.com/piper///depot/google3/googleclient/chrome/infra/group_import/group_import.py\n\nIt uses the discovery service, so won\u0027t it pick up the new path that way?",
+      "parentUuid": "76f2e8ac_315e8fa9",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "7367ed5bf5b29dcf43d94e3bf189093785281d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
