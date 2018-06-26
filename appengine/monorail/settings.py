@@ -102,7 +102,7 @@ autolink_numeric_shorthand_hosts = [
 # Part 2: Settings you would edit on certain occasions.
 
 # Read-only mode prevents changes while we make server-side changes.
-read_only = False
+read_only = True
 
 # Timestamp used to notify users when the read only mode or other status
 # described in the banner message takes effect.  It is
