@@ -45,6 +45,29 @@
       "revId": "bdb136cb24735ce9ff01b58facd47c9d85ae92cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e79bdb9_700710f7",
+        "filename": "go/src/infra/appengine/depot_tools-monitoring/monitoring/app.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-26T22:52:47Z",
+      "side": 1,
+      "message": "drive by comment: this seems very heavy for an online upload handler. Why not use Streaming uploads? https://cloud.google.com/bigquery/streaming-data-into-bigquery\n\nThat\u0027s what all our other BigQuery uploads are using.\n\nGo API is: https://godoc.org/cloud.google.com/go/bigquery#Table.Uploader\n\n(also wrapped by https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/bq/eventupload.go)\n\nHere\u0027s SoM for example: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/som/model/model.go?type\u003dcs\u0026q\u003d.Uploader+lang:go\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d357",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 88
+      },
+      "revId": "bdb136cb24735ce9ff01b58facd47c9d85ae92cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
