@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "005e9bbf_4beece8a",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-26T21:43:03Z",
+      "side": 1,
+      "message": "this is pretty much the only change in this file. parse_steps used to be a global func that accepts BuildAnnotations class.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "982bd4a32075ba83188992b38fdf647cd8906ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
