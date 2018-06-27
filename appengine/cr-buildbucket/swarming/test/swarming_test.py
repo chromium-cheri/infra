@@ -769,6 +769,43 @@ class SwarmingTest(BaseTest):
         'value': 'TRUE',
     }, actual_task_def['properties']['env'])
 
+  def test_create_task_async_no_resource(self):
+    build = mkBuild(
+        parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
+    )
+
+    self.json_response = {
+        'task_id': 'deadbeef',
+        'request': {
+            'expiration_secs':
+                3600,
+            'properties': {'execution_timeout_secs': 1800},
+            'tags': [
+                'build_address:luci.chromium.try/linux_chromium_rel_ng/1',
+                'builder:linux_chromium_rel_ng',
+                'buildertag:yes',
+                'priority:108',
+                'recipe_name:recipe',
+                'recipe_repository:https://example.com/repo',
+            ],
+            'service_account':
+                'robot@example.com',
+        },
+        'task_result': {'state': 'NO_RESOURCE'},
+    }
+
+    swarming.create_task_async(build, 1).get_result()
+
+    actual_task_def = net.json_request_async.call_args[1]['payload']
+    self.assertEqual(
+        'buildbucket:luci.chromium.try:linux_chromium_rel_ng',
+        actual_task_def['name'],
+    )
+    build_res = swarming._load_build_run_result_async(
+        {}, 'luci.chromium.try', 'linux_chromium_rel_ng'
+    ).get_result()
+    self.assertEqual((None, None), build_res)
+
   def test_create_task_async_for_non_swarming_bucket(self):
     self.bucket_cfg.ClearField('swarming')
     build = mkBuild(
@@ -839,6 +876,7 @@ class SwarmingTest(BaseTest):
                 'recipe_repository:https://example.com/repo',
             ],
         },
+        'task_result': {'state': 'PENDING'},
     }
 
     swarming.create_task_async(build).get_result()
@@ -1030,6 +1068,7 @@ class SwarmingTest(BaseTest):
                 'recipe_repository:https://example.com/repo',
             ],
         },
+        'task_result': {'state': 'PENDING'},
     }
 
     build = mkBuild(
@@ -1080,6 +1119,7 @@ class SwarmingTest(BaseTest):
                 'recipe_repository:https://example.com/repo',
             ],
         },
+        'task_result': {'state': 'PENDING'},
     }
 
     swarming.create_task_async(build).get_result()
@@ -1197,6 +1237,7 @@ class SwarmingTest(BaseTest):
                 'recipe_repository:https://example.com/repo',
             ],
         },
+        'task_result': {'state': 'PENDING'},
     }
 
     swarming.create_task_async(build).get_result()
