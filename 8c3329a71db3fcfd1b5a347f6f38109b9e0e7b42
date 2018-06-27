@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc7ae2c_6b2ac6f3",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "So you shouldn\u0027t actually need to import issue_svc because GatherUpdatesData has a reference to a services object which contains an instance of the issue service.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f1c4ad_d06cc936",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "(Related to the above comment) Instead of using issue_svc here, you can use services.issue, which gets an instance of the issue object.",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6aaff48_dc625ce5",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "For now, you can remove this. This was was useful to create a test page but doesn\u0027t need to be committed.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897ad3f2_81d29beb",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "Remove the changes in this file as well.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4080cae_744a72e1",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "This import looks unused. Please remove it. (Also, issue_svc, in general, should avoid importing view/template related files).",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d7e267_991f3de9",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "This import seems unused as well and should be removed.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252dafa5_f8db7a42",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "So this function should be defined as a method within a class here rather than as a free floating function.\n\nPay close attention to the indentation in the file and note that right now this method isn\u0027t actually defined as part of the IssueService object. You\u0027ll probably want to move this function closer to where GetComments and other similar mehtods are defined. \n\nNote: IssueService also already has a method called GetCommentsByID, so you\u0027ll need to name this method something else. Consider calling it GetIssueActivity or something of the like.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7268cc70_2176b2a5",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "You probably don\u0027t want to pass in the whole mr object if you can. mr.cnxn is the most important argument here, so you can make a parameter that just takes in that. \n\nThe mr.after and mr.before variables should probably also be turned into their own arguments as well. Note that after and before here are used to get comments created within a certain date range, so this will be useful for our project goals. \n\nSee https://en.wikipedia.org/wiki/Law_of_Demeter for more info on this general design principle.",
+      "range": {
+        "startLine": 2854,
+        "startChar": 30,
+        "endLine": 2854,
+        "endChar": 32
+      },
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7578fb5f_748b29ff",
+        "filename": "appengine/monorail/sitewide/usercomments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "Delete this file for now. Creating this was useful to test how handlers in Monorail work, but we won\u0027t actually need to make this page.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4c9f16_bf64e4df",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-27T22:13:22Z",
+      "side": 1,
+      "message": "This looks like a change from an old commit that wasn\u0027t meant to be part of this CL. Run gclient sync to make sure you have the latest version of the code.",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
