@@ -304,3 +304,6 @@ func insertWhitespace(line string, n int, tabs bool) string {
 	}
 	return strings.Repeat(s, n) + line
 }
+asdf
+this change was made locally
+this change was made in Gerrit edit mode
