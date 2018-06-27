@@ -5,6 +5,7 @@
     const actionType = {
       UPDATE_ISSUE_REF: 'UPDATE_ISSUE_REF',
       UPDATE_TOKEN: 'UPDATE_TOKEN',
+      UPDATE_USER: 'UPDATE_USER',
       FETCH_ISSUE_START: 'FETCH_ISSUE_START',
       FETCH_ISSUE_SUCCESS: 'FETCH_ISSUE_SUCCESS',
       FETCH_ISSUE_FAILURE: 'FETCH_ISSUE_FAILURE',
@@ -30,6 +31,10 @@
         case actionType.UPDATE_TOKEN:
           return Object.assign({}, state, {
             token: action.token,
+          });
+        case actionType.UPDATE_USER:
+          return Object.assign({}, state, {
+            user: action.user,
           });
         case actionType.FETCH_ISSUE_START:
           return Object.assign({}, state, {

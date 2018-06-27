@@ -33,7 +33,6 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: String,
         statePath: 'fetchIssueError',
       },
-      phases: Array,
       loginUrl: String,
       logoutUrl: String,
       queryParams: Object,
@@ -43,10 +42,17 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: String,
         observer: '_tokenChanged',
       },
-      user: String,
+      user: {
+        type: String,
+        observer: '_userChanged',
+      },
       _token: {
         type: String,
         statePath: 'token',
+      },
+      _user: {
+        type: String,
+        statePath: 'user',
       },
       _userMenuItems: {
         type: Array,
@@ -101,6 +107,13 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
     this.dispatch({
       type: actionType.UPDATE_TOKEN,
       token,
+    });
+  }
+
+  _userChanged(user) {
+    this.dispatch({
+      type: actionType.UPDATE_USER,
+      user,
     });
   }
 

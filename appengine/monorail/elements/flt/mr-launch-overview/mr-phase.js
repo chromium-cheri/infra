@@ -25,11 +25,11 @@ class MrPhase extends Polymer.Element {
 
   static get properties() {
     return {
-      user: String,
       phase: Object,
+      approvals: Array,
       _nextDate: {
         type: Date,
-        computed: `_computeNextDate(phase.phaseName, phase.status,
+        computed: `_computeNextDate(phase.phaseRef.phaseName, phase.status,
           _milestoneData.mstones)`,
       },
       _dateDescriptor: {

@@ -29,8 +29,8 @@
         last-response="{{_milestoneData}}">
     </iron-ajax>
     <h2>
-      Approvals<span hidden$="[[!phase.phaseName]]">:
-        [[phase.phaseName]]
+      Approvals<span hidden$="[[!phase.phaseRef.phaseName]]">:
+        [[phase.phaseRef.phaseName]]
       </span>
       <span hidden$="[[!phase.status]]">
          - [[phase.status]] [[phase.target]]
@@ -40,11 +40,11 @@
         <chops-timestamp date="[[_nextDate]]"></chops-timestamp>
       </em>
     </h2>
-    <template is="dom-repeat" items="[[phase.approvals]]">
+    <template is="dom-repeat" items="[[approvals]]">
       <mr-approval-card
-          title="[[item.title]]"
-          phase-name="[[phase.phaseName]]"
-          user="[[user]]"
+          title="[[item.fieldRef.fieldName]]"
+          phase-name="[[phase.phaseRef.phaseName]]"
+          status-enum="[[item.status]]"
           approval-comments="[[item.comments]]"
           survey="[[item.survey]]"
           survey-template="[[item.surveyTemplate]]"
@@ -53,7 +53,7 @@
           users="[[item.users]]"
       ></mr-approval-card>
     </template>
-    <template is="dom-if" if="[[!phase.approvals.length]]">
+    <template is="dom-if" if="[[!approvals.length]]">
       No tasks for this phase.
     </template>
   </template>
