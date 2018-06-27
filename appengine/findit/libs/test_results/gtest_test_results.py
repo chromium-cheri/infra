@@ -32,29 +32,17 @@ _NON_FAILURE_STATUSES = [SUCCESS, SKIPPED, UNKNOWN]
 
 class GtestTestResults(BaseTestResults):
 
-  # TODO(crbug/805732): Get rid of repeated decode/encode operations.
-  def ConcatenateTestLog(self, string1, string2):
-    """Concatenates the base64 encoded log.
+  def GetFailureLogForATest(self, test_runs):
+    """Gets Failure logs of a test.
 
-    Tests if one string is a substring of another,
-        if yes, returns the longer string,
-        otherwise, returns the concatenation.
-
-    Args:
-      string1: base64-encoded string.
-      string2: base64-encoded string.
-
-    Returns:
-      base64-encoded string.
+    For runs with the same status, only save one failure log.
     """
-    str1 = base64.b64decode(string1)
-    str2 = base64.b64decode(string2)
-    if str2 in str1:
-      return string1
-    elif str1 in str2:
-      return string2
-    else:
-      return base64.b64encode(str1 + str2)
+    logs_by_status = {}
+    for test in test_runs:
+      logs_by_status[test['status']] = test.get('output_snippet')
+
+    test_log = '\n'.join(logs_by_status.itervalues())
+    return base64.b64encode(test_log)
 
   def GetConsistentTestFailureLog(self):
     """Analyzes the archived gtest json results and extract reliable failures.
@@ -117,22 +105,23 @@ class GtestTestResults(BaseTestResults):
     """Parses the json data to get all the reliable failures' information."""
     failed_test_log = {}
     reliable_failed_tests = {}
+    tests_has_non_failed_runs = {}
 
     for iteration in (self.test_results_json.get('per_iteration_data') or []):
-      for test_name in iteration.keys():
-
-        if (any(test['status'] in _NON_FAILURE_STATUSES
-                for test in iteration[test_name])):
+      for test_name, test_results in iteration.iteritems():
+        # Assumes the same test could not show up in different iterations.
+        if (tests_has_non_failed_runs.get(test_name) or any(
+            test['status'] in _NON_FAILURE_STATUSES for test in test_results)):
           # Ignore the test if any of the attempts didn't fail.
           # If a test is skipped, that means it was not run at all.
           # Treats it as success since the status cannot be determined.
+          tests_has_non_failed_runs[test_name] = True
+          failed_test_log.pop(test_name, None)
+          reliable_failed_tests.pop(test_name, None)
           continue
 
         # Stores the output to the step's log_data later.
-        failed_test_log[test_name] = ''
-        for test in iteration[test_name]:
-          failed_test_log[test_name] = self.ConcatenateTestLog(
-              failed_test_log[test_name], test.get('output_snippet_base64', ''))
+        failed_test_log[test_name] = self.GetFailureLogForATest(test_results)
         reliable_failed_tests[test_name] = RemoveAllPrefixesFromTestName(
             test_name)
 
