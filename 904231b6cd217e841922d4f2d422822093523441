@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0da62fbd_74f7f046",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-27T18:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac962c6b_a2191054",
+      "range": {
+        "startLine": 750,
+        "startChar": 4,
+        "endLine": 760,
+        "endChar": 5
+      },
+      "revId": "904231b6cd217e841922d4f2d422822093523441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2865dfc_f17ac4bc",
         "filename": "appengine/cr-buildbucket/bulkproc.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "904231b6cd217e841922d4f2d422822093523441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f905e8f7_8ef437e6",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-27T18:43:42Z",
+      "side": 1,
+      "message": "done. took quite a bit of time. Now there is much more to review.",
+      "parentUuid": "c2865dfc_f17ac4bc",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "904231b6cd217e841922d4f2d422822093523441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
