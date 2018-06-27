@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb6700c_73ba62e4",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "add \"_\" prefix to mark it as internal. Same for below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab21203_b9e16ab7",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "I think we should start to use the label Test-Flaky instead.\nComponent is more for who or which team should fix the bug.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42775c4_adbe7c94",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "Add a line break above this.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 78
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229e9242_4ad30389",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "Removed this? Let\u0027s minimize the number of needed actions for end users.\n\nOur team could subscribe to the label Test-Findit-Wrong for bug notification.",
+      "range": {
+        "startLine": 79,
+        "startChar": 62,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1f300b_b8fcdae5",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "add to the containing message template instead. Same for others.",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe21ff8_7e6503a5",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "replace with \"bug 1234\" Monorail will automatically turn it into a link.",
+      "range": {
+        "startLine": 83,
+        "startChar": 51,
+        "endLine": 83,
+        "endChar": 61
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e72408a_d12d2797",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "This is for multiple lines. For single line, use\nlong_var \u003d (\n    \u0027str\u0027)",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 83,
+        "endChar": 7
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c1de3c5_0c3af8a7",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 87,
+        "startChar": 69,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a49c646_6b6cd07c",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "issues",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d539347_67c44b9b",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "We should stop using label to query flake bugs, because we should have stopped assigning test name as a label. If that still happens, we should fix that as well in both Findit and CTF.\n\nInstead, we should use the customized field Flaky-Test.",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 40
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c5a760_ad7025cc",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "Curious about what\u0027s this field for?",
+      "range": {
+        "startLine": 549,
+        "startChar": 6,
+        "endLine": 550,
+        "endChar": 17
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32a9b38_aeca71d2",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "use label Test-Flaky instead?",
+      "range": {
+        "startLine": 551,
+        "startChar": 6,
+        "endLine": 551,
+        "endChar": 44
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f05a66_43d66e57",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "Note: if we search only by the test name, there could be conflict for the same test names but in different test steps.",
+      "range": {
+        "startLine": 553,
+        "startChar": 55,
+        "endLine": 553,
+        "endChar": 75
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31e3245_a6a058a5",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:26:22Z",
+      "side": 1,
+      "message": "bug_id",
+      "range": {
+        "startLine": 568,
+        "startChar": 4,
+        "endLine": 568,
+        "endChar": 12
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
