@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfcf4aa7_c824214d",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-27T19:44:43Z",
+      "side": 1,
+      "message": "Nit: this can fit on one line.",
+      "revId": "e1f46c9bd2ee5fedbffddeeb5f2c22f1bbfcaafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf3175b_125694d2",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-27T19:44:43Z",
+      "side": 1,
+      "message": "This might fit on one line too.",
+      "revId": "e1f46c9bd2ee5fedbffddeeb5f2c22f1bbfcaafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
