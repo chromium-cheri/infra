@@ -49,6 +49,8 @@ const (
 	DutStateDimensionKey = "dut_state"
 	// PoolDimensionKey identifies the swarming pool dimension.
 	PoolDimensionKey = "pool"
+	// SwarmingTimeLayout is the layout used by swarming RPCs to specify timestamps.
+	SwarmingTimeLayout = "2006-01-02T15:04:05.999999999"
 )
 
 // SwarmingClient exposes Swarming client API used by this package.
@@ -58,6 +60,7 @@ const (
 type SwarmingClient interface {
 	ListAliveBotsInPool(context.Context, string, strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error)
 	ListPendingTasks(c context.Context, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error)
+	ListRecentTasksForBot(c context.Context, dutID string, duration time.Duration, limit int) ([]*swarming.SwarmingRpcsTaskResult, error)
 	CreateTask(c context.Context, args *SwarmingCreateTaskArgs) (string, error)
 }
 
@@ -202,7 +205,31 @@ func (sc *swarmingClientImpl) ListPendingTasks(c context.Context, tags []string)
 			break
 		}
 		call = call.Cursor(resp.Cursor)
+	}
+	return trs, nil
+}
 
+// ListRcentTasksForBot lists the most recent tasks for the bot with given dutID.
+//
+// duration specifies how far in the back are the tasks allowed to have started. limit limits the number of tasks returned.
+func (sc *swarmingClientImpl) ListRecentTasksForBot(c context.Context, dutID string, duration time.Duration, limit int) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	trs := []*swarming.SwarmingRpcsTaskResult{}
+	now := time.Now()
+	end := float64(now.Unix())
+	start := float64(now.Add(-duration).Unix())
+	// TODO(pprabhu) These should really be sorted by STARTED_TS. Sorting by COMPLETED_TS will likely miss out on abandoned / in-flight tasks.
+	call := sc.Bot.Tasks(dutID).Start(start).End(end).Sort("COMPLETED_TS").Limit(int64(limit))
+	for {
+		ic, _ := context.WithTimeout(c, 60*time.Second)
+		resp, err := call.Context(ic).Do()
+		if err != nil {
+			return nil, errors.Reason("failed to list tasks for dut %s", dutID).InternalReason(err.Error()).Err()
+		}
+		trs = append(trs, resp.Items...)
+		if resp.Cursor == "" {
+			break
+		}
+		call = call.Cursor(resp.Cursor)
 	}
 	return trs, nil
 }

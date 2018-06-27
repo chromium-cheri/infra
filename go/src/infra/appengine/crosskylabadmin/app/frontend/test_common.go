@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"sort"
 	"sync"
+	"time"
 
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
@@ -88,6 +89,10 @@ func (fsc *fakeSwarmingClient) setAvailableDutIDs(duts []string) {
 					Key:   "dut_id",
 					Value: []string{d},
 				},
+				{
+					Key:   "dut_name",
+					Value: []string{fmt.Sprintf("name_%s", d)},
+				},
 			},
 		}
 	}
@@ -120,6 +125,10 @@ func (fsc *fakeSwarmingClient) ListPendingTasks(c context.Context, tags []string
 		}
 	}
 	return trs, nil
+}
+
+func (fsc *fakeSwarmingClient) ListRecentTasksForBot(c context.Context, dutID string, duration time.Duration, limit int) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	return nil, fmt.Errorf("Not Implemented")
 }
 
 // makeBotSelector returns a fleet.BotSelector selecting each of the duts

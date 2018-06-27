@@ -18,6 +18,7 @@ package frontend
 
 import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/appengine/gaeauth/server"
@@ -54,6 +55,8 @@ const (
 	swarmingBotPool = "ChromeOSSkylab"
 	// swarmingInstance is the swarming instance hosting skylab bots.
 	swarmingInstance = "chrome-swarming.appspot.com"
+	// tasksLookbackDuration is how far in the back we track tasks for each bot.
+	tasksLookbackDuration = 7 * 24 * time.Hour
 )
 
 // InstallHandlers installs the handlers implemented by the frontend package.
