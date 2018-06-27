@@ -357,3 +357,6 @@ import:
 - package: github.com/google/skylark
   repo: https://chromium.googlesource.com/external/github.com/google/skylark.git
   version: master
+- package: github.com/waigani/diffparser
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/waigani/diffparser.git
