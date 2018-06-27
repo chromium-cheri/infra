@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "85788622_53a209f7",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-27T20:39:50Z",
+      "side": 1,
+      "message": "I checked errors from last 30 days, BadRequestError: entity is too big happens at _ObscureMasterFlakeAnalysis, not related to WfStep.\n\nRequestTooLargeError is indeed related, I\u0027ll handle that as well.\n\nAs I mentioned it\u0027s most likely related to log_data, so I\u0027ll save TOO_LARGE_LOG for either exception, but log the exception message as well.",
+      "parentUuid": "b9986992_a0506563",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "cf4ec63c0ef4291a7c52a167496c5f4c33d88dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20100ffe_bf3348ca",
         "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
         "patchSetId": 9
