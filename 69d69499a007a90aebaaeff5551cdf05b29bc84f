@@ -22,6 +22,30 @@
       "revId": "69d69499a007a90aebaaeff5551cdf05b29bc84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f97efd_a8b670ac",
+        "filename": "recipes/recipe_modules/windows_sdk/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-06-27T18:49:07Z",
+      "side": 1,
+      "message": "Done in https://chromium-review.googlesource.com/c/infra/luci/recipes-py/+/1117211",
+      "parentUuid": "6db6a7bc_7786c291",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "69d69499a007a90aebaaeff5551cdf05b29bc84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
