@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29ef60ac_36ef4d73",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-27T18:52:47Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "ba2a6181_27d367f2",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 43
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9340b185_7d76082d",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29d9a27_8f9c11b4",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-27T18:52:47Z",
+      "side": 1,
+      "message": "oops, moved out of the txn\n\nbuild_run_result has a proto, but we parse it as json.\nthis code is temporary too. Later I will add UpdateBuild RPC where it would be build executor\u0027s (kitchen\u0027s, DM\u0027s) job to produce steps.",
+      "parentUuid": "9340b185_7d76082d",
+      "range": {
+        "startLine": 1173,
+        "startChar": 14,
+        "endLine": 1175,
+        "endChar": 36
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
