@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac962c6b_a2191054",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-27T00:23:20Z",
+      "side": 1,
+      "message": "nit: make it \n\n  bulkproc.launch(\n      job\u003d\u0027backfill_tag_index\u0027,\n      payload\u003d{\u0027tag\u0027: request.tag},\n      shards\u003drequest.shards)\n\nSeems like an incapsulation failure otherwise...",
+      "range": {
+        "startLine": 750,
+        "startChar": 4,
+        "endLine": 760,
+        "endChar": 5
+      },
+      "revId": "904231b6cd217e841922d4f2d422822093523441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2865dfc_f17ac4bc",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-27T00:23:20Z",
+      "side": 1,
+      "message": "it would have been nice if this moved elsewhere, e.g. bulkproc can expose bulkproc.register_job(\u003cname\u003e, \u003ccallback\u003e), and procs/backfill_tag_index.py actually implemented the logic and registered itself...",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "904231b6cd217e841922d4f2d422822093523441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
