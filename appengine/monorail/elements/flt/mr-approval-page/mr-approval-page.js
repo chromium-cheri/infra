@@ -81,6 +81,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: actionType.FETCH_ISSUE_SUCCESS,
         issue: resp.issue,
       });
+      console.log(resp);
     }, (error) => {
       this.dispatch({
         type: actionType.FETCH_ISSUE_FAILURE,

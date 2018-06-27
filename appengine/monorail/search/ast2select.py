@@ -478,6 +478,8 @@ def _ProcessApprovalFieldCond(cond, alias, user_alias, snapshot_mode):
     op = cond.op
     if op == ast_pb2.QueryOp.NE:
       op = ast_pb2.QueryOp.EQ  # Negation is done in WHERE clause.
+    elif op == ast_pb2.QueryOp.NOT_TEXT_HAS:
+      op = ast_pb2.QueryOp.TEXT_HAS
 
     if (not cond.key_suffix) or cond.key_suffix == query2ast.STATUS_SUFFIX:
       tbl_str = 'Issue2ApprovalValue'
