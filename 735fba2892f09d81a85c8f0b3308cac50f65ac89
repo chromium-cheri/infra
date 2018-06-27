@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a2f32a3b_d94054d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T01:08:04Z",
+      "side": 1,
+      "message": "Convinced.",
+      "parentUuid": "7de4198c_731b140c",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "735fba2892f09d81a85c8f0b3308cac50f65ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "442ed756_675637f3",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/internal/cron/cron.go",
         "patchSetId": 7
