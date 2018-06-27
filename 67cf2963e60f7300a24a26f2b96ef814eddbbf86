@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd5a2d72_3e9b33cd",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-27T01:26:36Z",
+      "side": 1,
+      "message": "No change for clients. Clients always call /_ah/api. Endpoints v1 translates this to /_ah/spi, whereas the Endpoints webapp2 adapter just serves at /_ah/api directly.",
+      "revId": "67cf2963e60f7300a24a26f2b96ef814eddbbf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
