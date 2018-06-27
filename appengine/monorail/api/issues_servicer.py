@@ -191,3 +191,9 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           av, users_by_id, config))
 
     return response
+
+  @monorail_servicer.PRPCMethod
+  def IssueSnapshot(self, mc, request):
+    """TODO(CL)"""
+    response = issues_pb2.IssueSnapshotResponse()
+    return response
