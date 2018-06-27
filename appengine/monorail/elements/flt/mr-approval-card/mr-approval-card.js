@@ -24,7 +24,7 @@ const CLASS_ICON_MAP = {
  * This element shows a card for a single approval.
  *
  */
-class MrApprovalCard extends Polymer.Element {
+class MrApprovalCard extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-approval-card';
   }
@@ -39,7 +39,10 @@ class MrApprovalCard extends Polymer.Element {
       urls: Array,
       labels: Array,
       users: Array,
-      user: String,
+      user: {
+        type: String,
+        statePath: 'user',
+      },
       class: {
         type: String,
         reflectToAttribute: true,
