@@ -356,7 +356,10 @@ import:
   - bmp
   - tiff
 - package: github.com/google/skylark
+  version: master
   repo: https://chromium.googlesource.com/external/github.com/google/skylark.git
+- package: github.com/waigani/diffparser
+  repo: https://chromium.googlesource.com/external/github.com/waigani/diffparser.git
   version: master
 - package: github.com/xeipuuv/gojsonpointer
   repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonpointer.git
