@@ -15,10 +15,12 @@
 package app
 
 import (
+	"infra/appengine/crosskylabadmin/app/cron"
 	"infra/appengine/crosskylabadmin/app/frontend"
 	"net/http"
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/server/router"
 )
@@ -30,10 +32,14 @@ func init() {
 	mathrand.SeedRandomly()
 
 	r := router.New()
+	dispatcher := &tq.Dispatcher{}
+	mwBase := standard.Base()
 
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, standard.Base())
+	cron.InstallHandlers(r, mwBase, dispatcher)
 
+	dispatcher.InstallRoutes(r, mwBase)
 	http.DefaultServeMux.Handle("/", r)
 }
