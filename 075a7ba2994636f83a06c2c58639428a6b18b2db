@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2539984c_801dcd8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T16:53:47Z",
+      "side": 1,
+      "message": "this should go into clients package godoc...",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "075a7ba2994636f83a06c2c58639428a6b18b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fe40db_03366b37",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T16:53:47Z",
+      "side": 1,
+      "message": "... here\n\n// package clients ...",
+      "revId": "075a7ba2994636f83a06c2c58639428a6b18b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
