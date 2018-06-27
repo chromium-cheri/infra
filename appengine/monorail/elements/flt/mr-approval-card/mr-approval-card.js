@@ -1,5 +1,16 @@
 'use strict';
 
+const STATUS_ENUM_TO_TEXT = {
+  'NOT_SET': 'NotSet',
+  'NEEDS_REVIEW': 'NeedsReview',
+  'NA': 'NA',
+  'REVIEW_REQUESTED': 'ReviewRequested',
+  'REVIEW_STARTED': 'ReviewStarted',
+  'NEED_INFO': 'NeedInfo',
+  'APPROVED': 'Approved',
+  'NOT_APPROVED': 'NotApproved',
+};
+
 const STATUS_CLASS_MAP = {
   'NotSet': 'status-notset',
   'NeedsReview': 'status-pending',
@@ -24,7 +35,7 @@ const CLASS_ICON_MAP = {
  * This element shows a card for a single approval.
  *
  */
-class MrApprovalCard extends Polymer.Element {
+class MrApprovalCard extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-approval-card';
   }
@@ -32,14 +43,20 @@ class MrApprovalCard extends Polymer.Element {
   static get properties() {
     return {
       title: String,
+      approvers: Array,
       approvalComments: Array,
       phaseName: String,
+      setter: Object,
       survey: String,
       surveyTemplate: String,
-      urls: Array,
-      labels: Array,
-      users: Array,
-      user: String,
+      fields: {
+        type: Array,
+        statePath: 'issue.fieldValues',
+      },
+      user: {
+        type: String,
+        statePath: 'user',
+      },
       class: {
         type: String,
         reflectToAttribute: true,
@@ -50,6 +67,7 @@ class MrApprovalCard extends Polymer.Element {
         reflectToAttribute: true,
         value: false,
       },
+      statusEnum: String,
       statuses: {
         type: Array,
         value: () => {
@@ -62,8 +80,12 @@ class MrApprovalCard extends Polymer.Element {
       },
       _isApprovalOwner: {
         type: Boolean,
-        computed: '_computeIsApprovalOwner(users, user)',
+        computed: '_computeIsApprovalOwner(approvers, user)',
         observer: '_openUserCards',
+      },
+      _fields: {
+        type: Array,
+        computed: '_filterFields(fields, title)',
       },
       _expandIcon: {
         type: String,
@@ -71,7 +93,7 @@ class MrApprovalCard extends Polymer.Element {
       },
       _status: {
         type: String,
-        computed: '_computeStatus(labels)',
+        computed: '_computeStatus(statusEnum)',
       },
       _statusIcon: {
         type: String,
@@ -118,9 +140,8 @@ class MrApprovalCard extends Polymer.Element {
     return 'expand-more';
   }
 
-  _computeStatus(labels) {
-    let status = labels.find((l) => (l.name === 'Status'));
-    return status.values[0];
+  _computeStatus(statusEnum) {
+    return STATUS_ENUM_TO_TEXT[statusEnum];
   }
 
   _computeStatusIcon(cl) {
@@ -128,10 +149,17 @@ class MrApprovalCard extends Polymer.Element {
   }
 
   _computeIsApprovalOwner(users, user) {
-    const approvers = users.find((u) => {
-      return u.name == 'Approvers';
+    if (!user || !users) return;
+    return users.find((u) => {
+      return u.displayName === user;
     });
-    return approvers.values.includes(user);
+  }
+
+  _filterFields(fields, title) {
+    if (!fields) return;
+    return fields.filter((f) => {
+      return f.fieldRef.approvalName === title;
+    });
   }
 
   _filterStatuses(status, statuses, isApprover) {
