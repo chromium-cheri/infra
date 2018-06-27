@@ -420,6 +420,24 @@
     },
     {
       "key": {
+        "uuid": "ddd35992_5ee1baec",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-27T18:03:46Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "f9a6108a_0c2b4436",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0e53463_79c3f418",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
         "patchSetId": 4
@@ -611,6 +629,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7a9677_3b54096e",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/test/tricium-app-test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-27T18:03:46Z",
+      "side": 1,
+      "message": "I see it\u0027s been removed in patchset #5, resolving this comment",
+      "parentUuid": "ef8e0096_2094ab93",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
