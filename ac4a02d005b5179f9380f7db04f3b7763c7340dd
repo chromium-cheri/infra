@@ -93,6 +93,30 @@
       "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad275d0_18af26d1",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-27T19:15:02Z",
+      "side": 1,
+      "message": "I mean instead of deserializing \u0027build_run_result\u0027 into python dict (and then doing json_format.Parse(json.dumps(...)) dance), we can deserialize it (using json_format.Parse) directly into some proto message, and then just grab subfield of this message and serialize it using SerializeToString.\n\nSo it will be 1 json_format.Parse and 1 SerializeToString, instead of 1 json.loads, 1 json.dumps, 1 json_format.Parse and 1 SerializeToString. (So probably ~ twice as fast).\n\nHow soon UpdateBuild RPC will be used?\n\nI don\u0027t think it is extremely hard to get rid of this useless JSON reserialization.",
+      "parentUuid": "c29d9a27_8f9c11b4",
+      "range": {
+        "startLine": 1173,
+        "startChar": 14,
+        "endLine": 1175,
+        "endChar": 36
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
