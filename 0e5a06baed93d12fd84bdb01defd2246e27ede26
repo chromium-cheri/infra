@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "33d45fdf_23f6254c",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/.eslintrc.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "I\u0027ll go ahead with this one for now, but would be happy to change when we decide on a Chops ESLint ruleset.",
+      "parentUuid": "17aa421e_be903130",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00a48cce_23742536",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
         "patchSetId": 4
@@ -87,6 +105,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ae4e15_e01d51f0",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Added a TODO in this file.",
+      "parentUuid": "67bf5f41_63bb8c25",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "9424a538_346b5625",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ee1228_3d6bc13f",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb311e77_b8d898a1",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
         "patchSetId": 4
@@ -156,6 +210,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51057792_bc5f1e6a",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb311e77_b8d898a1",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +251,30 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebc0895_42f52123",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "That does make sense. In this particular case though, \"#ccc\" is pretty easy to understand as \"light gray\", so I\u0027ll keep it like this for here for now.",
+      "parentUuid": "b0496035_d6cf84d5",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +322,30 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a4e8ee_69e3e554",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/polymer.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "After testing this, I\u0027ve determined that none of the presets work, but I haven\u0027t fully figured out why. So I\u0027ve kept this as-is here; also, since I think I don\u0027t care about the values of addServiceWorker and addPushManifest, I\u0027ve removed them here.",
+      "parentUuid": "f600685b_c768a7f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -282,6 +402,24 @@
     },
     {
       "key": {
+        "uuid": "f9a6108a_0c2b4436",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "I don\u0027t think this necessarily blocks me, I could land this for now with prpc.js and a TODO saying to switch over to chopsui prpc-client when ready. TODO now added.",
+      "parentUuid": "83a62b36_8fab012e",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0e53463_79c3f418",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
         "patchSetId": 4
@@ -314,6 +452,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b37a16_5546ae06",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Since it appears to work as is right now, I\u0027ll leave it for now.",
+      "parentUuid": "923beb7f_6c753a60",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "f03e8704_2d60b654",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Yes! connectedCallback seems to be a good place to put this.",
+      "parentUuid": "030a49e3_c2d16a17",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b398aa8_e2336475",
         "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
         "patchSetId": 4
@@ -384,6 +558,24 @@
       "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b067071b_665734db",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-run.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-27T00:18:28Z",
+      "side": 1,
+      "message": "Another good idea. The latest patchset makes it so refresh is triggered by connectedCallback, which seems like it might be simpler in this case.",
+      "parentUuid": "8b398aa8_e2336475",
+      "revId": "0e5a06baed93d12fd84bdb01defd2246e27ede26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
