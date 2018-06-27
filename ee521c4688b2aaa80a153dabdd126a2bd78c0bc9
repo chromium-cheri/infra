@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8829fbc1_9178105c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron.yaml",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "do you really need a new GAE service which will need separate deployment alongside existing \"default\" service?\nAs I see so far, you don\u0027t.\nTypical use-case for new service is if you need to give different resources to different services, say granting 2x RAM to cron than to default service.",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204f23af_92838ae5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "nit: add godoc.",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb31516_d9d6d159",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "I think I misunderstood what you really want. Generally, task queue use case is when are doing some processing and realize that some kind of async follow up task must be done. Cron is good if you intend to do maintenance tasks purely on time-based. As I read your code now, you only need cron (since TQ will execute exactly as many tasks as cron, you only get more latency)\n\nI thought TQ could be a good fit for you if you algo was bit like this:\n\ndef cron():\n  for dut_id, tasks in collections.Counter(swarming.get_pendingng_tasks()):\n    if len(tasks) \u003c\u003d MIN_REQUIRED:\n      tq.AddTask( refresh_bot_task )\n\ndef refresh_bot_task(dut_id):\n  if len(swarming.get_pending_task(dut_id)) \u003c MIN_REQUIRED:\n    swarming.triggerTasks(...)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa13441_90766588",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "gen.go suggests there would be \"go generate \u003csmth\u003e\". Currently, it\u0027s best named \"doc.go\".",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3499951a_14f72745",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "remove empty line, otherwise this godoc doesn\u0027t apply (I think)",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcec3c0_ab20c7bf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/tq.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "remove, you already have it in gen.go file.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7b7af2_af285677",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-27T17:33:07Z",
+      "side": 1,
+      "message": "bad rebase.",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
