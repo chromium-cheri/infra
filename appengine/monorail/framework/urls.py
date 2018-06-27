@@ -15,6 +15,7 @@ GROUP_LIST = '/g/'
 GROUP_CREATE = '/hosting/createGroup'
 GROUP_DELETE = '/hosting/deleteGroup'
 UPDATE_ISSUES_IN_HOTLISTS = '/hosting/updateHotlists'
+USER_COMMENTS = '/hosting/userComments'
 
 # URLs of project pages
 SUMMARY = '/'  # Now just a redirect to /issues/list

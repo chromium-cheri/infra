@@ -29,9 +29,11 @@ from framework import exceptions
 from framework import framework_bizobj
 from framework import framework_constants
 from framework import framework_helpers
+from framework import framework_views
 from framework import gcs_helpers
 from framework import permissions
 from framework import sql
+from framework import template_helpers
 from infra_libs import ts_mon
 from proto import project_pb2
 from proto import tracker_pb2
@@ -116,7 +118,6 @@ ISSUEAPPROVAL2APPROVER_COLS = ['approval_id', 'approver_id', 'issue_id']
 ISSUEAPPROVAL2COMMENT_COLS = ['approval_id', 'comment_id']
 
 CHUNK_SIZE = 1000
-
 
 class IssueIDTwoLevelCache(caches.AbstractTwoLevelCache):
   """Class to manage RAM and memcache for Issue IDs."""
@@ -2850,3 +2851,64 @@ def _UpdateClosedTimestamp(config, issue, old_effective_status):
 
     issue.reset('closed_timestamp')
     return
+def GetCommentsByID(services, mr, num, project_ids=None, user_ids=None):
+     ascending = bool(mr.after)
+
+     with mr.profiler.Phase('get activities'):
+       # TODO(jrobbins): make this into a persist method.
+       # TODO(jrobbins): this really needs permission checking in SQL, which
+       # will be slow.
+       where_conds = [('Issue.id = Comment.issue_id', [])]
+       if project_ids is not None:
+         cond_str = 'Comment.project_id IN (%s)' % sql.PlaceHolders(project_ids)
+         where_conds.append((cond_str, project_ids))
+       if user_ids is not None:
+         cond_str = 'Comment.commenter_id IN (%s)' % sql.PlaceHolders(user_ids)
+         where_conds.append((cond_str, user_ids))
+
+       if project_ids:
+         use_clause = """USE INDEX (project_id)
+           USE INDEX FOR ORDER BY (project_id)"""
+       elif user_ids:
+         use_clause = (
+             'USE INDEX (commenter_id) USE INDEX FOR ORDER BY (commenter_id)')
+       else:
+         use_clause = ''
+
+       if mr.before:
+         where_conds.append(('created < %s', [mr.before]))
+       if mr.after:
+         where_conds.append(('created > %s', [mr.after]))
+       if ascending:
+         order_by = [('created', [])]
+       else:
+         order_by = [('created DESC', [])]
+
+       comments = services.issue.GetComments(
+           mr.cnxn, joins=[('Issue', [])], deleted_by=None, where=where_conds,
+           use_clause=use_clause, order_by=order_by, limit=num + 1)
+
+       # TODO(jrobbins): it would be better if we could just get the
+       # dict directly.
+       prefetched_issues_list = services.issue.GetIssues(
+         mr.cnxn, {c.issue_id for c in comments})
+       needed_project_ids = {issue.project_id for issue
+         in prefetched_issues_list}
+       prefetched_projects = services.project.GetProjects(
+         mr.cnxn, needed_project_ids)
+       prefetched_configs = services.config.GetProjectConfigs(
+         mr.cnxn, needed_project_ids)
+       viewable_issues_list = tracker_helpers.FilterOutNonViewableIssues(
+         mr.auth.effective_ids, mr.auth.user_pb, prefetched_projects,
+         prefetched_configs, prefetched_issues_list)
+       viewable_iids = {issue.issue_id for issue in viewable_issues_list}
+
+       # Filter the comments based on permission to view the issue.
+       # TODO(jrobbins): push permission checking in the query so that
+       # pagination pages never become underfilled, or use backends to shard.
+       # TODO(jrobbins): come back to this when I implement private comments.
+       comments = [
+           c for c in comments if c.issue_id in viewable_iids]
+       if ascending:
+            comments.reverse()
+     return comments

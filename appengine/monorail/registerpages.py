@@ -77,6 +77,7 @@ from sitewide import userprojects
 from sitewide import usersettings
 from sitewide import userclearbouncing
 from sitewide import userupdates
+from sitewide import usercomments
 
 from tracker import componentcreate
 from tracker import componentdetail
@@ -356,6 +357,7 @@ class ServletRegistry(object):
         urls.HOTLIST_CREATE: hotlistcreate.HotlistCreate,
         urls.UPDATE_ISSUES_IN_HOTLISTS: issueupdatehotlists.UpdateHotlists,
         urls.BAN_SPAMMER_TASK: banspammer.BanSpammerTask,
+        urls.USER_COMMENTS: usercomments.userComments,
         })
 
     self._SetupUserServlets({
