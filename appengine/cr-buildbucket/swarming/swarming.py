@@ -974,9 +974,7 @@ def _sync_build_in_memory(
   build.result = None
   build.failure_reason = None
   build.cancelation_reason = None
-  build.result_details = {
-      'swarming': {'task_result': task_result},
-  }
+  build.result_details = {}
   # error message to include in result_details. Used only if build is complete.
   errmsg = ''
 
