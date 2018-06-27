@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package app
+package frontend
 
 import (
 	"fmt"
@@ -39,7 +39,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			pool:    swarmingBotPool,
 			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
 		}
-		server := trackerServerImpl{
+		server := TrackerServerImpl{
 			clients.SwarmingFactory{
 				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
 					return fsc, nil
