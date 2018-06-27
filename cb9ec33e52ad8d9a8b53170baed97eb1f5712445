@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d9906f3_72f2feae",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-27T17:38:03Z",
+      "side": 1,
+      "message": "For ApprovalStatus Enums NOT_SET is the default/zero value.\nFor proto3 a zero value enum\u0027s JSON output will be an empty string not \u0027NOT_SET\u0027.\nhttps://github.com/golang/protobuf/issues/258",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d89ebd1_c569402b",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-27T17:38:03Z",
+      "side": 1,
+      "message": "Consider TODO:\nThis looks like it could get expensive?\nIn the future, can each approval\u0027s subfields be calculated in one loop outside of mr-approval-card? And then just pass in only the approval\u0027s subfieilds to each mr-approval-card?",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89f88f90_dab1339b",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-27T17:38:03Z",
+      "side": 1,
+      "message": "Did you want to commit this?\n(IDC, we can remove before soft-launch)",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9eaa8fc2_e7b0e629",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-27T17:38:03Z",
+      "side": 1,
+      "message": "Remove this, since JSON \u0027\u0027 means \u0027not_set\u0027 and we should show that.",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0071e104_5ca3906c",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-27T17:38:03Z",
+      "side": 1,
+      "message": "FYI currently, from the backend a phase should always have at least one approval.\nBut bugs can always happen. Handle this however you see fit for now",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
