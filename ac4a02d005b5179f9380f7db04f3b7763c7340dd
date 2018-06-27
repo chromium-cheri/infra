@@ -117,6 +117,30 @@
       "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb921687_be52eb6e",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-27T20:48:08Z",
+      "side": 1,
+      "message": "the improvement you are proposing will likely to take comparable amount of effort as implementing UpdateBuild. UpdateBuild is rather high priority (crbug.com/853450), it blocks at least two p1 features. Also note that _extract_build_annotations also does thing ugly thing",
+      "parentUuid": "7ad275d0_18af26d1",
+      "range": {
+        "startLine": 1173,
+        "startChar": 14,
+        "endLine": 1175,
+        "endChar": 36
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
