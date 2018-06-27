@@ -2,9 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""Bulk processing of Build entities."""
+"""Build bulk processing of builds, a miniature map-reduce."""
 
-import collections
 import datetime
 import json
 import logging
@@ -15,51 +14,109 @@ from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 import webapp2
 
+from components import decorators
 from components import utils
 
 import webapp2
 
-from v2 import api as v2_api
-import config
 import model
-import search
+
+QUEUE_NAME = 'bulkproc'
+PATH_PREFIX = '/internal/task/bulkproc/'
+SHARD_COUNT = 64
+
+# See register().
+PROCESSOR_REGISTRY = {}
 
 
-class TaskBackfillTagIndex(webapp2.RequestHandler):
-  """Backfills tag indexes.
+def register(name, processor, keys_only=False):
+  """Registers a processor.
 
-  This task creates more tasks to process all builds. It uses backfill-tag-index
-  task queue, so we can pause/resume the processing.
-
-  Payload must be a JSON object with a property "action" that has a value of
-  "start", "segment" or "flush". Other properties of the object depend on
-  "action" value, see a method of the same name, e.g. start.
+  Args:
+    name: identifies the processor.
+    processor: funciton (builds, payload).
+      processor may use bulkproc.enqueue_tasks to schedule more tasks
+      processor is eventually executed on each build in the datastore.
+    keys_only: whether the entity passed to processor is only a key, not
+      entire entity.
   """
 
-  # Maximum number of entries to collect in a single iteration.
-  # This helps avoiding hitting the limit of task size and caps the number of
-  # transactions we need to do in a flush task.
-  ENTRY_LIMIT = 500
-  # Maximum number of builds to process in a single iteration.
-  # Value 3000 is derived from experimentation on the dev server.
-  # It prevents "Exceeded soft private memory limit" error.
-  BUILD_LIMIT = 3000
+  assert name not in PROCESSOR_REGISTRY
+  PROCESSOR_REGISTRY[name] = {
+      'func': processor,
+      'keys_only': keys_only,
+  }
 
-  def start(self, payload):
-    """Splits build space into segments and enqueues a task for each segment.
 
-    Assumes that build creation rate was about the same forever.
+def start(name, payload):  # pragma: no cover
+  """Starts a processor by name. See register docstring for params.
 
-    Payload properties:
-      tag: tag to reindex. Required.
-      shards: number of workers to create. Must be positive. Required.
-    """
-    tag = payload['tag']
+  It should be called by a module that calls register().
+  """
+  assert name in PROCESSOR_REGISTRY
+  task = (
+      None,
+      PATH_PREFIX + 'start',
+      utils.encode_to_json({
+          'shards': SHARD_COUNT,
+          'proc': {
+              'name': name,
+              'payload': payload,
+          },
+      }),
+  )
+  enqueue_tasks(QUEUE_NAME, [task])
+
+
+def _get_proc(name):  # pragma: no cover
+  return PROCESSOR_REGISTRY[name]
+
+
+class TaskBase(webapp2.RequestHandler):
+
+  def _recurse(self, jobs):
+    queue_name = self.request.headers['X-AppEngine-QueueName']
+    tasks = []
+    for name_fmt, path_suffix_fmt, payload in jobs:
+      name = name_fmt and name_fmt.format(**payload)
+      path_suffix = path_suffix_fmt.format(**payload)
+      tasks.append((
+          name,
+          posixpath.join(PATH_PREFIX, path_suffix),
+          utils.encode_to_json(payload),
+      ))
+      if len(tasks) > 90:
+        # enqueue_tasks accepts up to 100
+        enqueue_tasks(queue_name, tasks)
+        tasks = []
+    if tasks:  # pragma: no branch
+      enqueue_tasks(queue_name, tasks)
+
+  @decorators.require_taskqueue(QUEUE_NAME)
+  def post(self, **_rest):
+    if 'X-AppEngine-QueueName' not in self.request.headers:  # pragma: no cover
+      self.abort(403)
+    self.do(json.loads(self.request.body))
+
+  def do(self, payload):
+    raise NotImplementedError()
+
+
+class TaskStart(TaskBase):
+  """Splits build space into segments and enqueues TaskSegment for each.
+
+  Assumes that build creation rate was about the same forever.
+
+  Payload properties:
+    shards: number of workers to create. Must be positive. Required.
+    proc: processor to run, see TaskSegment docstring.
+  """
+
+  def do(self, payload):
     shards = payload['shards']
-    assert isinstance(tag, basestring), tag
-    assert tag
     assert isinstance(shards, int)
     assert shards > 0
+    proc = payload['proc']
 
     first, = model.Build.query().fetch(1, keys_only=True) or [None]
     if not first:  # pragma: no cover
@@ -86,97 +143,110 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
       seg_end = min(space_end, seg_start + seg_size)
       next_seg_start = seg_end
       tasks.append((
-          None, 'tag:{tag}-seg:{seg_index}-percent:0', {
-              'action': 'segment',
-              'tag': tag,
+          None,
+          'segment/seg:{seg_index}-percent:0',
+          {
+              'proc': proc,
               'job_id': self.request.headers['X-AppEngine-TaskName'],
               'iteration': 0,
               'seg_index': len(tasks),
               'seg_start': seg_start,
               'seg_end': seg_end,
               'started_ts': utils.datetime_to_timestamp(utils.utcnow()),
-          }
+          },
       ))
     self._recurse(tasks)
-    logging.info('enqueued %d segment tasks for tag %s', len(tasks), tag)
+    logging.info('enqueued %d segment tasks with proc %r', len(tasks), proc)
 
-  def segment(self, payload):
-    """Processes a chunk of builds in a segment.
 
-    When finished, enqueues a flush task to persist new tag index entires.
-    If there are more builds in the segment to process, enqueues itself with a
-    new query cursor.
+class TaskSegment(TaskBase):
+  """Processes a chunk of builds in a segment.
 
-    Payload properties:
-      tag: tag to reindex. Required.
-      job_id: id of this backfill job. Required.
-      iteration: segment task iteration. Required.
-      seg_index: index of this shard. Required.
-      seg_start: id of the first build in this segment. Required.
-      seg_end: id of the first build in the next segment. Required.
-      start_from: start from this build towards seg_end. Defaults to seg_start.
-      started_ts: timestamp when we started to process this segment.
-    """
+  If didn't finish entire segment, enqueues itself with a
+  new query cursor.
+
+
+  On approaching task timeout, enqueues itself with a new query cursor.
+
+  Payload properties:
+    job_id: id of this backfill job. Required.
+    iteration: segment task iteration. Required.
+    seg_index: index of this shard. Required.
+    seg_start: id of the first build in this segment. Required.
+    seg_end: id of the first build in the next segment. Required.
+    start_from: start from this build towards seg_end. Defaults to seg_start.
+    started_ts: timestamp when we started to process this segment.
+    proc: processor to run on the segment. A JSON object with two required
+      properties "type" and "payload". Payload format depends on the type.
+      Types:
+        "backfill_tag_index": indexes a tag.
+          Payload is a JSON object with a single property "tag" which is the tag
+          to reindex.
+          When finished, enqueues a flush task to persist new tag index entries.
+  """
+
+  # For processor type "backfill_tag_index", maximum number of entries to
+  # collect in a single iteration. This helps avoiding hitting the limit of task
+  # size and caps the number of transactions we need to do in a flush task.
+  TAG_INDEX_ENTRY_LIMIT = 500
+  # Maximum number of builds to process in a single iteration.
+  # Value 3000 is derived from experimentation on the dev server.
+  # It prevents "Exceeded soft private memory limit" error.
+  BUILD_LIMIT = 3000
+
+  def do(self, payload):
     attempt = int(self.request.headers.get('X-AppEngine-TaskExecutionCount', 0))
-
-    logging.info('range %d-%d', payload['seg_start'], payload['seg_end'])
-    if 'start_from' in payload:
-      logging.info('starting from %s', payload['start_from'])
-
     if attempt > 0:
       logging.warning('attempt %d', attempt)
 
-    start_from = payload.get('start_from', payload['seg_start'])
+    seg_start = payload['seg_start']
+    seg_end = payload['seg_end']
+    start_from = payload.get('start_from', seg_start)
+
+    logging.info('range %d-%d', seg_start, seg_end)
+    logging.info('starting from %s', start_from)
+
+    proc = payload['proc']
+    proc_def = _get_proc(proc['name'])
+
     q = model.Build.query(
         model.Build.key >= ndb.Key(model.Build, start_from),
-        model.Build.key < ndb.Key(model.Build, payload['seg_end'])
+        model.Build.key < ndb.Key(model.Build, seg_end)
     )
-    iterator = q.iter()
+    iterator = q.iter(keys_only=proc_def['keys_only'])
 
-    entry_count = 0
-    build_count = 0
-    new_entries = collections.defaultdict(list)
+    processed_builds = [0]
 
-    # Datastore query timeout is 60 sec. Limit it to 50 sec.
-    deadline = utils.utcnow() + datetime.timedelta(seconds=50)
-    while (utils.utcnow() < deadline and entry_count < self.ENTRY_LIMIT and
-           build_count < self.BUILD_LIMIT and iterator.has_next()):
-      b = iterator.next()
-      build_count += 1
-      for t in b.tags:
-        k, v = t.split(':', 1)
-        if k == payload['tag']:
-          new_entries[v].append([b.bucket, b.key.id()])
-          entry_count += 1
-    logging.info(
-        'collected %d entries from %d builds', entry_count, build_count
-    )
+    def iterate_segment():
+      # Datastore query timeout is 60 sec. Limit it to 50 sec.
+      deadline = utils.utcnow() + datetime.timedelta(seconds=50)
+      build_count = 0
+      while (utils.utcnow() < deadline and build_count < self.BUILD_LIMIT and
+             iterator.has_next()):
+        b = iterator.next()
+        build_count += 1
+        yield b
+      processed_builds[0] = build_count
 
-    if new_entries:  # pragma: no branch
-      logging.info(
-          'enqueuing a task to flush %d tag entries in %d TagIndex entities...',
-          entry_count, len(new_entries)
-      )
-      flush_payload = {
-          'action': 'flush',
-          'tag': payload['tag'],
-          'new_entries': new_entries,
-      }
-      self._recurse([(None, 'tag:{tag}-flush', flush_payload)])
+    proc_def['func'](iterate_segment(), proc['payload'])
+    logging.info('processed %d builds', processed_builds[0])
+
     if iterator.has_next():
       logging.info('enqueuing a task for the next iteration...')
 
       p = payload.copy()
       p['iteration'] += 1
-      p['start_from'] = iterator.next().key.id()
+      p['start_from'] = (
+          iterator.next() if proc_def['keys_only'] else iterator.next().key.id()
+      )
 
-      seg_len = payload['seg_end'] - payload['seg_start']
-      percent = 100 * (p['start_from'] - payload['seg_start']) / seg_len
+      seg_len = seg_end - seg_start
+      percent = 100 * (p['start_from'] - seg_start) / seg_len
 
       try:
         self._recurse([(
             '{job_id}-{seg_index}-{iteration}',
-            'tag:{tag}-seg:{seg_index}-percent:%d' % percent,
+            'segment/seg:{seg_index}-percent:%d' % percent,
             p,
         )])
       except taskqueue.TaskAlreadyExistsError:  # pragma: no cover
@@ -185,111 +255,10 @@ class TaskBackfillTagIndex(webapp2.RequestHandler):
 
     started_time = utils.timestamp_to_datetime(payload['started_ts'])
     logging.info(
-        'segment %d is done in %s', payload['seg_index'],
-        utils.utcnow() - started_time
+        'segment %d is done in %s',
+        payload['seg_index'],
+        utils.utcnow() - started_time,
     )
-
-  def flush(self, payload):
-    """Saves new tag index entries.
-
-    Payload properties:
-      tag: tag to reindex. Required.
-      new_entries: a dict {tag_value: [[bucket, id}]]} of new index entries to
-        add. Required.
-    """
-    logging.info(
-        'flushing %d tag entries in %d TagIndex entities',
-        sum(len(es) for es in payload['new_entries'].itervalues()),
-        len(payload['new_entries'])
-    )
-
-    futs = [
-        self._add_index_entries_async(
-            payload['tag'] + ':' + tag_value, entries
-        ) for tag_value, entries in payload['new_entries'].iteritems()
-    ]
-    ndb.Future.wait_all(futs)
-
-    retry_entries = {}
-    updated = 0
-    for (tag, entries), f in zip(payload['new_entries'].iteritems(), futs):
-      ex = f.get_exception()
-      if ex:
-        logging.warning('failed to update TagIndex for %r: %s', tag, ex)
-        retry_entries[tag] = entries
-      elif f.get_result():
-        updated += 1
-    logging.info('updated %d TagIndex entities', updated)
-    if retry_entries:
-      logging.warning(
-          'failed to update %d TagIndex entities, retrying...',
-          len(retry_entries)
-      )
-      p = payload.copy()
-      p['new_entries'] = retry_entries
-      self._recurse([(None, 'tag:{tag}-flush', p)])
-
-  @staticmethod
-  @ndb.transactional_tasklet
-  def _add_index_entries_async(tag, entries):
-    idx_key = search.TagIndex.random_shard_key(tag)
-    idx = (yield idx_key.get_async()) or search.TagIndex(key=idx_key)
-    if idx.permanently_incomplete:
-      # no point in adding entries to an incomplete index.
-      raise ndb.Return(False)
-    existing = {e.build_id for e in idx.entries}
-    added = False
-    for bucket, build_id in entries:
-      if build_id not in existing:
-        if len(idx.entries) >= search.TagIndex.MAX_ENTRY_COUNT:
-          logging.warning((
-              'refusing to store more than %d entries in TagIndex(%s); '
-              'marking as incomplete.'
-          ), search.TagIndex.MAX_ENTRY_COUNT, idx_key.id())
-          idx.permanently_incomplete = True
-          idx.entries = []
-          yield idx.put_async()
-          raise ndb.Return(True)
-
-        idx.entries.append(
-            search.TagIndexEntry(bucket=bucket, build_id=build_id)
-        )
-        added = True
-    if not added:
-      raise ndb.Return(False)
-    yield idx.put_async()
-    raise ndb.Return(True)
-
-  def post(self, **_rest):
-    payload = json.loads(self.request.body)
-    action = payload.get('action')
-    if action == 'start':
-      self.start(payload)
-    elif action == 'segment':
-      self.segment(payload)
-    elif action == 'flush':
-      self.flush(payload)
-    else:  # pragma: no cover
-      self.abort(400, 'invalid action: %r' % action)
-
-  def _recurse(self, jobs):
-    queue_name = self.request.headers['X-AppEngine-QueueName']
-    tasks = []
-    for name_fmt, path_suffix_fmt, payload in jobs:
-      name = name_fmt and name_fmt.format(**payload)
-      path_suffix = path_suffix_fmt.format(**payload)
-      assert '/' not in path_suffix
-      tasks.append((
-          name,
-          posixpath.join(posixpath.dirname(self.request.path), path_suffix),
-          utils.encode_to_json(payload)
-      ))
-      if len(tasks) > 90:
-        # enqueue_tasks accepts up to 100
-        enqueue_tasks(queue_name, tasks)
-        tasks = []
-    if tasks:  # pragma: no branch
-      enqueue_tasks(queue_name, tasks)
 
 
 # mocked in tests.
@@ -298,17 +267,22 @@ def enqueue_tasks(queue_name, tasks):  # pragma: no cover
 
   tasks must be a list of tuples (name, url, payload).
   """
-  taskqueue.Queue(queue_name).add([
-      taskqueue.Task(name=name, url=url, payload=payload)
-      for name, url, payload in tasks
-  ])
+  if tasks:
+    taskqueue.Queue(queue_name).add([
+        taskqueue.Task(name=name, url=url, payload=payload)
+        for name, url, payload in tasks
+    ])
 
 
 def get_routes():  # pragma: no cover
   """Returns webapp2 routes provided by this module."""
   return [
       webapp2.Route(
-          r'/internal/task/buildbucket/backfill-tag-index/<rest>',
-          TaskBackfillTagIndex,
+          PATH_PREFIX + r'start',
+          TaskStart,
+      ),
+      webapp2.Route(
+          PATH_PREFIX + r'segment/<rest>',
+          TaskSegment,
       ),
   ]

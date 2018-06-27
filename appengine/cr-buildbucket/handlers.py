@@ -27,6 +27,7 @@ import access
 import api
 import bq
 import bulkproc
+import backfill_tag_index
 import config
 import model
 import notifications
