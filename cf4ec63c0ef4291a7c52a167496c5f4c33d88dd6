@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6937a2c8_856a7529",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-27T01:27:39Z",
+      "side": 1,
+      "message": "It seems RequestTooLargeError is not one of the datastore_errors? Not sure if BadRequestError: entity is too big is for WfStep or not.\n\nSince other parameters in WfStep are quite simple, I\u0027ll keep it as is for now.",
+      "parentUuid": "16f730e9_00065c0e",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "cf4ec63c0ef4291a7c52a167496c5f4c33d88dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20100ffe_bf3348ca",
         "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-25T16:45:54Z",
       "side": 1,
       "message": "what\u0027s the difference between this one and #55 above?",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "cf4ec63c0ef4291a7c52a167496c5f4c33d88dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57df0544_b5609108",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-06-27T01:27:39Z",
+      "side": 1,
+      "message": "There\u0027s no difference, just assume it\u0027s not because of log_data being too big. Changed the code to log differently but save TOO_LARGE_LOG since for this entity all the other parameters are less likely to cause this error.",
+      "parentUuid": "20100ffe_bf3348ca",
       "range": {
         "startLine": 66,
         "startChar": 6,
