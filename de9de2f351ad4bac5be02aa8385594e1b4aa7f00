@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a5951d8_83d3a1f7",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "add \"_\" prefix to mark it as internal.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "912a40c8_a16cd670",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "one more line above",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7033d52_fc737d09",
+        "filename": "appengine/findit/model/flake/detection/test/flake_issue_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "assertIsNone",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a3bc4b_e62dfe6e",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbfdfa7_18ae0fe5",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "Do we need to use ndb transaction to avoid concurrent data write? Is that necessary?",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 23
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40559801_c7ca7dd9",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "this should work for now as of chromium project, but it might not work for other monorail projects.",
+      "range": {
+        "startLine": 249,
+        "startChar": 16,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c9b1d2_058c0895",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "Wondering: do we want to keep record of all old issues for the same test? Will we need that for any situation?",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 17
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366a9b00_b88e00db",
+        "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-27T07:48:50Z",
+      "side": 1,
+      "message": "An",
+      "range": {
+        "startLine": 260,
+        "startChar": 51,
+        "endLine": 260,
+        "endChar": 52
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
