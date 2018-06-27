@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2a6181_27d367f2",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-27T00:15:30Z",
+      "side": 1,
+      "message": "Note that you\u0027ll have hard time working with this entity from Go, as I did with CIPD.",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 43
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9340b185_7d76082d",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-27T00:15:30Z",
+      "side": 1,
+      "message": "Doing all this reserialization and compression while holding the transaction is not fun, considering we have huge builds with a lot of steps. \n\nCan we define a proto message for build_run_result structure, so we can at least avoid  json_format.Parse(json.dumps(ann_dict)) and parse it from JSON into proto right away on ingestion?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 14,
+        "endLine": 1175,
+        "endChar": 36
+      },
+      "revId": "ac4a02d005b5179f9380f7db04f3b7763c7340dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
