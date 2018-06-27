@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f445e1fd_8bced54d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron.yaml",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "I don\u0027t grok. cron.yaml isn\u0027t defining a new service. It\u0027s just defining cron entries that target handlers on the default service.\n\nhttps://cloud.google.com/appengine/docs/standard/python/config/cronref",
+      "parentUuid": "8829fbc1_9178105c",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "204f23af_92838ae5",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 21
@@ -33,6 +51,24 @@
       "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb89f224_17bec711",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204f23af_92838ae5",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0b402f8a_6fa6832f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb31516_d9d6d159",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfa13441_90766588",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
         "patchSetId": 21
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "93383897_f83828f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "There was a gen statement (for the taskqueue protos). I mistakenly put it in cron.go\n\nGone now.",
+      "parentUuid": "cfa13441_90766588",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3499951a_14f72745",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
         "patchSetId": 21
@@ -90,6 +168,24 @@
       "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26aecfb9_5cc17b20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/gen.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "Done.\nRight you are, https://blog.golang.org/godoc-documenting-go-code",
+      "parentUuid": "3499951a_14f72745",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "f3f577a3_bff599c4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/tq.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "Obsolete. File is gone.",
+      "parentUuid": "dfcec3c0_ab20c7bf",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a7b7af2_af285677",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
         "patchSetId": 21
@@ -130,6 +250,24 @@
       "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "723a8b6e_34838a83",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-27T20:29:33Z",
+      "side": 1,
+      "message": "This is not a bad rebase. TrackerServerImpl and TaskerServerImpl were made public in this CL so cron package can use them.",
+      "parentUuid": "8a7b7af2_af285677",
+      "revId": "ee521c4688b2aaa80a153dabdd126a2bd78c0bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
