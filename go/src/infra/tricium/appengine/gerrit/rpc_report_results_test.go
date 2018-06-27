@@ -12,6 +12,7 @@ import (
 	ds "go.chromium.org/gae/service/datastore"
 
 	"infra/tricium/api/admin/v1"
+	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
 )
@@ -50,8 +51,16 @@ func TestReportResultsRequest(t *testing.T) {
 
 		// Add example Comment and associated CommentSelection entities.
 		workerKey := ds.NewKey(ctx, "WorkerRun", workerName, 0, analyzerKey)
-		json1, err := json.Marshal("{\"category\":\"L\",\"message\":\"Line too long\"}")
-		json2, err := json.Marshal("{\"category\":\"L\",\"message\":\"Line too short\"}")
+		var commentOne, commentTwo tricium.Data_Comment
+		commentOne.Category = "L"
+		commentOne.Message = "Line too long"
+		commentTwo.Category = "L"
+		commentTwo.Message = "Line too short"
+		commentTwo.Path = "file"
+		commentTwo.StartLine = 2
+		commentTwo.EndLine = 3
+		json1, err := json.Marshal(commentOne)
+		json2, err := json.Marshal(commentTwo)
 		So(err, ShouldBeNil)
 		comments := []*track.Comment{
 			{Parent: workerKey, Comment: json1},
@@ -123,6 +132,34 @@ func TestReportResultsRequest(t *testing.T) {
 			So(len(mock.LastComments), ShouldEqual, maxComments)
 		})
 
+		var commentThree tricium.Data_Comment
+		commentThree.Category = "L"
+		commentThree.Message = "Line too long"
+		commentThree.Path = "file"
+		commentThree.StartLine = 3
+		commentThree.EndLine = 3
+		json3, err := json.Marshal(commentThree)
+		// Put the new comment with line numbers in;
+		comment3 := &track.Comment{Parent: workerKey, Comment: json3}
+		comments = append(comments, comment3)
+		So(ds.Put(ctx, comment3), ShouldBeNil)
+		So(ds.Put(ctx, &track.CommentSelection{
+			ID:       1,
+			Parent:   ds.KeyForObj(ctx, comment3),
+			Included: true,
+		}), ShouldBeNil)
+		So(len(comments), ShouldEqual, maxComments+2)
+
+		Convey("Does not report comments that are not on changed lines", func() {
+			mock := &mockRestAPI{}
+			err := reportResults(ctx, &admin.ReportResultsRequest{
+				RunId:    run.ID,
+				Analyzer: functionName,
+			}, mock)
+			So(err, ShouldBeNil)
+			So(len(mock.LastComments), ShouldEqual, maxComments)
+		})
+
 		// Put one more comment in;
 		comment := &track.Comment{Parent: workerKey, Comment: json1}
 		comments = append(comments, comment)
@@ -132,7 +169,7 @@ func TestReportResultsRequest(t *testing.T) {
 			Parent:   ds.KeyForObj(ctx, comment),
 			Included: true,
 		}), ShouldBeNil)
-		So(len(comments), ShouldEqual, maxComments+2)
+		So(len(comments), ShouldEqual, maxComments+3)
 
 		Convey("Does not report when number of comments exceeds maximum", func() {
 			mock := &mockRestAPI{}
