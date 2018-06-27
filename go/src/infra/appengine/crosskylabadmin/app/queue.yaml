@@ -1,0 +1,3 @@
+queue:
+  - name: crons
+    rate: 10/s
