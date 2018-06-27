@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d910cf59_c5fb6547",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-27T00:22:19Z",
+      "side": 1,
+      "message": "Remove /_ah/api prefix here and below. Method names in the discovery document don\u0027t contain this prefix, only paths contain it.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "801759e3f07fbcddf54f808e3ef0af7e805266ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2afdda23_4a5d873e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-27T00:22:19Z",
+      "side": 1,
+      "message": "Change to api here and above. The Endpoints proxy converts /_ah/api to /_ah/spi. Users of the discovery doc see and use /_ah/api. Also the path includes \"/monorail/v1\" (e.g. /_ah/api/monorail/v1/groupsettings).",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "801759e3f07fbcddf54f808e3ef0af7e805266ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
