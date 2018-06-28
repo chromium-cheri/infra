@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1efbdc01_3e3f8afc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-06-28T23:55:48Z",
+      "side": 1,
+      "message": "Not crazy about this one, but I don\u0027t see any overrides in https://prettier.io/docs/en/options.html",
+      "range": {
+        "startLine": 52,
+        "startChar": 39,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "d9d4389b6ee5c59059e5ed5b4603216827122e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
