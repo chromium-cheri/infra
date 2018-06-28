@@ -55,10 +55,6 @@ class MrCompactComments extends Polymer.Element {
     return Math.max(numComments - shownCount, 0);
   }
 
-  _computeCommentLines(comment) {
-    return comment.trim().split(/(\r?\n){2}/);
-  }
-
   _computeHideToggle(hiddenCount) {
     return hiddenCount <= 0;
   }
@@ -72,6 +68,10 @@ class MrCompactComments extends Polymer.Element {
     });
 
     this.$.commentText.value = '';
+  }
+
+  _showDiff(comment) {
+    return comment.descriptionNum || comment.amendments;
   }
 }
 customElements.define(MrCompactComments.is, MrCompactComments);
