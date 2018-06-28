@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94592bc6_63985e04",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T06:33:58Z",
+      "side": 1,
+      "message": "This assumption is invalid as I pointed out in the other comment in the older patchset. But I don\u0027t think that comment is addressed yet. See comment below.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 74
+      },
+      "revId": "90830c61c2b6bf9b68f83b77d01739cd61ae43a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56dbd0c7_afdc62b2",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T06:33:58Z",
+      "side": 1,
+      "message": "What if failed_test_log[test_name] already has a value and it is of different test result status from test_results here?",
+      "range": {
+        "startLine": 124,
+        "startChar": 37,
+        "endLine": 124,
+        "endChar": 77
+      },
+      "revId": "90830c61c2b6bf9b68f83b77d01739cd61ae43a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
