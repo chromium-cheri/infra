@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79fec937_cf5826ee",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-28T22:53:09Z",
+      "side": 1,
+      "message": "gitUserAgent?",
+      "range": {
+        "startLine": 509,
+        "startChar": 18,
+        "endLine": 509,
+        "endChar": 27
+      },
+      "revId": "12b5bd85f549b01f8c6ef56f155bb0160ca367a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e4ffc7_1fe7d136",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-28T22:53:09Z",
+      "side": 1,
+      "message": "this is kitchen\u0027s version number, not git\u0027s version number?",
+      "range": {
+        "startLine": 511,
+        "startChar": 21,
+        "endLine": 511,
+        "endChar": 48
+      },
+      "revId": "12b5bd85f549b01f8c6ef56f155bb0160ca367a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033e99d8_08491972",
+        "filename": "go/src/infra/tools/kitchen/cook_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-06-28T22:53:09Z",
+      "side": 1,
+      "message": "this should look like\n\n  git/2.18.chromium14 \u003cother stuff\u003e",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 86
+      },
+      "revId": "12b5bd85f549b01f8c6ef56f155bb0160ca367a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
