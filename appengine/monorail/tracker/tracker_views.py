@@ -574,13 +574,15 @@ def _PrecomputeInfoForValueViews(labels, derived_labels, field_values, config):
 
 def MakeAllFieldValueViews(
     config, labels, derived_labels, field_values, users_by_id,
-    parent_approval_ids=None):
+    parent_approval_ids=None, show_phase_fields=False):
   """Return a list of FieldValues, each containing values from the issue."""
   parent_approval_ids = parent_approval_ids or []
   precomp_view_info = _PrecomputeInfoForValueViews(
       labels, derived_labels, field_values, config)
   def GetApplicable(fd):
     if fd.approval_id and fd.approval_id in parent_approval_ids:
+      return True
+    if fd.is_phase_field and show_phase_fields:
       return True
     return None
   field_value_views = [
