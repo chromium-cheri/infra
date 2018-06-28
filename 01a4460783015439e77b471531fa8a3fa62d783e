@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fbbb165_e347e237",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9c6bb9_bc09f292",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b55b7ab_0e8878c8",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 2
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "47139a11_3b6078bc",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c32b9b6_f7587de8",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "253f7621_d00058e7",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 2
@@ -74,6 +116,24 @@
       "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64a019f_ebc807b8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253f7621_d00058e7",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "fc91afc5_84b47dc2",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Even if you\u0027re manipulating the headers? Happy to go look for it if that\u0027s something we want to use",
+      "parentUuid": "bcb7c342_90d7aeb3",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28a164b8_a2b917f8",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit_test.go",
         "patchSetId": 2
@@ -105,6 +183,24 @@
       "writtenOn": "2018-06-28T15:19:39Z",
       "side": 1,
       "message": "It\u0027s unexpected that Spacey didn\u0027t post a comment here...",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81a8e547_6c8c3734",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Does spacey care that this is in a string?",
+      "parentUuid": "28a164b8_a2b917f8",
       "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -131,6 +227,30 @@
       "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ad2dd5_8a9113d9",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T17:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a6c3fe_0affc869",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
