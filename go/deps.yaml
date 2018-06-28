@@ -357,3 +357,12 @@ import:
 - package: github.com/google/skylark
   repo: https://chromium.googlesource.com/external/github.com/google/skylark.git
   version: master
+- package: github.com/xeipuuv/gojsonpointer
+  repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonpointer.git
+  version: master
+- package: github.com/xeipuuv/gojsonreference
+  repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonreference.git
+  version: master
+- package: github.com/xeipuuv/gojsonschema
+  repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonschema.git
+  version: master
