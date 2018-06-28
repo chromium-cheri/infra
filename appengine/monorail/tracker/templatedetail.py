@@ -117,6 +117,7 @@ class TemplateDetail(servlet.Servlet):
         'labels': non_masked_labels,
         'initial_admins': template_view.admin_names,
         'approval_subfields_present': ezt.boolean(approval_subfields_present),
+        'phase_fields_present': ezt.boolean(True),
         }
 
   def ProcessFormData(self, mr, post_data):
