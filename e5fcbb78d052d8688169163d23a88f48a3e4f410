@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4af357f7_cf0ea821",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2018-06-28T19:06:14Z",
+      "side": 1,
+      "message": "Technically, this bug affected several versions, I think from like .97-.102 or something, but .99 might be the only one that was released, so hopefully this will take care of it.",
+      "revId": "e5fcbb78d052d8688169163d23a88f48a3e4f410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
