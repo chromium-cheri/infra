@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b55b7ab_0e8878c8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-28T14:42:19Z",
+      "side": 1,
+      "message": "I\u0027d prefer the following signature:\n  GetChangedLines(c context.Context, host, change, revision string) (error, ChangedLinesInfo)",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253f7621_d00058e7",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-28T14:42:19Z",
+      "side": 1,
+      "message": "This begs for more clarification, that the string key is the source file, likely in / posix format, and that the int slice is the expanded line numbers modified, on the destination side (?), sorted(?).",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb7c342_90d7aeb3",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-28T14:42:19Z",
+      "side": 1,
+      "message": "There\u0027s already code to do so that does automatic retries but I\u0027m not super familiar with the Go common code.",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a6c3fe_0affc869",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-28T14:42:19Z",
+      "side": 1,
+      "message": "- You cannot access this in parallel to the other task. They need to happen serially.\n- changedLines could be nil.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
