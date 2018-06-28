@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cec10c44_b5bb6c7d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T15:19:39Z",
+      "side": 1,
+      "message": "Oh, I see.\n\nMarc-Antoine suggested getting the results first, then reporting the results, in serial; in that case maybe this could be changed, right?",
+      "parentUuid": "804d8cbe_53a93de5",
+      "range": {
+        "startLine": 129,
+        "startChar": 22,
+        "endLine": 129,
+        "endChar": 125
+      },
+      "revId": "7b184737740e611afb908318fb383b2c820f2ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20b648b6_e433e5dd",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 1

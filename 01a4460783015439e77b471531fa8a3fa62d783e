@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1c9c6bb9_bc09f292",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T15:19:39Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer to use the full name \"diffparser\" here, since I think it\u0027s slightly better for readability.\n\nSpecifically: \"diffparser\" can be read aloud and you know what it is, whereas a two-letter abbreviation could stand for multiple different things, and a reader might have to jump to the top of the file to check what it is.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b55b7ab_0e8878c8",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 2
@@ -13,6 +36,24 @@
       "writtenOn": "2018-06-28T14:42:19Z",
       "side": 1,
       "message": "I\u0027d prefer the following signature:\n  GetChangedLines(c context.Context, host, change, revision string) (error, ChangedLinesInfo)",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c32b9b6_f7587de8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T15:19:39Z",
+      "side": 1,
+      "message": "Or return (ChangedLinesInfo, error), right?\n\n(Note, there\u0027s another comment about this in this code review)",
+      "parentUuid": "2b55b7ab_0e8878c8",
       "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +91,23 @@
       "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a164b8_a2b917f8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T15:19:39Z",
+      "side": 1,
+      "message": "It\u0027s unexpected that Spacey didn\u0027t post a comment here...",
+      "revId": "01a4460783015439e77b471531fa8a3fa62d783e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
