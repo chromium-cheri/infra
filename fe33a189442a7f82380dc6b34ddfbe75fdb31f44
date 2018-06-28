@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a70427a_ef975330",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-28T16:38:40Z",
+      "side": 1,
+      "message": "Optional\n\nSee _computeDescription comment",
+      "revId": "fe33a189442a7f82380dc6b34ddfbe75fdb31f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31e6554_2353262a",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-28T16:38:40Z",
+      "side": 1,
+      "message": "yo",
+      "revId": "fe33a189442a7f82380dc6b34ddfbe75fdb31f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03721a9_4139f249",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-28T16:38:40Z",
+      "side": 1,
+      "message": "Optional\n\nWe could also iterate through the array backwards which is faster than iterating forwards. \nIt would also be faster because we could exit the loop the moment we find a comment with a descriptionNum.",
+      "revId": "fe33a189442a7f82380dc6b34ddfbe75fdb31f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
