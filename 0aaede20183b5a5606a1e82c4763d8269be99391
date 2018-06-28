@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bf21548_da0441a5",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-28T18:20:01Z",
+      "side": 1,
+      "message": "This seems to fully replace mr-comment, should \u003cmr-comment\u003e be deleted in this CL?",
+      "revId": "0aaede20183b5a5606a1e82c4763d8269be99391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
