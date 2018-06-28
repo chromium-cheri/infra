@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc03afd2_9984f8d2",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T22:40:42Z",
+      "side": 1,
+      "message": "version: master already appears below, and also in the items above, version is listed after repo",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 17
+      },
+      "revId": "c6cf47b84c01eba9f3bfe04b748ded0717e23bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d97507c_b35bc0f0",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-28T22:40:42Z",
+      "side": 1,
+      "message": "subpackages field appears to be unnecessary",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 14
+      },
+      "revId": "c6cf47b84c01eba9f3bfe04b748ded0717e23bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
