@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9bba24c_49f12e2e",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T22:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc03afd2_9984f8d2",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 17
+      },
+      "revId": "c6cf47b84c01eba9f3bfe04b748ded0717e23bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d97507c_b35bc0f0",
         "filename": "go/deps.yaml",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "c6cf47b84c01eba9f3bfe04b748ded0717e23bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ba205f_f02d562f",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-06-28T22:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d97507c_b35bc0f0",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 14
+      },
+      "revId": "c6cf47b84c01eba9f3bfe04b748ded0717e23bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
