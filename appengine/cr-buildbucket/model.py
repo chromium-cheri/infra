@@ -275,6 +275,12 @@ class BuildSteps(BuildDetailEntity):
   # buildbucket.v2.Build binary protobuf message with only "steps" field set.
   steps = ndb.BlobProperty()
 
+  def parse_steps(self):  # pragma: no cover
+    """Returns a list of step_pb2.Step messages."""
+    step_container = build_pb2.Build()
+    step_container.ParseFromString(self.steps or '')
+    return step_container.steps
+
 
 class Builder(ndb.Model):
   """A builder in a bucket.
