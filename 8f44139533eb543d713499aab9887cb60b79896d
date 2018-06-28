@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "848fb143_ff00759f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-28T22:47:23Z",
+      "side": 1,
+      "message": "+maruel to consult on the API usage here.\nIn particular, look at the two bugs filed and also confirm the interpretation of the \"limit\" argument.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "8f44139533eb543d713499aab9887cb60b79896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
