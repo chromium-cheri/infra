@@ -175,11 +175,11 @@ var RuleMap = map[string]*RepoConfig{
 				Funcs: []RuleFunc{
 					func(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 						paths := []*Path{
-							&Path{
+							{
 								Name: "infra/bots/assets/skp/VERSION",
 								Type: TYPE_FILE,
 							},
-							&Path{
+							{
 								Name: "infra/bots/tasks.json",
 								Type: TYPE_FILE,
 							},
