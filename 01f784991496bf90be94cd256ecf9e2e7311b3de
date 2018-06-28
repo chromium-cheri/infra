@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd7ceb54_358a4e8d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-28T19:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdff2a4d_23c35fb5",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "01f784991496bf90be94cd256ecf9e2e7311b3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e349e7b_5e75c2c4",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 23
@@ -45,6 +69,30 @@
       "revId": "01f784991496bf90be94cd256ecf9e2e7311b3de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2039b82a_541c4b6e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-28T19:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e349e7b_5e75c2c4",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "01f784991496bf90be94cd256ecf9e2e7311b3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
