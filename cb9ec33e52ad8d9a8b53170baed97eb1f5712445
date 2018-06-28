@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96ae32ce_75a872a9",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "Good catch. Changed this.",
+      "parentUuid": "5d9906f3_72f2feae",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d89ebd1_c569402b",
         "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-27T17:38:03Z",
       "side": 1,
       "message": "Consider TODO:\nThis looks like it could get expensive?\nIn the future, can each approval\u0027s subfields be calculated in one loop outside of mr-approval-card? And then just pass in only the approval\u0027s subfieilds to each mr-approval-card?",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1835b505_63c04ab7",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "Added a TODO. Yup, I just did this for now because the code is a bit simpler this way.",
+      "parentUuid": "4d89ebd1_c569402b",
       "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6f8b2e1a_4753fc96",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "Removed for now.",
+      "parentUuid": "89f88f90_dab1339b",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eaa8fc2_e7b0e629",
         "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.html",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2018-06-27T17:38:03Z",
       "side": 1,
       "message": "Remove this, since JSON \u0027\u0027 means \u0027not_set\u0027 and we should show that.",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c8d5f7_538b0411",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "This is for the phases rather than the approvals, to show the \"target xxx\" text that we had before. Eventually, I want to replace this with real data representing the milestones. (using fields attached to phases?)",
+      "parentUuid": "9eaa8fc2_e7b0e629",
       "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "44a27880_50ea5174",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0071e104_5ca3906c",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3976d515_589c94ac",
         "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0577c666_a1707960",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-28T00:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3976d515_589c94ac",
+      "revId": "cb9ec33e52ad8d9a8b53170baed97eb1f5712445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
