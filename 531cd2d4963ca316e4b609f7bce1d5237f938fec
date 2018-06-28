@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55eb8011_3371cca8",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-28T18:23:56Z",
+      "side": 1,
+      "message": "note that if you have multiple entities under same build key, and proc_def[\u0027func\u0027] handles them in a separate transactions, you\u0027ll have hard time with collisions...",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 56
+      },
+      "revId": "531cd2d4963ca316e4b609f7bce1d5237f938fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d476d023_022e157d",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-28T18:23:56Z",
+      "side": 1,
+      "message": "similarly, I don\u0027t think this will work correctly in a presence of multiple child entities under single Build entity.\n\nE.g. \n  B \u003e C1\n  B \u003e C2\n  B \u003e C3\n\nThen if the iterator ends up pointing on B \u003e C3 (due to ENTITY_LIMIT), the resuming will start from B \u003e C1.\n\nEither deal with it or document that this processing works only for entities that are one-to-one mapping with Build.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 38
+      },
+      "revId": "531cd2d4963ca316e4b609f7bce1d5237f938fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
