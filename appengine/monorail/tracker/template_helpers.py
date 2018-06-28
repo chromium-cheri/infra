@@ -207,7 +207,21 @@ def GatherApprovalsPageData(approval_values, tmpl_phases, config):
   num_phases = len(filtered_phases)
   filtered_phases.extend([tracker_pb2.Phase()] * (
       MAX_NUM_PHASES - num_phases))
-  return prechecked_approvals, required_approval_ids, filtered_phases
+
+  approval_subfields_present = any(
+      fd.approval_id and not fd.is_deleted for fd in config.field_defs)
+  phase_fields_present = any(
+      fd.is_phase_field and not fd.is_deleted for fd in config.field_defs)
+
+  approvals_page_data = {
+      'prechecked_approvals': prechecked_approvals,
+      'required_approval_ids': required_approval_ids,
+      'initial_phases': filtered_phases,
+      'approval_subfields_present': approval_subfields_present,
+      'phase_fields_present': phase_fields_present,
+      }
+
+  return approvals_page_data
 
 
 def GetCheckedApprovalsFromParsed(approvals_to_phase_idx):

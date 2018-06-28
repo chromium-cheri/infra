@@ -80,18 +80,11 @@ class TemplateDetail(servlet.Servlet):
 
     field_views = tracker_views.MakeAllFieldValueViews(
       config, template.labels, [], template.field_values, users_by_id)
-    approval_subfields_present = False
-    if any(fv.field_def.is_approval_subfield for fv in field_views):
-      approval_subfields_present = True
-
-    (prechecked_approvals, required_approval_ids,
-     initial_phases) = template_helpers.GatherApprovalsPageData(
-         template.approval_values, template.phases, config)
 
     allow_edit = permissions.CanEditTemplate(
         mr.auth.effective_ids, mr.perms, mr.project, template)
 
-    return {
+    page_data = {
         'admin_tab_mode': self._PROCESS_SUBTAB,
         'allow_edit': ezt.boolean(allow_edit),
         'new_template_form': ezt.boolean(False),
@@ -109,15 +102,14 @@ class TemplateDetail(servlet.Servlet):
         'fields': [view for view in field_views
                    if view.field_def.type_name is not 'APPROVAL_TYPE'],
         'initial_add_phases': ezt.boolean(template.phases),
-        'initial_phases': initial_phases,
         'approvals': [view for view in field_views
                       if view.field_def.type_name is 'APPROVAL_TYPE'],
-        'prechecked_approvals': prechecked_approvals,
-        'required_approval_ids': required_approval_ids,
         'labels': non_masked_labels,
         'initial_admins': template_view.admin_names,
-        'approval_subfields_present': ezt.boolean(approval_subfields_present),
         }
+    page_data.update(template_helpers.GatherApprovalsPageDat(
+        template.approval_values, template.phases, config))
+    return page_data
 
   def ProcessFormData(self, mr, post_data):
     """Validate and store the contents of the issues tracker admin page.

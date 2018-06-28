@@ -60,6 +60,9 @@ class TemplateCreate(servlet.Servlet):
     approval_subfields_present = False
     if any(fv.field_def.is_approval_subfield for fv in field_views):
       approval_subfields_present = True
+    phase_fields_present = False
+    if any(fv.field_def.is_phase_field for fv in field_views):
+      phase_fields_present = True
 
     initial_phases = [tracker_pb2.Phase()] * template_helpers.MAX_NUM_PHASES
     return {
@@ -86,6 +89,7 @@ class TemplateCreate(servlet.Servlet):
         'prechecked_approvals': [],
         'required_approval_ids': [],
         'approval_subfields_present': ezt.boolean(approval_subfields_present),
+        'phase_fields_present': ezt.boolean(phase_fields_present),
         }
 
   def ProcessFormData(self, mr, post_data):

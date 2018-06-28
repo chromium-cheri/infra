@@ -157,17 +157,8 @@ class IssueEntry(servlet.Servlet):
     field_views = tracker_views.MakeAllFieldValueViews(
         config, link_or_template_labels, [], template.field_values,
         field_user_views, parent_approval_ids=approval_ids)
-
-    # TODO(jrobbins): remove "or []" after next release.
-    (prechecked_approvals, required_approval_ids,
-     phases) = issue_tmpl_helpers.GatherApprovalsPageData(
-         template.approval_values or [], template.phases, config)
     approvals = [view for view in field_views if view.field_id in
                  approval_ids]
-    approval_subfields_present = False
-    if any(
-        fv.field_def.is_approval_subfield for fv in field_views) and approvals:
-      approval_subfields_present = True
 
     page_data = {
         'issue_tab_mode': 'issueEntry',
@@ -207,13 +198,11 @@ class IssueEntry(servlet.Servlet):
         # The following are necessary for displaying phases that come with
         # this template. These are read-only.
         'allow_edit': ezt.boolean(False),
-        'initial_phases': phases,
         'approvals': approvals,
-        'prechecked_approvals': prechecked_approvals,
-        'required_approval_ids': required_approval_ids,
-        'approval_subfields_present': ezt.boolean(approval_subfields_present),
         }
-
+    # TODO(jrobbins): remove "or []" after next release.
+    page_data.update(issue_tmpl_helpers.GatherApprovalsPageData(
+        template.approval_values or [], template.phases, config))
     return page_data
 
   def GatherHelpData(self, mr, page_data):
