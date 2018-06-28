@@ -63,7 +63,7 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 // refreshBotsCronHandler refreshes the swarming bot information about the whole fleet.
 func refreshBotsCronHandler(c *router.Context) error {
-	tsi := frontend.TrackerServerImpl{}
+	tsi := &frontend.TrackerServerImpl{}
 	resp, err := tsi.RefreshBots(c.Context, &fleet.RefreshBotsRequest{})
 	if err != nil {
 		return err
@@ -82,7 +82,7 @@ func ensureBackgroundTasksCronHandler(c *router.Context) error {
 	}
 
 	ttypes := []fleet.TaskType{fleet.TaskType_Cleanup, fleet.TaskType_Reset, fleet.TaskType_Repair}
-	tsi := frontend.TaskerServerImpl{}
+	tsi := &frontend.TaskerServerImpl{}
 	for _, ttype := range ttypes {
 		resp, err := tsi.EnsureBackgroundTasks(c.Context, &fleet.EnsureBackgroundTasksRequest{
 			Type:      ttype,
