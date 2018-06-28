@@ -30,11 +30,17 @@ class MrIssueDetails extends ReduxMixin(Polymer.Element) {
   }
 
   _filterComments(comments) {
-    return comments.filter((c) => (!c.descriptionNum && !c.approvalRef));
+    return comments.filter((c) => (!c.approvalRef && c.sequenceNum));
   }
 
   _computeDescription(comments) {
-    return comments.find((c) => (c.descriptionNum === 1));
+    let description = {};
+    for (let i = 0; i < comments.length; i++) {
+      if (!comments[i].approvalRef && comments[i].descriptionNum) {
+        description = comments[i];
+      }
+    }
+    return description;
   }
 }
 customElements.define(MrIssueDetails.is, MrIssueDetails);
