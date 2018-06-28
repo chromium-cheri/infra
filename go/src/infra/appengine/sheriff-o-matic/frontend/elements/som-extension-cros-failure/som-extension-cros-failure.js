@@ -1,7 +1,8 @@
 'use strict';
-class SomExtensionCrosFailure extends Polymer.mixinBehaviors([TreeBehavior],
-    Polymer.Element) {
-
+class SomExtensionCrosFailure extends Polymer.mixinBehaviors(
+  [TreeBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-extension-cros-failure';
   }
@@ -51,8 +52,11 @@ class SomExtensionCrosFailure extends Polymer.mixinBehaviors([TreeBehavior],
     if (builder.first_failure == builder.latest_failure) {
       return this._buildName(builder.name, builder.first_failure);
     } else {
-      return this._buildName(builder.name, builder.first_failure) + '-' +
-             this._buildName(builder.name, builder.latest_failure);
+      return (
+        this._buildName(builder.name, builder.first_failure) +
+        '-' +
+        this._buildName(builder.name, builder.latest_failure)
+      );
     }
   }
 
@@ -63,9 +67,14 @@ class SomExtensionCrosFailure extends Polymer.mixinBehaviors([TreeBehavior],
     if (!builders) {
       return 'no builders';
     }
-    return String(stage.builders.length) + ' of ' + String(builders.length) +
-           ' builds (' +
-           (stage.builders.length / builders.length * 100).toFixed(0) + '%)';
+    return (
+      String(stage.builders.length) +
+      ' of ' +
+      String(builders.length) +
+      ' builds (' +
+      ((stage.builders.length / builders.length) * 100).toFixed(0) +
+      '%)'
+    );
   }
 }
 

@@ -1,8 +1,9 @@
 'use strict';
 
 class SomAlertCategory extends Polymer.mixinBehaviors(
-    [AnnotationManagerBehavior], Polymer.Element) {
-
+  [AnnotationManagerBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-alert-category';
   }
@@ -68,7 +69,7 @@ class SomAlertCategory extends Polymer.mixinBehaviors(
   ////////////////////// Annotations ///////////////////////////
 
   _computeCheckedAlerts(alerts, checkedAlertKeys) {
-    return alerts.filter((alert) => {
+    return alerts.filter(alert => {
       return alert.key in checkedAlertKeys && checkedAlertKeys[alert.key];
     });
   }

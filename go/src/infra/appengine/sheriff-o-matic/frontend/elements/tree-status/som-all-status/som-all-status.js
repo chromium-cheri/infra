@@ -1,8 +1,9 @@
 'use strict';
 
 class SomAllStatus extends Polymer.mixinBehaviors(
-    [TreeStatusBehavior], Polymer.Element) {
-
+  [TreeStatusBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-all-status';
   }
@@ -20,7 +21,7 @@ class SomAllStatus extends Polymer.mixinBehaviors(
   _computeStatusList(trees) {
     let result = [];
     for (let key in StatusApps) {
-      let appData = {'key': key, 'name': this._capitalizeFirst(key)};
+      let appData = { key: key, name: this._capitalizeFirst(key) };
       if (key in trees) {
         appData.tree = trees[key];
       }

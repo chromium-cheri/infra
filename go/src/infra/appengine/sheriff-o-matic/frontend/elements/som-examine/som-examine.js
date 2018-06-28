@@ -1,8 +1,9 @@
 'use strict';
 
-class SomExamine extends Polymer.mixinBehaviors([LinkifyBehavior],
-    Polymer.Element) {
-
+class SomExamine extends Polymer.mixinBehaviors(
+  [LinkifyBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-examine';
   }
@@ -36,13 +37,16 @@ class SomExamine extends Polymer.mixinBehaviors([LinkifyBehavior],
       hideWebKitTests: {
         type: Boolean,
         value: true,
-      }
+      },
     };
   }
 
   _alertChanged() {
-    if (!this.alert || !this.alert.extension ||
-        !this.alert.extension.builders) {
+    if (
+      !this.alert ||
+      !this.alert.extension ||
+      !this.alert.extension.builders
+    ) {
       return;
     }
     this.selectedBuilder = this._tabId(this.alert.extension.builders[0]);
@@ -69,9 +73,10 @@ class SomExamine extends Polymer.mixinBehaviors([LinkifyBehavior],
       // if the failing step is webkit_layout_tests.
       // TODO(crbug/706192): Remove the check for webkit_tests, once this
       // step name no longer exists.
-      this.hideWebKitTests =
-          !(this.alert.title.startsWith('webkit_tests') ||
-            this.alert.title.startsWith('webkit_layout_tests'));
+      this.hideWebKitTests = !(
+        this.alert.title.startsWith('webkit_tests') ||
+        this.alert.title.startsWith('webkit_layout_tests')
+      );
     } else {
       this.hideTests = true;
       this.hideWebKitTests = true;

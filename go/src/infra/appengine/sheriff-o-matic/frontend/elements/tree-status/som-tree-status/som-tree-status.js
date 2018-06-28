@@ -1,8 +1,9 @@
 'use strict';
 
 class SomTreeStatus extends Polymer.mixinBehaviors(
-    [TreeStatusBehavior], Polymer.Element) {
-
+  [TreeStatusBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-tree-status';
   }

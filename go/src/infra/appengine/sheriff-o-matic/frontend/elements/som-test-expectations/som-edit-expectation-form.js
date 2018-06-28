@@ -1,7 +1,8 @@
 'use strict';
 
-class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element) {
-
+class SomEditExpectationForm extends Polymer.LegacyElementMixin(
+  Polymer.Element
+) {
   static get is() {
     return 'som-edit-expectation-form';
   }
@@ -15,7 +16,9 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
       },
       _editValue: {
         type: Object,
-        value: function() { return {}; },
+        value: function() {
+          return {};
+        },
         notify: true,
       },
       expectationValues: {
@@ -73,10 +76,13 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
     if (!bug.startsWith('https://')) {
       parser.href = 'https://' + bug;
     }
-    if (isNaN(parseInt(bug)) && parser.hostname != 'bugs.chromium.org' &&
-      parser.hostname != 'crbug.com') {
+    if (
+      isNaN(parseInt(bug)) &&
+      parser.hostname != 'bugs.chromium.org' &&
+      parser.hostname != 'crbug.com'
+    ) {
       this._newBugError = 'Invalid bug';
-      return
+      return;
     }
 
     this.push('_editValue.Bugs', this.$.newBug.value);
@@ -87,7 +93,9 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
     if (!item || !item.Expectations) {
       return false;
     }
-    let ret = item.Expectations.some((v) => { return v == val; });
+    let ret = item.Expectations.some(v => {
+      return v == val;
+    });
     return ret;
   }
 
@@ -97,8 +105,12 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
   }
 
   _toggleExpectation(evt) {
-    ga('send', 'event', this.nodeName.toLocaleLowerCase(),
-        'toggle-expectation');
+    ga(
+      'send',
+      'event',
+      this.nodeName.toLocaleLowerCase(),
+      'toggle-expectation'
+    );
     if (!this._editValue.Expectations) {
       this._editValue.Expectations = [evt.target.value];
       return;
@@ -110,15 +122,20 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
       return;
     }
 
-    this._editValue.Expectations =
-        this._editValue.Expectations.filter((v, i) => { return pos != i; });
+    this._editValue.Expectations = this._editValue.Expectations.filter(
+      (v, i) => {
+        return pos != i;
+      }
+    );
   }
 
   _hasModifier(item, val) {
     if (!item || !item.Modifiers) {
       return false;
     }
-    let ret = item.Modifiers.some((v) => { return v == val; });
+    let ret = item.Modifiers.some(v => {
+      return v == val;
+    });
     return ret;
   }
 
@@ -135,14 +152,15 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
       return;
     }
 
-    this._editValue.Modifiers =
-        this._editValue.Modifiers.filter((v, i) => { return pos != i; });
+    this._editValue.Modifiers = this._editValue.Modifiers.filter((v, i) => {
+      return pos != i;
+    });
   }
 
   _createChangeCL(evt) {
     this.fire('create-change-cl', {
-        oldValue: this.expectation,
-        newValue: this._editValue,
+      oldValue: this.expectation,
+      newValue: this._editValue,
     });
   }
 

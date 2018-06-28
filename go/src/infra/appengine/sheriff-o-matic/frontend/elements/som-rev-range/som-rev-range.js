@@ -1,7 +1,6 @@
 'use strict';
 
 class SomRevRange extends Polymer.Element {
-
   static get is() {
     return 'som-rev-range';
   }
@@ -46,28 +45,31 @@ class SomRevRange extends Polymer.Element {
     let url = `/api/v1/revrange/${start}/${end}`;
     this.$.loadingMessage.hidden = false;
     fetch(url).then(
-        (resp) => {
-          resp.text().then(
-              (bodyJson) => {
-                // remove the )]}' on the first line.
-                bodyJson = bodyJson.substr(')]}\'\n'.length);
-                let body = JSON.parse(bodyJson);
-                this._revs = body.log;
-                this.$.loadingMessage.hidden = true;
-              },
-              (reject) => {
-                console.error(reject);
-              });
-        },
-        (reject) => {
-          console.error(reject);
-        });
+      resp => {
+        resp.text().then(
+          bodyJson => {
+            // remove the )]}' on the first line.
+            bodyJson = bodyJson.substr(")]}'\n".length);
+            let body = JSON.parse(bodyJson);
+            this._revs = body.log;
+            this.$.loadingMessage.hidden = true;
+          },
+          reject => {
+            console.error(reject);
+          }
+        );
+      },
+      reject => {
+        console.error(reject);
+      }
+    );
   }
 
   _toggleCollapse() {
     this.$.collapse.toggle();
-    this._iconName =
-        this.$.collapse.opened ? 'icons:unfold-less' : 'icons:unfold-more';
+    this._iconName = this.$.collapse.opened
+      ? 'icons:unfold-less'
+      : 'icons:unfold-more';
     this._collapseMessage = this.$.collapse.opened ? 'less' : 'more';
   }
 
@@ -99,7 +101,8 @@ class SomRevRange extends Polymer.Element {
     }
 
     return this._parseCommitPosition(
-        range.positions[range.positions.length - 1]);
+      range.positions[range.positions.length - 1]
+    );
   }
 
   _regressionRange(range) {
@@ -126,10 +129,13 @@ class SomRevRange extends Polymer.Element {
     let start = end;
     if (range.positions.length > 1) {
       end = this._parseCommitPosition(
-          range.positions[range.positions.length - 1]);
+        range.positions[range.positions.length - 1]
+      );
     }
-    return 'https://test-results.appspot.com/revision_range?start=' +
-           `${start}&end=${end}`;
+    return (
+      'https://test-results.appspot.com/revision_range?start=' +
+      `${start}&end=${end}`
+    );
   }
 
   _parseCommitPosition(pos) {

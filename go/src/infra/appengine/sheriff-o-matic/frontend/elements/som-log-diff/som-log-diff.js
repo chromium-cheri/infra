@@ -1,8 +1,9 @@
 'use strict';
 
-class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
-    Polymer.Element) {
-
+class SomLogDiff extends Polymer.mixinBehaviors(
+  [LinkifyBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-log-diff';
   }
@@ -15,8 +16,8 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
       },
       _diffLines: {
         type: Array,
-        default: function () {
-        return [];
+        default: function() {
+          return [];
         },
       },
       loading: {
@@ -58,8 +59,14 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
   }
 
   _computeBuildUrl(master, builder, buildNum) {
-    return "https://build.chromium.org/p/" + master+ "/builders/"
-        + builder + "/builds/" + buildNum;
+    return (
+      'https://build.chromium.org/p/' +
+      master +
+      '/builders/' +
+      builder +
+      '/builds/' +
+      buildNum
+    );
   }
 
   _computeMaster(key) {
@@ -95,7 +102,7 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
   }
 
   _computeURL(key) {
-    return "/api/v1/logdiff/" + key;
+    return '/api/v1/logdiff/' + key;
   }
 
   _computeDiffLength(payload) {
@@ -111,7 +118,11 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
   }
 
   _computeButtonText(payload) {
-    return '● Collapse/Expand (' + this._computeDiffLength(payload) + ' common lines)';
+    return (
+      '● Collapse/Expand (' +
+      this._computeDiffLength(payload) +
+      ' common lines)'
+    );
   }
 }
 

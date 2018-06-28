@@ -7,9 +7,15 @@ const refreshDelayMs = 60 * 1000;
 const recentUngroupedResolvedMs = 24 * 3600 * 1000;
 
 class SomAlertView extends Polymer.mixinBehaviors(
-    [AnnotationManagerBehavior, AlertTypeBehavior, PostBehavior, TimeBehavior, TreeBehavior],
-    Polymer.Element) {
-
+  [
+    AnnotationManagerBehavior,
+    AlertTypeBehavior,
+    PostBehavior,
+    TimeBehavior,
+    TreeBehavior,
+  ],
+  Polymer.Element
+) {
   static get is() {
     return 'som-alert-view';
   }
@@ -105,8 +111,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
       },
       _hideJulie: {
         type: Boolean,
-        computed:
-            `_computeHideJulie(_allAlerts, _fetchedAlerts, fetchingAlerts,
+        computed: `_computeHideJulie(_allAlerts, _fetchedAlerts, fetchingAlerts,
               _fetchAlertsError, tree)`,
         value: true,
       },
@@ -120,7 +125,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
         value: {
           // The order the sections appear in the array is the order they
           // appear on the page.
-          'default': ['notifications', 'bugQueue', 'alertsList'],
+          default: ['notifications', 'bugQueue', 'alertsList'],
         },
       },
       trees: {
@@ -192,8 +197,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _treeChanged(tree) {
-    if (!tree)
-      return;
+    if (!tree) return;
 
     this._alertsData = {};
     this._alertsResolvedData = {};
@@ -207,8 +211,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _computeAlertStreams(tree) {
-    if (!tree || !tree.name)
-      return [];
+    if (!tree || !tree.name) return [];
 
     if (tree.alert_streams && tree.alert_streams.length > 0) {
       return tree.alert_streams;
@@ -218,7 +221,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _computeCurrentAlertView(examinedAlert, logdiffKey) {
-    if(logdiffKey) {
+    if (logdiffKey) {
       return 'logdiffAlert';
     }
     if (examinedAlert && examinedAlert.key) {
@@ -228,7 +231,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _computeExaminedAlert(alerts, examinedAlertKey) {
-    let examinedAlert = alerts.find((alert) => {
+    let examinedAlert = alerts.find(alert => {
       return alert.key == examinedAlertKey;
     });
     // Two possibilities if examinedAlert is undefined:
@@ -246,14 +249,13 @@ class SomAlertView extends Polymer.mixinBehaviors(
       this._fetchedAlerts = true;
     }
     if (response.status == 404) {
-      this._fetchAlertsError = 'Server responded with 404: ' +
-        stream + ' not found. ';
+      this._fetchAlertsError =
+        'Server responded with 404: ' + stream + ' not found. ';
       return false;
     }
     if (!response.ok) {
-      this._fetchAlertsError = 'Server responded with ' +
-        response.status + ': ' +
-        response.statusText;
+      this._fetchAlertsError =
+        'Server responded with ' + response.status + ': ' + response.statusText;
       return false;
     }
     return response.json();
@@ -266,25 +268,30 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
   _alertsSetData(json, stream) {
     // Ignore old requests that finished after tree switch.
-    if (!this._alertStreams.includes(stream))
-      return;
+    if (!this._alertStreams.includes(stream)) return;
 
     if (json) {
       if (json.swarming) {
         this.set('_swarmingAlerts', json.swarming);
       }
       if (json.alerts && json.alerts.length) {
-        this.set(['_alertsData', this._alertStreamVarName(stream)],
-                 json.alerts);
+        this.set(
+          ['_alertsData', this._alertStreamVarName(stream)],
+          json.alerts
+        );
         this.alertsTimes = {};
         if (json.timestamp) {
-          this.set(['alertsTimes', this._alertStreamVarName(stream)],
-                  json.timestamp);
+          this.set(
+            ['alertsTimes', this._alertStreamVarName(stream)],
+            json.timestamp
+          );
         }
       }
       if (json.resolved && json.resolved.length) {
-        this.set(['_alertsResolvedData', this._alertStreamVarName(stream)],
-                 json.resolved);
+        this.set(
+          ['_alertsResolvedData', this._alertStreamVarName(stream)],
+          json.resolved
+        );
       }
     }
   }
@@ -294,7 +301,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
     if (alertStreams.length > 0) {
       this._fetchedAlerts = false;
 
-      alertStreams.forEach((stream) => {
+      alertStreams.forEach(stream => {
         let apis = ['unresolved'];
         if (this._hasResolved(stream)) {
           apis.push('resolved');
@@ -306,11 +313,19 @@ class SomAlertView extends Polymer.mixinBehaviors(
           if (window.location.href.indexOf('useMilo') != -1) {
             base = base + 'milo.';
           }
-          window.fetch(base + stream, {credentials: 'include'})
-              .then((resp) => {return this._handleAlertsResponse(resp,
-                                                                 stream)},
-                    (error) => {this._handleAlertsError(error)})
-              .then((json) => {this._alertsSetData(json, stream)});
+          window
+            .fetch(base + stream, { credentials: 'include' })
+            .then(
+              resp => {
+                return this._handleAlertsResponse(resp, stream);
+              },
+              error => {
+                this._handleAlertsError(error);
+              }
+            )
+            .then(json => {
+              this._alertsSetData(json, stream);
+            });
         }
       });
     }
@@ -344,7 +359,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
     }
     alertsData = alertsData.base;
     if (!(alertsResolvedData && alertsResolvedData.base)) {
-      alertsResolvedData = {}
+      alertsResolvedData = {};
     } else {
       alertsResolvedData = alertsResolvedData.base;
     }
@@ -352,16 +367,20 @@ class SomAlertView extends Polymer.mixinBehaviors(
     let allAlerts = [];
     let groups = {};
     this._computeAlertsSet(alertsData, false, annotations, allAlerts, groups);
-    this._computeAlertsSet(alertsResolvedData, true, annotations, allAlerts,
-                           groups);
+    this._computeAlertsSet(
+      alertsResolvedData,
+      true,
+      annotations,
+      allAlerts,
+      groups
+    );
 
     allAlerts = this._sortAlerts(allAlerts, annotations);
     allAlerts = this._filterUngroupedResolved(allAlerts);
     return allAlerts;
   }
 
-  _computeAlertsSet(alertsData, resolved, annotations, alertItems,
-                              groups) {
+  _computeAlertsSet(alertsData, resolved, annotations, alertItems, groups) {
     for (let tree in alertsData) {
       let alerts = alertsData[tree];
       if (!alerts) {
@@ -369,8 +388,13 @@ class SomAlertView extends Polymer.mixinBehaviors(
       }
 
       for (let i in alerts) {
-        this._computeAlert(alerts[i], resolved, annotations, alertItems,
-                           groups);
+        this._computeAlert(
+          alerts[i],
+          resolved,
+          annotations,
+          alertItems,
+          groups
+        );
       }
     }
   }
@@ -391,11 +415,11 @@ class SomAlertView extends Polymer.mixinBehaviors(
           links: [],
           tags: [],
           type: alert.type,
-          extension: {stages: [], builders: [], grouped: true},
+          extension: { stages: [], builders: [], grouped: true },
           grouped: true,
           alerts: [],
           resolved: resolved,
-        }
+        };
 
         // Group name is stored using the groupID annotation.
         let groupAnn = this.computeAnnotation(annotations, group);
@@ -420,11 +444,16 @@ class SomAlertView extends Polymer.mixinBehaviors(
       if (alert.tags) group.tags = group.tags.concat(alert.tags);
 
       if (alert.extension) {
-        this._mergeStages(group.extension.stages, alert.extension.stages,
-                          alert.extension.builders);
-        this._mergeBuilders(group.extension.builders,
-                            alert.extension.builders,
-                            alert.extension.stages);
+        this._mergeStages(
+          group.extension.stages,
+          alert.extension.stages,
+          alert.extension.builders
+        );
+        this._mergeBuilders(
+          group.extension.builders,
+          alert.extension.builders,
+          alert.extension.stages
+        );
         // TODO(martiniss): Comment this back in once the logic is robust.
         // Right now this isn't very useful if you actually want to use these
         // regression ranges to determine which alerts should be grouped
@@ -432,8 +461,10 @@ class SomAlertView extends Polymer.mixinBehaviors(
         // is pretty low, so I think disabling this for now should be ok, and
         // fairly unnoticed.
         //this._mergeRegressionRanges(group.extension, alert.extension);
-        group.extension.reason = this._mergeReason(group.extension,
-                                                   alert.extension);
+        group.extension.reason = this._mergeReason(
+          group.extension,
+          alert.extension
+        );
       }
       group.alerts.push(alert);
       if (resolved) {
@@ -446,7 +477,11 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _mergeReason(groupExtension, alertExtension) {
-    if (!alertExtension.reason || !alertExtension.reason.test_names || alertExtension.reason.test_names.length == 0) {
+    if (
+      !alertExtension.reason ||
+      !alertExtension.reason.test_names ||
+      alertExtension.reason.test_names.length == 0
+    ) {
       return alertExtension.reason;
     }
 
@@ -454,8 +489,16 @@ class SomAlertView extends Polymer.mixinBehaviors(
       return alertExtension.reason;
     }
 
-    if (alertExtension.reason.test_names.length != groupExtension.reason.test_names.length) {
-      console.error(alertExtension.reason.test_names + " is not equal to " + groupExtension.reason.test_names + " but they were merged together. This should never happen, because merging is done server side by looking at the reason data.");
+    if (
+      alertExtension.reason.test_names.length !=
+      groupExtension.reason.test_names.length
+    ) {
+      console.error(
+        alertExtension.reason.test_names +
+          ' is not equal to ' +
+          groupExtension.reason.test_names +
+          ' but they were merged together. This should never happen, because merging is done server side by looking at the reason data.'
+      );
     } else {
       return groupExtension.reason;
     }
@@ -472,7 +515,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
     }
 
     let byRepo = {};
-    groupExtension.regression_ranges.forEach((range) => {
+    groupExtension.regression_ranges.forEach(range => {
       if (!range) return;
       if (!byRepo[range.repo]) {
         byRepo[range.repo] = [];
@@ -481,7 +524,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
       byRepo[range.repo].push(range);
     });
 
-    alertExtension.regression_ranges.forEach((range) => {
+    alertExtension.regression_ranges.forEach(range => {
       if (!range) return;
       if (!byRepo[range.repo]) {
         byRepo[range.repo] = [];
@@ -493,7 +536,8 @@ class SomAlertView extends Polymer.mixinBehaviors(
     groupExtension.regression_ranges = [];
     for (let repo in byRepo) {
       groupExtension.regression_ranges.push(
-          byRepo[repo].reduce(this._mergeRegressionRange.bind(this)));
+        byRepo[repo].reduce(this._mergeRegressionRange.bind(this))
+      );
     }
   }
 
@@ -538,17 +582,21 @@ class SomAlertView extends Polymer.mixinBehaviors(
     let lower = Math.max(gRR[0], aRR[0]);
     let upper = Math.min(gRR[gRR.length - 1], aRR[aRR.length - 1]);
     if (lower > upper) {
-      console.warn("Bad regression ranges", gRR, aRR)
+      console.warn('Bad regression ranges', gRR, aRR);
       return {
         repo: groupRange.repo,
-        error: "Invalid regression range",
-        explanation: `Two regression ranges, ${gRR[0]} - ${gRR[gRR.length - 1]} and ${aRR[0]} - ${aRR[aRR.length-1]}, were merged together, but don't share any common commit positions. This probably means this alert should be split into a few different alerts, each with different root causes.`,
-        bad_range: [lower, upper]
+        error: 'Invalid regression range',
+        explanation: `Two regression ranges, ${gRR[0]} - ${
+          gRR[gRR.length - 1]
+        } and ${aRR[0]} - ${
+          aRR[aRR.length - 1]
+        }, were merged together, but don't share any common commit positions. This probably means this alert should be split into a few different alerts, each with different root causes.`,
+        bad_range: [lower, upper],
       };
     }
 
     let copy = Object.assign({}, groupRange);
-    copy.positions = [lower, upper].map((cp) => {
+    copy.positions = [lower, upper].map(cp => {
       return 'refs/heads/master@{#' + cp + '}';
     });
     return copy;
@@ -666,20 +714,23 @@ class SomAlertView extends Polymer.mixinBehaviors(
       // Ungrouped, resolved alerts: display for 1 day.
       let alert_time = moment(alert.start_time * 1000);
       let now = moment(new Date());
-      return (now - alert_time) < recentUngroupedResolvedMs;
+      return now - alert_time < recentUngroupedResolvedMs;
     });
   }
 
   _filterAlerts(allAlerts, pattern) {
-    let filteredAlerts = pattern ? this._filterByPattern(allAlerts, pattern) :
-                                   allAlerts;
+    let filteredAlerts = pattern
+      ? this._filterByPattern(allAlerts, pattern)
+      : allAlerts;
     return filteredAlerts;
   }
 
   _searchAlert(alert, re) {
-    if ((alert.key && alert.key.match(re)) ||
-        (alert.title && alert.title.match(re)) ||
-        (alert.body && alert.body.match(re))) {
+    if (
+      (alert.key && alert.key.match(re)) ||
+      (alert.title && alert.title.match(re)) ||
+      (alert.body && alert.body.match(re))
+    ) {
       return true;
     }
 
@@ -745,9 +796,11 @@ class SomAlertView extends Polymer.mixinBehaviors(
       if (extension.stages) {
         for (let stage of extension.stages) {
           let name_status = stage.name + ' ' + stage.status;
-          if (name_status.match(re) ||
-              this._searchLinks(stage.links, re) ||
-              this._searchNotes(stage.notes, re)) {
+          if (
+            name_status.match(re) ||
+            this._searchLinks(stage.links, re) ||
+            this._searchNotes(stage.notes, re)
+          ) {
             return true;
           }
         }
@@ -767,8 +820,10 @@ class SomAlertView extends Polymer.mixinBehaviors(
         }
       }
       if (extension.reason) {
-        if ((extension.reason.name && extension.reason.name.match(re)) ||
-            this._searchNotes(extension.reason.test_names, re)) {
+        if (
+          (extension.reason.name && extension.reason.name.match(re)) ||
+          this._searchNotes(extension.reason.test_names, re)
+        ) {
           return true;
         }
       }
@@ -780,9 +835,9 @@ class SomAlertView extends Polymer.mixinBehaviors(
   _filterByPattern(alerts, pattern) {
     // Treat pattern as case-insensitive, unless there is a capital letter
     // in the pattern.
-    let re = RegExp(pattern, pattern.match(/[A-Z]/) ? "" : "i");
-    return alerts.filter((alert) => {
-      return this._searchAlert(alert, re)
+    let re = RegExp(pattern, pattern.match(/[A-Z]/) ? '' : 'i');
+    return alerts.filter(alert => {
+      return this._searchAlert(alert, re);
     });
   }
 
@@ -792,13 +847,19 @@ class SomAlertView extends Polymer.mixinBehaviors(
     }
 
     // extension is a list of extensions.
-    let mergedExtension = {stages: [], builders: []};
+    let mergedExtension = { stages: [], builders: [] };
     for (let i in extension) {
       let subExtension = extension[i];
-      this._mergeStages(mergedExtension.stages, subExtension.stages,
-                        subExtension.builders);
-      this._mergeBuilders(mergedExtension.builders, subExtension.builders,
-                          subExtension.stages);
+      this._mergeStages(
+        mergedExtension.stages,
+        subExtension.stages,
+        subExtension.builders
+      );
+      this._mergeBuilders(
+        mergedExtension.builders,
+        subExtension.builders,
+        subExtension.stages
+      );
     }
 
     return mergedExtension;
@@ -811,7 +872,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _mergeStage(mergedStages, stage, builders) {
-    let merged = mergedStages.find((s) => {
+    let merged = mergedStages.find(s => {
       return s.name == stage.name;
     });
 
@@ -846,21 +907,25 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _mergeBuilder(mergedBuilders, builder, stages) {
-    let merged = mergedBuilders.find((b) => {
+    let merged = mergedBuilders.find(b => {
       // TODO: In the future actually merge these into a single entry.
-      return b.name == builder.name &&
-             b.first_failure == builder.first_failure &&
-             b.latest_failure == builder.latest_failure;
+      return (
+        b.name == builder.name &&
+        b.first_failure == builder.first_failure &&
+        b.latest_failure == builder.latest_failure
+      );
     });
 
     if (!merged) {
-      merged = Object.assign({stages: []}, builder);
+      merged = Object.assign({ stages: [] }, builder);
       mergedBuilders.push(merged);
     }
 
     merged.start_time = Math.min(merged.start_time, builder.start_time);
-    merged.first_failure =
-        Math.min(merged.first_failure, builder.first_failure);
+    merged.first_failure = Math.min(
+      merged.first_failure,
+      builder.first_failure
+    );
     if (builder.latest_failure > merged.latest_failure) {
       merged.url = builder.url;
       merged.latest_failure = builder.latest_failure;
@@ -869,10 +934,20 @@ class SomAlertView extends Polymer.mixinBehaviors(
     merged.stages = merged.stages.concat(stages);
   }
 
-  _computeHideJulie(alerts, fetchedAlerts, fetchingAlerts,
-                              fetchAlertsError, tree) {
-    if (fetchingAlerts || !fetchedAlerts || !alerts ||
-        fetchAlertsError !== '' || !tree) {
+  _computeHideJulie(
+    alerts,
+    fetchedAlerts,
+    fetchingAlerts,
+    fetchAlertsError,
+    tree
+  ) {
+    if (
+      fetchingAlerts ||
+      !fetchedAlerts ||
+      !alerts ||
+      fetchAlertsError !== '' ||
+      !tree
+    ) {
       return true;
     }
     return alerts.length > 0;
@@ -890,8 +965,9 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
       if (category == AlertSeverity.InfraFailure) {
         // Put trooperable alerts into "Infra failures" on sheriff views
-        return this.isTrooperAlertType(alert.type) ||
-               alert.severity == category;
+        return (
+          this.isTrooperAlertType(alert.type) || alert.severity == category
+        );
       }
       return alert.severity == category;
     }, this);
@@ -953,10 +1029,13 @@ class SomAlertView extends Polymer.mixinBehaviors(
     // - must not be with itself
     // - must not consist of two groups
     // - must be unresolved or grouped
-    return alerts.filter((a) => {
-      return a.type == alert.type && a.key != alert.key &&
-             (!alert.grouped || !a.grouped) &&
-             (!a.resolved || a.grouped);
+    return alerts.filter(a => {
+      return (
+        a.type == alert.type &&
+        a.key != alert.key &&
+        (!alert.grouped || !a.grouped) &&
+        (!a.resolved || a.grouped)
+      );
     });
   }
 
@@ -981,8 +1060,10 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _handleLinkBugBulk(evt) {
-    this.$.annotations.handleLinkBug(this._checkedAlerts,
-                                     this._uncheckAll.bind(this));
+    this.$.annotations.handleLinkBug(
+      this._checkedAlerts,
+      this._uncheckAll.bind(this)
+    );
   }
 
   _handleRemoveBug(evt) {
@@ -996,8 +1077,10 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _handleSnoozeBulk(evt) {
-    this.$.annotations.handleSnooze(this._checkedAlerts,
-                                    this._uncheckAll.bind(this));
+    this.$.annotations.handleSnooze(
+      this._checkedAlerts,
+      this._uncheckAll.bind(this)
+    );
   }
 
   _handleGroupBulk(evt) {
@@ -1009,7 +1092,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
   // This opens the bulk ungroup dialog.
   _handleUngroupBulk(evt) {
-    let groups = this._checkedAlerts.filter((alert) => {
+    let groups = this._checkedAlerts.filter(alert => {
       return alert && alert.grouped;
     });
 
@@ -1023,9 +1106,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
       checkedKeys.add(evt.detail[i].key);
     }
 
-    let categories = Polymer.dom(this.root).querySelectorAll(
-      '.alert-category'
-    );
+    let categories = Polymer.dom(this.root).querySelectorAll('.alert-category');
     for (let i = 0; i < categories.length; i++) {
       categories[i].checkKeys(checkedKeys, true);
     }
@@ -1033,7 +1114,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
   _hasGroupAll(checkedAlerts) {
     // If more than two of the checked alerts are a group...
-    let groups = checkedAlerts.filter((alert) => {
+    let groups = checkedAlerts.filter(alert => {
       return alert && alert.grouped;
     });
     return checkedAlerts.length > 1 && groups.length < 2;
@@ -1041,7 +1122,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
   _hasUngroupAll(checkedAlerts) {
     // If more than two of the checked alerts are a group...
-    let groups = checkedAlerts.filter((alert) => {
+    let groups = checkedAlerts.filter(alert => {
       return alert && alert.grouped;
     });
     return groups.length > 0;
@@ -1083,16 +1164,16 @@ class SomAlertView extends Polymer.mixinBehaviors(
   _resolveAlerts(alerts, resolved) {
     let tree = this.tree.name;
     let url = '/api/v1/resolve/' + encodeURIComponent(tree);
-    let keys = alerts.map((a) => {
+    let keys = alerts.map(a => {
       return a.key;
     });
     let request = {
-      'keys': keys,
-      'resolved': resolved,
+      keys: keys,
+      resolved: resolved,
     };
     this.postJSON(url, request)
-        .then(jsonParsePromise)
-        .then(this._resolveResponse.bind(this));
+      .then(jsonParsePromise)
+      .then(this._resolveResponse.bind(this));
   }
 
   _findAlertIndexByKey(alerts, key) {
@@ -1113,13 +1194,13 @@ class SomAlertView extends Polymer.mixinBehaviors(
       let alert;
       if (index != -1) {
         alert = alerts[index];
-        this.splice(['_alertsData', response.tree], index, 1 );
+        this.splice(['_alertsData', response.tree], index, 1);
       } else {
         let alerts = this._alertsResolvedData[response.tree];
         index = this._findAlertIndexByKey(alerts, key);
-        if (index != -1 ) {
+        if (index != -1) {
           alert = alerts[index];
-          this.splice(['_alertsResolvedData', response.tree], index, 1 );
+          this.splice(['_alertsResolvedData', response.tree], index, 1);
         }
       }
 
@@ -1137,9 +1218,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _handleChecked(evt) {
-    let categories = Polymer.dom(this.root).querySelectorAll(
-      '.alert-category'
-    );
+    let categories = Polymer.dom(this.root).querySelectorAll('.alert-category');
     let checked = [];
     for (let i = 0; i < categories.length; i++) {
       checked = checked.concat(categories[i].checkedAlerts);
@@ -1148,9 +1227,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
   }
 
   _uncheckAll(evt) {
-    let categories = Polymer.dom(this.root).querySelectorAll(
-      '.alert-category'
-    );
+    let categories = Polymer.dom(this.root).querySelectorAll('.alert-category');
     for (let i = 0; i < categories.length; i++) {
       categories[i].uncheckAll();
     }

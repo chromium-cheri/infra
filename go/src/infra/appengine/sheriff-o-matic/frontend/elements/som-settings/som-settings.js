@@ -1,7 +1,6 @@
 'use strict';
 
 class SomSettings extends Polymer.Element {
-
   static get is() {
     return 'som-settings';
   }

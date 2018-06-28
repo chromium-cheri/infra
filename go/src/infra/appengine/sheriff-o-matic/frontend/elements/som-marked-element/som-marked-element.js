@@ -1,7 +1,6 @@
 'use strict';
 
 class SomMarkedElement extends Polymer.Element {
-
   static get is() {
     return 'som-marked-element';
   }
@@ -14,9 +13,7 @@ class SomMarkedElement extends Polymer.Element {
   }
 
   static get observers() {
-    return [
-      'render(markdown, _markdownElement)'
-    ];
+    return ['render(markdown, _markdownElement)'];
   }
 
   ready() {
@@ -39,7 +36,7 @@ class SomMarkedElement extends Polymer.Element {
       breaks: true,
       sanitize: true,
       pedantic: false,
-      smartypants: false
+      smartypants: false,
     };
 
     Polymer.dom(element).innerHTML = marked(markdown, opts);
@@ -51,10 +48,13 @@ class SomMarkedElement extends Polymer.Element {
     // not a loss in security.
     try {
       let prot = decodeURIComponent(unescape(href))
-                     .replace(/[^\w:]/g, '')
-                     .toLowerCase();
-      if (prot.indexOf('javascript:') === 0 ||
-          prot.indexOf('vbscript:') === 0 || prot.indexOf('data:') === 0) {
+        .replace(/[^\w:]/g, '')
+        .toLowerCase();
+      if (
+        prot.indexOf('javascript:') === 0 ||
+        prot.indexOf('vbscript:') === 0 ||
+        prot.indexOf('data:') === 0
+      ) {
         return false;
       }
     } catch (e) {
@@ -65,8 +65,7 @@ class SomMarkedElement extends Polymer.Element {
 
   _getLinkRenderer() {
     return (href, title, text) => {
-      if (!this._hrefIsAllowed(href))
-        return text;
+      if (!this._hrefIsAllowed(href)) return text;
       return `<a href="${href}" target="_blank">${text}</a>`;
     };
   }

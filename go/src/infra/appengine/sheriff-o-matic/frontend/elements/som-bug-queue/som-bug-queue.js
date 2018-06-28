@@ -3,7 +3,6 @@
 const UNSET_PRIORITY = Number.MAX_SAFE_INTEGER;
 
 class SomBugQueue extends Polymer.Element {
-
   static get is() {
     return 'som-bug-queue';
   }
@@ -83,14 +82,14 @@ class SomBugQueue extends Polymer.Element {
     }
 
     if (this._activeRequests) {
-      this._activeRequests.forEach((req) => {
+      this._activeRequests.forEach(req => {
         req.abort();
       });
     }
 
     let requests = [this.$.bugQueueAjax.generateRequest()];
 
-    let promises = requests.map((r) => {
+    let promises = requests.map(r => {
       return r.completes;
     });
 
@@ -125,33 +124,42 @@ class SomBugQueue extends Polymer.Element {
 
   _computeBugsByPriority(bugs) {
     // update last updated time as relative time
-    for(var i = 0; i < bugs.length; i++) {
+    for (var i = 0; i < bugs.length; i++) {
       if (bugs[i].updated) {
-        bugs[i].updated = moment.tz(bugs[i].updated, 'Atlantic/Reykjavik').fromNow();
+        bugs[i].updated = moment
+          .tz(bugs[i].updated, 'Atlantic/Reykjavik')
+          .fromNow();
       }
     }
-    let buckets = bugs.reduce((function(obj, b) {
-                                let p = this._computePriority(b);
-                                if (!(p in obj)) {
-                                  obj[p] = [b];
-                                } else {
-                                  obj[p].push(b);
-                                }
-                                return obj;
-                              }).bind(this),
-                              {});
+    let buckets = bugs.reduce(
+      function(obj, b) {
+        let p = this._computePriority(b);
+        if (!(p in obj)) {
+          obj[p] = [b];
+        } else {
+          obj[p].push(b);
+        }
+        return obj;
+      }.bind(this),
+      {}
+    );
 
     // Flatten the buckets into an array for use in dom-repeat.
-    let result = Object.keys(buckets).sort().map(function(key) {
-      return {'priority': key, 'bugs': buckets[key]};
-    });
+    let result = Object.keys(buckets)
+      .sort()
+      .map(function(key) {
+        return { priority: key, bugs: buckets[key] };
+      });
     return result;
   }
 
   _computeHideBugQueue(bugQueueLabel) {
     // No loading or empty message is shown unless a bug queue exists.
-    return !bugQueueLabel || bugQueueLabel === '' ||
-           bugQueueLabel === 'Performance-Sheriff-BotHealth';
+    return (
+      !bugQueueLabel ||
+      bugQueueLabel === '' ||
+      bugQueueLabel === 'Performance-Sheriff-BotHealth'
+    );
   }
 
   _computePriority(bug) {
@@ -178,9 +186,11 @@ class SomBugQueue extends Polymer.Element {
       return [];
     }
     bugQueueLabel = bugQueueLabel || '';
-    return labels.filter((label) => {
-      return label.toLowerCase() != bugQueueLabel.toLowerCase() &&
-             !label.match(/^Pri-(\d)$/);
+    return labels.filter(label => {
+      return (
+        label.toLowerCase() != bugQueueLabel.toLowerCase() &&
+        !label.match(/^Pri-(\d)$/)
+      );
     });
   }
 
@@ -224,8 +234,9 @@ class SomBugQueue extends Polymer.Element {
       let collapse = this.shadowRoot.querySelector('#' + id);
 
       collapse.opened = false;
-      this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+      this.shadowRoot.querySelector(
+        '#toggleIconPri' + pri
+      ).icon = this._computeCollapseIcon(collapse.opened);
     }
   }
 
@@ -236,8 +247,9 @@ class SomBugQueue extends Polymer.Element {
       let collapse = this.shadowRoot.querySelector('#' + id);
 
       collapse.opened = true;
-      this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+      this.shadowRoot.querySelector(
+        '#toggleIconPri' + pri
+      ).icon = this._computeCollapseIcon(collapse.opened);
     }
 
     this._opened = true;
@@ -253,8 +265,9 @@ class SomBugQueue extends Polymer.Element {
     } else {
       collapse.toggle();
 
-      this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+      this.shadowRoot.querySelector(
+        '#toggleIconPri' + pri
+      ).icon = this._computeCollapseIcon(collapse.opened);
     }
   }
 

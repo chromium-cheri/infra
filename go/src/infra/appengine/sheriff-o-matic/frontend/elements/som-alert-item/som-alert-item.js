@@ -1,9 +1,9 @@
 'use strict';
 
 class SomAlertItem extends Polymer.mixinBehaviors(
-    [LinkifyBehavior, AlertTypeBehavior, TimeBehavior, TreeBehavior],
-    Polymer.Element) {
-
+  [LinkifyBehavior, AlertTypeBehavior, TimeBehavior, TreeBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-alert-item';
   }
@@ -82,11 +82,11 @@ class SomAlertItem extends Polymer.mixinBehaviors(
       },
       _duration: {
         type: String,
-        computed: '_calculateDuration(alert)'
+        computed: '_calculateDuration(alert)',
       },
       _latestTime: {
         type: String,
-        computed: '_formatTimestamp(alert.time)'
+        computed: '_formatTimestamp(alert.time)',
       },
       _numComments: {
         type: Number,
@@ -110,11 +110,12 @@ class SomAlertItem extends Polymer.mixinBehaviors(
       },
       _isCollapsed: {
         type: Boolean,
-        computed: '_computeIsCollapsed(openState, alert, annotation, collapseByDefault)',
+        computed:
+          '_computeIsCollapsed(openState, alert, annotation, collapseByDefault)',
       },
       _startTime: {
         type: String,
-        computed: '_formatTimestamp(alert.start_time)'
+        computed: '_formatTimestamp(alert.start_time)',
       },
       _groupNameInput: Object,
       collapseByDefault: Boolean,
@@ -134,11 +135,11 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     // bugData is a map with the bug ids used as keys.
     let bugs = annotation.bugs;
     if (!bugs) return [];
-    return bugs.map((bug) => {
+    return bugs.map(bug => {
       if (annotation.bugData && bug in annotation.bugData) {
         return annotation.bugData[bug];
       }
-      return {'id': bug};
+      return { id: bug };
     });
   }
 
@@ -175,8 +176,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _computeSnoozeTimeLeft(snoozeTime) {
-    if (!snoozeTime)
-      return '';
+    if (!snoozeTime) return '';
     let now = moment(new Date());
     let later = moment(snoozeTime);
     let duration = moment.duration(later.diff(now));
@@ -194,7 +194,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _computeCssClass(snoozed, resolved) {
-    return (snoozed || resolved) ? 'dimmed' : '';
+    return snoozed || resolved ? 'dimmed' : '';
   }
 
   _computeHasUngroup(alert) {
@@ -242,7 +242,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     if (this.annotation.snoozed) {
       this.fire('annotation-change', {
         type: 'remove',
-        change: {'snoozeTime': true},
+        change: { snoozeTime: true },
       });
     } else {
       this.fire('snooze');
@@ -272,7 +272,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
     this.fire('annotation-change', {
       type: 'add',
-      change: {'group_id': value},
+      change: { group_id: value },
     });
   }
 
@@ -287,7 +287,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
     if (selected && alert.grouped && alert.alerts) {
       // This alert is a group, search for the selected sub-alert.
-      let subAlert = alert.alerts.find((a) => {
+      let subAlert = alert.alerts.find(a => {
         return a.key == selected;
       });
 
@@ -309,7 +309,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     if (!links) {
       return [];
     }
-    return links.filter((link) => {
+    return links.filter(link => {
       return link.title && link.title.indexOf('(failed)') > -1;
     });
   }

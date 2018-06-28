@@ -8,8 +8,13 @@
  * @customElement
  * @polymer
  */
-class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, PostBehavior], Polymer.Element) {
-  static get is() { return 'som-file-bug'; }
+class SomFileBug extends Polymer.mixinBehaviors(
+  [AnnotationManagerBehavior, PostBehavior],
+  Polymer.Element
+) {
+  static get is() {
+    return 'som-file-bug';
+  }
 
   static get properties() {
     return {
@@ -59,7 +64,7 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
       filedBugId: String,
       /** Autocomplete-d cc suggestions. */
       ccSuggestions: Array,
-    }
+    };
   }
 
   open() {
@@ -72,30 +77,31 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
 
   _creatorChanged(creator) {
     if (!this.$.cc.selectedUsers || !this.$.cc.selectedUsers.length) {
-      this.$.cc.selectedUsers = [{userId: creator, email: creator}];
+      this.$.cc.selectedUsers = [{ userId: creator, email: creator }];
     }
   }
 
   _fileBug() {
     let error = false;
-    if (this.$.summary.value == "") {
+    if (this.$.summary.value == '') {
       error = true;
       this.$.summary.invalid = true;
     }
-    if (this.$.description.value == "") {
+    if (this.$.description.value == '') {
       error = true;
       this.$.description.invalid = true;
     }
     if (error) {
-      this._fileBugErrorMessage = 'Please fill in summary and description fields.'
-      return
+      this._fileBugErrorMessage =
+        'Please fill in summary and description fields.';
+      return;
     } else {
       let labels = this._stringToArray(this.$.labels.value);
       if (this.priority) {
         labels.push(this.priority);
       }
 
-      let selectedUsers = this.$.cc.selectedUsers.map((u) => {
+      let selectedUsers = this.$.cc.selectedUsers.map(u => {
         return u.email;
       });
 
@@ -104,15 +110,15 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
         Description: this.$.description.value,
         Cc: selectedUsers,
         Labels: labels,
-      }
+      };
 
-      return this
-          .postJSON('/api/v1/filebug/', bugData)
-          .then(jsonParsePromise)
-          .catch((error) => {
-            this._fileBugErrorMessage = 'Error trying to create new issue: ' + error;
-          })
-          .then(this._fileBugResponse.bind(this));
+      return this.postJSON('/api/v1/filebug/', bugData)
+        .then(jsonParsePromise)
+        .catch(error => {
+          this._fileBugErrorMessage =
+            'Error trying to create new issue: ' + error;
+        })
+        .then(this._fileBugResponse.bind(this));
     }
   }
 
@@ -120,7 +126,8 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
     if (response.issue && response.issue.id) {
       this.filedBugId = response.issue.id.toString();
     } else {
-       this._fileBugErrorMessage = 'Error, no issue or issue id found: ' + response;
+      this._fileBugErrorMessage =
+        'Error, no issue or issue id found: ' + response;
     }
 
     this.fire('success');
@@ -133,14 +140,14 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
   }
 
   _arrayToString(arr) {
-    return arr.join(", ");
+    return arr.join(', ');
   }
 
   _stringToArray(str) {
-    if (str && str != "") {
-      return str.split(",").map(item => {
+    if (str && str != '') {
+      return str.split(',').map(item => {
         return item.trim();
-      })
+      });
     }
     return [];
   }
@@ -155,17 +162,20 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
 
     // TODO: Determine if this call should be debounced. The on-input event
     // might already do some debouncing for us, but we should verify.
-    fetch('/_/autocomplete/' + encodeURIComponent(query),
-      {credentials: 'include'}).then((resp) => {
+    fetch('/_/autocomplete/' + encodeURIComponent(query), {
+      credentials: 'include',
+    })
+      .then(resp => {
         return resp.json();
-      }).then((json) => {
-        let suggestions = json.map((email) => {
-          return {userId: email, email: email};
+      })
+      .then(json => {
+        let suggestions = json.map(email => {
+          return { userId: email, email: email };
         });
 
         // Filter out already selected emails from suggestions.
-        let selectedUserIds = this.$.cc.selectedUsers.map((user) => {
-            return user.userId;
+        let selectedUserIds = this.$.cc.selectedUsers.map(user => {
+          return user.userId;
         });
 
         this.ccSuggestions = [];
@@ -175,8 +185,8 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
             this.ccSuggestions.push(user);
           }
         }
-
-      }).catch((err) => {
+      })
+      .catch(err => {
         console.error(err);
       });
   }

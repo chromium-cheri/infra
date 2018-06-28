@@ -9,8 +9,9 @@ const DefaultSnoozeTimes = {
 const ONE_MIN_MS = 1000 * 60;
 
 class SomAnnotations extends Polymer.mixinBehaviors(
-    [AnnotationManagerBehavior, PostBehavior, AlertTypeBehavior], Polymer.Element) {
-
+  [AnnotationManagerBehavior, PostBehavior, AlertTypeBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-annotations';
   }
@@ -48,7 +49,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       _commentsModelAnnotation: {
         type: Object,
         computed:
-            '_computeCommentsModelAnnotation(annotations, _commentsModel)',
+          '_computeCommentsModelAnnotation(annotations, _commentsModel)',
       },
       _commentsHidden: {
         type: Boolean,
@@ -98,7 +99,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   fetch() {
     this.annotationError.action = 'Fetching all annotations';
-    this.fetchAnnotations().catch((error) => {
+    this.fetchAnnotations().catch(error => {
       let old = this.annotationError;
       this.annotationError.message = error;
       this.notifyPath('annotationError.message');
@@ -107,12 +108,15 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   // Fetches new annotations from the server.
   fetchAnnotations() {
-    return window.fetch('/api/v1/annotations/' + this.tree.name, {credentials: 'include'})
-        .then(jsonParsePromise)
-        .then((req) => {
-          this._annotationsResp = [];
-          this._annotationsResp = req;
-        });
+    return window
+      .fetch('/api/v1/annotations/' + this.tree.name, {
+        credentials: 'include',
+      })
+      .then(jsonParsePromise)
+      .then(req => {
+        this._annotationsResp = [];
+        this._annotationsResp = req;
+      });
   }
 
   // Send an annotation change. Also updates the in memory annotation
@@ -121,17 +125,19 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   // annotation change.
   sendAnnotation(key, type, change) {
     change.key = key;
-    return this
-        .postJSON('/api/v1/annotations/' + this.tree.name + '/' + type, change)
-        .then(jsonParsePromise)
-        .then(this._postResponse.bind(this));
+    return this.postJSON(
+      '/api/v1/annotations/' + this.tree.name + '/' + type,
+      change
+    )
+      .then(jsonParsePromise)
+      .then(this._postResponse.bind(this));
   }
 
   _computeAnnotations(annotationsJson) {
     let annotations = {};
     annotationsJson = annotationsJson || [];
 
-    annotationsJson.forEach((ann) => {
+    annotationsJson.forEach(ann => {
       let key = decodeURIComponent(ann.key);
       annotations[key] = ann;
     });
@@ -147,7 +153,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     let annotations = this.annotations;
     annotations[decodeURIComponent(response.key)] = response;
     let newArray = [];
-    Object.keys(annotations).forEach((k) => {
+    Object.keys(annotations).forEach(k => {
       k = decodeURIComponent(k);
       newArray.push(annotations[k]);
     });
@@ -161,12 +167,12 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   handleAnnotation(alert, detail) {
     this.annotationError.action = 'Fetching all annotations';
     this.sendAnnotation(alert.key, detail.type, detail.change)
-        .then((response) => {})
-        .catch((error) => {
-          let old = this.annotationError;
-          this.annotationError.message = error;
-          this.notifyPath('annotationError.message');
-        });
+      .then(response => {})
+      .catch(error => {
+        let old = this.annotationError;
+        this.annotationError.message = error;
+        this.notifyPath('annotationError.message');
+      });
   }
 
   handleComment(alert) {
@@ -209,7 +215,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   handleRemoveBug(alert, detail) {
     this.$.removeBugDialog.open();
-    this._removeBugModel = Object.assign({alert: alert}, detail);
+    this._removeBugModel = Object.assign({ alert: alert }, detail);
     this._removeBugErrorMessage = '';
   }
 
@@ -236,20 +242,22 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _linkNewBug() {
     // TODO(zhangtiff): Move annotation creation to the backend.
-    let data = {bugs: [this.$.fileBug.filedBugId]};
-    let promises = this._fileBugModel.map((alert) => {
+    let data = { bugs: [this.$.fileBug.filedBugId] };
+    let promises = this._fileBugModel.map(alert => {
       return this.sendAnnotation(alert.key, 'add', data);
-    })
+    });
     Promise.all(promises).then(
-        (response) => {
-    this.$.fileBug.showBugFiledDialog();
+      response => {
+        this.$.fileBug.showBugFiledDialog();
 
-          if (this._fileBugCallback) {
-            this._fileBugCallback();
-          }
-        }, (error) => {
-          this.$.fileBug.fileBugErrorMessage = error;
-        });
+        if (this._fileBugCallback) {
+          this._fileBugCallback();
+        }
+      },
+      error => {
+        this.$.fileBug.fileBugErrorMessage = error;
+      }
+    );
     return response;
   }
 
@@ -257,26 +265,26 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     return alerts.reduce((comment, alert) => {
       let result = alert.title + '\n\n';
       if (alert.extension) {
-        if (alert.extension.builders &&
-            alert.extension.builders.length > 0) {
+        if (alert.extension.builders && alert.extension.builders.length > 0) {
           result += 'Builders failed on: ';
           for (let i in alert.extension.builders) {
-            result += '\n- ' + alert.extension.builders[i].name + ': \n  ' +
-                      alert.extension.builders[i].url;
+            result +=
+              '\n- ' +
+              alert.extension.builders[i].name +
+              ': \n  ' +
+              alert.extension.builders[i].url;
           }
           result += '\n\n';
         }
-        if (alert.extension.reasons &&
-            alert.extension.reasons.length > 0) {
+        if (alert.extension.reasons && alert.extension.reasons.length > 0) {
           result += 'Reasons: ';
           for (let i in alert.extension.reasons) {
             result += '\n' + alert.extension.reasons[i].url;
             if (alert.extension.reasons[i].test_names) {
-              result += '\n' +
-                        'Tests:';
+              result += '\n' + 'Tests:';
               if (alert.extension.reasons[i].test_names) {
-                result += '\n* ' +
-                          alert.extension.reasons[i].test_names.join('\n* ');
+                result +=
+                  '\n* ' + alert.extension.reasons[i].test_names.join('\n* ');
               }
             }
           }
@@ -294,20 +302,20 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _removeBug() {
     let model = this._removeBugModel;
-    let data = {bugs: [model.bug]};
-    this.sendAnnotation(model.alert.key, 'remove', data)
-        .then(
-            (response) => {
-              this.$.removeBugDialog.close();
-              this._removeBugErrorMessage = '';
-            },
-            (error) => {
-              this._removeBugErrorMessage = error;
-            });
+    let data = { bugs: [model.bug] };
+    this.sendAnnotation(model.alert.key, 'remove', data).then(
+      response => {
+        this.$.removeBugDialog.close();
+        this._removeBugErrorMessage = '';
+      },
+      error => {
+        this._removeBugErrorMessage = error;
+      }
+    );
   }
 
   _saveBug() {
-    let data = {bugs: [this.$.bug.value.trim()]};
+    let data = { bugs: [this.$.bug.value.trim()] };
     if (this.$.autosnooze.checked) {
       let autosnoozeTime = parseInt(this.$.autosnoozeTime.value, 10);
       if (isNaN(autosnoozeTime)) {
@@ -317,49 +325,51 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       let snoozeTime = autosnoozeTime || this._defaultSnoozeTime;
       data.snoozeTime = Date.now() + ONE_MIN_MS * snoozeTime;
     }
-    let promises = this._fileBugModel.map((alert) => {
+    let promises = this._fileBugModel.map(alert => {
       return this.sendAnnotation(alert.key, 'add', data);
     });
     Promise.all(promises).then(
-        (response) => {
-          this._bugErrorMessage = '';
-          this.$.bug.value = '';
-          this.$.bugDialog.close();
+      response => {
+        this._bugErrorMessage = '';
+        this.$.bug.value = '';
+        this.$.bugDialog.close();
 
-          if (this._fileBugCallback) {
-            this._fileBugCallback();
-          }
-        },
-        (error) => {
-          this._bugErrorMessage = error;
-        });
+        if (this._fileBugCallback) {
+          this._fileBugCallback();
+        }
+      },
+      error => {
+        this._bugErrorMessage = error;
+      }
+    );
   }
 
   ////////////////////// Snooze ///////////////////////////
 
   _snooze() {
-    let promises = this._snoozeModel.map(
-        (alert) => {return this.sendAnnotation(alert.key, 'add', {
-          snoozeTime: Date.now() + ONE_MIN_MS * this.$.snoozeTime.value
-        })});
+    let promises = this._snoozeModel.map(alert => {
+      return this.sendAnnotation(alert.key, 'add', {
+        snoozeTime: Date.now() + ONE_MIN_MS * this.$.snoozeTime.value,
+      });
+    });
     Promise.all(promises).then(
-        (response) => {
-          this.$.snoozeDialog.close();
+      response => {
+        this.$.snoozeDialog.close();
 
-          if (this._snoozeCallback) {
-            this._snoozeCallback();
-          }
-        },
-        (error) => {
-          this._snoozeErrorMessage = error;
-        });
+        if (this._snoozeCallback) {
+          this._snoozeCallback();
+        }
+      },
+      error => {
+        this._snoozeErrorMessage = error;
+      }
+    );
   }
 
   ////////////////////// Comments ///////////////////////////
 
   _addComment() {
-    if (this._commentInFlight)
-      return;
+    if (this._commentInFlight) return;
 
     let text = this.$.commentText.value;
     if (!(text && /[^\s]/.test(text))) {
@@ -368,18 +378,18 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     }
     this._commentInFlight = true;
     this.sendAnnotation(this._commentsModel.key, 'add', {
-          comments: [text],
-        })
-        .then(
-            (response) => {
-              this.$.commentText.value = '';
-              this._commentsErrorMessage = '';
-              this._commentInFlight = false;
-            },
-            (error) => {
-              this._commentsErrorMessage = error;
-              this._commentInFlight = false;
-            });
+      comments: [text],
+    }).then(
+      response => {
+        this.$.commentText.value = '';
+        this._commentsErrorMessage = '';
+        this._commentInFlight = false;
+      },
+      error => {
+        this._commentsErrorMessage = error;
+        this._commentInFlight = false;
+      }
+    );
   }
 
   _computeCommentsHidden(annotation) {
@@ -418,7 +428,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     }
 
     if (alerts) {
-      let trooperBug = alerts.some((alert) => {
+      let trooperBug = alerts.some(alert => {
         return this.isTrooperAlertType(alert.type);
       });
 
@@ -449,7 +459,9 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       return '';
     }
     let time = moment.tz(new Date(timestamp), 'Atlantic/Reykjavik');
-    let result = time.tz('America/Los_Angeles').format('ddd, DD MMM Y hh:mm A z');
+    let result = time
+      .tz('America/Los_Angeles')
+      .format('ddd, DD MMM Y hh:mm A z');
     return result + ` (${time.fromNow()})`;
   }
 
@@ -458,16 +470,19 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       comments: [evt.model.comment.index],
     });
     if (request) {
-      request.then((response) => {}, (error) => {
-        this._commentsErrorMessage = error;
-      });
+      request.then(
+        response => {},
+        error => {
+          this._commentsErrorMessage = error;
+        }
+      );
     }
   }
 
   ////////////////////// Groups ///////////////////////////
   _group(evt) {
     // Group the current alert and all checked alerts.
-    let alerts = this._groupModel.targets.filter((t) => {
+    let alerts = this._groupModel.targets.filter(t => {
       return t.checked;
     });
     alerts.push(this._groupModel.alert);
@@ -492,7 +507,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     let groupID = groupAlert ? groupAlert.key : this._generateUUID();
 
     // Determine ungrouped alerts to group.
-    alerts = alerts.filter((a) => {
+    alerts = alerts.filter(a => {
       return !a.grouped;
     });
 
@@ -509,7 +524,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       for (let i in alerts) {
         if (alerts[i].resolved) {
           this._groupErrorMessage =
-              'attempting to group resolved alert with unresolved group';
+            'attempting to group resolved alert with unresolved group';
           return;
         }
       }
@@ -525,31 +540,31 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       if (this._groupErrorMessage) {
         break;
       }
-      this.sendAnnotation(alerts[i].key, 'add', {group_id: groupID})
-          .then(
-              (response) => {
-                alerts[i].checked = false;
-              },
-              (error) => {
-                this._groupErrorMessage = error;
-              });
+      this.sendAnnotation(alerts[i].key, 'add', { group_id: groupID }).then(
+        response => {
+          alerts[i].checked = false;
+        },
+        error => {
+          this._groupErrorMessage = error;
+        }
+      );
     }
   }
 
   _ungroup() {
     // TODO(add proper error handling)
     for (let i in this._ungroupModel.alerts) {
-      if (!this._ungroupErrorMessage &&
-          this._ungroupModel.alerts[i].checked) {
-        this.sendAnnotation(this._ungroupModel.alerts[i].key, 'remove',
-                            {group_id: true})
-            .then(
-                (response) => {
-                  this.$.ungroupDialog.close();
-                },
-                (error) => {
-                  this._ungroupErrorMessage = error;
-                });
+      if (!this._ungroupErrorMessage && this._ungroupModel.alerts[i].checked) {
+        this.sendAnnotation(this._ungroupModel.alerts[i].key, 'remove', {
+          group_id: true,
+        }).then(
+          response => {
+            this.$.ungroupDialog.close();
+          },
+          error => {
+            this._ungroupErrorMessage = error;
+          }
+        );
         // TODO(davidriley): Figure out why things remain checked.
         this._ungroupModel.alerts[i].checked = false;
       }
@@ -562,26 +577,28 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     let changes = [];
     for (let i in this._ungroupBulkModel) {
       let group = this._ungroupBulkModel[i];
-      if (!this._ungroupBulkErrorMessage &&
-          group.checked) {
+      if (!this._ungroupBulkErrorMessage && group.checked) {
         for (let j in group.alerts) {
           let alert = group.alerts[j];
-          changes.push(this.sendAnnotation(alert.key, 'remove',
-                              {group_id: true}));
+          changes.push(
+            this.sendAnnotation(alert.key, 'remove', { group_id: true })
+          );
           ungroupedAlerts.push(alert);
         }
-
       }
       // TODO(seanmccullough): Figure out why things remain checked.
       group.checked = false;
     }
 
-    Promise.all(changes).then(resps => {
-      this.$.ungroupBulkDialog.close();
-      this.fire('bulk-ungrouped', ungroupedAlerts);
-    }, error => {
-      this._ungroupBulkErrorMessage = error;
-    });
+    Promise.all(changes).then(
+      resps => {
+        this.$.ungroupBulkDialog.close();
+        this.fire('bulk-ungrouped', ungroupedAlerts);
+      },
+      error => {
+        this._ungroupBulkErrorMessage = error;
+      }
+    );
   }
 
   _haveSubAlerts(alert) {
@@ -589,18 +606,21 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   _haveStages(alert) {
-    return alert.extension && alert.extension.stages &&
-           alert.extension.stages.length > 0;
+    return (
+      alert.extension &&
+      alert.extension.stages &&
+      alert.extension.stages.length > 0
+    );
   }
 
   _generateUUID() {
     // This is actually an rfc4122 version 4 compliant uuid taken from:
     // http://stackoverflow.com/questions/105034
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(
-        /[xy]/g, function(c) {
-          var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-          return v.toString(16);
-        });
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      var r = (Math.random() * 16) | 0,
+        v = c == 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
   }
 
   ////////////////////// Misc UX ///////////////////////////

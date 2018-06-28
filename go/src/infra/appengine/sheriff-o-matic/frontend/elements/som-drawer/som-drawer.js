@@ -5,7 +5,6 @@
 const drawerRefreshDelayMs = 60 * 60 * 1000;
 
 class SomDrawer extends Polymer.Element {
-
   static get is() {
     return 'som-drawer';
   }
@@ -20,9 +19,9 @@ class SomDrawer extends Polymer.Element {
       _rotations: {
         type: Object,
         value: {
-          'android': 'android',
-          'chromium': 'chrome',
-          'chromiumos': 'chromeosgardener',
+          android: 'android',
+          chromium: 'chrome',
+          chromiumos: 'chromeosgardener',
           'chromium.perf': 'perfbot',
         },
       },
@@ -64,9 +63,7 @@ class SomDrawer extends Polymer.Element {
   }
 
   static get observers() {
-    return [
-      '_navigateToDefaultTree(path, trees, _defaultTree)'
-    ];
+    return ['_navigateToDefaultTree(path, trees, _defaultTree)'];
   }
 
   created() {
@@ -141,15 +138,15 @@ class SomDrawer extends Polymer.Element {
           return nextSheriffs.indexOf(s) != -1;
         });
 
-        intersection.forEach((s) => {
+        intersection.forEach(s => {
           flag = true;
           sheriffMap[s] = date;
         });
       }
     }
 
-    let result = Object.keys(sheriffMap).map((key) => {
-      return {'username': key, 'endDate': sheriffMap[key]};
+    let result = Object.keys(sheriffMap).map(key => {
+      return { username: key, endDate: sheriffMap[key] };
     });
     return result;
   }

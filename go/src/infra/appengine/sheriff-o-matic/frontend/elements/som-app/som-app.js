@@ -1,7 +1,6 @@
 'use strict';
 
 class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
-
   static get is() {
     return 'som-app';
   }
@@ -13,7 +12,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
         type: String,
         computed: '_computeEditedTestName(_pathParts)',
       },
-       _examinedAlertKey: {
+      _examinedAlertKey: {
         type: String,
         computed: '_computeExaminedAlertKey(_pathParts)',
       },
@@ -89,7 +88,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
             pageId: 'helpSOM',
             displayText: 'How to Use',
           },
-          'calendar': {
+          calendar: {
             pageId: 'rotationCalendar',
             displayText: 'Rotation Calendar',
           },
@@ -97,7 +96,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
             pageId: 'testExpectations',
             displayText: 'Layout Test Expectations',
           },
-          'status': {
+          status: {
             pageId: 'treeStatusAll',
             displayText: 'Tree Statuses',
           },
@@ -145,10 +144,10 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
   }
 
   _computeLogDiffKey(pathParts) {
-    if(pathParts.length != 7) {
+    if (pathParts.length != 7) {
       return '';
     }
-    if(pathParts[2] == 'logdiff') {
+    if (pathParts[2] == 'logdiff') {
       return window.unescape(pathParts.slice(3).join('/'));
     }
     return '';
@@ -159,7 +158,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
 
     // Alert streams are assumed to be always older than right now.
     let oldestDate = new Date();
-    Object.keys(alertsTimes).forEach((tree) => {
+    Object.keys(alertsTimes).forEach(tree => {
       if (alertsTimes[tree] < oldestDate) {
         oldestDate = alertsTimes[tree];
       }
@@ -169,8 +168,8 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
     if (Date.now() - oldestDate > 1) {
       let date = moment(oldestDate * 1000).tz('America/Los_Angeles');
       return {
-        'time': date.format('M/DD/YYYY, h:mm a z'),
-        'relativeTime': date.fromNow()
+        time: date.format('M/DD/YYYY, h:mm a z'),
+        relativeTime: date.fromNow(),
       };
     }
     return null;
@@ -204,8 +203,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
   }
 
   _computePathIdentifier(pathParts) {
-    if (!pathParts || pathParts.length < 2)
-      return '';
+    if (!pathParts || pathParts.length < 2) return '';
     return pathParts[1];
   }
 

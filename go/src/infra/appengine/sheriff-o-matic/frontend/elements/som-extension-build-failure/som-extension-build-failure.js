@@ -4,9 +4,9 @@ const codeSearchURL = 'https://cs.chromium.org/';
 const testResultsURL = 'https://test-results.appspot.com/';
 
 class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
-    [LinkifyBehavior, TreeBehavior, LayoutTestBuilderConfigsBehavior],
-    Polymer.Element) {
-
+  [LinkifyBehavior, TreeBehavior, LayoutTestBuilderConfigsBehavior],
+  Polymer.Element
+) {
   static get is() {
     return 'som-extension-build-failure';
   }
@@ -20,7 +20,7 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
         },
         observer: '_extensionChanged',
       },
-      type: {type: String, value: ''},
+      type: { type: String, value: '' },
       _suspectedCls: {
         type: Array,
         computed: '_computeSuspectedCls(extension)',
@@ -31,8 +31,13 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
 
   _extensionChanged() {
     // De-dupe testnames. TODO: do this in the analyzer.
-    if (!(this.extension && this.extension.reason &&
-        this.extension.reason.test_names)) {
+    if (
+      !(
+        this.extension &&
+        this.extension.reason &&
+        this.extension.reason.test_names
+      )
+    ) {
       return;
     }
     let testNames = this.extension.reason.test_names;
@@ -42,7 +47,7 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
       return;
     }
     let seen = new Map();
-    this.extension.reason.tests = tests.filter((test) => {
+    this.extension.reason.tests = tests.filter(test => {
       if (seen.has(test.test_name)) {
         return false;
       }
@@ -71,9 +76,9 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
     }
 
     if (builder.count) {
-      return `[${builder.count} out of the last ${
-                                                  numBuilds
-                                                } builds have failed]`;
+      return `[${
+        builder.count
+      } out of the last ${numBuilds} builds have failed]`;
     }
 
     if (numBuilds > 1) {
@@ -100,19 +105,28 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
     let revisions = {};
     for (var i in extension.suspected_cls) {
       revisions[extension.suspected_cls[i].revision] =
-          extension.suspected_cls[i];
+        extension.suspected_cls[i];
     }
     return Object.values(revisions);
   }
 
   _finditIsRunning(extension) {
-    return extension && !extension.suspected_cls && !extension.is_finished &&
-           !extension.has_findings && extension.is_supported;
+    return (
+      extension &&
+      !extension.suspected_cls &&
+      !extension.is_finished &&
+      !extension.has_findings &&
+      extension.is_supported
+    );
   }
 
   _finditHasNoResult(extension) {
-    return extension && !extension.suspected_cls && extension.is_finished &&
-           !extension.has_findings;
+    return (
+      extension &&
+      !extension.suspected_cls &&
+      extension.is_finished &&
+      !extension.has_findings
+    );
   }
 
   _finditFoundNoResult(extension) {
@@ -176,10 +190,15 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   }
 
   _linkForTest(reason, testName) {
-    return testResultsURL + 'dashboards/' +
-           'flakiness_dashboard.html#' +
-           'tests=' + encodeURIComponent(testName) +
-           '&testType=' + encodeURIComponent(reason.step);
+    return (
+      testResultsURL +
+      'dashboards/' +
+      'flakiness_dashboard.html#' +
+      'tests=' +
+      encodeURIComponent(testName) +
+      '&testType=' +
+      encodeURIComponent(reason.step)
+    );
   }
 
   _linkToCSForTest(testName) {
@@ -201,16 +220,20 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
 
   _linkToEditForTest(builders, testName) {
     let modifiers = [];
-    builders.forEach((builder) => {
+    builders.forEach(builder => {
       let config = this.getLayoutTestBuilderConfig(builder.name);
       if (config && config.specifiers) {
-        config.specifiers.forEach((mod) => {
-          modifiers.push('modifiers='+ encodeURIComponent(mod));
+        config.specifiers.forEach(mod => {
+          modifiers.push('modifiers=' + encodeURIComponent(mod));
         });
       }
     });
-    return 'test-expectations/' + encodeURIComponent(testName) + '?' +
-        modifiers.join('&');
+    return (
+      'test-expectations/' +
+      encodeURIComponent(testName) +
+      '?' +
+      modifiers.join('&')
+    );
   }
 
   _linkForCL(cl) {
@@ -218,9 +241,11 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   }
 
   _showRegressionRange(range) {
-    return range &&
-        ((range.positions && range.positions.length > 0 && range.repo != 'v8') ||
-        (range.error));
+    return (
+      range &&
+      ((range.positions && range.positions.length > 0 && range.repo != 'v8') ||
+        range.error)
+    );
   }
 
   _sortTests(a, b) {
@@ -262,7 +287,16 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   }
 
   _makeLogDiffUrl(master, name, buildNum1, buildNum2) {
-    return '/chromium/logdiff/' + master + '/' + name + '/' + buildNum1 + '/' + buildNum2;
+    return (
+      '/chromium/logdiff/' +
+      master +
+      '/' +
+      name +
+      '/' +
+      buildNum1 +
+      '/' +
+      buildNum2
+    );
   }
 }
 

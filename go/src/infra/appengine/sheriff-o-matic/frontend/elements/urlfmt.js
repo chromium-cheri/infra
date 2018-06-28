@@ -3,7 +3,7 @@
   var urlFmt = window.urlFmt || {};
 
   const archivePrefix =
-      'https://storage.googleapis.com/chromium-layout-test-archives/';
+    'https://storage.googleapis.com/chromium-layout-test-archives/';
 
   urlFmt.layoutTestBase = function(builderName, buildNumber) {
     let builderPath = builderName.replace(/[ .()]/g, '_');
