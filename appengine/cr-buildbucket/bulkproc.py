@@ -57,7 +57,7 @@ def register(name, processor, entity_kind='Build', keys_only=False):
   }
 
 
-def start(name, payload):  # pragma: no cover
+def start(name, payload=None):  # pragma: no cover
   """Starts a processor by name. See register docstring for params.
 
   It should be called by a module that calls register().
