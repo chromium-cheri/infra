@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc548380_ae0d166c",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-28T19:59:35Z",
+      "side": 1,
+      "message": "documented the case in reigster(), with instructions",
+      "parentUuid": "55eb8011_3371cca8",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 56
+      },
+      "revId": "531cd2d4963ca316e4b609f7bce1d5237f938fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d476d023_022e157d",
         "filename": "appengine/cr-buildbucket/bulkproc.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "531cd2d4963ca316e4b609f7bce1d5237f938fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d1d2a8_d8a54137",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-28T19:59:35Z",
+      "side": 1,
+      "message": "documented the case in reigster(), with instructions\n\nI don\u0027t think resuming from B\u003eC1 is a big deal because processor must be idempotent. Documented that too",
+      "parentUuid": "d476d023_022e157d",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 38
+      },
+      "revId": "531cd2d4963ca316e4b609f7bce1d5237f938fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
