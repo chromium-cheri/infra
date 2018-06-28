@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20d29e60_4e5519f6",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a5951d8_83d3a1f7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "912a40c8_a16cd670",
         "filename": "appengine/findit/model/flake/detection/flake_issue.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a30de2_238f49cf",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912a40c8_a16cd670",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "812505de_0e6deffb",
+        "filename": "appengine/findit/model/flake/detection/test/flake_issue_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7033d52_fc737d09",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a3bc4b_e62dfe6e",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecc52ad_068236df",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a3bc4b_e62dfe6e",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "68ea86b4_31f08831",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "I don\u0027t see a huge value of creating or updating bugs concurrently, I prefer to keep it simple and process only one flake/issue at a time.",
+      "parentUuid": "ccbfdfa7_18ae0fe5",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 23
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40559801_c7ca7dd9",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae66e71_99886417",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Nice catch! Done.",
+      "parentUuid": "40559801_c7ca7dd9",
+      "range": {
+        "startLine": 249,
+        "startChar": 16,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4295bd62_9f4d3dd2",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "I also thought about keeping a record of them, I think this list can help us identify those stubborn flakiness, and give them special treatment in the future. For example, potentially, we can add a deflake step to the chromium_tests recipe to re-run those likely-to-be-flaky tests multiple times to make sure they don\u0027t regress.\n\nFlake prevention is a whole different topic, unlikely we can get to it anytime soon, and given that it\u0027s adding a new property, doesn\u0027t need to change the models, so I prefer adding it later when we actually need it.",
+      "parentUuid": "61c9b1d2_058c0895",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 17
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "366a9b00_b88e00db",
         "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bb1a17_73e2fcb3",
+        "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-06-28T02:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "366a9b00_b88e00db",
+      "range": {
+        "startLine": 260,
+        "startChar": 51,
+        "endLine": 260,
+        "endChar": 52
+      },
+      "revId": "de9de2f351ad4bac5be02aa8385594e1b4aa7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
