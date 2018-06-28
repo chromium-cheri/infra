@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0a232792_64b8de93",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "chops folks are on the same page to use label instead of component, while developers are not yet.\n\nLet\u0027s start using label in Findit, and once your new flake detection is live in prod, let\u0027s announce that and email chromium-dev@.",
+      "parentUuid": "ebbd0660_8dfd0b0b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c42775c4_adbe7c94",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fad8264_a467cfdf",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "36f77bf1_2f444ddf",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 78
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -331,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "e05ca834_cf6a4be7",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27e93c60_f9f998d2",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c1de3c5_0c3af8a7",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 1
@@ -472,6 +544,30 @@
     },
     {
       "key": {
+        "uuid": "96529523_65da08f7",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "bd417422_8ddef2be",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 40
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c5a760_ad7025cc",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 1
@@ -516,6 +612,30 @@
       "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39ba7cd0_8e09abd4",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "Seems not removed yet.",
+      "parentUuid": "47f11868_4a6170e9",
+      "range": {
+        "startLine": 549,
+        "startChar": 6,
+        "endLine": 550,
+        "endChar": 17
+      },
+      "revId": "a37b9e53b6b18ddc2cfe4249d73f381a51bf3a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

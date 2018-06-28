@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5052e2f6_3d83379c",
+        "filename": "appengine/findit/services/test/issue_tracking_service_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-28T07:40:40Z",
+      "side": 1,
+      "message": "use textwrap.dedent instead of \u0027\\n\u0027. Same for others.",
+      "range": {
+        "startLine": 970,
+        "startChar": 27,
+        "endLine": 982,
+        "endChar": 24
+      },
+      "revId": "9d6512ad82747c50cf55c5ca21122e19d9cf5cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
