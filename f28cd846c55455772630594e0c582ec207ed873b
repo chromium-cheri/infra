@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5833884b_b89abc38",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-28T00:20:54Z",
+      "side": 1,
+      "message": "should this be {\u0027swarming\u0027: {\u0027task_result\u0027: {\u0027bot_dimensions\u0027: ....}}} ? Otherwise you are changing the schema (and not just dropping fields)",
+      "range": {
+        "startLine": 977,
+        "startChar": 25,
+        "endLine": 977,
+        "endChar": 61
+      },
+      "revId": "f28cd846c55455772630594e0c582ec207ed873b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
