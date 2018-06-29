@@ -22,6 +22,30 @@
       "revId": "4535bce853dfd6fdfa7c45cbc753f7c3c6faf2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6648792_052e208c",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-29T21:36:39Z",
+      "side": 1,
+      "message": "yes https://chromium-review.googlesource.com/c/infra/infra/+/1115766/7/appengine/cr-buildbucket/swarming/swarming.py#1176",
+      "parentUuid": "608f2290_0d781df6",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "4535bce853dfd6fdfa7c45cbc753f7c3c6faf2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
