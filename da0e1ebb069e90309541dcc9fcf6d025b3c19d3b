@@ -22,6 +22,30 @@
       "revId": "da0e1ebb069e90309541dcc9fcf6d025b3c19d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6998e8b_48c34721",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-29T00:19:01Z",
+      "side": 1,
+      "message": "assert that they are not None",
+      "parentUuid": "5afbd1ca_e4641e28",
+      "range": {
+        "startLine": 221,
+        "startChar": 34,
+        "endLine": 221,
+        "endChar": 62
+      },
+      "revId": "da0e1ebb069e90309541dcc9fcf6d025b3c19d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
