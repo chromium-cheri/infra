@@ -183,43 +183,53 @@ func setIdleDuration(c context.Context, sc clients.SwarmingClient, bsm map[strin
 			bid := bid
 			bs := bsm[bid]
 			workC <- func() error {
-				trs, err := sc.ListSortedRecentTasksForBot(c, bid, 1)
-				if err != nil {
-					return errors.Annotate(err, "failed to list recent tasks for dut %s", bs.DutId).Err()
-				}
-				if len(trs) == 0 {
+				if idle, err := getIdleDuration(c, sc, bid); err != nil {
+					return err
+				} else {
+					bs.IdleDuration = idle
 					return nil
 				}
-
-				tr := trs[0]
-				switch tr.State {
-				case "RUNNING":
-					bs.IdleDuration = &duration.Duration{
-						Seconds: 0,
-						Nanos:   0,
-					}
-				case "COMPLETED":
-					fallthrough
-				case "KILLED":
-					ts, err := time.Parse(clients.SwarmingTimeLayout, tr.CompletedTs)
-					if err != nil {
-						return errors.Annotate(err, "swarming returned corrupted completed timestamp").Err()
-					}
-					bs.IdleDuration = google.NewDuration(time.Now().Sub(ts))
-				case "TIMED_OUT":
-					ts, err := time.Parse(clients.SwarmingTimeLayout, tr.AbandonedTs)
-					if err != nil {
-						return errors.Annotate(err, "swarming returned corrupted abandoned timestamp").Err()
-					}
-					bs.IdleDuration = google.NewDuration(time.Now().Sub(ts))
-				default:
-					// Other states - BOT_DIED, CANCELED, EXPIRED, NO_RESOURCE and PENDING - do not indicate
-					// any actual run of a task on the dut.
-				}
-				return nil
 			}
 		}
 	})
+}
+
+// getIdleDuration queries swarming for the duration since last task on the bot with bot id bid.
+func getIdleDuration(c context.Context, sc clients.SwarmingClient, bid string) (*duration.Duration, error) {
+	trs, err := sc.ListSortedRecentTasksForBot(c, bid, 1)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to list recent tasks for bot %s", bid).Err()
+	}
+	if len(trs) == 0 {
+		return nil, nil
+	}
+
+	tr := trs[0]
+	switch tr.State {
+	case "RUNNING":
+		return &duration.Duration{
+			Seconds: 0,
+			Nanos:   0,
+		}, nil
+	case "COMPLETED":
+		fallthrough
+	case "KILLED":
+		ts, err := time.Parse(clients.SwarmingTimeLayout, tr.CompletedTs)
+		if err != nil {
+			return nil, errors.Annotate(err, "swarming returned corrupted completed timestamp").Err()
+		}
+		return google.NewDuration(time.Now().Sub(ts)), nil
+	case "TIMED_OUT":
+		ts, err := time.Parse(clients.SwarmingTimeLayout, tr.AbandonedTs)
+		if err != nil {
+			return nil, errors.Annotate(err, "swarming returned corrupted abandoned timestamp").Err()
+		}
+		return google.NewDuration(time.Now().Sub(ts)), nil
+	default:
+		// Other states - BOT_DIED, CANCELED, EXPIRED, NO_RESOURCE and PENDING - do not indicate
+		// any actual run of a task on the dut.
+	}
+	return nil, nil
 }
 
 // insertBotSummary returns the dut_ids of bots inserted.

@@ -22,6 +22,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/common/proto/google"
 	"golang.org/x/net/context"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -190,6 +191,44 @@ func TestEnsureBackgroundTasks(t *testing.T) {
 	})
 }
 
+func TestTriggerRepairOnIdle(t *testing.T) {
+	Convey("In testing context", t, FailureHalts, func() {
+		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
+		datastore.GetTestable(c).Consistent(true)
+		fsc := &fakeSwarmingClient{
+			pool:    swarmingBotPool,
+			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
+		}
+		server := TaskerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
+			},
+		}
+		Convey("with one known bot", func() {
+			setKnownBots(c, fsc, []string{"dut_1"})
+
+			Reset(func() {
+				fsc.ResetTasks()
+			})
+
+			Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
+				resp, err := server.TriggerRepairOnIdle(c, &fleet.TriggerRepairOnIdleRequest{
+					Selectors:    []*fleet.BotSelector{},
+					IdleDuration: google.NewDuration(4),
+				})
+				So(err, ShouldBeNil)
+				_ = resp
+				So(resp.BotTasks, ShouldHaveLength, 1)
+				botTask := resp.BotTasks[0]
+				So(botTask.DutId, ShouldEqual, "dut_1")
+				So(botTask.Tasks, ShouldHaveLength, 1)
+			})
+		})
+	})
+}
+
 func TestTaskerDummy(t *testing.T) {
 	t.Parallel()
 	Convey("In testing context", t, FailureHalts, func() {
@@ -206,11 +245,6 @@ func TestTaskerDummy(t *testing.T) {
 				},
 			},
 		}
-
-		Convey("TriggerRepairOnIdle returns internal error", func() {
-			_, err := server.TriggerRepairOnIdle(c, nil)
-			So(err, ShouldNotBeNil)
-		})
 
 		Convey("TriggerRepairOnRepairFailed returns internal error", func() {
 			_, err := server.TriggerRepairOnRepairFailed(c, nil)
