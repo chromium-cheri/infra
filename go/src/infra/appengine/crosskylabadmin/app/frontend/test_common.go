@@ -131,6 +131,16 @@ func (fsc *fakeSwarmingClient) ListPendingTasks(c context.Context, tags []string
 	return trs, nil
 }
 
+func (fsc *fakeSwarmingClient) ListTasks(c context.Context, tags []string, state string) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	if state == "PENDING" {
+		return fsc.ListPendingTasks(c, tags)
+	} else {
+		// TODO(pprabhu) fakeSwarmingClient has become too unwieldy to extend.
+		// Consider instead using mocks for these tests.
+		panic("Not Implemented")
+	}
+}
+
 func (fsc *fakeSwarmingClient) ListSortedRecentTasksForBot(c context.Context, botID string, limit int) ([]*swarming.SwarmingRpcsTaskResult, error) {
 	return fsc.botTasks[botID], nil
 }

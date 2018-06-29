@@ -63,7 +63,7 @@ const paginationChunkSize = 100
 // Tests should use a fake.
 type SwarmingClient interface {
 	ListAliveBotsInPool(context.Context, string, strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error)
-	ListPendingTasks(c context.Context, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error)
+	ListTasks(c context.Context, tags []string, state string) ([]*swarming.SwarmingRpcsTaskResult, error)
 	ListSortedRecentTasksForBot(c context.Context, botID string, limit int) ([]*swarming.SwarmingRpcsTaskResult, error)
 	CreateTask(c context.Context, args *SwarmingCreateTaskArgs) (string, error)
 }
@@ -194,10 +194,10 @@ func (sc *swarmingClientImpl) CreateTask(c context.Context, args *SwarmingCreate
 	return resp.TaskId, nil
 }
 
-// ListPendingTasks lists tasks with the given tags that are still in the PENDING state.
-func (sc *swarmingClientImpl) ListPendingTasks(c context.Context, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
+// ListTasks lists tasks with the given tags that are in the given state.
+func (sc *swarmingClientImpl) ListTasks(c context.Context, tags []string, state string) ([]*swarming.SwarmingRpcsTaskResult, error) {
 	trs := []*swarming.SwarmingRpcsTaskResult{}
-	call := sc.Tasks.List().State("PENDING").Tags(tags...)
+	call := sc.Tasks.List().State(state).Tags(tags...)
 	for {
 		ic, _ := context.WithTimeout(c, 60*time.Second)
 		resp, err := call.Context(ic).Do()
