@@ -22,6 +22,30 @@
       "revId": "ced5e574a417138fb8c50ff782f154d12f9315da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44855a29_efdb7013",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-06-29T18:35:39Z",
+      "side": 1,
+      "message": "Ah got it, it\u0027s only this way because I wasn\u0027t 100% sure how to merge the change you made to this recently. I see no problems with that!",
+      "parentUuid": "b4992828_84cfd0e1",
+      "range": {
+        "startLine": 339,
+        "startChar": 47,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "ced5e574a417138fb8c50ff782f154d12f9315da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
