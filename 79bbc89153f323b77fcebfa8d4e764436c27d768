@@ -16,6 +16,47 @@
       "revId": "79bbc89153f323b77fcebfa8d4e764436c27d768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af787e8a_17b31a6f",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-29T19:56:20Z",
+      "side": 0,
+      "message": "it does. But I have this builder listed twice in this console.",
+      "parentUuid": "b3654690_9f533483",
+      "revId": "79bbc89153f323b77fcebfa8d4e764436c27d768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0e2463_48b4546b",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-29T19:56:20Z",
+      "side": 0,
+      "message": "...here",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "79bbc89153f323b77fcebfa8d4e764436c27d768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
