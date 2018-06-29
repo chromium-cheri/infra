@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4992828_84cfd0e1",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-06-29T18:32:08Z",
+      "side": 1,
+      "message": "I need phases\u003dphases because in line 324 I\u0027m filtering out empty phases that might be in template.phases.\n\nI\u0027m gonna change it back to \u0027phases\u003dphases\u0027 in a CL, please let me know if I shouldn\u0027t do that.",
+      "range": {
+        "startLine": 339,
+        "startChar": 47,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "ced5e574a417138fb8c50ff782f154d12f9315da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
