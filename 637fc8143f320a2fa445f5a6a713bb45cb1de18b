@@ -70,6 +70,30 @@
       "revId": "637fc8143f320a2fa445f5a6a713bb45cb1de18b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfde46e_6822c06e",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-29T23:02:19Z",
+      "side": 1,
+      "message": "here is how it happened: https://chromium.googlesource.com/infra/infra/+/9ae0828f9eadf5340cdab9e5879d0b43e2ce3086/appengine/cr-buildbucket/bulkproc.py#147\n\ndone. I had two make seg_end inclusive :(",
+      "parentUuid": "1da04916_21bccaf1",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 45
+      },
+      "revId": "637fc8143f320a2fa445f5a6a713bb45cb1de18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
