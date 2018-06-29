@@ -13,11 +13,23 @@ from testing_utils import testing
 
 from proto import common_pb2
 from proto.config import project_config_pb2
-from test.test_util import future, future_exception
+from test.test_util import future
 import errors
 import model
 import search
 import user
+
+
+class ValidateQueryTests(testing.AppengineTestCase):
+
+  def test_two_ranges(self):
+    q = search.Query(
+        create_time_low=datetime.datetime(2018, 1, 1),
+        build_high=1000,
+    )
+    err_pattern = r'mutually exclusive'
+    with self.assertRaisesRegexp(errors.InvalidInputError, err_pattern):
+      q.validate()
 
 
 class SearchTest(testing.AppengineTestCase):
