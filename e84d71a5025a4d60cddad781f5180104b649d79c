@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81fb872a_f09f2048",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-06-29T00:15:36Z",
+      "side": 1,
+      "message": "Do we need to use the base64 encoded one?\n\nIf output_snippet is already in the json, why we can\u0027t just use as it instead of base64 encoding again?",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "e84d71a5025a4d60cddad781f5180104b649d79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
