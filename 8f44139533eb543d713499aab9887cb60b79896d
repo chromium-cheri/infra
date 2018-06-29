@@ -57,6 +57,24 @@
       "revId": "8f44139533eb543d713499aab9887cb60b79896d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa12772_195ee0de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T22:08:04Z",
+      "side": 1,
+      "message": "Actually, doing this one correctly now. Will come back to fix others later.",
+      "parentUuid": "870289d9_ca6568fc",
+      "revId": "8f44139533eb543d713499aab9887cb60b79896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
