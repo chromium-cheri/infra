@@ -28,7 +28,6 @@ class FieldHelpersTest(unittest.TestCase):
     self.mr.cnxn = fake.MonorailConnection()
     self.errors = template_helpers.EZTError()
 
-
   def testParseFieldDefRequest_Empty(self):
     post_data = fake.PostData()
     parsed = field_helpers.ParseFieldDefRequest(post_data, self.config)
