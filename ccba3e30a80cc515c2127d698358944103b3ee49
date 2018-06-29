@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39a43dcf_d9ff38df",
+        "filename": "appengine/cr-buildbucket/backfill_build_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-29T21:18:59Z",
+      "side": 1,
+      "message": "IIUC, this doesn\u0027t have to be a transaction: steps are not mutated concurrently with this job (if they did, this job is kind of useless).",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "ccba3e30a80cc515c2127d698358944103b3ee49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
