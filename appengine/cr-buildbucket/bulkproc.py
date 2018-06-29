@@ -190,7 +190,7 @@ class TaskSegment(TaskBase):
   def do(self, payload):
     attempt = int(self.request.headers.get('X-AppEngine-TaskExecutionCount', 0))
     seg_start = payload['seg_start']
-    seg_end = payload['seg_end']
+    seg_end = min(2L**63, payload['seg_end'])
     start_from = payload.get('start_from', seg_start)
     proc = payload['proc']
     proc_def = _get_proc(proc['name'])
