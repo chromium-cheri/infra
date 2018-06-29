@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef315d61_9409530c",
+        "filename": "appengine/cr_rev/appengine_module/cr_rev/cr_rev_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-29T23:22:43Z",
+      "side": 0,
+      "message": "Creating this at module import time is fine on AppEngine but fails during tests because AppengineTestCase.setUp hasn\u0027t been called. See also cr_rev_api_test.py.",
+      "revId": "9ae0828f9eadf5340cdab9e5879d0b43e2ce3086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50285e46_d8fba445",
+        "filename": "appengine/cr_rev/appengine_module/cr_rev/test/cr_rev_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-06-29T23:22:43Z",
+      "side": 0,
+      "message": "I have no idea how this test ever worked, it\u0027s incorrect because it fails to supply the required \"project\" parameter. \"project\" is not part of the request body, it\u0027s part of the path. The path for this API is \"/_ah/api/crrev/v1/repos/{project}\". All path parameters are always required. Using the API explorer, it even fails if you try to omit project.",
+      "revId": "9ae0828f9eadf5340cdab9e5879d0b43e2ce3086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
