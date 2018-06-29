@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd95b77_f742bf2a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-29T21:26:46Z",
+      "side": 1,
+      "message": "maybe min_idle_duration ?",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc87cd35_19ba95ca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-29T21:26:46Z",
+      "side": 1,
+      "message": "did you mean s/idle_duration/last_repair_duration?",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e131b0_8d7e2c0c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-06-29T21:26:46Z",
+      "side": 1,
+      "message": "consider \"time_since_last_repair\" or \"time_since_repair\"\notherwise it reads as in how long last repair itself has lasted.",
+      "range": {
+        "startLine": 128,
+        "startChar": 29,
+        "endLine": 128,
+        "endChar": 49
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
