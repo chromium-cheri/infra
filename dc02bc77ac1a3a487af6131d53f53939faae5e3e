@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "06bbed28_2dd4de7b",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T20:05:27Z",
+      "side": 1,
+      "message": "Awesome, cool. SGTM.",
+      "parentUuid": "4f88f0ef_9634010e",
+      "range": {
+        "startLine": 1541,
+        "startChar": 14,
+        "endLine": 1541,
+        "endChar": 26
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1009e9b7_b3011aa8",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 4
@@ -163,6 +187,30 @@
       "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762c3a06_1f96c357",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T20:05:27Z",
+      "side": 1,
+      "message": "Cool, also you can checkthe \"Resolved\" checkbox on comments to resolve them. :)",
+      "parentUuid": "d338c91d_aaddb4d0",
+      "range": {
+        "startLine": 1544,
+        "startChar": 0,
+        "endLine": 1546,
+        "endChar": 7
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
