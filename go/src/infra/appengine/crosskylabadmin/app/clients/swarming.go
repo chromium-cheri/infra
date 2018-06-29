@@ -213,6 +213,25 @@ func (sc *swarmingClientImpl) ListPendingTasks(c context.Context, tags []string)
 	return trs, nil
 }
 
+// ListSortedRecentTasks lists tasks with the given tags sorted by creation time (latest created first).
+func (sc *swarmingClientImpl) ListSortedRecentTasks(c context.Context, tags []string, limit int) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	trs := []*swarming.SwarmingRpcsTaskResult{}
+	call := sc.Tasks.List().Tags(tags...).Sort("CREATED_TS")
+	for limit > 0 {
+		ic, _ := context.WithTimeout(c, 60*time.Second)
+		resp, err := call.Context(ic).Do()
+		if err != nil {
+			return nil, errors.Reason("failed to list recent tasks with tags %s", strings.Join(tags, " ")).InternalReason(err.Error()).Err()
+		}
+		trs = append(trs, resp.Items...)
+		if resp.Cursor == "" {
+			break
+		}
+		call = call.Cursor(resp.Cursor)
+	}
+	return trs, nil
+}
+
 // ListSortedRecentTasksForBot lists the most recent tasks for the bot with given dutID.
 //
 // duration specifies how far in the back are the tasks allowed to have started. limit limits the number of tasks returned.
