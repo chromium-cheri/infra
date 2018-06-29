@@ -137,7 +137,7 @@ func (*TaskerServerImpl) TriggerRepairOnRepairFailed(c context.Context, req *fle
 		err = grpcutil.GRPCifyAndLogErr(c, err)
 	}()
 
-	return nil, status.Errorf(codes.Unimplemented, "Not Implemented")
+	return nil, fmt.Errorf("Not Implemented")
 }
 
 // EnsureBackgroundTasks implements the fleet.TaskerService method.

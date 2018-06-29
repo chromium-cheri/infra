@@ -121,12 +121,6 @@ message TriggerRepairOnRepairFailedRequest {
     // If no selectors are provided, all bots are selected.
     repeated BotSelector selectors = 1;
 
-    // last_repair_duration specifies the time since the last repair attempt.
-    //
-    // idle_duration is capped at 7 days. If the last repair attempt was more
-    // than 7 days ago, a new repair will be triggered.
-    google.protobuf.Duration last_repair_duration = 2;
-
     // priority forces the tasks to be created at the given priority. Swarming
     // uses priorities in [0,255], where lower number means higher priority.
     //
