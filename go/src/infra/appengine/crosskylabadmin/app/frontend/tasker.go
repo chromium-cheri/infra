@@ -85,7 +85,7 @@ func triggerRepairOnIdleForBot(c context.Context, sc clients.SwarmingClient, req
 	// Check existing tasks even before checking for trigger condition so that we
 	// never lie about tasks we _have_ already created.
 	tags := []string{luciProjectTag, fleetAdminTaskTag, fmt.Sprintf("idle_task:%s", bse.DutID)}
-	oldTasks, err := sc.ListPendingTasks(c, tags)
+	oldTasks, err := sc.ListTasks(c, tags, "PENDING")
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to list existing on-idle tasks triggered for dut %s", bse.DutID).Err()
 	}
@@ -170,7 +170,7 @@ var dutStateForTask = map[fleet.TaskType]string{
 func ensureBackgroundTasksForBot(c context.Context, sc clients.SwarmingClient, req *fleet.EnsureBackgroundTasksRequest, bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
 	ts := make([]*fleet.TaskerTask, 0, req.TaskCount)
 	tags := []string{luciProjectTag, fleetAdminTaskTag, backgroundTaskTag(req.Type, bse.DutID)}
-	oldTasks, err := sc.ListPendingTasks(c, tags)
+	oldTasks, err := sc.ListTasks(c, tags, "PENDING")
 	if err != nil {
 		return nil, errors.Annotate(err, "Failed to list existing tasks of type %s for dut %s",
 			req.Type.String(), bse.DutID).Err()
