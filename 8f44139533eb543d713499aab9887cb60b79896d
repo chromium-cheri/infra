@@ -39,6 +39,24 @@
       "revId": "8f44139533eb543d713499aab9887cb60b79896d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870289d9_ca6568fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T22:00:07Z",
+      "side": 1,
+      "message": "Should I let the server decide the pagination chunk?\nI\u0027ve been relying on that for other API calls here as well.\nI\u0027ll keep this as is for this CL, and later come add a chunk size to all RPC calls that allow pagination.",
+      "parentUuid": "d937bf60_8ea9be4f",
+      "revId": "8f44139533eb543d713499aab9887cb60b79896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
