@@ -22,6 +22,23 @@
       "revId": "8f44139533eb543d713499aab9887cb60b79896d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d937bf60_8ea9be4f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-06-29T16:32:35Z",
+      "side": 1,
+      "message": "In practice you should paginate with 100~200 items max to improve the overall performance, since the amount of data returned is fairly large. So:\n\nchunk :\u003d limit\nif chunk \u003e 100 {\n  chunk \u003d 100\n}\ncall :\u003d sc.Bot.Tasks(botID).Sort(\"CREATED_TS\").Limit(int64(chunk))\n...\n\nif rest :\u003d limit - len(trs); rest \u003c chunk {\n  chunk \u003d rest\n}",
+      "revId": "8f44139533eb543d713499aab9887cb60b79896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
