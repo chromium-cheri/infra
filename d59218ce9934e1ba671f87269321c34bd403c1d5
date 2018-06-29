@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5982a6c_3511e26b",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-29T21:45:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb8d1cf8_7d715985",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "d59218ce9934e1ba671f87269321c34bd403c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fba2229_1ac120b6",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d59218ce9934e1ba671f87269321c34bd403c1d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea44a9e_05b16852",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-29T21:45:00Z",
+      "side": 1,
+      "message": "i am 100% sure\n\nbb does not interpret this data. It only stores it. We parse this right before sending out (to user in response or to BQ)",
+      "parentUuid": "4fba2229_1ac120b6",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 17
+      },
+      "revId": "d59218ce9934e1ba671f87269321c34bd403c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
