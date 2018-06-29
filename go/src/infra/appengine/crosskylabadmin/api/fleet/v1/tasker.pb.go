@@ -62,7 +62,7 @@ type TaskerTasksResponse struct {
 	//
 	// RPC responses contain bot_tasks for each of the bots selected,
 	// even if no tasks are currently scheduled for some of the bots.
-	BotTasks             []*TaskerBotTasks `protobuf:"bytes,1,rep,name=bot_tasks,json=botTasks" json:"bot_tasks,omitempty"`
+	BotTasks             []*TaskerBotTasks `protobuf:"bytes,1,rep,name=bot_tasks,json=botTasks,proto3" json:"bot_tasks,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}          `json:"-"`
 	XXX_unrecognized     []byte            `json:"-"`
 	XXX_sizecache        int32             `json:"-"`
@@ -102,12 +102,12 @@ func (m *TaskerTasksResponse) GetBotTasks() []*TaskerBotTasks {
 // TaskerBotTasks lists tasks scheduled by Tasker for a single bot.
 type TaskerBotTasks struct {
 	// dut_id specifies the dut_id dimension of the bot.
-	DutId string `protobuf:"bytes,1,opt,name=dut_id,json=dutId" json:"dut_id,omitempty"`
+	DutId string `protobuf:"bytes,1,opt,name=dut_id,json=dutId,proto3" json:"dut_id,omitempty"`
 	// tasks lists tasks scheduled by Tasker for this bot.
 	//
 	// If no tasks are currently scheduled for a bot selected in the RPC
 	// request, tasks will be unset.
-	Tasks                []*TaskerTask `protobuf:"bytes,2,rep,name=tasks" json:"tasks,omitempty"`
+	Tasks                []*TaskerTask `protobuf:"bytes,2,rep,name=tasks,proto3" json:"tasks,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}      `json:"-"`
 	XXX_unrecognized     []byte        `json:"-"`
 	XXX_sizecache        int32         `json:"-"`
@@ -154,9 +154,9 @@ func (m *TaskerBotTasks) GetTasks() []*TaskerTask {
 // TaskerTask contains information about a single task created by Tasker.
 type TaskerTask struct {
 	// type specifies what type of the task that was triggered.
-	Type TaskType `protobuf:"varint,2,opt,name=type,enum=crosskylabadmin.fleet.TaskType" json:"type,omitempty"`
+	Type TaskType `protobuf:"varint,2,opt,name=type,proto3,enum=crosskylabadmin.fleet.TaskType" json:"type,omitempty"`
 	// task_url lists the URL to the Swarming task triggered.
-	TaskUrl              string   `protobuf:"bytes,3,opt,name=task_url,json=taskUrl" json:"task_url,omitempty"`
+	TaskUrl              string   `protobuf:"bytes,3,opt,name=task_url,json=taskUrl,proto3" json:"task_url,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -207,10 +207,10 @@ type TriggerRepairOnIdleRequest struct {
 	// Bots selected via repeated selectors are unioned together.
 	//
 	// If no selectors are provided, all bots are selected.
-	Selectors []*BotSelector `protobuf:"bytes,1,rep,name=selectors" json:"selectors,omitempty"`
+	Selectors []*BotSelector `protobuf:"bytes,1,rep,name=selectors,proto3" json:"selectors,omitempty"`
 	// idle_duration specifies the duration for which a selected bot must have
 	// been idle for a repair task to be created against it.
-	IdleDuration *duration.Duration `protobuf:"bytes,2,opt,name=idle_duration,json=idleDuration" json:"idle_duration,omitempty"`
+	IdleDuration *duration.Duration `protobuf:"bytes,2,opt,name=idle_duration,json=idleDuration,proto3" json:"idle_duration,omitempty"`
 	// priority forces the tasks to be created at the given priority. Swarming
 	// uses priorities in [0,255], where lower number means higher priority.
 	//
@@ -218,7 +218,7 @@ type TriggerRepairOnIdleRequest struct {
 	// a constant priority controlled by Tasker config. priority may be used to
 	// override the default priority in special cases (e.g., you need to
 	// override some incorrectly created high-priority normal jobs).
-	Priority             int64    `protobuf:"varint,3,opt,name=priority" json:"priority,omitempty"`
+	Priority             int64    `protobuf:"varint,3,opt,name=priority,proto3" json:"priority,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -276,12 +276,12 @@ type TriggerRepairOnRepairFailedRequest struct {
 	// Bots selected via repeated selectors are unioned together.
 	//
 	// If no selectors are provided, all bots are selected.
-	Selectors []*BotSelector `protobuf:"bytes,1,rep,name=selectors" json:"selectors,omitempty"`
+	Selectors []*BotSelector `protobuf:"bytes,1,rep,name=selectors,proto3" json:"selectors,omitempty"`
 	// last_repair_duration specifies the time since the last repair attempt.
 	//
 	// idle_duration is capped at 7 days. If the last repair attempt was more
 	// than 7 days ago, a new repair will be triggered.
-	LastRepairDuration *duration.Duration `protobuf:"bytes,2,opt,name=last_repair_duration,json=lastRepairDuration" json:"last_repair_duration,omitempty"`
+	LastRepairDuration *duration.Duration `protobuf:"bytes,2,opt,name=last_repair_duration,json=lastRepairDuration,proto3" json:"last_repair_duration,omitempty"`
 	// priority forces the tasks to be created at the given priority. Swarming
 	// uses priorities in [0,255], where lower number means higher priority.
 	//
@@ -289,7 +289,7 @@ type TriggerRepairOnRepairFailedRequest struct {
 	// a constant priority controlled by Tasker config. priority may be used to
 	// override the default priority in special cases (e.g., you need to
 	// override some incorrectly created high-priority normal jobs).
-	Priority             int64    `protobuf:"varint,3,opt,name=priority" json:"priority,omitempty"`
+	Priority             int64    `protobuf:"varint,3,opt,name=priority,proto3" json:"priority,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -348,15 +348,15 @@ func (m *TriggerRepairOnRepairFailedRequest) GetPriority() int64 {
 // task_count to 0.
 type EnsureBackgroundTasksRequest struct {
 	// type specifies what tasks to manage.
-	Type TaskType `protobuf:"varint,1,opt,name=type,enum=crosskylabadmin.fleet.TaskType" json:"type,omitempty"`
+	Type TaskType `protobuf:"varint,1,opt,name=type,proto3,enum=crosskylabadmin.fleet.TaskType" json:"type,omitempty"`
 	// selectors whitelists the bots to manage background tasks for.
 	// Bots selected via repeated selectors are unioned together.
 	//
 	// If no selectors are provided, all bots are selected.
-	Selectors []*BotSelector `protobuf:"bytes,2,rep,name=selectors" json:"selectors,omitempty"`
+	Selectors []*BotSelector `protobuf:"bytes,2,rep,name=selectors,proto3" json:"selectors,omitempty"`
 	// Number of tasks of the given type to maintain. If more than the given
 	// number of tasks already exist, extra tasks will be canceled.
-	TaskCount int32 `protobuf:"varint,3,opt,name=task_count,json=taskCount" json:"task_count,omitempty"`
+	TaskCount int32 `protobuf:"varint,3,opt,name=task_count,json=taskCount,proto3" json:"task_count,omitempty"`
 	// priority forces the tasks to be created at the given priority. Swarming
 	// uses priorities in [0,255], where lower number means higher priority.
 	//
@@ -364,7 +364,7 @@ type EnsureBackgroundTasksRequest struct {
 	// a constant priority controlled by Tasker config. priority may be used to
 	// override the default priority in special cases (e.g., you need to
 	// override some incorrectly created high-priority normal jobs).
-	Priority             int64    `protobuf:"varint,4,opt,name=priority" json:"priority,omitempty"`
+	Priority             int64    `protobuf:"varint,4,opt,name=priority,proto3" json:"priority,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`

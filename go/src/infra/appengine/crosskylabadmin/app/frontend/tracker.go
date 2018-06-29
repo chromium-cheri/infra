@@ -82,8 +82,8 @@ func (tsi *TrackerServerImpl) SummarizeBots(c context.Context, req *fleet.Summar
 	}
 	bss := make([]*fleet.BotSummary, 0, len(bses))
 	for _, bse := range bses {
-		bs := &fleet.BotSummary{}
-		if err := proto.Unmarshal(bse.Data, bs); err != nil {
+		bs, err := bse.Decode()
+		if err != nil {
 			return nil, errors.Annotate(err, "failed to unmarshal bot summary for bot with dut_id %q", bse.DutID).Err()
 		}
 		bss = append(bss, bs)
@@ -147,6 +147,7 @@ var dutStateMap = map[string]fleet.DutState{
 	"needs_cleanup": fleet.DutState_NeedsCleanup,
 	"needs_repair":  fleet.DutState_NeedsRepair,
 	"needs_reset":   fleet.DutState_NeedsReset,
+	"repair_failed": fleet.DutState_RepairFailed,
 }
 
 // botInfoToSummary initializes fleet.BotSummary for each bot.
@@ -203,8 +204,10 @@ func getIdleDuration(c context.Context, sc clients.SwarmingClient, bid string) (
 	if len(trs) == 0 {
 		return nil, nil
 	}
+	return timeSinceTask(trs[0])
+}
 
-	tr := trs[0]
+func timeSinceTask(tr *swarming.SwarmingRpcsTaskResult) (*duration.Duration, error) {
 	switch tr.State {
 	case "RUNNING":
 		return &duration.Duration{

@@ -326,7 +326,7 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 	})
 }
 
-func TestTaskerDummy(t *testing.T) {
+func TestTriggerRepairOnRepairFailed(t *testing.T) {
 	t.Parallel()
 	Convey("In testing context", t, FailureHalts, func() {
 		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
@@ -335,7 +335,14 @@ func TestTaskerDummy(t *testing.T) {
 			pool:    swarmingBotPool,
 			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
 		}
-		server := TaskerServerImpl{
+		tracker := TrackerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
+			},
+		}
+		tasker := TaskerServerImpl{
 			clients.SwarmingFactory{
 				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
 					return fsc, nil
@@ -343,9 +350,65 @@ func TestTaskerDummy(t *testing.T) {
 			},
 		}
 
-		Convey("TriggerRepairOnRepairFailed returns internal error", func() {
-			_, err := server.TriggerRepairOnRepairFailed(c, nil)
-			So(err, ShouldNotBeNil)
+		Convey("with one known bot in state ready", func() {
+			setKnownBots(c, fsc, []string{"dut_1"})
+
+			Convey("TriggerRepairOnRepairFailed does not trigger a task for the dut", func() {
+				resp, err := tasker.TriggerRepairOnRepairFailed(c, &fleet.TriggerRepairOnRepairFailedRequest{
+					Selectors:          []*fleet.BotSelector{},
+					LastRepairDuration: google.NewDuration(24 * time.Hour),
+					Priority:           20,
+				})
+				So(err, ShouldBeNil)
+				So(resp.BotTasks, ShouldHaveLength, 1)
+				botTask := resp.BotTasks[0]
+				So(botTask.Tasks, ShouldHaveLength, 0)
+			})
+		})
+
+		Convey("with one known bot in state repair_failed", func() {
+			fsc.botInfos = make(map[string]*swarming.SwarmingRpcsBotInfo)
+			fsc.botInfos["bot_dut_1"] = &swarming.SwarmingRpcsBotInfo{
+				BotId: "bot_dut_1",
+				Dimensions: []*swarming.SwarmingRpcsStringListPair{
+					{
+						Key:   "dut_id",
+						Value: []string{"dut_1"},
+					},
+					{
+						Key:   "dut_state",
+						Value: []string{"repair_failed"},
+					},
+				},
+			}
+			_, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{})
+			So(err, ShouldBeNil)
+
+			Convey("TriggerRepairOnRepairFailed triggers a task for the dut", func() {
+				resp, err := tasker.TriggerRepairOnRepairFailed(c, &fleet.TriggerRepairOnRepairFailedRequest{
+					Selectors:          []*fleet.BotSelector{},
+					LastRepairDuration: google.NewDuration(24 * time.Hour),
+					Priority:           20,
+				})
+				So(err, ShouldBeNil)
+				So(resp.BotTasks, ShouldHaveLength, 1)
+				botTask := resp.BotTasks[0]
+				So(botTask.Tasks, ShouldHaveLength, 1)
+				taskURL := botTask.Tasks[0].TaskUrl
+
+				Convey("another TriggerRepairOnRepairFailed returns the same task", func() {
+					resp, err := tasker.TriggerRepairOnRepairFailed(c, &fleet.TriggerRepairOnRepairFailedRequest{
+						Selectors:          []*fleet.BotSelector{},
+						LastRepairDuration: google.NewDuration(24 * time.Hour),
+						Priority:           20,
+					})
+					So(err, ShouldBeNil)
+					So(resp.BotTasks, ShouldHaveLength, 1)
+					botTask := resp.BotTasks[0]
+					So(botTask.Tasks, ShouldHaveLength, 1)
+					So(botTask.Tasks[0].TaskUrl, ShouldEqual, taskURL)
+				})
+			})
 		})
 	})
 }
