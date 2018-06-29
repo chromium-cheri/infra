@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e11b671e_0b384d38",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T00:32:16Z",
+      "side": 1,
+      "message": "Make sure to pass in project_ids to GetIssueActivity as well. In https://16326-525ebef-tainted-tyreej-dot-monorail-staging.appspot.com/p/angleproject/updates/list it looks like the project history page shows updates from all projects instead of the specific one.",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "bda1dec5732d951efb9f8c1057790f6f7ed97168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf72a77_c832d6b4",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T00:32:16Z",
+      "side": 1,
+      "message": "I think auth should come before num in the arguments list. It\u0027s not really a hard rule, but I tend to think of function parameters as oordered by their importance. \n\nAnd in this case, num could easily be made into an optional parameter if you wanted (ie: if you decided to set num\u003d30 or something of the like) whereas auth always needs to be passed in.",
+      "range": {
+        "startLine": 935,
+        "startChar": 40,
+        "endLine": 935,
+        "endChar": 44
+      },
+      "revId": "bda1dec5732d951efb9f8c1057790f6f7ed97168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b235476_652339bc",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T00:32:16Z",
+      "side": 1,
+      "message": "Nit: move services argument to the 3rd argument position (between cnxn and num) This is to make the order the same as other methods in this class that take in services arguments.",
+      "range": {
+        "startLine": 935,
+        "startChar": 56,
+        "endLine": 935,
+        "endChar": 65
+      },
+      "revId": "bda1dec5732d951efb9f8c1057790f6f7ed97168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07cf85b5_e3a94491",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T00:32:16Z",
+      "side": 1,
+      "message": "While profiler is useful (it tracks how much time things take to run, we probably don\u0027t actually want to make it part of this method since it\u0027s not really necessary for the getting issue activity part of the code. I\u0027d recommend moving the profiler stuff back to the activities.py file.",
+      "range": {
+        "startLine": 935,
+        "startChar": 46,
+        "endLine": 935,
+        "endChar": 54
+      },
+      "revId": "bda1dec5732d951efb9f8c1057790f6f7ed97168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3150e198_e4bd03f5",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T00:32:16Z",
+      "side": 1,
+      "message": "See the second comment above. This part will end up back in activities.py, wrapping the call to GetIssueActivity once you move things around again.",
+      "range": {
+        "startLine": 939,
+        "startChar": 4,
+        "endLine": 939,
+        "endChar": 42
+      },
+      "revId": "bda1dec5732d951efb9f8c1057790f6f7ed97168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
