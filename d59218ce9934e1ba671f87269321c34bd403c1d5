@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8d1cf8_7d715985",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-29T21:26:56Z",
+      "side": 1,
+      "message": "Strictly speaking it would be more efficient to have one get_multi_async (unless ndb is magical underneath and does its own batching somehow, I forgot).\n\nThough for task queue task it doesn\u0027t matter.",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "d59218ce9934e1ba671f87269321c34bd403c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fba2229_1ac120b6",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-29T21:26:56Z",
+      "side": 1,
+      "message": "consider caching the result somewhere in \u0027self\u0027, unless you 100% sure no handler is calling this function more than once per entity",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 17
+      },
+      "revId": "d59218ce9934e1ba671f87269321c34bd403c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
