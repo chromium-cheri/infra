@@ -53,10 +53,6 @@ const (
 	SwarmingTimeLayout = "2006-01-02T15:04:05.999999999"
 )
 
-// paginationChunkSize is the number of items requested in a single page in various
-// Swarming RPC calls.
-const paginationChunkSize = 100
-
 // SwarmingClient exposes Swarming client API used by this package.
 //
 // In prod, a SwarmingClient for interacting with the Swarming service will be used.
@@ -213,25 +209,20 @@ func (sc *swarmingClientImpl) ListPendingTasks(c context.Context, tags []string)
 	return trs, nil
 }
 
-// ListSortedRecentTasksForBot lists the most recent tasks for the bot with given dutID.
+// ListRcentTasksForBot lists the most recent tasks for the bot with given dutID.
 //
 // duration specifies how far in the back are the tasks allowed to have started. limit limits the number of tasks returned.
 func (sc *swarmingClientImpl) ListSortedRecentTasksForBot(c context.Context, botID string, limit int) ([]*swarming.SwarmingRpcsTaskResult, error) {
 	trs := []*swarming.SwarmingRpcsTaskResult{}
 	// TODO(pprabhu) These should really be sorted by STARTED_TS.
 	// See crbug.com/857595 and crbug.com/857598
-	call := sc.Bot.Tasks(botID).Sort("CREATED_TS")
+	call := sc.Bot.Tasks(botID).Sort("CREATED_TS").Limit(int64(limit))
 
 	// Limit() only limits the number of tasks returned in a single page. The
 	// client must keep track of the total number returned across the calls.
-	chunk := paginationChunkSize
 	for limit > 0 {
-		if limit < paginationChunkSize {
-			chunk = limit
-		}
 		ic, _ := context.WithTimeout(c, 60*time.Second)
-		icall := call.Limit(int64(chunk))
-		resp, err := icall.Context(ic).Do()
+		resp, err := call.Context(ic).Do()
 		if err != nil {
 			return nil, errors.Reason("failed to list tasks for dut %s", botID).InternalReason(err.Error()).Err()
 		}
