@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "608f2290_0d781df6",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-29T21:33:43Z",
+      "side": 1,
+      "message": "For BuildStep entities, are you writing them for new builds already?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "4535bce853dfd6fdfa7c45cbc753f7c3c6faf2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
