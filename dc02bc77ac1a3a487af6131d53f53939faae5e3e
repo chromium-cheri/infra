@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4544c2de_941603bd",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-06-29T18:42:49Z",
+      "side": 1,
+      "message": "Yes, I think it would be a good idea.  Ints are smaller and faster to search.  It also avoids the chance of having the same user listed with different email addresses that differ only in capitalization.\n\nWhen you look up the monorail user ID number for an email address, pass autocreate\u003dTrue so that the monorail User row will be created if we have never seen that user before.  I would expect that there would be a pretty strong overlap between git commit authors and monorail users; however, if you find that, e.g., email addresses are in a different format or something, make sure that we do not end up having 2X as many User rows.",
+      "parentUuid": "72272f97_bbe30710",
+      "range": {
+        "startLine": 1532,
+        "startChar": 0,
+        "endLine": 1533,
+        "endChar": 28
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a7f108c_9dadf2f1",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 4
