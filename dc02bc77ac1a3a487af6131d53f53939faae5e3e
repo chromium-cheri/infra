@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "72272f97_bbe30710",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T18:27:27Z",
+      "side": 1,
+      "message": "Instead of storing this data for each commit, we might want to consider storing an author_id based on the author\u0027s user id in Monorail. This would require looking up the author\u0027s email address in Monorail and getting their id to store their id. \n\nIn SQL, this is usually called \"normalizing\" a table, making sure that tables don\u0027t store redundant data. However, in this case I could see the argument that this data is tied to a commit and shouldn\u0027t be able to change based on changes to the user table. \n\nJason/Aaron, WDYT? Does it make sense to intentionally denormalize the data here?",
+      "range": {
+        "startLine": 1532,
+        "startChar": 0,
+        "endLine": 1533,
+        "endChar": 28
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a7f108c_9dadf2f1",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T18:27:27Z",
+      "side": 1,
+      "message": "Monorail tends to store timestamps in unix time (seconds since epoch). I think it\u0027d be good to convert the timestamp strings provided by Gitiles into this format so that we can consistency in the format expected for timestamps. \n\nHere\u0027s an example of an existing timestamp stored in Monorail: https://cs.chromium.org/chromium/infra/appengine/monorail/schema/tracker.sql?l\u003d356\n\nUnix time is nice because you can just store an int and you don\u0027t have to deal with string parsing to understand what the time being stored means.",
+      "range": {
+        "startLine": 1534,
+        "startChar": 2,
+        "endLine": 1534,
+        "endChar": 27
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bb04f3_150eeb62",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T18:27:27Z",
+      "side": 1,
+      "message": "Aaron might have more opinions here but I\u0027d recommend maybe making the primary key a combination of the commit_sha and the commit_repo since technically different repos could have commits with the same sha, so commit_sha not guaranteed to be unique across repos.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 14,
+        "endLine": 1541,
+        "endChar": 26
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1009e9b7_b3011aa8",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-06-29T18:27:27Z",
+      "side": 1,
+      "message": "Should this be added here? It looks like this is unrelated to this change.",
+      "range": {
+        "startLine": 1544,
+        "startChar": 0,
+        "endLine": 1546,
+        "endChar": 7
+      },
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72ae67a7_35ea3a22",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 4
