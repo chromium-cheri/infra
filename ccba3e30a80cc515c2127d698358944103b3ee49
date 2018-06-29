@@ -22,6 +22,30 @@
       "revId": "ccba3e30a80cc515c2127d698358944103b3ee49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64fbc33_86731eca",
+        "filename": "appengine/cr-buildbucket/backfill_build_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-06-29T21:23:21Z",
+      "side": 1,
+      "message": "right. Earlier version of this CL deleted BuildAnnotations object.\n\nDone.",
+      "parentUuid": "39a43dcf_d9ff38df",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "ccba3e30a80cc515c2127d698358944103b3ee49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
