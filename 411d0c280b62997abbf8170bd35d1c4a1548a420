@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9e06adc_481bfd32",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T23:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0fff41f_0735c52f",
+      "revId": "411d0c280b62997abbf8170bd35d1c4a1548a420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b428deeb_972fd493",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e5d14b16_c1381a55",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T23:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b428deeb_972fd493",
+      "revId": "411d0c280b62997abbf8170bd35d1c4a1548a420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a614d943_ae55dea1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "411d0c280b62997abbf8170bd35d1c4a1548a420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fcf3b6a_238e8c60",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T23:55:27Z",
+      "side": 1,
+      "message": "Done.\nI don\u0027t know why I got it in my head that go doesn\u0027t have this syntax...",
+      "parentUuid": "a614d943_ae55dea1",
+      "revId": "411d0c280b62997abbf8170bd35d1c4a1548a420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

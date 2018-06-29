@@ -16,6 +16,24 @@
       "revId": "dbe4606cf2eed73a2f4174504a7b970e2cb966fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13360c2_7325be7f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-29T23:55:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a0e5b302_bb92a4e5",
+      "revId": "dbe4606cf2eed73a2f4174504a7b970e2cb966fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
