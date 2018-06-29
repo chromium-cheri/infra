@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f399c758_f2659bb4",
+        "filename": "appengine/cr-buildbucket/bulkproc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-06-29T22:40:12Z",
+      "side": 1,
+      "message": "Please move it to where payload[\u0027seg_end\u0027] is populated.",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 45
+      },
+      "revId": "637fc8143f320a2fa445f5a6a713bb45cb1de18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
