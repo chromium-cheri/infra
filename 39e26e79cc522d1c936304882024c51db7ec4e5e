@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5896c9a_e132cd4a",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-06-29T23:52:06Z",
+      "side": 1,
+      "message": "I think the test wasn\u0027t quite right before?",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 45
+      },
+      "revId": "39e26e79cc522d1c936304882024c51db7ec4e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
