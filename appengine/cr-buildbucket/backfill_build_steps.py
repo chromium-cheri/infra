@@ -51,10 +51,11 @@ def _migrate_annotations_async(build_ann_key):  # pragma: no cover
       key=model.BuildSteps.key_for(build_ann_key.parent()),
       steps=container.SerializeToString(),
   )
-  try:
-    yield build_steps.put_async()
-  except apiproxy_errors.RequestTooLargeError:
+  if len(build_steps.steps) >= model.BuildSteps.MAX_STEPS_LEN:
     logging.warning(
         'steps of build %d are too large. Skipping',
         build_ann_key.parent().id(),
     )
+    return
+
+  yield build_steps.put_async()

@@ -1159,6 +1159,9 @@ def _sync_build_async(build_id, task_result, bucket, builder):
       steps=step_container.SerializeToString(),
   )
 
+  # steps were derived from build_run_result which is limited even more.
+  assert len(build_steps.steps) <= model.BuildSteps.MAX_STEPS_LEN
+
   @ndb.transactional_tasklet
   def txn_async():
     build = yield build_key.get_async()
