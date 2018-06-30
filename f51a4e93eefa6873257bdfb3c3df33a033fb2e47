@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "036e0c88_f176e40d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-30T14:53:55Z",
+      "side": 1,
+      "message": "Skipping. IdleDuration pretty much implies min, so keeping short name.",
+      "parentUuid": "7bd95b77_f742bf2a",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc87cd35_19ba95ca",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6b3cc1e8_fbfda819",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-30T14:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc87cd35_19ba95ca",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54e131b0_8d7e2c0c",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beac5970_b5e500cb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tasker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-06-30T14:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e131b0_8d7e2c0c",
+      "range": {
+        "startLine": 128,
+        "startChar": 29,
+        "endLine": 128,
+        "endChar": 49
+      },
+      "revId": "f51a4e93eefa6873257bdfb3c3df33a033fb2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
