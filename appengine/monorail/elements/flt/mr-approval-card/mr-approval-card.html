@@ -90,7 +90,7 @@
     </style>
     <button class="header" on-click="toggleCard">
       <iron-icon class="expand-icon" icon="[[_expandIcon]]"></iron-icon>
-      [[title]]
+      [[fieldName]]
       <span class="status">
         <iron-icon class="status-icon" icon=[[_statusIcon]]></iron-icon>
         [[_status]]
@@ -118,7 +118,7 @@
     </iron-collapse>
     <chops-dialog id="editApproval" aria-labelledby="approvalDialogTitle">
       <h3 id="approvalDialogTitle">
-        Editing approval: [[phaseName]] &gt; [[title]]
+        Editing approval: [[phaseName]] &gt; [[fieldName]]
       </h3>
       <mr-edit-metadata
         id="metadataForm"
