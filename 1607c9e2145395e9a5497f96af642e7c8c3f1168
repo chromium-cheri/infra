@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "816dd2a1_f6572455",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "it is not clear if parent_revisions is going to be a list of hashes, or a list of Commits. If a list of Commits, will those also contain their parent revisions?",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c818f019_68ec5013",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "Why no exception here?",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f73cf9_7b35910c",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "this name is a little confusing. querystring is usually understood to be \u0027?param\u003dvalue\u0026param\u003dvalue2\u0027\n\nhow about just query?",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8133ef25_925f31ff",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "as best practice we should escape these strings before injecting them into a query string below.",
+      "range": {
+        "startLine": 230,
+        "startChar": 10,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f494a6a1_376d8e78",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "This needs a comment, it\u0027s not obvious why these fields are added. Maybe point to the gerrit api doc?",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 0
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cf0cd4_23fc60f3",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "we should change invalid to required, as the assert doesn\u0027t perform any validation.",
+      "range": {
+        "startLine": 254,
+        "startChar": 37,
+        "endLine": 254,
+        "endChar": 44
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c97d029_162acb4b",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-02T23:17:09Z",
+      "side": 1,
+      "message": "Do we still need this file? If not, should we file a bug to remove it and add a TODO here?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
