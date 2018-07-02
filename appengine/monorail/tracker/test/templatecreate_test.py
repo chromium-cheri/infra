@@ -174,7 +174,7 @@ class TemplateCreateTest(unittest.TestCase):
         initial_admins='',
         labels=['label-One', 'label-Two'],
         fields=mox.IgnoreArg(),
-        initial_add_phases=ezt.boolean(True),
+        initial_add_approvals=ezt.boolean(True),
         initial_phases=[tracker_pb2.Phase(name=name) for
                         name in ['Canary', 'Stable-Exp', 'Stable', '', '', '']],
         approvals=mox.IgnoreArg(),

@@ -169,7 +169,7 @@ class TemplateDetailTest(unittest.TestCase):
     self.assertFalse(page_data['initial_component_required'])
     self.assertItemsEqual(page_data['labels'], ['label1', 'label2'])
     self.assertEqual(page_data['initial_admins'], 'sport@example.com')
-    self.assertTrue(page_data['initial_add_phases'])
+    self.assertTrue(page_data['initial_add_approvals'])
     self.assertEqual(len(page_data['initial_phases']), 6)
     phases = [phase for phase in page_data['initial_phases'] if phase.name]
     self.assertEqual(len(phases), 2)
@@ -221,7 +221,7 @@ class TemplateDetailTest(unittest.TestCase):
         initial_admins='',
         labels=['label-One', 'label-Two'],
         fields=mox.IgnoreArg(),
-        initial_add_phases=ezt.boolean(True),
+        initial_add_approvals=ezt.boolean(True),
         initial_phases=[tracker_pb2.Phase(name=name) for
                         name in ['Canary', 'Stable-Exp', 'Stable', '', '', '']],
         approvals=mox.IgnoreArg(),
