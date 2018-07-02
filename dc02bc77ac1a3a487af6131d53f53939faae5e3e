@@ -297,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "c7efb1b3_92d27c75",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-02T23:52:00Z",
+      "side": 1,
+      "message": "How about we say that this table should not be much bigger than 25,000 rows?  You could implement that by having two steps in your cron task (or two cron tasks).  The part you have would add rows.  Another part would be to do a count of the number of rows and delete some of the oldest ones if that count is over 25,000.\n\nIt would still be a good idea to estimate in advance how much calendar time that would cover.  If 25,000 is too small, then we could decide what the right number should be.",
+      "parentUuid": "dcb7f161_9392ee68",
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997100a7_5ad385a8",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 4
@@ -326,6 +344,24 @@
       "side": 1,
       "message": "Should the index be on (committer_id, committer_time) or (author_id, author_time) since the person who wrote it is the author?",
       "parentUuid": "997100a7_5ad385a8",
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024cd53a_b4655a2c",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-02T23:52:00Z",
+      "side": 1,
+      "message": "The index needs to match the query that the app will run.  If the user profile page shows commits based on committer_id, then that\u0027s the index that you need.  You can certainly add multiple indexes if the app can query the data in multiple ways, but I think that page probably only needs one.   You can use the mysql EXPLAIN command to get it to tell you which indexes it would use for a given query.",
+      "parentUuid": "5af4c1ba_977c1254",
       "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
