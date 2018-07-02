@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16bb8a98_03d2045d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-02T22:20:03Z",
+      "side": 1,
+      "message": "if limit \u003c\u003d 0  { limit \u003d paginationChunkSize}",
+      "revId": "4c2a6c84e5dd8396d8ecf60846cf9e8d1b8a4678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eef8a4f_02e8db8c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-02T22:20:03Z",
+      "side": 1,
+      "message": "this limit meaning is actually page_size. Instead, you need smth like\n\nchunk :\u003d limit - len(trs)\nif chunk \u003c\u003d 0{ break}\nif chunk \u003e paginationChunkSize {\n  chunk \u003d paginationChunkSize\n}",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "4c2a6c84e5dd8396d8ecf60846cf9e8d1b8a4678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
