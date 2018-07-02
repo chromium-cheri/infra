@@ -279,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "dcb7f161_9392ee68",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-02T18:29:44Z",
+      "side": 1,
+      "message": "Maybe we could aim to store all of the commits from the last year at launch. How many rows do you think we should aim to limit the table to?",
+      "parentUuid": "72ae67a7_35ea3a22",
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997100a7_5ad385a8",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 4
@@ -290,6 +308,24 @@
       "writtenOn": "2018-06-29T18:14:21Z",
       "side": 1,
       "message": "Database queries on large tables can only execute fast when they use indexes.  To be able to quickly query recent commits made by a given author, you\u0027ll need an index on (committer_email, committer_time).",
+      "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af4c1ba_977c1254",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-02T18:29:44Z",
+      "side": 1,
+      "message": "Should the index be on (committer_id, committer_time) or (author_id, author_time) since the person who wrote it is the author?",
+      "parentUuid": "997100a7_5ad385a8",
       "revId": "dc02bc77ac1a3a487af6131d53f53939faae5e3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
