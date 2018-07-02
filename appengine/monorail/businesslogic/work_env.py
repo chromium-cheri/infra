@@ -556,7 +556,7 @@ class WorkEnv(object):
             issue_id, approval_id)):
       comment_pb = self.services.issue.DeltaUpdateIssueApproval(
           self.mc.cnxn, self.mc.auth.user_id, config, issue, approval_value,
-          approval_delta, comment=comment_content)
+          approval_delta, comment_content=comment_content)
       send_notifications.PrepareAndSendApprovalChangeNotification(
           issue_id, approval_id, framework_helpers.GetHostPort(), comment_pb.id)
 
@@ -581,7 +581,7 @@ class WorkEnv(object):
     with self.mc.profiler.Phase('Updating issue %r' % (issue.issue_id)):
       _amendments, comment_pb = self.services.issue.DeltaUpdateIssue(
           self.mc.cnxn, self.services, self.mc.auth.user_id, issue.project_id,
-          config, issue, delta, comment=comment_content)
+          config, issue, delta, comment_content=comment_content)
 
     with self.mc.profiler.Phase('Following up after issue update'):
       # TODO(jrobbins): side effects of setting merged_into.
