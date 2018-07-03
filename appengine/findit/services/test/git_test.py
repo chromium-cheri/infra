@@ -10,6 +10,7 @@ import mock
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs.gitiles.gitiles_repository import GitilesRepository
 from libs.gitiles.change_log import ChangeLog
+from libs.gitiles.change_log import Contributor
 from libs import time_util
 from libs.gitiles.blame import Blame
 from libs.gitiles.blame import Region
@@ -102,16 +103,17 @@ class GitTest(wf_testcase.WaterfallTestCase):
 
   def _MockGetChangeLog(self, revision):
 
-    class Author(namedtuple('Author', ['name', 'email'])):
-      pass
-
     class MockedChangeLog(object):
 
       def __init__(self, commit_position, code_review_url):
         self.commit_position = commit_position
         self.code_review_url = code_review_url
-        self.change_id = str(commit_position)
-        self.author = Author('author', 'author@abc.com')
+        self.review_change_id = str(commit_position)
+        self.review_server_host = 'host'
+        self.author = Contributor('author', 'author@abc.com',
+                                  datetime(2018, 7, 3, 0, 0, 0))
+        self.committer = Contributor('committer', 'committer@abc.com',
+                                     datetime(2018, 7, 3, 0, 0, 0))
 
     mock_change_logs = {}
     mock_change_logs['rev1'] = None
@@ -285,3 +287,115 @@ class GitTest(wf_testcase.WaterfallTestCase):
     mock_logs.return_value = {'rev4': change_log_rev4}
     self.assertEqual(['rev4'],
                      git.GetCommitsBySameAutherAfterRevision(revision))
+
+  @mock.patch.object(git, '_GetAuthor')
+  def testIfChangeWasAutoCommitted(self, mock_author):
+    author = Contributor(
+        'author@abc.com', 'author@abc.com',
+        datetime.strptime('Wed Jun 11 19:35:32 2014', '%a %b %d %H:%M:%S %Y'))
+    mock_author.return_value = author
+
+    self.assertFalse(git.IfChangeWasAutoCommitted('rev1'))
+
+  @mock.patch.object(
+      time_util, 'GetUTCNow', return_value=datetime(2018, 06, 26, 11, 0, 0))
+  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
+  def testWasChangeCommittedWithinTime(self, mock_change_log, _):
+    change_log_dict = {
+        'author': {
+            'name': 'author@abc.com',
+            'email': 'author@abc.com',
+            'time': datetime(2018, 06, 25, 11, 0, 0),
+        },
+        'committer': {
+            'name': 'someone@chromium.org',
+            'email': 'someone@chromium.org',
+            'time': datetime(2018, 06, 25, 18, 0, 0),
+        },
+        'message':
+            'Cr-Commit-Position: refs/heads/master@{#175976}',
+        'commit_position':
+            175976,
+        'touched_files': [{
+            'new_path': 'added_file.js',
+            'change_type': 'add',
+            'old_path': '/dev/null'
+        }],
+        'commit_url':
+            'https://chromium.googlesource.com/chromium/src.git/+log/rev4',
+        'code_review_url':
+            None,
+        'revision':
+            'rev4',
+        'reverted_revision':
+            None,
+        'review_server_host':
+            None,
+        'review_change_id':
+            None,
+    }
+    mock_change_log.return_value = ChangeLog.FromDict(change_log_dict)
+    self.assertTrue(git.WasChangeCommittedWithinTime('rev4'))
+
+  @mock.patch.object(
+      time_util, 'GetUTCNow', return_value=datetime(2018, 06, 26, 11, 0, 0))
+  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
+  def testWasChangeCommittedWithinTimeTooLate(self, mock_change_log, _):
+    change_log_dict = {
+        'author': {
+            'name': 'author@abc.com',
+            'email': 'author@abc.com',
+            'time': datetime(2018, 06, 25, 10, 0, 0),
+        },
+        'committer': {
+            'name': 'someone@chromium.org',
+            'email': 'someone@chromium.org',
+            'time': datetime(2018, 06, 25, 10, 0, 0),
+        },
+        'message':
+            'Cr-Commit-Position: refs/heads/master@{#175976}',
+        'commit_position':
+            175976,
+        'touched_files': [{
+            'new_path': 'added_file.js',
+            'change_type': 'add',
+            'old_path': '/dev/null'
+        }],
+        'commit_url':
+            'https://chromium.googlesource.com/chromium/src.git/+log/rev4',
+        'code_review_url':
+            None,
+        'revision':
+            'rev4',
+        'reverted_revision':
+            None,
+        'review_server_host':
+            None,
+        'review_change_id':
+            None,
+    }
+    mock_change_log.return_value = ChangeLog.FromDict(change_log_dict)
+    self.assertFalse(git.WasChangeCommittedWithinTime('rev4'))
+
+  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
+  def testGetCodeReviewInfoForACommit(self, mock_change_log):
+    revision = 'rev2'
+    mock_change_log.return_value = self._MockGetChangeLog(revision)
+    expected_info = {
+        'commit_position': 123,
+        'code_review_url': 'url',
+        'review_server_host': 'host',
+        'review_change_id': '123',
+        'author': {
+            'name': 'author',
+            'email': 'author@abc.com',
+            'time': datetime(2018, 7, 3, 0, 0)
+        },
+        'committer': {
+            'name': 'committer',
+            'email': 'committer@abc.com',
+            'time': datetime(2018, 7, 3, 0, 0)
+        },
+    }
+    self.assertEqual(expected_info,
+                     git.GetCodeReviewInfoForACommit('chromium', revision))
