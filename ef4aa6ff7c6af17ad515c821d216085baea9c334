@@ -34,6 +34,24 @@
       "revId": "ef4aa6ff7c6af17ad515c821d216085baea9c334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be155fcb_72e21a03",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-03T20:11:38Z",
+      "side": 0,
+      "message": "No idea in fact. I think it goes to /dev/null.",
+      "parentUuid": "a46f7807_db3cecc1",
+      "revId": "ef4aa6ff7c6af17ad515c821d216085baea9c334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
