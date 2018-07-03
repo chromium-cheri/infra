@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9b1c1fcd_c486a7fe",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-03T18:55:36Z",
+      "side": 1,
+      "message": "Alright, sounds good to me. :)",
+      "parentUuid": "8e64249d_48ea55b0",
+      "range": {
+        "startLine": 1554,
+        "startChar": 2,
+        "endLine": 1555,
+        "endChar": 30
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac321c74_e3dea938",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 5
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "09f6f27e_58e56e8b",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-03T18:55:36Z",
+      "side": 1,
+      "message": "So I believe INDEX(committer_time, author_id) would be sufficient for covering both of those queries since if you have commiter_time first in the composite index, then querying by committer_time is still efficient, but querying by author_id wouldn\u0027t be since the index would be sorted by the time first and then author second. (allowing querying by time to still work)\n\nSo if those are the main queries we plan on doing, I believe just one composite index should be fine.",
+      "parentUuid": "260c1032_55d5d44b",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1561,
+        "endChar": 24
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c329324a_78045537",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 5
@@ -116,6 +164,30 @@
       "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6693118a_891d5e23",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-03T18:55:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c329324a_78045537",
+      "range": {
+        "startLine": 1551,
+        "startChar": 0,
+        "endLine": 1562,
+        "endChar": 16
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
