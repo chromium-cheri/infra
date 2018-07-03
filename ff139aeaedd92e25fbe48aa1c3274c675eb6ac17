@@ -45,6 +45,30 @@
       "revId": "ff139aeaedd92e25fbe48aa1c3274c675eb6ac17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61559d9c_9ab3953c",
+        "filename": "go/src/infra/monorail/monorail.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-03T06:49:56Z",
+      "side": 1,
+      "message": "See comment 7 lines above. This is dating back before the proto you are referencing existed. I also suspect api_proto is v2 api, while i\u0027m targeting original API here.",
+      "parentUuid": "0cc0e4aa_d1ecd6d9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "ff139aeaedd92e25fbe48aa1c3274c675eb6ac17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
