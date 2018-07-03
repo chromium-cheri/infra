@@ -71,6 +71,30 @@
       "revId": "1211a855851875cc1daf4dd20fa4787014c7320b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d4440a9_2ad2b90d",
+        "filename": "recipes/recipes/luci_gae.expected/luci_gae.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-03T22:47:31Z",
+      "side": 0,
+      "message": "https://cs.chromium.org/chromium/tools/depot_tools/recipes/recipe_modules/gclient/api.py?l\u003d15 \nused in\nhttps://cs.chromium.org/chromium/tools/depot_tools/recipes/recipe_modules/gclient/api.py?l\u003d144",
+      "parentUuid": "2662211d_32d49ea8",
+      "range": {
+        "startLine": 37,
+        "startChar": 40,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "1211a855851875cc1daf4dd20fa4787014c7320b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
