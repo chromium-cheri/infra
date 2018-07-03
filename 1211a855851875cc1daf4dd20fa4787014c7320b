@@ -22,6 +22,30 @@
       "revId": "1211a855851875cc1daf4dd20fa4787014c7320b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da79183_3d8a865c",
+        "filename": "recipes/recipes/luci_gae.expected/luci_gae.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-03T00:48:40Z",
+      "side": 0,
+      "message": "hm, this is supposed to be CI build, not a patch. But revision should still be set. Requires fixes in:\n  https://chromium-review.googlesource.com/c/infra/luci/recipes-py/+/1123709\n  https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/1123713",
+      "parentUuid": "c96480c3_a18e79a5",
+      "range": {
+        "startLine": 37,
+        "startChar": 40,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "1211a855851875cc1daf4dd20fa4787014c7320b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
