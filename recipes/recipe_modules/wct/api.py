@@ -20,7 +20,7 @@ class WCTApi(recipe_api.RecipeApi):
         self.m.cipd.platform_suffix())
 
     packages = {
-      wct_package_name: 'prod',
+      wct_package_name: 'a566cccc6b3a5535a328f8ee95e51c70e1ad8c22',
       node_package_name: 'node_version:4.5.0',
       chrome_package_name: 'b6b434ed592da55513d813b2cfb3422008fb280d',
     }
