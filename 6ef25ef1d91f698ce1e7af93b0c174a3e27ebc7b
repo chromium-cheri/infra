@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "73545f7e_385db47c",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-03T18:03:24Z",
+      "side": 1,
+      "message": "Is this missing any fields? \n\nI believe if we\u0027re storing information on both when a CL is authored and when it\u0027s committed, we\u0027d want: \n\n- author_id\n- author_time\n- committer_id\n- committer_time",
+      "range": {
+        "startLine": 1554,
+        "startChar": 2,
+        "endLine": 1555,
+        "endChar": 30
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac321c74_e3dea938",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-03T18:03:24Z",
+      "side": 1,
+      "message": "I think these two indexes are fine, but I want to note that I think Jason might have been suggesting a composite index here. ie: INDEX(author_time, author_id) (Jason please feel free to correct me if I\u0027m wrong on any of my comments here)\n\nA composite index is a single index based on multiple fields instead of just one. This can be efficient if you do the specific query represented by the composite index a lot (ie: in this case querying by both author_id and time at the same time). \n\nI\u0027m not an SQL expert, but I *think* if I remember correctly that if you don\u0027t query by both fields in a composite index, you only get faster searches on the first field in a composite index. You can kind of think of composite indexes as like an index that\u0027s sorted by the first field first then the second field second. \n\nie: imagine that in each of these pairs, the first letter is the first column and the second letter is the second column, and these sets are alphbetically sorted. You can see how using this composite index it\u0027s reasonable to search by only the first key but not reasonable to search by only the second. \n\nA-A\nA-B\nA-C\nB-A\nB-B\nB-C\n\nAnd in this case I think a composite index is a decent choice because we know that querying by time and user is the main query we plan to do on this table. \n\nBut the tradeoff here is that if you make a composite index on (author_time, author_id), then while querying by only author_time will still be efficient, querying by only author_id wouldn\u0027t. (Switched if you switch the order of the index). \n\nSo it kind of depends on how flexible you think you\u0027ll want the queries you use to be. If you plan for less flexibility you can have tighter more specific indexes that are more efficient, but of course, you get less flexbility.",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1561,
+        "endChar": 24
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c329324a_78045537",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 5
