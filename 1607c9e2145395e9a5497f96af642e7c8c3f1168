@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7825dda_e0b83318",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "The example \u002720001\u0027 is quite confusing because I dont think any CL can have such large number of patches, and it looks more like a change_id.",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "816dd2a1_f6572455",
         "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
         "patchSetId": 2
@@ -46,6 +69,74 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24049fec_2fdec564",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "Sorry if it\u0027s a stupid question, but how could there be multiple commits? My understanding is that if a CL was committed, then it should have one and only one commit hash?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42c46c0_3768d819",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "Maybe additional_fields\u003d[]? I think it\u0027s more self-explanatory that the type should be a list.",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75201eb5_ad904259",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "What happens if the additional_fields has a non-existent field?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19983f9b_ef75b0c7",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "Returns?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -190,6 +281,23 @@
     },
     {
       "key": {
+        "uuid": "77207190_adf42455",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "I think this part is a little bit confusing. If additional_fields is specified, then don\u0027t include \u0027CURRENT_REVISION\u0027 and \u0027CURRENT_COMMIT\u0027, otherwise, only include \u0027CURRENT_REVISION\u0027 and \u0027CURRENT_COMMIT\u0027. This doesn\u0027t match my expectation of \"additional\", I was expecting something like: additional_fields \u003d [] if None, additional_fields.extend([\u0027CURRENT_REVISION\u0027, \u0027CURRENT_COMMIT\u0027])\n\nmaybe add a comment to explain the reasoning?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f494a6a1_376d8e78",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -316,6 +424,23 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd53b21_dc34d6ae",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T02:57:25Z",
+      "side": 1,
+      "message": "Do we have a test for the additional field?",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
