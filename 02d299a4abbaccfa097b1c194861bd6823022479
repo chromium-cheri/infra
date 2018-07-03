@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a76344d_5f8bef4d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-03T19:59:32Z",
+      "side": 1,
+      "message": "Good point. Removed this now.\n\nAlso, there\u0027s some logging below on line 76 where it lists the lines for each file, changed that to just log the number of changed lines.",
+      "parentUuid": "b316e9df_bb1cface",
+      "revId": "02d299a4abbaccfa097b1c194861bd6823022479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f2eb274_b0d1fbb6",
         "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "02d299a4abbaccfa097b1c194861bd6823022479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e098f2ad_7326cd55",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-03T19:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2eb274_b0d1fbb6",
+      "revId": "02d299a4abbaccfa097b1c194861bd6823022479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

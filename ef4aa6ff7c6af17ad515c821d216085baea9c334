@@ -16,6 +16,24 @@
       "revId": "ef4aa6ff7c6af17ad515c821d216085baea9c334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46f7807_db3cecc1",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-03T19:59:32Z",
+      "side": 0,
+      "message": "Ack\n\nI\u0027m not really sure what App Engine does with lines to stdout, but I suspect it doesn\u0027t go into the log?",
+      "parentUuid": "fbe24b0f_1617812d",
+      "revId": "ef4aa6ff7c6af17ad515c821d216085baea9c334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
