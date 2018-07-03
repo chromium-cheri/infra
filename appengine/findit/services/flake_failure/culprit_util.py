@@ -164,7 +164,7 @@ def CanRevertForAnalysis(analysis):
       previous_data_point is not None and floating_point_util.AlmostEquals(
           previous_data_point.pass_rate,
           flake_constants.PASS_RATE_TEST_NOT_FOUND) and
-      gerrit.WasCulpritCommittedWithinTime(culprit.repo_name, culprit.revision))
+      git.WasChangeCommittedWithinTime(culprit.revision))
 
 
 def CheckIfCanSubmitRevert(culprit_revision):
@@ -234,7 +234,7 @@ def NotifyCulprit(culprit):
 
   repo_name = culprit.repo_name
   revision = culprit.revision
-  culprit_info = suspected_cl_util.GetCulpritInfo(repo_name, revision)
+  culprit_info = git.GetCodeReviewInfoForACommit(repo_name, revision)
 
   review_server_host = culprit_info.get('review_server_host')
   review_change_id = culprit_info.get('review_change_id')
