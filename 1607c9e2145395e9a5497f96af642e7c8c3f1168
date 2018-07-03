@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "f0526956_2db55b74",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T04:24:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74142712_6103a091",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b42c46c0_3768d819",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
         "patchSetId": 2
@@ -195,6 +213,24 @@
       "side": 1,
       "message": "In that case I think we should get a non 200 response. But I don\u0027t think we should keep a list of fields either since they may be changed.",
       "parentUuid": "75201eb5_ad904259",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f25d8e4_cc9c3fe8",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T04:24:58Z",
+      "side": 1,
+      "message": "I agree it\u0027s not a good idea to keep a list of them, but is the error response obvious for debugging? Will we be able to know immediately which field is the non-existent one?",
+      "parentUuid": "08513bd9_1d88774b",
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -412,6 +448,24 @@
     },
     {
       "key": {
+        "uuid": "061bf9b4_a68f6433",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T04:24:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ac263ff_1d934ec9",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f494a6a1_376d8e78",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -570,6 +624,24 @@
       "side": 1,
       "message": "Since we mock the requests so with/without additional fields will make no difference in terms of unittests.",
       "parentUuid": "6dd53b21_dc34d6ae",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c10287f9_54cbe8fc",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-03T04:24:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b1e8ff5_96268d32",
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
