@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "kind": "monorail#issueComment",
+   "canDelete": false,
+   "author": {
+    "kind": "monorail#issuePerson",
+    "htmlLink": "https://bugs.chromium.org/u/1028981557",
+    "email_bouncing": false,
+    "name": "cmasso@chromium.org",
+    "last_visit_days_ago": "0"
+   },
+   "is_description": true,
+   "content": "The GetComments RPC (or any better name you may find) will most likely use an Issue and a Project (monorail in this case) to return the list of all comments associated with that issue.\r\n\r\n",
+   "updates": {
+    "kind": "monorail#issueCommentUpdate"
+   },
+   "published": "2018-07-02T23:12:47",
+   "id": 0
+  },
+  {
+   "kind": "monorail#issueComment",
+   "canDelete": false,
+   "author": {
+    "kind": "monorail#issuePerson",
+    "htmlLink": "https://bugs.chromium.org/u/925436157",
+    "email_bouncing": false,
+    "name": "tandrii@chromium.org",
+    "last_visit_days_ago": "0"
+   },
+   "is_description": false,
+   "content": "",
+   "updates": {
+    "status": "Started",
+    "kind": "monorail#issueCommentUpdate",
+    "labels": [
+     "-Type-Task",
+     "Type-Feature"
+    ]
+   },
+   "published": "2018-07-02T23:14:59",
+   "id": 1
+  }
+ ],
+ "kind": "monorail#issueCommentList",
+ "totalResults": 2,
+ "etag": "\"se1Lh8IyiCDwsGaF9fqPeVscq_I/rYRAvt40qdVXvtOjNLeqW1ZMUjA\""
+}
+
