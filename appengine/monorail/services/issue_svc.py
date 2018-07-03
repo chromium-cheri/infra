@@ -932,6 +932,68 @@ class IssueService(object):
         is_description=False, limit=10000)
     return comments
 
+  def GetIssueActivity(self, cnxn,  services, auth, num,
+    before=None, after=None, project_ids=None, user_ids=None):
+    ascending = bool(after)
+
+    if project_ids:
+      use_clause = (
+        'USE INDEX (project_id) USE INDEX FOR ORDER BY (project_id)')
+    elif user_ids:
+      use_clause = (
+        'USE INDEX (commenter_id) USE INDEX FOR ORDER BY (commenter_id)')
+    else:
+      use_clause = ''
+
+    # TODO(jrobbins): make this into a persist method.
+    # TODO(jrobbins): this really needs permission checking in SQL, which
+    # will be slow.
+    where_conds = [('Issue.id = Comment.issue_id', [])]
+    if project_ids is not None:
+      cond_str = 'Comment.project_id IN (%s)' % sql.PlaceHolders(project_ids)
+      where_conds.append((cond_str, project_ids))
+    if user_ids is not None:
+      cond_str = 'Comment.commenter_id IN (%s)' % sql.PlaceHolders(user_ids)
+      where_conds.append((cond_str, user_ids))
+
+      if before:
+        where_conds.append(('created < %s', [before]))
+      if after:
+        where_conds.append(('created > %s', [after]))
+      if ascending:
+        order_by = [('created', [])]
+      else:
+        order_by = [('created DESC', [])]
+
+      comments = self.GetComments(
+          cnxn, joins=[('Issue', [])], deleted_by=None, where=where_conds,
+          use_clause=use_clause, order_by=order_by, limit=num + 1)
+
+      # TODO(jrobbins): it would be better if we could just get the
+      # dict directly.
+      prefetched_issues_list = self.GetIssues(
+        cnxn, {c.issue_id for c in comments})
+      needed_project_ids = {issue.project_id for issue
+        in prefetched_issues_list}
+      prefetched_projects = services.project.GetProjects(
+        cnxn, needed_project_ids)
+      prefetched_configs = services.config.GetProjectConfigs(
+        cnxn, needed_project_ids)
+      viewable_issues_list = tracker_helpers.FilterOutNonViewableIssues(
+        auth.effective_ids, auth.user_pb, prefetched_projects,
+        prefetched_configs, prefetched_issues_list)
+      viewable_iids = {issue.issue_id for issue in viewable_issues_list}
+
+      # Filter the comments based on permission to view the issue.
+      # TODO(jrobbins): push permission checking in the query so that
+      # pagination pages never become underfilled, or use backends to shard.
+      # TODO(jrobbins): come back to this when I implement private comments.
+      comments = [
+          c for c in comments if c.issue_id in viewable_iids]
+      if ascending:
+           comments.reverse()
+    return comments
+
   def GetIssueIDsReportedByUser(self, cnxn, user_id):
     """Get all issue IDs created by a user"""
     rows = self.issue_tbl.Select(cnxn, cols=['id'], reporter_id=user_id,
