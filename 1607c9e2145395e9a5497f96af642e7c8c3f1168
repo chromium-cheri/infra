@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1bbdd2b9_ceef1606",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "It should be a list of hashes, updated the description above.",
+      "parentUuid": "816dd2a1_f6572455",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c818f019_68ec5013",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd30604b_1cbad002",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "Added an error message instead. I think missing query parameters is not that severe. WDYT?",
+      "parentUuid": "c818f019_68ec5013",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ab97bc97_f72165aa",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f73cf9_7b35910c",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8133ef25_925f31ff",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-07-02T23:17:09Z",
       "side": 1,
       "message": "as best practice we should escape these strings before injecting them into a query string below.",
+      "range": {
+        "startLine": 230,
+        "startChar": 10,
+        "endLine": 230,
+        "endChar": 27
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392626b5_a41bbc79",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "We urlencode the params when sending the request. Is that what you meant?",
+      "parentUuid": "8133ef25_925f31ff",
       "range": {
         "startLine": 230,
         "startChar": 10,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2da68a7e_3bc49f76",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f494a6a1_376d8e78",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 0
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49cf0cd4_23fc60f3",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0d9691f0_9cd0d38e",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49cf0cd4_23fc60f3",
+      "range": {
+        "startLine": 254,
+        "startChar": 37,
+        "endLine": 254,
+        "endChar": 44
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c97d029_162acb4b",
         "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
         "patchSetId": 2
@@ -154,6 +298,24 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae7bc25_4dd4a399",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T02:55:39Z",
+      "side": 1,
+      "message": "I think it should be not needed any more. I\u0027ll file a bug for it.",
+      "parentUuid": "2c97d029_162acb4b",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
