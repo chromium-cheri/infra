@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d493455_a8506f7d",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-03T14:49:42Z",
+      "side": 1,
+      "message": "|| res.OutputsRef.Isolated \u003d\u003d \"\"\n\njust so that the log entry works fine in this case too.",
+      "revId": "8146c2ea0f28644670746acb656a8d7963b714d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a266cb61_8c5d21ec",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-03T14:49:42Z",
+      "side": 1,
+      "message": "Why not res.ExitCode?",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "8146c2ea0f28644670746acb656a8d7963b714d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
