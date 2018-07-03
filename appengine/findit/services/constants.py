@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from libs import analysis_status
+
 INVALID_FAILURE_LOG = 'invalid'
 FLAKY_FAILURE_LOG = 'flaky'
 WRONG_FORMAT_LOG = 'not in desired test result formats'
@@ -11,3 +13,22 @@ STATE_PENDING = 'PENDING'
 STATE_RUNNING = 'RUNNING'
 STATE_COMPLETED = 'COMPLETED'
 STATE_NOT_STOP = (STATE_PENDING, STATE_RUNNING)
+
+# Statuses for auto create a revert.
+CREATED_BY_FINDIT = 0
+CREATED_BY_SHERIFF = 1
+ERROR = 2
+SKIPPED = 3
+COMMITTED = 4
+
+AUTO_REVERT_STATUS_TO_ANALYSIS_STATUS = {
+    CREATED_BY_FINDIT: analysis_status.COMPLETED,
+    CREATED_BY_SHERIFF: analysis_status.SKIPPED,
+    ERROR: analysis_status.ERROR,
+    SKIPPED: analysis_status.SKIPPED,
+    COMMITTED: analysis_status.COMPLETED
+}
+
+CULPRIT_IS_A_REVERT = 'Culprit is a revert.'
+AUTO_REVERT_OFF = 'Author of the culprit revision has turned off auto-revert.'
+REVERTED_BY_SHERIFF = 'Culprit has been reverted by a sheriff or the CL owner.'
