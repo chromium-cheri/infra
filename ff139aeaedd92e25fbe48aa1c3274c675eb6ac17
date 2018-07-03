@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcbb781b_eadd9918",
+        "filename": "go/src/infra/monorail/monorail.infra_testing",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-03T03:43:58Z",
+      "side": 1,
+      "message": "https://media.giphy.com/media/Ob7p7lDT99cd2/giphy.gif",
+      "range": {
+        "startLine": 3,
+        "startChar": 27,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "ff139aeaedd92e25fbe48aa1c3274c675eb6ac17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cc0e4aa_d1ecd6d9",
+        "filename": "go/src/infra/monorail/monorail.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-03T03:43:58Z",
+      "side": 1,
+      "message": "I don\u0027t understand what\u0027s going on... Does this correlate with https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/api/api_proto/issues.proto at all?\n\nThis file is like some made-up fantasy world :(",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "ff139aeaedd92e25fbe48aa1c3274c675eb6ac17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
