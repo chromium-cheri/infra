@@ -20,7 +20,7 @@ class WCTApi(recipe_api.RecipeApi):
         self.m.cipd.platform_suffix())
 
     packages = {
-      wct_package_name: 'prod',
+      wct_package_name: 'a566cccc6b3a5535a328f8ee95e51c70e1ad8c22',
       node_package_name: 'node_version:4.5.0',
       chrome_package_name: 'b6b434ed592da55513d813b2cfb3422008fb280d',
     }
@@ -42,6 +42,10 @@ class WCTApi(recipe_api.RecipeApi):
 
     with self.m.context(env=env):
       self.m.step('Print chrome version', [chrome_bin, '--version'])
+
+    with self.m.context(env=env, cwd=root):
+      self.m.step('Install node modules', [node_path.join('npm'), 'install',
+          '--no-save'])
 
     with self.m.context(env=env):
       self.m.step('Install bower', [node_path.join('npm'), 'install', '-g',
