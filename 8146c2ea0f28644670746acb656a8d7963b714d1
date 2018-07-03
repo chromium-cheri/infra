@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2dafe3d2_4b8c2a12",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-03T16:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d493455_a8506f7d",
+      "revId": "8146c2ea0f28644670746acb656a8d7963b714d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a266cb61_8c5d21ec",
         "filename": "go/src/infra/tricium/appengine/common/swarming.go",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "8146c2ea0f28644670746acb656a8d7963b714d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd8ac52_9f607fb3",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-03T16:48:36Z",
+      "side": 1,
+      "message": "Done (and also changed the caller to just check whether isolatedOutput is \"\", regardless of exit code).",
+      "parentUuid": "a266cb61_8c5d21ec",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "8146c2ea0f28644670746acb656a8d7963b714d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
