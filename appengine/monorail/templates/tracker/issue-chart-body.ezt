@@ -1,10 +1,25 @@
 <h1>Charts</h1>
 
-[if-any dev_mode]
-<link rel="import" href="/elements/bar-chart.html?version=[app_version]" nonce="[nonce]">
-[else]
-<link rel="import" href="/elements/bar-chart.vulcanized.html?version=[app_version]" nonce="[nonce]">
-<script src="/elements/bar-chart.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
-[end]
+<style>
+.bar {
+  fill: steelblue;
+}
 
-<bar-chart></bar-chart>
+.axis--x path {
+  display: none;
+}
+</style>
+
+<svg width="600" height="400" id="issue-chart"></svg>
+
+<script
+  src="/static/third_party/js/d3.v5.min.js"
+  nonce="[nonce]">
+</script>
+<script
+  src="/elements/mr-bar-chart/mr-bar-chart.js"
+  nonce="[nonce]">
+</script>
+<script nonce="[nonce]">
+window.snapshotChart = new SnapshotChart('issue-chart');
+</script>
