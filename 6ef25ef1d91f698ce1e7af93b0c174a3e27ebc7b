@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "3eb41296_0d4cfb03",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-03T22:14:13Z",
+      "side": 1,
+      "message": "You still need the composite index here.\nI think the best indexes would be:\nINDEX (author_id, committer_time),\nINDEX (committer_time)\n\nThe first one is for the requests to show commits by a user within a date range.  The second index is for the cron job that drops the oldest rows when there are more than 25,000.\n\nThe indexes (or a prefix) needs to exactly match the columns in the query conditions, otherwise MySQL will not use it.  The best way to check that you have all the needed indexes is to make an example SELECT statement by hand to represent each kind of query that the the app will make on this table.  Then in the mysql command shell, use the EXPLAIN command with those queries to make sure that it never says that it would do a table scan on a potentially large table.",
+      "parentUuid": "e8c562a8_f29382e4",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1561,
+        "endChar": 24
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c329324a_78045537",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 5

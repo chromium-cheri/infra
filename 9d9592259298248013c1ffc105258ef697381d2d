@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61f2bc31_3719857f",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-03T22:14:13Z",
+      "side": 1,
+      "message": "FYI, no change required, but normally, when you have an ID number the references IDs of rows in a different table, you also would have a FOREIGN KEY constraint.  However, in this case, let\u0027s leave it off and deal with any possible bad author_id values in python code.  The reason is that FOREIGN KEY constraints make it harder to change this table schema in the future without causing an outage.  When you implement the python code that reads these values and displays them, make sure to catch NoSuchUserException when trying to look up the author_id.",
+      "revId": "9d9592259298248013c1ffc105258ef697381d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
