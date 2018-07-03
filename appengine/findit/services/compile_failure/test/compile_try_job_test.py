@@ -33,6 +33,7 @@ from waterfall.test import wf_testcase
 class CompileTryJobTest(wf_testcase.WaterfallTestCase):
 
   def _MockGetChangeLog(self, revision):
+
     mock_change_logs = {}
     mock_change_logs['rev1'] = MockedChangeLog(
         1,

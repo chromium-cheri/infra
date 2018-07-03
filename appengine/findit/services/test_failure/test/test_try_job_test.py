@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from collections import namedtuple
 import logging
 import mock
 
@@ -43,6 +42,7 @@ from waterfall.test import wf_testcase
 class TestTryJobTest(wf_testcase.WaterfallTestCase):
 
   def _MockGetChangeLog(self, revision):
+
     mock_change_logs = {}
     mock_change_logs['rev1'] = MockedChangeLog(
         1,

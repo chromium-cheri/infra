@@ -14,6 +14,10 @@ STATE_RUNNING = 'RUNNING'
 STATE_COMPLETED = 'COMPLETED'
 STATE_NOT_STOP = (STATE_PENDING, STATE_RUNNING)
 
+# The chromium git repository to pull revisions and blame info from.
+CHROMIUM_GIT_REPOSITORY_URL = (
+    'https://chromium.googlesource.com/chromium/src.git')
+
 DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS = 24
 
 # Statuses for auto create a revert.

@@ -346,3 +346,44 @@ def SendNotificationForCulprit(parameters, codereview_info, codereview):
   suspected_cl_util.UpdateCulpritNotificationStatus(
       culprit.key.urlsafe(), status.COMPLETED if sent else status.ERROR)
   return sent
+
+
+##################### Other Gerrit related functions. #######################
+def ExistCQedChangesDependingOnChange(codereview, change_codereview_info):
+  """Checks if there are CQ'ed changes that depend on a change.
+
+  Args:
+    code_review(CodeReview): CodeReview object.
+    change_codereview_info(dict) Information of the change.
+  """
+  author_email = change_codereview_info['author'].get('email')
+  commit_time = change_codereview_info['committer'].get('time')
+  change_id = change_codereview_info['review_change_id']
+  query_params = {
+      'owner': author_email,
+      'label': 'Commit-Queue=2',
+      'after': commit_time  # Changes modified after the given time, inclusive.
+  }
+  additional_params = ['ALL_REVISIONS', 'ALL_COMMITS']
+  changes = codereview.QueryCls(query_params, additional_params)
+  if not changes:
+    return False
+
+  # A map between each change and all parent revisions of its patches.
+  change_parents_map = {}
+  # A list of all revisions in the change being checked.
+  revisions_in_change = []
+
+  for change in changes:
+    if change.change_id == change_id:
+      revisions_in_change = change.patchsets.keys()
+    else:
+      change_parents_map[change.change_id] = set()
+      for patchset in change.patchsets.itervalues():
+        change_parents_map[change.change_id] |= set(patchset.parent_revisions)
+
+  for parent_revisions in change_parents_map.itervalues():
+    if set.intersection(parent_revisions,
+                        set(revisions_in_change)):  # pragma: no branch.
+      return True
+  return False

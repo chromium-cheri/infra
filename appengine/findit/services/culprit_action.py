@@ -212,7 +212,7 @@ def _CanCommitRevertInAnalysis(cl_key, analysis_id):
   return True
 
 
-def _CanCommitRevert(parameters, analysis_id):
+def _CanCommitRevert(parameters, analysis_id, codereview_info, codereview):
   """Checks if an auto-created revert of a culprit can be committed.
 
   This function will call several different functions to check the culprit
@@ -221,7 +221,8 @@ def _CanCommitRevert(parameters, analysis_id):
   The criteria included so far are:
    + Can the revert be committed in current analysis;
    + Was the change committed within time;
-   + Was the change to be reverted authored by an auto-roller.
+   + Was the change to be reverted authored by an auto-roller;
+   + Is there other changes depend on the culprit.
   """
   if not parameters.revert_status == constants.CREATED_BY_FINDIT:
     return False
@@ -237,13 +238,15 @@ def _CanCommitRevert(parameters, analysis_id):
   return (_CanCommitRevertInAnalysis(parameters.cl_key, analysis_id) and
           git.WasChangeCommittedWithinTime(
               culprit.revision, hours=culprit_commit_limit_hours) and
-          not git.IfChangeWasAutoCommitted(culprit.revision))
+          not git.IfChangeWasAutoCommitted(culprit.revision) and
+          not ExistCQedChangesDependingOnCulprit(parameters.cl_key,
+                                                 codereview_info, codereview))
 
 
 def CommitRevert(parameters, analysis_id):
   commit_status = constants.SKIPPED
-  if _CanCommitRevert(parameters, analysis_id):
-    codereview_info, codereview = GetCodeReviewForACulprit(parameters.cl_key)
+  codereview_info, codereview = GetCodeReviewForACulprit(parameters.cl_key)
+  if _CanCommitRevert(parameters, analysis_id, codereview_info, codereview):
     commit_status = gerrit.CommitRevert(parameters, codereview_info, codereview)
 
   MonitorRevertAction(parameters.failure_type, parameters.revert_status,
@@ -384,3 +387,16 @@ def GetCodeReviewForACulprit(culprit_urlsafe_key):
 
   return code_review_data, codereview_util.GetCodeReviewForReview(
       code_review_host)
+
+
+def ExistCQedChangesDependingOnCulprit(culprit_urlsafe_key,
+                                       culprit_codereview_info, codereview):
+  author_email = culprit_codereview_info.get('author', {}).get('email')
+  commit_time = culprit_codereview_info.get('committer', {}).get('time')
+  if not author_email or not commit_time:
+    logging.error(
+        'Failed to get info for culprit %s: author-%s, commit_time-%s',
+        culprit_urlsafe_key, author_email or 'None', commit_time or 'None')
+    return False
+  return gerrit.ExistCQedChangesDependingOnChange(codereview,
+                                                  culprit_codereview_info)
