@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e64249d_48ea55b0",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-03T18:45:41Z",
+      "side": 1,
+      "message": "I talked to Aaron, and he said that since committer is almost always a bot, and since the committer time is very close to the author time but represents when it landed, all we needed was those two fields",
+      "parentUuid": "73545f7e_385db47c",
+      "range": {
+        "startLine": 1554,
+        "startChar": 2,
+        "endLine": 1555,
+        "endChar": 30
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac321c74_e3dea938",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "260c1032_55d5d44b",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-03T18:45:41Z",
+      "side": 1,
+      "message": "Gotcha. Jason suggested in the beginning, I drop the oldest rows every day to keep the number of rows to 25k. In that case, I would need the INDEX(committer_time). However, for displaying user info, I would be querying using INDEX(author_id, committer_time). Should I just have those two indexes?",
+      "parentUuid": "ac321c74_e3dea938",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1561,
+        "endChar": 24
+      },
+      "revId": "6ef25ef1d91f698ce1e7af93b0c174a3e27ebc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
