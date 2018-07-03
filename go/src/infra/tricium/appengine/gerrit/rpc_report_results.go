@@ -5,9 +5,9 @@
 package gerrit
 
 import (
-	"encoding/json"
 	"fmt"
 
+	"github.com/golang/protobuf/jsonpb"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -62,30 +62,36 @@ func reportResults(c context.Context, req *admin.ReportResultsRequest, gerrit AP
 				return fmt.Errorf("failed to retrieve comments: %v", err)
 			}
 
-			// Get the changed lines for this revision
+			// Get the changed lines for this revision.
 			changedLines, err := gerrit.GetChangedLines(c, request.GerritHost, request.GerritChange, request.GitRef)
+			logging.Debugf(c, "Changed lines: %+v", changedLines)
+
 			if err != nil {
 				return fmt.Errorf("failed to get changed lines: %v", err)
 			}
-
 			// Only include selected comments.
 			for _, comment := range comms {
 				var data tricium.Data_Comment
 				if comment.Comment != nil {
-					if err := json.Unmarshal([]byte(comment.Comment), &data); err != nil {
+					if err := jsonpb.UnmarshalString(string(comment.Comment), &data); err != nil {
 						fmt.Printf("failed to unmarshal comment: %v", err)
 						continue
 					}
+					logging.Debugf(c, "Unmarshaled comment %s: %+v", comment.Comment, data)
 
 					// If the file has changed lines tracked, pass over comments that aren't in the diff.
 					if lines, ok := changedLines[data.Path]; ok {
+						logging.Debugf(c, "Changed lines for %s: %v", data.Path, lines)
 						if data.StartLine != 0 && !isInChangedLines(int(data.StartLine), int(data.EndLine), lines) {
+							logging.Debugf(c, "Filtering out comment on lines %d-%d.")
 							continue
 						}
 					} else {
-						// If the file isn't present in changedLines, it means it was deleted in the patch and therefore has no applicable lines.
-						// In this case, we pass over everything that isn't file-level.
-						if data.StartLine != 0 || data.EndLine != 0 {
+						logging.Debugf(c, "File %q is not in changed lines.", data.Path)
+						// If the file isn't present in changedLines, it means it was deleted in
+						// the patch and therefore has no applicable lines. In this case, filter
+						// out all comments that aren't file-level.
+						if data.StartLine != 0 {
 							continue
 						}
 					}
@@ -111,6 +117,10 @@ func reportResults(c context.Context, req *admin.ReportResultsRequest, gerrit AP
 	}
 	if len(comments) > maxComments {
 		logging.Infof(c, "Too many comments (%d), not reporting results (run ID: %s)", len(comments), req.RunId)
+		return nil
+	}
+	if len(comments) == 0 {
+		logging.Infof(c, "No comments to report.")
 		return nil
 	}
 	return gerrit.PostRobotComments(c, request.GerritHost, request.GerritChange, request.GitRef, req.RunId, comments)

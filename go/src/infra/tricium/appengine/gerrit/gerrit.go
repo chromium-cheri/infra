@@ -49,7 +49,9 @@ type API interface {
 	QueryChanges(c context.Context, host, project string, lastTimestamp time.Time, offset int) ([]gr.ChangeInfo, bool, error)
 	// PostRobotComments posts robot comments to a change.
 	PostRobotComments(c context.Context, host, change, revision string, runID int64, comments []*track.Comment) error
-	// GetChangedLines requests the diff info for a particular revision and extracts the lines
+	// GetChangedLines requests the diff info for all files for a
+	// particular revision and extracts the lines in the "new" post-patch
+	// version that are considered changed.
 	GetChangedLines(c context.Context, host, change, revision string) (ChangedLinesInfo, error)
 }
 
@@ -143,7 +145,12 @@ func (g gerritServer) GetChangedLines(c context.Context, host, change, revision 
 	if err != nil {
 		return ChangedLinesInfo{}, err
 	}
+	rawDiff, _ := base64.StdEncoding.DecodeString(string(response))
 	changedLines, err := getChangedLinesFromPatch(string(response))
+	logging.Fields{
+		"raw diff": rawDiff,
+		"parsed":   changedLines,
+	}.Debugf(c, "Parsed diff")
 	if err != nil {
 		return ChangedLinesInfo{}, fmt.Errorf("unable to extracted changed lines from patch: %v", err)
 	}
@@ -275,7 +282,6 @@ func getChangedLinesFromPatch(encodedPatch string) (ChangedLinesInfo, error) {
 	if err != nil {
 		return ChangedLinesInfo{}, err
 	}
-
 	diff, err := diffparser.Parse(string(rawDiff))
 	if err != nil {
 		return ChangedLinesInfo{}, err
