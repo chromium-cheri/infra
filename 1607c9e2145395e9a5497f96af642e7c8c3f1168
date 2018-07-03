@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8484e240_3a723409",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7825dda_e0b83318",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816dd2a1_f6572455",
         "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
         "patchSetId": 2
@@ -89,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "74142712_6103a091",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "I think that\u0027s true for Gerrit but maybe not for rietveld. We are supporting both although now we only use Gerrit.",
+      "parentUuid": "24049fec_2fdec564",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b42c46c0_3768d819",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
         "patchSetId": 2
@@ -103,6 +145,24 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ed6ab9_a7be69ba",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "I vaguely remembered we should not use [] as default value because it\u0027s mutable. So I\u0027ll keep it as is.",
+      "parentUuid": "b42c46c0_3768d819",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "08513bd9_1d88774b",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "In that case I think we should get a non 200 response. But I don\u0027t think we should keep a list of fields either since they may be changed.",
+      "parentUuid": "75201eb5_ad904259",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19983f9b_ef75b0c7",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -137,6 +215,24 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad11c86e_c53997b0",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19983f9b_ef75b0c7",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -298,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "6ac263ff_1d934ec9",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "I actually changed the name to query_options for better understanding. And \u0027CURRENT_REVISION\u0027, \u0027CURRENT_COMMIT\u0027 should be default values.",
+      "parentUuid": "77207190_adf42455",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f494a6a1_376d8e78",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -441,6 +555,24 @@
       "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1e8ff5_96268d32",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-03T03:15:42Z",
+      "side": 1,
+      "message": "Since we mock the requests so with/without additional fields will make no difference in terms of unittests.",
+      "parentUuid": "6dd53b21_dc34d6ae",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
