@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16743714_6a25e76a",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:46:11Z",
+      "side": 1,
+      "message": "Should the analysis_status.* be moved to here as well?",
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df77124a_e43f3b13",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:46:11Z",
+      "side": 1,
+      "message": "This comment is unnecessary, also covered by the docstring.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4399df37_18752aba",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:46:11Z",
+      "side": 1,
+      "message": "Please add empty lines before the after the return\u0027s to improve readability.",
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
