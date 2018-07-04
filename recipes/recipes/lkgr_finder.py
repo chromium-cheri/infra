@@ -83,6 +83,7 @@ def RunSteps(api, buildername):
     '--verbose',
     '--read-from-file', api.raw_io.input_text(current_lkgr),
     '--write-to-file', api.raw_io.output_text(name='lkgr_hash'),
+    '--workdir', api.path['cache'].join('builder', 'lw'),
   ]
   if not api.runtime.is_experimental:
     args.append('--email-errors')
@@ -133,11 +134,15 @@ def RunSteps(api, buildername):
 
   # We check out regularly, not only on lkgr update, to catch infra failures
   # on check-out early.
+  # TODO(machenbach,tandrii): re-use checkout that the lkgr_finder tool has
+  # already made inside its own workdir. Furthermore, one can execute git push
+  # command even without having full checkout.
   api.git.checkout(
       url=repo,
       dir_path=checkout_dir.join('workdir'),
       submodules=False,
       submodule_update_recursive=False,
+      # For some reason, git cache doesn't make this faster crbug.com/860112.
       use_git_cache=True,
   )
 
