@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14a49b6f_fbafb44c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Why does it have to be changes authored by the culprit\u0027s author?",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31c2f75_ec96dac2",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Maybe this and many other non-op refactorings can be in a separate CL?",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad63556_af3deae2",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Is -\u003e Are, depend -\u003e depending.\n\nAnd this comment doesn\u0027t match the CL description, do we require the same author?",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4075c3_54b0053c",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "ExistCQedChangesDependingOnCulprit -\u003e IfExistsCQedChangesDependingOnCulprit",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22ec860_ce8a553c",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Why do we have this helper function? Can these logics be moved to gerrit.ExistCQedChangesDependingOnChange?",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080039df_e1aaacf7",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "This is not helpful, maybe change to: Functions to query the dependents of a potential revert.",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f16b2b_2a8aaec7",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Returns?",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0954ab12_03091781",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Is the change that is being checked guaranteed to be included in |changes|? If so, |changes| should never be empty?",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 64
+      },
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f25e8c0_004f67f9",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-04T01:38:07Z",
+      "side": 1,
+      "message": "Should we only consider the patchset that was committed? And same for other changes in |changes|, should we only check the patchset that is going to be committed?",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
