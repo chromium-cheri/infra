@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75701022_c334a7cb",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:36:33Z",
+      "side": 1,
+      "message": "rutabaga :D",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad2a63d_265a9c4a",
+        "filename": "appengine/monorail/static/third_party/js/d3.v5.min.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:36:33Z",
+      "side": 1,
+      "message": "Would it be possible/desirable for us to install this through NPM (or maybe Bower for now) instead of through a static file that\u0027s checked in? I know how we\u0027re handling frontend deps is sort of in flux right now though, so I think doing this for now is probably fine.",
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
