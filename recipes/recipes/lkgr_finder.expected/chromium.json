@@ -143,6 +143,8 @@
       "97ab2f7d6e7bab812309e05884bdeeaef11962f7",
       "--write-to-file",
       "/path/to/tmp/",
+      "--workdir",
+      "[CACHE]/builder/lw",
       "--email-errors",
       "--html",
       "/path/to/tmp/"
