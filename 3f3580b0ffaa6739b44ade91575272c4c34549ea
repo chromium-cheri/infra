@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2347c720_2a607825",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:22:43Z",
+      "side": 1,
+      "message": "Nit: So when indenting items in a parentheses or brackets, we actually like to use 4 spaces instead of 2. (See before diff to see) \n\nIt helps to visually differentiate indented function parameters and the like from indents used for code blocks since indentation in these cases is used for formatting rather than meaning.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 6
+      },
+      "revId": "3f3580b0ffaa6739b44ade91575272c4c34549ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7d2cf4_bde83076",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:22:43Z",
+      "side": 1,
+      "message": "Nit: It looks like this line is duplicated? (see line 168)",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "3f3580b0ffaa6739b44ade91575272c4c34549ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c808d118_22a0a159",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:22:43Z",
+      "side": 1,
+      "message": "Nit: Now that there\u0027s less function parameters here, feel free to move a few of them to the first line.",
+      "range": {
+        "startLine": 936,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 6
+      },
+      "revId": "3f3580b0ffaa6739b44ade91575272c4c34549ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73e08fc_5299e54d",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-04T00:22:43Z",
+      "side": 1,
+      "message": "Nit: Now that the reversing the comments array step has been moved, this line can be deleted as well.",
+      "revId": "3f3580b0ffaa6739b44ade91575272c4c34549ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
