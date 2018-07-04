@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f77de748_64967673",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T08:49:11Z",
+      "side": 1,
+      "message": "I think this is more or less the same TODO that you added in the outer recipe. But it doesn\u0027t hurt to have it twice...",
+      "revId": "4a9e5afd07295c4eeca3fb4bffe25fa7242274fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8555a7a7_2976899a",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T08:49:11Z",
+      "side": 1,
+      "message": "Will we need to ensure the directory? If it doesn\u0027t exist, or one of the parent dirs, maybe the underlying script might fail?\n\nOr just try it out and see what happens... as long as you\u0027re around if it breaks.",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "4a9e5afd07295c4eeca3fb4bffe25fa7242274fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2c6ff4_87fb9735",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-07-04T08:49:11Z",
+      "side": 1,
+      "message": "How is this compared to api.path[\u0027builder_cache\u0027] that I see used in other recipes?",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "4a9e5afd07295c4eeca3fb4bffe25fa7242274fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
