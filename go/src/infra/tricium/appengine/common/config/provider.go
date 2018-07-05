@@ -11,17 +11,13 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	ds "go.chromium.org/gae/service/datastore"
-	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgclient"
 	"go.chromium.org/luci/config/server/cfgclient/textproto"
 
-	"google.golang.org/appengine"
-
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
-	"infra/tricium/appengine/common"
 )
 
 // ProviderAPI supplies Tricium service and project configs.
@@ -42,10 +38,10 @@ type ProviderAPI interface {
 // LuciConfigServer supplies Tricium configs stored in luci-config.
 var LuciConfigServer luciConfigServer
 
-type luciConfigServer struct {
-}
+type luciConfigServer struct{}
 
 // GetServiceConfig implements the ProviderAPI.
+// XXX: Remove this
 func (luciConfigServer) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
 	ret := &tricium.ServiceConfig{}
 	cs := config.Set("services/" + serviceName(c))
@@ -57,6 +53,7 @@ func (luciConfigServer) GetServiceConfig(c context.Context) (*tricium.ServiceCon
 }
 
 // GetProjectConfig implements the ProviderAPI.
+// XXX: Remove this
 func (luciConfigServer) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
 	ret := &tricium.ProjectConfig{}
 	cs := config.Set("projects/" + p)
@@ -68,6 +65,7 @@ func (luciConfigServer) GetProjectConfig(c context.Context, p string) (*tricium.
 }
 
 // GetAllProjectConfigs implements the ProviderAPI.
+// XXX: Remove this
 func (luciConfigServer) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
 	var meta []*config.Meta
 	var configs []*tricium.ProjectConfig
@@ -84,13 +82,6 @@ func (luciConfigServer) GetAllProjectConfigs(c context.Context) (map[string]*tri
 		ret[meta[i].ConfigSet.Project()] = cfg
 	}
 	return ret, nil
-}
-
-func serviceName(c context.Context) string {
-	if appengine.IsDevAppServer() {
-		return common.TriciumDevServer
-	}
-	return info.AppID(c)
 }
 
 // MockProvider mocks the ProviderAPI interface.
