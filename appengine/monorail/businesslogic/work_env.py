@@ -562,6 +562,7 @@ class WorkEnv(object):
 
     return approval_value, comment_pb
 
+
   def UpdateIssue(self, issue, delta, comment_content, send_email=True):
     """Update an issue with a set of changes and add a comment.
 
