@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5e811ce_147bc87d",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-06T16:03:25Z",
+      "side": 1,
+      "message": "Could this be a web component instead of a plain class? Example: http://bl.ocks.org/psealock/a4f1e24535f0353d91ea (uses an old polymer version, but same idea)",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75701022_c334a7cb",
         "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2018-07-04T00:36:33Z",
       "side": 1,
       "message": "rutabaga :D",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01aafdb7_fe69b582",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-06T16:03:25Z",
+      "side": 1,
+      "message": "Is this from testing? Please fix before submitting.",
+      "parentUuid": "75701022_c334a7cb",
       "range": {
         "startLine": 11,
         "startChar": 37,
