@@ -22,6 +22,30 @@
       "revId": "ff0f3b734d54fce4b4d9bc3b3ed26ec2d69caa2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d5343a9_f53fa451",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-06T20:39:34Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not sure if this should be here. I think that these are the request headers, whereas (I think) https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-patch suggests that you don\u0027t need any special request headers, although in the response headers it might indicate that it\u0027s using charset ISO-8859-1 (it shouldn\u0027t matter since it\u0027s base64-encoded so it should be the same as UTF-8).\n\nI\u0027ll make a separate CL for this.",
+      "parentUuid": "90100876_cf21457d",
+      "range": {
+        "startLine": 145,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 59
+      },
+      "revId": "ff0f3b734d54fce4b4d9bc3b3ed26ec2d69caa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
