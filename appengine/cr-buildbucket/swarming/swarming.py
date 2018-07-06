@@ -1154,9 +1154,16 @@ def _sync_build_async(build_id, task_result, bucket, builder):
   build_ann = _extract_build_annotations(build_key, build_run_result)
   # TODO(nodir): accept build steps via a separate RPC.
   step_container = build_pb2.Build(steps=_extract_build_steps(build_run_result))
+  steps_raw = step_container.SerializeToString()
+  if len(steps_raw) > 1000000:
+    # TODO(maruel): Temporarily give up by zapping out the steps.
+    # https://crbug.com/860665
+    logging.error('Dropping large steps')
+    steps_raw = build_pb2.Build(steps=[]).SerializeToString()
+
   build_steps = model.BuildSteps(
       key=model.BuildSteps.key_for(build_key),
-      steps=step_container.SerializeToString(),
+      steps=steps_raw,
   )
 
   @ndb.transactional_tasklet
