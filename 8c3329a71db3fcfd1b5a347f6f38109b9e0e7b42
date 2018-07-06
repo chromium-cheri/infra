@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ba87e0d_4dc9fe25",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1287094
+      },
+      "writtenOn": "2018-07-06T17:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc7ae2c_6b2ac6f3",
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38f1c4ad_d06cc936",
         "filename": "appengine/monorail/features/activities.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f23b7a3_528c11f5",
+        "filename": "appengine/monorail/features/activities.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1287094
+      },
+      "writtenOn": "2018-07-06T17:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f1c4ad_d06cc936",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "8c3329a71db3fcfd1b5a347f6f38109b9e0e7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
