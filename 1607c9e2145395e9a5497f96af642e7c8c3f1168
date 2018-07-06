@@ -237,6 +237,24 @@
     },
     {
       "key": {
+        "uuid": "48e61288_e0dd9c22",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-06T23:48:09Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll change http_client to include payload info in logging in a separate CL.",
+      "parentUuid": "0f25d8e4_cc9c3fe8",
+      "revId": "1607c9e2145395e9a5497f96af642e7c8c3f1168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19983f9b_ef75b0c7",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
