@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32ac0bb_db9a6a96",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-06T23:45:57Z",
+      "side": 1,
+      "message": "I think this is doing integer division rather than floating point.  You could make it do floating point.  Or, you could change the order of evaluation to:\n const height \u003d value * CHART_HEIGHT_PX / maxVal;",
+      "revId": "7e923fc284526210643f112a864e96f878b878b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528678ad_d019456f",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-06T23:45:57Z",
+      "side": 1,
+      "message": "This is fine, but it would be neat if flexbox could make the bars all be bottom-aligned without needing to specify top.",
+      "revId": "7e923fc284526210643f112a864e96f878b878b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
