@@ -270,7 +270,10 @@ func (sc *swarmingClientImpl) ListSortedRecentTasksForBot(c context.Context, bot
 func TimeSinceBotTask(tr *swarming.SwarmingRpcsTaskResult) (*duration.Duration, error) {
 	switch tr.State {
 	case "RUNNING":
-		return &duration.Duration{}, nil
+		return &duration.Duration{
+			Seconds: 0,
+			Nanos:   0,
+		}, nil
 	case "COMPLETED":
 		fallthrough
 	case "KILLED":
