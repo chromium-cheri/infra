@@ -228,13 +228,9 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
   def _UnpackApprovalValue(self, av_row):
     """Contruct an ApprovalValue PB from a DB row."""
     (approval_id, issue_id, phase_id, status, setter_id, set_on) = av_row
-    if status:
-      status_enum = tracker_pb2.ApprovalStatus(status.upper())
-    else:
-      status_enum = tracker_pb2.ApprovalStatus.NOT_SET
     av = tracker_pb2.ApprovalValue(
         approval_id=approval_id, setter_id=setter_id, set_on=set_on,
-        status=status_enum, phase_id=phase_id)
+        status=tracker_pb2.ApprovalStatus(status.upper()), phase_id=phase_id)
     return av, issue_id
 
   def _UnpackPhase(self, phase_row):
@@ -934,6 +930,43 @@ class IssueService(object):
     """Get all comments created by a user"""
     comments = self.GetComments(cnxn, commenter_id=user_id,
         is_description=False, limit=10000)
+    return comments
+
+  def GetIssueActivity(self, cnxn, num=50, before=None, after=None,
+      project_ids=None, user_ids=None, ascending=False):
+
+    if project_ids:
+      use_clause = (
+        'USE INDEX (project_id) USE INDEX FOR ORDER BY (project_id)')
+    elif user_ids:
+      use_clause = (
+        'USE INDEX (commenter_id) USE INDEX FOR ORDER BY (commenter_id)')
+    else:
+      use_clause = ''
+
+    # TODO(jrobbins): make this into a persist method.
+    # TODO(jrobbins): this really needs permission checking in SQL, which
+    # will be slow.
+    where_conds = [('Issue.id = Comment.issue_id', [])]
+    if project_ids is not None:
+      cond_str = 'Comment.project_id IN (%s)' % sql.PlaceHolders(project_ids)
+      where_conds.append((cond_str, project_ids))
+    if user_ids is not None:
+      cond_str = 'Comment.commenter_id IN (%s)' % sql.PlaceHolders(user_ids)
+      where_conds.append((cond_str, user_ids))
+
+    if before:
+      where_conds.append(('created < %s', [before]))
+    if after:
+      where_conds.append(('created > %s', [after]))
+    if ascending:
+      order_by = [('created', [])]
+    else:
+      order_by = [('created DESC', [])]
+
+    comments = self.GetComments(
+      cnxn, joins=[('Issue', [])], deleted_by=None, where=where_conds,
+      use_clause=use_clause, order_by=order_by, limit=num + 1)
     return comments
 
   def GetIssueIDsReportedByUser(self, cnxn, user_id):
