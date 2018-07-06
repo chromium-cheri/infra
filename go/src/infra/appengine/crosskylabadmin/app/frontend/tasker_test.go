@@ -199,23 +199,30 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 	Convey("In testing context", t, FailureHalts, func() {
 		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
 		datastore.GetTestable(c).Consistent(true)
-		fakeSwarming := &fakeSwarmingClient{
+		fsc := &fakeSwarmingClient{
 			pool:    swarmingBotPool,
 			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
 		}
-		sf := clients.SwarmingFactory{
-			SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
-				return fakeSwarming, nil
+		tasker := TaskerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
 			},
 		}
-		tasker := TaskerServerImpl{sf}
-		tracker := TrackerServerImpl{sf}
+		tracker := TrackerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
+			},
+		}
 
 		Convey("with one known bot", func() {
-			setKnownBots(c, fakeSwarming, []string{"dut_1"})
+			setKnownBots(c, fsc, []string{"dut_1"})
 
 			Reset(func() {
-				fakeSwarming.ResetTasks()
+				fsc.ResetTasks()
 			})
 
 			Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
@@ -247,7 +254,7 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 			})
 
 			Convey("and one task in the long past", func() {
-				fakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+				fsc.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
 					{
 						State:       "COMPLETED",
 						CompletedTs: "2016-01-02T10:04:05.999999999",
@@ -272,7 +279,7 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 
 			Convey("and one task in recent past", func() {
 				yyyy, mm, dd := time.Now().Date()
-				fakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+				fsc.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
 					{
 						State:       "COMPLETED",
 						CompletedTs: fmt.Sprintf("%04d-%02d-%02dT00:00:00.00000000", yyyy, mm, dd),
@@ -295,7 +302,7 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 			})
 
 			Convey("and one running task", func() {
-				fakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+				fsc.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
 					{
 						State: "RUNNING",
 					},
@@ -324,20 +331,27 @@ func TestTriggerRepairOnRepairFailed(t *testing.T) {
 	Convey("In testing context", t, FailureHalts, func() {
 		c := gaetesting.TestingContextWithAppID("dev~infra-crosskylabadmin")
 		datastore.GetTestable(c).Consistent(true)
-		fakeSwarming := &fakeSwarmingClient{
+		fsc := &fakeSwarmingClient{
 			pool:    swarmingBotPool,
 			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
 		}
-		sf := clients.SwarmingFactory{
-			SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
-				return fakeSwarming, nil
+		tracker := TrackerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
 			},
 		}
-		tracker := TrackerServerImpl{sf}
-		tasker := TaskerServerImpl{sf}
+		tasker := TaskerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return fsc, nil
+				},
+			},
+		}
 
 		Convey("with one known bot in state ready", func() {
-			setKnownBots(c, fakeSwarming, []string{"dut_1"})
+			setKnownBots(c, fsc, []string{"dut_1"})
 
 			Convey("TriggerRepairOnRepairFailed does not trigger a task for the dut", func() {
 				resp, err := tasker.TriggerRepairOnRepairFailed(c, &fleet.TriggerRepairOnRepairFailedRequest{
@@ -353,18 +367,17 @@ func TestTriggerRepairOnRepairFailed(t *testing.T) {
 		})
 
 		Convey("with one known bot in state repair_failed", func() {
-			fakeSwarming.botInfos = map[string]*swarming.SwarmingRpcsBotInfo{
-				"bot_dut_1": {
-					BotId: "bot_dut_1",
-					Dimensions: []*swarming.SwarmingRpcsStringListPair{
-						{
-							Key:   "dut_id",
-							Value: []string{"dut_1"},
-						},
-						{
-							Key:   "dut_state",
-							Value: []string{"repair_failed"},
-						},
+			fsc.botInfos = make(map[string]*swarming.SwarmingRpcsBotInfo)
+			fsc.botInfos["bot_dut_1"] = &swarming.SwarmingRpcsBotInfo{
+				BotId: "bot_dut_1",
+				Dimensions: []*swarming.SwarmingRpcsStringListPair{
+					{
+						Key:   "dut_id",
+						Value: []string{"dut_1"},
+					},
+					{
+						Key:   "dut_state",
+						Value: []string{"repair_failed"},
 					},
 				},
 			}

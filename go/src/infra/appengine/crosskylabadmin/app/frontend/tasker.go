@@ -53,18 +53,23 @@ func (tsi *TaskerServerImpl) TriggerRepairOnIdle(c context.Context, req *fleet.T
 		err = grpcutil.GRPCifyAndLogErr(c, err)
 	}()
 
-	if err := req.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	if req.IdleDuration == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "idleDuration is required")
 	}
-	sc, err := tsi.SwarmingClient(c, swarmingInstance)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	if req.Priority == 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "must specify priority greater than 0")
 	}
 
 	bses, err := getBotSummariesFromDatastore(c, req.Selectors)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain requested bots from datastore").Err()
 	}
+
+	sc, err := tsi.SwarmingClient(c, swarmingInstance)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
 	return createTasksPerBot(bses, func(bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
 		return triggerRepairOnIdleForBot(c, sc, req, bse)
 	})
@@ -78,17 +83,17 @@ func triggerRepairOnIdleForBot(c context.Context, sc clients.SwarmingClient, req
 
 	// Check existing tasks even before checking for trigger condition so that we
 	// never lie about tasks we _have_ already created.
-	tags := withCommonTags(fmt.Sprintf("idle_task:%s", bse.DutID))
+	tags := append(commonTaskTags, fmt.Sprintf("idle_task:%s", bse.DutID))
 	oldTasks, err := sc.ListRecentTasks(c, tags, "PENDING", 1)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to list existing on-idle tasks triggered for dut %s", bse.DutID).Err()
 	}
 	if len(oldTasks) > 0 {
-		return repairTasksWithIDs(bse.DutID, []string{oldTasks[0].TaskId}), nil
+		return repairTasksWithTIDs(bse.DutID, []string{oldTasks[0].TaskId}), nil
 	}
 
 	if idle != nil && idle.Seconds < req.IdleDuration.Seconds {
-		return repairTasksWithIDs(bse.DutID, []string{}), nil
+		return repairTasksWithTIDs(bse.DutID, []string{}), nil
 	}
 
 	tid, err := sc.CreateTask(c, &clients.SwarmingCreateTaskArgs{
@@ -105,7 +110,7 @@ func triggerRepairOnIdleForBot(c context.Context, sc clients.SwarmingClient, req
 		return nil, errors.Annotate(err, "failed to create task for dut %s", bse.DutID).Err()
 	}
 
-	return repairTasksWithIDs(bse.DutID, []string{tid}), nil
+	return repairTasksWithTIDs(bse.DutID, []string{tid}), nil
 }
 
 // TriggerRepairOnRepairFailed implements the fleet.TaskerService method.
@@ -114,18 +119,23 @@ func (tsi *TaskerServerImpl) TriggerRepairOnRepairFailed(c context.Context, req 
 		err = grpcutil.GRPCifyAndLogErr(c, err)
 	}()
 
-	if err := req.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	if req.TimeSinceLastRepair == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "lastRepairDuration is required")
 	}
-	sc, err := tsi.SwarmingClient(c, swarmingInstance)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	if req.Priority == 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "must specify priority greater than 0")
 	}
 
 	bses, err := getBotSummariesFromDatastore(c, req.Selectors)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain requested bots from datastore").Err()
 	}
+
+	sc, err := tsi.SwarmingClient(c, swarmingInstance)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
 	return createTasksPerBot(bses, func(bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
 		return triggerRepairOnRepairFailedForBot(c, sc, req, bse)
 	})
@@ -137,10 +147,10 @@ func triggerRepairOnRepairFailedForBot(c context.Context, sc clients.SwarmingCli
 		return nil, errors.Annotate(err, "failed to decode bot summary entity for bot %s", bse.BotID).Err()
 	}
 	if bs.DutState != fleet.DutState_RepairFailed {
-		return repairTasksWithIDs(bse.DutID, []string{}), nil
+		return repairTasksWithTIDs(bse.DutID, []string{}), nil
 	}
 
-	tags := withCommonTags(fmt.Sprintf("repair_failed_task:%s", bse.DutID))
+	tags := append(commonTaskTags, fmt.Sprintf("repair_failed_task:%s", bse.DutID))
 	// A repair task should only be created if enough time has passed since the last attempt,
 	// irrespective of the state the old task is in.
 	oldTasks, err := sc.ListRecentTasks(c, tags, "", 1)
@@ -151,15 +161,14 @@ func triggerRepairOnRepairFailedForBot(c context.Context, sc clients.SwarmingCli
 	if len(oldTasks) > 0 {
 		ot := oldTasks[0]
 		if ot.State == "PENDING" || ot.State == "RUNNING" {
-			return repairTasksWithIDs(bse.DutID, []string{ot.TaskId}), nil
+			return repairTasksWithTIDs(bse.DutID, []string{ot.TaskId}), nil
 		}
-		switch t, err := clients.TimeSinceBotTask(ot); {
-		case err != nil:
+		t, err := clients.TimeSinceBotTask(ot)
+		if err != nil {
 			return nil, errors.Annotate(err, "failed to determine time since last attempt").Err()
-		case t != nil && t.Seconds < req.TimeSinceLastRepair.Seconds:
-			return repairTasksWithIDs(bse.DutID, []string{}), nil
-		default:
-			// old tasks are too old, must create new.
+		}
+		if t != nil && t.Seconds < req.TimeSinceLastRepair.Seconds {
+			return repairTasksWithTIDs(bse.DutID, []string{}), nil
 		}
 	}
 
@@ -177,7 +186,7 @@ func triggerRepairOnRepairFailedForBot(c context.Context, sc clients.SwarmingCli
 		return nil, errors.Annotate(err, "failed to create task for dut %s", bse.DutID).Err()
 	}
 
-	return repairTasksWithIDs(bse.DutID, []string{tid}), nil
+	return repairTasksWithTIDs(bse.DutID, []string{tid}), nil
 }
 
 // EnsureBackgroundTasks implements the fleet.TaskerService method.
@@ -209,7 +218,7 @@ var dutStateForTask = map[fleet.TaskType]string{
 
 func ensureBackgroundTasksForBot(c context.Context, sc clients.SwarmingClient, req *fleet.EnsureBackgroundTasksRequest, bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
 	ts := make([]*fleet.TaskerTask, 0, req.TaskCount)
-	tags := withCommonTags(fmt.Sprintf("background_task:%s_%s", req.Type.String(), bse.DutID))
+	tags := append(commonTaskTags, fmt.Sprintf("background_task:%s_%s", req.Type.String(), bse.DutID))
 	oldTasks, err := sc.ListRecentTasks(c, tags, "PENDING", int(req.TaskCount))
 	if err != nil {
 		return nil, errors.Annotate(err, "Failed to list existing tasks of type %s for dut %s",
@@ -278,9 +287,9 @@ func createTasksPerBot(bses []*fleetBotSummaryEntity, worker func(*fleetBotSumma
 	}, nil
 }
 
-func repairTasksWithIDs(dutID string, taskIDs []string) *fleet.TaskerBotTasks {
-	tasks := make([]*fleet.TaskerTask, 0, len(taskIDs))
-	for _, tid := range taskIDs {
+func repairTasksWithTIDs(dutID string, tids []string) *fleet.TaskerBotTasks {
+	tasks := make([]*fleet.TaskerTask, 0, len(tids))
+	for _, tid := range tids {
 		tasks = append(tasks, &fleet.TaskerTask{
 			TaskUrl: swarmingURLForTask(tid),
 			Type:    fleet.TaskType_Repair,
@@ -297,13 +306,6 @@ func luciferAdminTaskCmd(ttype fleet.TaskType) []string {
 		skylabSwarmingWorkerPath,
 		"-task-name", fmt.Sprintf("admin_%s", strings.ToLower(ttype.String())),
 	}
-}
-
-func withCommonTags(ts ...string) []string {
-	tags := make([]string, 0, len(ts)+len(commonTaskTags))
-	tags = append(tags, commonTaskTags...)
-	tags = append(tags, ts...)
-	return tags
 }
 
 func swarmingURLForTask(tid string) string {
