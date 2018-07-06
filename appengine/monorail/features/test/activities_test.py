@@ -75,7 +75,7 @@ class ActivitiesTest(unittest.TestCase):
         project_id=self.project_id, user_id=self.user_id,
         content='this is the 1st comment',
         timestamp=self.comment_timestamp)
-    self.mox.StubOutWithMock(self.services.issue, 'GetComments')
+    self.mox.StubOutWithMock(self.services.issue, 'GetIssueActivity')
 
     created_order = 'created'
     field = 'project_id' if project_ids else 'commenter_id'
@@ -88,7 +88,7 @@ class ActivitiesTest(unittest.TestCase):
       where_clauses.append(('created > %s', [self.mr_after]))
     else:
       created_order += ' DESC'
-    self.services.issue.GetComments(
+    self.services.issue.GetIssueActivity(
         mox.IgnoreArg(), deleted_by=None,
         joins=[('Issue', [])], limit=activities.UPDATES_PER_PAGE + 1,
                order_by=[(created_order, [])],
@@ -152,4 +152,3 @@ class ActivitiesTest(unittest.TestCase):
   def testActivities_SpecifyProjectAndUser(self):
     self.createAndAssertUpdates(
         project_ids=[self.project_id], user_ids=[self.user_id], ascending=False)
-
