@@ -22,6 +22,30 @@
       "revId": "ffc0a37abaa476b83b5fabffdc378dae384dff61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a67870f_23b11030",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-06T21:18:57Z",
+      "side": 1,
+      "message": "https://golang.org/ref/spec#For_range\n\"If the map is nil, the number of iterations is 0.\"",
+      "parentUuid": "510fed41_1e2e5392",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "ffc0a37abaa476b83b5fabffdc378dae384dff61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
