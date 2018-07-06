@@ -211,7 +211,7 @@ def _CanCommitRevertInAnalysis(cl_key, analysis_id):
   return True
 
 
-def _CanCommitRevert(parameters, analysis_id):
+def _CanCommitRevert(parameters, analysis_id, codereview_info, codereview):
   """Checks if an auto-created revert of a culprit can be committed.
 
   This function will call several different functions to check the culprit
@@ -220,7 +220,8 @@ def _CanCommitRevert(parameters, analysis_id):
   The criteria included so far are:
    + Can the revert be committed in current analysis;
    + Was the change committed within time;
-   + Was the change to be reverted authored by an auto-roller.
+   + Was the change to be reverted authored by an auto-roller;
+   + Are there other changes by the culprit's author depending on the culprit.
   """
   if not parameters.revert_status == constants.CREATED_BY_FINDIT:
     return False
@@ -233,16 +234,18 @@ def _CanCommitRevert(parameters, analysis_id):
       'culprit_commit_limit_hours',
       constants.DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS)
 
-  return (_CanCommitRevertInAnalysis(parameters.cl_key, analysis_id) and
-          git.WasChangeCommittedWithinTime(
-              culprit.revision, hours=culprit_commit_limit_hours) and
-          not git.IfChangeWasAutoCommitted(culprit.revision))
+  return (
+      _CanCommitRevertInAnalysis(parameters.cl_key, analysis_id) and
+      git.WasChangeCommittedWithinTime(
+          culprit.revision, hours=culprit_commit_limit_hours) and
+      not git.IfChangeWasAutoCommitted(culprit.revision) and
+      not gerrit.ExistCQedChangesDependingOnChange(codereview, codereview_info))
 
 
 def CommitRevert(parameters, analysis_id):
   commit_status = constants.SKIPPED
-  if _CanCommitRevert(parameters, analysis_id):
-    codereview_info, codereview = GetCodeReviewForACulprit(parameters.cl_key)
+  codereview_info, codereview = GetCodeReviewForACulprit(parameters.cl_key)
+  if _CanCommitRevert(parameters, analysis_id, codereview_info, codereview):
     commit_status = gerrit.CommitRevert(parameters, codereview_info, codereview)
 
   MonitorRevertAction(parameters.failure_type, parameters.revert_status,
