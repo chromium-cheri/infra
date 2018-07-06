@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4175ddf6_f7611d25",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-06T23:48:16Z",
+      "side": 1,
+      "message": "I\u0027ll keep it in libs since it\u0027s used broadly.",
+      "parentUuid": "16743714_6a25e76a",
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df77124a_e43f3b13",
         "filename": "appengine/findit/services/culprit_action.py",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d235f544_307883cc",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-06T23:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df77124a_e43f3b13",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4399df37_18752aba",
         "filename": "appengine/findit/services/culprit_action.py",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2018-07-04T01:46:11Z",
       "side": 1,
       "message": "Please add empty lines before the after the return\u0027s to improve readability.",
+      "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5496b665_b37b0f19",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-06T23:48:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this...",
+      "parentUuid": "4399df37_18752aba",
       "revId": "22875c8861f6edc19ae8cc5fdddf6f396c1eb76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
