@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "088c8fc1_d672fbdd",
+        "filename": "recipes/recipe_modules/third_party_packages/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-06T18:40:44Z",
+      "side": 1,
+      "message": "this property doesn\u0027t run anything, perhaps just \"A command ...\"",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "23a5453121242b6de03349d4d0fc872bae232c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
