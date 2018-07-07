@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77ab9380_661b5506",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-07T15:47:18Z",
+      "side": 1,
+      "message": "Sorry, my mistake, I was just viewing queries that all had bars the same height.\n\nWe might consider having a non-zero min-value on the chart when all the data points are above some limit.   E.g., if the values are 40001, 40002, 40003, then make the chart baseline be 40000 somehow.  That will take some experimentation.",
+      "parentUuid": "f32ac0bb_db9a6a96",
+      "revId": "7e923fc284526210643f112a864e96f878b878b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "528678ad_d019456f",
         "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
         "patchSetId": 5
