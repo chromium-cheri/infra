@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5fc5615_43a7cd4f",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-08T00:04:07Z",
+      "side": 1,
+      "message": "I\u0027d recommend no space in the keys, e.g. runID, taskID, commentID. It\u0027s potentially easier to grep in the logs.",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "54b3d781135fa343167816b8b73447f58ef14421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
