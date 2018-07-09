@@ -79,7 +79,14 @@ BUILD_RUN_RESULT_SIZE_METRIC = gae_ts_mon.CumulativeDistributionMetric(
     'Size of the build result JSON file fetched from isolate',
     [gae_ts_mon.StringField('bucket'),
      gae_ts_mon.StringField('builder')],
-    units=gae_ts_mon.MetricsDataUnits.KILOBYTES
+    units=gae_ts_mon.MetricsDataUnits.KILOBYTES,
+)
+BUILD_STEPS_SIZE_METRIC = gae_ts_mon.CumulativeDistributionMetric(
+    'buildbucket/build_steps_size',
+    'Size of the build steps',
+    [gae_ts_mon.StringField('bucket'),
+     gae_ts_mon.StringField('builder')],
+    units=gae_ts_mon.MetricsDataUnits.KILOBYTES,
 )
 
 # The default percentage of builds that use canary swarming task template.
@@ -1150,14 +1157,32 @@ def _sync_build_async(build_id, task_result, bucket, builder):
     )
 
   build_key = ndb.Key(model.Build, build_id)
-  # TODO(nodir): remove this statement.
-  build_ann = _extract_build_annotations(build_key, build_run_result)
+
   # TODO(nodir): accept build steps via a separate RPC.
   step_container = build_pb2.Build(steps=_extract_build_steps(build_run_result))
   build_steps = model.BuildSteps(
       key=model.BuildSteps.key_for(build_key),
       steps=step_container.SerializeToString(),
   )
+  BUILD_STEPS_SIZE_METRIC.add(
+      len(build_steps.steps) >> 10,
+      {
+          'bucket': bucket,
+          'builder': builder,
+      },
+  )
+  too_large = len(build_steps.steps) > model.BuildSteps.MAX_STEPS_LEN
+  if too_large:  # pragma: no cover
+    step_container.steps = ''
+    # piggy back on the existing mechanism
+    build_run_result = None
+    build_run_result_error = BUILD_RUN_RESULT_TOO_LARGE
+
+  # TODO(nodir): remove this statement.
+  build_ann = _extract_build_annotations(build_key, build_run_result)
+
+  # steps were derived from build_run_result which is limited even more.
+  assert len(build_steps.steps) <= model.BuildSteps.MAX_STEPS_LEN
 
   @ndb.transactional_tasklet
   def txn_async():
