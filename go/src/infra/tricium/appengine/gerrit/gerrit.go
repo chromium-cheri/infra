@@ -75,15 +75,16 @@ type reviewInput struct {
 }
 
 type robotCommentInput struct {
-	RobotID    string            `json:"robot_id"`
-	RobotRunID string            `json:"robot_run_id"`
-	URL        string            `json:"url,omitempty"`
-	Properties map[string]string `json:"properties"`
-	ID         string            `json:"id"`
-	Path       string            `json:"path"`
-	Line       int               `json:"line,omitempty"`
-	Range      *commentRange     `json:"range,omitempty"`
-	Message    string            `json:"message"`
+	RobotID        string            `json:"robot_id"`
+	RobotRunID     string            `json:"robot_run_id"`
+	URL            string            `json:"url,omitempty"`
+	Properties     map[string]string `json:"properties"`
+	FixSuggestions []*tricium.Data_Suggestion
+	ID             string        `json:"id"`
+	Path           string        `json:"path"`
+	Line           int           `json:"line,omitempty"`
+	Range          *commentRange `json:"range,omitempty"`
+	Message        string        `json:"message"`
 }
 
 type commentRange struct {
@@ -188,12 +189,13 @@ func fetchResponse(c context.Context, url string, headers map[string]string) ([]
 // comments, and comments with character ranges.
 func createRobotComment(c context.Context, runID int64, comment tricium.Data_Comment) *robotCommentInput {
 	roco := &robotCommentInput{
-		Message:    comment.Message,
-		RobotID:    comment.Category,
-		RobotRunID: strconv.FormatInt(runID, 10),
-		URL:        composeRunURL(c, runID),
-		Path:       comment.Path,
-		Properties: map[string]string{"tricium_comment_uuid": comment.Id},
+		Message:        comment.Message,
+		RobotID:        comment.Category,
+		RobotRunID:     strconv.FormatInt(runID, 10),
+		URL:            composeRunURL(c, runID),
+		Path:           comment.Path,
+		Properties:     map[string]string{"tricium_comment_uuid": comment.Id},
+		FixSuggestions: comment.Suggestions,
 	}
 	if comment.StartLine > 0 {
 		roco.Line = int(comment.StartLine)
