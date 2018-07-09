@@ -269,7 +269,7 @@ class ConverterFunctionsTest(unittest.TestCase):
 
   def testConvertFieldRef(self):
     actual = converters.ConvertFieldRef(
-        'SomeName', tracker_pb2.FieldTypes.ENUM_TYPE)
+        'SomeName', tracker_pb2.FieldTypes.ENUM_TYPE, None)
     self.assertEqual(
         actual,
         common_pb2.FieldRef(field_name='SomeName', type=common_pb2.ENUM_TYPE))
