@@ -107,6 +107,8 @@ func TestCreateRobotComment(t *testing.T) {
 			})
 		})
 
+		//TODO(diegomtzg): Add tests for JSON Marshaling and for suggested fixes.
+
 	})
 }
 
