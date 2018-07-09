@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d80bf8e1_21744a7b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-09T22:57:11Z",
+      "side": 1,
+      "message": "So, just to write down roughly what I said offline: In order for this to work it has to match what the Gerrit REST API accepts exactly; there\u0027s currently no test for this, but I think we could add a unit test in gerrit_test.go which:\n\n 1. Creates a literal tricium.Data_Comment with suggestions.\n 2. Calls createRobotComment to turn it into a robotCommentInput\n 3. Assert the result of json.Marshal(...) on that robotCommentInput matches what we need.",
+      "revId": "40393185fdcb41ca00bb7de92919269cc1ed5768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
