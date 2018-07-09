@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "174718f6_97c5dc15",
+        "filename": "appengine/cr-buildbucket/backfill_build_steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-09T20:44:50Z",
+      "side": 1,
+      "message": "nit: log how large they are",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "4d20cb9414bf71bc60efc1cb4b7cfc31b6091914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89db6d5_c1b02c4f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-09T20:44:50Z",
+      "side": 1,
+      "message": "does this produce any logs? In particular ones that mention the length of steps proto.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 2,
+        "endLine": 1179,
+        "endChar": 55
+      },
+      "revId": "4d20cb9414bf71bc60efc1cb4b7cfc31b6091914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
