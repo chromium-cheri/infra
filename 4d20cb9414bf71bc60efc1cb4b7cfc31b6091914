@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4dd9a39b_dcd150cd",
+        "filename": "appengine/cr-buildbucket/backfill_build_steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-09T21:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174718f6_97c5dc15",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "4d20cb9414bf71bc60efc1cb4b7cfc31b6091914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89db6d5_c1b02c4f",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4d20cb9414bf71bc60efc1cb4b7cfc31b6091914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1921ec87_028a0514",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-09T21:06:46Z",
+      "side": 1,
+      "message": "it marks the build as infra failure with this message in result details. I\u0027ve included the size in the message, and the limit too",
+      "parentUuid": "c89db6d5_c1b02c4f",
+      "range": {
+        "startLine": 1175,
+        "startChar": 2,
+        "endLine": 1179,
+        "endChar": 55
+      },
+      "revId": "4d20cb9414bf71bc60efc1cb4b7cfc31b6091914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
