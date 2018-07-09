@@ -151,8 +151,22 @@ def _main_run(args, system):
   if dx_args and dx_args[0] == '--':
     dx_args = dx_args[1:]
 
-  util.LOGGER.info('Running command (cwd=%s): %s', args.workdir, args.args)
-  return dx.run(args.workdir, dx_args, stdout=sys.stdout, stderr=sys.stderr)
+  # abs and ends with slash
+  args.workdir = os.path.sep.join([os.path.abspath(args.workdir), ''])
+  args.cwd = os.path.sep.join([os.path.abspath(args.cwd), ''])
+  assert args.cwd.startswith(args.workdir), (
+    'workdir %r does not contain cwd %r' % (args.workdir, args.cwd))
+
+  # Pass through $PATH elements relative to workdir using $DOCKERBUILD_PATH.
+  path = []
+  for p in os.environ['PATH'].split(os.path.pathsep):
+    if p.startswith(args.workdir):
+      print "CHECK", p
+      path.append(p)
+
+  return dx.run(args.workdir, dx_args, stdout=sys.stdout, stderr=sys.stderr,
+                cross_mode=args.mode, cwd=args.cwd,
+                env={'DOCKERBUILD_PATH': os.path.pathsep.join(path)})
 
 
 def add_argparse_options(parser):
@@ -235,11 +249,17 @@ def add_argparse_options(parser):
       choices=platform.NAMES,
       help='Run in the container for the specified platform.')
   subparser.add_argument('--workdir', default=cwd,
-      help='Use this as the working directory. Default is current working '
-           'directory.')
+      help=('Use this as the working directory. Must be equal to, or a parent '
+            'of, the current working directory.'))
+  subparser.add_argument('--mode', default='target', choices=('host', 'target'),
+      help=('The cross-compile environment to use. Pass "target" (the default) '
+            'to get all environment variables (e.g. $CXX) set for the '
+            'cross-compile target platform. Pass "host" to target the host '
+            '(docker container), which is useful to build container-compatible '
+            'buildchain tools.'))
   subparser.add_argument('args', nargs=argparse.REMAINDER,
       help='Command-line arguments to pass.')
-  subparser.set_defaults(func=_main_run)
+  subparser.set_defaults(func=_main_run, cwd=cwd)
 
 
 def run(args):

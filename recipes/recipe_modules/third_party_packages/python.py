@@ -35,7 +35,7 @@ class PythonApi(util.ModuleShim):
     tag = self.get_latest_release_tag(REPO_URL, 'v2.')
     version = tag.lstrip('v') + PACKAGE_VERSION_SUFFIX
 
-    if self.m.platform.is_win:
+    if self.platform.is_win:
       # We don't currently package Python for Windows.
       self._mirror_windows(version)
     else:
@@ -83,14 +83,14 @@ class PythonApi(util.ModuleShim):
 
       # On Linux, we need to explicitly build libnsl; on other platforms, it
       # is part of "libc".
-      if self.m.platform.is_linux:
+      if self.platform.is_linux:
         nsl = support.ensure_nsl()
         libs.append(nsl)
 
       cppflags = []
       ldflags = []
 
-      if self.m.platform.is_mac:
+      if self.platform.is_mac:
         # Instruct Mac to prefer ".a" files in earlier library search paths
         # rather than search all of the paths for a ".dylib" and then, failing
         # that, do a second sweep for ".a".
@@ -123,7 +123,7 @@ class PythonApi(util.ModuleShim):
 
       strip_flags = None
       python_bin_name = 'python'
-      if self.m.platform.is_mac:
+      if self.platform.is_mac:
         # On Mac, the Python binary name is "python.exe". This is probably
         # because standard Mac filesystems are case insensitive and there is
         # already a "Python" directory in the checkout root.
@@ -183,7 +183,7 @@ class PythonApi(util.ModuleShim):
             '_hashlib::%s' % (ssl_shared),
             '_ssl::%s' % (ssl_shared),
         ]
-      elif self.m.platform.is_linux:
+      elif self.platform.is_linux:
         # On Linux, "-s" is an aggressive strip.
         #
         # TODO: Stripping is disabled for now, since it interferes with
@@ -233,7 +233,7 @@ class PythonApi(util.ModuleShim):
 
           python_dir = self.m.context.cwd
           with self.m.context(cwd=libffi_dir):
-            self.m.step(
+            self.x_step(
                 'configure',
                 [python_dir.join('Modules', '_ctypes', 'libffi', 'configure')],
             )
@@ -270,7 +270,7 @@ class PythonApi(util.ModuleShim):
           'PATH': [gnu_sed.bin_dir, autoconf.bin_dir],
       }):
         # Generate our configure script.
-        self.m.step('generate configure', ['autoconf'])
+        self.x_step('generate configure', ['autoconf'])
 
         # Create our 'pybuilddir.txt' and bootstrap interpreter.
         #
@@ -291,14 +291,14 @@ class PythonApi(util.ModuleShim):
         bootstrap_dir = workdir.join('tpp_python_bootstrap')
         self.m.file.ensure_directory('makedirs bootstrap', bootstrap_dir)
         with self.m.context(cwd=bootstrap_dir, env=bootstrap_configure_env):
-          self.m.step(
+          self.x_step(
               'configure bootstrap',
               [
                 checkout_dir.join('configure'),
                 '--prefix', bootstrap_dir.join('.prefix'),
               ] + configure_flags)
 
-          self.m.step('make bootstrap', ['make', 'sharedmods'])
+          self.x_step('make bootstrap', ['make', 'sharedmods'])
 
         # Configure our production Python build with our static configuration
         # environment and generate our basic platform.
@@ -306,7 +306,7 @@ class PythonApi(util.ModuleShim):
         # We're going to hook our bootstrap interpreter up to this platform
         # and use it to generate our static module list.
         with self.m.context(env=configure_env):
-          self.m.step(
+          self.x_step(
               'configure',
               [
                 './configure',
@@ -317,7 +317,7 @@ class PythonApi(util.ModuleShim):
           # "_sysconfigdata.py" from our current Python, which we need to
           # generate our module list, since it includes our "configure_env"'s
           # CPPFLAGS, LDFLAGS, etc.
-          self.m.step('make platform', ['make', 'platform'])
+          self.x_step('make platform', ['make', 'platform'])
 
         # Generate our static module list, "Modules/Setup.local". Python
         # reads this during build and projects it into its Makefile.
@@ -341,7 +341,7 @@ class PythonApi(util.ModuleShim):
         setup_local_flags += [['--skip', v] for v in setup_local_skip]
         setup_local_flags += [['--attach', v] for v in setup_local_attach]
         setup_local_path = checkout_dir.join('Modules', 'Setup.local')
-        self.m.step(
+        self.x_step(
             'static modules',
             [
               bootstrap_dir.join(python_bin_name),
@@ -354,7 +354,7 @@ class PythonApi(util.ModuleShim):
         )
 
         # Build production Python.
-        self.m.step('make', ['make', 'install'])
+        self.x_step('make', ['make', 'install'])
 
       # Augment the Python installation.
       python_libdir = target_dir.join('lib', 'python2.7')
@@ -381,7 +381,7 @@ class PythonApi(util.ModuleShim):
       # with the full symbol set.
       target_python = target_dir.join('bin', 'python')
       if strip_flags is not None: # pragma: nocover
-        self.m.step(
+        self.x_step(
             'strip',
             ['strip'] + strip_flags + [target_python],
         )
@@ -389,7 +389,7 @@ class PythonApi(util.ModuleShim):
       # Install "pip", "setuptools", and "wheel". The explicit versions are
       # those that are included in the package.
       get_pip, links, wheels = support.ensure_pip_installer()
-      self.m.step(
+      self.x_step(
           'pip',
           [
             target_python,
@@ -428,7 +428,7 @@ class PythonApi(util.ModuleShim):
             self.resource('python', 'python_test.py'))
 
     base_env = {}
-    if self.m.platform.is_mac:
+    if self.platform.is_mac:
       base_env['MACOSX_DEPLOYMENT_TARGET'] = '10.6'
 
     with self.m.context(env=base_env):

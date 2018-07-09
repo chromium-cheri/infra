@@ -203,12 +203,12 @@ class SupportPrefix(util.ModuleShim):
       if shell:
         configure_cmd = ['bash'] + configure_cmd
 
-      self.m.step('configure', configure_cmd)
-      self.m.step('make', ['make', '-j', str(self.m.platform.cpu_count)])
+      self.x_step('configure', configure_cmd)
+      self.x_step('make', ['make', '-j', str(self.m.platform.cpu_count)])
 
       # Install OpenSSL. Note that "install_sw" is an OpenSSL-specific
       # sub-target that only installs headers and library, saving time.
-      self.m.step('install', ['make', 'install_sw'])
+      self.x_step('install', ['make', 'install_sw'])
 
     return Source(
         prefix=self._ensure_and_build_archive('openssl', tag, build_fn),
@@ -225,11 +225,11 @@ class SupportPrefix(util.ModuleShim):
   def _generic_build(self, name, tag, archive_name=None, configure_args=None,
                      libs=None, deps=None, shared_deps=None):
     def build_fn(prefix, _build_root):
-      self.m.step('configure', [
+      self.x_step('configure', [
         './configure',
         '--prefix=%s' % (prefix,),
       ] + (configure_args or []))
-      self.m.step('make', [
+      self.x_step('make', [
         'make', 'install',
         '-j', str(self.m.platform.cpu_count),
         ])
@@ -313,18 +313,18 @@ class SupportPrefix(util.ModuleShim):
 
       self.m.file.ensure_directory('makedirs tic build', tic_build)
       with self.m.context(cwd=tic_build):
-        self.m.step('configure tic', [
+        self.x_step('configure tic', [
           src.join('configure'),
           '--prefix=%s' % (tic_prefix,),
-        ])
-        self.m.step('make tic', [
+        ], mode='host')
+        self.x_step('make tic', [
           'make', 'install',
           '-j', str(self.m.platform.cpu_count),
-          ])
+          ], mode='host')
 
       # Determine the list of all supported profiles. The "toe" command (table
       # of entries) will dump a list.
-      toe = self.m.step(
+      toe = self.x_step(
           'get profiles',
           [tic_bin.join('toe')],
           stdout=self.m.raw_io.output_text(),
@@ -335,7 +335,7 @@ class SupportPrefix(util.ModuleShim):
               '9term      Should be pruned.',
               'guru+fake  Should be pruned.',
             ])),
-      )
+          mode='host')
       fallbacks = [l.split()[0].strip() for l in toe.stdout.splitlines()]
 
       # Strip out fallbacks with bugs.
@@ -366,7 +366,7 @@ class SupportPrefix(util.ModuleShim):
       # full database to exist, and this will not be the case since we are
       # explicitly disabling it.
       with self.m.context(env_prefixes={'PATH': [tic_bin]}):
-        self.m.step('configure', [
+        self.x_step('configure', [
           './configure',
           '--prefix=%s' % (prefix,),
           '--disable-database',
@@ -374,7 +374,7 @@ class SupportPrefix(util.ModuleShim):
           '--enable-termcap',
           '--with-fallbacks=%s' % (','.join(fallbacks),),
         ])
-        self.m.step('make', [
+        self.x_step('make', [
           'make', 'install.libs',
           '-j', str(self.m.platform.cpu_count),
           ])
@@ -409,7 +409,7 @@ class SupportPrefix(util.ModuleShim):
 
   def ensure_bzip2(self):
     def build_fn(prefix, _build_root):
-      self.m.step('make', [
+      self.x_step('make', [
         'make',
         'install',
         'PREFIX=%s' % (prefix,),

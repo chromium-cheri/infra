@@ -40,6 +40,27 @@ class ThirdPartyPackagesApi(recipe_api.RecipeApi):
       return None
     return self._cross_platform
 
+  @property
+  def platform(self):
+    x_plat = self.cross_platform
+    if not x_plat:
+      return self.m.platform
+
+    class FakePlatform(object):
+      @property
+      def is_linux(self):
+        return x_plat.startswith('linux-')
+
+      @property
+      def is_mac(self):
+        return x_plat.startswith('mac-')
+
+      @property
+      def is_win(self):
+        return x_plat.startswith('mac-')
+
+    return FakePlatform()
+
   def init_cross_platform(self, cross_platform):
     if self._cross_platform is not UNSET_CROSS_PLATFORM: # pragma: no cover
       raise self.m.step.StepFailure('cross_platform may not be set twice')
@@ -52,20 +73,39 @@ class ThirdPartyPackagesApi(recipe_api.RecipeApi):
         'cross_platform not supported on windows')
 
     self._cross_platform = cross_platform
-
-    if self._cross_platform:
-      self.m.python(
+    if self.cross_platform:
+      self.x_step(
         'setup cross compile for %r' % cross_platform,
-        '-m',
-        self._dx_args + ['echo', 'test_command']
-      )
+        ['echo', 'test_command'])
 
-  @property
-  def _dx_args(self):
-    """Returns python argument prefix for the current cross-compile
-    environment."""
-    assert self.cross_platform, "cross_platform is unconfigured"
-    return ['infra.tools.dockerbuild', 'run', '--platform', self.cross_platform]
+  def x_step(self, step_name, args, mode='target', **kwargs):
+    """Behaves like `api.step`, but will run inside the cross-compile
+    environment, if any is configured.
+
+    Args:
+      step_name - Passed through to self.m.step
+      args - Passed through to self.m.step
+      **kwargs - Passed through to self.m.step
+      mode ('target'|'host') - Whether this step should generate binaries for
+        the cross-platform target, or if it should generate host binaries (i.e.
+        when building portions of the toolchain that will run during `make` or
+        `configure`, etc.)
+    """
+    assert mode in ('target', 'host')
+
+    if not self.cross_platform:
+      return self.m.step(step_name, args, **kwargs)
+
+    prefixes = {
+      'PYTHONPATH': [self.package_repo_resource()],
+    }
+    with self.m.context(env_prefixes=prefixes):
+      return self.m.python(step_name, '-m', [
+        'infra.tools.dockerbuild', 'run',
+        '--mode', mode,
+        '--workdir', self.m.path['start_dir'],
+        '--platform', self.cross_platform,
+      ]+args, **kwargs)
 
   def _get_singleton(self, cls):
     cur = self._singletons.get(cls)
