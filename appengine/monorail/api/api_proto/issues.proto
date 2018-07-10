@@ -26,6 +26,7 @@ service Issues {
   rpc DeleteComment (DeleteCommentRequest) returns (google.protobuf.Empty) {}
   rpc UpdateApproval (UpdateApprovalRequest)
       returns (UpdateApprovalResponse) {}
+  rpc IssueSnapshot (IssueSnapshotRequest) returns (IssueSnapshotResponse) {}
 }
 
 
@@ -165,4 +166,25 @@ message ApprovalDelta {
 message UpdateApprovalResponse {
   Approval approval = 1;
   // TODO(jojwang): monorail:3895, add new_comment field.
+}
+
+// Next available tag: 6
+message IssueSnapshotRequest {
+  int32 timestamp = 1;
+  string query = 2;
+  string group_by = 3;
+  string label_prefix = 4;
+  string project_name = 5;
+}
+
+// Next available tag: 3
+message IssueSnapshotCount {
+  string dimension = 1;
+  int32 count = 2;
+}
+
+// Next available tag: 3
+message IssueSnapshotResponse {
+  repeated IssueSnapshotCount snapshot_count = 1;
+  repeated string unsupported_field = 2;
 }
