@@ -147,7 +147,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       response = issues_pb2.ListCommentsResponse(comments=converted_comments)
 
     return response
-  
+
   @monorail_servicer.PRPCMethod
   def DeleteComment(self, mc, request):
     _project, issue, _config = self._GetProjectIssueAndConfig(
@@ -191,3 +191,36 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           av, users_by_id, config))
 
     return response
+
+  # TODO(CL): Transition over unit tests too
+  @monorail_servicer.PRPCMethod
+  def IssueSnapshot(self, mc, request):
+    """Fetch IssueSnapshot counts for charting."""
+    if not request.timestamp:
+      # TODO(CL): Should these errors be surfaced to the client?
+      raise 'Param `timestamp` required.'
+    if request.group_by == 'label' and not request.label_prefix:
+      return { 'error': 'Param `label_prefix` required.' }
+    if request.query and mc.can:
+      canned_query = savedqueries_helpers.SavedQueryIDToCond(
+          mc.cnxn, self.services.features, mc.can)
+      canned_query, warnings = searchpipeline.ReplaceKeywordsWithUserID(
+          mc.me_user_id, canned_query)
+      # TODO(CL): Expose warnings & combine with unsupported fields.
+      # mc.warnings.extend(warnings)
+    else:
+      canned_query = None
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      project = we.GetProjectByName(request.project_name)
+      results, unsupported_fields = we.SnapshotCountsQuery(
+          project, request.timestamp, request.group_by, request.label_prefix,
+          request.query, canned_query)
+
+    # TODO(jeffcarp): Support second dimension.
+    response = issues_pb2.IssueSnapshotResponse()
+    count = issues_pb2.IssueSnapshotCount(count=results['total'])
+    response.snapshot_count.extend([count])
+    response.unsupported_field.extend(unsupported_fields)
+    return response
+
