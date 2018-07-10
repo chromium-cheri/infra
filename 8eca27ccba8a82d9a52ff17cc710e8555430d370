@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd832b6_edbe466b",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-10T22:18:22Z",
+      "side": 1,
+      "message": "Optional: Capitalize (here and below) for consistency with other print/log lines.",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "8eca27ccba8a82d9a52ff17cc710e8555430d370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42a9b2a8_4463cbe9",
+        "filename": "go/src/infra/tricium/functions/shellcheck/shellcheck_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-10T22:18:22Z",
+      "side": 1,
+      "message": "Personal opinion/bikeshedding: this type alias doesn\u0027t add much.",
+      "revId": "8eca27ccba8a82d9a52ff17cc710e8555430d370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
