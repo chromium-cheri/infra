@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e06f30a_0c670776",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-10T23:32:33Z",
+      "side": 1,
+      "message": "consider using a named tuple instead of a mutable dict.\nAS_ANALYSIS_STATUS \u003d namedtuple(\n    \u0027status_map\u0027, \u0027CREATED_BY_FINDIT CREATED_BY_SHERIFF ERROR SKIPPED COMMITTED\u0027)(\n     analysis_status.COMPLETED,\n     analysis_status.SKIPPED,\n     analysis_status.ERROR,\n     analysis_status.SKIPPED,\n     analysis_status.COMPLETED)\n\nthen use AS_ANALYSIS_STATUS.CREATED_BY_FINDIT or AS_ANALYSIS_STATUS[status]",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "b276dac36f6508a59231837b6f973f67bba0be02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
