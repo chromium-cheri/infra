@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cbc36a2_17b61fb7",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-10T20:17:34Z",
+      "side": 1,
+      "message": "It is a little hard to follow because of naming. It might help if we refer to the change being checked as base_change or original_change (same for change_id)",
+      "range": {
+        "startLine": 352,
+        "startChar": 50,
+        "endLine": 352,
+        "endChar": 72
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526ca17e_77227fba",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-10T20:17:34Z",
+      "side": 1,
+      "message": "nit: I prefer `if parent_revisions \u0026 set(revisions_in_change):` but it\u0027s only style, I don\u0027t think the guide recommends specific syntax.",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 395,
+        "endChar": 49
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "758e4b3f_6e2ec7ce",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-10T20:17:34Z",
+      "side": 1,
+      "message": "Is this hard to cover?",
+      "range": {
+        "startLine": 395,
+        "startChar": 51,
+        "endLine": 395,
+        "endChar": 72
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
