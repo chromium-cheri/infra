@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "924fae2f_306be7e2",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-10T17:08:51Z",
+      "side": 1,
+      "message": "\u003e We might consider having a non-zero min-value on the chart when all the data points are above some limit.   E.g., if the values are 40001, 40002, 40003, then make the chart baseline be 40000 somehow.  That will take some experimentation.\n\nSGTM - can that be in a follow-up CL to keep the scope of this one small?\n\nRe: integer division - it might still be worth rounding to the nearest integer to prevent the bars from looking fuzzy? I guess that can also be a followup if deemed necessary.",
+      "parentUuid": "77ab9380_661b5506",
+      "revId": "7e923fc284526210643f112a864e96f878b878b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "528678ad_d019456f",
         "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
         "patchSetId": 5
@@ -51,6 +69,24 @@
       "revId": "7e923fc284526210643f112a864e96f878b878b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d5bad5_963669f2",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-10T17:08:51Z",
+      "side": 1,
+      "message": "Oohhh that\u0027s much cleaner! Done.",
+      "parentUuid": "528678ad_d019456f",
+      "revId": "7e923fc284526210643f112a864e96f878b878b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

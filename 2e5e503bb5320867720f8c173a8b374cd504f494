@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1da4a88_4aa197d1",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-10T17:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e811ce_147bc87d",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75701022_c334a7cb",
         "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.js",
         "patchSetId": 1
@@ -104,6 +128,24 @@
       "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21846c4a_67076a08",
+        "filename": "appengine/monorail/static/third_party/js/d3.v5.min.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-10T17:08:51Z",
+      "side": 1,
+      "message": "Resolving - this CL no longer introduces any new libraries ✨",
+      "parentUuid": "9c8d60f0_0ff97149",
+      "revId": "2e5e503bb5320867720f8c173a8b374cd504f494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
