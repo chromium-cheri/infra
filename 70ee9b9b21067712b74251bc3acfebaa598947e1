@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45837593_e64142af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-10T18:53:05Z",
+      "side": 1,
+      "message": "Update the commit message to be more descriptive. For example, delete the \"Merge branch...\" line, and promote \"Adding api endpoint\" to be the first line of the message. Then add more detail about what API endpoint you\u0027re adding, and why. You can edit the commit message using \"git commit --amend\" on the command line, or by clicking the \"Edit\" button underneath it in this web UI.",
+      "revId": "70ee9b9b21067712b74251bc3acfebaa598947e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3910feb4_9ffbc436",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-10T18:53:05Z",
+      "side": 1,
+      "message": "Remove these conflict resolution markers (here and lines 116/117 below).",
+      "revId": "70ee9b9b21067712b74251bc3acfebaa598947e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
