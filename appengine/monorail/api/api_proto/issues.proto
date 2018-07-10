@@ -103,6 +103,16 @@ message ListCommentsResponse {
   repeated Comment comments = 1;
 }
 
+
+// Next available tag: 3
+message ListActivitiesRequest {
+  //TODO descrption
+  RequestTrace trace = 1;
+  UserRef user_ref = 2;
+
+}
+
+
 // Next available tag: 5
 message DeleteCommentRequest {
   RequestTrace trace = 1;
