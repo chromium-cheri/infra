@@ -14,10 +14,9 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
-	"golang.org/x/net/context"
-
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
+	"infra/tricium/appengine/common/config"
 	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
 )
@@ -30,45 +29,31 @@ const (
 	revision  = "refs/changes/97/97/1"
 )
 
-// mockConfigProvider mocks the common.ConfigProvider interface.
-type mockConfigProvider struct {
-}
-
-func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
-	return nil, nil // not used in this test
-}
-func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
-	return &tricium.ProjectConfig{
-		Repos: []*tricium.RepoDetails{
-			{
-				Source: &tricium.RepoDetails_GitRepo{
-					GitRepo: &tricium.GitRepo{
-						Url: "https://chromium.googlesource.com/playground/gerrit-tricium",
-					},
-				},
-			},
-		},
-		Acls: []*tricium.Acl{
-			{
-				Role:     tricium.Acl_READER,
-				Identity: okACLUser,
-			},
-			{
-				Role:     tricium.Acl_REQUESTER,
-				Identity: okACLUser,
-			},
-		},
-	}, nil
-}
-
-func (cp *mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
-	pc, _ := cp.GetProjectConfig(c, project)
-	return map[string]*tricium.ProjectConfig{project: pc}, nil
-}
-
 func TestAnalyze(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		ctx := triciumtest.Context()
+
+		config.SetProjectConfig(ctx, project, "mockrevision", &tricium.ProjectConfig{
+			Repos: []*tricium.RepoDetails{
+				{
+					Source: &tricium.RepoDetails_GitRepo{
+						GitRepo: &tricium.GitRepo{
+							Url: "https://chromium.googlesource.com/playground/gerrit-tricium",
+						},
+					},
+				},
+			},
+			Acls: []*tricium.Acl{
+				{
+					Role:     tricium.Acl_READER,
+					Identity: okACLUser,
+				},
+				{
+					Role:     tricium.Acl_REQUESTER,
+					Identity: okACLUser,
+				},
+			},
+		})
 
 		Convey("Basic request", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -88,7 +73,7 @@ func TestAnalyze(t *testing.T) {
 						Ref: "refs/heads/master",
 					},
 				},
-			}, &mockConfigProvider{})
+			})
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues launch request", func() {
@@ -96,7 +81,7 @@ func TestAnalyze(t *testing.T) {
 			})
 
 			Convey("Adds tracking of run", func() {
-				r, err := track.FetchRecentRequests(ctx, &mockConfigProvider{})
+				r, err := track.FetchRecentRequests(ctx)
 				So(err, ShouldBeNil)
 				So(len(r), ShouldEqual, 1)
 			})

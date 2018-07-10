@@ -20,9 +20,8 @@ import (
 	"infra/tricium/appengine/common/triciumtest"
 )
 
-// mockConfigProvider mocks common.WorkflowProvider.
-type mockWorkflowProvider struct {
-}
+// mockWorkflowProvider mocks common.WorkflowProvider.
+type mockWorkflowProvider struct{}
 
 func (mockWorkflowProvider) GetWorkflow(c context.Context, runID int64) (*admin.Workflow, error) {
 	return &admin.Workflow{

@@ -50,7 +50,7 @@ func workflowRunKey(c context.Context, runID int64) *ds.Key {
 // FetchRecentRequests returns a slice of AnalyzeRequest entities
 // for the most recently received requests for projects readable
 // to the current user.
-func FetchRecentRequests(c context.Context, cp config.ProviderAPI) ([]*AnalyzeRequest, error) {
+func FetchRecentRequests(c context.Context) ([]*AnalyzeRequest, error) {
 	var requests []*AnalyzeRequest
 	// NB! This only lists the last 20 requests.
 	q := ds.NewQuery("AnalyzeRequest").Order("-Received").Limit(20)
@@ -63,7 +63,7 @@ func FetchRecentRequests(c context.Context, cp config.ProviderAPI) ([]*AnalyzeRe
 	var rs []*AnalyzeRequest
 	for _, r := range requests {
 		if _, ok := checked[r.Project]; !ok {
-			pc, err := cp.GetProjectConfig(c, r.Project)
+			pc, err := config.GetProjectConfig(c, r.Project)
 			if err != nil {
 				logging.WithError(err).Errorf(c, "failed to get config for project %s", r.Project)
 				return nil, err

@@ -44,7 +44,7 @@ func (r *TriciumServer) Analyze(c context.Context, req *tricium.AnalyzeRequest) 
 		logging.WithError(err).Errorf(c, "AnalyzeRequest failed validation")
 		return nil, err
 	}
-	runID, code, err := analyzeWithAuth(c, req, config.LuciConfigServer)
+	runID, code, err := analyzeWithAuth(c, req)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "Analyze failed")
 		return nil, grpc.Errorf(code, "failed to execute analyze request")
@@ -103,8 +103,8 @@ func validateAnalyzeRequest(c context.Context, req *tricium.AnalyzeRequest) erro
 //
 // This wrapper is used by the Analyze RPC call and the unwrapped method is
 // used by requests coming in via the internal analyze queue.
-func analyzeWithAuth(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderAPI) (string, codes.Code, error) {
-	pc, err := cp.GetProjectConfig(c, req.Project)
+func analyzeWithAuth(c context.Context, req *tricium.AnalyzeRequest) (string, codes.Code, error) {
+	pc, err := config.GetProjectConfig(c, req.Project)
 	if err != nil {
 		return "", codes.Internal, fmt.Errorf("failed to get project config, project: %q: %v", req.Project, err)
 	}
@@ -115,16 +115,16 @@ func analyzeWithAuth(c context.Context, req *tricium.AnalyzeRequest, cp config.P
 	if !ok {
 		return "", codes.PermissionDenied, fmt.Errorf("no request access for project %q", req.Project)
 	}
-	runID, err := analyze(c, req, cp)
+	runID, err := analyze(c, req)
 	if err != nil {
 		return runID, codes.Internal, err
 	}
 	return runID, codes.OK, nil
 }
 
-func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderAPI) (string, error) {
+func analyze(c context.Context, req *tricium.AnalyzeRequest) (string, error) {
 	// Construct the track.AnalyzeRequest entity.
-	pc, err := cp.GetProjectConfig(c, req.Project)
+	pc, err := config.GetProjectConfig(c, req.Project)
 	if err != nil {
 		return "", fmt.Errorf("failed to get project config: %v", err)
 	}

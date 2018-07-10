@@ -16,7 +16,6 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"infra/tricium/api/admin/v1"
-	"infra/tricium/appengine/common/config"
 )
 
 type gerritReporter struct{}
@@ -25,12 +24,12 @@ var reporter = &gerritReporter{}
 
 func pollHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
-	if err := poll(c, GerritServer, config.LuciConfigServer); err != nil {
+	if err := poll(c, GerritServer); err != nil {
 		logging.WithError(err).Errorf(c, "failed to poll")
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	logging.Debugf(c, "[gerrit] Successfully completed poll")
+	logging.Infof(c, "[gerrit] Successfully completed poll.")
 	w.WriteHeader(http.StatusOK)
 }
 
@@ -39,13 +38,13 @@ func resultsHandler(ctx *router.Context) {
 	defer r.Body.Close()
 	body, err := ioutil.ReadAll(r.Body)
 	if err != nil {
-		logging.WithError(err).Errorf(c, "[gerrit] Results queue handler failed to read request body")
+		logging.WithError(err).Errorf(c, "[gerrit] Results queue handler failed to read request body.")
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
 	rr := &admin.ReportResultsRequest{}
 	if err := proto.Unmarshal(body, rr); err != nil {
-		logging.WithError(err).Errorf(c, "[gerrit] Results queue handler failed to unmarshal request")
+		logging.WithError(err).Errorf(c, "[gerrit] Results queue handler failed to unmarshal request.")
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
@@ -54,7 +53,7 @@ func resultsHandler(ctx *router.Context) {
 		"analyzer": rr.Analyzer,
 	}.Infof(c, "[gerrit] Report results request received")
 	if _, err := reporter.ReportResults(c, rr); err != nil {
-		logging.WithError(err).Errorf(c, "[gerrit] Failed to call Gerrit.ReportResults")
+		logging.WithError(err).Errorf(c, "[gerrit] Failed to call Gerrit.ReportResults.")
 		switch grpc.Code(err) {
 		case codes.InvalidArgument:
 			w.WriteHeader(http.StatusBadRequest)

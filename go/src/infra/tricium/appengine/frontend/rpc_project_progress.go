@@ -17,7 +17,6 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"infra/tricium/api/v1"
-	"infra/tricium/appengine/common/config"
 	"infra/tricium/appengine/common/track"
 )
 
@@ -27,7 +26,7 @@ func (r *TriciumServer) ProjectProgress(c context.Context, req *tricium.ProjectP
 	if err != nil {
 		return nil, err
 	}
-	runProgress, errCode, err := projectProgress(c, project, config.LuciConfigServer)
+	runProgress, errCode, err := projectProgress(c, project)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "project progress failed, project: %s", project)
 		return nil, grpc.Errorf(errCode, "failed to execute progress request")
@@ -45,7 +44,7 @@ func validateProjectProgressRequest(c context.Context, req *tricium.ProjectProgr
 	return req.Project, nil
 }
 
-func projectProgress(c context.Context, project string, cp config.ProviderAPI) ([]*tricium.RunProgress, codes.Code, error) {
+func projectProgress(c context.Context, project string) ([]*tricium.RunProgress, codes.Code, error) {
 	var runProgress []*tricium.RunProgress
 	var requests []*track.AnalyzeRequest
 	if err := ds.GetAll(c, ds.NewQuery("AnalyzeRequest").Eq("Project", project), &requests); err != nil {

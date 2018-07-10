@@ -26,6 +26,7 @@ import (
 
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
+	"infra/tricium/appengine/common/config"
 	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
 )
@@ -84,23 +85,6 @@ func (m *mockPollRestAPI) addChanges(host, project string, c []gr.ChangeInfo) {
 	m.changes[id] = changes
 }
 
-type mockConfigProvider struct {
-	Projects map[string]*tricium.ProjectConfig
-}
-
-func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
-	return nil, nil // not used by the poller
-}
-
-func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
-	return nil, nil // not used by the poller
-}
-
-// GetAllProjectConfigs implements the ProviderAPI.
-func (m *mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
-	return m.Projects, nil
-}
-
 func numEnqueuedAnalyzeRequests(ctx context.Context) int {
 	return len(tq.GetTestable(ctx).GetScheduledTasks()[common.AnalyzeQueue])
 }
@@ -116,58 +100,55 @@ func TestPollBasicBehavior(t *testing.T) {
 			Identity: identity.AnonymousIdentity,
 		})
 
-		cp := &mockConfigProvider{
-			Projects: map[string]*tricium.ProjectConfig{
-				"infra": {
-					Repos: []*tricium.RepoDetails{
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: "infra",
-									GitUrl:  "https://repo-host.com/infra",
-								},
-							},
-						},
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: "project/tricium-gerrit",
-									GitUrl:  "https://repo-host.com/playground",
-								},
-							},
+		config.SetProjectConfig(ctx, "infra", "rev", &tricium.ProjectConfig{
+			Repos: []*tricium.RepoDetails{
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: "infra",
+							GitUrl:  "https://repo-host.com/infra",
 						},
 					},
 				},
-				"playground": {
-					Repos: []*tricium.RepoDetails{
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: "project/tricium-gerrit/demo",
-									GitUrl:  "https://repo-host.com/demo",
-								},
-							},
-						},
-						// The repo below is a duplicate
-						// and will be ignored in poll().
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: "project/tricium-gerrit",
-									GitUrl:  "https://repo-host.com/playground",
-								},
-							},
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: "project/tricium-gerrit",
+							GitUrl:  "https://repo-host.com/playground",
 						},
 					},
 				},
-				"non-gerrit": {},
 			},
-		}
-		projects, err := cp.GetAllProjectConfigs(ctx)
+		})
+		config.SetProjectConfig(ctx, "playground", "rev", &tricium.ProjectConfig{
+			Repos: []*tricium.RepoDetails{
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: "project/tricium-gerrit/demo",
+							GitUrl:  "https://repo-host.com/demo",
+						},
+					},
+				},
+				// The repo below is a duplicate
+				// and will be ignored in poll().
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: "project/tricium-gerrit",
+							GitUrl:  "https://repo-host.com/playground",
+						},
+					},
+				},
+			},
+		})
+		config.SetProjectConfig(ctx, "non-gerrit", "rev", &tricium.ProjectConfig{})
+
+		projects, err := config.GetAllProjectConfigs(ctx)
 		So(err, ShouldBeNil)
 
 		gerritProjects := []*tricium.GerritProject{
@@ -178,7 +159,7 @@ func TestPollBasicBehavior(t *testing.T) {
 
 		Convey("First poll, no changes", func() {
 			api := &mockPollRestAPI{}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Creates tracking entries for Gerrit projects", func() {
 				for _, gd := range gerritProjects {
 					p := &Project{ID: gerritProjectID(gd.Host, gd.Project)}
@@ -192,7 +173,7 @@ func TestPollBasicBehavior(t *testing.T) {
 
 		Convey("Second poll, no changes", func() {
 			api := &mockPollRestAPI{}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			// Store last poll timestamps from first poll.
 			lastPolls := make(map[string]time.Time)
 			for _, gd := range gerritProjects {
@@ -200,7 +181,7 @@ func TestPollBasicBehavior(t *testing.T) {
 				So(ds.Get(ctx, p), ShouldBeNil)
 				lastPolls[p.ID] = p.LastPoll
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Does not update timestamp of last poll", func() {
 				for _, gd := range gerritProjects {
 					p := &Project{ID: gerritProjectID(gd.Host, gd.Project)}
@@ -227,7 +208,7 @@ func TestPollBasicBehavior(t *testing.T) {
 					},
 				})
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Does not enqueue analyze requests", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
 			})
@@ -255,9 +236,9 @@ func TestPollBasicBehavior(t *testing.T) {
 					},
 				})
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Updates last poll timestamp to last change timestamp", func() {
 				for _, gd := range gerritProjects {
 					p := &Project{ID: gerritProjectID(gd.Host, gd.Project)}
@@ -320,9 +301,9 @@ func TestPollBasicBehavior(t *testing.T) {
 					},
 				})
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Enqueued analyze requests do not include deleted files", func() {
 				tasks := tq.GetTestable(ctx).GetScheduledTasks()[common.AnalyzeQueue]
 				So(len(tasks), ShouldEqual, len(gerritProjects))
@@ -367,9 +348,9 @@ func TestPollBasicBehavior(t *testing.T) {
 					},
 				})
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Does not enqueue analyze requests", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
 			})
@@ -378,7 +359,7 @@ func TestPollBasicBehavior(t *testing.T) {
 		Convey("Poll with many changes, so paging is used", func() {
 			api := &mockPollRestAPI{}
 			// The first poll stores the timestamp.
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
 
 			// Fill up each project with multiple changes.
@@ -409,7 +390,7 @@ func TestPollBasicBehavior(t *testing.T) {
 				api.addChanges(gd.Host, gd.Project, changes)
 
 			}
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Enqueues analyze requests", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects)*numChanges)
 			})
@@ -447,39 +428,35 @@ func TestPollWhitelistBehavior(t *testing.T) {
 			},
 		})
 
-		cp := &mockConfigProvider{
-			Projects: map[string]*tricium.ProjectConfig{
-				noWhitelistProject: {
-					Repos: []*tricium.RepoDetails{
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: noWhitelistProject,
-									GitUrl:  "https://repo-host.com/no-whitelist",
-								},
-							},
-						},
-					},
-				},
-				whitelistProject: {
-					Repos: []*tricium.RepoDetails{
-						{
-							Source: &tricium.RepoDetails_GerritProject{
-								GerritProject: &tricium.GerritProject{
-									Host:    host,
-									Project: whitelistProject,
-									GitUrl:  "https://repo-host.com/whitelist",
-								},
-							},
-							WhitelistedGroup: []string{whitelistGroup},
+		config.SetProjectConfig(ctx, noWhitelistProject, "rev", &tricium.ProjectConfig{
+			Repos: []*tricium.RepoDetails{
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: noWhitelistProject,
+							GitUrl:  "https://repo-host.com/no-whitelist",
 						},
 					},
 				},
 			},
-		}
+		})
+		config.SetProjectConfig(ctx, whitelistProject, "rev", &tricium.ProjectConfig{
+			Repos: []*tricium.RepoDetails{
+				{
+					Source: &tricium.RepoDetails_GerritProject{
+						GerritProject: &tricium.GerritProject{
+							Host:    host,
+							Project: whitelistProject,
+							GitUrl:  "https://repo-host.com/whitelist",
+						},
+					},
+					WhitelistedGroup: []string{whitelistGroup},
+				},
+			},
+		})
 
-		projects, err := cp.GetAllProjectConfigs(ctx)
+		projects, err := config.GetAllProjectConfigs(ctx)
 		So(err, ShouldBeNil)
 
 		var gerritProjects []*tricium.GerritProject
@@ -510,9 +487,9 @@ func TestPollWhitelistBehavior(t *testing.T) {
 					Owner:           &gr.AccountInfo{Email: "whitelisteduser@example.com"},
 				},
 			})
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Enqueues an analyze request", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 1)
 			})
@@ -537,9 +514,9 @@ func TestPollWhitelistBehavior(t *testing.T) {
 					Owner:           &gr.AccountInfo{Email: "whitelisteduser@example.com"},
 				},
 			})
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Does not enqueue analyze requests", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 1)
 			})
@@ -564,9 +541,9 @@ func TestPollWhitelistBehavior(t *testing.T) {
 					Owner:           &gr.AccountInfo{Email: "somebody-else@example.com"},
 				},
 			})
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			tc.Add(time.Second)
-			So(poll(ctx, api, cp), ShouldBeNil)
+			So(poll(ctx, api), ShouldBeNil)
 			Convey("Does not enqueue analyze requests", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
 			})

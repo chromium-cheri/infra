@@ -84,8 +84,8 @@ func (c byUpdatedTime) Less(i, j int) bool { return c[i].Updated.Time().Before(c
 // tasks in the service queue. This is OK because the service queue handler
 // will check for existing active runs for a change before moving tasks further
 // along the pipeline.
-func poll(c context.Context, gerrit API, cp config.ProviderAPI) error {
-	projects, err := cp.GetAllProjectConfigs(c)
+func poll(c context.Context, gerrit API) error {
+	projects, err := config.GetAllProjectConfigs(c)
 	if err != nil {
 		return fmt.Errorf("failed to get all service configs: %v", err)
 	}

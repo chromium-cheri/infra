@@ -7,14 +7,13 @@ package track
 import (
 	"testing"
 
-	"golang.org/x/net/context"
-
 	. "github.com/smartystreets/goconvey/convey"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/appengine/common/config"
 	"infra/tricium/appengine/common/triciumtest"
 )
 
@@ -24,16 +23,11 @@ const (
 	okACLGroup = "tricium-playground-requesters"
 )
 
-// mockConfigProvider mocks the common.ConfigProvider interface.
-type mockConfigProvider struct{}
+func TestFetchRecentRequests(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		ctx := triciumtest.Context()
 
-func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
-	return &tricium.ServiceConfig{}, nil
-}
-
-func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
-	if p == project {
-		return &tricium.ProjectConfig{
+		config.SetProjectConfig(ctx, project, "mockrevision", &tricium.ProjectConfig{
 			Acls: []*tricium.Acl{
 				{
 					Role:     tricium.Acl_READER,
@@ -44,19 +38,7 @@ func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*trici
 					Identity: okACLUser,
 				},
 			},
-		}, nil
-	}
-	return &tricium.ProjectConfig{}, nil
-}
-
-func (*mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
-	return nil, nil // not used in this test
-}
-
-func TestFetchRecentRequests(t *testing.T) {
-	Convey("Test Environment", t, func() {
-
-		ctx := triciumtest.Context()
+		})
 
 		request := &AnalyzeRequest{Project: project}
 		So(ds.Put(ctx, request), ShouldBeNil)
@@ -66,7 +48,7 @@ func TestFetchRecentRequests(t *testing.T) {
 				Identity:       okACLUser,
 				IdentityGroups: []string{okACLGroup},
 			})
-			rs, err := FetchRecentRequests(ctx, &mockConfigProvider{})
+			rs, err := FetchRecentRequests(ctx)
 			So(err, ShouldBeNil)
 			So(rs, ShouldResemble, []*AnalyzeRequest{request})
 		})
@@ -75,7 +57,7 @@ func TestFetchRecentRequests(t *testing.T) {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:other@example.com",
 			})
-			rs, err := FetchRecentRequests(ctx, &mockConfigProvider{})
+			rs, err := FetchRecentRequests(ctx)
 			So(err, ShouldBeNil)
 			So(len(rs), ShouldEqual, 0)
 		})

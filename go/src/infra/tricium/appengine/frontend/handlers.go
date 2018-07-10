@@ -22,7 +22,6 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"infra/tricium/api/v1"
-	"infra/tricium/appengine/common/config"
 )
 
 func mainPageHandler(ctx *router.Context) {
@@ -95,7 +94,7 @@ func analyzeHandler(ctx *router.Context) {
 	}
 
 	logging.Infof(c, "[frontend] Analyze request: %+v", ar)
-	if _, err := analyze(c, ar, config.LuciConfigServer); err != nil {
+	if _, err := analyze(c, ar); err != nil {
 		logging.WithError(err).Errorf(c, "[frontend] Failed to call Tricium.Analyze.")
 		switch grpc.Code(err) {
 		case codes.InvalidArgument:

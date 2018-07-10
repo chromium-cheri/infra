@@ -49,14 +49,13 @@ func (r *launcherServer) Launch(c context.Context, req *admin.LaunchRequest) (*a
 	if len(req.Files) == 0 {
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing files to analyze")
 	}
-	if err := launch(c, req, config.LuciConfigServer, common.IsolateServer,
-		common.SwarmingServer, common.PubsubServer); err != nil {
+	if err := launch(c, req, common.IsolateServer, common.SwarmingServer, common.PubsubServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to launch workflow: %v", err)
 	}
 	return &admin.LaunchResponse{}, nil
 }
 
-func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, isolator common.IsolateAPI,
+func launch(c context.Context, req *admin.LaunchRequest, isolator common.IsolateAPI,
 	swarming common.SwarmingAPI, pubsub common.PubSubAPI) error {
 	// Guard checking if there is already a stored workflow for the run ID
 	// in the request; if so stop here.
@@ -67,12 +66,12 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, 
 	}
 
 	// Generate workflow and convert to string.
-	sc, err := cp.GetServiceConfig(c)
+	sc, err := config.GetServiceConfig(c)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "failed to get service config")
 		return err
 	}
-	pc, err := cp.GetProjectConfig(c, req.Project)
+	pc, err := config.GetProjectConfig(c, req.Project)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "failed to get project config")
 		return err
