@@ -174,7 +174,8 @@ class IssueList(servlet.Servlet):
         'edit_hotlist_token': '',
         'add_local_ids': '',
         'placeholder': '',
-        'col_spec': ''
+        'col_spec': '',
+        'project_name': mr.project_name,
     })
 
     return page_data
