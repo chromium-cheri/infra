@@ -64,8 +64,9 @@ def ExtractSignalsForTestFailure(failure_info, http_client):
             master_name, builder_name, build_number, step_name, http_client)
 
       if not failure_log:
-        raise Exception('Failed to pull stdio of step %s of master %s' %
-                        (step_name, master_name))
+        logging.error('Failed to pull stdio of step %s of master %s' %
+                      (step_name, master_name))
+        return {}
 
       # Save step log in datastore and avoid downloading again during retry.
       # TODO(chanli): add a new field "is_json_data" to the WfStep to indicate
