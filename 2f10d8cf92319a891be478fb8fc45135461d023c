@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3857c7a6_5e265856",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-10T18:48:59Z",
+      "side": 1,
+      "message": "using \u0027version:\u0027 as a flag is not reliable, see https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/1120943.\n\nThe way to tell if a DEPS file entry is a CIPD dependency is if it has a \u0027packages\u0027 member. This checking should happen at the time the .gitmodules file is generated, not here.",
+      "revId": "2f10d8cf92319a891be478fb8fc45135461d023c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
