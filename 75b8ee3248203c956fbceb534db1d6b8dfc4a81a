@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15186822_d94aa779",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-10T19:42:45Z",
+      "side": 1,
+      "message": "There is already a [projectname] EZT variable set in servlet.py that the template could use.",
+      "revId": "75b8ee3248203c956fbceb534db1d6b8dfc4a81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
