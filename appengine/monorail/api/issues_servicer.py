@@ -147,7 +147,19 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       response = issues_pb2.ListCommentsResponse(comments=converted_comments)
 
     return response
-  
+
+  @monorail_servicer.PRPCMethod
+  def ListActivities(self, mc, request):
+    """Return issue activities by a specified user in a response proto."""
+    with work_env.WorkEnv(mc, self.services) as we:
+      comments = we.GetIssueActivity(mc.cnxn, request.user_ref.user_id)
+      issues = we.GetIssues(mc.cnxn, {c.issue_id for c in comments})
+
+    with mc.profiler.Phase('converting to response objects'):
+      response = issues_pb2.ListActivitiesResponse(comments, issues)
+
+    return response
+
   @monorail_servicer.PRPCMethod
   def DeleteComment(self, mc, request):
     _project, issue, _config = self._GetProjectIssueAndConfig(
@@ -170,8 +182,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       approval_fd = tracker_bizobj.FindFieldDef(
           request.field_ref.field_name, config)
-      if not approval_fd:
-        raise exceptions.NoSuchFieldDefException()
+      # TODO(jojwang): monorail:3895, check approval_fd was actually found.
 
       approval_delta = converters.IngestApprovalDelta(
           mc.cnxn, self.services.user, request.approval_delta,
@@ -182,6 +193,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           issue.issue_id, approval_fd.field_id,
           approval_delta, request.comment_content)
 
+    # TODO(jojwang): monorail:3895, add comment to reponse.
     with mc.profiler.Phase('converting to response objects'):
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, av.approver_ids, [av.setter_id])
