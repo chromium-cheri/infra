@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e09c2b3_34cb3a48",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-11T17:22:52Z",
+      "side": 1,
+      "message": "Please add  RequestTrace trace \u003d 1;\nI want to keep this API locked down to only our own app by requiring XSRF tokens.\n\nAlso, for now, the whole prpc API is limited to signed in project members: that is a restriction that will be lifted eventually, but for now it is more restrictive than the existing JSON servlets.",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bda658b_3ebdc286",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-11T17:22:52Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer that the response object is created near the end of the method.",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "144754c2_79a0bb92",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 6
@@ -13,6 +47,41 @@
       "writtenOn": "2018-07-10T23:03:21Z",
       "side": 1,
       "message": "Re-raising question here: is it preferable to surface these errors to the client? If so is there an accepted way to do that?",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e476d10_fab44c27",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-11T17:22:52Z",
+      "side": 1,
+      "message": "In an @monorail_servicer.PRPCMethod method, you just raise an exception that makes sense for python code, regardless of the fact that this is part of an API.  E.g., raise exceptions.InputException(), or a more specific exception.  Then, monorail_servicer.py\u0027s ProcessException() should convert it to a PRPC status code.  You may need to add an if-else case there, it looks like I did not have one for InputExeception yet.\n\nUnit tests for this method should self.assertRaises(your-specific-exception).",
+      "parentUuid": "144754c2_79a0bb92",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ba67fa_efd7d15e",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-11T17:22:52Z",
+      "side": 1,
+      "message": "Same: raise an exception here too.",
       "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
