@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4e8b2f_417e8b4b",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T22:11:03Z",
+      "side": 1,
+      "message": "This comment is now redundant :-)",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "c63411428c123b73e62dd4e90831a10f86f5d244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
