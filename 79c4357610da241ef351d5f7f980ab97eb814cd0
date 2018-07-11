@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21766c04_455bc819",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:54:10Z",
+      "side": 1,
+      "message": "This also slightly changes the logging; I\u0027d like to avoid printing the same message multiple times, but I still think some debug logging related to changed lines might be helpful.",
+      "revId": "79c4357610da241ef351d5f7f980ab97eb814cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
