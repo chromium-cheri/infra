@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d1b2b81_13112e62",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-11T21:42:27Z",
+      "side": 1,
+      "message": "Added.\n\nDo I need to do anything with RequestTrace? [answered my own question, MonorailServicer picks it up]\n\nSince the \"beta testers\" of charts will be Chromium users, I don\u0027t think that restriction is a problem right now.",
+      "parentUuid": "7e09c2b3_34cb3a48",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bda658b_3ebdc286",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3983cae6_2d19b80a",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-11T21:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bda658b_3ebdc286",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "7ba2d1a0_7ea4bd12",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-11T21:42:27Z",
+      "side": 1,
+      "message": "Raised and added a general case for exceptions.InputException.",
+      "parentUuid": "4e476d10_fab44c27",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3ba67fa_efd7d15e",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 6
@@ -85,6 +139,24 @@
       "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fd7fc8_f5a1cece",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-11T21:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ba67fa_efd7d15e",
+      "revId": "df0ab9ca860104430693ca93e8fe009f9c798835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
