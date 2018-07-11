@@ -16,6 +16,24 @@
       "revId": "2f10d8cf92319a891be478fb8fc45135461d023c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f405235_cfd341be",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2018-07-11T02:15:28Z",
+      "side": 1,
+      "message": "OK. I think that means changes to gclient revinfo are required. I\u0027ve started working on a fix in https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/1132266, PTAL.",
+      "parentUuid": "3857c7a6_5e265856",
+      "revId": "2f10d8cf92319a891be478fb8fc45135461d023c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
