@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76f7bab1_c0d872bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:44:49Z",
+      "side": 1,
+      "message": "See comment below about the phrasing; I think this could be slightly rephrased.",
+      "revId": "4dd66f71c780438598f2deceb3a3103c73cd631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a08816b_c94baee4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:44:49Z",
+      "side": 1,
+      "message": "We could add \"Bug: \" here with the the Pylint bug.",
+      "revId": "4dd66f71c780438598f2deceb3a3103c73cd631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c875a53c_1e2c811c",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:44:49Z",
+      "side": 1,
+      "message": "This makes it sound like we\u0027re changing PYTHONPATH and then changing it back somewhere.\n\nIn reality what\u0027s happening is: we\u0027re creating a subprocess when we invoke python from here, and that subprocess from start to finish has the PYTHONPATH that we set below. The parent process (the pylint_parser go executable process) never has this set in the environment at any point.\n\nSo, another possible phrasing might be something like: \"Set PYTHONPATH for the command to run so that the bundled version of pylint and its dependencies are used.\"",
+      "revId": "4dd66f71c780438598f2deceb3a3103c73cd631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ec3952_b7e0f837",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:44:49Z",
+      "side": 1,
+      "message": "This path (\"pylint/lib/python2.7/site-packages\") could also be a const string defined at the top right other pylintPath. The reasoning is, it\u0027s good to define related things next to each other, as it makes it more readable, and makes it less likely that someone will update one and forget to update the other (e.g. if we change pylintPath or switch to a python3 version or something).",
+      "revId": "4dd66f71c780438598f2deceb3a3103c73cd631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c0035a_4f2ddcb3",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T17:44:49Z",
+      "side": 1,
+      "message": "Since line is a string here, using %#v doesn\u0027t add anything. We could use %s or %q.\n%s means \"just the string as it is\", and %q means \"the string with extra quote marks\".\n%q might be a little clearer.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "4dd66f71c780438598f2deceb3a3103c73cd631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
