@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/portal"
@@ -226,6 +227,9 @@ func init() {
 	r.GET("/_cron/annotations/flush_old/", basemw, handler.FlushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, handler.RefreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, handler.PostClientMonHandler)
+
+	tsp := handler.NewTSMonJSProxy(metric.NewCounter("frontend/counter_test", "Counter test", nil))
+	r.POST("/_/jstsmon", basemw, tsp.PostHandler)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", standard.Base(), noopHandler)
