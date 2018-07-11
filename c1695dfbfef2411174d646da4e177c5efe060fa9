@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c89552ae_1b651441",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T18:38:30Z",
+      "side": 1,
+      "message": "When do we expect to run the shellcheck analyzer with a different shellcheck binary? Is this to support running shellcheck on different platforms?",
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d66289e2_23f5c8b7",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T18:38:30Z",
+      "side": 1,
+      "message": "Is the purpose of this so that we can configure the shellcheck analyzer differently in different projects?",
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7b0b5d_2012c1f3",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T18:38:30Z",
+      "side": 1,
+      "message": "Useful comment :-)",
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab6e057f_58591d1d",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T18:38:30Z",
+      "side": 1,
+      "message": "So I started thinking about different possible ways this could be written, e.g.\n\n        if !strings.Contains(output, []byte(\"version: \")) {\n          return \"\", errors.New(\"unrecognized --version output\")\n        }\n        version :\u003d bytes.SplitN(output, []byte(\"version: \"))[1]\n\tend :\u003d bytes.IndexRune(version, \u0027\\n\u0027)\n\tif end !\u003d -1 {\n\t\tversion \u003d version[:end]\n\t}\n\nBut that doesn\u0027t really appear to be more readable.\n\nStill, I would consider using `output[idx+len(\"version: \")]` and removing the comment on line 48.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26a2e2b3_25ff2e1b",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-11T18:38:30Z",
+      "side": 1,
+      "message": "Nit: Here and elsewhere: Is there anywhere else where we want to write \"ShellCheck\" rather than \"shellcheck\"?",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
