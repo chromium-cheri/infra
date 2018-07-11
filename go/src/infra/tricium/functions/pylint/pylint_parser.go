@@ -64,14 +64,19 @@ func main() {
 	cmd := exec.Command(cmdName, cmdArgs...)
 	log.Printf("Command args: %#v", cmdArgs)
 
-	cmdReader, err := cmd.StdoutPipe()
+	// Add pylint temporarily to the PYTHONPATH
+	env := os.Environ()
+	env = append(env, "PYTHONPATH=pylint/lib/python2.7/site-packages")
+	cmd.Env = env
+
+	stdoutReader, err := cmd.StdoutPipe()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Error creating StdoutPipe for Cmd", err)
 		os.Exit(1)
 	}
 
 	// Creates a scanner from pylint's output to stdout.
-	scanner := bufio.NewScanner(cmdReader)
+	scanner := bufio.NewScanner(stdoutReader)
 	output := &tricium.Data_Results{}
 
 	// Prepare to parse the pylint output in a separate goroutine in case it is very large.
@@ -113,8 +118,8 @@ func scanPylintOutput(scanner *bufio.Scanner, results *tricium.Data_Results, don
 		comment := parsePylintLine(line)
 		if comment == nil {
 			log.Printf("Skipping line %#v\n", line)
-		}
-		if comment != nil {
+		} else {
+			log.Printf("Adding comments from line %#v\n", line)
 			results.Comments = append(results.Comments, comment)
 		}
 	}
