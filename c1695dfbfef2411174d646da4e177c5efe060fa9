@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95ffcdb2_b998fdfe",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-11T19:16:36Z",
+      "side": 1,
+      "message": "This is just for development convenience. I don\u0027t expect this to be configured for analyzers.",
+      "parentUuid": "c89552ae_1b651441",
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d66289e2_23f5c8b7",
         "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5517be_043a9e97",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-11T19:16:36Z",
+      "side": 1,
+      "message": "This motivation for this is supporting a portage-specific analyzer: https://chromium.googlesource.com/chromiumos/chromite/+/infra/config/tricium-dev.cfg#48\n\nI don\u0027t have any plan for per-project config.",
+      "parentUuid": "d66289e2_23f5c8b7",
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "e1be62cb_ccfb12c9",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-11T19:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6e057f_58591d1d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26a2e2b3_25ff2e1b",
         "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
         "patchSetId": 2
@@ -96,6 +156,30 @@
       "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102b81f7_192d23d1",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-11T19:16:36Z",
+      "side": 1,
+      "message": "The name of the project is ShellCheck, and the binary is shellcheck. It probably isn\u0027t worth maintaining the distinction in comments. Rewrote to \u0027shellcheck\u0027 everywhere.",
+      "parentUuid": "26a2e2b3_25ff2e1b",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "c1695dfbfef2411174d646da4e177c5efe060fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
