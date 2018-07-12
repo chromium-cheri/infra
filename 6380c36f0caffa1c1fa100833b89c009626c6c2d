@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "262b1d3c_c8c576af",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-12T22:40:51Z",
+      "side": 1,
+      "message": "Question: Does this work fine without re-declaring err?",
+      "revId": "6380c36f0caffa1c1fa100833b89c009626c6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
