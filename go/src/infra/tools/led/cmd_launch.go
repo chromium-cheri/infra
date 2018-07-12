@@ -34,6 +34,7 @@ func launchCmd(authOpts auth.Options) *subcommands.Command {
 			ret.authFlags.Register(&ret.Flags, authOpts)
 
 			ret.Flags.BoolVar(&ret.dump, "dump", false, "dump swarming task to stdout instead of running it.")
+			ret.Flags.StringVar(&ret.dumpJSON, "dumpJSON", "", "file to dump swarming task info to.")
 
 			return ret
 		},
@@ -46,7 +47,8 @@ type cmdLaunch struct {
 	logCfg    logging.Config
 	authFlags authcli.Flags
 
-	dump bool
+	dump     bool
+	dumpJSON string
 }
 
 func (c *cmdLaunch) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
@@ -128,5 +130,23 @@ func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommand
 		jd.SwarmingHostname, req.TaskId)
 	logging.Infof(ctx, "LUCI UI: https://ci.chromium.org/swarming/task/%s?server=%s",
 		req.TaskId, jd.SwarmingHostname)
+
+	if c.dumpJson != "" {
+		f, err := os.Create(c.dumpJSON)
+		if err != nil {
+			errors.Log(ctx, err)
+			return 1
+		}
+		err = json.NewEncoder(f).Encode(map[string]string{
+			"taskId":           req.TaskId,
+			"swarmingHostName": jd.SwarmingHostname,
+		})
+		if err != nil {
+			errors.Log(ctx, err)
+			return 1
+		}
+		return 0
+
+	}
 	return 0
 }
