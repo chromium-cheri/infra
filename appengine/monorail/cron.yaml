@@ -41,3 +41,7 @@ cron:
   url: /_cron/componentDataExport
   timezone: US/Pacific
   schedule: every mon 1:00
+- description: [chromium] label launch issues that are fully approved
+  url: /_cron/approveChromeFeatures
+  timezone: US/Pacific
+  schedule: every 20 minutes synchronized

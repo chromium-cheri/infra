@@ -12,28 +12,30 @@ import webapp2
 import settings
 
 from features import autolink
-from features import dateaction
 from features import banspammer
+from features import chromeflt
+from features import componentexport
+from features import componentpredict
+from features import componentlog
+from features import cues
+from features import dateaction
+from features import filterrules
 from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
 from features import hotlistissuescsv
 from features import hotlistpeople
-from features import cues
-from features import filterrules
-from features import userhotlists
 from features import inboundemail
 from features import notify
 from features import rerankhotlist
-from features import updatehotlistitems
 from features import savedqueries
 from features import snapshot_counts
+from features import stars
 from features import spammodel
 from features import spamtraining
-from features import componentexport
-from features import stars
-from features import componentpredict
-from features import componentlog
+from features import updatehotlistitems
+from features import userhotlists
+
 
 from framework import artifactcollision
 from framework import banned
@@ -225,7 +227,8 @@ class ServletRegistry(object):
           componentexport.ComponentTrainingDataExport,
         urls.COMPONENT_DATA_EXPORT_TASK:
           componentexport.ComponentTrainingDataExportTask,
-        urls.COMMIT_DATA_CRON: usercommits.GetCommitsCron
+        urls.COMMIT_DATA_CRON: usercommits.GetCommitsCron,
+        urls.APPROVE_CHROME_FEATURES_CRON: chromeflt.ApproveChromeFeatures
         })
 
     self._SetupProjectServlets({
