@@ -16,6 +16,24 @@
       "revId": "3a698f224930bb5c7e59c1fec711f924096043ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5ca896_2fb9a9a7",
+        "filename": "infra/services/android_docker/third_party/README.infra",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-07-12T17:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c5bb96_23a0efb2",
+      "revId": "3a698f224930bb5c7e59c1fec711f924096043ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
