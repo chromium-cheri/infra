@@ -34,6 +34,24 @@
       "revId": "6380c36f0caffa1c1fa100833b89c009626c6c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbd5655_37004c30",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-12T22:48:35Z",
+      "side": 1,
+      "message": "\u003e `warns, err :\u003d ...` should also work even if wanrs is already declared (I think).\n\nNo, it will redeclare warns inside the new `if` scope. This always annoys me.",
+      "parentUuid": "d8076525_33a44872",
+      "revId": "6380c36f0caffa1c1fa100833b89c009626c6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
