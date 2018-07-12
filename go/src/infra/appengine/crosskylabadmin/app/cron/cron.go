@@ -43,8 +43,10 @@ const (
 
 	// backgroundTasksPriority is the swarming task priority of the created background tasks.
 	//
-	// This must be numerically smaller (i.e. more important) than the default task priority of 20.
-	backgroundTasksPriority = 10
+	// This must be numerically smaller (i.e. more important) than Skylab's test
+	// task priority range [49-255] and numerically larger than the minimum
+	// allowed Swarming priority (20) for non administrator users.
+	backgroundTasksPriority = 30
 	// ensureTasksCount is the number of background tasks maintained against each bot.
 	ensureTasksCount = 3
 	// repairIdleDuration is the duration for which a bot in the fleet must have
