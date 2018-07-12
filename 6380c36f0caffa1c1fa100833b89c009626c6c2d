@@ -16,6 +16,24 @@
       "revId": "6380c36f0caffa1c1fa100833b89c009626c6c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8076525_33a44872",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-12T22:42:47Z",
+      "side": 1,
+      "message": "Oh, I see that err isn\u0027t declared at this point.\n`warns, err :\u003d ...` should also work even if wanrs is already declared (I think).",
+      "parentUuid": "262b1d3c_c8c576af",
+      "revId": "6380c36f0caffa1c1fa100833b89c009626c6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
