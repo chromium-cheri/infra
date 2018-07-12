@@ -21,6 +21,7 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
@@ -162,6 +163,7 @@ func triggerRepairOnRepairFailedForBot(c context.Context, sc clients.SwarmingCli
 		}
 	}
 
+	logging.Infof(c, "Requesting with priority %d", req.Priority)
 	tid, err := sc.CreateTask(c, &clients.SwarmingCreateTaskArgs{
 		Cmd:                  luciferAdminTaskCmd(fleet.TaskType_Repair),
 		DutID:                bse.DutID,
