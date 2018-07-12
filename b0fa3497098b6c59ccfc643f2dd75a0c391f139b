@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acd843d0_2150fb21",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-12T16:37:18Z",
+      "side": 0,
+      "message": "I\u0027m not sure about the benefits of having frontend and backend as separate modules, so removed merged them, but if there is something I overlooked, please let me know and I\u0027ll add it back.",
+      "revId": "b0fa3497098b6c59ccfc643f2dd75a0c391f139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
