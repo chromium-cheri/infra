@@ -2,14 +2,8 @@ dispatch:
   - url: "*/robots.txt"
     module: default
 
-  - url: "*/flake/detection/cron/*"
-    module: flake-detection-backend
-
-  - url: "*/flake/detection/task/*"
-    module: flake-detection-backend
-
-  - url: "*/flake/detection/ui/*"
-    module: waterfall-frontend
+  - url: "*/flake/detection/*"
+    module: flake-detection
 
   - url: "*/waterfall/cron/*"
     module: waterfall-backend
@@ -19,4 +13,3 @@ dispatch:
 
   - url: "*/waterfall/*"
     module: waterfall-frontend
-
