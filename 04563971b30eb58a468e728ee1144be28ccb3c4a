@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7223549_1565bc01",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-12T20:26:01Z",
+      "side": 1,
+      "message": "What I had in mind here was:\n\n        So(marshaledRoco, ShouldEqual, `\n    {\n    ...\n    }`)\n\nMy thinking was, this way we could examine the produced JSON by eye just to check that everything looks correct.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 45
+      },
+      "revId": "04563971b30eb58a468e728ee1144be28ccb3c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
