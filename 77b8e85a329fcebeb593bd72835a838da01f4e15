@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c8e9386_3bd6372d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-12T21:07:00Z",
+      "side": 1,
+      "message": "nit: you can do\ncase \"KILLED\", \"TIMED_OUT\":\n\nthat makes more sense if \"TIMED_OUT\" doesn\u0027t do anything extra.",
+      "revId": "77b8e85a329fcebeb593bd72835a838da01f4e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c18f77f4_a8cf7f04",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
         "patchSetId": 1
