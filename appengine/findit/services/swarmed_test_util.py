@@ -97,12 +97,21 @@ def GetTestLocation(task_id, test_name):
   return TestLocation.FromSerializable(test_location or {})
 
 
-def IsTestEnabled(test_name, task_id):
+def IsTestEnabled(test_name, tasks):
   """Returns True if the test is enabled, False otherwise."""
   # Get the isolated outputs from the test that was just run.
-  test_results_log = GetTestResultForSwarmingTask(task_id, _FINDIT_HTTP_CLIENT)
-  return test_results_util.GetTestResultObject(test_results_log).IsTestEnabled(
-      test_name)
+  for task in tasks:
+    test_results_log = GetTestResultForSwarmingTask(task.task_id,
+                                                    _FINDIT_HTTP_CLIENT)
+    test_result_object = test_results_util.GetTestResultObject(
+        test_results_log, partial_result=True)
+    checking_all_tests = (test_result_object.DoesTestResultsContainAllTests())
+    if test_result_object.DoesTestExist(test_name):
+      return test_result_object.IsTestEnabled(test_name)
+    elif checking_all_tests:
+      # Has checked all tests and the test doesn't exist.
+      return False
+  return False
 
 
 def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
@@ -119,7 +128,9 @@ def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
   if not shard_results:
     return []
 
-  test_results = test_results_util.GetTestResultObject(shard_results[0])
+  partial_result = len(shard_results) > 1
+  test_results = test_results_util.GetTestResultObject(shard_results[0],
+                                                       partial_result)
   return test_results.GetMergedTestResults(
       shard_results) if test_results else None
 

@@ -98,8 +98,15 @@ class GtestTestResults(BaseTestResults):
 
     Returns:
       True if the test exists according to test_results_json, False otherwise.
+      Is
     """
     return test_name in (self.test_results_json.get('all_tests') or [])
+
+  def DoesTestResultsContainAllTests(self):
+    """
+    For gtest, each shard contains all_tests so it should always be True.
+    """
+    return True
 
   def IsTestEnabled(self, test_name):
     """Returns True if the test is enabled, False otherwise."""

@@ -454,3 +454,6 @@ class GtestTestResultsTest(wf_testcase.WaterfallTestCase):
     result = GtestTestResults(test_results).GetClassifiedTestResults()
     for test_name, expected_test_result in expected_result.iteritems():
       self.assertEqual(expected_test_result, result[test_name].ToDict())
+
+  def testDoesTestResultsContainAllTests(self):
+    self.assertTrue(GtestTestResults({}).DoesTestResultsContainAllTests())

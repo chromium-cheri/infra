@@ -23,6 +23,12 @@ from waterfall.test import wf_testcase
 _GTEST_RESULTS = GtestTestResults(None)
 
 
+class _MockedTask(object):
+
+  def __init__(self, task_id):
+    self.task_id = task_id
+
+
 class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
@@ -72,11 +78,37 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
       swarmed_test_util,
       'GetTestResultForSwarmingTask',
       return_value='test_result_log')
+  @mock.patch.object(_GTEST_RESULTS, 'DoesTestExist', return_value=True)
   @mock.patch.object(_GTEST_RESULTS, 'IsTestEnabled', return_value=True)
   @mock.patch.object(
       test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
   def testIsTestEnabled(self, *_):
-    self.assertTrue(swarmed_test_util.IsTestEnabled('test', '123'))
+    tasks = [_MockedTask('123')]
+    self.assertTrue(swarmed_test_util.IsTestEnabled('test', tasks))
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetTestResultForSwarmingTask',
+      return_value='test_result_log')
+  @mock.patch.object(_GTEST_RESULTS, 'DoesTestExist', return_value=False)
+  @mock.patch.object(
+      test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
+  def testIsTestEnabledTestNotExist(self, *_):
+    tasks = [_MockedTask('123')]
+    self.assertFalse(swarmed_test_util.IsTestEnabled('test', tasks))
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetTestResultForSwarmingTask',
+      return_value='test_result_log')
+  @mock.patch.object(
+      _GTEST_RESULTS, 'DoesTestResultsContainAllTests', return_value=False)
+  @mock.patch.object(_GTEST_RESULTS, 'DoesTestExist', return_value=False)
+  @mock.patch.object(
+      test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
+  def testIsTestEnabledTestNotExistForAllShards(self, *_):
+    tasks = [_MockedTask('123'), _MockedTask('456')]
+    self.assertFalse(swarmed_test_util.IsTestEnabled('test', tasks))
 
   def testRetrieveShardedTestResultsFromIsolatedServerNoLog(self):
     self.assertEqual(
@@ -178,9 +210,10 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
     swarming_task.task_id = 'task_id'
     swarming_task.put()
 
-    self.assertEqual('task_id',
-                     swarmed_test_util.GetTaskIdFromSwarmingTaskEntity(
-                         swarming_task.key.urlsafe()))
+    self.assertEqual(
+        'task_id',
+        swarmed_test_util.GetTaskIdFromSwarmingTaskEntity(
+            swarming_task.key.urlsafe()))
 
   def testGetTaskIdFromSwarmingTaskEntityNoTask(self):
     swarming_task = WfSwarmingTask.Create('m', 'b', 200, 's')
@@ -225,9 +258,10 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
 
     self.mock(time, 'sleep', MockedSleep)
 
-    self.assertEqual('task_id',
-                     swarmed_test_util.GetTaskIdFromSwarmingTaskEntity(
-                         swarming_task.key.urlsafe()))
+    self.assertEqual(
+        'task_id',
+        swarmed_test_util.GetTaskIdFromSwarmingTaskEntity(
+            swarming_task.key.urlsafe()))
 
   @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
   def testGetSwarmingTaskDataAndResultNoData(self, mock_fn):
@@ -316,7 +350,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
       'GetSwarmingTaskDataAndResult',
       return_value=('data', 'content', 'error'))
   def testGetTestResultForSwarmingTask(self, mock_fn):
-    self.assertEqual('content',
-                     swarmed_test_util.GetTestResultForSwarmingTask(
-                         'task_id', None))
+    self.assertEqual(
+        'content',
+        swarmed_test_util.GetTestResultForSwarmingTask('task_id', None))
     mock_fn.assert_called_once_with('task_id', None)
