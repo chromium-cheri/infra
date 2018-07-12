@@ -10,5 +10,4 @@ devices. It currently supports SDK level 16 and above.
 Local Modifications:
 Copied devil/ and common/battor/ and removed tests. Populated via:
  - cp -r $CATAPULT_CHECKOUT/devil/devil/ devil/
- - cp -r $CATAPULT_CHECKOUT/common/battor/battor/ battor/
  - find . -name "*test.py" -exec rm {} \;
