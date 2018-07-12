@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, minimum-scale=1.0">
 <base href="/">
 <script src="scripts/clientmon.js"></script>
+<script src="scripts/tsmon.js"></script>
 
 <script src="bower_components/webcomponentsjs/webcomponents-loader.js"></script>
 
@@ -77,4 +78,31 @@ crdx('setFeedbackButtonLink', 'https://goto.google.com/som-bug');
     console.log('dev mode ga:', i, s, o, g, r, a, m);
   };
 {{end}}
+
+let tsm = new TSMon();
+
+let boolTest = tsm.bool('frontend/bool_test');
+boolTest.set(true);
+
+let counterTest = tsm.counter('frontend/counter_test');
+counterTest.add(1);
+
+let cumulativeDistributionTest = tsm.counter('frontend/cumulativedistribution_test');
+cumulativeDistributionTest.add(1);
+
+let floatTest = tsm.float('frontend/float_test');
+floatTest.set(1.0);
+
+let floatCounterTest = tsm.counter('frontend/floatcounter_test');
+floatCounterTest.add(1);
+
+let intTest = tsm.int('frontend/int_test');
+intTest.set(1);
+
+let nonCumulativeDistributionTest = tsm.nonCumulativeDistribution('frontend/noncumulativedistribution_test');
+nonCumulativeDistributionTest.add(1);
+
+let stringTest = tsm.string('frontend/string_test');
+stringTest.set('foo');
+
 </script>
