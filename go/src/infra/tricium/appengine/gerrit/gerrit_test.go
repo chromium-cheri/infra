@@ -12,6 +12,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"encoding/json"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common/triciumtest"
 )
@@ -107,6 +108,43 @@ func TestCreateRobotComment(t *testing.T) {
 			})
 		})
 
+		Convey("Comment gets marshaled correctly", func() {
+			startLine := 10
+			endLine := 20
+			startChar := 2
+			endChar := 18
+			roco := createRobotComment(ctx, runID, tricium.Data_Comment{
+				Id:        uuid,
+				Path:      "README.md",
+				Message:   "Message",
+				Category:  "Hello",
+				StartLine: int32(startLine),
+				EndLine:   int32(endLine),
+				StartChar: int32(startChar),
+				EndChar:   int32(endChar),
+				Suggestions: []*tricium.Data_Suggestion{
+					{
+						Replacements: []*tricium.Data_Replacement{
+							{
+								Replacement: "",
+								Path:        "README.md",
+								StartLine:   int32(startLine),
+								EndLine:     int32(endLine),
+								StartChar:   int32(startChar),
+								EndChar:     int32(endChar),
+							},
+						},
+						Description: "Suggestion 1",
+					},
+				},
+			})
+
+			var unmarshaledRoco robotCommentInput
+			marshaledRoco, _ := json.Marshal(roco)
+			json.Unmarshal(marshaledRoco, &unmarshaledRoco)
+
+			So(&unmarshaledRoco, ShouldResemble, roco)
+		})
 	})
 }
 
