@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0035c4a0_7de5fd3a",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-12T16:31:22Z",
+      "side": 1,
+      "message": "Nit:  I prefer assertEqual(expected, actual), so in this example the 123 would come first.  The python style user group basically says that there is no standard and the python docs are also neutral or contradictory about this point, but go/pytotw/012 shows (expected, actual) and that is the ordering in most of our code base.",
+      "revId": "467174dd4d71220243eb590b89be8cad9cdd4380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
