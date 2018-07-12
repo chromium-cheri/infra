@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e5290f1_f52676d7",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "I prefer these to be inlined, gave examples.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54369935_821c6d64",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "// Name is the ID of the project in luci-config.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ce2e18_c80fb0bd",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "// Revision is the revision as provided by luci-config (the config_service).",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7c556e_ec54b5ce",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "// Content is stored in text proto format.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbccc20_a3310df2",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "I\u0027d say to inline this function, it\u0027d be shorter and easier to read overall.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d713c1ee_bc6a7298",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "Same, probably better to inline.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4baed3_daea2c3d",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "That won\u0027t scale well, I\u0027d recommend to parallelize right away.",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef07f982_c40c9cd6",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "Why textproto instead of binary proto? Storing in binary proto would save some headache for forward compatibility.",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac6eb62_a62b7bea",
+        "filename": "go/src/infra/tricium/appengine/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-12T18:14:23Z",
+      "side": 1,
+      "message": "Why not:\n\n  c, _ :\u003d context.WithTimeout(ctx.Context, time.Minute)",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
