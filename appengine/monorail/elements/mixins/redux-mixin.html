@@ -11,6 +11,10 @@
       FETCH_ISSUE_SUCCESS: 'FETCH_ISSUE_SUCCESS',
       FETCH_ISSUE_FAILURE: 'FETCH_ISSUE_FAILURE',
 
+      STAR_ISSUE_START: 'STAR_ISSUE_START',
+      STAR_ISSUE_SUCCESS: 'STAR_ISSUE_SUCCESS',
+      STAR_ISSUE_FAILURE: 'STAR_ISSUE_FAILURE',
+
       FETCH_IS_STARRED_START: 'FETCH_IS_STARRED_START',
       FETCH_IS_STARRED_SUCCESS: 'FETCH_IS_STARRED_SUCCESS',
       FETCH_IS_STARRED_FAILURE: 'FETCH_IS_STARRED_FAILURE',
@@ -42,6 +46,9 @@
 
       fetchingComments: false,
       fetchCommentsError: null,
+
+      starringIssue: false,
+      starIssueError: null,
 
       fetchingIsStarred: false,
       fetchIsStarredError: null,
@@ -105,6 +112,24 @@
           return Object.assign({}, state, {
             fetchIssueError: action.error,
             fetchingIssue: false,
+          });
+
+        // Request for starring an issue.
+        case actionType.STAR_ISSUE_START:
+          return Object.assign({}, state, {
+            starIssueError: null,
+            starringIssue: true,
+          });
+        case actionType.STAR_ISSUE_SUCCESS:
+          return Object.assign({}, state, {
+            issue: Object.assign({}, state.issue, {starCount: action.starCount}),
+            isStarred: action.isStarred,
+            starringIssue: false,
+          });
+        case actionType.STAR_ISSUE_FAILURE:
+          return Object.assign({}, state, {
+            starIssueError: action.error,
+            starringIssue: false,
           });
 
         // Request for getting comments for an issue.

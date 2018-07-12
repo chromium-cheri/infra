@@ -121,7 +121,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
     );
 
     const getIsStarred = window.prpcClient.call(
-      'monorail.Issues', 'IsIssueStarredRequest', message
+      'monorail.Issues', 'IsIssueStarred', message
     );
 
     getComments.then((resp) => {
