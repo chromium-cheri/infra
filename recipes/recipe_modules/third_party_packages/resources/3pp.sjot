@@ -1,0 +1,85 @@
+{
+  "@note": "This document describes the form of the 3pp.json files found in",
+  "@note": "the various subdirectories in this folder. It is an SJOT Schema",
+  "@note": "(https://www.genivia.com/sjot.html). It should be fairly readable",
+  "@note": "even without familiarity with SJOT, but has the benefit of a real",
+  "@note": "schema and not just adhoc english description.",
+
+  "@root": {
+    "@note": "The create clause describes how to fetch+build+test the pkg.",
+    "create": [
+      {
+        "@note": "The match field in each dictionary is applied to ${platform}.",
+        "@note": "Each matching dict is applied in order.",
+        "match?.*": "string",
+
+        "@note": "How to obtain the source for this pkg.",
+        "source?": {
+          "@one": [["git", "cipd_tar", "github_release"]],
+
+          "git?": {
+            "repo": "string",
+
+            "@note": "tag_re is how to match semver in refs/tags.",
+            "tag_re": "string"
+          },
+
+          "@note": "Pulls a cipd package containing a single tarball.",
+          "cipd_tar?": {
+            "@note": "Full name of cipd package",
+            "pkg": "string",
+            "version": "string"
+          },
+
+          "@note": "Scans github project releases for an asset.",
+          "github_release?": {
+            "repo": "string",
+            "asset_re": "string"
+          }
+        },
+
+        "@note": "Used to differentiate from the stock symver during",
+        "@note": "compilation and in the generated CIPD package tags.",
+        "patch_version?": "string",
+
+        "@note": "List of other 3pp packages built for the host and put in $PATH",
+        "tools?": ["string"],
+
+        "@note": "List of other 3pp packages built for the target and passed",
+        "@note": "to the install command.",
+        "deps?": ["string"],
+
+        "@note": "Name of a script adjacent to 3pp.json. Invoked with",
+        "@note": "install_args, followed by a target `prefix` path to install",
+        "@note": "the compiled package to, followed by each compiled dep",
+        "@note": "prefix in the same order as specified by deps. Any specified",
+        "@note": "tools will be in $PATH.",
+        "install?": "string",
+
+        "@note": "Additional args to pass to the install script.",
+        "install_args?": ["string"],
+
+        "@note": "Name of a script. Script must be adjacent to 3pp.json.",
+        "@note": "Invoked after install with the built cipd package file as",
+        "@note": "the first additional arg.",
+        "test?": "string",
+
+        "@note": "Additional args to pass to the test script.",
+        "test_args?": ["string"]
+      }
+    ],
+
+    "@note": "The upload clause describes where to upload the pkg.",
+    "upload": {
+
+      "cipd": {
+        "@note": "The prefix is used like `<prefix>/<packagename>/${platform}`.",
+        "pkg_prefix": "string",
+
+        "@note": "The cipd tag to use for the pkg symver (source symver",
+        "@note": "version + patch_version).",
+        "tag?version": "string"
+      }
+    }
+  }
+}

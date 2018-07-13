@@ -132,21 +132,6 @@ class SupportPrefix(util.ModuleShim):
       self._sources_installed = True
     return sources
 
-  def _build_once(self, key, build_fn):
-    result = self._built.get(key)
-    if result:
-      return result
-
-    build_name = '-'.join(e for e in key if e)
-    workdir = self._base.join(build_name)
-
-    with self.m.step.nest(build_name):
-      self.m.file.ensure_directory('makedirs workdir', workdir)
-
-      with self.m.context(cwd=workdir):
-        self._built[key] = build_fn()
-    return self._built[key]
-
   def _ensure_and_build_archive(self, name, tag, build_fn, archive_name=None,
                                 variant=None):
     sources = self.ensure_sources()
@@ -180,49 +165,43 @@ class SupportPrefix(util.ModuleShim):
         pass
       return prefix
 
+    # Now we build it
     key = (base, variant)
-    return self._build_once(key, build_archive)
+    result = self._built.get(key)
+    if result:
+      return result
 
-  def _build_openssl(self, tag, shell=False):
+    build_name = '-'.join(e for e in key if e)
+    workdir = self._base.join(build_name)
+
+    with self.m.step.nest(build_name):
+      self.m.file.ensure_directory('makedirs workdir', workdir)
+
+      with self.m.context(cwd=workdir):
+        self._built[key] = build_archive()
+    return self._built[key]
+
+  def script_build(self, name, tag, archive_name=None, libs=None, deps=(),
+                   shared_deps=()):
+    libs = libs or [name]
+
     def build_fn(prefix, _build_root):
-      target = {
-        ('mac', 'intel', 64): 'darwin64-x86_64-cc',
-        ('linux', 'intel', 32): 'linux-x86',
-        ('linux', 'intel', 64): 'linux-x86_64',
-      }[(
-        self.m.platform.name,
-        self.m.platform.arch,
-        self.m.platform.bits)]
-
-      configure_cmd = [
-        './Configure',
-        '--prefix=%s' % (prefix,),
-        'no-shared',
-        target,
-      ]
-      if shell:
-        configure_cmd = ['bash'] + configure_cmd
-
-      self.m.step('configure', configure_cmd)
-      self.m.step('make', ['make', '-j', str(self.m.platform.cpu_count)])
-
-      # Install OpenSSL. Note that "install_sw" is an OpenSSL-specific
-      # sub-target that only installs headers and library, saving time.
-      self.m.step('install', ['make', 'install_sw'])
-
+      self.m.file.copytree(
+        'write build script',
+        self.resource(name),
+        self.m.context.cwd.join('_recipe_build_scripts'),
+      )
+      self.x_step('build', ['_recipe_build_scripts/build.sh', prefix]+[
+        d.prefix for d in deps
+      ])
     return Source(
-        prefix=self._ensure_and_build_archive('openssl', tag, build_fn),
-        libs=['ssl', 'crypto'],
-        deps=[],
-        shared_deps=[])
+        prefix=self.ensure_and_build_archive(
+          name, tag, build_fn, archive_name=archive_name),
+        deps=deps,
+        libs=libs,
+        shared_deps=shared_deps)
 
-  def ensure_openssl(self):
-    return self._build_openssl('version:1.1.0f')
-
-  def ensure_mac_native_openssl(self):
-    return self._build_openssl('version:0.9.8zh', shell=True)
-
-  def _generic_build(self, name, tag, archive_name=None, configure_args=None,
+  def _host_build(self, name, tag, archive_name=None, configure_args=None,
                      libs=None, deps=None, shared_deps=None):
     def build_fn(prefix, _build_root):
       self.m.step('configure', [
@@ -239,6 +218,14 @@ class SupportPrefix(util.ModuleShim):
         deps=deps or [],
         libs=libs or [name],
         shared_deps=shared_deps or [])
+
+  def ensure_openssl(self):
+    return self.script_build('openssl', 'version:1.1.0f',
+                              libs=['ssl', 'crypto'])
+
+  def ensure_mac_native_openssl(self):
+    return self.script_build('openssl', 'version:0.9.8zh',
+                              libs=['ssl', 'crypto'])
 
   def ensure_curl(self):
     zlib = self.ensure_zlib()
@@ -264,178 +251,52 @@ class SupportPrefix(util.ModuleShim):
       shared_deps += ['dl', 'pthread']
 
     with self.m.context(env=env):
-      return self._generic_build('curl', 'version:7.59.0',
+      return self._host_build('curl', 'version:7.59.0',
                                  configure_args=configure_args, deps=deps,
                                  shared_deps=shared_deps)
 
   def ensure_pcre(self):
-    return self._generic_build(
-        'pcre', 'version:8.41',
-        configure_args=[
-          '--enable-static',
-          '--disable-shared',
-        ])
+    return self.script_build('pcre', 'version:8.41')
 
   def ensure_pcre2(self):
-    return self._generic_build(
-        'pcre2',
-        'version:10.23',
-        libs=['pcre2-8'],
-        configure_args=[
-          '--enable-static',
-          '--disable-shared',
-        ])
+    return self.script_build('pcre2', 'version:10.23', libs=['pcre2-8'])
 
   def ensure_nsl(self):
-    return self._generic_build('nsl', 'version:1.0.4',
-        archive_name='libnsl-1.0.4.tar.gz',
-        configure_args=['--disable-shared'])
+    return self.script_build('nsl', 'version:1.0.4',
+        archive_name='libnsl-1.0.4.tar.gz')
 
   def ensure_ncurses(self):
-    # The "ncurses" package, by default, uses a fixed-path location for terminal
-    # information. This is not portable, so we need to disable it. Instead, we
-    # will compile ncurses with a set of hand-picked custom terminal information
-    # data baked in, as well as the ability to probe terminal via termcap if
-    # needed.
-    #
-    # To do this, we need to bulid in multiple stages:
-    # 1) Generic configure / make so thast the "tic" (terminfo compiler) and
-    #    "toe" (table of entries) commands are built.
-    # 2) Use "toe" tool to dump the set of available profiles and groom it.
-    # 3) Build library with no database support using "tic" from (1), and
-    #    configure it to statically embed all of the profiles from (2).
-    def build_fn(prefix, build_root):
-      src = self.m.context.cwd
-
-      tic_build = build_root.join('tic_build')
-      tic_prefix = build_root.join('tic_prefix')
-      tic_bin = tic_prefix.join('bin')
-
-      self.m.file.ensure_directory('makedirs tic build', tic_build)
-      with self.m.context(cwd=tic_build):
-        self.m.step('configure tic', [
-          src.join('configure'),
-          '--prefix=%s' % (tic_prefix,),
-        ])
-        self.m.step('make tic', [
-          'make', 'install',
-          '-j', str(self.m.platform.cpu_count),
-          ])
-
-      # Determine the list of all supported profiles. The "toe" command (table
-      # of entries) will dump a list.
-      toe = self.m.step(
-          'get profiles',
-          [tic_bin.join('toe')],
-          stdout=self.m.raw_io.output_text(),
-          step_test_data=lambda: self.m.raw_io.test_api.stream_output(
-            '\n'.join([
-              'foo        The foo profile.',
-              'bar        The bar profile.',
-              '9term      Should be pruned.',
-              'guru+fake  Should be pruned.',
-            ])),
-      )
-      fallbacks = [l.split()[0].strip() for l in toe.stdout.splitlines()]
-
-      # Strip out fallbacks with bugs.
-      #
-      # This currently leaves 1591 profiles behind, which will be statically
-      # compiled into the library.
-      fallbacks = [f for f in fallbacks if (
-        f and not any(f.startswith(x) for x in (
-          # Some profiles do not generate valid C, either because:
-          # - They begin with a number, which is not valid in C.
-          # - They are flattened to a duplicate symbol as another profile. This
-          #   usually happens when there are "+" and "-" variants; we choose
-          #   "-".
-          # - They include quotes in the description name.
-          #
-          # None of these identified terminals are really important, so we will
-          # just avoid processing them.
-          '9term', 'guru+', 'hp+', 'tvi912b+', 'tvi912b-vb', 'tvi920b-vb',
-          'att4415+', 'nsterm+', 'xnuppc+', 'xterm+', 'wyse-vp',
-        ))
-      )]
-      toe.presentation.step_text = 'Embedding %d profile(s)' % (
-          len(fallbacks),)
-
-      # Run the remainder of our build with our generated "tic" on PATH.
-      #
-      # Note that we only run "install.libs". Standard "install" expects the
-      # full database to exist, and this will not be the case since we are
-      # explicitly disabling it.
-      with self.m.context(env_prefixes={'PATH': [tic_bin]}):
-        self.m.step('configure', [
-          './configure',
-          '--prefix=%s' % (prefix,),
-          '--disable-database',
-          '--disable-db-install',
-          '--enable-termcap',
-          '--with-fallbacks=%s' % (','.join(fallbacks),),
-        ])
-        self.m.step('make', [
-          'make', 'install.libs',
-          '-j', str(self.m.platform.cpu_count),
-          ])
-
-    return Source(
-        prefix=self._ensure_and_build_archive(
-          'ncurses', 'version:6.0', build_fn),
-        deps=[],
-        libs=['panel', 'ncurses'],
-        shared_deps=[])
+    return self.script_build('ncurses', 'version:6.0',
+        libs=['panel', 'ncurses'])
 
   def ensure_zlib(self):
-    return self._generic_build('zlib', 'version:1.2.11', libs=['z'],
-                               configure_args=['--static'])
+    return self.script_build('zlib', 'version:1.2.11', libs=['z'])
 
   def ensure_libidn2(self):
-    return self._generic_build('libidn2', 'version:2.0.4', libs=['idn2'],
+    return self._host_build('libidn2', 'version:2.0.4', libs=['idn2'],
                                configure_args=['--enable-static=yes',
                                                '--enable-shared=no'])
 
   def ensure_sqlite(self):
-    return self._generic_build('sqlite', 'version:3.19.3', libs=['sqlite3'],
-        configure_args=[
-          '--enable-static',
-          '--disable-shared',
-          '--with-pic',
-          '--enable-fts5',
-          '--enable-json1',
-          '--enable-session',
-        ],
+    return self.script_build('sqlite', 'version:3.19.3', libs=['sqlite3'],
         archive_name='sqlite-autoconf-3190300.tar.gz')
 
   def ensure_bzip2(self):
-    def build_fn(prefix, _build_root):
-      self.m.step('make', [
-        'make',
-        'install',
-        'PREFIX=%s' % (prefix,),
-      ])
-    return Source(
-        prefix=self._ensure_and_build_archive(
-          'bzip2', 'version:1.0.6', build_fn),
-        deps=[],
-        libs=['bz2'],
-        shared_deps=[])
+    return self.script_build('bzip2', 'version:1.0.6', libs=['bz2'])
 
   def ensure_readline(self):
-    ncurses = self.ensure_ncurses()
-    return self._generic_build('readline', 'version:7.0',
-        deps=[ncurses])
+    return self.script_build('readline', 'version:7.0')
 
   def ensure_autoconf(self):
-    return self._generic_build('autoconf', 'version:2.69')
+    return self._host_build('autoconf', 'version:2.69')
 
   def ensure_automake(self):
     autoconf = self.ensure_autoconf()
     with self.m.context(env_prefixes={'PATH': [autoconf.bin_dir]}):
-      return self._generic_build('automake', 'version:1.15')
+      return self._host_build('automake', 'version:1.15')
 
   def ensure_gnu_sed(self):
-    return self._generic_build('gnu_sed', 'version:4.2.2',
+    return self._host_build('gnu_sed', 'version:4.2.2',
         archive_name='sed-4.2.2.tar.gz')
 
   def ensure_pip_installer(self):
