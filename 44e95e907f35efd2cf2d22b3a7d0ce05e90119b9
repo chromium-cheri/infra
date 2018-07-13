@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c16b6da_94a1424a",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5290f1_f52676d7",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54369935_821c6d64",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114661ac_bdfdb351",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54369935_821c6d64",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3f0ca99b_0197f066",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ce2e18_c80fb0bd",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad7c556e_ec54b5ce",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca04caa7_70d42e14",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7c556e_ec54b5ce",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8498e379_9f8e8bd9",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbccc20_a3310df2",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d713c1ee_bc6a7298",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "be41e69e_8ecc01f0",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d713c1ee_bc6a7298",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba4baed3_daea2c3d",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3593c6fa_f5997eae",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4baed3_daea2c3d",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "537a3427_8b497061",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done; I guess the idea is that if we change the field names but keep numbers the same, then stored configs will continue to work?",
+      "parentUuid": "ef07f982_c40c9cd6",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ac6eb62_a62b7bea",
         "filename": "go/src/infra/tricium/appengine/config/update.go",
         "patchSetId": 2
@@ -158,6 +308,24 @@
       "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b161b7_4887f276",
+        "filename": "go/src/infra/tricium/appengine/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-13T23:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac6eb62_a62b7bea",
+      "revId": "44e95e907f35efd2cf2d22b3a7d0ce05e90119b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
