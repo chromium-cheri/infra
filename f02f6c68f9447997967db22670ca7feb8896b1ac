@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1be16f55_745f338a",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-edit-issue-dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T22:24:32Z",
+      "side": 1,
+      "message": "Yup, I am assuming that there can only be one dialog open. I might change this once I actually try moving some of the other dialogs around since I\u0027m not completely sure how I actually want this to be set up.",
+      "parentUuid": "54f3bc52_746b9cd1",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa4d8217_eb7de874",
         "filename": "crdx/chopsui/chops-dialog.html",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "70b822ee_e961c309",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T22:24:32Z",
+      "side": 1,
+      "message": "HAHAAH /it\u0027s/ okay.",
+      "parentUuid": "aa4d8217_eb7de874",
+      "range": {
+        "startLine": 209,
+        "startChar": 60,
+        "endLine": 209,
+        "endChar": 63
+      },
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b92f22_57a9bb54",
         "filename": "crdx/chopsui/chops-dialog.html",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2018-07-13T17:32:02Z",
       "side": 1,
       "message": "Would this work instead?: The component clears _previouslyFocusedElement on close (before _openedChanged) when that element is a dialog-opening button. Or just check if _previouslyFocusedElement is such a button, on line 217?",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4355ca_de8f1a2a",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T22:24:32Z",
+      "side": 1,
+      "message": "That\u0027s an interesting solution. Though I think if someone is navigating a page by tab, it\u0027s beneficial to refocus the original button that opened the modal after the modal is closed. \n\nSince it does still represent the user\u0027s place on the page before opening the modal, and the user might want to keep on navigating from there. (ie: imagine the user is tabbing through an image gallery and wants to be able to open/close modals with more detailed information on each image at will)",
+      "parentUuid": "07b92f22_57a9bb54",
       "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
