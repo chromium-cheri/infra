@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5454ed5b_05894271",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "It seems a little strange to me to get the information about a change and the codereview object in the same function.\n\nI am wondering if maybe just return the data and let gerrit SendNotification instantiate the codereview object based on the data you send it.",
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88230d30_8b4d4a92",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "add a message to this assert so that in case it is raised we know what to check.",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 16
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d25a6c4_bac37d46",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "Should we handle missing change_log?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fecc832_dae4b448",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "Name feels strange: `if IfChangeWasAutoCommitted(x):`\n\nHow about IsAutoRoll(x) ?",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 28
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c8621d_fe19e70d",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "remove Was",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 32
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54203870_3573f566",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-13T19:39:28Z",
+      "side": 1,
+      "message": "hours\u003dhours",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 28
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
