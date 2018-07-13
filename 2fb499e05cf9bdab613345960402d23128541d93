@@ -46,6 +46,30 @@
       "revId": "2fb499e05cf9bdab613345960402d23128541d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c110621_f06362d9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-13T02:10:41Z",
+      "side": 1,
+      "message": "This makes more sense now!",
+      "parentUuid": "d260a5ee_a61e16f0",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "2fb499e05cf9bdab613345960402d23128541d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
