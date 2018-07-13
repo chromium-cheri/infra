@@ -34,6 +34,24 @@
       "revId": "b0fa3497098b6c59ccfc643f2dd75a0c391f139b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea126fd_cbc7cdad",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-13T01:30:16Z",
+      "side": 0,
+      "message": "I see, this can be useful when flake detection frontend and backend get more complicate in the future. Meanwhile I\u0027m hesitate to add flake detection related stuff to waterfall-frontend or waterfall-backend because the name \"waterfall\" is a little bit confusing. I\u0027ll create a new module for flake detection frontend.",
+      "parentUuid": "ba8230cd_f70bc833",
+      "revId": "b0fa3497098b6c59ccfc643f2dd75a0c391f139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
