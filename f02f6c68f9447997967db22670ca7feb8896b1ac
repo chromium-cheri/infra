@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f3bc52_746b9cd1",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-edit-issue-dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-13T17:32:02Z",
+      "side": 1,
+      "message": "this dispatch call doesn\u0027t need to specify the EDIT_ISSUE dialog? I suppose if all dialogs are modal then it doesn\u0027t matter which one you want closed, but it looks odd to me at least.",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4d8217_eb7de874",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-13T17:32:02Z",
+      "side": 1,
+      "message": "it\u0027s\n\n\n\n\n(I\u0027M SOORRRRRY!)",
+      "range": {
+        "startLine": 209,
+        "startChar": 60,
+        "endLine": 209,
+        "endChar": 63
+      },
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b92f22_57a9bb54",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-13T17:32:02Z",
+      "side": 1,
+      "message": "Would this work instead?: The component clears _previouslyFocusedElement on close (before _openedChanged) when that element is a dialog-opening button. Or just check if _previouslyFocusedElement is such a button, on line 217?",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
