@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e80654c_6163ebfc",
+        "filename": "appengine/findit/module-flake-detection-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-13T17:48:04Z",
+      "side": 1,
+      "message": "I think maybe this should be /flake/detection/.*? But I\u0027m not 100% sure. Maybe waiting for others\u0027 opinion...",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

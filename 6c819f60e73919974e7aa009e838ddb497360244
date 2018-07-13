@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "15f837c3_5b1b5353",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-13T17:48:04Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I mean adding a space between \u0027LUCI.\u0027 and \u0027[[occurrence_json...\u0027\n\nBut when look at the demo, it\u0027s \"CQ false rejection flake occurrence on LUCI.chromium.try/mac_chromium_rel_ng\". If that\u0027s what intended, please ignore this comment.",
+      "parentUuid": "71f758dc_e9101404",
+      "range": {
+        "startLine": 20,
+        "startChar": 51,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "6c819f60e73919974e7aa009e838ddb497360244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67e92a2b_9bda8ce5",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 2
