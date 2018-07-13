@@ -116,6 +116,24 @@
       "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dceb3a5_ae6015fd",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-13T23:37:29Z",
+      "side": 1,
+      "message": "Ok I think I understand the underlying issue a little better now. This solution isn\u0027t so bad actually. (My concern is test flakes introduced by setTimeout though, and it feels icky to say \"this is fine since focus behavior isn\u0027t usually tested, and thus probably won\u0027t cause flakes anyways\" :/ )",
+      "parentUuid": "bf4355ca_de8f1a2a",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
