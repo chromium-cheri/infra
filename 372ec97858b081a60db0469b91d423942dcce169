@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "549a1378_3d99b6d9",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "Nit: Add a space after the /",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93102b7f_ff17ee69",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "Usually, when we make TODOs we add the username of the person who made them to the comment. So here, change it to TODO(tyreej)",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 8
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee64879_8bffbbc0",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "Same comments as above.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5028a1fc_7154b027",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "This is a good starting point for retrieving issues based on the comment data. Make sure you get permissions checking in here as well since GetIssueActivity doesn\u0027t have that by default. We want to to make sure that this endpoint can\u0027t accidentally show confidential information. (Monorail stores a lot of restricted bugs under various Restrict-View-* labels)",
+      "range": {
+        "startLine": 156,
+        "startChar": 15,
+        "endLine": 156,
+        "endChar": 68
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5003844e_8b8df548",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "You might end up needing to write a converter to add comments/issues to the response. You can look at the other methods around here to see how those work.",
+      "range": {
+        "startLine": 159,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caecfd16_e6d4eac7",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T00:23:53Z",
+      "side": 1,
+      "message": "Make sure to change this section and below back to how it was before. \n\nPure speculation, but one thing I realized might be happening: When you rebase/pull from master, make sure to reopen tabs for files in Atom since it won\u0027t automatically reload the file with the new changes. I think that could be causing old versions to overwrite newer changes stuff.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 75
+      },
+      "revId": "372ec97858b081a60db0469b91d423942dcce169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
