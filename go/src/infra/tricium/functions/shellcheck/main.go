@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	tricium "infra/tricium/api/v1"
+	"infra/tricium/functions"
 	"infra/tricium/functions/shellcheck/runner"
 )
 
@@ -19,28 +20,21 @@ const (
 )
 
 var (
+	shellCheckPath := flag.String("shellcheck_path", "", "Path to shellcheck binary")
+	exclude := flag.String("exclude", "", "Exclude warnings (see shellcheck")
+	shell := flag.String("shell", "", "Specify dialect (see shellcheck")
+
 	runnerLogger = log.New(os.Stderr, "shellcheck", log.LstdFlags)
 )
 
 func main() {
-	inputDir := flag.String("input", "", "Path to root of Tricium input")
-	outputDir := flag.String("output", "", "Path to root of Tricium output")
-	shellCheckPath := flag.String("shellcheck_path", "", "Path to shellcheck binary")
+	functions.Main(functions.FileAnalyzerFunc(analyze))
+}
 
-	exclude := flag.String("exclude", "", "Exclude warnings (see shellcheck")
-	shell := flag.String("shell", "", "Specify dialect (see shellcheck")
-
-	// This is needed until/unless crbug.com/863106 is fixed.
-	pathFilters := flag.String("path_filters", "", "Patterns to filter file list")
-
-	flag.Parse()
-	if flag.NArg() != 0 {
-		log.Fatalf("Unexpected argument")
-	}
-
+func analyze(inputDir string, paths []string) ([]*tricium.Data_Comment, error) {
 	r := &runner.Runner{
 		Path:    *shellCheckPath,
-		Dir:     *inputDir,
+		Dir:     inputDir,
 		Exclude: *exclude,
 		Shell:   *shell,
 		Logger:  runnerLogger,
@@ -62,56 +56,19 @@ func main() {
 		}
 	}
 
-	run(r, *inputDir, *outputDir, *pathFilters)
+	return run(r *runner.Runner, paths []string)
 }
 
-func run(r *runner.Runner, inputDir, outputDir, pathFilters string) {
-	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %#v", input)
-
-	// Run shellcheck on input files.
-	paths := make([]string, len(input.Files))
-	for i, f := range input.Files {
-		paths[i] = f.Path
-	}
-
-	// Filter input file list.
-	if pathFilters != "" {
-		var filteredPaths []string
-		filters := strings.Split(pathFilters, ",")
-		for _, p := range paths {
-			for _, filter := range filters {
-				matched, err := filepath.Match(filter, filepath.Base(p))
-				if err != nil {
-					log.Fatalf("Bad path_filters pattern %q: %v", filter, err)
-				}
-				if matched {
-					filteredPaths = append(filteredPaths, p)
-				}
-			}
-		}
-		paths = filteredPaths
-	}
-
-	var warns []runner.Warning
-	if len(paths) > 0 {
-		var err error
-		warns, err = r.Warnings(paths...)
-		if err != nil {
-			log.Fatalf("Error running shellcheck: %v", err)
-		}
-	} else {
-		log.Printf("No files to check.")
+func run(r *runner.Runner, paths []string) ([]*tricium.Data_Comment, error) {
+	warns, err := r.Warnings(paths...)
+	if err != nil {
+		return nil, fmt.Errorf("Warnings failed: %v", err)
 	}
 
 	// Convert shellcheck warnings into Tricium results.
-	results := &tricium.Data_Results{}
+	var comments []*tricium.Data_Comment
 	for _, warn := range warns {
-		results.Comments = append(results.Comments, &tricium.Data_Comment{
+		comments = append(comments, &tricium.Data_Comment{
 			// e.g. "ShellCheck/SC1234"
 			Category: fmt.Sprintf("%s/SC%d", analyzerName, warn.Code),
 			Message:  fmt.Sprintf("%s: %s", warn.Level, warn.Message),
@@ -125,13 +82,7 @@ func run(r *runner.Runner, inputDir, outputDir, pathFilters string) {
 			EndChar:   warn.EndColumn,
 		})
 	}
-
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(outputDir, results)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, results)
+	return comments, nil
 }
 
 func findShellCheckBin() string {
