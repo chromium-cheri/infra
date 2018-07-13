@@ -134,6 +134,24 @@
       "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affabcde_58413e61",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-13T23:52:13Z",
+      "side": 1,
+      "message": "Valid concern. (Though I suppose setTimeout is hard to completely avoid in UI code.) I keep on hoping that I\u0027ll be able to find some solution to this that feels more correct/canonical without having to use timeouts. ie: maybe stopping event propagation in the exit hotkey handler, but I don\u0027t like that that could have unintentional side effects (trapping other keypresses).",
+      "parentUuid": "8dceb3a5_ae6015fd",
+      "revId": "f02f6c68f9447997967db22670ca7feb8896b1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
