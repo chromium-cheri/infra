@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f145ae98_8cb12b99",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-13T23:20:48Z",
+      "side": 1,
+      "message": "specify where?",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "99e8fd58d5f31619a3e9b2c90448857a93290601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b070f8_8c4fcfbf",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-13T23:20:48Z",
+      "side": 1,
+      "message": "we already have infra/third_party/ prefix, maybe better to add it there: https://chrome-infra-packages.appspot.com/p/infra/third_party",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "99e8fd58d5f31619a3e9b2c90448857a93290601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d744a3_d9fa8968",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/bzip2/3pp.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-13T23:20:48Z",
+      "side": 1,
+      "message": "yeah, let\u0027s either not upload it all (why we need it?) or add to infra/third_party/\u003csomething\u003e",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "99e8fd58d5f31619a3e9b2c90448857a93290601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1383499e_dce13a30",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/openssl/3pp.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-13T23:20:48Z",
+      "side": 1,
+      "message": "I wonder why we do this instead of fetching from git? We are just adding more obstacles for keeping up with all updates. Do you know how to update \u0027infra/third_party/source/openssl\u0027 package?",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "99e8fd58d5f31619a3e9b2c90448857a93290601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
