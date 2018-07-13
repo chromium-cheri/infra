@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31f9cd4d_36adf9c2",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-13T03:23:30Z",
+      "side": 1,
+      "message": "I would just call this \u0027json\u0027. The dump option above is about dumping the raw swarming rpc that the tool WOULD have sent to swarming, having dump in this option name is confusing.",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "d2721981129ceedc2e85902fc16fdb32937a16d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0680f023_681f3cdc",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-13T03:23:30Z",
+      "side": 1,
+      "message": "\"Output structured information about the launched swarming task as json to this file.\"\n\nFor bonus points, make it accept \"-\" to mean stdout (and make it exclusive with \u0027dump\u0027 and other stdout data)",
+      "range": {
+        "startLine": 37,
+        "startChar": 55,
+        "endLine": 37,
+        "endChar": 90
+      },
+      "revId": "d2721981129ceedc2e85902fc16fdb32937a16d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fda77e0_4be37841",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-13T03:23:30Z",
+      "side": 1,
+      "message": "Before this:\n\n   defer f.Close()\n\nFor cleanliness (it\u0027s a good habit). This will ensure that `f` is closed before the function exits. Technically it doesn\u0027t matter now because it\u0027s main() and the file will get closed when the process ends, but if e.g. this gets refactored out of main() into a library function, it would be nice if it didn\u0027t leak the file handle.",
+      "revId": "d2721981129ceedc2e85902fc16fdb32937a16d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0ee5b0_6dcee374",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-13T03:23:30Z",
+      "side": 1,
+      "message": "define a little struct in this file to use instead of the freeform map:\n\n  type launchedTaskInfo struct {\n    Swarming struct {\n      // The swarming task ID of the launched task.\n      TaskID string `json:\"task_id\"`\n\n      // The hostname of the swarming server\n      Hostname string `json:\"host_name\"`\n    } `json:\"swarming\"`\n  }\n\n\nThen you can use it like:\n\n  lti :\u003d launchedTaskInfo{}\n  lti.Swarming.TaskID \u003d req.TaskId\n  lti.Swarming.Hostname \u003d jd.SwarmingHostname\n  if err \u003d json.NewEncoder(f).Encode(lti); err !\u003d nil {\n    errors.Log(ctx, err)\n    return 1\n  }\n\n\nWhich would output:\n\n  {\n    \"swarming\": {\n      \"task_id\": \"deadbeef\",\n      \"host_name\": \"chromium-swarm.appspot.com\"\n    }\n  }",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 52
+      },
+      "revId": "d2721981129ceedc2e85902fc16fdb32937a16d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485e7308_ccc903c3",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-13T03:23:30Z",
+      "side": 1,
+      "message": "don\u0027t need this or the newline after it",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "d2721981129ceedc2e85902fc16fdb32937a16d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
