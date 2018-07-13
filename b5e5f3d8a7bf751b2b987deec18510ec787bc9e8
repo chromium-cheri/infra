@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48152978_45023073",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-13T22:38:29Z",
+      "side": 1,
+      "message": "Should probably break here in case a file matches multiple filters. This is funny because you just copied it from my code :P",
+      "revId": "b5e5f3d8a7bf751b2b987deec18510ec787bc9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
