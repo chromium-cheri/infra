@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f8116288_1e7a8f98",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-07-14T01:32:49Z",
+      "side": 1,
+      "message": "status code should be 400 instead of the default 501.",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ac8408_cd186027",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-07-14T01:32:49Z",
+      "side": 1,
+      "message": "404 status code",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e80654c_6163ebfc",
         "filename": "appengine/findit/module-flake-detection-frontend.yaml",
         "patchSetId": 5
@@ -42,6 +88,76 @@
         "startChar": 2,
         "endLine": 13,
         "endChar": 10
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc5a2dd_4df9abee",
+        "filename": "appengine/findit/module-flake-detection-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-07-14T01:32:49Z",
+      "side": 1,
+      "message": "This should be fine. If someone points the browser directly to the flake-detection-frontend-dot-findit-for-me.appspot.com/not/existing/url, 404 should be the result.\n\nSince we only have a couple pages for flake detection, it might be fine to reuse waterfall-frontend too. But if we do that, we might want to rename it from waterfall-frontend to frontend.",
+      "parentUuid": "ffea2ec5_faffba1a",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff988076_4870e482",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-07-14T01:32:49Z",
+      "side": 1,
+      "message": "Double check: lowercase?",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242598a4_aa617dbf",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-07-14T01:32:49Z",
+      "side": 1,
+      "message": "occurred or reported?",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 29
       },
       "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
