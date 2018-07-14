@@ -1,0 +1,20 @@
+{
+  "create": [
+    {
+      "match": "linux-.*|mac-.*",
+      "source": {
+        "cipd_tar": {
+          "pkg": "infra/third_party/source/sqlite-autoconf",
+          "version": "version:3.19.3"
+        }
+      },
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra/3pp_support"
+    }
+  }
+}

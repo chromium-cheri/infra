@@ -4,7 +4,7 @@
 # found in the LICENSE file.
 
 # Load our installation utility functions.
-. ${SETUP_ROOT}/install-util.sh
+. /install-util.sh
 
 # Install missing packages for system Python modules.
 #

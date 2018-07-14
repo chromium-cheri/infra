@@ -35,7 +35,7 @@ class PythonApi(util.ModuleShim):
     tag = self.get_latest_release_tag(REPO_URL, 'v2.')
     version = tag.lstrip('v') + PACKAGE_VERSION_SUFFIX
 
-    if self.m.platform.is_win:
+    if self.platform.is_win:
       # We don't currently package Python for Windows.
       self._mirror_windows(version)
     else:
@@ -76,21 +76,22 @@ class PythonApi(util.ModuleShim):
       # more controlled, consistent, and (in case of OpenSSL) secure Python
       # build.
       bzip2 = support.ensure_bzip2()
-      readline = support.ensure_readline() # Pulls in "ncurses"
+      readline = support.ensure_readline()
+      ncurses = support.ensure_ncurses()
       zlib = support.ensure_zlib()
       sqlite = support.ensure_sqlite()
-      libs = [bzip2, readline, sqlite, zlib]
+      libs = [bzip2, readline, ncurses, sqlite, zlib]
 
       # On Linux, we need to explicitly build libnsl; on other platforms, it
       # is part of "libc".
-      if self.m.platform.is_linux:
+      if self.platform.is_linux:
         nsl = support.ensure_nsl()
         libs.append(nsl)
 
       cppflags = []
       ldflags = []
 
-      if self.m.platform.is_mac:
+      if self.platform.is_mac:
         # Instruct Mac to prefer ".a" files in earlier library search paths
         # rather than search all of the paths for a ".dylib" and then, failing
         # that, do a second sweep for ".a".
@@ -123,7 +124,7 @@ class PythonApi(util.ModuleShim):
 
       strip_flags = None
       python_bin_name = 'python'
-      if self.m.platform.is_mac:
+      if self.platform.is_mac:
         # On Mac, the Python binary name is "python.exe". This is probably
         # because standard Mac filesystems are case insensitive and there is
         # already a "Python" directory in the checkout root.
@@ -183,7 +184,7 @@ class PythonApi(util.ModuleShim):
             '_hashlib::%s' % (ssl_shared),
             '_ssl::%s' % (ssl_shared),
         ]
-      elif self.m.platform.is_linux:
+      elif self.platform.is_linux:
         # On Linux, "-s" is an aggressive strip.
         #
         # TODO: Stripping is disabled for now, since it interferes with
@@ -257,18 +258,12 @@ class PythonApi(util.ModuleShim):
       configure_env['CPPFLAGS'] = ' '.join(cppflags)
       configure_env['LDFLAGS'] = ' '.join(ldflags)
 
-      # Build and install GNU "sed".
-      #
-      # This is probably not needed on Linux, but is definitely needed on Mac,
-      # where the local "sed" is not GNU-compliant - notably, it cannot buffer
-      # append commands longer than 2048, which our "Setup.local" augmentation
-      # definitely produces.
-      gnu_sed = support.ensure_gnu_sed()
+      path = []
+      if self.platform.is_mac:
+        path = [support.ensure_gnu_sed().bin_dir,
+                support.ensure_autoconf().bin_dir]
 
-      autoconf = support.ensure_autoconf()
-      with self.m.context(env_prefixes={
-          'PATH': [gnu_sed.bin_dir, autoconf.bin_dir],
-      }):
+      with self.m.context(env_prefixes={'PATH': path}):
         # Generate our configure script.
         self.m.step('generate configure', ['autoconf'])
 
@@ -428,7 +423,7 @@ class PythonApi(util.ModuleShim):
             self.resource('python', 'python_test.py'))
 
     base_env = {}
-    if self.m.platform.is_mac:
+    if self.platform.is_mac:
       base_env['MACOSX_DEPLOYMENT_TARGET'] = '10.6'
 
     with self.m.context(env=base_env):

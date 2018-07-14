@@ -1,0 +1,21 @@
+{
+  "create": [
+    {
+      "match": "linux-.*|mac-.*",
+      "source": {
+        "cipd_tar": {
+          "pkg": "infra/third_party/source/pcre",
+          "version": "version:8.41"
+        }
+      },
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra/3pp_support"
+    }
+  }
+}
+
