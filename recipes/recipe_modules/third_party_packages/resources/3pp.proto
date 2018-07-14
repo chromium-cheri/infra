@@ -1,0 +1,75 @@
+
+syntax = "proto3";
+
+message ThirdPartyPackage {
+
+  // Describes how to fetch+build+test the pkg.
+  message Create {
+    message GitSource {
+      string repo = 1;
+
+      // How to match semver in refs/tags.
+      string tag_re = 2;
+    }
+    // Pulls a cipd package containing a single tarball.
+    message CipdTarball {
+      string pkg = 1;
+      string version = 2;
+    }
+    // Scans github project releases for an asset.
+    message GithubRelease {
+      string repo = 1;
+      string asset_re = 2;
+    }
+
+    // The match field in each dictionary is applied to ${platform}. Each
+    // matching dict is applied in order.
+    string match = 1;
+
+    // How to obtain the source for this pkg.
+    oneof source {
+      GitSource git = 2;
+      CipdTarball cipd_tar = 3;
+      GithubRelease github_release = 4;
+    }
+    // Used to differentiate from the stock symver during compilation and in the
+    // generated CIPD package tags.
+    string patch_version = 5;
+
+    // List of other 3pp packages built for the host and put in $PATH
+    repeated string tools = 6;
+
+    // List of other 3pp packages built for the target and passed to the install
+    // command.
+    repeated string deps = 7;
+
+    // Name of a script adjacent to 3pp.json. Invoked with install_args,
+    // followed by a target `prefix` path to install the compiled package to,
+    // followed by each compiled dep prefix in the same order as specified by
+    // deps. Any specified tools will be in $PATH.
+    //
+    // install_args is additional args to pass to the install script.
+    string install = 8;
+    repeated string install_args = 9;
+
+    // Name of a script. Script must be adjacent to 3pp.json. Invoked after
+    // install with the built cipd package file as the first additional arg.
+    //
+    // test_args is additional args to pass to the test script.
+    string test = 10;
+    repeated string test_args = 11;
+  }
+  repeated Create create = 1;
+
+  message Upload {
+    message Cipd {
+      string pkg_prefix = 1;
+      string tag_name = 2;
+    }
+
+    oneof target {
+      Cipd cipd = 1;
+    }
+  }
+  Upload upload = 2;
+}
