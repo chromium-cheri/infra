@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2119949c_fd7aa044",
+        "filename": "doc/users/services/commit_queue/index.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-14T00:47:23Z",
+      "side": 1,
+      "message": "this whole section should be just deleted. There is nothing special any more with moves/renames/copies.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 0
+      },
+      "revId": "7f7e04a97d487c3fc4b29272d4fc1601b96db84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
