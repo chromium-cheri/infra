@@ -22,6 +22,30 @@
       "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffea2ec5_faffba1a",
+        "filename": "appengine/findit/module-flake-detection-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-14T00:54:07Z",
+      "side": 1,
+      "message": "I think /.* should also work, this is guarded by dispatch.yaml:\n  - url: \"*/flake/detection/*\"\n    module: flake-detection-frontend\n\nSo, only urls that match */flake/detection/* will be dispatched to flake-detection-frontend.",
+      "parentUuid": "9e80654c_6163ebfc",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
