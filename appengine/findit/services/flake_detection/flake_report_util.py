@@ -234,13 +234,12 @@ def _GetLinkForIssue(monorail_project, issue_id):
   Returns:
     A link to the issue on Monorail.
   """
-  assert monorail_project, "Unsupported monorail project: %s" % monorail_project
+  assert monorail_project, 'Unsupported monorail project: %s' % monorail_project
 
-  if monorail_project == 'chromium':
-    return 'crbug.com/%d' % issue_id
+  url_template = 'https://monorail-%s.appspot.com/p/%s/issues/detail?id=%d'  # pylint: disable=line-too-long
+  suffix = 'staging' if IsStaging() else 'prod'
 
-  return 'https://bugs.chromium.org/p/%s/issues/detail?id=%d' % (
-      monorail_project, issue_id)
+  return url_template % (suffix, monorail_project, issue_id)
 
 
 def _GetLinkForFlake(flake):
