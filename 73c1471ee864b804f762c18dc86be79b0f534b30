@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea296310_973b7d5f",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-15T13:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8116288_1e7a8f98",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ac8408_cd186027",
         "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d54a756_fe19cbad",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-15T13:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ac8408_cd186027",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "1dcf3d19_3f9a1599",
+        "filename": "appengine/findit/module-flake-detection-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-15T13:18:44Z",
+      "side": 1,
+      "message": "Sounds reasonable, I\u0027ll merge them in a separate CL.",
+      "parentUuid": "ccc5a2dd_4df9abee",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff988076_4870e482",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 5
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "8c0798ab_3b8fc716",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-15T13:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff988076_4870e482",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "242598a4_aa617dbf",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 5
@@ -162,6 +258,30 @@
       "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b18f3f4_648664bf",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-15T13:18:44Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "242598a4_aa617dbf",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "73c1471ee864b804f762c18dc86be79b0f534b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
