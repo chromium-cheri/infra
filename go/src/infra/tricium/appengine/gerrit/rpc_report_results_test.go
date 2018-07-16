@@ -205,10 +205,16 @@ func TestHelperFunctions(t *testing.T) {
 	Convey("Range comment is in changed lines when it overlaps", t, func() {
 		So(isInChangedLines(1, 3, []int{2, 3, 4}), ShouldBeTrue)
 		So(isInChangedLines(4, 5, []int{2, 3, 4}), ShouldBeTrue)
+		// The end line is inclusve.
+		So(isInChangedLines(1, 2, []int{2, 3, 4}), ShouldBeTrue)
 	})
 	Convey("Range comment is not in changed lines when it does not overlap", t, func() {
-		// The end line is exclusive.
-		So(isInChangedLines(1, 2, []int{2, 3, 4}), ShouldBeFalse)
 		So(isInChangedLines(5, 6, []int{2, 3, 4}), ShouldBeFalse)
+		So(isInChangedLines(1, 1, []int{2, 3, 4}), ShouldBeFalse)
+	})
+
+	Convey("Range comment is in changed lines when start and end line are equal", t, func() {
+		So(isInChangedLines(2, 2, []int{2, 3, 4}), ShouldBeTrue)
+		So(isInChangedLines(4, 4, []int{2, 3, 4}), ShouldBeTrue)
 	})
 }
