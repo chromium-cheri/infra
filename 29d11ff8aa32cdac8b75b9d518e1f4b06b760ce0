@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c78e57ac_9fe6550f",
+        "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-16T22:57:50Z",
+      "side": 1,
+      "message": "Do we want to get notified of these? If so, one option is to raise the exception, and call logging.exception in the except block, this makes error reporting keep track of how ofteh this happens (like unhandled exceptions) but lets us handle the exception.\n\nSee how we raise DeserializationError and handle it immediately by logging the exception and swallowing it. https://cs.chromium.org/chromium/infra/appengine/findit/libs/structured_object.py?rcl\u003dc9a63d0622bb37583ad89bfab78bd5015f254c21\u0026l\u003d269\n\nThe reason is that for logging.exception to actually create an exception entry reportable by the Error Reporting service, the logging.exception needs to happen inside an except block (so that the call stack is in context)",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "29d11ff8aa32cdac8b75b9d518e1f4b06b760ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
