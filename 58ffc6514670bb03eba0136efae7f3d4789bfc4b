@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9c34c0_350939d7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-16T17:55:31Z",
+      "side": 1,
+      "message": "Only this part is required, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 64,
+        "endLine": 92,
+        "endChar": 81
+      },
+      "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
