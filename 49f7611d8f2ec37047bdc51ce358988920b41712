@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94fb7774_1d211903",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/3pp.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T17:56:36Z",
+      "side": 1,
+      "message": "maybe \"platform_re\" or something. Name \"match\" doesn\u0027t tell what we are matching against and if we add matching over another field (not a platform), we would have to create a new field or create a new syntax for match (like \"platform:linux\"). I think separate fields would be simpler, though.\n\nalso the doc doesn\u0027t say that it is a regex",
+      "revId": "49f7611d8f2ec37047bdc51ce358988920b41712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a33320_41b0a7eb",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T17:56:36Z",
+      "side": 1,
+      "message": "sources are concatenated though, right?",
+      "range": {
+        "startLine": 83,
+        "startChar": 60,
+        "endLine": 83,
+        "endChar": 71
+      },
+      "revId": "49f7611d8f2ec37047bdc51ce358988920b41712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d27a6d_95dc0cbb",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T17:56:36Z",
+      "side": 1,
+      "message": "tarball",
+      "range": {
+        "startLine": 100,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "49f7611d8f2ec37047bdc51ce358988920b41712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6519eb33_a81ca5a9",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T17:56:36Z",
+      "side": 1,
+      "message": "is the assumption here is install_args is a collection of --flag\u003dvalues and install.sh will easily distinguish install_args from the rest?",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "49f7611d8f2ec37047bdc51ce358988920b41712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
