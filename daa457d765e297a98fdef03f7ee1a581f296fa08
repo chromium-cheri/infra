@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22abc90e_49f0f3fc",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-16T23:42:07Z",
+      "side": 1,
+      "message": "why?\n\nAlso why rmtree for README.md?",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 65
+      },
+      "revId": "daa457d765e297a98fdef03f7ee1a581f296fa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7074d7_87f00a05",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-16T23:42:07Z",
+      "side": 1,
+      "message": "is there a way to put this logic inside the gn repo as a script (e.g. `prepare_tarball.py path/to/dir`?)",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 60
+      },
+      "revId": "daa457d765e297a98fdef03f7ee1a581f296fa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
