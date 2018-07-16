@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c1d2d85_828851a2",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "getStoredServiceConfigRevision",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 19
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672e0cf2_c70d0c1a",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "The fact that there\u0027s go.chromium.org/luci/config, infra/tricium/appengine/common/config and infra/tricium/appengine/config is kinda confusing, especially here in a package named config.",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f71f7a_446d8c1c",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "parameter is not used",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5217b215_ee18f7b7",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872c341e_fb129ba9",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "Incorrect doc",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe47dab_fca95e1c",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "same",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895f97cf_e579f863",
+        "filename": "go/src/infra/tricium/appengine/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-16T20:02:21Z",
+      "side": 1,
+      "message": "you can specify 9 minutes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 42,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
