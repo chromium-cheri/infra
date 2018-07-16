@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "237ae5ef_f8ce739d",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "This looks like it came from an old commit. I\u0027d recommend resetting this file and merging. \n\nie: git checkout origin/master -- schema/alter-table-log.txt \n\ncan be used to reset the file to how it was before.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31006a32_c4f77796",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -53,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "e7e51516_8b77cb74",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "Same comment as in the previous file. This change looks like it came from an old commit. Also, make sure to rebase/merge so that you can have the latest changes on this commit.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d43f7fc_c8fed29f",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 1
@@ -64,6 +98,23 @@
       "writtenOn": "2018-07-16T18:53:06Z",
       "side": 1,
       "message": "Given that this is a repository url, it might be good to put \u0027url\u0027 in the name of the column. Otherwise someone might interpret it as just \"chromium/src\" or something like that.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4868b8d9_8eea1eb1",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "Same comments as last two files. These changes also seem to be old.",
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +149,29 @@
       "writtenOn": "2018-07-16T18:53:06Z",
       "side": 1,
       "message": "As we were talking about in the meeting, break this up into a series of smaller methods with well-defined inputs and outputs, and test them all individually in appengine/monorail/sitewide/test/usercommits_test.py",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c341629b_fc1498f6",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "Nit: Add a space after # when writing comments.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 6
+      },
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +263,75 @@
     },
     {
       "key": {
+        "uuid": "b2252aeb_8a57aacf",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "It\u0027s better to do this string concatenation outside of this loop because when it\u0027s inside of the loop, that means result is recomputed everytime the loop runs when it only really needs to be computed once.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d12ff00_02d03bb3",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "If Gitiles was down or there was another error, this would end up being an infinite loop since it would continuously try to request Gitiles. \n\nPerhaps add a maximum number of retries that gets increased when there\u0027s a failure? I also think it probably makes sense to stop trying if the response code is 4xx since those errors (ie: 404) are unlikely to succeed on a retry.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a99c70d_ad48cfd5",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "Nit: Maybe add a comment that this line is to strip out the XSSI prefix for Gitiles. While we\u0027re familiar with this quirk of the Gitiles API, I could see someone getting confused about why this line is here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "968aa709_04fa6b87",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -200,6 +343,75 @@
       "writtenOn": "2018-07-16T18:53:06Z",
       "side": 1,
       "message": "The interior of this else-block looks mostly identical to the code above. See what you can do to deduplicate these.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ed748f_aab8f11b",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "I just noticed that this is a duplicate of the line I commented on above, except with an extra if check. I\u0027d recommend perhaps moving this code into a StripXSSIPrefix function or something like that to make it easier to read and also prevent inconsistencies.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2739f05e_df50a69c",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "The logic in this loop and the loop above seem to be almost identical with few changes. I\u0027d recommend moving this into its own function so that you can reuse this logic for different situations without having to have dupicate code that you have to change in two places if you make changes.",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd37f55_8b150cd7",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-16T19:13:38Z",
+      "side": 1,
+      "message": "What\u0027s this limit for?",
+      "range": {
+        "startLine": 119,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 38
+      },
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
