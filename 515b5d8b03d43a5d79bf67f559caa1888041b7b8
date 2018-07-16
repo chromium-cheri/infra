@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b02b405_becf8f2e",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1d2d85_828851a2",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 19
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "672e0cf2_c70d0c1a",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a035b9dc_8ad0b5b7",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s true. Maybe it will help if I import go.chromium.org/luci/config under another name, like luciConfig?\n\nAlso, if we merge the various backend modules into just one called backend, then the stuff in infra/tricium/appengine/config would be moved there.",
+      "parentUuid": "672e0cf2_c70d0c1a",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5100ebe1_993ef81b",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f71f7a_446d8c1c",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5217b215_ee18f7b7",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 5
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "bdd16be1_0aea4d15",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5217b215_ee18f7b7",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "872c341e_fb129ba9",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 5
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "7c53a655_58894d8d",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872c341e_fb129ba9",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fe47dab_fca95e1c",
         "filename": "go/src/infra/tricium/appengine/config/init.go",
         "patchSetId": 5
@@ -119,6 +227,24 @@
       "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fab2774_dde91b37",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Ack; it is a bit confusing to have two packages with the same name in the same project; but I\u0027m not sure whether calling it commonConfig or such would necessarily be much better here.",
+      "parentUuid": "7fe47dab_fca95e1c",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +268,30 @@
       "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da271ec_9857eaef",
+        "filename": "go/src/infra/tricium/appengine/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-16T22:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "895f97cf_e579f863",
+      "range": {
+        "startLine": 23,
+        "startChar": 42,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
