@@ -22,6 +22,30 @@
       "revId": "7f7e04a97d487c3fc4b29272d4fc1601b96db84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536a24d9_56ef622b",
+        "filename": "doc/users/services/commit_queue/index.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-07-16T16:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2119949c_fd7aa044",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 0
+      },
+      "revId": "7f7e04a97d487c3fc4b29272d4fc1601b96db84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
