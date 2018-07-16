@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51b08b4b_ef0c26a5",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "consider using proto type itself here and https://chromium.googlesource.com/infra/luci/gae/+/8c73e64a6d60c8d4cb1a4f6119675fa871d489cd/tools/proto-gae/README.md\n\nsame below",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef4cf0dc_4244bccc",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "$id,1\n\nsee https://godoc.org/go.chromium.org/gae/service/datastore#GetPLS\nexample with \"struct secretFoo {\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e312f1_464ad551",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "config",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64da178e_168e03da",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "see also ds.MkKey\nit is slightly less verbose",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd07bdf1_4f7bba1d",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "why this does not handle ErrNoSuchEntity like L103?",
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7af485c_244716d0",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-16T23:55:55Z",
+      "side": 1,
+      "message": "it would be more efficient and simpler to create a slice of projectConfig and call ds.Put for the slice",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
