@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "471725ce_6d9a9f45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Before submitting, clean up the commit message to have the format:\n\n\u003cshort single-line summary\u003e\n\n\u003cparagraph of description\u003e\n\n\u003cadditional paragraphs of description, if necessary\u003e\n\n\u003cbug and change-id footers\u003e",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5652466_42e845ae",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "always add sections at the very bottom of this file, so the whole thing is in chronological order.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31006a32_c4f77796",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Where did this line come from?",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d43f7fc_c8fed29f",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Given that this is a repository url, it might be good to put \u0027url\u0027 in the name of the column. Otherwise someone might interpret it as just \"chromium/src\" or something like that.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89517dae_aaec5d51",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Sort these imports. We always use the following order:\n\n  import \u003csomething from python standard library\u003e\n  ..\n\n  from \u003cstandard library\u003e import foo\n  ..\n\n  import \u003csomething from local application code\u003e\n  ..\n\n  from \u003clocal application\u003e import foo\n  ..\n\nwith each section sorted alphabetically.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8bdc29_d278d69c",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "As we were talking about in the meeting, break this up into a series of smaller methods with well-defined inputs and outputs, and test them all individually in appengine/monorail/sitewide/test/usercommits_test.py",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b419bf3_5f532bb0",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Rather than hardcode this here, put it in (and then import it from) settings.py",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03404c6d_f075c3c5",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Rather than wrap the whole thing in one giant try/except, it\u0027s generally better to wrap as little code as possible in small, specific try/except blocks. So have one for fetching the log, one for parsing the json, one for saving to the database, etc.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9198efe3_4460a4d6",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "initialize this closer to its loop",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69d826f_df905cb9",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "Probably a good idea to ensure that the input url ends with a \u0027/\u0027 here, and add it if not.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5867ee7f_84c96c4d",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "This is the same order_by line as the Select statement above, but don\u0027t they need to be sorting in opposite orders? One of these should specify descending order, I believe.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968aa709_04fa6b87",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-16T18:53:06Z",
+      "side": 1,
+      "message": "The interior of this else-block looks mostly identical to the code above. See what you can do to deduplicate these.",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
