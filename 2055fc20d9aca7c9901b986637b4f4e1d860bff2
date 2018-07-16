@@ -22,6 +22,30 @@
       "revId": "2055fc20d9aca7c9901b986637b4f4e1d860bff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00bce47_a5c78172",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-07-16T20:00:14Z",
+      "side": 1,
+      "message": "Whoops, fixed.",
+      "parentUuid": "d0093456_f190f3e6",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 14
+      },
+      "revId": "2055fc20d9aca7c9901b986637b4f4e1d860bff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
