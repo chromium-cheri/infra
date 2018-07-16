@@ -129,10 +129,10 @@ func reportResults(c context.Context, req *admin.ReportResultsRequest, gerrit AP
 func isInChangedLines(start, end int, changedLines []int) bool {
 	if end == 0 {
 		// Single-line comment.
-		end = start + 1
+		end = start
 	}
 	for _, line := range changedLines {
-		if line >= start && line < end {
+		if line >= start && line <= end {
 			return true
 		}
 	}
