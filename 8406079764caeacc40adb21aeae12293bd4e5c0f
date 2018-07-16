@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "315514d3_1719d17a",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5454ed5b_05894271",
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88230d30_8b4d4a92",
         "filename": "appengine/findit/services/culprit_action.py",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff30eb2c_f44eab81",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88230d30_8b4d4a92",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 16
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6fea4d03_588cc67d",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d25a6c4_bac37d46",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fecc832_dae4b448",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9636f5a9_c296cd9c",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "The docstring needs to be updated actually: besides auto_roll, it could also be an auto-committed change by a robot account.",
+      "parentUuid": "6fecc832_dae4b448",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 28
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "7733fbbf_9e969ee1",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c8621d_fe19e70d",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 32
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54203870_3573f566",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 6
@@ -131,6 +245,30 @@
       "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b4022a_58d8e57b",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T22:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54203870_3573f566",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 28
+      },
+      "revId": "8406079764caeacc40adb21aeae12293bd4e5c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
