@@ -22,6 +22,30 @@
       "revId": "e84d71a5025a4d60cddad781f5180104b649d79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64ec6ca_a815b7a5",
+        "filename": "appengine/findit/libs/test_results/gtest_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-16T17:54:20Z",
+      "side": 1,
+      "message": "As I mentioned in Patchset8, we need to save the base64 encoded string to make sure it\u0027s json-serializable. But when merge the strings, we need to use not encoded strings. That\u0027s why I use \u0027output_snippet\u0027 to merge, then base64 encode at the end.",
+      "parentUuid": "81fb872a_f09f2048",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "e84d71a5025a4d60cddad781f5180104b649d79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
