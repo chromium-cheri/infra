@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df344c87_5c6463cc",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-07-16T23:53:46Z",
+      "side": 1,
+      "message": "The README.md from the real gn repo gets moved into tools/gn, which contains a README.md about how gn was moved into its own repo.  api.file.move() errors when the destination file exists.\n\nChanged to remove().",
+      "parentUuid": "22abc90e_49f0f3fc",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 65
+      },
+      "revId": "daa457d765e297a98fdef03f7ee1a581f296fa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff7074d7_87f00a05",
         "filename": "recipes/recipes/publish_tarball.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-16T23:42:07Z",
       "side": 1,
       "message": "is there a way to put this logic inside the gn repo as a script (e.g. `prepare_tarball.py path/to/dir`?)",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 60
+      },
+      "revId": "daa457d765e297a98fdef03f7ee1a581f296fa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019b85eb_050f40a8",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-07-16T23:53:46Z",
+      "side": 1,
+      "message": "We could add a checkout_gn.py in Chromium\u0027s tools/gn, but I think it\u0027s better just to do it here IMO",
+      "parentUuid": "ff7074d7_87f00a05",
       "range": {
         "startLine": 280,
         "startChar": 0,
