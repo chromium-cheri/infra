@@ -1,0 +1,4 @@
+cron:
+ - description: Update luci-config configurations
+   url: /config/update
+   schedule: every 10 minutes
