@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78515250_3e2ea57d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "471725ce_6d9a9f45",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5652466_42e845ae",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a84d5b3_65b35756",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5652466_42e845ae",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6e0b206c_f029d1d3",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237ae5ef_f8ce739d",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31006a32_c4f77796",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9c7939_67ea0d75",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31006a32_c4f77796",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "3cf334db_f0429a89",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89517dae_aaec5d51",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f8bdc29_d278d69c",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -178,6 +268,30 @@
     },
     {
       "key": {
+        "uuid": "613af522_514471e3",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c341629b_fc1498f6",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b419bf3_5f532bb0",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -192,6 +306,24 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7102dffd_ec125a8c",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b419bf3_5f532bb0",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +361,24 @@
     },
     {
       "key": {
+        "uuid": "a67adb13_ddf10356",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9198efe3_4460a4d6",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f69d826f_df905cb9",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -246,6 +396,24 @@
     },
     {
       "key": {
+        "uuid": "3f00278a_e538f652",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69d826f_df905cb9",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5867ee7f_84c96c4d",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -260,6 +428,24 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969332ad_b9bfebea",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5867ee7f_84c96c4d",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -286,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "56b7cfcd_26d1b197",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "The url itself changes at the end of the while loop and that\u0027s why the concatenation has to happen again at the beginning each time.",
+      "parentUuid": "b2252aeb_8a57aacf",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d12ff00_02d03bb3",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -306,6 +516,30 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98c2f9c7_abd4cb5d",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d12ff00_02d03bb3",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -332,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "ebd737d0_b1342122",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a99c70d_ad48cfd5",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "968aa709_04fa6b87",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 1
@@ -346,6 +604,24 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87113644_16430c8d",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968aa709_04fa6b87",
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -392,6 +668,30 @@
       "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9afa190d_d78063c2",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-17T23:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2739f05e_df50a69c",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "feb7eed4b4ffb87d5a355932f254888ef9effa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
