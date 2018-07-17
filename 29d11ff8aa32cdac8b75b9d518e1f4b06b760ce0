@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b36a6aa_acfd8a41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T04:15:42Z",
+      "side": 1,
+      "message": "Optional: I think it\u0027s better to wrap commit message to 72 chars:\nhttps://chris.beams.io/posts/git-commit/#wrap-72\nhttps://bugs.chromium.org/p/gerrit/issues/detail?id\u003d841",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 100
+      },
+      "revId": "29d11ff8aa32cdac8b75b9d518e1f4b06b760ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c78e57ac_9fe6550f",
         "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
         "patchSetId": 1
@@ -19,6 +42,23 @@
         "endLine": 65,
         "endChar": 19
       },
+      "revId": "29d11ff8aa32cdac8b75b9d518e1f4b06b760ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4871a230_5c262b31",
+        "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T04:15:42Z",
+      "side": 1,
+      "message": "It seems that the caller always assumes that the signal contains step_name: https://cs.chromium.org/chromium/infra/appengine/findit/services/compile_failure/compile_failure_analysis.py?q\u003dcompile_failure_ana\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d139\n\nShould we also update the callers?",
       "revId": "29d11ff8aa32cdac8b75b9d518e1f4b06b760ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
