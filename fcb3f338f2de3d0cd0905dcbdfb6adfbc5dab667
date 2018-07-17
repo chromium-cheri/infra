@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "34a781b8_88493e42",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-17T00:41:58Z",
+      "side": 1,
+      "message": "Nit: Assign TODO? (and below)",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e36b75f_6e4f0824",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-17T00:41:58Z",
+      "side": 1,
+      "message": "Neat! I like that this is a pretty simple API. Maybe these code samples could be moved to a doc page on somewhere like chopsui-gallery eventually? \n\n(Haven\u0027t yet looked into generate doc/demo pages for non-Polymer elements, but something I want to do eventually).",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "034e8ed0_5256de80",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
         "patchSetId": 2
