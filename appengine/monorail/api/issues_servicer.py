@@ -19,6 +19,7 @@ from framework import framework_views
 from proto import tracker_pb2
 from search import searchpipeline
 from tracker import tracker_bizobj
+from tracker import tracker_helpers
 
 
 class IssuesServicer(monorail_servicer.MonorailServicer):
@@ -152,6 +153,23 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def ListActivities(self, mc, request):
+    """Return issue activities by a specified user in a response proto."""
+    with work_env.WorkEnv(mc, self.services) as we:
+      comments = we.GetIssueActivity(mc.cnxn, request.user_ref.user_id)
+      issues = we.GetIssues(mc.cnxn, {c.issue_id for c in comments})
+    project_dict = tracker_helpers.GetAllIssueProjects(
+        mc.cnxn, issues, self.project)
+    config_dict = self.config.GetProjectConfigs(mc.cnxn, project_dict.keys())
+    allowed_issues =  tracker_helpers.FilterOutNonViewableIssues(
+        mc.auth.effective_ids, request.user_ref.user_id, project_dict,
+        config_dict, issues)
+    with mc.profiler.Phase('converting to response objects'):
+      response = issues_pb2.ListActivitiesResponse(comments, allowed_issues)
+
+    return response
+
+  @monorail_servicer.PRPCMethod
   def DeleteComment(self, mc, request):
     _project, issue, _config = self._GetProjectIssueAndConfig(
         mc, request, use_cache=False)
@@ -173,8 +191,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       approval_fd = tracker_bizobj.FindFieldDef(
           request.field_ref.field_name, config)
-      if not approval_fd:
-        raise exceptions.NoSuchFieldDefException()
+      # TODO(jojwang): monorail:3895, check approval_fd was actually found.
 
       approval_delta = converters.IngestApprovalDelta(
           mc.cnxn, self.services.user, request.approval_delta,
@@ -185,6 +202,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           issue.issue_id, approval_fd.field_id,
           approval_delta, request.comment_content)
 
+    # TODO(jojwang): monorail:3895, add comment to reponse.
     with mc.profiler.Phase('converting to response objects'):
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, av.approver_ids, [av.setter_id])
