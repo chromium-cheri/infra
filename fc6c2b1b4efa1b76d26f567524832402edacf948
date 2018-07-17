@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "529883b9_1ddeb72e",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-17T20:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ba0db0_fcbab223",
+      "revId": "fc6c2b1b4efa1b76d26f567524832402edacf948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f45f78a4_5b207594",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-17T20:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cbc3a3_f5ec99c1",
+      "revId": "fc6c2b1b4efa1b76d26f567524832402edacf948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
