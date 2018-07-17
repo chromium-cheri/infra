@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47f97d63_15c5e5c3",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-17T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cbc36a2_17b61fb7",
+      "range": {
+        "startLine": 352,
+        "startChar": 50,
+        "endLine": 352,
+        "endChar": 72
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "526ca17e_77227fba",
         "filename": "appengine/findit/services/gerrit.py",
         "patchSetId": 2
@@ -68,6 +92,54 @@
       "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3781f8e6_42995972",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-17T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758e4b3f_6e2ec7ce",
+      "range": {
+        "startLine": 395,
+        "startChar": 51,
+        "endLine": 395,
+        "endChar": 72
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b432eee1_d8d5d83f",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-17T18:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526ca17e_77227fba",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 395,
+        "endChar": 49
+      },
+      "revId": "cc47ad501a88531c918f08525aa7b35044e71b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
