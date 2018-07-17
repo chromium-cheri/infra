@@ -18,6 +18,7 @@ import (
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/config"
+	"infra/tricium/appengine/common/service"
 	"infra/tricium/appengine/common/triciumtest"
 )
 
@@ -157,7 +158,7 @@ func TestLaunchRequest(t *testing.T) {
 					{Path: "README.md"},
 					{Path: "README2.md"},
 				},
-			}, &mockConfigProvider{}, common.MockIsolator, common.MockSwarmingAPI, common.MockPubSub)
+			}, &mockConfigProvider{}, common.MockIsolator, service.MockServerAPI, common.MockPubSub)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -183,7 +184,7 @@ func TestLaunchRequest(t *testing.T) {
 					{Path: "README.md"},
 					{Path: "README2.md"},
 				},
-			}, config.MockProvider, common.MockIsolator, common.MockSwarmingAPI, common.MockPubSub)
+			}, config.MockProvider, common.MockIsolator, service.MockServerAPI, common.MockPubSub)
 			So(err, ShouldBeNil)
 
 			Convey("Succeeding launch request for the same run enqueues no track request", func() {

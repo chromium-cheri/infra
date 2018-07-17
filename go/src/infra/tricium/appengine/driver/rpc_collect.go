@@ -20,6 +20,7 @@ import (
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/config"
+	"infra/tricium/appengine/common/service"
 )
 
 // Collect processes one collect request to the Tricium driver.
@@ -28,7 +29,7 @@ func (*driverServer) Collect(c context.Context, req *admin.CollectRequest) (*adm
 	if err := validateCollectRequest(req); err != nil {
 		return nil, err
 	}
-	if err := collect(c, req, config.WorkflowCache, common.SwarmingServer, common.IsolateServer); err != nil {
+	if err := collect(c, req, config.WorkflowCache, service.SwarmingServer, common.IsolateServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to trigger worker: %v", err)
 	}
 	return &admin.CollectResponse{}, nil
@@ -44,7 +45,7 @@ func validateCollectRequest(req *admin.CollectRequest) error {
 	return nil
 }
 
-func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCacheAPI, sw common.SwarmingAPI, isolator common.IsolateAPI) error {
+func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCacheAPI, sw service.ServerAPI, isolator common.IsolateAPI) error {
 	wf, err := wp.GetWorkflow(c, req.RunId)
 	if err != nil {
 		return fmt.Errorf("failed to read workflow config: %v", err)

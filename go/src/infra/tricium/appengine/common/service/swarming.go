@@ -2,22 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package common
+package service
 
 import (
 	"fmt"
-	"net/http"
 	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/isolatedclient"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
 
 	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
+	"infra/tricium/appengine/common"
 )
 
 const (
@@ -26,32 +25,16 @@ const (
 	swarmingProdServerURL = "https://chromium-swarm.appspot.com"
 )
 
-// SwarmingAPI specifies the Swarming service API.
-type SwarmingAPI interface {
-	// Trigger triggers a swarming task.
-	//
-	// The provided worker isolate is used for the task. At completion,
-	// the swarming service will publish a message, including the provided
-	// user data, to the worker completion pubsub topic.
-	Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, tags []string) (string, error)
-
-	// Collect collects results for a swarming task with the provided ID.
-	//
-	// The task in question should be completed before this function is called and the
-	// task should have isolated output.
-	// The isolated output and exit code of the task are returned.
-	Collect(c context.Context, serverURL, taskID string) (string, int64, error)
-}
-
-// SwarmingServer implements the SwarmingAPI for the swarming service.
+// SwarmingServer implements the ServerAPI for the swarming service.
 var SwarmingServer swarmingServer
 
 type swarmingServer struct {
 }
 
-// Trigger implements the SwarmingAPI.
-func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, tags []string) (string, error) {
-	pubsubTopic := topic(c)
+// Trigger implements the ServerAPI.
+func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, runId int64) (string, error) {
+	tags := swarmingTags(c, worker.Name, runId)
+	pubsubTopic := common.Topic(c)
 	// Prepare task dimensions.
 	dims := []*swarming.SwarmingRpcsStringPair{}
 	for _, d := range worker.Dimensions {
@@ -119,7 +102,7 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 	return res.TaskId, nil
 }
 
-// Collect implements the SwarmingAPI.
+// Collect implements the ServerAPI.
 func (s swarmingServer) Collect(c context.Context, serverURL, taskID string) (string, int64, error) {
 	// Need to increase the timeout to get a response from the Swarming service.
 	c, _ = context.WithTimeout(c, 60*time.Second)
@@ -144,35 +127,4 @@ func (s swarmingServer) Collect(c context.Context, serverURL, taskID string) (st
 		return "", 0, fmt.Errorf("missing isolated output, task id: %s", taskID)
 	}
 	return res.OutputsRef.Isolated, res.ExitCode, nil
-}
-
-func getOAuthClient(c context.Context) (*http.Client, error) {
-	// Note: "https://www.googleapis.com/auth/userinfo.email" is the default
-	// scope used by GetRPCTransport(AsSelf). Use auth.WithScopes(...) option to
-	// override.
-	t, err := auth.GetRPCTransport(c, auth.AsSelf)
-	if err != nil {
-		return nil, err
-	}
-	return &http.Client{Transport: t}, nil
-}
-
-// MockSwarmingAPI mocks the SwarmingAPI interface for testing.
-var MockSwarmingAPI mockSwarmingAPI
-
-type mockSwarmingAPI struct {
-}
-
-// Trigger is a mock function for the MockSwarmingAPI.
-//
-// For any testing actually using the return value, create a new mock.
-func (mockSwarmingAPI) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, tags []string) (string, error) {
-	return "mockmockmock", nil
-}
-
-// Collect is a mock function for the MockSwarmingAPI.
-//
-// For any testing actually using the return value, create a new mock.
-func (mockSwarmingAPI) Collect(c context.Context, serverURL string, taskID string) (string, int64, error) {
-	return "mockmockmock", 0, nil
 }

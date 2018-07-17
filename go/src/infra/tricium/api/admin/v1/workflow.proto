@@ -6,7 +6,6 @@ syntax = "proto3";
 
 package admin;
 
-import "infra/tricium/api/v1/config.proto";
 import "infra/tricium/api/v1/data.proto";
 import "infra/tricium/api/v1/function.proto";
 import "infra/tricium/api/v1/platform.proto";
@@ -49,9 +48,15 @@ message Worker {
   // List of cipd packages needed for the swarming task used to execute the
   // worker.
   repeated tricium.CipdPackage cipd_packages = 9;
+  
+  // Command or recipe used to execute the worker.
+  oneof impl {
+    // Recipe for recipe-based implementation.
+    tricium.Recipe recipe = 12;
 
-  // Command used to execute the worker.
-  tricium.Cmd cmd = 10;
+    // Command for binary-based implementation.
+    tricium.Cmd cmd = 10;
+  }
 
   // Deadline for execution of the worker in minutes. Note that this time
   // should include the overhead of triggering the corresponding swarming task

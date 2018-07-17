@@ -22,6 +22,7 @@ import (
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/config"
+	"infra/tricium/appengine/common/service"
 )
 
 // LauncherServer represents the Tricium pRPC Launcher server.
@@ -48,14 +49,14 @@ func (r *launcherServer) Launch(c context.Context, req *admin.LaunchRequest) (*a
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing files to analyze")
 	}
 	if err := launch(c, req, config.LuciConfigServer, common.IsolateServer,
-		common.SwarmingServer, common.PubsubServer); err != nil {
+		service.SwarmingServer, common.PubsubServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to launch workflow: %v", err)
 	}
 	return &admin.LaunchResponse{}, nil
 }
 
 func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, isolator common.IsolateAPI,
-	swarming common.SwarmingAPI, pubsub common.PubSubAPI) error {
+	swarming service.ServerAPI, pubsub common.PubSubAPI) error {
 	// Guard checking if there is already a stored workflow for the run ID
 	// in the request; if so stop here.
 	w := &config.Workflow{ID: req.RunId}

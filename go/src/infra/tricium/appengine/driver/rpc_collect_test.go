@@ -14,13 +14,14 @@ import (
 
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/appengine/common"
+	"infra/tricium/appengine/common/service"
 	"infra/tricium/appengine/common/triciumtest"
 )
 
 type mockSwarmingFailure struct {
 }
 
-func (mockSwarmingFailure) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, tags []string) (string, error) {
+func (mockSwarmingFailure) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string, runId int64) (string, error) {
 	return "mockmockmock", nil
 }
 func (mockSwarmingFailure) Collect(c context.Context, serverURL string, taskID string) (string, int64, error) {
@@ -36,7 +37,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "World",
-			}, mockWorkflowProvider{}, common.MockSwarmingAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -68,7 +69,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, mockWorkflowProvider{}, common.MockSwarmingAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
