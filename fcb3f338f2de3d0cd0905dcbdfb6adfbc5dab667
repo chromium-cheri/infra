@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "489b44c5_7ac2b580",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-17T16:08:23Z",
+      "side": 1,
+      "message": "removed todo, just made it work.",
+      "parentUuid": "34a781b8_88493e42",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e36b75f_6e4f0824",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-17T00:41:58Z",
       "side": 1,
       "message": "Neat! I like that this is a pretty simple API. Maybe these code samples could be moved to a doc page on somewhere like chopsui-gallery eventually? \n\n(Haven\u0027t yet looked into generate doc/demo pages for non-Polymer elements, but something I want to do eventually).",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7821824_9f28e8f4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-17T16:08:23Z",
+      "side": 1,
+      "message": "ChOpsUI Gallery seems like a good place for demo code, even though it\u0027s not a Web Component (yet?).\n\nI think we can probably just use plain jsdoc for js libs that aren\u0027t polymer-specific. Copied these to jsdoc for TSMon .",
+      "parentUuid": "2e36b75f_6e4f0824",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "214c0c28_57621503",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-17T16:08:23Z",
+      "side": 1,
+      "message": "Yes it is SoM-specific in its current state. Passing in via constructor would be fine, so would subclassing and overriding xsrfToken() to do something app-specific (custom token refresh logic, e.g.). \n\nWill add a TODO about this.",
+      "parentUuid": "034e8ed0_5256de80",
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be2b54f1_b04e5537",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2018-07-16T22:00:50Z",
       "side": 1,
       "message": "It looks like in the design doc it\u0027s still unresolved whether to use pRPC or not. For Monorail it seems like it\u0027d be cleaner to user pRPC for consistency\u0027s sake, but requiring pRPC for this library may not be possible.",
+      "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4c094f_988dd832",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-07-17T16:08:23Z",
+      "side": 1,
+      "message": "what if we wanted to use this library to report  ... *pRPC errors*? https://gph.is/2AmePHo\n\nNote this doesn\u0027t preclude using pRPC as transport (flush() could be overridden to do that).",
+      "parentUuid": "be2b54f1_b04e5537",
       "revId": "fcb3f338f2de3d0cd0905dcbdfb6adfbc5dab667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
