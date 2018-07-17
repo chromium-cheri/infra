@@ -9,10 +9,6 @@ class BaseTestResults(object):
   def __init__(self, test_results_json):
     self.test_results_json = test_results_json
 
-  def GetConsistentTestFailureLog(self):
-    """Analyzes the json test results and extract reliable failure logs."""
-    raise NotImplementedError()
-
   def DoesTestExist(self, test_name):
     """Determines if a test exists in test results."""
     raise NotImplementedError()
