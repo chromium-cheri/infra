@@ -363,6 +363,13 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual(expected_0, actual_0)
     self.assertEqual(expected_1, actual_1)
 
+  def testListActivities_Normal(self):
+    """We can get issue activity."""
+    comment = tracker_pb2.IssueComment(
+        user_id=111L, timestamp=self.NOW, content='second',
+        project_id=789, issue_id=self.issue_1.issue_id, sequence=1)
+    self.services.issue.TestAddComment(comment, self.issue_1.local_id)
+
   @patch('testing.fake.IssueService.SoftDeleteComment')
   def testDeleteComment_Invalid(self, fake_softdeletecomment):
     """We reject requests to delete a non-existent comment."""
