@@ -16,6 +16,24 @@
       "revId": "eb8082db316133eebca0a429c2ce35fb0d8d7ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc03827_c1f0fd1f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-17T22:51:46Z",
+      "side": 1,
+      "message": "Ah, yes, if it\u0027s a range of lines, and endchar is zero, then the end line is not included, good point. Unless, it\u0027s a single-line comment (with only start line given), in which case the comment includes that line.\n\nIn the latest patchset, I extracted out part of this function related to filtering, and added more tests.\n\nNow the tests should cover:\n\n Single line comment with endchar !\u003d 0\n Single line comment with endchar \u003d\u003d 0\n Multi-line comments with endchar !\u003d 0\n Multi-line comments with endchar \u003d\u003d 0\n File level comments",
+      "parentUuid": "601ad130_ec59b0bf",
+      "revId": "eb8082db316133eebca0a429c2ce35fb0d8d7ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
