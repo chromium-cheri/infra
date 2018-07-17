@@ -129,6 +129,7 @@ func (s isolateServer) IsolateWorker(c context.Context, serverURL string, worker
 	// TODO(emso): Include command deadline.
 	mode := 0444
 	iso := isolated.New()
+	// TODO(juliehockett): does buildbucket need this??
 	switch wi := worker.Impl.(type) {
 	case *admin.Worker_Recipe:
 		break

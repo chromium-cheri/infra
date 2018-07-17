@@ -18,10 +18,11 @@ message Workflow {
   repeated Worker workers = 2;
   string swarming_server = 3;
   string isolate_server = 4;
+  string buildbucket_server = 5;
 }
 
 // A Tricium worker includes the details needed to execute a function on a
-// specific platform as swarming task.
+// specific platform as swarming task or buildbucket request.
 message Worker {
   // Name of worker is combination of the function and platform name
   // for which results are provided, e.g "GitFileIsolator_LINUX".

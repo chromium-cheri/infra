@@ -29,8 +29,8 @@ func (*driverServer) Collect(c context.Context, req *admin.CollectRequest) (*adm
 	if err := validateCollectRequest(req); err != nil {
 		return nil, err
 	}
-	if err := collect(c, req, config.WorkflowCache, service.SwarmingServer, common.IsolateServer); err != nil {
-		return nil, grpc.Errorf(codes.Internal, "failed to trigger worker: %v", err)
+	if err := collect(c, req, config.WorkflowCache, service.SwarmingServer, service.BuildbucketServer, common.IsolateServer); err != nil {
+		return nil, grpc.Errorf(codes.Internal, "failed to collect worker: %v", err)
 	}
 	return &admin.CollectResponse{}, nil
 }
@@ -45,18 +45,34 @@ func validateCollectRequest(req *admin.CollectRequest) error {
 	return nil
 }
 
-func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCacheAPI, sw service.ServerAPI, isolator common.IsolateAPI) error {
+func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCacheAPI, sw, bb service.ServerAPI, isolator common.IsolateAPI) error {
 	wf, err := wp.GetWorkflow(c, req.RunId)
 	if err != nil {
 		return fmt.Errorf("failed to read workflow config: %v", err)
 	}
-	isolatedOutput, exitCode, err := sw.Collect(c, wf.SwarmingServer, req.TaskId)
-	if err != nil {
-		return fmt.Errorf("failed to collect swarming task result: %v", err)
-	}
 	w, err := wf.GetWorker(req.Worker)
 	if err != nil {
 		return fmt.Errorf("failed to get worker output type: %v", err)
+	}
+	
+	// Collect worker.
+	var exitCode int64
+	var isolatedOutput string
+	switch wi := w.Impl.(type) {
+	case *admin.Worker_Recipe:
+		isolatedOutput, exitCode, err = bb.Collect(c, wf.BuildbucketServer, req.TaskId)
+		if err != nil {
+			return fmt.Errorf("failed to collect buildbucket task result: %v", err)
+		}
+	case *admin.Worker_Cmd:
+		isolatedOutput, exitCode, err = sw.Collect(c, wf.SwarmingServer, req.TaskId)
+		if err != nil {
+			return fmt.Errorf("failed to collect swarming task result: %v", err)
+		}
+	case nil:
+		return fmt.Errorf("missing Impl when collecting worker %s", w.Name)
+	default:
+		return fmt.Errorf("Impl.Impl has unexpected type %T", wi)
 	}
 
 	// Worker state.

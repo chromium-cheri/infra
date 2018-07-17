@@ -5,19 +5,18 @@
 package driver
 
 import (
+	"fmt"
 	"testing"
 
 	"golang.org/x/net/context"
 
 	. "github.com/smartystreets/goconvey/convey"
-	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
 
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/service"
-	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
 )
 
@@ -31,16 +30,34 @@ func (mockWorkflowProvider) GetWorkflow(c context.Context, runID int64) (*admin.
 			{
 				Name:  "Hello",
 				Needs: tricium.Data_GIT_FILE_DETAILS,
+				Impl: &admin.Worker_Cmd{},
 			},
 			{
 				Name:     "World",
 				Needs:    tricium.Data_GIT_FILE_DETAILS,
 				Provides: tricium.Data_CLANG_DETAILS,
 				Next:     []string{"Goodbye"},
+				Impl: &admin.Worker_Cmd{},
 			},
 			{
 				Name:  "Goodbye",
 				Needs: tricium.Data_CLANG_DETAILS,
+				Impl: &admin.Worker_Recipe{},
+			},
+		},
+	}, nil
+}
+
+// mockConfigProvider mocks common.WorkflowProvider.
+type mockInvalidWorkflowProvider struct {
+}
+
+func (mockInvalidWorkflowProvider) GetWorkflow(c context.Context, runID int64) (*admin.Workflow, error) {
+	return &admin.Workflow{
+		Workers: []*admin.Worker{
+			{
+				Name:  "Hello",
+				Needs: tricium.Data_GIT_FILE_DETAILS,
 			},
 		},
 	}, nil
@@ -55,7 +72,7 @@ func TestTriggerRequest(t *testing.T) {
 			err := trigger(ctx, &admin.TriggerRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, mockWorkflowProvider{}, service.MockServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 			Convey("Enqueues track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
@@ -64,63 +81,17 @@ func TestTriggerRequest(t *testing.T) {
 	})
 }
 
-func TestHelperFunctions(t *testing.T) {
+func TestFailedTriggerRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		ctx := triciumtest.Context()
+		runID := int64(123456789)
 
-		So(ds.Put(ctx, &track.AnalyzeRequest{
-			ID:            123,
-			Project:       "my-luci-config-project-id",
-			GitURL:        "http://my-gerrit.com/my-project",
-			GitRef:        "refs/changes/97/597/2",
-			Paths:         []string{"README.md"},
-			GerritProject: "my-project",
-			GerritChange:  "my-project~master~I8473b95934b5732ac55d26311a706c9c2bde9940",
-		}), ShouldBeNil)
-
-		So(ds.Put(ctx, &track.AnalyzeRequest{
-			ID:      321,
-			Project: "another-luci-config-project-id",
-			GitURL:  "http://my-nongerrit.com/repo-url",
-			GitRef:  "refs/foo",
-			Paths:   []string{"README.md"},
-		}), ShouldBeNil)
-
-		Convey("Swarming tags include Gerrit details for Gerrit requests", func() {
-			So(swarmingTags(ctx, "Spacey_UBUNTU", 123), ShouldResemble, []string{
-				"function:Spacey",
-				"platform:UBUNTU",
-				"run_id:123",
-				"tricium:1",
-				"gerrit_project:my-project",
-				"gerrit_change:my-project~master~I8473b95934b5732ac55d26311a706c9c2bde9940",
-				"gerrit_cl_number:597",
-				"gerrit_patch_set:2",
-			})
-
-		})
-
-		Convey("Swarming tags omit Gerrit details for non-Gerrit requests", func() {
-			So(swarmingTags(ctx, "Pylint_UBUNTU", 321), ShouldResemble, []string{
-				"function:Pylint",
-				"platform:UBUNTU",
-				"run_id:321",
-				"tricium:1",
-			})
-
-		})
-
-		Convey("Swarming tags omit Gerrit details if run not found", func() {
-			So(swarmingTags(ctx, "Spacey_UBUNTU", 789), ShouldResemble, []string{
-				"function:Spacey",
-				"platform:UBUNTU",
-				"run_id:789",
-				"tricium:1",
-			})
-		})
-
-		Convey("Swarming tags are nil for invalid worker names", func() {
-			So(swarmingTags(ctx, "invalidworker", 1), ShouldBeNil)
+		Convey("Driver failed trigger request", func() {
+			err := trigger(ctx, &admin.TriggerRequest{
+				RunId:  runID,
+				Worker: "Hello",
+			}, mockInvalidWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
+			So(err, ShouldResemble, fmt.Errorf("missing Impl when triggering worker Hello"))
 		})
 	})
 }

@@ -7,10 +7,8 @@ package driver
 import (
 	"encoding/base64"
 	"fmt"
-	"strconv"
 
 	"github.com/golang/protobuf/proto"
-	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/logging"
 
@@ -23,7 +21,6 @@ import (
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/config"
 	"infra/tricium/appengine/common/service"
-	"infra/tricium/appengine/common/track"
 )
 
 // DriverServer represents the Tricium pRPC Driver server.
@@ -42,20 +39,20 @@ func (*driverServer) Trigger(c context.Context, req *admin.TriggerRequest) (*adm
 	if req.IsolatedInputHash == "" {
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing isolated input hash")
 	}
-	if err := trigger(c, req, config.WorkflowCache, service.SwarmingServer, common.IsolateServer); err != nil {
+	if err := trigger(c, req, config.WorkflowCache, service.SwarmingServer, service.BuildbucketServer, common.IsolateServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to trigger worker: %v", err)
 	}
 	return &admin.TriggerResponse{}, nil
 }
 
-func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCacheAPI, sw service.ServerAPI, isolator common.IsolateAPI) error {
+func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCacheAPI, sw, bb service.ServerAPI, isolator common.IsolateAPI) error {
 	workflow, err := wp.GetWorkflow(c, req.RunId)
 	if err != nil {
 		return fmt.Errorf("failed to read workflow config: %v", err)
 	}
 	worker, err := workflow.GetWorker(req.Worker)
 	if err != nil {
-		return fmt.Errorf("unknown worker in workflow, worker: %s", worker.Name)
+		return fmt.Errorf("unknown worker in workflow, worker: %s", req.Worker)
 	}
 	// TODO(emso): Auth check.
 	// TODO(emso): Runtime type check.
@@ -73,9 +70,22 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	userdata := base64.StdEncoding.EncodeToString(b)
 	logging.Infof(c, "[driver] PubSub userdata for trigger: %q", userdata)
 	// Trigger worker.
-	taskID, err := sw.Trigger(c, workflow.SwarmingServer, workflow.IsolateServer, worker, workerIsolate, userdata, req.RunId)
-	if err != nil {
-		return fmt.Errorf("failed to call trigger on swarming API: %v", err)
+	var taskID string
+	switch wi := worker.Impl.(type) {
+	case *admin.Worker_Recipe:
+		taskID, err = bb.Trigger(c, workflow.BuildbucketServer, workflow.IsolateServer, worker, workerIsolate, userdata, req.RunId)
+		if err != nil {
+			return fmt.Errorf("failed to call trigger on buildbucket API: %v", err)
+		}
+	case *admin.Worker_Cmd:
+		taskID, err = sw.Trigger(c, workflow.SwarmingServer, workflow.IsolateServer, worker, workerIsolate, userdata, req.RunId)
+		if err != nil {
+			return fmt.Errorf("failed to call trigger on swarming API: %v", err)
+		}
+	case nil:
+		return fmt.Errorf("missing Impl when triggering worker %s", worker.Name)
+	default:
+		return fmt.Errorf("Impl.Impl has unexpected type %T", wi)
 	}
 	// Mark worker as launched.
 	b, err = proto.Marshal(&admin.WorkerLaunchedRequest{
@@ -90,39 +100,4 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	t := tq.NewPOSTTask("/tracker/internal/worker-launched", nil)
 	t.Payload = b
 	return tq.Add(c, common.TrackerQueue, t)
-}
-
-// swarmingTags generates tags to send when triggering tasks.
-//
-// These tags can be used later when querying tasks, so
-// any attribute of a job that we may want to query or filter
-// by could be added as a tag.
-func swarmingTags(c context.Context, worker string, runID int64) []string {
-	function, platform, err := track.ExtractFunctionPlatform(worker)
-	if err != nil {
-		logging.WithError(err).Errorf(c, "failed to split worker name: %s", worker)
-		return nil
-	}
-	tags := []string{
-		"function:" + function,
-		"platform:" + platform,
-		"run_id:" + strconv.FormatInt(runID, 10),
-		"tricium:1",
-	}
-	// Add Gerrit details if applicable.
-	request := &track.AnalyzeRequest{ID: runID}
-	if err := ds.Get(c, request); err != nil {
-		logging.WithError(err).Errorf(c, "failed to get request for run ID: %d", runID)
-		return tags
-	}
-	if request.GerritProject != "" && request.GerritChange != "" {
-		cl, patch := common.ExtractCLPatchSetNumbers(request.GitRef)
-		tags = append(tags,
-			"gerrit_project:"+request.GerritProject,
-			"gerrit_change:"+request.GerritChange,
-			"gerrit_cl_number:"+cl,
-			"gerrit_patch_set:"+patch,
-		)
-	}
-	return tags
 }

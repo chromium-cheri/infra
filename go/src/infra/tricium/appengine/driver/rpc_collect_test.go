@@ -5,6 +5,7 @@
 package driver
 
 import (
+	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -37,7 +38,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "World",
-			}, mockWorkflowProvider{}, service.MockServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -53,7 +54,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "World",
-			}, mockWorkflowProvider{}, &mockSwarmingFailure{}, common.MockIsolator)
+			}, mockWorkflowProvider{}, &mockSwarmingFailure{}, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track requests", func() {
@@ -69,7 +70,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, mockWorkflowProvider{}, service.MockServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -79,6 +80,30 @@ func TestCollectRequest(t *testing.T) {
 			Convey("Enqueues no driver request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.DriverQueue]), ShouldEqual, 0)
 			})
+		})
+		
+		Convey("Driver collect request for recipe worker", func() {
+			err := collect(ctx, &admin.CollectRequest{
+				RunId:  runID,
+				Worker: "Goodbye",
+			}, mockWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
+			So(err, ShouldBeNil)
+
+			Convey("Enqueues track request", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
+			})
+
+			Convey("Enqueues no driver request", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.DriverQueue]), ShouldEqual, 0)
+			})
+		})
+		
+		Convey("Driver invalid collect request", func() {
+			err := collect(ctx, &admin.CollectRequest{
+				RunId:  runID,
+				Worker: "Hello",
+			}, mockInvalidWorkflowProvider{}, service.MockServerAPI, service.MockServerAPI, common.MockIsolator)
+			So(err, ShouldResemble, fmt.Errorf("missing Impl when collecting worker Hello"))
 		})
 	})
 }
