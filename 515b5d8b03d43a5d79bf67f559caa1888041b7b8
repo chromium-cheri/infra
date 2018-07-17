@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "762036fc_895bd0c0",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-17T00:54:00Z",
+      "side": 1,
+      "message": "I think merging the packages is the best route on the long term, but I don\u0027t mind that much.",
+      "parentUuid": "a035b9dc_8ad0b5b7",
+      "revId": "515b5d8b03d43a5d79bf67f559caa1888041b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52f71f7a_446d8c1c",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 5
