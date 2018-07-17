@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "40ddfe6d_8f4e1829",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T03:49:19Z",
+      "side": 1,
+      "message": "I see! Thanks for explaining!",
+      "parentUuid": "5d81c69a_0ef7608d",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31c2f75_ec96dac2",
         "filename": "appengine/findit/services/constants.py",
         "patchSetId": 1
@@ -154,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "2c93d23f_2b5f2d35",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T03:49:19Z",
+      "side": 1,
+      "message": "From my perspective:\nExistCQedChangesDependingOnCulprit indicates return type is a list of changes.\nIfExistsCQedChangesDependingOnCulprit indicates return type is a boolean value.\n\nJust optional nits, it\u0027s your call.",
+      "parentUuid": "2d28de24_2d04ea13",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d22ec860_ce8a553c",
         "filename": "appengine/findit/services/culprit_action.py",
         "patchSetId": 1
@@ -221,6 +263,24 @@
       "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3be2d19_36cfad49",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T03:49:19Z",
+      "side": 1,
+      "message": "I see! Then I think it\u0027s OK to keep it for consistency.",
+      "parentUuid": "948b3c98_64f076a4",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "1304834b_219e1f2e",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T03:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa358cfa_cdb04afb",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 64
+      },
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f25e8c0_004f67f9",
         "filename": "appengine/findit/services/gerrit.py",
         "patchSetId": 1
@@ -338,6 +422,24 @@
       "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296a53d7_507c1637",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-17T03:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c525529_9954448c",
+      "revId": "90bae4e42ed5c74c113a00d99008c3d4f3e29ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
