@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "601ad130_ec59b0bf",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2018-07-17T17:13:35Z",
+      "side": 1,
+      "message": "Per our conversation on your gerrit doc change, I wonder if this should do something like:\n\n endLine :\u003d data.EndLine\n if data.EndChar \u003e 0 {\n   endLine +\u003d 1 // EndLine itself was changed.\n }\n\n(instead of the change to isInChangedLines below)",
+      "revId": "eb8082db316133eebca0a429c2ce35fb0d8d7ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
