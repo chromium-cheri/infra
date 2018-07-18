@@ -22,6 +22,30 @@
       "revId": "3fa3810e3dde1d7acaa38043adb4c0602aa6eb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ed3f72_b1e0d9b7",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-18T21:56:43Z",
+      "side": 1,
+      "message": "I put UseTestLocationAsTestFailureLogIfNoFailureLog in a separate module because this is not what we get from parsing the test_results, rather we use some other information as failure log.\n\nAs suggested, I hide the calling of test_results_object.GetFailedTestsInformation() to the new function(renamed). Hope this could make the code easier to follow.",
+      "parentUuid": "3fdbd8cd_aa19b718",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 71
+      },
+      "revId": "3fa3810e3dde1d7acaa38043adb4c0602aa6eb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
