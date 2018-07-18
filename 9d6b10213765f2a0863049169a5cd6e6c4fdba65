@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc4356a1_a86e14d6",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "type: compile?",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03948fda_40169392",
+        "filename": "appengine/findit/services/compile_failure/test/compile_try_job_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "The parameter list of the constructor of MockedChangeLog is non-trivial, I think it\u0027s better to add parameter names for all of them for maintainability and consistency.",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61f1ff4_404db247",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Can you add a comment for this constant?",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85608510_e860fcf1",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "According to the comments, should this live in _CanCommitRevertInAnalysis? Or maybe update the comments.",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d55df37_51b8e7fc",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Please fix.",
+      "parentUuid": "47bec799_dead4895",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1205d8a0_24ad527a",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Use the one you defined in services/constants.py?",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013d1c23_211519c9",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Docstring?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629694d5_3ffeb395",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Docstring? Specifically, please add some comments for |parameters|.",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96010a7_276420b4",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Better to not mention culprit, this is a general function.",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfd867f_e678bff6",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Returns False?",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6604b193_75e5e9eb",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T09:21:31Z",
+      "side": 1,
+      "message": "Please fix.",
+      "parentUuid": "a5e1cfaa_6abb6b08",
+      "revId": "9d6b10213765f2a0863049169a5cd6e6c4fdba65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
