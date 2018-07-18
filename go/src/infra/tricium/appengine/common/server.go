@@ -48,9 +48,8 @@ type TaskServerAPI interface {
 	// Collect collects results for a swarming task with the provided ID.
 	//
 	// The task in question should be completed before this function is called and the
-	// task should have isolated output.
-	// The isolated output and exit code of the task are returned.
-	Collect(c context.Context, serverURL, taskID string) (*CollectResult, error)
+	// task should have output.
+	Collect(c context.Context, serverURL, taskID string, buildID int64) (*CollectResult, error)
 }
 
 func getOAuthClient(c context.Context) (*http.Client, error) {
@@ -80,7 +79,7 @@ func (mockTaskServerAPI) Trigger(c context.Context, serverURL, isolateServerURL 
 // Collect is a mock function for the MockTaskServerAPI.
 //
 // For any testing actually using the return value, create a new mock.
-func (mockTaskServerAPI) Collect(c context.Context, serverURL string, taskID string) (*CollectResult, error) {
+func (mockTaskServerAPI) Collect(c context.Context, serverURL, taskID string, buildID int64) (*CollectResult, error) {
 	return &CollectResult{
 		State:              "SUCCESS",
 		IsolatedOutputHash: "mockisolatedoutput",

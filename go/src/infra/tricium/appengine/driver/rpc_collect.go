@@ -32,7 +32,7 @@ func (*driverServer) Collect(c context.Context, req *admin.CollectRequest) (*adm
 	if err := validateCollectRequest(req); err != nil {
 		return nil, err
 	}
-	if err := collect(c, req, config.WorkflowCache, common.SwarmingServer, common.IsolateServer); err != nil {
+	if err := collect(c, req, config.WorkflowCache, common.SwarmingServer, common.BuildbucketServer, common.IsolateServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to collect: %v", err)
 	}
 	return &admin.CollectResponse{}, nil
@@ -49,7 +49,7 @@ func validateCollectRequest(req *admin.CollectRequest) error {
 }
 
 func collect(c context.Context, req *admin.CollectRequest,
-	wp config.WorkflowCacheAPI, sw common.TaskServerAPI, isolator common.IsolateAPI) error {
+	wp config.WorkflowCacheAPI, sw, bb common.TaskServerAPI, isolator common.IsolateAPI) error {
 	wf, err := wp.GetWorkflow(c, req.RunId)
 	if err != nil {
 		return fmt.Errorf("failed to read workflow config: %v", err)
@@ -63,13 +63,12 @@ func collect(c context.Context, req *admin.CollectRequest,
 	var result *common.CollectResult
 	switch wi := w.Impl.(type) {
 	case *admin.Worker_Recipe:
-		// TODO(juliehocket): implement the buildbucket TaskServerAPI collect
-		result = &common.CollectResult{
-			State:             "SUCCESS",
-			BuildbucketOutput: "{}",
+		result, err = bb.Collect(c, wf.SwarmingServer, req.TaskId, req.BuildId)
+		if err != nil {
+			return fmt.Errorf("failed to collect task: %v", err)
 		}
 	case *admin.Worker_Cmd:
-		result, err = sw.Collect(c, wf.SwarmingServer, req.TaskId)
+		result, err = sw.Collect(c, wf.SwarmingServer, req.TaskId, req.BuildId)
 		if err != nil {
 			return fmt.Errorf("failed to collect task: %v", err)
 		}

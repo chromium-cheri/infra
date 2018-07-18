@@ -106,7 +106,7 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 }
 
 // Collect implements the TaskServerAPI.
-func (s swarmingServer) Collect(c context.Context, serverURL, taskID string) (*CollectResult, error) {
+func (s swarmingServer) Collect(c context.Context, serverURL, taskID string, buildID int64) (*CollectResult, error) {
 	// Need to increase the timeout to get a response from the Swarming service.
 	c, _ = context.WithTimeout(c, 60*time.Second)
 	oauthClient, err := getOAuthClient(c)
