@@ -391,6 +391,7 @@ func TestCreateWorker(t *testing.T) {
 							Recipe: &tricium.Recipe{
 								CipdPackage: "path/to/cipd/package",
 								CipdVersion: "version",
+								Name:        "recipe",
 							},
 						},
 						Deadline: deadline,
@@ -407,6 +408,16 @@ func TestCreateWorker(t *testing.T) {
 			So(w.Dimensions[0], ShouldEqual, dimension)
 			So(len(w.CipdPackages), ShouldEqual, 1)
 			So(w.Deadline, ShouldEqual, deadline)
+			switch wi := w.Impl.(type) {
+			case *admin.Worker_Recipe:
+				So(wi.Recipe.CipdPackage, ShouldEqual, "path/to/cipd/package")
+				So(wi.Recipe.CipdVersion, ShouldEqual, "version")
+				So(wi.Recipe.Name, ShouldEqual, "recipe")
+			case *admin.Worker_Cmd, nil:
+				fail("Incorrect worker type")
+			default:
+				fail("Unset worker type")
+			}
 		})
 	})
 }
