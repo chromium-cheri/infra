@@ -190,7 +190,8 @@ func createWorker(s *tricium.Selection, sc *tricium.ServiceConfig, f *tricium.Fu
 	}
 	switch ii := i.Impl.(type) {
 	case *tricium.Impl_Recipe:
-		// TODO(qyearsley): Implement worker set up for recipe-based analyzers.
+		// TODO(juliehockett): Pass along config information.
+		w.Impl = &admin.Worker_Recipe{Recipe: ii.Recipe}
 	case *tricium.Impl_Cmd:
 		cmd := ii.Cmd
 		for _, c := range s.Configs {

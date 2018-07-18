@@ -20,6 +20,8 @@ import (
 	"infra/tricium/appengine/common/triciumtest"
 )
 
+// TODO(juliehockett): Add buildbucket tests here.
+
 // mockConfigProvider mocks common.WorkflowProvider.
 type mockWorkflowProvider struct {
 }
@@ -57,7 +59,7 @@ func TestTriggerRequest(t *testing.T) {
 			err := trigger(ctx, &admin.TriggerRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockTaskServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 			Convey("Enqueues track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)

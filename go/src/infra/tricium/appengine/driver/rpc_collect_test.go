@@ -17,6 +17,8 @@ import (
 	"infra/tricium/appengine/common/triciumtest"
 )
 
+// TODO(juliehockett): Add buildbucket tests here.
+
 // Mock Swarming API that returns a canned task result.
 type mockSwarming struct {
 	State    string
@@ -43,7 +45,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "World",
-			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockTaskServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -62,7 +64,7 @@ func TestCollectRequest(t *testing.T) {
 			}, mockWorkflowProvider{}, mockSwarming{
 				State:    "COMPLETED",
 				ExitCode: 1,
-			}, common.MockIsolator)
+			}, common.MockTaskServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track requests", func() {
@@ -78,7 +80,7 @@ func TestCollectRequest(t *testing.T) {
 			err := collect(ctx, &admin.CollectRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockIsolator)
+			}, mockWorkflowProvider{}, common.MockTaskServerAPI, common.MockTaskServerAPI, common.MockIsolator)
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -95,7 +97,7 @@ func TestCollectRequest(t *testing.T) {
 					Worker: "Hello",
 				}, mockWorkflowProvider{}, mockSwarming{
 					State: "PENDING",
-				}, common.MockIsolator)
+				}, common.MockTaskServerAPI, common.MockIsolator)
 				So(err, ShouldBeNil)
 
 				Convey("Re-enqueues the a driver (collect) request", func() {
