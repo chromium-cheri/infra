@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "871e39a6_cfe728ee",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-18T22:56:21Z",
+      "side": 1,
+      "message": "It looks like we are inferring the log stream name here.  I\u0027m not certain this will work, if the butler has it\u0027s own way of escaping names.",
+      "revId": "3fe6dc21e0136196d501f3031b3571d813c65c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
