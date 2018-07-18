@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58526d30_9260f42d",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-18T22:41:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this means...",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 67
+      },
+      "revId": "091e9c3ea131037b84d3ae6688c88c327210f571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b3342c_c8c33e55",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-18T22:41:09Z",
+      "side": 1,
+      "message": "maximal?",
+      "range": {
+        "startLine": 165,
+        "startChar": 47,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "091e9c3ea131037b84d3ae6688c88c327210f571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71464a65_6b4335c6",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-18T22:41:09Z",
+      "side": 1,
+      "message": "goddamnit, please make it a regular multiline if \u003e_\u003c it will be same 3 lines, but without excessive ((()))",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 78
+      },
+      "revId": "091e9c3ea131037b84d3ae6688c88c327210f571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbf58bf_e098e982",
+        "filename": "appengine/cr-buildbucket/test/search_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-07-18T22:41:09Z",
+      "side": 1,
+      "message": "please add a test that use new parameters (in particular asserts that lower range is inclusive, and upper range is not)",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "091e9c3ea131037b84d3ae6688c88c327210f571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
