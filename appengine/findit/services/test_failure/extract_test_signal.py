@@ -16,6 +16,7 @@ from model.wf_step import WfStep
 from services import extract_signal
 from services import constants
 from services import swarmed_test_util
+from services.test_failure import test_results_service
 from waterfall import extractors
 from waterfall.failure_signal import FailureSignal
 
@@ -52,10 +53,17 @@ def ExtractSignalsForTestFailure(failure_info, http_client):
       if merged_test_results:
         test_results = test_results_util.GetTestResultObject(
             merged_test_results)
-        failure_log, _ = test_results.GetFailedTestsInformation(
-        ) if test_results else constants.WRONG_FORMAT_LOG
-        failure_log = json.dumps(
-            failure_log) if failure_log else constants.FLAKY_FAILURE_LOG
+        if test_results:
+          failure_log, reliable_failed_tests = (
+              test_results.GetFailedTestsInformation())
+          failure_log = (
+              test_results_service.
+              UseTestLocationAsTestFailureLogIfNoFailureLog(
+                  test_results, failure_log, reliable_failed_tests))
+          failure_log = json.dumps(
+              failure_log) if failure_log else constants.FLAKY_FAILURE_LOG
+        else:
+          failure_log = constants.WRONG_FORMAT_LOG
 
       if not merged_test_results or failure_log in [
           constants.INVALID_FAILURE_LOG, constants.WRONG_FORMAT_LOG
