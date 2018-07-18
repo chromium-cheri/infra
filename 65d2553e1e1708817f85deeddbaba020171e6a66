@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a27db4b_5903fbcc",
+        "filename": "go/src/infra/tricium/api/v1/gen.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-18T18:15:38Z",
+      "side": 1,
+      "message": "if the assumption bothers you, you could do\n\n  //go:generate go install \u003cpath\u003e\n\nhttps://cs.chromium.org/search/?q\u003dgo:generate+go+install\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 8,
+        "startChar": 27,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bff2f35_dbe6944a",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-18T18:15:38Z",
+      "side": 1,
+      "message": "personally, I see little value in very thin wrappers like getProjectConfig, getServiceConfig, setProjectConfig, setServiceConfig, deleteProjectConfigs. For most of them, there is just one caller, so inlining them would result in less code, including less tests without loosing functionality of test coverage. This became more true since these functions do not have to marshal/unmarshal protos\n\nanother point is that often such wrappers that encapsulate storage, prevent more efficient batch storage RPCs (e.g. get all in a batch, or save all in a batch), or complicate code that must run in a transaction, or result in loading the same thing multiple times. Making storage access explicit prevents inefficient storage access.\n\nspeaking of transactions, did you try running this code? All config entities live in the same entity group and writes to same entity group are limited to 1 QPS. In this CL we make writes to the same entity groups in separate goroutines/RPCs. I hope they are not serialized.\n\nfinally, abstractions often leak. The reasoning in\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1132547/6..7/go/src/infra/tricium/appengine/common/config/storage.go#77\nis based on the caller\u0027s expected behavior \u003d\u003e functions in storage.go are inconsistent with each other and actually reflect implementation details of its callers.\n\nbut feel free to ignore me",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

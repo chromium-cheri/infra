@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0a8a302f_37fc5a51",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-18T18:15:38Z",
+      "side": 1,
+      "message": "no, this is not very important",
+      "parentUuid": "711db295_c71f12ff",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "73dc17b3dc93ca472cbea1a6b850a12fa4aef666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e312f1_464ad551",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 6
