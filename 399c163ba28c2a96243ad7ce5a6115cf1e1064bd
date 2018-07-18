@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2082d713_d95ebfaa",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Agreed. Good catch.",
+      "parentUuid": "ab6a86e3_aa0f6e76",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 96
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fddfcea1_0de01e35",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e71d305_4dfe88ea",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fddfcea1_0de01e35",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "871a4e61_e51bc823",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0b2ded_bab1e9d3",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e96ffbd9_13a8577a",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fa49e3c6_b66f6b32",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96ffbd9_13a8577a",
+      "range": {
+        "startLine": 79,
+        "startChar": 27,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfd84011_2c4a9aaa",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -108,6 +204,24 @@
       "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3b28b1_7f6d62e9",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Agreed. Will add suggestions once the specific range can be obtained.",
+      "parentUuid": "cfd84011_2c4a9aaa",
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0c811a1c_d3368f22",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb3a193_562b8801",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6714755_99682e02",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
         "patchSetId": 1
@@ -148,6 +286,24 @@
       "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b79e149_bb5ca174",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-18T18:45:22Z",
+      "side": 1,
+      "message": "It deadlocks for some reason :/",
+      "parentUuid": "c6714755_99682e02",
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
