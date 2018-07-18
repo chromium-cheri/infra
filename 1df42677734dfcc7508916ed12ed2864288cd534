@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e97486b2_86e65c50",
+        "filename": "go/src/infra/tricium/functions/spellchecker/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T21:38:27Z",
+      "side": 1,
+      "message": "./spellchecker",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "1df42677734dfcc7508916ed12ed2864288cd534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554784e4_8c4f590f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T21:38:27Z",
+      "side": 1,
+      "message": "Nit: add a period at the end of the sentence.",
+      "revId": "1df42677734dfcc7508916ed12ed2864288cd534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c08f7f_a36bd910",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T21:38:27Z",
+      "side": 1,
+      "message": "Period at end of line.",
+      "revId": "1df42677734dfcc7508916ed12ed2864288cd534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3333e996_9928a6d3",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T21:38:27Z",
+      "side": 1,
+      "message": "Gets -\u003e Get; add period; optionally wrap line.",
+      "revId": "1df42677734dfcc7508916ed12ed2864288cd534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e51c064_dcc35bc8",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T21:38:27Z",
+      "side": 1,
+      "message": "Note, I was wondering in the config change whether we might potentially want to change the name of the analyzer... the category doesn\u0027t have to be the same as the analyzer, but could be.\n\nSo, depending on what you think is best, this could potentially be \"Spelling\", \"Spellchecker\", \"SpellChecker\", \"Codespell\", etc.",
+      "range": {
+        "startLine": 165,
+        "startChar": 14,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "1df42677734dfcc7508916ed12ed2864288cd534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
