@@ -22,6 +22,30 @@
       "revId": "8b44133076c5e23a5a9921de01b90bbf14790fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41e7943_5976a31a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-18T22:14:50Z",
+      "side": 1,
+      "message": "that was a typo.\n\nright now, if they pass 1000, they are limited to 100",
+      "parentUuid": "39ac66e2_8b9cc35c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "8b44133076c5e23a5a9921de01b90bbf14790fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
