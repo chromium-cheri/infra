@@ -445,12 +445,15 @@ def _create_task_def_async(
   build.swarming_hostname = swarming_cfg.hostname
   if not build.swarming_hostname:  # pragma: no cover
     raise Error('swarming hostname is not configured')
+
   task_template_params = {
       'bucket':
           build.bucket,
       'builder_hash': (
           hashlib.sha256('%s:%s' % (build.bucket, builder_cfg.name)).hexdigest()
       ),
+      'logdog_prefix':
+          _logdog_prefix_for(build, build_number),
       'build_id':
           build.key.id(),
       'build_result_filename':
@@ -620,6 +623,16 @@ def _create_task_def_async(
   # Format is
   # https://cs.chromium.org/chromium/infra/luci/appengine/swarming/swarming_rpcs.py?q=NewTaskRequest
   raise ndb.Return(task)
+
+
+def _logdog_prefix_for(build, build_number):
+  prefix = 'buildbucket/%s/' % app_identity.get_default_version_hostname()
+  builder = build.parameters.get(model.BUILDER_PARAMETER)
+  if build_number:
+    prefix += buildtags.build_address_tag(build.bucket, builder, build_number)
+  else:
+    prefix += str(build.key.id)
+  return prefix
 
 
 def _setup_props(build, builder_cfg, extra_cipd_packages, task_properties):
