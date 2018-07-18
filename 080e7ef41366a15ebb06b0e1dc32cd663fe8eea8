@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f625ad8a_86f3fe8b",
+        "filename": "appengine/findit/services/test_failure/extract_test_signal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T08:28:30Z",
+      "side": 1,
+      "message": "It seems that this LOC implicitly assumes that constants.WRONG_FORMAT_LOG is a String, because otherwise the if condition on line 60 will always be False when test_results is None (5 !\u003d json.dumps(5)). I think it\u0027s better to remove this assumption.",
+      "revId": "080e7ef41366a15ebb06b0e1dc32cd663fe8eea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1318dbba_ca5caf71",
+        "filename": "appengine/findit/services/test_failure/extract_test_signal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-18T08:28:30Z",
+      "side": 1,
+      "message": "Just to double check. You want this instead of step.isolated \u003d json_formatted_log.",
+      "revId": "080e7ef41366a15ebb06b0e1dc32cd663fe8eea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
