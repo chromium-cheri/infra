@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fdbd8cd_aa19b718",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-18T21:09:51Z",
+      "side": 1,
+      "message": "I think these should be a single call. But I am not sure if this function should live as a method in the test_results_object class, or in a separate module.\n\nThe confusing part is that we get failed_test_log in line 86, and we get it again (unconditionally) in line 88. I get that it works because we pass the previous value, but makes the code hard to follow. I\u0027d say we either hide the process completely by putting all the logic behind a single call, or do the whole logic directly in this block. (I\u0027d vote for the former)",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 71
+      },
+      "revId": "3fa3810e3dde1d7acaa38043adb4c0602aa6eb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
