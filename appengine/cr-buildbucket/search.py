@@ -22,7 +22,6 @@ import metrics
 import model
 import user
 
-MAX_RETURN_BUILDS = 100
 RE_TAG_INDEX_SEARCH_CURSOR = re.compile('^id>\d+$')
 
 
@@ -33,7 +32,7 @@ def fix_max_builds(max_builds):
     raise errors.InvalidInputError('max_builds must be an integer')
   if max_builds < 0:
     raise errors.InvalidInputError('max_builds must be positive')
-  return min(MAX_RETURN_BUILDS, max_builds)
+  return max_builds
 
 
 @ndb.tasklet
