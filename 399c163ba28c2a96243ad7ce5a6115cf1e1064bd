@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab6a86e3_aa0f6e76",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "Yep -- looking at dictionary.txt, words can include numbers as well as some more punctuation, e.g. \n\nbult-in-\u003ebuilt-in\naren;t-\u003earen\u0027t\nlibstc++-\u003elibstdc++\nan other-\u003eanother\n1nd-\u003e1st\nninties-\u003e1990s\n\nIt could probably potentially also include letters with diacritics and other punctuation.\n\nCodespell itself doesn\u0027t do much checking about what characters are allowed to be in the dictionary. When parsing the dictionary, it just splits by \"-\u003e\"; the misspelling is the part before the arrow, and the fix is everything up until the last comma (or everything if there is no comma). https://github.com/codespell-project/codespell/blob/master/codespell_lib/_codespell.py#L303\n\nI think we\u0027re pretty safe to include almost any character in words because if the literal parts of the regex match, then we\u0027re probably capturing the right parts for the words. Maybe instead of \"[A-z\u0027]+\", perhaps it could just be \".+\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 96
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddfcea1_0de01e35",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "[A-z] might be slightly different than you expect; it also includes \"[\\]^_`\", but it doesn\u0027t include \"-+,;\u003d\" etc, since ASCII order is: \u0027 !\"#$%\u0026\\\u0027()*+,-./0123456789:;\u003c\u003d\u003e?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0027",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0b2ded_bab1e9d3",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "We probably want to read all text files (but no binary files) for this analyzer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96ffbd9_13a8577a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "Replace all mentions of pylint :-)",
+      "range": {
+        "startLine": 79,
+        "startChar": 27,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd84011_2c4a9aaa",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "I think that in order to do automatic \"apply fix\", replacement range has to have a specific range, with start/end char.\n\nFor version 1 of spellchecker, one option, I think, would be to not add any fix suggestions, but instead include the possible replacements in the description; e.g. the description could even just be something like \"iminent \u003d\u003d\u003e eminent, imminent, immanent\". Or `\"iminent\" is a possible misspelling of: eminent, imminent, immanent`.\n\nNote about phrasing in the description: It should be clear, but I don\u0027t think it should imply that there\u0027s a 100% certainty that the author made a misspelling. It could be intentional, or some kind of project-specific abbreviation or variant spelling.",
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb3a193_562b8801",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "Could be inlined to one line, i.e. `s :\u003d bufio.NewScanner(strings.NewReader(\"\"))`",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6714755_99682e02",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "I wonder, does it work if in the tests we pass a channel instead of nil? e.g.\n\n    done :\u003d make(chan bool)\n    go scanCodespellOutput(scanner, output, done)\n    \u003c-done\n    So(results.Comments, ShouldBeEmpty)",
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964c9de8_9759a9ce",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-18T17:31:33Z",
+      "side": 1,
+      "message": "Cool, I learned something about English :-D I\u0027ve heard \"eminent {profession}\" and \"imminent danger\", and now I\u0027ve just learned the word \"immanent\". https://www.vocabulary.com/articles/chooseyourwords/eminent-imminent-immanent/",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 57
+      },
+      "revId": "399c163ba28c2a96243ad7ce5a6115cf1e1064bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
