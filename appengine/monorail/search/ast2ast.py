@@ -89,7 +89,7 @@ def _PreprocessIsOpenCond(
   elif cond.op == ast_pb2.QueryOp.NE:
     op = ast_pb2.QueryOp.EQ
   else:
-    raise MalformedQuery('Open condidtion got nonsensical op %r' % cond.op)
+    raise MalformedQuery('Open condition got nonsensical op %r' % cond.op)
 
   return ast_pb2.Condition(
       op=op, field_defs=[query2ast.BUILTIN_ISSUE_FIELDS['status_id']],
@@ -182,7 +182,12 @@ def _GetIssueIDsFromLocalIdsCond(cnxn, cond, project_ids, services):
   refs = []
   for val in cond.str_values:
     try:
-      project_name, local_id = tracker_bizobj.ParseIssueRef(val)
+      parsed_val = tracker_bizobj.ParseIssueRef(val)
+      # Ignore empty values, like the ones caused when the user makes a query
+      # like "blocking:1,,2" or "blocking:1,".
+      if parsed_val is None:
+        continue
+      project_name, local_id = parsed_val
     except ValueError as e:
       logging.exception(e)
       raise MalformedQuery('Could not parse issue reference: %s' % val)
