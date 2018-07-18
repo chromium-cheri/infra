@@ -61,6 +61,7 @@ message WorkerDoneRequest {
   string isolated_output_hash = 3;
   tricium.Data.Type provides = 4;
   tricium.State state = 5;
+  string buildbucket_output = 6;
 }
 
 message WorkerDoneResponse {
