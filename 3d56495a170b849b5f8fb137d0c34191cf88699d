@@ -16,6 +16,24 @@
       "revId": "3d56495a170b849b5f8fb137d0c34191cf88699d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc35ebd_4f5c37cf",
+        "filename": "appengine/monorail/elements/mixins/redux-mixin.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T21:13:43Z",
+      "side": 1,
+      "message": "Removed. Thanks!",
+      "parentUuid": "a723eadf_66fc1b8d",
+      "revId": "3d56495a170b849b5f8fb137d0c34191cf88699d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
