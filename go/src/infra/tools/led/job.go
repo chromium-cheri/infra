@@ -43,6 +43,12 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 		return ret
 	}
 
+	// TODO(iannucci): actually handle multiple task slices correctly.
+	if r.Properties == nil {
+		r.Properties = r.TaskSlices[0].Properties
+		r.ExpirationSecs = r.TaskSlices[0].ExpirationSecs
+		r.TaskSlices = nil
+	}
 	ret.S.Env = ingestMap(&r.Properties.Env)
 	ret.S.CipdPkgs = map[string]map[string]string{}
 	for _, pkg := range r.Properties.CipdInput.Packages {
