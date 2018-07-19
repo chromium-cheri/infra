@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c80fb64_d0baee52",
+        "filename": "appengine/monorail/sitewide/test/usercommits_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Add a space after the \u003d",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3130953_9a7dbb07",
+        "filename": "appengine/monorail/sitewide/test/usercommits_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Lower the indentation here by one level.",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4307dd0c_1b489419",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Make sure to remove print statements.",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9adb92_a5c85948",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nice! I like this split and also think it makes sense to tie retries to each Gitiles request.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d0bdbd_6663b312",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Can this continue be removed? I believe the loop would continue from here regardless.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927316ef_7c6220c3",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Remove this print statement. (Feel free to replace some with logging statements if you want debug info available in logs)",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3c5364_2e7a0b82",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Although it\u0027s only two lines, I think it might be worth making a separate function to parse commit time since I could see this code becoming prone to typos/subtle bugs if you have to edit it in multiple places.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 58
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e670da1a_83984be5",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T20:54:49Z",
+      "side": 1,
+      "message": "Nit: Remove print here too.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 21
+      },
+      "revId": "2e0008d4126a5d7838658bbb06982de53423b602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
