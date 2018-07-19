@@ -93,6 +93,30 @@
       "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0daf78b4_0919c2fb",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-19T18:49:35Z",
+      "side": 1,
+      "message": "\u003e appears to work\n\nyeah, it would work. The question was whether writes are serialized. But since normally only a few configs are changed between cron job runs, it does not matter.\n\n\u003e abstraction leak\n\ncurrently the code is organized in two abstraction layers (in two files): more abstract helper function to access config storage, and more concrete layer that updates configs. With a good separation of these two layers, functions in the abstract layer are consistent with each other (because they belong to the same layer), for example either all handle ErrNoSuchEntity or none. Right now some of them do and some don\u0027t. This is inconsistent. If another another developer writes a third layer for whatever purpose and uses the common helper functions, they would be surprised by this inconsistency. The generic code would have to be modified, which means it was not that generic in the first place. The reason for inconsistency in the current version is that the concrete layer that updates configs needs a concrete behavior from the abstract layer. This is leaky abstraction / premature generalization: this code tries to define abstract, common, generic layer, but its behavior is actually partially driven by the the concrete layer.\n\nBesides, abstractions have a cost, e.g. they constraint you. In this particular case, I don\u0027t see a reason for / value of extracting generic code to a separate layer. There is more value in generalization when there are \u003e2 callers of the generic code. In this particular case, there is literally one caller of each of {getProjectConfig, getServiceConfig, setProjectConfig, deleteProjectConfigs}. Inlining them will result in less code.\n\nbut again, it is just my 2c, feel free to ignore\n\n\u003e Would it make sense to run everything in one transaction using datastore.RunInTransaction in UpdateAllConfigs? (Updated to do that in the latest patchset.) Would that make it so everything is written together if there are multiple configs to update?\n\nit would make it so that either all configs are written, or none. It has a cost too: if you have one bad config that causes a problem, no new config can be written, so e.g. one bad project affects all projects.",
+      "parentUuid": "99bf1086_c02f9d98",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
