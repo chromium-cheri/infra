@@ -117,6 +117,30 @@
       "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7203a96_c4438700",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-19T23:46:29Z",
+      "side": 1,
+      "message": "Ok fixed, multi-lined portions of bold text should work now.",
+      "parentUuid": "246405c5_40298385",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
