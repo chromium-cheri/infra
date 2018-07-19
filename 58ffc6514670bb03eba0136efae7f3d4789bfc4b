@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e63d3f41_6d468a08",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-19T18:18:36Z",
+      "side": 1,
+      "message": "make this :\u003d if ok has not been declared before.",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a512bb9_590c7694",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-19T18:18:36Z",
+      "side": 1,
+      "message": "I think in this case is ok to panic. `panic(\"MilestoneNumber not specified...\")`",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b9c34c0_350939d7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules_test.go",
         "patchSetId": 2
