@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d397a8ee_560acecd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "spellchecker",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a1fea2_f6431b5e",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "Nit: Period at end of line.",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55190aa0_e7b5d68d",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "Nit: Scanner",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8caace58_c92d2221",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "Optional: Change category to \"SpellChecker\".\n\nAlthough it doesn\u0027t necessarily need to be the same as the name of the analyzer, that\u0027s what the other analyzers are like now.",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 24
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1794a2ce_4971af5f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "Nit: Period at end of line.",
+      "range": {
+        "startLine": 189,
+        "startChar": 27,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a445a4f6_e216a423",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T22:01:16Z",
+      "side": 1,
+      "message": "This could be made be simpler by using strings.Index (https://godoc.org/strings#Index); the end char could be gotten by startChar + len(word).",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 14
+      },
+      "revId": "acfb8e1048e11ad98924d771b137567db091664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
