@@ -14,23 +14,36 @@ class MrCommentContent extends Polymer.Element {
   static get properties() {
     return {
       content: String,
-      // NOTE: This is not secure. It's just to temporarily remove extra HTML
-      // that would show as plaintext.
-      _contentWithoutHtml: {
-        type: String,
-        computed: '_stripHtml(content)',
+      _textRuns: {
+	type: Array,
+	computed: '_computeTextRuns(content)',
       },
     };
   }
 
-  _computeCommentLines(comment) {
-    return comment.trim().split(/(\r?\n)/);
+  _isTagEqual(tag, str) {
+    return tag == str;
   }
 
-  _stripHtml(comment) {
-    const temp = document.createElement('DIV');
-    temp.innerHTML = comment;
-    return temp.textContent || temp.innerText;
+  _computeTextRuns(content) {
+    const chunks = content.trim().split(/(<b>[^<]+<\/b>)|(\r?\n)/);
+    let textRuns = [];
+    chunks.forEach(chunk => {
+      if (chunk) {
+	let textRun = {};
+	if (chunk.match(/\r/)) {
+	  textRun.tag = 'br';
+	} else if (chunk.startsWith('<b>') && chunk.endsWith('</b>')) {
+	  textRun.content = chunk.slice(3,-4);
+	  textRun.tag = 'b';
+	} else {
+	  textRun.content = chunk;
+	}
+	textRuns.push(textRun);
+      }
+    });
+    return textRuns;
   }
+
 }
 customElements.define(MrCommentContent.is, MrCommentContent);
