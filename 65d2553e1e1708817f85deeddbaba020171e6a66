@@ -117,6 +117,30 @@
       "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "737da947_e8d4697b",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T21:08:37Z",
+      "side": 1,
+      "message": "1. Updating each config should be done in parallel (with parallel.FanInOut).\n\n2. I think I see what you mean -- I think these are good points in general but I still disagree in this case :-P\n\nFirst, there\u0027s a reason why getStoredServiceConfigRevision handles ErrNoSuchEntity and getStoredProjectConfigRevisions does not: when getting service config revision, we look for an entity with one particular key, whereas when getting project configs, we query for all existing project configs. The two functions are different and handling ErrNoSuchEntity doesn\u0027t make sense for the latter.\n\nSecond, I still think that these functions improve readability: The get/set helper functions make update_test.go slightly shorter, and in update.go I think that having the helper functions makes many of the functions there more readable. For example: updateServiceConfig uses both getStoredServiceConfigRevision and fetchServiceConfigRevision. If I instead change it so that updateServiceConfig uses {some ds.Get call followed by error handling, followed by getting revision property}, and then fetchServiceConfigRevision, that seems like it\u0027s mixing lower-level details with a higher-level function call.\n\n3. Alright; in that case I think I\u0027d prefer to not use RunInTransaction since we don\u0027t need to ensure that either all configs are written or none.",
+      "parentUuid": "0daf78b4_0919c2fb",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
