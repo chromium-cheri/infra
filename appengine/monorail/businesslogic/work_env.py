@@ -758,7 +758,17 @@ class WorkEnv(object):
 
   ### Hotlist methods
 
+  def ListHotlistsByUser(self):
+    """Return the hotlists for the currently authenticated user.
+
+    Returns:
+      The hotlists for the currently authenticated user.
+    """
+    # FUTURE: Accept an UserRef argument.
+    with self.mc.profiler.Phase('querying hotlists for user'):
+      return self.services.features.GetHotlistsByUserID(
+          self.mc.cnxn, self.mc.auth.user_id)
+
   # FUTURE: CreateHotlist()
-  # FUTURE: ListHotlistsByUser()
   # FUTURE: UpdateHotlist()
   # FUTURE: DeleteHotlist()
