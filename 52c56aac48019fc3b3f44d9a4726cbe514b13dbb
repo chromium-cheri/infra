@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb76158e_00c96057",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-19T21:58:02Z",
+      "side": 1,
+      "message": "We should use the fields from step metadata, and if those are not available, just use \u0027Unknown\u0027 otherwise we may get slightly different strings for presumably the same steps.\n\nSince almost all normal cases will have step metadata available, this would be a good compromise.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "52c56aac48019fc3b3f44d9a4726cbe514b13dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
