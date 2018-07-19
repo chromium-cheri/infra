@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ae63bf1_ae206daf",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-07-19T18:28:37Z",
+      "side": 1,
+      "message": "Used success already declared above but not use.",
+      "parentUuid": "e63d3f41_6d468a08",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a512bb9_590c7694",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60daa1c_7fc109e2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-07-19T18:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a512bb9_590c7694",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "58ffc6514670bb03eba0136efae7f3d4789bfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
