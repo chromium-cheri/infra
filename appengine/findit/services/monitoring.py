@@ -61,3 +61,14 @@ def OnFlakeCulprit(result, action_taken, reason):
       'action_taken': action_taken,
       'reason': reason,
   })
+
+
+def OnFlakeAnalysisTriggered(source, operation, trigger, canonical_step_name,
+                             isolate_target_name):
+  monitoring.flakes.increment({
+      'source': source,
+      'operation': operation,
+      'trigger': trigger,
+      'canonical_step_name': canonical_step_name,
+      'isolate_target_name': isolate_target_name
+  })
