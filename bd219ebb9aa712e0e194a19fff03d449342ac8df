@@ -49,6 +49,46 @@
     },
     {
       "key": {
+        "uuid": "c0ff406f_ea251766",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T17:33:34Z",
+      "side": 1,
+      "message": "For swarming tasks this will be a task ID; for buildbucket builds, would this be a build ID?\n\nIf we want trigger result to contain either a task or build ID, there are a couple ways to do it; one way might be to include a TaskId and BuildId field, and then the caller would have to check which one was provided.\n\nThis would be somewhat like the CollectResult below, where for example, we expect only one of IsolatedOutputHash or BuildbucketOutput to be provided.",
+      "revId": "bd219ebb9aa712e0e194a19fff03d449342ac8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18aaff5e_f175cfa4",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T17:33:34Z",
+      "side": 1,
+      "message": "For tricium workers, we currently only care whether they\u0027re done or not (so that the CollectResult can indicate that it\u0027s not ready, try again later). We use the exit code to tell whether it\u0027s success or failure for swarming tasks.\n\nFor buildbucket builds, it appears exit code isn\u0027t one of the properties. So, I propose:\n\nA couple of possibilities:\n (1) Replace State with a boolean isDone, replace ExitCode with a boolean indicating success or failure.\n (2) Or combine the  (PENDING, SUCCESS, FAILURE)\n\nThe former option seems a bit simpler to me if we don\u0027t want to support more states; but if we want to support more states, then the latter might be better.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "bd219ebb9aa712e0e194a19fff03d449342ac8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f9c7feb_d390e210",
         "filename": "go/src/infra/tricium/appengine/common/swarming.go",
         "patchSetId": 2
