@@ -1,4 +1,4 @@
-# Copyright 2016 The Chromium Authors. All rights remake served.
+# Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
@@ -7,21 +7,164 @@
 
 import json
 import logging
+import time
+from datetime import datetime
+
+import settings
+from framework import jsonfeed
 from google.appengine.api import urlfetch
-import webapp2
 
-
-class GetCommitsCron(webapp2.RequestHandler):
-
-  """Fetches commit data from Gitiles and adds it to the CloudSQL database
+class GetCommitsCron(jsonfeed.InternalTask):
+  """Fetches commit data from Gitiles and adds it to the CloudSQL
+  database
   """
-  def get(self):
-    url = 'https://gerrit.googlesource.com/gerrit/+log/?format=JSON'
-    try:
-      result = urlfetch.fetch(url)
+  def HandleRequest(self, mr):
+    for repo_url in settings.repo_urls:
+      if not repo_url.endswith('/'):
+        repo_url = repo_url + '/'
+      row_values = []
+      most_recent_commit_in_table = self.services.user.usercommits_tbl.Select(
+          mr.cnxn,
+          cols=['commit_sha'],
+          where=[('UserCommits.commit_repo_url = %s', [repo_url])],
+          order_by=[('commit_time DESC', [])],
+          limit=1)
+
+      if not most_recent_commit_in_table:
+        try:
+          row_values = self.InitializeRepo(mr.cnxn, repo_url)
+        except Exception as e:
+          logging.info('Initializing repo %s failed: %s', repo_url, e)
+          continue
+      else:
+        try:
+          row_values = self.UpdateRepo(mr.cnxn, repo_url,
+            most_recent_commit_in_table)
+        except Exception as e:
+          logging.info('Updating repo %s failed: %s', repo_url, e)
+          continue
+
+      self.AddToDatabase(mr.cnxn, row_values)
+      self.DropRows(mr.cnxn)
+
+  def AddToDatabase(self, cnxn, row_values):
+    cols = ["commit_sha", "author_id", "commit_time",
+      "commit_message", "commit_repo_url"]
+    self.services.user.usercommits_tbl.InsertRows(cnxn, cols,
+        row_values, ignore=True)
+
+  def DropRows(self, cnxn):
+    old_count = self.services.user.usercommits_tbl.SelectValue(cnxn,
+        'COUNT(*)')
+    if old_count > settings.max_rows_in_usercommits_table:
+      order_by = [('commit_time DESC', [])]
+      to_delete = self.services.user.usercommits_tbl.Select(cnxn,
+          cols=['commit_sha'],
+          order_by=order_by,
+          offset=settings.max_rows_in_usercommits_table,
+          limit=18446744073709551615)
+      print("to delete")
+      print(to_delete)
+      to_delete = [item[0] for item in to_delete]
+      self.services.user.usercommits_tbl.Delete(cnxn,
+        commit_sha=to_delete)
+
+  def FetchGitilesData(self, url):
+    attempts = 0
+    while attempts < 4:
+      attempts += 1
+      try:
+        result = urlfetch.fetch(url + 'format=JSON')
+      except (urlfetch.Error) as e:
+        logging.warning('GET %s failed: %s', url, e)
+        continue
       if result.status_code == 200:
         self.response.write(result.content)
+        content = result.content
+        try:
+          # This line is to strip out the XSSI prefix for Gitiles
+          if content.startswith(")]}'\n"):
+            content = content[5:]
+          response = json.loads(content)
+        except ValueError as e:
+          raise Exception('Bad JSON response: %s' % e)
+        return response
       else:
-        self.response.status_code = result.status_code
-    except urlfetch.Error:
-        logging.exception('Caught exception fetching url')
+        logging.warning(
+            'GET %s failed, HTTP %d: %r', url, result.status_code,
+            result.content)
+        continue
+    raise Exception('Failed to call %s after multiple attempts' % url)
+
+  def InitializeRepo(self, cnxn, repo_url):
+    row_values = []
+    adding_new_commits = True
+    url = repo_url + '+log/?'
+
+    oldest_commit_in_table = self.services.user.usercommits_tbl.Select(
+        cnxn,
+        cols=['commit_time'],
+        order_by=[('commit_time', [])],
+        limit=1)
+    empty_table = True
+    oldest_commit_in_table_time = 0
+    if oldest_commit_in_table:
+      empty_table = False
+      oldest_commit_in_table_time = oldest_commit_in_table[0][0]
+
+    while adding_new_commits:
+      response = {}
+      response = self.FetchGitilesData(url)
+      print(response)
+      for commit in response['log']:
+        commit_time = datetime.strptime(commit['author']['time'][4:],
+            '%b %d %H:%M:%S %Y')
+        commit_time = time.mktime(commit_time.timetuple())
+        author_id = self.services.user.LookupUserID(
+            cnxn, commit['author']['email'], autocreate=True)
+        if ((len(row_values) < settings.usercommits_backfill_max) and
+           (empty_table or (commit_time > oldest_commit_in_table_time))):
+          row_values.append([commit['commit'],
+              author_id,
+              commit_time,
+              commit['message'],
+              repo_url])
+        else:
+          adding_new_commits = False
+          break
+      if 'next' not in response:
+        adding_new_commits = False
+      else:
+        url = url + 's=' + response['next'] + '&'
+    print(row_values)
+    return row_values
+
+  def UpdateRepo(self, cnxn, repo_url, most_recent_commit_in_table):
+    row_values = []
+    adding_new_commits = True
+    url = repo_url + '+log/?'
+    last_added_commit = most_recent_commit_in_table[0][0]
+
+    while adding_new_commits:
+      response = {}
+      response = self.FetchGitilesData(url)
+      for commit in response['log']:
+        commit_time = datetime.strptime(commit['author']['time'][4:],
+            '%b %d %H:%M:%S %Y')
+        commit_time = time.mktime(commit_time.timetuple())
+        author_id = self.services.user.LookupUserID(
+            cnxn, commit['author']['email'], autocreate=True)
+        if commit['commit'] != last_added_commit:
+          row_values.append([commit['commit'],
+              author_id,
+              commit_time,
+              commit['message'],
+              repo_url])
+        else:
+          adding_new_commits = False
+          break
+      if 'next' not in response:
+        adding_new_commits = False
+      else:
+        url = url + 's=' + response['next'] + '&'
+    return row_values
