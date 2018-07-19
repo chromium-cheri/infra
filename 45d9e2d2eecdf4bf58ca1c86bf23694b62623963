@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "66ffe5f2_4a7124a7",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-19T17:54:46Z",
+      "side": 1,
+      "message": "Quinten may comment if it\u0027s better to use jsonpb (?)",
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eb7beaa_09212477",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 3
