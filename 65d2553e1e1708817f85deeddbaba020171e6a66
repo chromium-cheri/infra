@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad13701a_77b7f624",
+        "filename": "go/src/infra/tricium/api/v1/gen.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T18:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a27db4b_5903fbcc",
+      "range": {
+        "startLine": 8,
+        "startChar": 27,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bff2f35_dbe6944a",
         "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-18T18:15:38Z",
       "side": 1,
       "message": "personally, I see little value in very thin wrappers like getProjectConfig, getServiceConfig, setProjectConfig, setServiceConfig, deleteProjectConfigs. For most of them, there is just one caller, so inlining them would result in less code, including less tests without loosing functionality of test coverage. This became more true since these functions do not have to marshal/unmarshal protos\n\nanother point is that often such wrappers that encapsulate storage, prevent more efficient batch storage RPCs (e.g. get all in a batch, or save all in a batch), or complicate code that must run in a transaction, or result in loading the same thing multiple times. Making storage access explicit prevents inefficient storage access.\n\nspeaking of transactions, did you try running this code? All config entities live in the same entity group and writes to same entity group are limited to 1 QPS. In this CL we make writes to the same entity groups in separate goroutines/RPCs. I hope they are not serialized.\n\nfinally, abstractions often leak. The reasoning in\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1132547/6..7/go/src/infra/tricium/appengine/common/config/storage.go#77\nis based on the caller\u0027s expected behavior \u003d\u003e functions in storage.go are inconsistent with each other and actually reflect implementation details of its callers.\n\nbut feel free to ignore me",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "65d2553e1e1708817f85deeddbaba020171e6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bf1086_c02f9d98",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T18:25:37Z",
+      "side": 1,
+      "message": "After considering a bit more, I still think I like the storage-related helper functions, because they make the other methods shorter and easier to read for me, and then everything related to how configs are stored is together in one file.\n\nI did try running this code (devserver and tricium-dev instance), and it appears to work (note, currently deployed tainted version on tricium-dev). In general most of the time only zero or one configs would be updated, except the first time.\n\nI\u0027m not entirely sure what you were referring to when talking about leaking abstractions here, could you clarify?\n\nWould it make sense to run everything in one transaction using datastore.RunInTransaction in UpdateAllConfigs? (Updated to do that in the latest patchset.) Would that make it so everything is written together if there are multiple configs to update?",
+      "parentUuid": "0bff2f35_dbe6944a",
       "range": {
         "startLine": 68,
         "startChar": 5,
