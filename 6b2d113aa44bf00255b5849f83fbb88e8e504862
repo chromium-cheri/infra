@@ -46,6 +46,30 @@
       "revId": "6b2d113aa44bf00255b5849f83fbb88e8e504862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9e6bed1_9290da4e",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T17:39:24Z",
+      "side": 1,
+      "message": "Yet another case where I expected spacey to add a comment, but it didn\u0027t... I\u0027ve now seen at least 2-3 cases like this in the infra repo. Filed crbug.com/865510",
+      "parentUuid": "7c230e1a_d5106677",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "6b2d113aa44bf00255b5849f83fbb88e8e504862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
