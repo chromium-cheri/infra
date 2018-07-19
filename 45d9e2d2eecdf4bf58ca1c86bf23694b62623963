@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb7beaa_09212477",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-19T17:25:59Z",
+      "side": 1,
+      "message": "How do you get the output properties from here? (calling https://godoc.org/go.chromium.org/luci/common/api/buildbucket/buildbucket/v1#Service.Get)",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed064eea_ced0b9c8",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-19T17:25:59Z",
+      "side": 1,
+      "message": "This currently just uses the swarming server URL from the proto -- should there be a separate proto field for the buildbucket serverURL?",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 60
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
