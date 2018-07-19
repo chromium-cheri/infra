@@ -16,6 +16,24 @@
       "revId": "5650b7b39ab8e876db697db1aaf614eb578b071c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8749fa_005b0bc5",
+        "filename": "go/src/infra/tricium/functions/pylint/pylintrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-19T21:13:17Z",
+      "side": 1,
+      "message": "Yeah -- I think that would be worth it. Other advantages of full checkout:\n\n (1) We could potentially also enable things like cyclomatic complexity checks and stuff\n (2) We could look for pylintrc files in the checkout.\n\nI think after we support recipe-based analyzers, we could try a recipe-based version of pylint that gets a full checkout.\n\nAnyway, for now, we\u0027ll just keep this limited version.",
+      "parentUuid": "b6bf828b_9b8dc2e9",
+      "revId": "5650b7b39ab8e876db697db1aaf614eb578b071c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
