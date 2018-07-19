@@ -93,6 +93,30 @@
       "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246405c5_40298385",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-19T21:11:58Z",
+      "side": 1,
+      "message": "I believe it\u0027s a bug (or rather maybe that the case where line breaks are inside of \u003cb\u003e tags sn\u0027t implemented). You can see this in the description on the demo: https://16597-4ad9264-tainted-jojwang-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d621141 \n\n(Try editing it to see what the raw test looks like. And try playing with removing the line breaks inside the b tag to see that the format changes a lot.) \n\nJason might have more to say here, but I think since Monorail allows users to input their own \u003cb\u003e tags, we\u0027ll probably need to accomodate kuine breaks inside of the \u003cb\u003e tags themselves.",
+      "parentUuid": "3a884f8f_87e27e5a",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
