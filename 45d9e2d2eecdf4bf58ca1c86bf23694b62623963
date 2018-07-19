@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f1cdea4_6f1ef939",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-19T20:31:11Z",
+      "side": 1,
+      "message": "I\u0027m less familiar with protos, but I don\u0027t think you can use jsonpb for things that aren\u0027t protos?",
+      "parentUuid": "66ffe5f2_4a7124a7",
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eb7beaa_09212477",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 3
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "this is API v1. Please don\u0027t use it. Please use https://godoc.org/go.chromium.org/luci/buildbucket/proto#BuildsClient.GetBuild\nwhich is v2\n\nAPI v2 for build scheduling/triggering will be implemented this quarter",
       "parentUuid": "8eb7beaa_09212477",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c85fc6_01a249e9",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-19T20:31:11Z",
+      "side": 1,
+      "message": "Should I implement that interface for this, or is there an implemented version I should use?",
+      "parentUuid": "e2e71741_856c9759",
       "range": {
         "startLine": 104,
         "startChar": 1,
