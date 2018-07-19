@@ -22,6 +22,30 @@
       "revId": "d7ca39cdc0df696778a998c87981528993bfd098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03adebb_8bff5f02",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-19T20:20:03Z",
+      "side": 1,
+      "message": "I definitely can, but I have two things that I was thinking of when I did it like this: \n\n1) Oneof syntax in go is, in my opinion, more confusing than it\u0027s necessarily worth (see anywhere the code has to even look at the value of a function.Impl that can be a recipe or a cmd), whereas just checking if either output is empty is a bit simpler. \n\n2) Oneof is good if there\u0027s a hard requirement that both exist. That\u0027s not the case here. To that, the case where there is no output is the same regardless of where the output originated. In this implementation, there are three valid cases: one, buildbucket executes and populates buildbucketoutput, two, swarming executes and populates swarming output, or three, either executes and for whatever reason populates no outputs. With this, if the buildbucket output exists, we process it. If the swarming output exists, we process that instead. If neither does, we run the swarming case by default, which is essentially a noop.\n\nWhat do you think?",
+      "parentUuid": "70590898_3c1068f9",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "d7ca39cdc0df696778a998c87981528993bfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
