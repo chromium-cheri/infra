@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6bf828b_9b8dc2e9",
+        "filename": "go/src/infra/tricium/functions/pylint/pylintrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-19T17:56:41Z",
+      "side": 1,
+      "message": "I think we should probably switch it to not use isolated checkout and use a full checkout instead?",
+      "revId": "5650b7b39ab8e876db697db1aaf614eb578b071c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
