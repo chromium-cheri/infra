@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3feb3884_1343b14a",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-19T21:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2538eea8_4adbaadb",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75cc8cdb_52d1bf9e",
         "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-19T19:41:51Z",
       "side": 1,
       "message": "Haven\u0027t looked deeply into it, but there seems to be a bug where if you add a line break inside of \u003cb\u003e\u003c/b\u003e tags, it ets rid of all other line breaks.",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a884f8f_87e27e5a",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-19T21:08:15Z",
+      "side": 1,
+      "message": "could you expand on this a little? is there a bug in my code or is it somewhere else and we need to accommodate it here?",
+      "parentUuid": "75cc8cdb_52d1bf9e",
       "range": {
         "startLine": 53,
         "startChar": 42,
