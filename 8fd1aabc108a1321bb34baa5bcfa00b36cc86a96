@@ -22,6 +22,30 @@
       "revId": "8fd1aabc108a1321bb34baa5bcfa00b36cc86a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0dd84d6_f8926eb5",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-20T16:11:03Z",
+      "side": 1,
+      "message": "_textRuns will eventually have links for email addresses, full urls, short links, and issue references and it will take a while to create these (eg confirming emails and issues are valid). So I kept this part to have the plain text displayed while the links are still being made. I have zero sense as to whether this is an acceptable/good way to accomplish this. Very open to suggestions.",
+      "parentUuid": "cce8feab_352805b2",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "8fd1aabc108a1321bb34baa5bcfa00b36cc86a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
