@@ -141,6 +141,30 @@
       "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28ea7ad_a106210a",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T17:09:07Z",
+      "side": 1,
+      "message": "In the current EZT implementation, we only render \u003cb\u003e tags as bold if the \u003cb\u003e is at the start of a line and the \u003c/b\u003e is on the same line.  So, there cannot be any line breaks inside a bold run.  The easiest way to make this code work the same way might be to change the split() call to use (^\u003cb\u003e[^\u003c\\n]+\u003c\\/b\u003e) so that a bold run must start at the start of a line and cannot contain a \\n.\n\nAllowing \u003cb\u003e in more places and multi-line might be useful for surveys, but it could also be confusing if users trigger it by talking about \u003cb\u003e tags without expecting their text to actually turn bold.\n\nThe existing EZT code does not allow nested runs.  E.g., notice that the linkable template text is not actually linked in this issue.  https://bugs-staging.chromium.org/p/monorail/issues/detail?id\u003d1450  That might matter more for surveys than for regular issue template text.  The recursive call looks like you might be working toward support for nested runs, but I think we should avoid nested runs for now and later rethink our whole approach to rich text comments.",
+      "parentUuid": "b7203a96_c4438700",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "7938d8a7a976cc71a5392ac743db9f58e7312989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
