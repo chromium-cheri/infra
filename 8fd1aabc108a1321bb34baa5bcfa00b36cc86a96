@@ -87,6 +87,24 @@
       "revId": "8fd1aabc108a1321bb34baa5bcfa00b36cc86a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89ce629_da6c01ae",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-20T18:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d730030_2350d693",
+      "revId": "8fd1aabc108a1321bb34baa5bcfa00b36cc86a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
