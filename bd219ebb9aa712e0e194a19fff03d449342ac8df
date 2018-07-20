@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "0e4746a7_06ecb1ea",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-20T23:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ff406f_ea251766",
+      "revId": "bd219ebb9aa712e0e194a19fff03d449342ac8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18aaff5e_f175cfa4",
         "filename": "go/src/infra/tricium/appengine/common/server.go",
         "patchSetId": 2
@@ -86,6 +104,30 @@
       "revId": "bd219ebb9aa712e0e194a19fff03d449342ac8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b61d45_c0e20a2b",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-20T23:12:51Z",
+      "side": 1,
+      "message": "I went with the latter, particularly since the TIMEOUT state may become relevant in recipe analyzers and I think it\u0027d be nice to keep that door open if it does.",
+      "parentUuid": "18aaff5e_f175cfa4",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "bd219ebb9aa712e0e194a19fff03d449342ac8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
