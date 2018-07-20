@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "b807e1b6_05b2f794",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T20:02:55Z",
+      "side": 1,
+      "message": "\"implemented a\" -\u003e \"implemented with a\"",
+      "revId": "b47911388edacf81354700dfe719a74c23da9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5d2d93_384e6622",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T20:02:55Z",
+      "side": 1,
+      "message": "Nit: In the rest of the monorail code, we normally place the closing delimiter at the end of the line above, unless it is a large constant list or dictionary.",
+      "revId": "b47911388edacf81354700dfe719a74c23da9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c397e8f8_2b4a70db",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
@@ -19,6 +53,47 @@
         "endLine": 761,
         "endChar": 38
       },
+      "revId": "b47911388edacf81354700dfe719a74c23da9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49efaf8_4c078678",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T20:02:55Z",
+      "side": 1,
+      "message": "You have it right.  At this layer, we use IDs.  The UserRef object is just part of the pRPC API, but we also have the Endpoints API and the UI that could call this method and those two pieces of code don\u0027t use UserRef.",
+      "parentUuid": "c397e8f8_2b4a70db",
+      "range": {
+        "startLine": 761,
+        "startChar": 31,
+        "endLine": 761,
+        "endChar": 38
+      },
+      "revId": "b47911388edacf81354700dfe719a74c23da9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56436b1f_b0b70d41",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T20:02:55Z",
+      "side": 1,
+      "message": "This should call permissions.CanViewHotlist().  That avoids code duplication, but also it correctly looks at the mc.auth.effective_ids rather than just user_id.  effective_ids is a set with the user_id plus any user groups that the user is a member of.",
       "revId": "b47911388edacf81354700dfe719a74c23da9981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
