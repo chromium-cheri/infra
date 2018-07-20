@@ -1,0 +1,58 @@
+{
+  "create": [
+    {
+      "patch_version": "chromium.16",
+      "test": "git_test.py"
+    },
+
+    {
+      "platform_re": "mac-.*",
+      "tools": ["autoconf", "sed"]
+    },
+
+    {
+      "platform_re": "linux-.*|mac-.*",
+      "source": {
+        "git":  {
+          "repo": "https://chromium.googlesource.com/external/github.com/git/git",
+          "tag_re": "v.*"
+        }
+      },
+      "deps": ["zlib", "curl", "pcre2"],
+      "install": "build.sh"
+    },
+
+    {
+      "platform_re": "windows-.*",
+      "install": "build_win.py"
+    },
+
+    {
+      "platform_re": "windows-386",
+      "source": {
+        "github_release": {
+          "repo": "git-for-windows/git",
+          "asset_re": "^PortableGit-(\\d+(\\.\\d+)*)-32-bit\\.7z\\.exe$"
+        }
+      },
+      "install_args": ["32"]
+    },
+    {
+      "platform_re": "windows-x64",
+      "source": {
+        "github_release": {
+          "repo": "git-for-windows/git",
+          "asset_re": "^PortableGit-(\\d+(\\.\\d+)*)-64-bit\\.7z\\.exe$"
+        }
+      },
+      "install_args": ["64"]
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+

@@ -1,0 +1,24 @@
+{
+  "type": "go",
+
+  "create": [
+    {
+      "source": {
+        "git": {
+          "repo": "https://chromium.googlesource.com/external/github.com/golang/dep",
+          "tag_re": "v(.*)",
+          "subdir": "src/github.gom/golang/dep"
+        }
+      },
+      "tools": ["go"],
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "go/cmd/github.com/golang/dep"
+    }
+  }
+}
+
