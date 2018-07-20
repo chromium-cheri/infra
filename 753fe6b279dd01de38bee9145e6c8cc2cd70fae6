@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84939df6_afcdf1bb",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-20T20:38:01Z",
+      "side": 1,
+      "message": "Codespell is actually case-insensitive, so either one works.",
+      "parentUuid": "85062c50_b2fe8d87",
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d371f06_24ab6740",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6eacc6f_eef105f0",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-20T20:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d371f06_24ab6740",
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb6f40a_cf8899ce",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-20T20:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5464de27_3d1f58ad",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
