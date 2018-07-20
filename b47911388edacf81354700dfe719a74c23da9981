@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c397e8f8_2b4a70db",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-20T18:45:01Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s better to get a user_id, or UserRef proto?",
+      "range": {
+        "startLine": 761,
+        "startChar": 31,
+        "endLine": 761,
+        "endChar": 38
+      },
+      "revId": "b47911388edacf81354700dfe719a74c23da9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
