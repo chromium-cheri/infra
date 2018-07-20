@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85062c50_b2fe8d87",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T20:33:58Z",
+      "side": 1,
+      "message": "if \"GAE\" does not trigger, that\u0027s good enough for me and we don\u0027t need to whitelist lowercase.",
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d371f06_24ab6740",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T20:33:58Z",
+      "side": 1,
+      "message": "In Go, we often use \u0027f\u0027",
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5464de27_3d1f58ad",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T20:33:58Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "753fe6b279dd01de38bee9145e6c8cc2cd70fae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
