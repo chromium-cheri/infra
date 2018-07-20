@@ -1,0 +1,20 @@
+{
+  "create": [
+    {
+      "source": {
+        "script": {
+          "name": "fetch.py"
+        }
+      },
+      "patch_version": "chromium0",
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+
