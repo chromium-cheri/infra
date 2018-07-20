@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e1e8c6c_65f353b1",
+        "filename": "go/src/infra/tricium/functions/spellchecker/Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T19:20:53Z",
+      "side": 1,
+      "message": "you can use all as a single line, and when using -f, you don\u0027t need || true, so:\n\n  rm -rf codespell pylint.cipd python spellchecker test-out",
+      "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5269a76_9166549c",
+        "filename": "go/src/infra/tricium/functions/spellchecker/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T19:20:53Z",
+      "side": 1,
+      "message": "That command is incorrect",
+      "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3261683b_3689da5f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T19:20:53Z",
+      "side": 1,
+      "message": "Has one to use make too for the python part?",
+      "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a1a447_c82b0d91",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T19:20:53Z",
+      "side": 1,
+      "message": "log.Fatal(err)",
+      "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba19ebc3_7ea2ab53",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 11
@@ -183,6 +251,24 @@
       "side": 1,
       "message": "I saw that when I was investigating how to do it and I couldn\u0027t get it to work for some reason. cmd.Run() worked fine while cmd.Output() returned an error for some reason. Might be worth looking into once we can verify that everything else works smoothly on Gerrit.",
       "parentUuid": "7e9b2653_d489da3e",
+      "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bd64958_ce2c7bf5",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-20T19:20:53Z",
+      "side": 1,
+      "message": "https://golang.org/src/os/exec/exec.go?s\u003d13759:13797#L478 is fairly simple, if you ignore the Stderr gymnastics. You can IM me so we can figure out what happened.",
+      "parentUuid": "07dbe880_c9c63a52",
       "revId": "1468ff03c0a2630e814be131ba433d224cbefc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
