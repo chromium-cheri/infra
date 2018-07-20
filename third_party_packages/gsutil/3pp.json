@@ -1,0 +1,19 @@
+{
+  "create": [
+    {
+      "source": {
+        "script": {
+          "name": "fetch.py"
+        }
+      },
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+

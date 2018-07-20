@@ -1,0 +1,29 @@
+{
+  "create": [
+    {
+      "platform_re": "mac-.*",
+      "tools": ["autoconf", "automake"]
+    },
+    {
+      "platform_re": "linux-.*|mac-.*",
+      "source": {
+        "git": {
+          "repo": "https://chromium.googlesource.com/external/github.com/swig/swig",
+          "tag_re": "rel-(.*)",
+          "patches": [
+            "0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch"
+          ]
+        }
+      },
+      "deps": ["pcre"],
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+

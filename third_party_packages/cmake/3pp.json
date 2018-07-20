@@ -1,0 +1,21 @@
+{
+  "create": [
+    {
+      "source": {
+        "git": {
+          "repo": "https://chromium.googlesource.com/external/github.com/Kitware/CMake",
+          "tag_re": "v(.*)"
+        }
+      },
+      "tools": ["cmake@3.11.4", "ninja@1.8.2"],
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+
