@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c25c99_2aaecb49",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-20T21:15:43Z",
+      "side": 1,
+      "message": "small assert message?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "3fdba792ef14cb65ca40e1fd1c70538625989d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
