@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cce8feab_352805b2",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-20T01:33:47Z",
+      "side": 1,
+      "message": "Would it be possible to delete this and the other old code related to displaying this without HTML? It feels a bit redundant, and I think _textRuns should be able to cover this as well?",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "8fd1aabc108a1321bb34baa5bcfa00b36cc86a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
