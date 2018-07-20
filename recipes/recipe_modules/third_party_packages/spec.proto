@@ -1,0 +1,171 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+message Spec {
+
+  // Describes how to fetch+build+test the pkg.
+  message Create {
+    message Source {
+      message GitSource {
+        string repo = 1;
+
+        // How to match semver in refs/tags. Any matching groups in the regex will
+        // be joined with '.' to form the final symver associated with the git
+        // tag. Ideally you can select the portions of the tag which are numeric.
+        // E.g. if your tag was "v1-2-3rc1", you would want the regex to be
+        // "v(\d+)-(\d+)-(.*)", and the recipe would extract this to be
+        // "1.2.3rc1".
+        string tag_re = 2;
+
+        // Paths to patches to apply, relative to the package directory.
+        repeated string patches = 3;
+
+        // Check out in this subdirectory of the install script's $CWD. Useful for
+        // Go packages, where you want the install script to run in a parent
+        // directory of the go checkout.
+        string subdir = 4;
+      }
+      // Pulls a cipd package containing a single tarball.
+      message CipdTarball {
+        string pkg = 1;
+        string version = 2;
+      }
+      // Scans github project releases for an asset.
+      message GithubRelease {
+        string repo = 1;
+        string asset_re = 2;
+      }
+      // This is a custom catch-all script to probe for the latest version and
+      // obtain the latest sources.
+      //
+      // This will be invoked as `script latest` and is expected to
+      // print to stdout the latest symver available (e.g. "1.2.3"). The
+      // $PLATFORM is set in the environment.
+      //
+      // If this version needs to be fetched, the script will be invoked as
+      // `script checkout </abs/path/to/checkout>`. The checkout directory will
+      // exist and be empty. $PLATFORM and $VERSION are set in the environment.
+      // $VERSION is a value returned by `script latest`.
+      //    * If this script returns an exitcode of 88, the recipe will expect
+      //    the script to emit a single line of text on stdout indicating the
+      //    name of the archive to extract inside the checkout directory. The
+      //    archive should have the correct extension (e.g. .zip, .tar.gz,
+      //    etc.). The recipe will then extract this archive into the checkout
+      //    directory and delete the archive before invoking the install script.
+      message Script {
+        string name = 1;
+      }
+
+      oneof source {
+        GitSource git = 1;
+        CipdTarball cipd_tar = 2;
+        GithubRelease github_release = 3;
+        Script script = 4;
+      }
+    }
+
+    // The platform_re field in each Create message is applied as a regex to
+    // ${platform}. Each matching Create message is applied in order using
+    // dict.update to build a singular Create message for the current platform.
+    string platform_re = 1;
+
+    // How to obtain the source for this pkg.
+    Source source = 2;
+
+    // Used to differentiate from the stock symver during compilation and in the
+    // generated CIPD package tags.
+    string patch_version = 3;
+
+    // List of other 3pp packages built for the host and put in $PATH.
+    //
+    // You may specify specific versions with the notation (useful if the
+    // current tool you're building is self-bootstrapping, like cmake):
+    //
+    //   package_name@cipd_version
+    //
+    // e.g. `ninja@version:1.8.2`
+    //
+    // Tools are always used with the host's ${platform} value (e.g. if cross
+    // compiling on linux, the tools will likely be for linux-amd64, regardless
+    // of whatever cross compile target you're aiming for).
+    //
+    // If no cipd_version is specified, the recipe will attempt to build the
+    // tool. To prevent this (and depend on prebuilts in cipd), use the cipd
+    // version 'latest'.
+    repeated string tools = 4;
+
+    // List of other 3pp packages built for the target and passed to the install
+    // command. Unlike `tools`, these may not specify versions. The reason for
+    // this is that the dependency graph gets too complicated to resolve for
+    // this simple 3pp recipe to resolve. Instead, the versions used will be the
+    // version of the `source` of the indicated deps. If you want to update the
+    // deps, update them in their source.
+    repeated string deps = 5;
+
+    // Name of a script adjacent to 3pp.json. Invoked with install_args,
+    // followed by a target `prefix` path to install the compiled package to,
+    // followed by a path to a prefix containing all deps. The current directory
+    // is set to the base directory of the source checkout. Any specified tools
+    // will be in $PATH.
+    //
+    // Scripts ending with .py will be invoked with python (on all platforms)
+    // Scripts ending with .sh will be invoked with bash (on all platforms).
+    //   For Windows this uses the git-for-windows copy of bash, which is mingw
+    //   bash (in case you run into path issues, but since everything is
+    //   relative paths it should be pretty transparent).
+    // Other script suffixes are currently not supported.
+    //
+    // install_args is additional args to pass to the install script.
+    //
+    // Some envvars are set during the install script:
+    //   * $VERSION - the version we're building, e.g. 1.2.3
+    //   * $PATCH_VERSION - the `patch_version` set for this create block
+    //   * $PLATFORM - the platform we're targetting
+    string install = 6;
+    repeated string install_args = 7;
+
+    // Name of a script. Script must be adjacent to 3pp.json. Invoked after
+    // install with test_args and then the built cipd package file as the first
+    // additional arg.
+    //
+    // test_args is additional args to pass to the test script.
+    string test = 8;
+    repeated string test_args = 9;
+
+    // If true, all other fields are ignored and the recipe will return
+    // an error indicating that this package isn't configured for the current
+    // ${platform}.
+    bool unsupported = 10;
+  }
+  repeated Create create = 1;
+
+  // Upload describes how the built package should be uploaded. Currently only
+  // CIPD is supported.
+  message Upload {
+    message Cipd {
+      // The CIPD package name prefix to use when uploading. This is used as:
+      //
+      //   <pkg_prefix>/<pkg_name>/${platform}
+      //
+      // e.g. with the prefix "pkg/prefix" for the package "cool_thing", you'd
+      // get:
+      //
+      //   pkg/prefix/cool_thing/${platform}
+      string pkg_prefix = 1;
+
+      // Tag name is the CIPD tag to use with the current version that we're
+      // building. By default this is set to the string "version". So if the
+      // version is 1.2.3 and tag_name is "foobar", this would generate the CIPD
+      // tag `foobar:1.2.3`.
+      string tag_name = 2;
+    }
+
+    oneof target {
+      Cipd cipd = 1;
+    }
+  }
+  Upload upload = 2;
+}

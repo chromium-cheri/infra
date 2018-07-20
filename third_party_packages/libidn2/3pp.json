@@ -1,0 +1,21 @@
+{
+  "create": [
+    {
+      "platform_re": "linux-.*|mac-.*",
+      "source": {
+        "cipd_tar": {
+          "pkg": "infra/third_party/source/libidn2",
+          "version": "version:2.0.4"
+        }
+      },
+      "install": "build.sh"
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra/third_party/static_libs"
+    }
+  }
+}
+
