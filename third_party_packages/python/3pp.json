@@ -1,0 +1,48 @@
+{
+  "create": [
+    {
+      "patch_version": "chromium.14",
+      "test": "python_test.py"
+    },
+
+    {
+      "platform_re": "mac-.*",
+      "tools": ["autoconf", "sed"]
+    },
+
+    {
+      "platform_re": "linux-.*|mac-.*",
+      "source": {
+        "git":  {
+          "repo": "https://chromium.googlesource.com/external/github.com/git/git",
+          "tag_re": "v.*",
+          "patches": [
+            "0001-Update-Python-to-build-static-modules.patch",
+            "0002-Enable-manual-version-specification.patch"
+          ]
+      },
+      "install": "build.sh"
+    },
+
+    {
+      "platform_re": "mac-.*",
+      "deps": ["bzip2", "readline", "ncurses", "zlib", "sqlite", "openssl"]
+    },
+
+    {
+      "@note": "On Linux, we need to explicitly build libnsl; on other",
+      "@note": "platforms, it is part of 'libc'.",
+
+      "platform_re": "linux-.*",
+      "deps": ["bzip2", "readline", "ncurses", "zlib", "sqlite", "openssl",
+               "nsl"]
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra"
+    }
+  }
+}
+

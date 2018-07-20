@@ -1,0 +1,26 @@
+{
+  "create": [
+    {
+      "platform_re": "linux-.*|mac-.*",
+      "source": {
+        "cipd_tar": {
+          "pkg": "infra/third_party/source/curl",
+          "version": "version:7.59.0"
+        }
+      },
+      "deps": ["zlib", "libidn2"],
+      "install": "build.sh"
+    },
+    {
+      "platform_re": "linux-.*",
+      "deps": ["zlib", "libidn2", "openssl"]
+    }
+  ],
+
+  "upload": {
+    "cipd": {
+      "pkg_prefix": "infra/third_party/static_libs"
+    }
+  }
+}
+
