@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78462ca9_960698d2",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-20T23:20:26Z",
+      "side": 1,
+      "message": "You should print out contents.  Either the whole response with all headers, or add an option to pretty-print just the response PB as JSON if the first characters are the }])\u0027 thing.",
+      "revId": "dbc3da2abdce091f29b5269513885e5cb0e7f26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
