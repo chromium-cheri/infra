@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5c1e5a3_93f5326d",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-20T17:50:13Z",
+      "side": 1,
+      "message": "I just registered this in chops-service-accounts based on the pattern that each bucket or service seems to have a separate service account for use in swarming tasks; although I\u0027m not entirely sure whether this was necessary.",
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
