@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665c8ce1_da4146b9",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-21T02:20:51Z",
+      "side": 1,
+      "message": "If stdout is not a tty (e.g. a file), this command writes a JSON object containing information about the launched task to stdout.\n\nDon\u0027t need the passive voice :)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "bee3f4c18d1cd2944bdeeb84e1daf602d69f405a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
