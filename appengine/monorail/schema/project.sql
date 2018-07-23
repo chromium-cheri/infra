@@ -32,7 +32,17 @@ CREATE TABLE User (
   UNIQUE KEY (email)
 ) ENGINE=INNODB;
 
+CREATE TABLE UserCommits (
+  commit_sha VARCHAR(40),
+  author_id INT UNSIGNED NOT NULL,
+  commit_time INT NOT NULL,
+  commit_message TEXT,
+  commit_repo_url VARCHAR(255),
 
+  PRIMARY KEY (commit_sha),
+  INDEX (author_id, commit_time),
+  INDEX (commit_time)
+) ENGINE=INNODB;
 
 CREATE TABLE Project (
   project_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
