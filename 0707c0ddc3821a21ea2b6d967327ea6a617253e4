@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0ae9898_5a1ab2d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-23T20:10:10Z",
+      "side": 1,
+      "message": "Are these mostly for reporting? Or are there some actions or decisions that we already know will be based on these metrics?\n\nMaybe comment a bit more either on the cl description or the linked bug.",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d4b77b_e24b3acb",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-23T20:10:10Z",
+      "side": 1,
+      "message": "Are the only operations expected: analyzed, throttled and error?",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4852afc_19ccd2ae",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-23T20:10:10Z",
+      "side": 1,
+      "message": "why not leave as a set?",
+      "range": {
+        "startLine": 348,
+        "startChar": 46,
+        "endLine": 348,
+        "endChar": 50
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd5e6a4_9e05ac1e",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_analyses_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-23T20:10:10Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
