@@ -19,6 +19,7 @@ message Workflow {
   repeated Worker workers = 2;
   string swarming_server = 3;
   string isolate_server = 4;
+  repeated tricium.Function functions = 5;
 }
 
 // A Tricium worker includes the details needed to execute a function on a
