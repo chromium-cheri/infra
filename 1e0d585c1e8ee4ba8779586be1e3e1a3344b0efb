@@ -39,6 +39,75 @@
       "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48f3339_9585e6bb",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:05:32Z",
+      "side": 1,
+      "message": "Each replacement should have a fully-specified range, so I think we\u0027ll need to build up the replacements after finding the specific location of the word in the file (after the call to findWordInLine).\n\nOptionally: We could extract a helper function to get the list of replacements, if doing so makes sense to you. This might make it easier to unit-test this part.",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdff265_366f048e",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:05:32Z",
+      "side": 1,
+      "message": "Missing \")\"",
+      "range": {
+        "startLine": 224,
+        "startChar": 39,
+        "endLine": 224,
+        "endChar": 40
+      },
+      "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1e4bd9_c0089171",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:05:32Z",
+      "side": 1,
+      "message": "Possible clarification: \"The codespell output is...\"",
+      "range": {
+        "startLine": 226,
+        "startChar": 48,
+        "endLine": 226,
+        "endChar": 54
+      },
+      "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
