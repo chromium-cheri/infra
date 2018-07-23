@@ -55,7 +55,6 @@ func main() {
 	}
 	log.Printf("Read FILES data: %#v", input)
 
-	// TODO(diegomtzg): Send fix suggestions. Ignore fixes that have a 'reason'. Concurrency optimizations.
 	results := &tricium.Data_Results{}
 	for _, file := range input.Files {
 		if !file.IsBinary {
@@ -135,7 +134,7 @@ func scanCodespellOutput(stdoutScanner *bufio.Scanner, fileScanner *bufio.Scanne
 		}
 	}
 
-	// Testing is done without a valid channel.
+	// Testing is done without a valid channel
 	if done != nil {
 		done <- true
 	}
@@ -144,7 +143,7 @@ func scanCodespellOutput(stdoutScanner *bufio.Scanner, fileScanner *bufio.Scanne
 // Parses one line of Codespell output to produce a comment.
 //
 // Returns the produced comment, the number of lines read in the file and the
-// last line read from the file.
+// last line read from the file
 // Returns nil if the given line doesn't match the expected pattern.
 // See the constant msgRegex defined above for the expected message format.
 func parseCodespellLine(stdoutLine string, fileScanner *bufio.Scanner,
@@ -162,7 +161,13 @@ func parseCodespellLine(stdoutLine string, fileScanner *bufio.Scanner,
 	// Ignore whitelisted words (such as GAE) while using the same
 	// default dictionary from CodeSpell (in case of updates).
 	if isWhitelisted(match[3]) {
-		log.Printf("IGNORING: %q is a whitelisted word", match[3])
+		log.Printf("IGNORING: %q is a whitelisted word.", match[3])
+		return nil, 0, ""
+	}
+
+	// Ignore words that have a reason to be disabled in the default CodeSpell dictionary.
+	if len(match[7]) > 0 {
+		log.Printf("IGNORING: %q has a reason to be disabled in the default CodeSpell dictionary.", match[3])
 		return nil, 0, ""
 	}
 
@@ -170,11 +175,22 @@ func parseCodespellLine(stdoutLine string, fileScanner *bufio.Scanner,
 	replacements = append(replacements, strings.Split(match[5], ", ")...)
 
 	var validReplacements []string
+	var triciumSuggestions []*tricium.Data_Suggestion
 	for _, replacement := range replacements {
 		if len(replacement) > 0 {
 			// Get rid of trailing white space if word has only 1 suggestion and a reason.
 			replacement = strings.TrimSpace(replacement)
 			validReplacements = append(validReplacements, replacement)
+			triciumSuggestions = append(triciumSuggestions, &tricium.Data_Suggestion{
+				Description: fmt.Sprintf("Misspelling fix suggestion"),
+				Replacements: []*tricium.Data_Replacement{
+					{
+						Path:        match[1],
+						Replacement: replacement,
+						StartLine:   int32(lineno),
+					},
+				},
+			})
 		}
 	}
 
@@ -193,11 +209,12 @@ func parseCodespellLine(stdoutLine string, fileScanner *bufio.Scanner,
 		Path: match[1],
 		Message: fmt.Sprintf("%q is a possible misspelling of: %s", match[3],
 			strings.Join(validReplacements, ", ")),
-		Category:  "SpellChecker",
-		StartLine: int32(lineno),
-		EndLine:   int32(lineno),
-		StartChar: int32(startChar),
-		EndChar:   int32(endChar),
+		Category:    "SpellChecker",
+		StartLine:   int32(lineno),
+		EndLine:     int32(lineno),
+		StartChar:   int32(startChar),
+		EndChar:     int32(endChar),
+		Suggestions: triciumSuggestions,
 	}, currFileLine + linesRead, fileLine
 }
 
@@ -222,7 +239,7 @@ func getLineFromFile(fileScanner *bufio.Scanner, currLine int, lineno int) (stri
 	return "", linesRead
 }
 
-// Finds the character range of a word in a given line.
+// Finds the character range of a word in a given line
 func findWordInLine(word string, line string) (int, int) {
 	startChar := strings.Index(line, word)
 	if startChar == -1 {
@@ -232,7 +249,7 @@ func findWordInLine(word string, line string) (int, int) {
 }
 
 // Checks whether a word is in the whitelist (in case it is a misspelling according to
-// CodeSpell but is used frequently in the codebase i.e. GAE).
+// CodeSpell but is used frequently in the codebase i.e. GAE)
 func isWhitelisted(word string) bool {
 	for _, w := range whitelistWords {
 		if w == word {
