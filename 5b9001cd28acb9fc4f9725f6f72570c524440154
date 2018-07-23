@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "ff6b7162_d549cb6e",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:44:43Z",
+      "side": 1,
+      "message": "Agreed. Proposed clarification:\n\nA Workflow is generated from a merged service and project config,\nand contains information required for one workflow run.",
+      "parentUuid": "7aa463b7_46830d21",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac940828_40440cf2",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:44:43Z",
+      "side": 1,
+      "message": "Note: the value used for this field now is the \"swarming service account\", different than the service account used to post comments; but looking into this, it appears as though this is actually not used... and when the Tricium service authenticates to trigger swarming tasks, it uses the same service account used with Gerrit (tricium-dev@appspot.gserviceaccount.com or tricium-prod@appspot...).\n\nI think this could be removed, although that would be a separate CL. Added TODO.",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd890633_e1494ab6",
         "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
         "patchSetId": 2
@@ -36,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7a76f415_d3c14fe8",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:44:43Z",
+      "side": 1,
+      "message": "Yeah, it seems less obvious than the other items above. Added a comment: The function definitions used for this workflow; these contain the owner and component for each function, which are used when filling out a bug filing tempalte.",
+      "parentUuid": "bd890633_e1494ab6",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dad29fa_f35cbcc2",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 2
@@ -50,6 +103,24 @@
       "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643722a5_e92abf11",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:44:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dad29fa_f35cbcc2",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

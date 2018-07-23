@@ -22,6 +22,30 @@
       "revId": "fe9d8f923341b3981c9d98380c8a65420d2a4a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0bdb50_3608b025",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-23T21:44:43Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "db2c5551_28731c27",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 12
+      },
+      "revId": "fe9d8f923341b3981c9d98380c8a65420d2a4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
