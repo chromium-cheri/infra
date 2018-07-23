@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75570684_ebeb95ef",
+        "filename": "go/src/infra/tools/kitchen/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-23T22:13:53Z",
+      "side": 1,
+      "message": "this code is more general than kitchen, i.e. anyone who wants to convert annotations to buildbucket.v2.Build would benefit from it. Please move to https://godoc.org/go.chromium.org/luci/buildbucket or under it",
+      "revId": "bbadc10707840ef47663bc2704b82ceb169ce0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
