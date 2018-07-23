@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0036dd6e_e2a73aef",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "You don\u0027t need both of these -- since this change will be the first introduction of this table, you can just introduce it in the exact form that it is defined in project.sql, instead of introducing it and then dropping some columns.",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1568,
+        "endChar": 72
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352ddd19_c81f36fc",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "In addition to commenting why this has the value it does, also comment what it actually does in the first place, like you did for backfill_max below.",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2188f99e_41e4703d",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "nit: name this something more specific, like usercommits_repo_urls",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe29b2d5_e71be191",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "This and all other methods should have docstrings of their own.",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb951b0_621632f0",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "If you\u0027re ordering by commit_time descending, doesn\u0027t that mean that the most recent commits will be returned first, rather than the oldest commits being returned first?\n\nSeems like this will result in dropping the newest X rows, not the oldest.",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88081894_30327dc2",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "where does this value for limit come from? what purpose does it serve?",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c20133_d60ab7f2",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "This loop should have exponential backoff between the retries.",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ab4f68_ca250d69",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "This requires that the url passed in already has an incomplete query string (either just \u0027?\u0027 or \u0027?foo\u003dbar\u0026\u0027). This should at least be documented in the docstring, or better yet, the assumption should be removed and this method can add the ? and \u0026 as necessary.",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab95db4_d83b42a8",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "nit: s/call/GET/",
+      "range": {
+        "startLine": 93,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f6b396_221d0a34",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "I think you can use SelectRow instead of Select, since you know this should only return a single row. This will save you from having to do the double-index on line 115.",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5478f3_ce3171a2",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-07-23T16:59:11Z",
+      "side": 1,
+      "message": "why initialize this twice?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
