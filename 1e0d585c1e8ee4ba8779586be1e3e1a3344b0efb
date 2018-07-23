@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6365d8cf_3aae96d6",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:13:19Z",
+      "side": 1,
+      "message": "That\u0027d be nice to have a small test case for this.",
+      "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fccdd72_b32c1fb7",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:13:19Z",
+      "side": 1,
+      "message": "I don\u0027t think the prefix tricium is useful here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "1e0d585c1e8ee4ba8779586be1e3e1a3344b0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
