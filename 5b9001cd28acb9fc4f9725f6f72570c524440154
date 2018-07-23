@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa463b7_46830d21",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:10:56Z",
+      "side": 1,
+      "message": "This comment is general and doesn\u0027t tells what it is.",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd890633_e1494ab6",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:10:56Z",
+      "side": 1,
+      "message": "I\u0027m confused about the why it needs to be stored here.",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dad29fa_f35cbcc2",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:10:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand why the data needs to be copied here. You want to make sure it\u0027s snapshotted in case it disappears?",
+      "revId": "5b9001cd28acb9fc4f9725f6f72570c524440154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
