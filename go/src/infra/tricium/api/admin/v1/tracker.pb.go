@@ -31,7 +31,7 @@ const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 //
 // This message should be sent by the Launcher after a workflow has been launched.
 type WorkflowLaunchedRequest struct {
-	RunId                int64    `protobuf:"varint,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
+	RunId                int64    `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -104,10 +104,10 @@ var xxx_messageInfo_WorkflowLaunchedResponse proto.InternalMessageInfo
 // This message should be sent by the Driver after a swarming task for the
 // worker has been triggered.
 type WorkerLaunchedRequest struct {
-	RunId                int64    `protobuf:"varint,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
-	Worker               string   `protobuf:"bytes,2,opt,name=worker" json:"worker,omitempty"`
-	IsolatedInputHash    string   `protobuf:"bytes,3,opt,name=isolated_input_hash,json=isolatedInputHash" json:"isolated_input_hash,omitempty"`
-	SwarmingTaskId       string   `protobuf:"bytes,4,opt,name=swarming_task_id,json=swarmingTaskId" json:"swarming_task_id,omitempty"`
+	RunId                int64    `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Worker               string   `protobuf:"bytes,2,opt,name=worker,proto3" json:"worker,omitempty"`
+	IsolatedInputHash    string   `protobuf:"bytes,3,opt,name=isolated_input_hash,json=isolatedInputHash,proto3" json:"isolated_input_hash,omitempty"`
+	SwarmingTaskId       string   `protobuf:"bytes,4,opt,name=swarming_task_id,json=swarmingTaskId,proto3" json:"swarming_task_id,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -201,11 +201,11 @@ var xxx_messageInfo_WorkerLaunchedResponse proto.InternalMessageInfo
 // This message should be sent by the Driver after results from the swarming
 // task for a worker have been collected.
 type WorkerDoneRequest struct {
-	RunId                int64        `protobuf:"varint,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
-	Worker               string       `protobuf:"bytes,2,opt,name=worker" json:"worker,omitempty"`
-	IsolatedOutputHash   string       `protobuf:"bytes,3,opt,name=isolated_output_hash,json=isolatedOutputHash" json:"isolated_output_hash,omitempty"`
-	Provides             v1.Data_Type `protobuf:"varint,4,opt,name=provides,enum=tricium.Data_Type" json:"provides,omitempty"`
-	State                v1.State     `protobuf:"varint,5,opt,name=state,enum=tricium.State" json:"state,omitempty"`
+	RunId                int64        `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Worker               string       `protobuf:"bytes,2,opt,name=worker,proto3" json:"worker,omitempty"`
+	IsolatedOutputHash   string       `protobuf:"bytes,3,opt,name=isolated_output_hash,json=isolatedOutputHash,proto3" json:"isolated_output_hash,omitempty"`
+	Provides             v1.Data_Type `protobuf:"varint,4,opt,name=provides,proto3,enum=tricium.Data_Type" json:"provides,omitempty"`
+	State                v1.State     `protobuf:"varint,5,opt,name=state,proto3,enum=tricium.State" json:"state,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}     `json:"-"`
 	XXX_unrecognized     []byte       `json:"-"`
 	XXX_sizecache        int32        `json:"-"`
