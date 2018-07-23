@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db2c5551_28731c27",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-23T20:52:59Z",
+      "side": 1,
+      "message": "// Cached here from the Function instance so this information can\n// later be used to populate a bug filing template, even if the Function\n// instance changed in the meantime.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 12
+      },
+      "revId": "fe9d8f923341b3981c9d98380c8a65420d2a4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
