@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db8bd166_45f886c9",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-23T23:56:54Z",
+      "side": 1,
+      "message": "I believe GetIssueActivity takes a list of user ids rather than a dict. If this code isn\u0027t filtering comments by user_id, that could be why.",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 58
+      },
+      "revId": "f2da098df38405a40dd9a24cb1c40e21d9a1ed5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f03d7b_f2735de2",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-23T23:56:54Z",
+      "side": 1,
+      "message": "Nit: While this is useful for debugging, we\u0027ll want to remove this before we submit this CL.",
+      "revId": "f2da098df38405a40dd9a24cb1c40e21d9a1ed5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316b8742_6b5ed253",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-23T23:56:54Z",
+      "side": 1,
+      "message": "Make sure fo filter the comments list after getting allowed_issues as well. If a comment is on a not allowed issue, then that comment shouldn\u0027t be shown. Ie: after making the issue_dict, you could do: \n\ncomments \u003d [\n        c for c in comments if c.issue_id in issue_dict]\n\nAs is, I believe a comment on an issue that isn\u0027t allowed would cause an Exception to be thrown in this code because the issue would not exist in issue_dict.",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 64
+      },
+      "revId": "f2da098df38405a40dd9a24cb1c40e21d9a1ed5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11682114_a09278eb",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-23T23:56:54Z",
+      "side": 1,
+      "message": "description_nums is a dict rather than a single boolean. The key for a description num dict entry is the comment id for a comment. \n\nSee https://cs.chromium.org/chromium/infra/appengine/monorail/api/converters.py?q\u003dConvertComment\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d353 to see how it\u0027s used in the converter code.",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "f2da098df38405a40dd9a24cb1c40e21d9a1ed5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
