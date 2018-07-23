@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "425a2faa_698aee7d",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "This table was introduced in a cl last week so that\u0027s why the two are seperate",
+      "parentUuid": "0036dd6e_e2a73aef",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1568,
+        "endChar": 72
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "352ddd19_c81f36fc",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7400230_87ffab23",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352ddd19_c81f36fc",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b8a0dfdb_4b3c6d8f",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2188f99e_41e4703d",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe29b2d5_e71be191",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 9
@@ -73,6 +133,24 @@
       "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8710de2_193ba7d3",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe29b2d5_e71be191",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "a3f08a57_0287f811",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "It is in order newest to oldest, but I offset and skip the first 20000 newest commits and return the ones after that. That\u0027s what the offset is for :)",
+      "parentUuid": "0bb951b0_621632f0",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88081894_30327dc2",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 9
@@ -107,6 +203,24 @@
       "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c446ce_46f7be3d",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "You have to put a limit when you use offset, so I just used the biggest limit.",
+      "parentUuid": "88081894_30327dc2",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "7714796c_f364e2c4",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c20133_d60ab7f2",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ab4f68_ca250d69",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 9
@@ -141,6 +273,24 @@
       "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11f74c4_c638adba",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "I documented it in the docstring since if the url wasnt in that format then that means other things are broken in the cron",
+      "parentUuid": "38ab4f68_ca250d69",
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "27f23229_cff48bfb",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab95db4_d83b42a8",
+      "range": {
+        "startLine": 93,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52f6b396_221d0a34",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 9
@@ -190,6 +364,30 @@
     },
     {
       "key": {
+        "uuid": "1dc16ba5_df45b436",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f6b396_221d0a34",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c5478f3_ce3171a2",
         "filename": "appengine/monorail/sitewide/usercommits.py",
         "patchSetId": 9
@@ -210,6 +408,30 @@
       "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb198563_b2372384",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-07-23T22:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5478f3_ce3171a2",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "f38b75c13a7f65f3c207e2bc0742ff1186fc7648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
