@@ -72,64 +72,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build.start_time = yesterday + timedelta(hours=1)
     self.assertFalse(try_job_service._ShouldBailOutForOutdatedBuild(build))
 
-  def testGetSuspectedCLsWithFailuresNoHeuristicResult(self):
-    heuristic_result = None
-    expected_suspected_revisions = []
-    self.assertEqual(
-        expected_suspected_revisions,
-        sorted(try_job_service._GetSuspectedCLsWithFailures(heuristic_result)))
-
-  def testGetSuspectedCLsWithFailuresEmptyHeuristicResult(self):
-    heuristic_result = {}
-    expected_suspected_revisions = []
-    self.assertEqual(
-        expected_suspected_revisions,
-        sorted(try_job_service._GetSuspectedCLsWithFailures(heuristic_result)))
-
-  def testGetSuspectedCLsWithFailures(self):
-    heuristic_result = {
-        'failures': [{
-            'step_name': 'step1',
-            'suspected_cls': [],
-        }, {
-            'step_name': 'step2',
-            'suspected_cls': [
-                {
-                    'revision': 'r1',
-                },
-                {
-                    'revision': 'r2',
-                },
-            ],
-        }, {
-            'step_name':
-                'step3',
-            'suspected_cls': [{
-                'revision': 'r3',
-            }],
-            'tests': [{
-                'test_name': 'super_test_1',
-                'suspected_cls': [{
-                    'revision': 'abc'
-                }]
-            }, {
-                'test_name': 'super_test_2',
-                'suspected_cls': [{
-                    'revision': 'def'
-                }, {
-                    'revision': 'ghi'
-                }]
-            }]
-        }]
-    }
-    expected_suspected_revisions = [['step2', 'r1', None], [
-        'step2', 'r2', None
-    ], ['step3', 'abc', 'super_test_1'], ['step3', 'def', 'super_test_2'],
-                                    ['step3', 'ghi', 'super_test_2']]
-    self.assertEqual(
-        expected_suspected_revisions,
-        sorted(try_job_service._GetSuspectedCLsWithFailures(heuristic_result)))
-
   def testBlameListsIntersect(self):
     self.assertFalse(try_job_service._BlameListsIntersection(['0'], ['1']))
     self.assertFalse(try_job_service._BlameListsIntersection(['1'], []))
@@ -148,9 +90,10 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     try_job_service._LinkAnalysisToBuildFailureGroup(
         master_name, builder_name, build_number, failure_group_key)
-    self.assertEqual(failure_group_key,
-                     WfAnalysis.Get(master_name, builder_name,
-                                    build_number).failure_group_key)
+    self.assertEqual(
+        failure_group_key,
+        WfAnalysis.Get(master_name, builder_name,
+                       build_number).failure_group_key)
 
   def testNotNeedANewWaterfallTryJobIfBuildNotCompleted(self):
     master_name = 'master3'
@@ -259,9 +202,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     group3.put()
     groups = [group1, group2, group3]
     mock_fn.side_effect = [False, True, True]
-    self.assertEqual(group3,
-                     try_job_service._GetMatchingGroup(groups, [],
-                                                       [['m', 'b3', 123]]))
+    self.assertEqual(
+        group3, try_job_service._GetMatchingGroup(groups, [],
+                                                  [['m', 'b3', 123]]))
 
   def testReviveOrCreateTryJobEntityNoTryJob(self):
     master_name = 'm1'
@@ -567,8 +510,8 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_id, error = try_job_service.TriggerTryJob(
         master_name, builder_name, 'luci.chromium.findit', 'findit_variable',
         {}, [],
-        failure_type.GetDescriptionForFailureType(
-            failure_type.FLAKY_TEST), None, None, 'pipeline_id')
+        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
+        None, None, 'pipeline_id')
 
     self.assertEqual('luci.chromium.findit',
                      mock_client.TryJob.call_args[0][2]['mastername'])
@@ -690,10 +633,11 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
             'urlsafe_try_job_key'
     }
 
-    self.assertEqual(expected_parameters,
-                     try_job_service.PrepareParametersToScheduleTryJob(
-                         master_name, builder_name, build_number, failure_info,
-                         {}, 'urlsafe_try_job_key'))
+    self.assertEqual(
+        expected_parameters,
+        try_job_service.PrepareParametersToScheduleTryJob(
+            master_name, builder_name, build_number, failure_info, {},
+            'urlsafe_try_job_key'))
 
   @mock.patch.object(swarmbucket, 'GetDimensionsForBuilder')
   def testPrepareParametersToScheduleTryJobLUCI(self, mock_fn):
@@ -733,10 +677,11 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
             'urlsafe_try_job_key'
     }
 
-    self.assertEqual(expected_parameters,
-                     try_job_service.PrepareParametersToScheduleTryJob(
-                         master_name, builder_name, build_number, failure_info,
-                         {}, 'urlsafe_try_job_key'))
+    self.assertEqual(
+        expected_parameters,
+        try_job_service.PrepareParametersToScheduleTryJob(
+            master_name, builder_name, build_number, failure_info, {},
+            'urlsafe_try_job_key'))
 
   def testUpdateTryJobMetadataForBuildError(self):
     error_data = {'reason': 'BUILD_NOT_FOUND', 'message': 'message'}
@@ -852,10 +797,10 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
       with mock.patch(
           'model.wf_try_bot_cache.WfTryBotCache.AddBot') as mock_add_bot:
         try_job_service._RecordCacheStats(build, report)
-        mock_add_bot.assert_called_once_with('BotName',
-                                             int(checked_out_revision)
-                                             if checked_out_revision else None,
-                                             synced_revision)
+        mock_add_bot.assert_called_once_with(
+            'BotName',
+            int(checked_out_revision)
+            if checked_out_revision else None, synced_revision)
 
   @mock.patch.object(swarmbot_util, 'GetBot', return_value=None)
   @mock.patch.object(swarmbot_util, 'GetBuilderCacheName', return_value=None)
@@ -1189,9 +1134,10 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         'timeout_hours': 1,
         'backoff_time': 5,
     }
-    self.assertEqual(expected_params,
-                     try_job_service.InitializeParams(try_job_id, try_job_type,
-                                                      urlsafe_try_job_key))
+    self.assertEqual(
+        expected_params,
+        try_job_service.InitializeParams(try_job_id, try_job_type,
+                                         urlsafe_try_job_key))
 
   def testGetUpdatedParams(self):
     parames = {
@@ -1328,11 +1274,12 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnGetTryJobErrorExceedMaxTry(self, _):
     params = {'error_count': 5, 'max_error_times': 5, 'try_job_type': 1}
     with self.assertRaises(exceptions.RetryException):
-      try_job_service.OnGetTryJobError(params, None, None,
-                                       buildbucket_client.BuildbucketError({
-                                           'reason': 'reason',
-                                           'message': 'message'
-                                       }))
+      try_job_service.OnGetTryJobError(
+          params, None, None,
+          buildbucket_client.BuildbucketError({
+              'reason': 'reason',
+              'message': 'message'
+          }))
 
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(try_job_service, '_UpdateTryJobEntity')
@@ -1405,9 +1352,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         }
     }
     mock_report.return_value = report
-    self.assertEqual('result',
-                     try_job_service.OnTryJobCompleted(params, try_job_data,
-                                                       build, None))
+    self.assertEqual(
+        'result',
+        try_job_service.OnTryJobCompleted(params, try_job_data, build, None))
 
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
@@ -1438,9 +1385,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     }
     build = buildbucket_client.BuildbucketBuild(build_data)
 
-    self.assertEqual('result',
-                     try_job_service.OnTryJobCompleted(params, try_job_data,
-                                                       build, None))
+    self.assertEqual(
+        'result',
+        try_job_service.OnTryJobCompleted(params, try_job_data, build, None))
     mock_log.assert_called_once_with(
         'Failed to load result report for tryjob/%s due to exception %s.' %
         (try_job_id, TypeError().message))
@@ -1485,9 +1432,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         }
     }
     mock_report.return_value = report
-    self.assertEqual('result',
-                     try_job_service.OnTryJobCompleted(params, try_job_data,
-                                                       build, None))
+    self.assertEqual(
+        'result',
+        try_job_service.OnTryJobCompleted(params, try_job_data, build, None))
 
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
@@ -1519,9 +1466,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     }
     build = buildbucket_client.BuildbucketBuild(build_data)
 
-    self.assertEqual('result',
-                     try_job_service.OnTryJobCompleted(params, try_job_data,
-                                                       build, None))
+    self.assertEqual(
+        'result',
+        try_job_service.OnTryJobCompleted(params, try_job_data, build, None))
     self.assertFalse(mock_fn.called)
 
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
@@ -1554,9 +1501,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     }
     build = buildbucket_client.BuildbucketBuild(build_data)
 
-    self.assertEqual('result',
-                     try_job_service.OnTryJobCompleted(params, try_job_data,
-                                                       build, None))
+    self.assertEqual(
+        'result',
+        try_job_service.OnTryJobCompleted(params, try_job_data, build, None))
     mock_log.assert_called_once_with(
         'Failed to load result report for tryjob/%s due to exception %s.' %
         (try_job_id, TypeError().message))
@@ -1573,9 +1520,10 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     try_job_data.try_job_key = try_job.key
     try_job_data.runner_id = 'pipeline_id3'
     try_job_data.put()
-    self.assertEqual('2',
-                     try_job_service.GetCurrentTryJobID(try_job.key.urlsafe(),
-                                                        'pipeline_id'))
+    self.assertEqual(
+        '2',
+        try_job_service.GetCurrentTryJobID(try_job.key.urlsafe(),
+                                           'pipeline_id'))
 
   def testGetCurrentTryJobIDNoTryJob(self):
     self.assertIsNone(try_job_service.GetCurrentTryJobID(None, 'pipeline_id'))
