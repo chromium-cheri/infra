@@ -25,6 +25,48 @@
     },
     {
       "key": {
+        "uuid": "4d135e97_8108b16a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-23T21:03:39Z",
+      "side": 1,
+      "message": "This should be mostly for reporting purpose.",
+      "parentUuid": "d0ae9898_5a1ab2d5",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a02f82f_d078cec4",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-23T21:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "186fda28_4d68e948",
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27d4b77b_e24b3acb",
         "filename": "appengine/findit/services/monitoring.py",
         "patchSetId": 1
@@ -45,6 +87,30 @@
       "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a0b62c_5ab7036b",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-23T21:03:39Z",
+      "side": 1,
+      "message": "Yes. These seem to be the 3 possible operations for flakes identified by Findit.",
+      "parentUuid": "27d4b77b_e24b3acb",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "44504764_acbcef71",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-23T21:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4852afc_19ccd2ae",
+      "range": {
+        "startLine": 348,
+        "startChar": 46,
+        "endLine": 348,
+        "endChar": 50
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd5e6a4_9e05ac1e",
         "filename": "appengine/findit/waterfall/flake/trigger_flake_analyses_pipeline.py",
         "patchSetId": 1
@@ -91,6 +181,30 @@
       "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be7065d_9c191db3",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_analyses_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-23T21:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd5e6a4_9e05ac1e",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "0707c0ddc3821a21ea2b6d967327ea6a617253e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
