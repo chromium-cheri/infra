@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e7cf256_bbd17367",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T18:37:42Z",
+      "side": 1,
+      "message": "\"uv.user_id for uv in users_by_id.values()\" -\u003e \"users_by_id.keys()\" or even just \"users_by_id\" because the sorted() call will iterate through the keys.",
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05e6db30_8d10bbbc",
         "filename": "appengine/monorail/framework/framework_views.py",
         "patchSetId": 1
@@ -13,6 +30,30 @@
       "writtenOn": "2018-07-24T02:58:32Z",
       "side": 1,
       "message": "I added this so I wouldn\u0027t have to return two things from GetVisibleMembers, but returning two things is not that bad and I can do that instead...",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8898b8f4_3dba9f6c",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T18:37:42Z",
+      "side": 1,
+      "message": "That\u0027s fine, I like this better.",
+      "parentUuid": "05e6db30_8d10bbbc",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -42,6 +83,47 @@
         "endLine": 719,
         "endChar": 39
       },
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30ad316_cb1ddcda",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T18:37:42Z",
+      "side": 1,
+      "message": "You are right to pass project here.  You could rename mr to mc to clarify that this now expects only a MonorailContext.   \n\nPreviously, we passed mr around everywhere, but it is very UI-oriented because it has a lot of URL parameter parsing and context parameter logic that is really part of the UI state.  As we move more toward being API-centric, we should make most utility functions take an mc, which is not as UI-centric.",
+      "parentUuid": "1b40fb88_c8254c26",
+      "range": {
+        "startLine": 719,
+        "startChar": 29,
+        "endLine": 719,
+        "endChar": 39
+      },
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42916bdf_c7be9c86",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T18:37:42Z",
+      "side": 1,
+      "message": "Great.  I think calling set() here probably fixes a performance defect in the existing code.  I knew that the old code took too long to run, and I had a feeling it would be a simple fix, but I didn\u0027t get around to looking at it in detail.   I think that this will resolve a big part of the problem.",
       "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
