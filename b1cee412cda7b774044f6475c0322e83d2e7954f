@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f497502_5503e420",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-24T16:34:17Z",
+      "side": 1,
+      "message": "why?",
+      "revId": "b1cee412cda7b774044f6475c0322e83d2e7954f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be239b61_990eceae",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-24T16:34:17Z",
+      "side": 1,
+      "message": "ancestor\nWhere\u0027s the spell checker when we need it? :)",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "b1cee412cda7b774044f6475c0322e83d2e7954f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
