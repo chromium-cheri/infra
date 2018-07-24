@@ -32,6 +32,10 @@ class MrEditIssueDialog extends ReduxMixin(Polymer.Element) {
           'Started',
         ],
       },
+      _fieldList: {
+        type: Array,
+        computed: '_computeFieldList(issue.fieldValues)',
+      },
       _opened: {
         type: Boolean,
         computed: '_computeOpened(openedDialog)',
@@ -43,6 +47,10 @@ class MrEditIssueDialog extends ReduxMixin(Polymer.Element) {
         },
       },
     };
+  }
+
+  _computeFieldList(fields) {
+    return computeFunction.computeFieldList(fields, null);
   }
 
   _computeOpened(openedDialog) {
