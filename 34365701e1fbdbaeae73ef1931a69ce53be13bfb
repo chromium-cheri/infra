@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ff88c110_599953e0",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-24T17:55:06Z",
+      "side": 1,
+      "message": "Sleep for this amount of time if the recipe fails. (or \"once the recipe ends?\" It wasn\u0027t clear)\n\nThis accepts a duration like....\nValid units are:\n* s - Seconds\n* m - Minutes\n* h - Hours\n\nThis is useful for SSHing into the machine after a failure.",
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b78c9df_ea077cb6",
         "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
         "patchSetId": 2
@@ -30,6 +47,29 @@
       "writtenOn": "2018-07-24T12:33:59Z",
       "side": 1,
       "message": "I wonder why you use err as a named return value here as you are not using a defer anyway. It makes the code less readable IMHO and it increases the risk of accidental aliasing.",
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6626bdab_06a89781",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-24T17:55:06Z",
+      "side": 1,
+      "message": "if err !\u003d nil { ...\n\nwould do the same thing",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 13
+      },
       "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +128,30 @@
       "side": 1,
       "message": "Both recipes and recipes.bat exist on all platforms; this is so that the isolated recipe bundle is platform independent (just for ease of use; otherwise we\u0027d have to generate the bundle differently per platform :))",
       "parentUuid": "cefb7299_c9a3cf5a",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 110
+      },
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08909547_a6537b9a",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-24T17:55:06Z",
+      "side": 1,
+      "message": "So when does this actually call this file?",
+      "parentUuid": "3fa9b0c5_01f93f2c",
       "range": {
         "startLine": 162,
         "startChar": 2,
