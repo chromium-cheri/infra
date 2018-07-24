@@ -27,8 +27,8 @@ func TestEndpointsInsertIssue(t *testing.T) {
 
 		Convey("Insert issue request succeeds", func(c C) {
 			req := &InsertIssueRequest{
-				ProjectId: "chromium",
 				Issue: &Issue{
+					ProjectId:   "chromium",
 					Summary:     "Write tests for monorail client",
 					Author:      &AtomPerson{Name: "seanmccullough@chromium.org"},
 					Owner:       &AtomPerson{Name: "nodir@chromium.org"},
@@ -208,14 +208,14 @@ func TestEndpointsListComments(t *testing.T) {
 			So(res, ShouldResembleProto, &ListCommentsResponse{
 				TotalResults: 2,
 				Items: []*Comment{
-					&Comment{
+					{
 						Author:        &AtomPerson{Name: "a@example.com"},
 						IsDescription: true,
 						Content:       "Actually, this is description\n",
 						Published:     "2018-07-02T23:12:47",
 						Id:            0,
 					},
-					&Comment{
+					{
 						Author:        &AtomPerson{Name: "b@example.com"},
 						IsDescription: false,
 						Content:       "lol",

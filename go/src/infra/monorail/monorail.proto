@@ -34,6 +34,8 @@ message Issue {
     repeated IssueRef blockedOn = 2;
     // People participating in the issue discussion.
     repeated AtomPerson cc = 6;
+    // String name of the project, e.g. "chromium".
+    string projectId = 7;
     // The text body of the issue.
     string description = 8;
     // Identifier of the issue, unique within the appengine app.
@@ -76,13 +78,11 @@ message IssueRef {
 
 // Request for Monorail.InsertIssue().
 message InsertIssueRequest {
-    // Target project id.
-    string projectId = 1;
     // Definition of the issue.
     // issue.id must be empty.
-    Issue issue = 2;
+    Issue issue = 1;
     // Whether to send email to participants.
-    bool sendEmail = 3;
+    bool sendEmail = 2;
 }
 
 // Response for Monorail.InsertIssue()
