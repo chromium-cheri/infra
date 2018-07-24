@@ -61,24 +61,26 @@ class TestResultsUtilTest(wf_testcase.WaterfallTestCase):
 
     expected_failed_test_log = {
         'bluetooth/requestDevice/chooser/new-scan-device-changed.html': (
-            'third_party/WebKit/LayoutTests/bluetooth/requestDevice/chooser/'
-            'new-scan-device-changed.html'),
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL2JsdWV0b290aC9yZXF1ZXN0R'
+            'GV2aWNlL2Nob29zZXIvbmV3LXNjYW4tZGV2aWNlLWNoYW5nZWQuaHRtbA=='),
         'virtual/spv2/fast/css/error-in-last-decl.html': (
-            'third_party/WebKit/LayoutTests/fast/css/error-in-last-decl.html'),
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL2Zhc3QvY3NzL2Vycm9yLWl'
+            'uLWxhc3QtZGVjbC5odG1s'),
         'virtual/high-contrast-mode/paint/high-contrast-mode/image-filter-none/'
         'gradient-noinvert.html': (
-            'third_party/WebKit/LayoutTests/paint/high-contrast-mode/'
-            'image-filter-none/gradient-noinvert.html'),
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL3BhaW50L2hpZ2gtY29udHJhc'
+            '3QtbW9kZS9pbWFnZS1maWx0ZXItbm9uZS9ncmFkaWVudC1ub2ludmVydC5odG1s'),
         'bluetooth/requestDevice/chooser/new-scan-device-added.html': (
-            'third_party/WebKit/LayoutTests/bluetooth/requestDevice/chooser/'
-            'new-scan-device-added.html'),
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL2JsdWV0b290aC9yZXF1ZXN0'
+            'RGV2aWNlL2Nob29zZXIvbmV3LXNjYW4tZGV2aWNlLWFkZGVkLmh0bWw='),
         'bluetooth/requestDevice/chooser/unknown-status-test.html': (
-            'third_party/WebKit/LayoutTests/bluetooth/requestDevice/chooser/'
-            'unknown-status-test.html'),
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL2JsdWV0b290aC9yZXF'
+            '1ZXN0RGV2aWNlL2Nob29zZXIvdW5rbm93bi1zdGF0dXMtdGVzdC5odG1s'),
         'virtual/high-contrast-mode/paint/high-contrast-mode/'
         'image-filter-all/text-on-backgrounds.html': (
-            'third_party/WebKit/LayoutTests/paint/high-contrast-mode/'
-            'image-filter-all/text-on-backgrounds.html')
+            'dGhpcmRfcGFydHkvV2ViS2l0L0xheW91dFRlc3RzL3BhaW50L2hpZ2g'
+            'tY29udHJhc3QtbW9kZS9pbWFnZS1maWx0ZXItYWxsL3RleHQtb24tYmF'
+            'ja2dyb3VuZHMuaHRtbA==')
     }
 
     self.assertEqual(
