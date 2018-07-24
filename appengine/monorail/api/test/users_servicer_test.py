@@ -34,6 +34,7 @@ class UsersServicerTest(unittest.TestCase):
         features=fake.FeaturesService())
     self.project = self.services.project.TestAddProject('proj', project_id=987)
     self.user = self.services.user.TestAddUser('owner@example.com', 111L)
+    self.user_2 = self.services.user.TestAddUser('test2@example.com', 222L)
     self.users_svcr = users_servicer.UsersServicer(
         self.services, make_rate_limiter=False)
     self.prpc_context = context.ServicerContext()
@@ -46,10 +47,18 @@ class UsersServicerTest(unittest.TestCase):
   def CallWrapped(self, wrapped_handler, *args, **kwargs):
     return wrapped_handler.wrapped(self.users_svcr, *args, **kwargs)
 
-  def testGetUsers_Normal(self):
+  def testGetUser_Normal(self):
     """We can get a user by email address."""
-    request = users_pb2.GetUserRequest(email='test@example.com')
+    request = users_pb2.GetUserRequest(email='test2@example.com')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
     response = self.CallWrapped(self.users_svcr.GetUser, mc, request)
-    self.assertEqual(hash('test@example.com'), response.id)
+    self.assertEqual(hash('test2@example.com'), response.id)
+
+  def testListUsers(self):
+    """We can get all valid users by email addresses."""
+    request = users_pb2.ListUsersRequest(email='test2@example.com')
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+    response = self.CallWrapped(self.users_svcr.GetUser, mc, request)
+    self.assertEqual(response, None)
