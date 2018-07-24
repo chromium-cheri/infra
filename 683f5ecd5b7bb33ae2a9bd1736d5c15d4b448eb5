@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e2e5c3d_286ac783",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-24T23:29:14Z",
+      "side": 1,
+      "message": "this inlines \"try\" acl_set above. I don\u0027t think we want this.",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 17
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a0c62a_54e9c568",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-24T23:29:14Z",
+      "side": 1,
+      "message": "i recommend inlining everything there so that tricium bucket doesn\u0027t use non-tricium stuff",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 23
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c0743ff_c9630f1f",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-24T23:29:14Z",
+      "side": 1,
+      "message": "is this necessary? the convention is bucket X uses pool X and that\u0027s the default (if this is omitted, the bucket will be \"luci.infra.tricium\")",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 31
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5c1e5a3_93f5326d",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 6
@@ -13,6 +82,24 @@
       "writtenOn": "2018-07-20T17:50:13Z",
       "side": 1,
       "message": "I just registered this in chops-service-accounts based on the pattern that each bucket or service seems to have a separate service account for use in swarming tasks; although I\u0027m not entirely sure whether this was necessary.",
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ab608f_e811871e",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-24T23:29:14Z",
+      "side": 1,
+      "message": "does this builder need to make authenticated requests?",
+      "parentUuid": "f5c1e5a3_93f5326d",
       "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
