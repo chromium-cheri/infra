@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cefb7299_c9a3cf5a",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2018-07-24T06:34:14Z",
+      "side": 1,
+      "message": "Will this line ever get hit? I\u0027m not a Go expert so could be wrong, but won\u0027t line 158 return an error on Windows, causing this function to exit early?",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 110
+      },
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
