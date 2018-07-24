@@ -16,6 +16,24 @@
       "revId": "e0a0521a345354e01972d04e9b3e5b083e23134f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e565f4_70985a4b",
+        "filename": "appengine/monorail/sitewide/test/grouplist_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T20:29:09Z",
+      "side": 0,
+      "message": "Some servlets have path-specific XSRF tokens.  Probably more should have that, but this is one of the ones that does have it.   XSRF token generation requires datastore for the token generation secret, so any unit test that causes XSRF token generation needs to activate the testbed thing for datastore.  Previously, this test must have only done anon users, so the XSRF generation just returned \u0027\u0027 immediately.  Now it is a real token that requires datastore.",
+      "parentUuid": "a348b183_1415219f",
+      "revId": "e0a0521a345354e01972d04e9b3e5b083e23134f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
