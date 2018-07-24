@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0bc83b4_9dc1eb7d",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-24T20:16:05Z",
+      "side": 1,
+      "message": "Yes, it identifies the Tricium worker.",
+      "parentUuid": "5b3a0a04_acbef136",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cce7ec1_6d9d7ecf",
         "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040b1c3d_e5fa2041",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-24T20:16:05Z",
+      "side": 1,
+      "message": "For isolated_input_hash, technically, yes, but the way this is set up chains the workers, and therefore if we were to have a case where one impl of a function was a recipe and the second was a cmd, we\u0027d want the recipe to propagate the initial isolated_input_hash to the next worker.",
+      "parentUuid": "7cce7ec1_6d9d7ecf",
+      "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f21aa213_d82c1e0b",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-24T20:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad1426c_864a1de5",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e683b0f5_01976af7",
         "filename": "go/src/infra/tricium/appengine/common/server.go",
         "patchSetId": 5
@@ -85,6 +151,30 @@
       "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c159d004_a254b8e5",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-24T20:16:05Z",
+      "side": 1,
+      "message": "There will be some separation between Swarming result states and Tricium collect result states just because the Swarming ones are declared in the API. That said, yes, we should make them constant.",
+      "parentUuid": "e683b0f5_01976af7",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "ed0094fa64e51582920f121f6fa337740d3bf648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
