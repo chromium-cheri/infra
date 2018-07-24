@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from common import monitoring
 from dto.start_try_job_inputs import StartCompileTryJobInput
 from gae_libs import pipelines
 from gae_libs.pipelines import GeneratorPipeline
@@ -15,6 +16,12 @@ from services.parameters import IdentifyCompileTryJobCulpritParameters
 
 class StartCompileTryJobPipeline(GeneratorPipeline):
   input_type = StartCompileTryJobInput
+
+  def OnAbort(self, pipeline_input):
+    if pipeline_input.try_job_without_heuristic:
+      # This is a resumed try job pipeline after heuristic analysis aborted,
+      # but this pipeline also aborted, we need to add metrics at this case.
+      monitoring.aborted_pipelines.increment({'type': 'compile'})
 
   def RunImpl(self, pipeline_input):
     """Starts a try job if one is needed for the given compile failure."""

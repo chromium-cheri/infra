@@ -15,12 +15,14 @@ class StartTryJobInputs(StructuredObject):
   build_key = BuildKey
   build_completed = bool
   force = bool
+  try_job_without_heuristic = bool
 
 
 class StartTestTryJobInputs(StartTryJobInputs):
   """This class defines the input of StartTestTryJobPipeline."""
   heuristic_result = TestHeuristicAnalysisOutput
   consistent_failures = CollectSwarmingTaskResultsOutputs
+
 
 class StartCompileTryJobInput(StartTryJobInputs):
   """This class defines the input of StartCompileTryJobPipeline."""

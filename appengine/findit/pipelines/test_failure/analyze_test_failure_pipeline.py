@@ -107,7 +107,8 @@ class AnalyzeTestFailurePipeline(BasePipeline):
         heuristic_result=TestHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         consistent_failures=CollectSwarmingTaskResultsOutputs.FromSerializable(
-            {}))
+            {}),
+        try_job_without_heuristic=True)
     try_job_pipeline = StartTestTryJobPipeline(start_try_job_inputs)
     try_job_pipeline.target = appengine_util.GetTargetNameForModule(
         constants.WATERFALL_BACKEND)
@@ -175,7 +176,8 @@ class AnalyzeTestFailurePipeline(BasePipeline):
           build_completed=build_completed,
           force=force,
           heuristic_result=heuristic_result,
-          consistent_failures=consistent_failures)
+          consistent_failures=consistent_failures,
+          try_job_without_heuristic=False)
       yield StartTestTryJobPipeline(start_try_job_inputs)
 
       if not force:

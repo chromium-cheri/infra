@@ -85,7 +85,8 @@ class AnalyzeTestFailurePipelineTest(wf_testcase.WaterfallTestCase):
         build_completed=True,
         force=False,
         heuristic_result=heuristic_output,
-        consistent_failures=consistent_failures)
+        consistent_failures=consistent_failures,
+        try_job_without_heuristic=False)
     self.MockGeneratorPipeline(
         analyze_test_failure_pipeline.StartTestTryJobPipeline,
         start_try_job_inputs, None)
@@ -156,7 +157,8 @@ class AnalyzeTestFailurePipelineTest(wf_testcase.WaterfallTestCase):
         build_completed=True,
         force=True,
         heuristic_result=heuristic_output,
-        consistent_failures=consistent_failures)
+        consistent_failures=consistent_failures,
+        try_job_without_heuristic=False)
     self.MockGeneratorPipeline(
         analyze_test_failure_pipeline.StartTestTryJobPipeline,
         start_try_job_inputs, None)
@@ -266,7 +268,8 @@ class AnalyzeTestFailurePipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=TestHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         consistent_failures=CollectSwarmingTaskResultsOutputs.FromSerializable(
-            {}))
+            {}),
+        try_job_without_heuristic=True)
 
     mocked_pipeline.assert_called_once_with(expected_pipeline_input)
     mocked_pipeline.assert_has_calls(
