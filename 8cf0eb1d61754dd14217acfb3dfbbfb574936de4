@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84e11093_f3e86319",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T19:05:30Z",
+      "side": 1,
+      "message": "This is fine as a TODO for now.  When we eventually resolve it, I think I might want to go with full issues in the response so that instead of just showing a summary we could show a card with the issue summary, owner, status, and maybe some more details.",
+      "revId": "8cf0eb1d61754dd14217acfb3dfbbfb574936de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c2bc26_9eaac3d2",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T19:05:30Z",
+      "side": 1,
+      "message": "I think this is testing the non-existent local_id case, which is good, but it would be better if that was explained with a comment.",
+      "revId": "8cf0eb1d61754dd14217acfb3dfbbfb574936de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd1cb435_40a31f5e",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T19:05:30Z",
+      "side": 1,
+      "message": "This is good.  Please add asserts for the len() of these lists to catch any future defect that might cause extra items to be returned.",
+      "revId": "8cf0eb1d61754dd14217acfb3dfbbfb574936de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9268740_fdb99b8d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-24T19:05:30Z",
+      "side": 1,
+      "message": "Please also cover these cases somewhere: ignoring a ref with a non-existent project name,  and not returning a referenced issue that the user lacks permission to view.",
+      "revId": "8cf0eb1d61754dd14217acfb3dfbbfb574936de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
