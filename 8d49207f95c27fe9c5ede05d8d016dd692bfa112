@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90cbd46_2d6ef3ec",
+        "filename": "go/src/infra/monorail/monorail.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-07-24T23:07:36Z",
+      "side": 1,
+      "message": "Can you just copy the comment from line 75? This comment doesn\u0027t explain what this is, and once the adapter has been default for awhile and everyone forgets about Endpoints v1 this comment will only raise more questions than it\u0027ll answer.",
+      "revId": "8d49207f95c27fe9c5ede05d8d016dd692bfa112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
