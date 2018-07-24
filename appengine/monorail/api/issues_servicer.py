@@ -69,6 +69,27 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def ListReferencedIssues(self, mc, request):
+    """Return the specified issues in a response proto."""
+    ref_tuples = [(ref.pn, ref.local_id) for ref in request.issue_refs]
+    with work_env.WorkEnv(mc, self.services) as we:
+      open_issues, closed_issues = we.ListReferencedIssues(ref_tuples)
+
+    # TODO(jojwang): monorail:4033, add issue summary, by replacing IssueRef
+    # protoc objects with Issue protoc objects OR adding summary as an IssueRef
+    # field.
+    with mc.profiler.Phase('converting to response objects'):
+      open_refs = [converters.ConvertIssueRef(
+          issue.project_name, issue.local_id) for issue in open_issues]
+      closed_refs = [converters.ConvertIssueRef(
+          issue.project_name, issue.local_id) for issue in closed_issues]
+      response = issues_pb2.ListReferencedIssuesResponse(
+          open_refs=open_refs, closed_refs=closed_refs)
+
+    return response
+
+
+  @monorail_servicer.PRPCMethod
   def UpdateIssue(self, mc, request):
     """Apply a delta and comment to the specified issue, then return it."""
     project, issue, config = self._GetProjectIssueAndConfig(
