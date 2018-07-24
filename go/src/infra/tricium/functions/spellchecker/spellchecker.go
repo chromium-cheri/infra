@@ -30,7 +30,7 @@ const (
 // OR {path}:{line}: {misspelling} ==> {fix1}, {fix2}, ..., {fixN}  | {reason}
 const msgRegex = `^(.+?):([0-9]+): (.+)  ==> ([^,|]+)((, [^,|]+)*)(\| .+)?`
 
-var whitelistWords = []string{"gae"}
+var whitelistWords = []string{"gae", "GAE"}
 
 func main() {
 	inputDir := flag.String("input", "", "Path to root of Tricium input")
