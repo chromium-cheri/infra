@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e6db30_8d10bbbc",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-24T02:58:32Z",
+      "side": 1,
+      "message": "I added this so I wouldn\u0027t have to return two things from GetVisibleMembers, but returning two things is not that bad and I can do that instead...",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b40fb88_c8254c26",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-24T02:58:32Z",
+      "side": 1,
+      "message": "Because MonorailContext has no project field.\nNot sure if it should...",
+      "range": {
+        "startLine": 719,
+        "startChar": 29,
+        "endLine": 719,
+        "endChar": 39
+      },
+      "revId": "e9fef44bb219c5d11a088af2158f57120aba77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
