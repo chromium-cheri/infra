@@ -374,8 +374,8 @@ func FileBugHandler(ctx *router.Context) {
 		rawJSON.Description)
 
 	fileBugReq := &monorail.InsertIssueRequest{
-		ProjectId: "chromium",
 		Issue: &monorail.Issue{
+			ProjectId:   "chromium",
 			Cc:          ccList,
 			Summary:     rawJSON.Summary,
 			Description: description,
