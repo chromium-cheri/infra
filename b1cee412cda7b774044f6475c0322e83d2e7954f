@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5952241f_a1d49a9e",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-24T17:10:41Z",
+      "side": 1,
+      "message": "Unintentional extra blank line, removed now",
+      "parentUuid": "4f497502_5503e420",
+      "revId": "b1cee412cda7b774044f6475c0322e83d2e7954f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be239b61_990eceae",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "b1cee412cda7b774044f6475c0322e83d2e7954f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4231549_2380644a",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-24T17:10:41Z",
+      "side": 1,
+      "message": "This is a good example of how the conservative \"list of misspellings\" approach misses some things; this misspelling wasn\u0027t in the dictionary...",
+      "parentUuid": "be239b61_990eceae",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "b1cee412cda7b774044f6475c0322e83d2e7954f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
