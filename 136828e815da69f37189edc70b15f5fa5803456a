@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fb07aca_7ab21e72",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-24T00:22:01Z",
+      "side": 1,
+      "message": "Nit: Remove 6",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "136828e815da69f37189edc70b15f5fa5803456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab531375_c94901b9",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-24T00:22:01Z",
+      "side": 1,
+      "message": "Nit add \u0027 to other side as well.",
+      "range": {
+        "startLine": 84,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 74
+      },
+      "revId": "136828e815da69f37189edc70b15f5fa5803456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10c6d74_993ff38a",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-24T00:22:01Z",
+      "side": 1,
+      "message": "Nit: This seems like an unrelated comment?",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 42
+      },
+      "revId": "136828e815da69f37189edc70b15f5fa5803456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c71a8fd_f84c81cd",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-24T00:22:01Z",
+      "side": 1,
+      "message": "Nit: Use _ rather than a lowercase first letter to make methods private. This is the convention in Monorail. example: https://cs.chromium.org/chromium/infra/appengine/monorail/services/issue_svc.py?l\u003d1124",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "136828e815da69f37189edc70b15f5fa5803456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f768a4_6bcaaa01",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-24T00:22:01Z",
+      "side": 1,
+      "message": "Nit: Remove",
+      "range": {
+        "startLine": 200,
+        "startChar": 10,
+        "endLine": 200,
+        "endChar": 46
+      },
+      "revId": "136828e815da69f37189edc70b15f5fa5803456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
