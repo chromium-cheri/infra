@@ -65,7 +65,8 @@ class AnalyzeCompileFailurePipelineTest(wf_testcase.WaterfallTestCase):
             build_number=build_number),
         heuristic_result=heuristic_output,
         build_completed=False,
-        force=False)
+        force=False,
+        try_job_without_heuristic=False)
     self.MockGeneratorPipeline(
         analyze_compile_failure_pipeline.StartCompileTryJobPipeline,
         start_try_job_parames, False)
@@ -116,7 +117,8 @@ class AnalyzeCompileFailurePipelineTest(wf_testcase.WaterfallTestCase):
             build_number=build_number),
         heuristic_result=heuristic_output,
         build_completed=False,
-        force=True)
+        force=True,
+        try_job_without_heuristic=False)
     self.MockGeneratorPipeline(
         analyze_compile_failure_pipeline.StartCompileTryJobPipeline,
         start_try_job_parames, False)
@@ -224,7 +226,8 @@ class AnalyzeCompileFailurePipelineTest(wf_testcase.WaterfallTestCase):
             build_number=build_number),
         heuristic_result=heuristic_result,
         build_completed=False,
-        force=False)
+        force=False,
+        try_job_without_heuristic=True)
     mocked_pipeline.assert_called_once_with(start_try_job_parames)
     mocked_pipeline.assert_has_calls(
         [mock.call().start(queue_name=constants.WATERFALL_ANALYSIS_QUEUE)])
