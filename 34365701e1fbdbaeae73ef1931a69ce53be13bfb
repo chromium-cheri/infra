@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "3b78c9df_ea077cb6",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-24T12:33:59Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to document that it\u0027s rounded to nearest second, as this description is already long enough and it\u0027s not really material for users. You could have it error out if the value is between 0 and 10 second, which will be more informative.",
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3946e5f_c7e3dd4d",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-24T12:33:59Z",
+      "side": 1,
+      "message": "I wonder why you use err as a named return value here as you are not using a defer anyway. It makes the code less readable IMHO and it increases the risk of accidental aliasing.",
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6edfc459_653abc23",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-24T12:33:59Z",
+      "side": 1,
+      "message": "On the other hand, I\u0027d like this to be caught if it ever errors out, which could easily happen on Windows. In this case this would warrant a named return value.",
+      "revId": "34365701e1fbdbaeae73ef1931a69ce53be13bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cefb7299_c9a3cf5a",
         "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
         "patchSetId": 2
