@@ -80,11 +80,11 @@ func (i *Issue) Validate() error {
 
 // Validate checks the message for errors.
 func (i *InsertIssueRequest) Validate() error {
-	if i.ProjectId == "" {
-		return fmt.Errorf("no projectId")
-	}
 	if err := i.Issue.Validate(); err != nil {
 		return fmt.Errorf("issue: %s", err)
+	}
+	if i.Issue.ProjectId == "" {
+		return fmt.Errorf("no projectId")
 	}
 	if i.Issue.Id != 0 {
 		return fmt.Errorf("issue: must not have id")
