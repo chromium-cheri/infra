@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"golang.org/x/net/context"
 
@@ -45,6 +46,12 @@ of this command (stdout) to an intermediate file for quick edits.
 
 			ret.Flags.Var(&ret.overrides, "O",
 				"(repeatable) override a repo dependency. Takes a parameter of `project_id=/path/to/local/repo`.")
+
+			ret.Flags.DurationVar(&ret.debugSleep, "debug", 0,
+				"Injects an extra 'sleep' into the recipe shim which will sleep for the "+
+					"designated amount of time to allow SSH debugging of failed recipe state. "+
+					"This accepts a duration like `2h`. Valid units are 's', 'm', or 'h'. "+
+					"Rounds to the nearest second.")
 			return ret
 		},
 	}
@@ -55,6 +62,8 @@ type cmdEditRecipeBundle struct {
 
 	logCfg    logging.Config
 	authFlags authcli.Flags
+
+	debugSleep time.Duration
 
 	overrides stringmapflag.Value
 }
@@ -92,7 +101,23 @@ func (c *cmdEditRecipeBundle) validateFlags(ctx context.Context, args []string) 
 		}
 	}
 
+	if c.debugSleep < 0 {
+		err = errors.Reason(
+			"-debug %q: duration may not be negative", c.debugSleep).Err()
+		return
+	}
+
 	return c.authFlags.Options()
+}
+
+func appendText(path, fmtStr string, items ...interface{}) (err error) {
+	file, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0666)
+	if err != nil {
+		return
+	}
+	defer file.Close()
+	_, err = fmt.Fprintf(file, fmtStr, items...)
+	return
 }
 
 func (c *cmdEditRecipeBundle) prepBundle(ctx context.Context, recipesPy, subdir string) (string, error) {
@@ -100,6 +125,12 @@ func (c *cmdEditRecipeBundle) prepBundle(ctx context.Context, recipesPy, subdir 
 	if err != nil {
 		return "", errors.Annotate(err, "generating bundle tempdir").Err()
 	}
+	defused := false
+	defer func() {
+		if !defused {
+			os.RemoveAll(retDir)
+		}
+	}()
 
 	args := []string{
 		recipesPy,
@@ -117,10 +148,23 @@ func (c *cmdEditRecipeBundle) prepBundle(ctx context.Context, recipesPy, subdir 
 		cmd.Stderr = os.Stderr
 	}
 	if err := cmdErr(cmd.Run(), "creating bundle"); err != nil {
-		os.RemoveAll(retDir)
 		return "", err
 	}
+	if c.debugSleep != 0 {
+		fname := filepath.Join(retDir, subdir, "recipes")
+		seconds := c.debugSleep / time.Second
+		msg := "echo ENTERING DEBUG SLEEP. SSH to the bot to debug."
 
+		if err = appendText(fname, "\n%s\nsleep %d\n", msg, seconds); err != nil {
+			return "", err
+		}
+		// Wait for a bogus event that won't occur... Windows sucks, amirite?
+		if err = appendText(fname+".bat", "\r\n%s\r\nwaitfor /t %d DebugSessionEnd\r\n", msg, seconds); err != nil {
+			return "", err
+		}
+	}
+
+	defused = true
 	return retDir, nil
 }
 
