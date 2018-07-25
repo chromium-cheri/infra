@@ -2,6 +2,115 @@
   "comments": [
     {
       "key": {
+        "uuid": "ffafdde4_89827d8a",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "this list of args is likely to change in the future. Consider putting args to a struct so that you don\u0027t have to update all callsite each time arg list is changed",
+      "range": {
+        "startLine": 33,
+        "startChar": 65,
+        "endLine": 33,
+        "endChar": 163
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5f927c_a69f2f1b",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "i expect all methods of buildbucketServer to have this parameter. Consider moving it to a field of buildbucketServer",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610f5b02_52304f54",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "logging an error and returning it is an antipattern because the caller may log it too \u003d\u003e double, triple, etc logging.\n\nonly return annotated error, everywhere",
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252aa357_beae5aa5",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "please use https://godoc.org/go.chromium.org/luci/common/errors#Annotate\n\neverywhere",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6406dbd0_3537a10d",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "i find this confusing. This may happen if type of worker impl is unknown, not necessarily if worker.Impl is nil. Consider simplification:\n\n  recipe :\u003d worker.Impl.(*admin.Worker_Recipe)\n  if recipe \u003d\u003d nil {\n     return error here\n  }",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25c0ef12_f0131df4",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 6
@@ -18,6 +127,29 @@
         "startChar": 0,
         "endLine": 81,
         "endChar": 2
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783826ab_ca83c2ad",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "this will be const STATUS_UNSPECIFIED because \"status\" is not amongst requested fields in L113\n\nconsider !build.Status.Ended()\nhttps://godoc.org/go.chromium.org/luci/buildbucket/proto#Status.Ended",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 16
       },
       "revId": "633d205df8881960aabf90658f46d44870f58f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -42,6 +174,23 @@
         "endLine": 135,
         "endChar": 2
       },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac2a724_f4c21698",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T20:27:08Z",
+      "side": 1,
+      "message": "you have 3 if cases: 1) build didn\u0027t finish 2) build failed 3) build is successful\n\ni think using switch would be more readable",
       "revId": "633d205df8881960aabf90658f46d44870f58f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
