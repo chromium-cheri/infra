@@ -15,6 +15,7 @@
 package app
 
 import (
+	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/cron"
 	"infra/appengine/crosskylabadmin/app/frontend"
 	"net/http"
@@ -31,7 +32,7 @@ func init() {
 	mathrand.SeedRandomly()
 
 	r := router.New()
-	mwBase := standard.Base()
+	mwBase := standard.Base().Extend(config.Middleware)
 
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
