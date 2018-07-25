@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5abb7e_da84076a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-25T23:54:39Z",
+      "side": 1,
+      "message": "Use \"golang.org/x/net/context\" for now (the other files use it too)",
+      "revId": "1847b3576fae17d2e7aaaf8be73155dd0720f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff12c35_9196a124",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-25T23:54:39Z",
+      "side": 1,
+      "message": "nit: By convention we generally use dummy global variables instead.\n\nvar contextKey \u003d \"context key for blah\"\n\n....\n  return c.Value(\u0026contextKey).(*Config)\n...",
+      "revId": "1847b3576fae17d2e7aaaf8be73155dd0720f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75aa30a9_1f928dd3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-25T23:54:39Z",
+      "side": 1,
+      "message": "Middleware loads the service config and installs it into the context.",
+      "revId": "1847b3576fae17d2e7aaaf8be73155dd0720f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ae7723_423eb805",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-25T23:54:39Z",
+      "side": 1,
+      "message": "net/http (native import) should be on top, in its own section",
+      "revId": "1847b3576fae17d2e7aaaf8be73155dd0720f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72b9db2_db01624f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-07-25T23:54:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t use mwBase, is that intentional?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "1847b3576fae17d2e7aaaf8be73155dd0720f851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
