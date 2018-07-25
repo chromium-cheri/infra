@@ -194,6 +194,30 @@
       "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee13b349_8bb53b96",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-25T19:27:28Z",
+      "side": 1,
+      "message": "this is highly unlikely. Buildbucket controls access and same cr-buildbucket.appspot.com serves both public and internal builds. Maintaining multiple instances of buildbucket is extra pain.",
+      "parentUuid": "83338891_73c2575a",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 60
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
