@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac16989c_3892d803",
+        "filename": "appengine/findit/dto/start_try_job_inputs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T19:10:50Z",
+      "side": 1,
+      "message": "is it possible to rename this file something else? Flake Try jobs don\u0027t rely on the stuff in here and can be misleading",
+      "revId": "37721c791fb0e40785e7f274655e23e81b434a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9cb78f_43ebb74c",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T19:10:50Z",
+      "side": 1,
+      "message": "unrelated: any plans to make this pipeline in the new style too?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "37721c791fb0e40785e7f274655e23e81b434a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271928fa_9ec1fbcb",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T19:10:50Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "37721c791fb0e40785e7f274655e23e81b434a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a192408_4e7e9d10",
+        "filename": "appengine/findit/pipelines/compile_failure/test/analyze_compile_failure_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T19:10:50Z",
+      "side": 1,
+      "message": "nit: start_try_job_params, same below",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "37721c791fb0e40785e7f274655e23e81b434a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090c73f8_f18592b5",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T19:10:50Z",
+      "side": 1,
+      "message": "this looks a bit cryptic, how about break it into a few more lines?",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 404,
+        "endChar": 38
+      },
+      "revId": "37721c791fb0e40785e7f274655e23e81b434a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
