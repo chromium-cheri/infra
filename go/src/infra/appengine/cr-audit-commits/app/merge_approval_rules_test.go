@@ -89,7 +89,15 @@ func TestMergeApprovalRules(t *testing.T) {
 				cl: &monorail.ListCommentsResponse{
 					Items: []*monorail.Comment{
 						{
-							Content: "This change has a merge approval label Labels: Merge-Approved-65",
+							Author: &monorail.AtomPerson{Name: "cmasso@chromium.org"},
+							Updates: &monorail.Update{
+								Status: "Fixed",
+								Labels: []string{
+									"-Hotlist-Merge-Review",
+									"-Merge-Review-65",
+									"Merge-Approved-65",
+								},
+							},
 						},
 					},
 				},
