@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bafeaa8e_79ff8524",
+        "filename": "go/src/infra/tricium/functions/cpplint/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Remove empty line",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cdd0d87_92bef4d4",
+        "filename": "go/src/infra/tricium/functions/cpplint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Can be a single line with rm -rf",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6222aa04_5e8b20db",
+        "filename": "go/src/infra/tricium/functions/cpplint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "remove empty lines",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a2cb5f_c04891c2",
+        "filename": "go/src/infra/tricium/functions/cpplint/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Remove empty line",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91dccdc_64869b32",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint.infra_testing",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "same",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9f7838_46e4d7eb",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "2018",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99db1dd_71693d81",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Please use goimports -w, which will manage your imports automatically.\n\nhttps://godoc.org/golang.org/x/tools/cmd/goimports",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b087b1dd_a2f9f9de",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "I forgot to note; if the command line length is more than the value printed by `getconf ARG_MAX`, the command will fail.\n\nThis will happen in degenerate cases where for example all the source files in src.git are touched.",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e496054_dbd2d43c",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "go func() {\n  scanCpplintOutput(scanner, output)\n  done \u003c- true\n}()\n\nwould save you from needing lines 111-115.",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5002ed9c_b770681f",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "It\u0027s not efficient to compile the regex at every single line. Make this a global variable instead, e.g. line 27 could be:\n\n  var msgRe \u003d regexp.MustCompile(`^(.+):([0-9]+):  (.+)  \\[(.+)/(.+)\\] \\[([1-5])\\]`)",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9a0721_6c259bd9",
+        "filename": "go/src/infra/tricium/functions/cpplint/test/test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Please remove trailing white spaces, here and line 100, 105, 115. (Unless it\u0027s part of the test?)",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07449d60_3d0f2bc3",
+        "filename": "go/src/infra/tricium/functions/cpplint/test/tricium/data/files.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-25T21:31:51Z",
+      "side": 1,
+      "message": "Empty line",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
