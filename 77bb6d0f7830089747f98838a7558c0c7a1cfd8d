@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fe633a1_08f80f2f",
+        "filename": "appengine/findit/dto/start_try_job_inputs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-25T18:58:08Z",
+      "side": 1,
+      "message": "nit: this may be a bit confusing when passed false vs true, how about reverse its function and rename it \u0027try_job_with_heuristic\u0027 so it\u0027s a bit easier to understand? Passing False (even if functionally correct) has a double negative and can be confusing",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "77bb6d0f7830089747f98838a7558c0c7a1cfd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
