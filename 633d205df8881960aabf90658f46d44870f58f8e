@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c0ef12_f0131df4",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-25T17:55:20Z",
+      "side": 1,
+      "message": "Optional: You could extract a helper function to construct the request (given the worker, pubsub userdata and tags) and/or maybe a sub function to make just the parameters part given the worker; one possible benefit of extracting it would be that you could then unit-test that part.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3881f1c_ed40f71d",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-25T17:55:20Z",
+      "side": 1,
+      "message": "Optional: Similarly you could extract a helper function to convert from a build to a CollectRequest, and unit test.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

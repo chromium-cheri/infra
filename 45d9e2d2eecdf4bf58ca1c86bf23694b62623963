@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "94a3406d_30984bfe",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-25T17:55:20Z",
+      "side": 1,
+      "message": "Right -- recently there was an issue where some proto messages (data types like results) were being serialized with jsonpb and some with json, which caused some issues. The reason for using jsonpb in the first place is that (according to the jsonpb documentation), the standard json one doesn\u0027t always work correctly for proto messages. But for non-proto-messages, there\u0027s no reason to use jsonpb.",
+      "parentUuid": "8f1cdea4_6f1ef939",
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb7beaa_09212477",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 3
@@ -143,6 +161,30 @@
       "writtenOn": "2018-07-19T17:25:59Z",
       "side": 1,
       "message": "This currently just uses the swarming server URL from the proto -- should there be a separate proto field for the buildbucket serverURL?",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 60
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83338891_73c2575a",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-25T17:55:20Z",
+      "side": 1,
+      "message": "I believe so, good point; swarming server for public stuff should be chromium-swarm.appspot.com whereas buildbucket server for public stuff should be cr-buildbucket.appspot.com.\n\nNodir - if we have a separate \"internal\" tricium instance, might it need a separate buildbucket instance to talk to? Might it be the case that we may want to use a separate buildbucket server for separate tricium instance sometime?",
+      "parentUuid": "ed064eea_ced0b9c8",
       "range": {
         "startLine": 148,
         "startChar": 51,
