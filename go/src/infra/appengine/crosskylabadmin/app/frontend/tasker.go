@@ -48,28 +48,6 @@ type TaskerServerImpl struct {
 }
 
 // TriggerRepairOnIdle implements the fleet.TaskerService method.
-func (tsi *TaskerServerImpl) TriggerRepairOnIdle(c context.Context, req *fleet.TriggerRepairOnIdleRequest) (resp *fleet.TaskerTasksResponse, err error) {
-	defer func() {
-		err = grpcutil.GRPCifyAndLogErr(c, err)
-	}()
-
-	if err := req.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
-	}
-	sc, err := tsi.SwarmingClient(c, swarmingInstance)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
-	}
-
-	bses, err := getBotSummariesFromDatastore(c, req.Selectors)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain requested bots from datastore").Err()
-	}
-	return createTasksPerBot(bses, func(bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
-		return triggerRepairOnIdleForBot(c, sc, req, bse)
-	})
-}
-
 func triggerRepairOnIdleForBot(c context.Context, sc clients.SwarmingClient, req *fleet.TriggerRepairOnIdleRequest, bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
 	idle, err := getIdleDuration(c, sc, bse.BotID)
 	if err != nil {

@@ -27,6 +27,8 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
@@ -35,6 +37,28 @@ import (
 // TrackerServerImpl implements the fleet.TrackerServer interface.
 type TrackerServerImpl struct {
 	clients.SwarmingFactory
+}
+
+func (tsi *TaskerServerImpl) TriggerRepairOnIdle(c context.Context, req *fleet.TriggerRepairOnIdleRequest) (resp *fleet.TaskerTasksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(c, err)
+	}()
+
+	if err := req.Validate(); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+	sc, err := tsi.SwarmingClient(c, swarmingInstance)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	bses, err := getBotSummariesFromDatastore(c, req.Selectors)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain requested bots from datastore").Err()
+	}
+	return createTasksPerBot(bses, func(bse *fleetBotSummaryEntity) (*fleet.TaskerBotTasks, error) {
+		return triggerRepairOnIdleForBot(c, sc, req, bse)
+	})
 }
 
 // RefreshBots implements the fleet.Tracker.RefreshBots() method.
