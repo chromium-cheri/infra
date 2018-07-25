@@ -539,6 +539,96 @@ _LISTCOMMENTSRESPONSE = _descriptor.Descriptor(
 )
 
 
+_LISTACTIVITIESREQUEST = _descriptor.Descriptor(
+  name='ListActivitiesRequest',
+  full_name='monorail.ListActivitiesRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='trace', full_name='monorail.ListActivitiesRequest.trace', index=0,
+      number=1, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+    _descriptor.FieldDescriptor(
+      name='user_ref', full_name='monorail.ListActivitiesRequest.user_ref', index=1,
+      number=2, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+    _descriptor.FieldDescriptor(
+      name='before', full_name='monorail.ListActivitiesRequest.before', index=2,
+      number=3, type=3, cpp_type=2, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+    _descriptor.FieldDescriptor(
+      name='after', full_name='monorail.ListActivitiesRequest.after', index=3,
+      number=4, type=3, cpp_type=2, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=1100,
+  serialized_end=1230,
+)
+
+
+_LISTACTIVITIESRESPONSE = _descriptor.Descriptor(
+  name='ListActivitiesResponse',
+  full_name='monorail.ListActivitiesResponse',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='comments', full_name='monorail.ListActivitiesResponse.comments', index=0,
+      number=1, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+    _descriptor.FieldDescriptor(
+      name='issue_summaries', full_name='monorail.ListActivitiesResponse.issue_summaries', index=1,
+      number=2, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      options=None),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=1232,
+  serialized_end=1342,
+)
+
+
 _DELETECOMMENTREQUEST = _descriptor.Descriptor(
   name='DeleteCommentRequest',
   full_name='monorail.DeleteCommentRequest',
@@ -586,8 +676,18 @@ _DELETECOMMENTREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=1345,
+  serialized_end=1483,
+=======
+  serialized_start=1200,
+  serialized_end=1338,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=1383,
   serialized_end=1521,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -729,8 +829,18 @@ _ISSUEDELTA = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=1486,
+  serialized_end=2280,
+=======
+  serialized_start=1341,
+  serialized_end=2135,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=1524,
   serialized_end=2318,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -802,8 +912,18 @@ _UPDATEAPPROVALREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=2283,
+  serialized_end=2517,
+=======
+  serialized_start=2138,
+  serialized_end=2396,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=2321,
   serialized_end=2579,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -868,8 +988,18 @@ _APPROVALDELTA = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=2520,
+  serialized_end=2809,
+=======
+  serialized_start=2399,
+  serialized_end=2688,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=2582,
   serialized_end=2871,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -899,8 +1029,18 @@ _UPDATEAPPROVALRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=2811,
+  serialized_end=2873,
+=======
+  serialized_start=2690,
+  serialized_end=2752,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=2873,
   serialized_end=2935,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -972,8 +1112,18 @@ _ISSUESNAPSHOTREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=2876,
+  serialized_end=3055,
+=======
+  serialized_start=2755,
+  serialized_end=2934,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=2938,
   serialized_end=3117,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -1010,8 +1160,18 @@ _ISSUESNAPSHOTCOUNT = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=3057,
+  serialized_end=3111,
+=======
+  serialized_start=2936,
+  serialized_end=2990,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=3119,
   serialized_end=3173,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 
@@ -1048,8 +1208,18 @@ _ISSUESNAPSHOTRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
+<<<<<<< HEAD
+<<<<<<< HEAD
+  serialized_start=3113,
+  serialized_end=3217,
+=======
+  serialized_start=2992,
+  serialized_end=3096,
+>>>>>>> fd059ace316e4dbcaa5afdcec9ed4a855c4f3c65
+=======
   serialized_start=3175,
   serialized_end=3279,
+>>>>>>> 3ffebc1877187468c343d493f088a22816cce560
 )
 
 _CREATEISSUEREQUEST.fields_by_name['trace'].message_type = api_dot_api__proto_dot_common__pb2._REQUESTTRACE
@@ -1071,6 +1241,10 @@ _ISISSUESTARREDREQUEST.fields_by_name['issue_ref'].message_type = api_dot_api__p
 _LISTCOMMENTSREQUEST.fields_by_name['trace'].message_type = api_dot_api__proto_dot_common__pb2._REQUESTTRACE
 _LISTCOMMENTSREQUEST.fields_by_name['issue_ref'].message_type = api_dot_api__proto_dot_common__pb2._ISSUEREF
 _LISTCOMMENTSRESPONSE.fields_by_name['comments'].message_type = api_dot_api__proto_dot_issue__objects__pb2._COMMENT
+_LISTACTIVITIESREQUEST.fields_by_name['trace'].message_type = api_dot_api__proto_dot_common__pb2._REQUESTTRACE
+_LISTACTIVITIESREQUEST.fields_by_name['user_ref'].message_type = api_dot_api__proto_dot_common__pb2._USERREF
+_LISTACTIVITIESRESPONSE.fields_by_name['comments'].message_type = api_dot_api__proto_dot_issue__objects__pb2._COMMENT
+_LISTACTIVITIESRESPONSE.fields_by_name['issue_summaries'].message_type = api_dot_api__proto_dot_issue__objects__pb2._ISSUESUMMARY
 _DELETECOMMENTREQUEST.fields_by_name['trace'].message_type = api_dot_api__proto_dot_common__pb2._REQUESTTRACE
 _DELETECOMMENTREQUEST.fields_by_name['issue_ref'].message_type = api_dot_api__proto_dot_common__pb2._ISSUEREF
 _ISSUEDELTA.fields_by_name['status'].message_type = google_dot_protobuf_dot_wrappers__pb2._STRINGVALUE
@@ -1116,6 +1290,8 @@ DESCRIPTOR.message_types_by_name['IsIssueStarredRequest'] = _ISISSUESTARREDREQUE
 DESCRIPTOR.message_types_by_name['IsIssueStarredResponse'] = _ISISSUESTARREDRESPONSE
 DESCRIPTOR.message_types_by_name['ListCommentsRequest'] = _LISTCOMMENTSREQUEST
 DESCRIPTOR.message_types_by_name['ListCommentsResponse'] = _LISTCOMMENTSRESPONSE
+DESCRIPTOR.message_types_by_name['ListActivitiesRequest'] = _LISTACTIVITIESREQUEST
+DESCRIPTOR.message_types_by_name['ListActivitiesResponse'] = _LISTACTIVITIESRESPONSE
 DESCRIPTOR.message_types_by_name['DeleteCommentRequest'] = _DELETECOMMENTREQUEST
 DESCRIPTOR.message_types_by_name['IssueDelta'] = _ISSUEDELTA
 DESCRIPTOR.message_types_by_name['UpdateApprovalRequest'] = _UPDATEAPPROVALREQUEST
@@ -1215,6 +1391,20 @@ ListCommentsResponse = _reflection.GeneratedProtocolMessageType('ListCommentsRes
   # @@protoc_insertion_point(class_scope:monorail.ListCommentsResponse)
   ))
 _sym_db.RegisterMessage(ListCommentsResponse)
+
+ListActivitiesRequest = _reflection.GeneratedProtocolMessageType('ListActivitiesRequest', (_message.Message,), dict(
+  DESCRIPTOR = _LISTACTIVITIESREQUEST,
+  __module__ = 'api.api_proto.issues_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.ListActivitiesRequest)
+  ))
+_sym_db.RegisterMessage(ListActivitiesRequest)
+
+ListActivitiesResponse = _reflection.GeneratedProtocolMessageType('ListActivitiesResponse', (_message.Message,), dict(
+  DESCRIPTOR = _LISTACTIVITIESRESPONSE,
+  __module__ = 'api.api_proto.issues_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.ListActivitiesResponse)
+  ))
+_sym_db.RegisterMessage(ListActivitiesResponse)
 
 DeleteCommentRequest = _reflection.GeneratedProtocolMessageType('DeleteCommentRequest', (_message.Message,), dict(
   DESCRIPTOR = _DELETECOMMENTREQUEST,
