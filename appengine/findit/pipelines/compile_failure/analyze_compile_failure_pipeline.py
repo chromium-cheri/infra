@@ -85,7 +85,6 @@ class AnalyzeCompileFailurePipeline(BasePipeline):
         'signals': signals,
         'heuristic_result': None
     }
-    print heuristic_result
     start_compile_try_job_input = StartCompileTryJobInput(
         build_key=BuildKey(
             master_name=self.master_name,
@@ -94,7 +93,8 @@ class AnalyzeCompileFailurePipeline(BasePipeline):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=self.build_completed,
-        force=self.force)
+        force=self.force,
+        try_job_with_heuristic=False)
     try_job_pipeline = StartCompileTryJobPipeline(start_compile_try_job_input)
     try_job_pipeline.target = appengine_util.GetTargetNameForModule(
         constants.WATERFALL_BACKEND)
@@ -141,7 +141,8 @@ class AnalyzeCompileFailurePipeline(BasePipeline):
               build_number=build_number),
           heuristic_result=heuristic_result,
           build_completed=build_completed,
-          force=force)
+          force=force,
+          try_job_with_heuristic=True)
       yield StartCompileTryJobPipeline(start_compile_try_job_input)
       # Report event to BQ.
       report_event_input = pipelines.CreateInputObjectInstance(

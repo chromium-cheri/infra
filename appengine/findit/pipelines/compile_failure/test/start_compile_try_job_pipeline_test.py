@@ -4,6 +4,7 @@
 
 import mock
 
+from common.monitoring import aborted_pipelines
 from common.waterfall import failure_type
 from dto.start_try_job_inputs import StartCompileTryJobInput
 from gae_libs.pipelines import pipeline_handlers
@@ -39,7 +40,8 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=False,
-        force=False)
+        force=False,
+        try_job_with_heuristic=True)
     pipeline = StartCompileTryJobPipeline(start_try_job_parames)
     result = pipeline.RunImpl(start_try_job_parames)
     self.assertEqual(list(result), [])
@@ -135,7 +137,8 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=True,
-        force=False)
+        force=False,
+        try_job_with_heuristic=True)
     pipeline = StartCompileTryJobPipeline(start_try_job_parames)
     pipeline.start()
     self.execute_queued_tasks()
@@ -214,7 +217,8 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=True,
-        force=False)
+        force=False,
+        try_job_with_heuristic=True)
     pipeline = StartCompileTryJobPipeline(start_try_job_parames)
     pipeline.start()
     self.execute_queued_tasks()
@@ -234,7 +238,8 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=True,
-        force=False)
+        force=False,
+        try_job_with_heuristic=True)
     pipeline = StartCompileTryJobPipeline(start_try_job_parames)
     result = pipeline.RunImpl(start_try_job_parames)
     self.assertEqual(list(result), [])
@@ -261,8 +266,33 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=CompileHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         build_completed=True,
-        force=False)
+        force=False,
+        try_job_with_heuristic=True)
     pipeline = StartCompileTryJobPipeline(start_try_job_params)
     result = pipeline.RunImpl(start_try_job_params)
     self.assertEqual(list(result), [])
     self.assertFalse(mock_pipeline.called)
+
+  @mock.patch.object(aborted_pipelines, 'increment')
+  def testOnAbortResumedTryJob(self, mock_mon):
+    params = StartCompileTryJobInput(
+        build_key=BuildKey(master_name='m', builder_name='b', build_number=1),
+        build_completed=True,
+        force=False,
+        heuristic_result=None,
+        try_job_with_heuristic=False)
+    pipeline = StartCompileTryJobPipeline(params)
+    pipeline.OnAbort(params)
+    mock_mon.assert_called_once_with({'type': 'compile'})
+
+  @mock.patch.object(aborted_pipelines, 'increment')
+  def testOnAbort(self, mock_mon):
+    params = StartCompileTryJobInput(
+        build_key=BuildKey(master_name='m', builder_name='b', build_number=1),
+        build_completed=True,
+        force=False,
+        heuristic_result=None,
+        try_job_with_heuristic=True)
+    pipeline = StartCompileTryJobPipeline(params)
+    pipeline.OnAbort(params)
+    self.assertFalse(mock_mon.called)
