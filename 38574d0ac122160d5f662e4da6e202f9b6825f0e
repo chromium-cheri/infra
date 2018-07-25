@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b83c5f3_63355e39",
+        "filename": "appengine/monorail/sitewide/usercommits.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-25T23:41:14Z",
+      "side": 1,
+      "message": "Nit: It looks like time is no longer used. Can this import be deleted?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "38574d0ac122160d5f662e4da6e202f9b6825f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
