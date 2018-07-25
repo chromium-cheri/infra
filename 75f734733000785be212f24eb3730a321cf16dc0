@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed5a59a7_c73ac4da",
+        "filename": "go/src/infra/tricium/functions/cpplint/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bafeaa8e_79ff8524",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cdd0d87_92bef4d4",
         "filename": "go/src/infra/tricium/functions/cpplint/Makefile",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8851f21_4ca89e7e",
+        "filename": "go/src/infra/tricium/functions/cpplint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cdd0d87_92bef4d4",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "81e5ec8f_81caf4ce",
+        "filename": "go/src/infra/tricium/functions/cpplint/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6222aa04_5e8b20db",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a2cb5f_c04891c2",
         "filename": "go/src/infra/tricium/functions/cpplint/README.md",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e87d446_32bb9032",
+        "filename": "go/src/infra/tricium/functions/cpplint/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a2cb5f_c04891c2",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "960ff463_a1afd433",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint.infra_testing",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c91dccdc_64869b32",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b9f7838_46e4d7eb",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca62d352_8017cd88",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b9f7838_46e4d7eb",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c7bb290e_eff70c92",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99db1dd_71693d81",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b087b1dd_a2f9f9de",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207df3b2_a3826247",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done. I talked to Quinten about this and we came to the conclusion that setting a limit at ~10,000 files seems like a reasonable approach. My machine\u0027s ARG_MAX is about 2 million so I believe that we\u0027re safe with 10,000 files as a max.",
+      "parentUuid": "b087b1dd_a2f9f9de",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "645df98c_8ba14e58",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197cc922_142f46ad",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce11a5_28c5556b",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -181,6 +349,30 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b94b189_70405e20",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ce11a5_28c5556b",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "c9ee732b_18a25ddd",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d81f693f_5eb0a3e4",
+      "range": {
+        "startLine": 67,
+        "startChar": 42,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e496054_dbd2d43c",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -224,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "a139378a_81839fa8",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e496054_dbd2d43c",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5002ed9c_b770681f",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -238,6 +472,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc7668d_aad50ca2",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Agreed. Good catch!",
+      "parentUuid": "5002ed9c_b770681f",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +516,30 @@
     },
     {
       "key": {
+        "uuid": "6274be07_c738c10f",
+        "filename": "go/src/infra/tricium/functions/cpplint/test/test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "I\u0027ve never actually written any C++ code, so I just got this from github. However, the trailing spaces are part of the tests.",
+      "parentUuid": "1a9a0721_6c259bd9",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07449d60_3d0f2bc3",
         "filename": "go/src/infra/tricium/functions/cpplint/test/tricium/data/files.json",
         "patchSetId": 1
@@ -278,6 +554,24 @@
       "revId": "75f734733000785be212f24eb3730a321cf16dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14649633_9971c6d4",
+        "filename": "go/src/infra/tricium/functions/cpplint/test/tricium/data/files.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-07-25T22:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07449d60_3d0f2bc3",
+      "revId": "75f734733000785be212f24eb3730a321cf16dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
