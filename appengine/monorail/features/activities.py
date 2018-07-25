@@ -156,7 +156,7 @@ def GatherUpdatesData(
   if not user_ids and not project_ids:
     updates_data['no_stars'] = ezt.boolean(True)
     return updates_data
-    
+
   ascending = bool(mr.after)
   with mr.profiler.Phase('get activities'):
     comments = services.issue.GetIssueActivity(mr.cnxn, num=num,
