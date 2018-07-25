@@ -22,6 +22,30 @@
       "revId": "77bb6d0f7830089747f98838a7558c0c7a1cfd8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7be03f_e2a903c4",
+        "filename": "appengine/findit/dto/start_try_job_inputs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-25T20:24:03Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "3fe633a1_08f80f2f",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "77bb6d0f7830089747f98838a7558c0c7a1cfd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
