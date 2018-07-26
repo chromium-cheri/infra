@@ -14,14 +14,12 @@ from components import utils
 
 # Some of these imports are required to populate proto symbol db.
 from proto import common_pb2
-from proto import build_pb2
 from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
 from proto import step_pb2  # pylint: disable=unused-import
 
 from v2 import validation
 from v2 import default_field_masks
-import annotations
 import buildtags
 import model
 import search
@@ -131,7 +129,10 @@ def builds_to_v2_async(builds, build_mask):
 
 
 def build_predicate_to_search_query(predicate):
-  """Converts a rpc_pb2.BuildPredicate to search.Query."""
+  """Converts a rpc_pb2.BuildPredicate to search.Query.
+
+  Assumes predicate is valid.
+  """
   q = search.Query(
       tags=[buildtags.unparse(p.key, p.value) for p in predicate.tags],
       created_by=predicate.created_by or None,
@@ -161,6 +162,12 @@ def build_predicate_to_search_query(predicate):
     q.create_time_low = predicate.create_time.start_time.ToDatetime()
   if predicate.create_time.HasField('end_time'):
     q.create_time_high = predicate.create_time.end_time.ToDatetime()
+
+  # Filter by build range.
+  if predicate.HasField('build'):
+    # 0 means no boundary.
+    q.build_low = predicate.build.start_build_id or None
+    q.build_high = predicate.build.end_build_id or None
 
   return q
 
