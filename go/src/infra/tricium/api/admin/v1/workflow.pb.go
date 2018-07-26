@@ -6,18 +6,14 @@ package admin
 import proto "github.com/golang/protobuf/proto"
 import fmt "fmt"
 import math "math"
-import v1 "infra/tricium/api/v1"
+import tricium "infra/tricium/api/v1"
+import tricium2 "infra/tricium/api/v1"
+import tricium1 "infra/tricium/api/v1"
 
 // Reference imports to suppress errors if they are not otherwise used.
 var _ = proto.Marshal
 var _ = fmt.Errorf
 var _ = math.Inf
-
-// This is a compile-time assertion to ensure that this generated file
-// is compatible with the proto package it is being compiled against.
-// A compilation error at this line likely means your copy of the
-// proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 
 // Tricium workflow configuration.
 //
@@ -25,41 +21,19 @@ const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 // and contains information required for one workflow run.
 type Workflow struct {
 	// TODO(qyearsley): remove service_account if it is unused.
-	ServiceAccount string    `protobuf:"bytes,1,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
-	Workers        []*Worker `protobuf:"bytes,2,rep,name=workers,proto3" json:"workers,omitempty"`
-	SwarmingServer string    `protobuf:"bytes,3,opt,name=swarming_server,json=swarmingServer,proto3" json:"swarming_server,omitempty"`
-	IsolateServer  string    `protobuf:"bytes,4,opt,name=isolate_server,json=isolateServer,proto3" json:"isolate_server,omitempty"`
+	ServiceAccount string    `protobuf:"bytes,1,opt,name=service_account,json=serviceAccount" json:"service_account,omitempty"`
+	Workers        []*Worker `protobuf:"bytes,2,rep,name=workers" json:"workers,omitempty"`
+	SwarmingServer string    `protobuf:"bytes,3,opt,name=swarming_server,json=swarmingServer" json:"swarming_server,omitempty"`
+	IsolateServer  string    `protobuf:"bytes,4,opt,name=isolate_server,json=isolateServer" json:"isolate_server,omitempty"`
 	// Function definitions used for this workflow; these contain the function
 	// owner and component, to be used when filling out a bug filing template.
-	Functions            []*v1.Function `protobuf:"bytes,5,rep,name=functions,proto3" json:"functions,omitempty"`
-	XXX_NoUnkeyedLiteral struct{}       `json:"-"`
-	XXX_unrecognized     []byte         `json:"-"`
-	XXX_sizecache        int32          `json:"-"`
+	Functions []*tricium2.Function `protobuf:"bytes,5,rep,name=functions" json:"functions,omitempty"`
 }
 
-func (m *Workflow) Reset()         { *m = Workflow{} }
-func (m *Workflow) String() string { return proto.CompactTextString(m) }
-func (*Workflow) ProtoMessage()    {}
-func (*Workflow) Descriptor() ([]byte, []int) {
-	return fileDescriptor_workflow_86226f8c141dc0bd, []int{0}
-}
-func (m *Workflow) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Workflow.Unmarshal(m, b)
-}
-func (m *Workflow) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Workflow.Marshal(b, m, deterministic)
-}
-func (dst *Workflow) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Workflow.Merge(dst, src)
-}
-func (m *Workflow) XXX_Size() int {
-	return xxx_messageInfo_Workflow.Size(m)
-}
-func (m *Workflow) XXX_DiscardUnknown() {
-	xxx_messageInfo_Workflow.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Workflow proto.InternalMessageInfo
+func (m *Workflow) Reset()                    { *m = Workflow{} }
+func (m *Workflow) String() string            { return proto.CompactTextString(m) }
+func (*Workflow) ProtoMessage()               {}
+func (*Workflow) Descriptor() ([]byte, []int) { return fileDescriptor5, []int{0} }
 
 func (m *Workflow) GetServiceAccount() string {
 	if m != nil {
@@ -89,7 +63,7 @@ func (m *Workflow) GetIsolateServer() string {
 	return ""
 }
 
-func (m *Workflow) GetFunctions() []*v1.Function {
+func (m *Workflow) GetFunctions() []*tricium2.Function {
 	if m != nil {
 		return m.Functions
 	}
@@ -101,24 +75,24 @@ func (m *Workflow) GetFunctions() []*v1.Function {
 type Worker struct {
 	// Name of worker is combination of the function and platform name
 	// for which results are provided, e.g "GitFileIsolator_LINUX".
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,1,opt,name=name" json:"name,omitempty"`
 	// Includes data dependencies for runtime type checking.
 	// Platform-specific details are provided when required by the corresponding
 	// data type.
-	Needs               v1.Data_Type     `protobuf:"varint,2,opt,name=needs,proto3,enum=tricium.Data_Type" json:"needs,omitempty"`
-	NeedsForPlatform    v1.Platform_Name `protobuf:"varint,3,opt,name=needs_for_platform,json=needsForPlatform,proto3,enum=tricium.Platform_Name" json:"needs_for_platform,omitempty"`
-	Provides            v1.Data_Type     `protobuf:"varint,4,opt,name=provides,proto3,enum=tricium.Data_Type" json:"provides,omitempty"`
-	ProvidesForPlatform v1.Platform_Name `protobuf:"varint,5,opt,name=provides_for_platform,json=providesForPlatform,proto3,enum=tricium.Platform_Name" json:"provides_for_platform,omitempty"`
+	Needs               tricium.Data_Type      `protobuf:"varint,2,opt,name=needs,enum=tricium.Data_Type" json:"needs,omitempty"`
+	NeedsForPlatform    tricium1.Platform_Name `protobuf:"varint,3,opt,name=needs_for_platform,json=needsForPlatform,enum=tricium.Platform_Name" json:"needs_for_platform,omitempty"`
+	Provides            tricium.Data_Type      `protobuf:"varint,4,opt,name=provides,enum=tricium.Data_Type" json:"provides,omitempty"`
+	ProvidesForPlatform tricium1.Platform_Name `protobuf:"varint,5,opt,name=provides_for_platform,json=providesForPlatform,enum=tricium.Platform_Name" json:"provides_for_platform,omitempty"`
 	// Workers to run after this one.
-	Next []string `protobuf:"bytes,6,rep,name=next,proto3" json:"next,omitempty"`
+	Next []string `protobuf:"bytes,6,rep,name=next" json:"next,omitempty"`
 	// Name of the runtime platform configuration.
-	RuntimePlatform v1.Platform_Name `protobuf:"varint,7,opt,name=runtime_platform,json=runtimePlatform,proto3,enum=tricium.Platform_Name" json:"runtime_platform,omitempty"`
+	RuntimePlatform tricium1.Platform_Name `protobuf:"varint,7,opt,name=runtime_platform,json=runtimePlatform,enum=tricium.Platform_Name" json:"runtime_platform,omitempty"`
 	// Swarming dimensions for execution of the worker. These should be on the
 	// form "key:value", using keys and values known to the swarming service.
-	Dimensions []string `protobuf:"bytes,8,rep,name=dimensions,proto3" json:"dimensions,omitempty"`
+	Dimensions []string `protobuf:"bytes,8,rep,name=dimensions" json:"dimensions,omitempty"`
 	// List of cipd packages needed for the swarming task used to execute the
 	// worker.
-	CipdPackages []*v1.CipdPackage `protobuf:"bytes,9,rep,name=cipd_packages,json=cipdPackages,proto3" json:"cipd_packages,omitempty"`
+	CipdPackages []*tricium2.CipdPackage `protobuf:"bytes,9,rep,name=cipd_packages,json=cipdPackages" json:"cipd_packages,omitempty"`
 	// Types that are valid to be assigned to Impl:
 	//	*Worker_Cmd
 	//	*Worker_Recipe
@@ -126,45 +100,23 @@ type Worker struct {
 	// Deadline for execution of the worker in minutes. Note that this time
 	// should include the overhead of triggering the corresponding swarming task
 	// collecting result from it.
-	Deadline             int32    `protobuf:"varint,11,opt,name=deadline,proto3" json:"deadline,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Deadline int32 `protobuf:"varint,11,opt,name=deadline" json:"deadline,omitempty"`
 }
 
-func (m *Worker) Reset()         { *m = Worker{} }
-func (m *Worker) String() string { return proto.CompactTextString(m) }
-func (*Worker) ProtoMessage()    {}
-func (*Worker) Descriptor() ([]byte, []int) {
-	return fileDescriptor_workflow_86226f8c141dc0bd, []int{1}
-}
-func (m *Worker) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Worker.Unmarshal(m, b)
-}
-func (m *Worker) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Worker.Marshal(b, m, deterministic)
-}
-func (dst *Worker) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Worker.Merge(dst, src)
-}
-func (m *Worker) XXX_Size() int {
-	return xxx_messageInfo_Worker.Size(m)
-}
-func (m *Worker) XXX_DiscardUnknown() {
-	xxx_messageInfo_Worker.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Worker proto.InternalMessageInfo
+func (m *Worker) Reset()                    { *m = Worker{} }
+func (m *Worker) String() string            { return proto.CompactTextString(m) }
+func (*Worker) ProtoMessage()               {}
+func (*Worker) Descriptor() ([]byte, []int) { return fileDescriptor5, []int{1} }
 
 type isWorker_Impl interface {
 	isWorker_Impl()
 }
 
 type Worker_Cmd struct {
-	Cmd *v1.Cmd `protobuf:"bytes,10,opt,name=cmd,proto3,oneof"`
+	Cmd *tricium2.Cmd `protobuf:"bytes,10,opt,name=cmd,oneof"`
 }
 type Worker_Recipe struct {
-	Recipe *v1.Recipe `protobuf:"bytes,12,opt,name=recipe,proto3,oneof"`
+	Recipe *tricium2.Recipe `protobuf:"bytes,12,opt,name=recipe,oneof"`
 }
 
 func (*Worker_Cmd) isWorker_Impl()    {}
@@ -184,32 +136,32 @@ func (m *Worker) GetName() string {
 	return ""
 }
 
-func (m *Worker) GetNeeds() v1.Data_Type {
+func (m *Worker) GetNeeds() tricium.Data_Type {
 	if m != nil {
 		return m.Needs
 	}
-	return v1.Data_NONE
+	return tricium.Data_NONE
 }
 
-func (m *Worker) GetNeedsForPlatform() v1.Platform_Name {
+func (m *Worker) GetNeedsForPlatform() tricium1.Platform_Name {
 	if m != nil {
 		return m.NeedsForPlatform
 	}
-	return v1.Platform_ANY
+	return tricium1.Platform_ANY
 }
 
-func (m *Worker) GetProvides() v1.Data_Type {
+func (m *Worker) GetProvides() tricium.Data_Type {
 	if m != nil {
 		return m.Provides
 	}
-	return v1.Data_NONE
+	return tricium.Data_NONE
 }
 
-func (m *Worker) GetProvidesForPlatform() v1.Platform_Name {
+func (m *Worker) GetProvidesForPlatform() tricium1.Platform_Name {
 	if m != nil {
 		return m.ProvidesForPlatform
 	}
-	return v1.Platform_ANY
+	return tricium1.Platform_ANY
 }
 
 func (m *Worker) GetNext() []string {
@@ -219,11 +171,11 @@ func (m *Worker) GetNext() []string {
 	return nil
 }
 
-func (m *Worker) GetRuntimePlatform() v1.Platform_Name {
+func (m *Worker) GetRuntimePlatform() tricium1.Platform_Name {
 	if m != nil {
 		return m.RuntimePlatform
 	}
-	return v1.Platform_ANY
+	return tricium1.Platform_ANY
 }
 
 func (m *Worker) GetDimensions() []string {
@@ -233,21 +185,21 @@ func (m *Worker) GetDimensions() []string {
 	return nil
 }
 
-func (m *Worker) GetCipdPackages() []*v1.CipdPackage {
+func (m *Worker) GetCipdPackages() []*tricium2.CipdPackage {
 	if m != nil {
 		return m.CipdPackages
 	}
 	return nil
 }
 
-func (m *Worker) GetCmd() *v1.Cmd {
+func (m *Worker) GetCmd() *tricium2.Cmd {
 	if x, ok := m.GetImpl().(*Worker_Cmd); ok {
 		return x.Cmd
 	}
 	return nil
 }
 
-func (m *Worker) GetRecipe() *v1.Recipe {
+func (m *Worker) GetRecipe() *tricium2.Recipe {
 	if x, ok := m.GetImpl().(*Worker_Recipe); ok {
 		return x.Recipe
 	}
@@ -297,7 +249,7 @@ func _Worker_OneofUnmarshaler(msg proto.Message, tag, wire int, b *proto.Buffer)
 		if wire != proto.WireBytes {
 			return true, proto.ErrInternalBadWireType
 		}
-		msg := new(v1.Cmd)
+		msg := new(tricium2.Cmd)
 		err := b.DecodeMessage(msg)
 		m.Impl = &Worker_Cmd{msg}
 		return true, err
@@ -305,7 +257,7 @@ func _Worker_OneofUnmarshaler(msg proto.Message, tag, wire int, b *proto.Buffer)
 		if wire != proto.WireBytes {
 			return true, proto.ErrInternalBadWireType
 		}
-		msg := new(v1.Recipe)
+		msg := new(tricium2.Recipe)
 		err := b.DecodeMessage(msg)
 		m.Impl = &Worker_Recipe{msg}
 		return true, err
@@ -320,12 +272,12 @@ func _Worker_OneofSizer(msg proto.Message) (n int) {
 	switch x := m.Impl.(type) {
 	case *Worker_Cmd:
 		s := proto.Size(x.Cmd)
-		n += 1 // tag and wire
+		n += proto.SizeVarint(10<<3 | proto.WireBytes)
 		n += proto.SizeVarint(uint64(s))
 		n += s
 	case *Worker_Recipe:
 		s := proto.Size(x.Recipe)
-		n += 1 // tag and wire
+		n += proto.SizeVarint(12<<3 | proto.WireBytes)
 		n += proto.SizeVarint(uint64(s))
 		n += s
 	case nil:
@@ -340,11 +292,9 @@ func init() {
 	proto.RegisterType((*Worker)(nil), "admin.Worker")
 }
 
-func init() {
-	proto.RegisterFile("infra/tricium/api/admin/v1/workflow.proto", fileDescriptor_workflow_86226f8c141dc0bd)
-}
+func init() { proto.RegisterFile("infra/tricium/api/admin/v1/workflow.proto", fileDescriptor5) }
 
-var fileDescriptor_workflow_86226f8c141dc0bd = []byte{
+var fileDescriptor5 = []byte{
 	// 484 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x7c, 0x93, 0xcb, 0x6e, 0xdb, 0x3c,
 	0x10, 0x85, 0xa3, 0xdf, 0x97, 0xd8, 0xe3, 0x5b, 0x7e, 0xf6, 0x02, 0xc1, 0x8b, 0x56, 0x48, 0x51,

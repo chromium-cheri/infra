@@ -8,7 +8,7 @@ import prpc "go.chromium.org/luci/grpc/prpc"
 import proto "github.com/golang/protobuf/proto"
 import fmt "fmt"
 import math "math"
-import v1 "infra/tricium/api/v1"
+import tricium "infra/tricium/api/v1"
 
 import (
 	context "golang.org/x/net/context"
@@ -20,54 +20,26 @@ var _ = proto.Marshal
 var _ = fmt.Errorf
 var _ = math.Inf
 
-// This is a compile-time assertion to ensure that this generated file
-// is compatible with the proto package it is being compiled against.
-// A compilation error at this line likely means your copy of the
-// proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
-
 // LaunchRequest contains the details needed to launch a workflow for an analysis request.
 type LaunchRequest struct {
 	// The run ID created by a Tricium.Analyze call.
-	RunId int64 `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	RunId int64 `protobuf:"varint,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
 	// The name of the project in luci-config.
-	Project string `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	Project string `protobuf:"bytes,2,opt,name=project" json:"project,omitempty"`
 	// The full URL of the git repo used for this run.
-	GitUrl string `protobuf:"bytes,3,opt,name=git_url,json=gitUrl,proto3" json:"git_url,omitempty"`
+	GitUrl string `protobuf:"bytes,3,opt,name=git_url,json=gitUrl" json:"git_url,omitempty"`
 	// A git commit-ish, such as a Gerrit revision ref name like
 	// "refs/changes/34/1234/1", or any other ref name or commit hash.
 	// This is used in the GitFileDetails data type used to pull files.
-	GitRef string `protobuf:"bytes,4,opt,name=git_ref,json=gitRef,proto3" json:"git_ref,omitempty"`
+	GitRef string `protobuf:"bytes,4,opt,name=git_ref,json=gitRef" json:"git_ref,omitempty"`
 	// File metadata from the root of the Git repository.
-	Files                []*v1.Data_File `protobuf:"bytes,5,rep,name=files,proto3" json:"files,omitempty"`
-	XXX_NoUnkeyedLiteral struct{}        `json:"-"`
-	XXX_unrecognized     []byte          `json:"-"`
-	XXX_sizecache        int32           `json:"-"`
+	Files []*tricium.Data_File `protobuf:"bytes,5,rep,name=files" json:"files,omitempty"`
 }
 
-func (m *LaunchRequest) Reset()         { *m = LaunchRequest{} }
-func (m *LaunchRequest) String() string { return proto.CompactTextString(m) }
-func (*LaunchRequest) ProtoMessage()    {}
-func (*LaunchRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_launcher_95c4eaf00761fd08, []int{0}
-}
-func (m *LaunchRequest) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_LaunchRequest.Unmarshal(m, b)
-}
-func (m *LaunchRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_LaunchRequest.Marshal(b, m, deterministic)
-}
-func (dst *LaunchRequest) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_LaunchRequest.Merge(dst, src)
-}
-func (m *LaunchRequest) XXX_Size() int {
-	return xxx_messageInfo_LaunchRequest.Size(m)
-}
-func (m *LaunchRequest) XXX_DiscardUnknown() {
-	xxx_messageInfo_LaunchRequest.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_LaunchRequest proto.InternalMessageInfo
+func (m *LaunchRequest) Reset()                    { *m = LaunchRequest{} }
+func (m *LaunchRequest) String() string            { return proto.CompactTextString(m) }
+func (*LaunchRequest) ProtoMessage()               {}
+func (*LaunchRequest) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{0} }
 
 func (m *LaunchRequest) GetRunId() int64 {
 	if m != nil {
@@ -97,7 +69,7 @@ func (m *LaunchRequest) GetGitRef() string {
 	return ""
 }
 
-func (m *LaunchRequest) GetFiles() []*v1.Data_File {
+func (m *LaunchRequest) GetFiles() []*tricium.Data_File {
 	if m != nil {
 		return m.Files
 	}
@@ -105,34 +77,12 @@ func (m *LaunchRequest) GetFiles() []*v1.Data_File {
 }
 
 type LaunchResponse struct {
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *LaunchResponse) Reset()         { *m = LaunchResponse{} }
-func (m *LaunchResponse) String() string { return proto.CompactTextString(m) }
-func (*LaunchResponse) ProtoMessage()    {}
-func (*LaunchResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_launcher_95c4eaf00761fd08, []int{1}
-}
-func (m *LaunchResponse) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_LaunchResponse.Unmarshal(m, b)
-}
-func (m *LaunchResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_LaunchResponse.Marshal(b, m, deterministic)
-}
-func (dst *LaunchResponse) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_LaunchResponse.Merge(dst, src)
-}
-func (m *LaunchResponse) XXX_Size() int {
-	return xxx_messageInfo_LaunchResponse.Size(m)
-}
-func (m *LaunchResponse) XXX_DiscardUnknown() {
-	xxx_messageInfo_LaunchResponse.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_LaunchResponse proto.InternalMessageInfo
+func (m *LaunchResponse) Reset()                    { *m = LaunchResponse{} }
+func (m *LaunchResponse) String() string            { return proto.CompactTextString(m) }
+func (*LaunchResponse) ProtoMessage()               {}
+func (*LaunchResponse) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{1} }
 
 func init() {
 	proto.RegisterType((*LaunchRequest)(nil), "admin.LaunchRequest")
@@ -147,9 +97,8 @@ var _ grpc.ClientConn
 // is compatible with the grpc package it is being compiled against.
 const _ = grpc.SupportPackageIsVersion4
 
-// LauncherClient is the client API for Launcher service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
+// Client API for Launcher service
+
 type LauncherClient interface {
 	// Launch launches a workflow for provided request details.
 	Launch(ctx context.Context, in *LaunchRequest, opts ...grpc.CallOption) (*LaunchResponse, error)
@@ -181,14 +130,15 @@ func NewLauncherClient(cc *grpc.ClientConn) LauncherClient {
 
 func (c *launcherClient) Launch(ctx context.Context, in *LaunchRequest, opts ...grpc.CallOption) (*LaunchResponse, error) {
 	out := new(LaunchResponse)
-	err := c.cc.Invoke(ctx, "/admin.Launcher/Launch", in, out, opts...)
+	err := grpc.Invoke(ctx, "/admin.Launcher/Launch", in, out, c.cc, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// LauncherServer is the server API for Launcher service.
+// Server API for Launcher service
+
 type LauncherServer interface {
 	// Launch launches a workflow for provided request details.
 	Launch(context.Context, *LaunchRequest) (*LaunchResponse, error)
@@ -229,11 +179,9 @@ var _Launcher_serviceDesc = grpc.ServiceDesc{
 	Metadata: "infra/tricium/api/admin/v1/launcher.proto",
 }
 
-func init() {
-	proto.RegisterFile("infra/tricium/api/admin/v1/launcher.proto", fileDescriptor_launcher_95c4eaf00761fd08)
-}
+func init() { proto.RegisterFile("infra/tricium/api/admin/v1/launcher.proto", fileDescriptor2) }
 
-var fileDescriptor_launcher_95c4eaf00761fd08 = []byte{
+var fileDescriptor2 = []byte{
 	// 245 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x64, 0x8f, 0x41, 0x4b, 0xc3, 0x30,
 	0x18, 0x86, 0xa9, 0xb5, 0x9d, 0x46, 0x14, 0x09, 0x0e, 0xc3, 0x2e, 0x96, 0x9d, 0xea, 0x25, 0x61,

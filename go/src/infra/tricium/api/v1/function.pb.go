@@ -12,12 +12,6 @@ var _ = proto.Marshal
 var _ = fmt.Errorf
 var _ = math.Inf
 
-// This is a compile-time assertion to ensure that this generated file
-// is compatible with the proto package it is being compiled against.
-// A compilation error at this line likely means your copy of the
-// proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
-
 // Tricium functions; isolators and analyzers.
 type Function_Type int32
 
@@ -41,9 +35,7 @@ var Function_Type_value = map[string]int32{
 func (x Function_Type) String() string {
 	return proto.EnumName(Function_Type_name, int32(x))
 }
-func (Function_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{0, 0}
-}
+func (Function_Type) EnumDescriptor() ([]byte, []int) { return fileDescriptor2, []int{0, 0} }
 
 // Tricium function.
 //
@@ -54,75 +46,53 @@ type Function struct {
 	// The type of this function.
 	//
 	// This field is required.
-	Type Function_Type `protobuf:"varint,1,opt,name=type,proto3,enum=tricium.Function_Type" json:"type,omitempty"`
+	Type Function_Type `protobuf:"varint,1,opt,name=type,enum=tricium.Function_Type" json:"type,omitempty"`
 	// The name of the function.
 	//
 	// This name is used for selection, customization and reporting of
 	// progress/results. The name must be unique among Tricium function
 	// within a Tricium instance.
 	// This field is required.
-	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,2,opt,name=name" json:"name,omitempty"`
 	// Data needed by this function.
 	//
 	// This field is required.
-	Needs Data_Type `protobuf:"varint,3,opt,name=needs,proto3,enum=tricium.Data_Type" json:"needs,omitempty"`
+	Needs Data_Type `protobuf:"varint,3,opt,name=needs,enum=tricium.Data_Type" json:"needs,omitempty"`
 	// Data provided by this function.
 	//
 	// This field is required.
-	Provides Data_Type `protobuf:"varint,4,opt,name=provides,proto3,enum=tricium.Data_Type" json:"provides,omitempty"`
+	Provides Data_Type `protobuf:"varint,4,opt,name=provides,enum=tricium.Data_Type" json:"provides,omitempty"`
 	// Path filters for this function.
 	//
 	// Applicable when this function is an analyzer. Defined as a glob.
 	// The path filters only apply to the last part of the path.
-	PathFilters []string `protobuf:"bytes,5,rep,name=path_filters,json=pathFilters,proto3" json:"path_filters,omitempty"`
+	PathFilters []string `protobuf:"bytes,5,rep,name=path_filters,json=pathFilters" json:"path_filters,omitempty"`
 	// Email address of the owner of this function.
 	//
 	// This field is required.
-	Owner string `protobuf:"bytes,6,opt,name=owner,proto3" json:"owner,omitempty"`
+	Owner string `protobuf:"bytes,6,opt,name=owner" json:"owner,omitempty"`
 	// Monorail bug component for bug filing.
 	//
 	// This field is required.
-	MonorailComponent string `protobuf:"bytes,7,opt,name=monorail_component,json=monorailComponent,proto3" json:"monorail_component,omitempty"`
+	MonorailComponent string `protobuf:"bytes,7,opt,name=monorail_component,json=monorailComponent" json:"monorail_component,omitempty"`
 	// Function configuration options.
 	//
 	// These options enable projects to configure how a function behaves without
 	// customization via a new implementation. For instance, an analyzer function
 	// may expose the list of possible checks as configuration options.
-	ConfigDefs []*ConfigDef `protobuf:"bytes,8,rep,name=config_defs,json=configDefs,proto3" json:"config_defs,omitempty"`
+	ConfigDefs []*ConfigDef `protobuf:"bytes,8,rep,name=config_defs,json=configDefs" json:"config_defs,omitempty"`
 	// Function implementations.
 	//
 	// A function may run on many platforms and the implementation per platform
 	// may differ. When possible, an implementation may be shared between several
 	// platforms.
-	Impls                []*Impl  `protobuf:"bytes,9,rep,name=impls,proto3" json:"impls,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Impls []*Impl `protobuf:"bytes,9,rep,name=impls" json:"impls,omitempty"`
 }
 
-func (m *Function) Reset()         { *m = Function{} }
-func (m *Function) String() string { return proto.CompactTextString(m) }
-func (*Function) ProtoMessage()    {}
-func (*Function) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{0}
-}
-func (m *Function) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Function.Unmarshal(m, b)
-}
-func (m *Function) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Function.Marshal(b, m, deterministic)
-}
-func (dst *Function) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Function.Merge(dst, src)
-}
-func (m *Function) XXX_Size() int {
-	return xxx_messageInfo_Function.Size(m)
-}
-func (m *Function) XXX_DiscardUnknown() {
-	xxx_messageInfo_Function.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Function proto.InternalMessageInfo
+func (m *Function) Reset()                    { *m = Function{} }
+func (m *Function) String() string            { return proto.CompactTextString(m) }
+func (*Function) ProtoMessage()               {}
+func (*Function) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{0} }
 
 func (m *Function) GetType() Function_Type {
 	if m != nil {
@@ -193,37 +163,15 @@ func (m *Function) GetImpls() []*Impl {
 // is configured with a 'checks' flag.
 type ConfigDef struct {
 	// Name of configuration option.
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,1,opt,name=name" json:"name,omitempty"`
 	// Default value for the config, e.g., checks="all".
-	Default              string   `protobuf:"bytes,2,opt,name=default,proto3" json:"default,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Default string `protobuf:"bytes,2,opt,name=default" json:"default,omitempty"`
 }
 
-func (m *ConfigDef) Reset()         { *m = ConfigDef{} }
-func (m *ConfigDef) String() string { return proto.CompactTextString(m) }
-func (*ConfigDef) ProtoMessage()    {}
-func (*ConfigDef) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{1}
-}
-func (m *ConfigDef) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_ConfigDef.Unmarshal(m, b)
-}
-func (m *ConfigDef) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_ConfigDef.Marshal(b, m, deterministic)
-}
-func (dst *ConfigDef) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ConfigDef.Merge(dst, src)
-}
-func (m *ConfigDef) XXX_Size() int {
-	return xxx_messageInfo_ConfigDef.Size(m)
-}
-func (m *ConfigDef) XXX_DiscardUnknown() {
-	xxx_messageInfo_ConfigDef.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_ConfigDef proto.InternalMessageInfo
+func (m *ConfigDef) Reset()                    { *m = ConfigDef{} }
+func (m *ConfigDef) String() string            { return proto.CompactTextString(m) }
+func (*ConfigDef) ProtoMessage()               {}
+func (*ConfigDef) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{1} }
 
 func (m *ConfigDef) GetName() string {
 	if m != nil {
@@ -258,15 +206,15 @@ type Impl struct {
 	// the 'provides_for_platform' field. Either if these fields can be left
 	// out for implementations of functions not needing or providing
 	// platform-specific data.
-	NeedsForPlatform    Platform_Name `protobuf:"varint,1,opt,name=needs_for_platform,json=needsForPlatform,proto3,enum=tricium.Platform_Name" json:"needs_for_platform,omitempty"`
-	ProvidesForPlatform Platform_Name `protobuf:"varint,2,opt,name=provides_for_platform,json=providesForPlatform,proto3,enum=tricium.Platform_Name" json:"provides_for_platform,omitempty"`
+	NeedsForPlatform    Platform_Name `protobuf:"varint,1,opt,name=needs_for_platform,json=needsForPlatform,enum=tricium.Platform_Name" json:"needs_for_platform,omitempty"`
+	ProvidesForPlatform Platform_Name `protobuf:"varint,2,opt,name=provides_for_platform,json=providesForPlatform,enum=tricium.Platform_Name" json:"provides_for_platform,omitempty"`
 	// The platform to run this implementation on.
 	//
 	// This may be different from the platforms used to refine data-dependencies,
 	// as long as the data consumed/produced follows the specification.
-	RuntimePlatform Platform_Name `protobuf:"varint,3,opt,name=runtime_platform,json=runtimePlatform,proto3,enum=tricium.Platform_Name" json:"runtime_platform,omitempty"`
+	RuntimePlatform Platform_Name `protobuf:"varint,3,opt,name=runtime_platform,json=runtimePlatform,enum=tricium.Platform_Name" json:"runtime_platform,omitempty"`
 	// CIPD packages needed by this implementation.
-	CipdPackages []*CipdPackage `protobuf:"bytes,4,rep,name=cipd_packages,json=cipdPackages,proto3" json:"cipd_packages,omitempty"`
+	CipdPackages []*CipdPackage `protobuf:"bytes,4,rep,name=cipd_packages,json=cipdPackages" json:"cipd_packages,omitempty"`
 	// Types that are valid to be assigned to Impl:
 	//	*Impl_Recipe
 	//	*Impl_Cmd
@@ -276,45 +224,23 @@ type Impl struct {
 	// Note that this deadline includes the launch of a swarming task for the
 	// corresponding worker, and collection of results from that worker.
 	// Deadline should be given in seconds.
-	Deadline             int32    `protobuf:"varint,7,opt,name=deadline,proto3" json:"deadline,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Deadline int32 `protobuf:"varint,7,opt,name=deadline" json:"deadline,omitempty"`
 }
 
-func (m *Impl) Reset()         { *m = Impl{} }
-func (m *Impl) String() string { return proto.CompactTextString(m) }
-func (*Impl) ProtoMessage()    {}
-func (*Impl) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{2}
-}
-func (m *Impl) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Impl.Unmarshal(m, b)
-}
-func (m *Impl) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Impl.Marshal(b, m, deterministic)
-}
-func (dst *Impl) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Impl.Merge(dst, src)
-}
-func (m *Impl) XXX_Size() int {
-	return xxx_messageInfo_Impl.Size(m)
-}
-func (m *Impl) XXX_DiscardUnknown() {
-	xxx_messageInfo_Impl.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Impl proto.InternalMessageInfo
+func (m *Impl) Reset()                    { *m = Impl{} }
+func (m *Impl) String() string            { return proto.CompactTextString(m) }
+func (*Impl) ProtoMessage()               {}
+func (*Impl) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{2} }
 
 type isImpl_Impl interface {
 	isImpl_Impl()
 }
 
 type Impl_Recipe struct {
-	Recipe *Recipe `protobuf:"bytes,5,opt,name=recipe,proto3,oneof"`
+	Recipe *Recipe `protobuf:"bytes,5,opt,name=recipe,oneof"`
 }
 type Impl_Cmd struct {
-	Cmd *Cmd `protobuf:"bytes,6,opt,name=cmd,proto3,oneof"`
+	Cmd *Cmd `protobuf:"bytes,6,opt,name=cmd,oneof"`
 }
 
 func (*Impl_Recipe) isImpl_Impl() {}
@@ -435,12 +361,12 @@ func _Impl_OneofSizer(msg proto.Message) (n int) {
 	switch x := m.Impl.(type) {
 	case *Impl_Recipe:
 		s := proto.Size(x.Recipe)
-		n += 1 // tag and wire
+		n += proto.SizeVarint(5<<3 | proto.WireBytes)
 		n += proto.SizeVarint(uint64(s))
 		n += s
 	case *Impl_Cmd:
 		s := proto.Size(x.Cmd)
-		n += 1 // tag and wire
+		n += proto.SizeVarint(6<<3 | proto.WireBytes)
 		n += proto.SizeVarint(uint64(s))
 		n += s
 	case nil:
@@ -453,41 +379,19 @@ func _Impl_OneofSizer(msg proto.Message) (n int) {
 // Specification of a recipe for a recipe-based analyzer.
 type Recipe struct {
 	// Recipe CIPD package.
-	CipdPackage string `protobuf:"bytes,1,opt,name=cipd_package,json=cipdPackage,proto3" json:"cipd_package,omitempty"`
+	CipdPackage string `protobuf:"bytes,1,opt,name=cipd_package,json=cipdPackage" json:"cipd_package,omitempty"`
 	// CIPD package version.
-	CipdVersion string `protobuf:"bytes,2,opt,name=cipd_version,json=cipdVersion,proto3" json:"cipd_version,omitempty"`
+	CipdVersion string `protobuf:"bytes,2,opt,name=cipd_version,json=cipdVersion" json:"cipd_version,omitempty"`
 	// Extra recipe properties to add, as a JSON mapping of keys to values.
-	Properties string `protobuf:"bytes,3,opt,name=properties,proto3" json:"properties,omitempty"`
+	Properties string `protobuf:"bytes,3,opt,name=properties" json:"properties,omitempty"`
 	// Name of the recipe to run.
-	Name                 string   `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Name string `protobuf:"bytes,4,opt,name=name" json:"name,omitempty"`
 }
 
-func (m *Recipe) Reset()         { *m = Recipe{} }
-func (m *Recipe) String() string { return proto.CompactTextString(m) }
-func (*Recipe) ProtoMessage()    {}
-func (*Recipe) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{3}
-}
-func (m *Recipe) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Recipe.Unmarshal(m, b)
-}
-func (m *Recipe) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Recipe.Marshal(b, m, deterministic)
-}
-func (dst *Recipe) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Recipe.Merge(dst, src)
-}
-func (m *Recipe) XXX_Size() int {
-	return xxx_messageInfo_Recipe.Size(m)
-}
-func (m *Recipe) XXX_DiscardUnknown() {
-	xxx_messageInfo_Recipe.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Recipe proto.InternalMessageInfo
+func (m *Recipe) Reset()                    { *m = Recipe{} }
+func (m *Recipe) String() string            { return proto.CompactTextString(m) }
+func (*Recipe) ProtoMessage()               {}
+func (*Recipe) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{3} }
 
 func (m *Recipe) GetCipdPackage() string {
 	if m != nil {
@@ -520,37 +424,15 @@ func (m *Recipe) GetName() string {
 // Specification of a command.
 type Cmd struct {
 	// Executable binary.
-	Exec string `protobuf:"bytes,1,opt,name=exec,proto3" json:"exec,omitempty"`
+	Exec string `protobuf:"bytes,1,opt,name=exec" json:"exec,omitempty"`
 	// Arguments in order.
-	Args                 []string `protobuf:"bytes,2,rep,name=args,proto3" json:"args,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Args []string `protobuf:"bytes,2,rep,name=args" json:"args,omitempty"`
 }
 
-func (m *Cmd) Reset()         { *m = Cmd{} }
-func (m *Cmd) String() string { return proto.CompactTextString(m) }
-func (*Cmd) ProtoMessage()    {}
-func (*Cmd) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{4}
-}
-func (m *Cmd) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Cmd.Unmarshal(m, b)
-}
-func (m *Cmd) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Cmd.Marshal(b, m, deterministic)
-}
-func (dst *Cmd) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Cmd.Merge(dst, src)
-}
-func (m *Cmd) XXX_Size() int {
-	return xxx_messageInfo_Cmd.Size(m)
-}
-func (m *Cmd) XXX_DiscardUnknown() {
-	xxx_messageInfo_Cmd.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_Cmd proto.InternalMessageInfo
+func (m *Cmd) Reset()                    { *m = Cmd{} }
+func (m *Cmd) String() string            { return proto.CompactTextString(m) }
+func (*Cmd) ProtoMessage()               {}
+func (*Cmd) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{4} }
 
 func (m *Cmd) GetExec() string {
 	if m != nil {
@@ -570,40 +452,18 @@ func (m *Cmd) GetArgs() []string {
 // analyzer.
 type CipdPackage struct {
 	// CIPD package name.
-	PackageName string `protobuf:"bytes,1,opt,name=package_name,json=packageName,proto3" json:"package_name,omitempty"`
+	PackageName string `protobuf:"bytes,1,opt,name=package_name,json=packageName" json:"package_name,omitempty"`
 	// Relative path from the working directory where the package shall be
 	// installed. Cannot be empty or start with a slash.
-	Path string `protobuf:"bytes,2,opt,name=path,proto3" json:"path,omitempty"`
+	Path string `protobuf:"bytes,2,opt,name=path" json:"path,omitempty"`
 	// CIPD package version.
-	Version              string   `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+	Version string `protobuf:"bytes,3,opt,name=version" json:"version,omitempty"`
 }
 
-func (m *CipdPackage) Reset()         { *m = CipdPackage{} }
-func (m *CipdPackage) String() string { return proto.CompactTextString(m) }
-func (*CipdPackage) ProtoMessage()    {}
-func (*CipdPackage) Descriptor() ([]byte, []int) {
-	return fileDescriptor_function_9a51208df02adf89, []int{5}
-}
-func (m *CipdPackage) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_CipdPackage.Unmarshal(m, b)
-}
-func (m *CipdPackage) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_CipdPackage.Marshal(b, m, deterministic)
-}
-func (dst *CipdPackage) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_CipdPackage.Merge(dst, src)
-}
-func (m *CipdPackage) XXX_Size() int {
-	return xxx_messageInfo_CipdPackage.Size(m)
-}
-func (m *CipdPackage) XXX_DiscardUnknown() {
-	xxx_messageInfo_CipdPackage.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_CipdPackage proto.InternalMessageInfo
+func (m *CipdPackage) Reset()                    { *m = CipdPackage{} }
+func (m *CipdPackage) String() string            { return proto.CompactTextString(m) }
+func (*CipdPackage) ProtoMessage()               {}
+func (*CipdPackage) Descriptor() ([]byte, []int) { return fileDescriptor2, []int{5} }
 
 func (m *CipdPackage) GetPackageName() string {
 	if m != nil {
@@ -636,11 +496,9 @@ func init() {
 	proto.RegisterEnum("tricium.Function_Type", Function_Type_name, Function_Type_value)
 }
 
-func init() {
-	proto.RegisterFile("infra/tricium/api/v1/function.proto", fileDescriptor_function_9a51208df02adf89)
-}
+func init() { proto.RegisterFile("infra/tricium/api/v1/function.proto", fileDescriptor2) }
 
-var fileDescriptor_function_9a51208df02adf89 = []byte{
+var fileDescriptor2 = []byte{
 	// 631 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x7c, 0x54, 0xcf, 0x6f, 0xd3, 0x3c,
 	0x18, 0x5e, 0x9a, 0xb4, 0x6b, 0xdf, 0x74, 0xdf, 0xfa, 0xf9, 0xdb, 0x87, 0xa2, 0x1d, 0xa0, 0x64,
