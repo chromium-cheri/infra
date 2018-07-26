@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e9e4d2a_8e47d6b1",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_project_progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-26T17:37:11Z",
+      "side": 1,
+      "message": "in a separate CL, consider returning errCode as a part of err, otherwise you have to plumb errCode through call hieararchy\nsee https://godoc.org/github.com/luci/luci-go/grpc/grpcutil#GRPCifyAndLogErr and how it is used in code search",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "74b7532edc3ae79547a8f0a77a23e9c7537cf466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681cceb5_1651343f",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_project_progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-26T17:37:11Z",
+      "side": 1,
+      "message": "grpc.Errorf is deprecated in favor of status.Errorf\nhttps://godoc.org/google.golang.org/grpc#Errorf\nhttps://godoc.org/google.golang.org/grpc/status#Errorf",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "74b7532edc3ae79547a8f0a77a23e9c7537cf466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
