@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fba8c29_657f4796",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-26T18:11:46Z",
+      "side": 1,
+      "message": "nit: seems inconsistent with the name of the function",
+      "range": {
+        "startLine": 249,
+        "startChar": 44,
+        "endLine": 249,
+        "endChar": 48
+      },
+      "revId": "f4c3367d8fc527192b07aaa5d2f61c272dc99bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c3150b_33e517fa",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-26T18:11:46Z",
+      "side": 1,
+      "message": "how about\n\nif not heuristic_result:\n  return []\n\nsuspected_cls_with_failures \u003d []\n\nfor failure in heuristic_result[...]:\n  ...",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 38
+      },
+      "revId": "f4c3367d8fc527192b07aaa5d2f61c272dc99bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "632ccef6_e0b1db9d",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-26T18:11:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 38
+      },
+      "revId": "f4c3367d8fc527192b07aaa5d2f61c272dc99bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
