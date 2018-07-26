@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "529e5944_e56c9d28",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_project_progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T17:45:41Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "5e9e4d2a_8e47d6b1",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "74b7532edc3ae79547a8f0a77a23e9c7537cf466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "681cceb5_1651343f",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_project_progress.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-26T17:37:11Z",
       "side": 1,
       "message": "grpc.Errorf is deprecated in favor of status.Errorf\nhttps://godoc.org/google.golang.org/grpc#Errorf\nhttps://godoc.org/google.golang.org/grpc/status#Errorf",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "74b7532edc3ae79547a8f0a77a23e9c7537cf466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b01efa12_a51da098",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_project_progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T17:45:41Z",
+      "side": 1,
+      "message": "Got it, will do this in a follow-up CL.",
+      "parentUuid": "681cceb5_1651343f",
       "range": {
         "startLine": 35,
         "startChar": 14,
