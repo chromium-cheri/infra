@@ -70,6 +70,16 @@ class MonitoringTest(wf_testcase.WaterfallTestCase):
     }
     mock_common_monitoring.assert_called_once_with(parameters)
 
+  @mock.patch.object(common_monitoring.flake_analyses, 'increment')
+  def testOnFlakeCulprit(self, mock_common_monitoring):
+    monitoring.OnFlakeCulprit('result', 'action_taken', 'reason')
+    parameters = {
+        'result': 'result',
+        'action_taken': 'action_taken',
+        'reason': 'reason'
+    }
+    mock_common_monitoring.assert_called_once_with(parameters)
+
   @mock.patch.object(common_monitoring.waterfall_analysis_statuses, 'increment')
   def testOnWaterfallAnalysisStateChange(self, mock_common_monitoring):
     monitoring.OnWaterfallAnalysisStateChange('m', 'b', 'compile', 'compile',

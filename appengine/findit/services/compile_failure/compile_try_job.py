@@ -26,8 +26,8 @@ from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 from services import build_failure_analysis
 from services import git
-from services import swarmbot_util
 from services import try_job as try_job_service
+from services.compile_failure import compile_failure_analysis
 from services.parameters import CompileTryJobResult
 from services.parameters import RunCompileTryJobParameters
 from waterfall import suspected_cl_util
@@ -370,18 +370,24 @@ def ScheduleCompileTryJob(parameters, runner_id):
   return build_id
 
 
-def OnTryJobStateChanged(try_job_id, build_json):
+def OnTryJobStateChanged(try_job_id, build_json, run_try_job_params):
   """Updates TryJobData entity with new build state.
 
   Args:
     try_job_id (str): The build id of the try job.
     build_json (dict): The up-to-date build info.
+    run_try_job_params (RunCompileTryJobParameters): Parameters to run try job.
 
   Returns:
     CompileTryJobResult if the try job has completed; otherwise None.
   """
-  result = try_job_service.OnTryJobStateChanged(
+  result, state = try_job_service.OnTryJobStateChanged(
       try_job_id, failure_type.COMPILE, build_json)
+
+  master_name, builder_name, _ = (run_try_job_params.build_key.GetParts())
+  compile_failure_analysis.RecordCompileFailureAnalysisStateChange(
+      master_name, builder_name, state, analysis_approach_type.TRY_JOB)
+
   if result is not None:
     result = CompileTryJobResult.FromSerializable(result)
   return result
@@ -437,3 +443,11 @@ def IdentifyCompileTryJobCulprit(parameters):
   UpdateSuspectedCLs(master_name, builder_name, build_number, culprits)
 
   return culprits, heuristic_cls
+
+
+def OnTryJobTimeout(try_job_id, run_try_job_params):
+  try_job_service.OnTryJobTimeout(try_job_id, failure_type.COMPILE)
+  master_name, builder_name, _ = (run_try_job_params.build_key.GetParts())
+  compile_failure_analysis.RecordCompileFailureAnalysisStateChange(
+      master_name, builder_name, analysis_status.ERROR,
+      analysis_approach_type.TRY_JOB)
