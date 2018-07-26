@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09438d90_57c69105",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/cipd.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "Won\u0027t need these two anymore :-)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478509fd_1a9df0a1",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/out/tricium/data/results.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "We\u0027ll want to add a .gitignore as well.",
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f445cd_9ebe9bf9",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "Often the imports are split into sections, so standard libarry imports go first, then a blank line, then third party, then finally imports from the same project like \"infra/tricium/api/v1\".",
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ef3b34_354f069a",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "Another question - what do we want to do for functions with unknown extension or no extension? Perhaps we\u0027ll skip those, and require explicitly listing all types of files to check?",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 116
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cebe7a_56f2795a",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "As discussed: This might be easier to test if this takes a scanner.",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128a2c9a_ac47fa8f",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a good example, but I\u0027ve heard that sometimes this is used to explain args, e.g.\n\n    const DecimalNumber product \u003d\n        CalculateProduct(values, /*numFoos\u003d*/7, /*completion_callback\u003d*/nullptr, /*dothething\u003d*/false);\n\nAs discussed in person, not covering these is probably not a big deal.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 126
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6323bb8_9551dff8",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "This could potentially be extracted to a helper function.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 6
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12a2d75_c6d41175",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-26T23:32:13Z",
+      "side": 1,
+      "message": "No need to mention CodeSpell now",
+      "range": {
+        "startLine": 159,
+        "startChar": 16,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "983217a56607f5bf790c134530b581a99bbd5956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
