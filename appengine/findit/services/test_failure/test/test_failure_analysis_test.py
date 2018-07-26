@@ -5,13 +5,16 @@
 import mock
 
 from common.waterfall import failure_type
+from libs import analysis_status
 from libs.gitiles.diff import ChangeType
+from model import analysis_approach_type
 from model.base_build_model import BaseBuildModel
 from model.wf_analysis import WfAnalysis
 from services import build_failure_analysis
 from services import ci_failure
 from services import deps
 from services import git
+from services import monitoring
 from services.test_failure import ci_test_failure
 from services.parameters import TestFailureInfo
 from services.parameters import TestHeuristicAnalysisOutput
@@ -428,8 +431,11 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                      'SaveAnalysisAfterHeuristicAnalysisCompletes')
   @mock.patch.object(build_failure_analysis, 'SaveSuspectedCLs')
   @mock.patch.object(ci_test_failure, 'CheckFirstKnownFailureForSwarmingTests')
+  @mock.patch.object(monitoring, 'OnWaterfallAnalysisStateChange')
+  @mock.patch.object(ci_failure, 'GetStepMetadata')
   @mock.patch.object(ci_failure, 'CheckForFirstKnownFailure')
-  def testHeuristicAnalysisForTest(self, mock_failure_info, *_):
+  def testHeuristicAnalysisForTest(self, mock_failure_info, mock_step_metadata,
+                                   mock_mon, *_):
     failure_info = {
         'master_name': 'm',
         'builder_name': 'b',
@@ -456,7 +462,13 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     mock_failure_info.return_value = TestFailureInfo.FromSerializable(
         failure_info)
-    WfAnalysis.Create('m', 'b', 99).put()
+    mock_step_metadata.return_value = {
+        'canonical_step_name': 'test',
+        'isolate_target_name': 'test'
+    }
+    analysis = WfAnalysis.Create('m', 'b', 99)
+    analysis.build_failure_type = failure_type.TEST
+    analysis.put()
     heuristic_params = TestHeuristicAnalysisParameters(
         failure_info=TestFailureInfo.FromSerializable(failure_info),
         build_completed=True)
@@ -467,6 +479,14 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }
     self.assertEqual(
         TestHeuristicAnalysisOutput.FromSerializable(expected_result), result)
+    mock_mon.assert_called_once_with(
+        master_name='m',
+        builder_name='b',
+        failure_type='test',
+        canonical_step_name='test',
+        isolate_target_name='test',
+        status='Completed',
+        analysis_type='Heuristic')
 
   def testUpdateAnalysisResult(self):
     analysis_result = {
@@ -956,3 +976,17 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertEqual(expected_result, analysis.result)
     self.assertEqual(flaky_tests, analysis.flaky_tests)
+
+  @mock.patch.object(monitoring, 'OnWaterfallAnalysisStateChange')
+  def testRecordTestFailureAnalysisStateChangeNoStepName(self, mock_mon):
+    test_failure_analysis.RecordTestFailureAnalysisStateChange(
+        'm', 'b', 1, None, analysis_status.COMPLETED,
+        analysis_approach_type.HEURISTIC)
+    mock_mon.assert_called_once_with(
+        master_name='m',
+        builder_name='b',
+        failure_type='test',
+        canonical_step_name='Unknown',
+        isolate_target_name='Unknown',
+        status='Completed',
+        analysis_type='Heuristic')

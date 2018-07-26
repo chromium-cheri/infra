@@ -12,6 +12,7 @@ from services import build_failure_analysis
 from services import ci_failure
 from services import deps
 from services import git
+from services import monitoring
 from services.compile_failure import compile_failure_analysis
 from services.compile_failure import extract_compile_signal
 from services.parameters import CompileFailureInfo
@@ -376,11 +377,12 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(build_failure_analysis,
                      'SaveAnalysisAfterHeuristicAnalysisCompletes')
   @mock.patch.object(build_failure_analysis, 'SaveSuspectedCLs')
+  @mock.patch.object(monitoring, 'OnWaterfallAnalysisStateChange')
   @mock.patch.object(ci_failure, 'CheckForFirstKnownFailure')
   @mock.patch.object(extract_compile_signal, 'ExtractSignalsForCompileFailure')
   @mock.patch.object(compile_failure_analysis, 'AnalyzeCompileFailure')
   def testHeuristicAnalysisForCompile(self, mock_result, mock_signals,
-                                      mock_failure_info, *_):
+                                      mock_failure_info, mock_mon, *_):
     failure_info = {
         'build_number': 213,
         'master_name': 'chromium.win',
@@ -477,7 +479,9 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     mock_failure_info.return_value = CompileFailureInfo.FromSerializable(
         failure_info)
 
-    WfAnalysis.Create('chromium.win', 'WinMSVC64 (dbg)', 213).put()
+    analysis = WfAnalysis.Create('chromium.win', 'WinMSVC64 (dbg)', 213)
+    analysis.build_failure_type = failure_type.COMPILE
+    analysis.put()
     heuristic_params = CompileHeuristicAnalysisParameters(
         failure_info=CompileFailureInfo.FromSerializable(failure_info),
         build_completed=True)
@@ -491,3 +495,11 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         result,
         CompileHeuristicAnalysisOutput.FromSerializable(expected_result))
+    mock_mon.assert_called_once_with(
+        master_name='chromium.win',
+        builder_name='WinMSVC64 (dbg)',
+        failure_type='compile',
+        canonical_step_name='N/A',
+        isolate_target_name='N/A',
+        status='Completed',
+        analysis_type='Heuristic')
