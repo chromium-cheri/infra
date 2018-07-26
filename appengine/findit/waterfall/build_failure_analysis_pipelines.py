@@ -128,6 +128,7 @@ def ScheduleAnalysisIfNeeded(master_name,
         test_failure_analysis.RecordTestFailureAnalysisStateChange(
             master_name, builder_name, build_number, step_name,
             analysis_status.PENDING, analysis_approach_type.HEURISTIC)
+
       pipeline_job = AnalyzeTestFailurePipeline(master_name, builder_name,
                                                 build_number, failure_info,
                                                 build_completed, force)

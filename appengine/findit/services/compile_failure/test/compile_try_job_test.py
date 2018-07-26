@@ -18,6 +18,7 @@ from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 from services import build_failure_analysis
 from services import try_job as try_job_service
+from services.compile_failure import compile_failure_analysis
 from services.compile_failure import compile_try_job
 from services.parameters import BuildKey
 from services.parameters import CompileTryJobReport
@@ -1390,3 +1391,20 @@ class CompileTryJobTest(wf_testcase.WaterfallTestCase):
         result=CompileTryJobResult.FromSerializable(compile_result))
     culprits, _ = compile_try_job.IdentifyCompileTryJobCulprit(parameters)
     self.assertIsNone(culprits)
+
+  @mock.patch.object(try_job_service, 'OnTryJobTimeout')
+  @mock.patch.object(compile_failure_analysis,
+                     'RecordCompileFailureAnalysisStateChange')
+  def testOnTryJobTimeout(self, mock_mon, _):
+    parameter = RunCompileTryJobParameters(
+        build_key=BuildKey(master_name='m', builder_name='b', build_number=1),
+        good_revision='rev1',
+        bad_revision='rev2',
+        suspected_revisions=[],
+        cache_name=None,
+        dimensions=[],
+        compile_targets=[],
+        urlsafe_try_job_key='urlsafe_try_job_key')
+    compile_try_job.OnTryJobTimeout('id', parameter)
+    mock_mon.assert_called_once_with('m', 'b', analysis_status.ERROR,
+                                     analysis_approach_type.TRY_JOB)
