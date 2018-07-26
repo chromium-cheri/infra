@@ -11,12 +11,15 @@ from common.waterfall import failure_type
 from gae_libs import appengine_util
 from libs import analysis_status
 from libs import time_util
+from model import analysis_approach_type
 from model.wf_analysis import WfAnalysis
 from pipelines.compile_failure.analyze_compile_failure_pipeline import (
     AnalyzeCompileFailurePipeline)
 from pipelines.test_failure.analyze_test_failure_pipeline import (
     AnalyzeTestFailurePipeline)
 from services import ci_failure
+from services.compile_failure import compile_failure_analysis
+from services.test_failure import test_failure_analysis
 
 
 @ndb.transactional
@@ -113,10 +116,18 @@ def ScheduleAnalysisIfNeeded(master_name,
 
     if failure_info['failure_type'] == failure_type.COMPILE:
       # Use new compile pipelines.
+      compile_failure_analysis.RecordCompileFailureAnalysisStateChange(
+          master_name, builder_name, analysis_status.PENDING,
+          analysis_approach_type.HEURISTIC)
+
       pipeline_job = AnalyzeCompileFailurePipeline(master_name, builder_name,
                                                    build_number, failure_info,
                                                    build_completed, force)
     else:
+      for step_name in failed_steps:
+        test_failure_analysis.RecordTestFailureAnalysisStateChange(
+            master_name, builder_name, build_number, step_name,
+            analysis_status.PENDING, analysis_approach_type.HEURISTIC)
       pipeline_job = AnalyzeTestFailurePipeline(master_name, builder_name,
                                                 build_number, failure_info,
                                                 build_completed, force)

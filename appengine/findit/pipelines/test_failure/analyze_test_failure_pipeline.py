@@ -18,6 +18,7 @@ from gae_libs.pipelines import pipeline
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
 from libs import time_util
+from model import analysis_approach_type
 from model.wf_analysis import WfAnalysis
 from pipelines import report_event_pipeline
 from pipelines.test_failure.collect_swarming_task_results_pipeline import (
@@ -32,6 +33,7 @@ from services.parameters import BuildKey
 from services.parameters import TestFailureInfo
 from services.parameters import TestHeuristicAnalysisOutput
 from services.parameters import TestHeuristicAnalysisParameters
+from services.test_failure import test_failure_analysis
 from waterfall.flake.trigger_flake_analyses_pipeline import (
     TriggerFlakeAnalysesPipeline)
 
@@ -77,6 +79,18 @@ class AnalyzeTestFailurePipeline(BasePipeline):
         # We need failure_info to run try jobs,
         # while signals is optional for test try jobs.
         run_try_job = True
+
+        # Records that heuristic analysis ends in error.
+        for step_name in (analysis.failure_info.get('failed_steps') or {}):
+          test_failure_analysis.RecordTestFailureAnalysisStateChange(
+              self.master_name, self.builder_name, self.build_number, step_name,
+              analysis.status, analysis_approach_type.HEURISTIC)
+      else:
+        # Doesn't know failure info at step level, only records a general error.
+        test_failure_analysis.RecordTestFailureAnalysisStateChange(
+            self.master_name, self.builder_name, self.build_number, None,
+            analysis.status, analysis_approach_type.HEURISTIC)
+
     analysis.aborted = True
     analysis.put()
 
@@ -131,6 +145,11 @@ class AnalyzeTestFailurePipeline(BasePipeline):
   def run(self, master_name, builder_name, build_number, current_failure_info,
           build_completed, force):
     self._ResetAnalysis(master_name, builder_name, build_number)
+
+    for step_name in (current_failure_info.get('failed_steps') or {}):
+      test_failure_analysis.RecordTestFailureAnalysisStateChange(
+          self.master_name, self.builder_name, self.build_number, step_name,
+          analysis_status.RUNNING, analysis_approach_type.HEURISTIC)
 
     # The yield statements below return PipelineFutures, which allow subsequent
     # pipelines to refer to previous output values.

@@ -11,12 +11,14 @@ from gae_libs import pipelines
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
 from libs import time_util
+from model import analysis_approach_type
 from model.wf_analysis import WfAnalysis
 from pipelines import report_event_pipeline
 from pipelines.compile_failure.heuristic_analysis_for_compile_pipeline import (
     HeuristicAnalysisForCompilePipeline)
 from pipelines.compile_failure.start_compile_try_job_pipeline import (
     StartCompileTryJobPipeline)
+from services.compile_failure import compile_failure_analysis
 from services.parameters import CompileFailureInfo
 from services.parameters import CompileHeuristicAnalysisParameters
 
@@ -58,10 +60,16 @@ class AnalyzeCompileFailurePipeline(BasePipeline):
       analysis.status = analysis_status.ERROR
       analysis.result_status = None
 
+      # Records that heuristic analysis ends in error.
+      compile_failure_analysis.RecordCompileFailureAnalysisStateChange(
+          self.master_name, self.builder_name, analysis.status,
+          analysis_approach_type.HEURISTIC)
+
       if analysis.failure_info:
         # We need failure_info to run try jobs,
         # while signals is optional for compile try jobs.
         run_try_job = True
+
     analysis.aborted = True
     analysis.put()
 
@@ -107,6 +115,11 @@ class AnalyzeCompileFailurePipeline(BasePipeline):
   def run(self, master_name, builder_name, build_number, current_failure_info,
           build_completed, force):
     self._ResetAnalysis(master_name, builder_name, build_number)
+
+    # Records compile failure analysis starts to run.
+    compile_failure_analysis.RecordCompileFailureAnalysisStateChange(
+        self.master_name, self.builder_name, analysis_status.RUNNING,
+        analysis_approach_type.HEURISTIC)
 
     # The yield statements below return PipelineFutures, which allow subsequent
     # pipelines to refer to previous output values.

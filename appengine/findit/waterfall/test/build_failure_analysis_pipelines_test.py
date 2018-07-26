@@ -11,6 +11,7 @@ from libs import analysis_status
 from model.wf_analysis import WfAnalysis
 from gae_libs.pipelines import pipeline_handlers
 from services import ci_failure
+from services import monitoring
 from waterfall import build_failure_analysis_pipelines
 from waterfall.test import wf_testcase
 
@@ -144,8 +145,9 @@ class BuildFailureAnalysisPipelinesTest(wf_testcase.WaterfallTestCase):
 
     self.assertTrue(need_analysis)
 
+  @mock.patch.object(monitoring, 'OnWaterfallAnalysisStateChange')
   @mock.patch.object(ci_failure, 'GetBuildFailureInfo')
-  def testStartCompilePipelineForNewAnalysis(self, mock_info):
+  def testStartCompilePipelineForNewAnalysis(self, mock_info, mock_monitoring):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
@@ -176,9 +178,25 @@ class BuildFailureAnalysisPipelinesTest(wf_testcase.WaterfallTestCase):
 
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertIsNotNone(analysis)
+    mock_monitoring.assert_called_once_with(
+        master_name=master_name,
+        builder_name=builder_name,
+        failure_type='compile',
+        canonical_step_name='N/A',
+        isolate_target_name='N/A',
+        status='Pending',
+        analysis_type='Heuristic')
 
+  @mock.patch.object(
+      ci_failure,
+      'GetStepMetadata',
+      return_value={
+          'canonical_step_name': 'a',
+          'isolate_target_name': 'a'
+      })
+  @mock.patch.object(monitoring, 'OnWaterfallAnalysisStateChange')
   @mock.patch.object(ci_failure, 'GetBuildFailureInfo')
-  def testStartTestPipelineForNewAnalysis(self, mock_info):
+  def testStartTestPipelineForNewAnalysis(self, mock_info, mock_monitoring, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
@@ -209,6 +227,14 @@ class BuildFailureAnalysisPipelinesTest(wf_testcase.WaterfallTestCase):
 
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertIsNotNone(analysis)
+    mock_monitoring.assert_called_once_with(
+        master_name=master_name,
+        builder_name=builder_name,
+        failure_type='test',
+        canonical_step_name='a',
+        isolate_target_name='a',
+        status='Pending',
+        analysis_type='Heuristic')
 
   @mock.patch.object(
       build_failure_analysis_pipelines, 'NeedANewAnalysis', return_value=False)
