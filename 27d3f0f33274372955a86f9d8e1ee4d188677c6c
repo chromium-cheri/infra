@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a32ffde0_073945c2",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:52:16Z",
+      "side": 1,
+      "message": "debug-sleep, same below",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 10
+      },
+      "revId": "27d3f0f33274372955a86f9d8e1ee4d188677c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db839416_8fbae4f7",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:52:16Z",
+      "side": 1,
+      "message": "0 is \u003c 10m too. \n\nnit: parent unnecessary",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "27d3f0f33274372955a86f9d8e1ee4d188677c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6ad0c1_ed1a916e",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:52:16Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t golint/gocheck/someone complains that this is an else after a return? switch?",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 7
+      },
+      "revId": "27d3f0f33274372955a86f9d8e1ee4d188677c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc08d0b1_22d56bce",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:52:16Z",
+      "side": 1,
+      "message": "does it work on Windows?",
+      "revId": "27d3f0f33274372955a86f9d8e1ee4d188677c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a306f53_62e71847",
+        "filename": "go/src/infra/tools/led/cmd_edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:52:16Z",
+      "side": 1,
+      "message": "does it exist on non-windows?",
+      "revId": "27d3f0f33274372955a86f9d8e1ee4d188677c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
