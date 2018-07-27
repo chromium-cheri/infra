@@ -539,7 +539,7 @@ def ScheduleTestTryJob(parameters, notification_id):
   additional_parameters = {'tests': parameters.targeted_tests}
 
   tryserver_mastername, tryserver_buildername = (
-      waterfall_config.GetWaterfallTrybot(master_name, builder_name))
+      waterfall_config.GetTrybot(master_name, builder_name))
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,
