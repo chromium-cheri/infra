@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9571824a_ac761531",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Will those tests be added to this test method or will they be new methods? Either way unless there\u0027s a huge amount of boilerplate my preference is to split up the tests to make them more readable. Is there an advantage to keeping them together?\n\nKeeping it this way in this CL lgtm though.",
+      "parentUuid": "42a6b1b2_c487c6e9",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7210158f_04584249",
         "filename": "appengine/monorail/elements/test/index.html",
         "patchSetId": 3
@@ -133,6 +151,24 @@
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a9a9f6_1b775ab9",
+        "filename": "appengine/monorail/elements/test/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Sgtm, maybe in the future we can rename elements/ to something more general-sounding?",
+      "parentUuid": "dd0be2e4_50c6c230",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "9996abef_05f2babf",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "fba2d037_1e647029",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25516be7_5b1494f4",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 3
@@ -250,6 +304,30 @@
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26733b97_9e62f743",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Keeping autolink.py\u0027s convention sgtm",
+      "parentUuid": "96527023_0522652c",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +477,54 @@
     },
     {
       "key": {
+        "uuid": "4441fdc6_bc41073d",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2701c98_5d9be046",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ee7459d_05d9acff",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "https://media.giphy.com/media/v0eHX3n28wvoQ/giphy.gif",
+      "parentUuid": "61a3c87c_ea84b6be",
+      "range": {
+        "startLine": 54,
+        "startChar": 54,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e97887b_12171985",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 3
@@ -413,6 +539,24 @@
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d20014_b93ee1fd",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:53:52Z",
+      "side": 1,
+      "message": "Resolving re: above",
+      "parentUuid": "0e97887b_12171985",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
