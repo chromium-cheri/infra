@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc6c4e04_4d8cf325",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2018-07-27T18:32:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right component for these alerts (i.e. it\u0027s not a release failure), and they are currently populating the queue with a bunch of bugs that I can\u0027t do anything about. Can you switch this to some other component, or leave the component empty?\n\nAlso, the bugs aren\u0027t being assigned or CC\u0027d to anyone, so I don\u0027t think the intended recipients would even be aware they exist. +robertocn mentioned in chat that he would try to make them assigned to the CL authors.",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "450a45cb64ac56b992ccc3bbd6d807776dfc3090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
