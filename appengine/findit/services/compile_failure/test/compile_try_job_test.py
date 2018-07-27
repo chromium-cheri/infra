@@ -6,6 +6,7 @@ import logging
 import mock
 
 from common import exceptions
+from common.swarmbucket import swarmbucket
 from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
@@ -799,7 +800,9 @@ class CompileTryJobTest(wf_testcase.WaterfallTestCase):
                                                 build_number, failure_info))
 
   @mock.patch('services.swarmbot_util.GetCacheName', return_value='cache')
-  def testGetParametersToScheduleTestTryJob(self, *_):
+  @mock.patch.object(swarmbucket, 'GetDimensionsForBuilder')
+  def testGetParametersToScheduleTestTryJob(self, mock_dimensions, *_):
+    mock_dimensions.return_value = ['os:Mac-10.9', 'cpu:x86-64']
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
@@ -1143,8 +1146,7 @@ class CompileTryJobTest(wf_testcase.WaterfallTestCase):
         expected_cls, compile_try_job._GetUpdatedSuspectedCLs(
             analysis, culprits))
 
-  @mock.patch.object(
-      waterfall_config, 'GetWaterfallTrybot', return_value=('m', 'b'))
+  @mock.patch.object(waterfall_config, 'GetTrybot', return_value=('m', 'b'))
   @mock.patch.object(compile_try_job, 'GetBuildProperties', return_value={})
   @mock.patch.object(try_job_service, 'TriggerTryJob', return_value=('1', None))
   def testSuccessfullyScheduleNewTryJobForCompileWithSuspectedRevisions(
@@ -1195,8 +1197,7 @@ class CompileTryJobTest(wf_testcase.WaterfallTestCase):
       self.message = message
       self.reason = reason
 
-  @mock.patch.object(
-      waterfall_config, 'GetWaterfallTrybot', return_value=('m', 'b'))
+  @mock.patch.object(waterfall_config, 'GetTrybot', return_value=('m', 'b'))
   @mock.patch.object(compile_try_job, 'GetBuildProperties', return_value={})
   @mock.patch.object(
       try_job_service,

@@ -322,7 +322,7 @@ def ScheduleFlakeTryJob(parameters, runner_id):
       skip_tests=True)
 
   tryserver_mastername, tryserver_buildername = (
-      waterfall_config.GetFlakeTrybot(master_name, builder_name))
+      waterfall_config.GetTrybot(master_name, builder_name))
 
   assert tryserver_mastername and tryserver_buildername, (
       'No tryserver master/builder is set for {}/{}'.format(

@@ -340,7 +340,7 @@ def ScheduleCompileTryJob(parameters, runner_id):
   properties = GetBuildProperties(parameters)
   additional_parameters = {'compile_targets': parameters.compile_targets}
   tryserver_mastername, tryserver_buildername = (
-      waterfall_config.GetWaterfallTrybot(master_name, builder_name))
+      waterfall_config.GetTrybot(master_name, builder_name))
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,
