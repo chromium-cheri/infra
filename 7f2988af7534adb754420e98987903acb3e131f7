@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e8bf0d_dc0ac375",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "Comments on exported constants are docstrings, so start so:\n\nNumPriorities is the ...",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41c3dbb_cd4ce6f0",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "Related constants can be grouped together:\n\nconst (\n  NumPriorities \u003d 3\n\n  FreeBucket \u003d NumPriorities\n)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35819f35_ce4e026f",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "(1) In go, you\u0027d call this an Array (as opposed to a Slice)\nSoft suggestion: (2) The indices in this array have special meaning (they are priorities). I expect the name to tell me that. I\u0027d go so far as to name the priorities:\n\ntype Priority int\n\nconst (\n  HighPriority Priority \u003d iota  // 0, which will auto-increment below.\n  MediumPriority\n  LowPriority\n  \n  NumPriorities\n)\n\ntype QuotaVector [NumPriorities]float64",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e900a5d0_ffa7039b",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "golang doesn\u0027t like stuttering in variable names.\n\neverything in qslib is around quotas, right? qslib.AccountID is better than qslib.QuotaAccountId (also note capitalization of acronyms)",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd447db_7a35ef6c",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "ditto s/QuotaAccount/Account\n\nqslib.Account is unambiguous enough.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fef5043_98e61cae",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "s/quota_balance/quotaBalance\n\nIn fact, I\u0027d just call it balance",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccff2fd_6a49eb72",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "I\u0027d keep this all on the same line. go doesn\u0027t have strict 80 column style.\nAnd for the most part, reading the function declaration in one line is easier.",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc7ee85_3fe516ea",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "Add \n\nt.Parallel()\n\nto each test so that all your tests run in parallel.",
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f350bb8_a91d3b58",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "You need to provide enough context with the failure that I understand what went wrong without reading the test code.\nSee https://g3doc.corp.google.com/go/g3doc/go-unit-test-comments.md?cl\u003dhead",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d5b86b_cb76f4b1",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-07-27T22:33:26Z",
+      "side": 1,
+      "message": "These can be combined via table-driven-tests: https://github.com/golang/go/wiki/TableDrivenTests",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
