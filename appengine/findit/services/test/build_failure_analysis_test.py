@@ -985,9 +985,10 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         'suspected_cls': [],
         'supported': True
     }
-    self.assertEqual(expected_result,
-                     build_failure_analysis.InitializeStepLevelResult(
-                         step_name, step_failure_info))
+    self.assertEqual(
+        expected_result,
+        build_failure_analysis.InitializeStepLevelResult(
+            step_name, step_failure_info))
 
   def testAddFileChangeMultipleOccurance(self):
     justification = build_failure_analysis._Justification()
@@ -1062,11 +1063,25 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     suspected_cls = [culprit.key.urlsafe()]
 
-    self.assertEqual(suspected_cls,
-                     build_failure_analysis.GetHeuristicSuspectedCLs(
-                         'm', 'b', 123).ToSerializable())
+    self.assertEqual(
+        suspected_cls,
+        build_failure_analysis.GetHeuristicSuspectedCLs('m', 'b',
+                                                        123).ToSerializable())
 
   def testGetHeuristicSuspectedCLsNoAnalysis(self):
     self.assertEqual([],
                      build_failure_analysis.GetHeuristicSuspectedCLs(
                          'm', 'b', 123).ToSerializable())
+
+  def testResetAnalysisForANewAnalysis(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 98
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.status = analysis_status.COMPLETED
+    analysis.put()
+    build_failure_analysis.ResetAnalysisForANewAnalysis(
+        master_name, builder_name, build_number, 'pipeline_status_path',
+        '12345')
+    analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+    self.assertEqual(analysis_status.RUNNING, analysis.status)

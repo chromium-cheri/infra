@@ -651,3 +651,15 @@ def GetHeuristicSuspectedCLs(master_name, builder_name, build_number):
       suspects.append(culprit.key.urlsafe())
 
   return suspects
+
+
+def ResetAnalysisForANewAnalysis(master_name, builder_name, build_number,
+                                 pipeline_status_path, current_version):
+  analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+  analysis.Reset(
+      pipeline_status_path=pipeline_status_path,
+      status=analysis_status.RUNNING,
+      analysis_result_status=None,
+      start_time=time_util.GetUTCNow(),
+      end_time=None,
+      version=current_version)
