@@ -34,7 +34,8 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
         pipeline_input.build_key.GetParts())
     culprits = pipeline_input.culprits
     culprit = culprits.values()[0]
-    force_notify = culprit_action.ShouldForceNotify(culprit, pipeline_input)
+    culprit_key = culprit.key
+    force_notify = culprit_action.ShouldForceNotify(culprit_key, pipeline_input)
     build_id = BaseBuildModel.CreateBuildId(master_name, builder_name,
                                             build_number)
 
@@ -44,14 +45,14 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
     if compile_culprit_action.CanAutoCreateRevert():
       revert_status = yield CreateRevertCLPipeline(
           CreateRevertCLParameters(
-              cl_key=culprit,
+              cl_key=culprit_key,
               build_id=build_id,
               failure_type=build_failure_type))
 
       if compile_culprit_action.CanAutoCommitRevertByFindit():
         submit_revert_pipeline_input = self.CreateInputObjectInstance(
             SubmitRevertCLParameters,
-            cl_key=culprit,
+            cl_key=culprit_key,
             revert_status=revert_status,
             failure_type=build_failure_type)
         commit_status = yield SubmitRevertCLPipeline(
@@ -59,7 +60,7 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
 
       send_notification_to_irc_input = self.CreateInputObjectInstance(
           SendNotificationToIrcParameters,
-          cl_key=culprit,
+          cl_key=culprit_key,
           revert_status=revert_status,
           commit_status=commit_status,
           failure_type=build_failure_type)
@@ -67,7 +68,7 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
 
     send_notification_to_culprit_input = self.CreateInputObjectInstance(
         SendNotificationForCulpritParameters,
-        cl_key=culprit,
+        cl_key=culprit_key,
         force_notify=force_notify,
         revert_status=revert_status,
         failure_type=build_failure_type)

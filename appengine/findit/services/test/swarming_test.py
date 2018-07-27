@@ -212,10 +212,10 @@ class SwarmingTest(wf_testcase.WaterfallTestCase):
         })
     ]
 
-    self.assertEqual(isolated_sha,
-                     swarming.GetIsolatedShaForStep(master_name, builder_name,
-                                                    build_number, step_name,
-                                                    None))
+    self.assertEqual(
+        isolated_sha,
+        swarming.GetIsolatedShaForStep(master_name, builder_name, build_number,
+                                       step_name, None))
 
   @mock.patch.object(swarming, 'ListSwarmingTasksDataByTags', return_value=None)
   def testGetIsolatedShaForStepNoData(self, _):
@@ -336,24 +336,7 @@ class SwarmingTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 223
-    failed_steps = {
-        'a_tests': {
-            'current_failure': 2,
-            'first_failure': 0,
-            'supported': True
-        },
-        'unit_tests': {
-            'current_failure': 2,
-            'first_failure': 0,
-            'supported': True
-        },
-        'compile': {
-            'current_failure': 2,
-            'first_failure': 0,
-            'supported': True
-        }
-    }
-    failed_steps = TestFailedSteps.FromSerializable(failed_steps)
+    failed_steps = ['a_tests', 'unit_tests', 'compile']
 
     mock_data.return_value = [
         SwarmingTaskData({

@@ -6,7 +6,6 @@ import mock
 
 from common import constants
 from common.waterfall import failure_type
-from dto.dict_of_basestring import DictOfBasestring
 from gae_libs.pipelines import pipeline_handlers
 from libs.list_of_basestring import ListOfBasestring
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
@@ -18,13 +17,14 @@ from pipelines.test_failure.revert_and_notify_test_culprit_pipeline import (
     RevertAndNotifyTestCulpritPipeline)
 from services import ci_failure
 from services import constants as services_constants
-from services import culprit_action
 from services import gerrit
 from services.parameters import BuildKey
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
+from services.parameters import CulpritKeyAndResponsibleFailuresDict
 from services.parameters import SendNotificationForCulpritParameters
 from services.parameters import SubmitRevertCLParameters
+from services.test_failure import ci_test_failure
 from services.test_failure import test_culprit_action
 from waterfall.test import wf_testcase
 
@@ -33,10 +33,19 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   @mock.patch.object(
+      ci_test_failure,
+      'GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds',
+      return_value={})
+  @mock.patch.object(
       test_culprit_action, 'CanAutoCreateRevert', return_value=False)
   @mock.patch.object(
       test_culprit_action, 'CanAutoCommitRevertByFindit', return_value=False)
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=False)
+  @mock.patch.object(
+      ci_failure,
+      'GetLaterBuildsIfTheyAllFailed',
+      return_value={123: {
+          'data': 'data'
+      }})
   @mock.patch.object(revert_and_notify_test_culprit_pipeline,
                      'CreateInputObjectInstance')
   def testSendNotificationForTestCulpritNoRevert(self, mock_input, *_):
@@ -45,8 +54,8 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_number = 124
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'step1': ['test1']}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 
@@ -70,34 +79,10 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=True)
-  @mock.patch.object(revert_and_notify_test_culprit_pipeline,
-                     'SendNotificationForCulpritPipeline')
-  def testSendNotificationLatestBuildPassed(self, mocked_pipeline, _):
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 124
-
-    cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
-    heuristic_cls = ListOfBasestring()
-    heuristic_cls.append(cl_key)
-
-    pipeline = RevertAndNotifyTestCulpritPipeline(
-        CulpritActionParameters(
-            build_key=BuildKey(
-                master_name=master_name,
-                builder_name=builder_name,
-                build_number=build_number),
-            culprits=culprits,
-            heuristic_cls=heuristic_cls))
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
-    self.execute_queued_tasks()
-    self.assertFalse(mocked_pipeline.called)
-
   @mock.patch.object(
-      culprit_action, 'ShouldTakeActionsOnCulprit', return_value=True)
+      ci_test_failure,
+      'GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds',
+      return_value={})
   @mock.patch.object(
       test_culprit_action, 'CanAutoCreateRevert', return_value=True)
   @mock.patch.object(
@@ -109,8 +94,8 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_id = 'm/b/124'
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'step1': ['test1']}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 
@@ -145,7 +130,9 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      culprit_action, 'ShouldTakeActionsOnCulprit', return_value=True)
+      ci_test_failure,
+      'GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds',
+      return_value={})
   @mock.patch.object(
       test_culprit_action, 'CanAutoCreateRevert', return_value=True)
   @mock.patch.object(
@@ -157,8 +144,8 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_id = 'm/b/124'
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'step1': ['test1']}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 

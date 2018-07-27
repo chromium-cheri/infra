@@ -2,16 +2,19 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import json
 import mock
 
 from google.appengine.api import datastore_errors
 
 from common.findit_http_client import FinditHttpClient
+from libs.test_results import test_results_util
+from libs.test_results.gtest_test_results import GtestTestResults
 from model.wf_step import WfStep
+from services import ci_failure
 from services import constants
 from services import swarmed_test_util
 from services import swarming
+from services.parameters import CulpritActionParameters
 from services.parameters import TestFailureInfo
 from services.parameters import TestFailedStep
 from services.parameters import TestFailedSteps
@@ -19,6 +22,8 @@ from services.parameters import FailureInfoBuilds
 from services.test_failure import ci_test_failure
 from waterfall import waterfall_config
 from waterfall.test import wf_testcase
+
+TEST_RESULT_OBJECT = GtestTestResults({})
 
 
 class CITestFailureTest(wf_testcase.WaterfallTestCase):
@@ -856,3 +861,68 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
     }
     self.assertFalse(result)
     self.assertEqual(expected_failed_steps, failed_steps.ToSerializable())
+
+  @mock.patch.object(
+      test_results_util, 'GetTestResultObject', return_value=TEST_RESULT_OBJECT)
+  @mock.patch.object(
+      swarmed_test_util,
+      'RetrieveShardedTestResultsFromIsolatedServer',
+      return_value='log')
+  @mock.patch.object(TEST_RESULT_OBJECT, 'GetFailedTestsInformation')
+  @mock.patch.object(swarming, 'GetIsolatedDataForFailedStepsInABuild')
+  @mock.patch.object(ci_failure, 'GetLaterBuildsIfTheyAllFailed')
+  def testGetFailedTestsForCurrentFailedStepsInLaterFailedBuilds(
+      self, mock_build_info, mock_isolated_data, mock_failures, *_):
+
+    class MockedBuildInfo(object):
+
+      def __init__(self, failed_steps):
+        self.failed_steps = failed_steps
+
+    mock_build_info.return_value = {
+        123: MockedBuildInfo(['s1', 's2']),
+        124: MockedBuildInfo(['s1']),
+        125: MockedBuildInfo([])
+    }
+
+    mock_isolated_data.side_effect = [{'s1': 'hash1', 's2': 'hash2'}, {}, {}]
+
+    mock_failures.side_effect = [({}, {
+        's2_t1': 's2_t1'
+    }), ({}, {
+        's1_t1': 's1_t1'
+    })]
+
+    parameters_dict = {
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 123
+        },
+        'culprits': {
+            'rev1': {
+                'key': 'mockkey',
+                'failures': {
+                    's1': ['s1_t1', 's1_t2'],
+                    's2': ['s2_t1']
+                }
+            }
+        },
+        'heuristic_cls': []
+    }
+    parameters = CulpritActionParameters.FromSerializable(parameters_dict)
+
+    expected_failures_in_builds = {
+        123: {
+            's1': ['s1_t1'],
+            's2': ['s2_t1']
+        },
+        124: {
+            's1': []
+        },
+        125: {}
+    }
+    self.assertEquals(
+        expected_failures_in_builds,
+        ci_test_failure.GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds(
+            parameters))

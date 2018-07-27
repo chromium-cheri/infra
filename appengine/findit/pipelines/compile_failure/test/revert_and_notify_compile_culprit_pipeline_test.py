@@ -6,7 +6,6 @@ import mock
 
 from common import constants
 from common.waterfall import failure_type
-from dto.dict_of_basestring import DictOfBasestring
 from gae_libs.pipelines import pipeline_handlers
 from libs.list_of_basestring import ListOfBasestring
 from pipelines.compile_failure import (
@@ -21,6 +20,7 @@ from services.compile_failure import compile_culprit_action
 from services.parameters import BuildKey
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
+from services.parameters import CulpritKeyAndResponsibleFailuresDict
 from services.parameters import SendNotificationToIrcParameters
 from services.parameters import SendNotificationForCulpritParameters
 from services.parameters import SubmitRevertCLParameters
@@ -45,8 +45,9 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_id = 'm/b/124'
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
+    culprits['r1'].failures = {}
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 
@@ -101,9 +102,8 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_id = 'm/b/124'
 
     cl_key = "mockurlsafekey"
-
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
 
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
@@ -150,8 +150,8 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_number = 124
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 
@@ -190,8 +190,8 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     build_number = 124
 
     cl_key = 'mockurlsafekey'
-    culprits = DictOfBasestring()
-    culprits['r1'] = cl_key
+    culprits = {'r1': {'key': cl_key, 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
 

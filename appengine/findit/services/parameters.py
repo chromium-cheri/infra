@@ -62,11 +62,20 @@ class SendNotificationForCulpritParameters(StructuredObject):
   failure_type = int
 
 
+class CulpritKeyAndResponsibleFailures(StructuredObject):
+  key = basestring
+  failures = dict
+
+
+class CulpritKeyAndResponsibleFailuresDict(TypedDict):
+  _value_type = CulpritKeyAndResponsibleFailures
+
+
 class CulpritActionParameters(StructuredObject):
   """Input for RevertAndNotifyCompileCulpritPipeline and
      RevertAndNotifyTestCulpritPipeline."""
   build_key = BuildKey
-  culprits = DictOfBasestring
+  culprits = CulpritKeyAndResponsibleFailuresDict
   heuristic_cls = ListOfBasestring
 
 

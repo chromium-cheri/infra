@@ -416,16 +416,6 @@ def UpdateCulpritMapWithCulpritInfo(culprit_map, culprits):
       test_culprit.update(culprits[test_revision])
 
 
-def GetCulpritDataForTest(culprit_map):
-  """Gets culprit revision for each failure for try job metadata."""
-  culprit_data = {}
-  for step, step_culprit in culprit_map.iteritems():
-    culprit_data[step] = {}
-    for test, test_culprit in step_culprit['tests'].iteritems():
-      culprit_data[step][test] = test_culprit['revision']
-  return culprit_data
-
-
 @ndb.transactional
 def UpdateTryJobResult(parameters, culprits):
   """ Updates try job result with culprit info.
@@ -485,6 +475,62 @@ def UpdateSuspectedCLs(master_name, builder_name, build_number, culprits,
                                         failure_type.TEST, failures, None)
 
 
+def _GetsCulpritsFailureMap(failure_culprits_map):
+  """Gets map of culprits and failures they're responsible for.
+
+  Args:
+    failure_culprits_map(dict): Map of failed tests and their culprit revisions.
+    Like below:
+    {
+      'step1': {
+        'test1': 'rev1',
+        'test2': 'rev1'
+      },
+      'step2': {
+        'test1': 'rev1',
+        'test2': 'rev2'
+      },
+    }
+
+  Returns:
+    Map of culprits and failures they're responsible for. Like below:
+    {
+      'rev1': {
+        'step1': ['test1', 'test2'],
+        'step2': ['test1']
+      },
+      'rev2': {
+        'step2': ['test2']
+      }
+    }
+  """
+
+  culprits_failure_map = defaultdict(lambda: defaultdict(list))
+  for step_name, step_failures in failure_culprits_map.iteritems():
+    for test_name, revision in step_failures.iteritems():
+      culprits_failure_map[revision][step_name].append(test_name)
+
+  return culprits_failure_map
+
+
+def _UpdateCulpritsWithFailures(culprits, failure_culprits_map):
+  """Updates culprits with failures they're responsible for.
+
+  Args:
+    culprits(dict): A dict of CL info.
+    failure_culprits_map(dict): Map of failed tests and their culprit revisions.
+
+  Returns:
+    A dict of CL info and failures each of them are responsible for.
+  """
+  culprits_failure_map = _GetsCulpritsFailureMap(failure_culprits_map)
+  for revision, culprit in culprits.iteritems():
+    culprit_failure_map = culprits_failure_map.get(revision)
+    if culprit_failure_map:
+      culprit['failures'] = culprit_failure_map
+  return culprits
+
+
 def IdentifyTestTryJobCulprits(parameters):
   """Processes try job result and identifies culprit.
 
@@ -508,7 +554,7 @@ def IdentifyTestTryJobCulprits(parameters):
     if culprits:
       try_job_data = WfTryJobData.Get(try_job_id)
       UpdateCulpritMapWithCulpritInfo(culprit_map, culprits)
-      try_job_data.culprits = GetCulpritDataForTest(culprit_map)
+      try_job_data.culprits = result.report.culprits
       try_job_data.put()
       result.culprit = culprit_map
 
@@ -529,6 +575,8 @@ def IdentifyTestTryJobCulprits(parameters):
   # Updates suspected_cl.
   UpdateSuspectedCLs(master_name, builder_name, build_number, culprits, result)
 
+  culprits = _UpdateCulpritsWithFailures(
+      culprits, result.report.culprits) if result else culprits
   return culprits, heuristic_cls
 
 

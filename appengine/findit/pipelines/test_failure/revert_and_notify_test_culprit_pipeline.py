@@ -12,6 +12,8 @@ from pipelines.send_notification_for_culprit_pipeline import (
 from pipelines.submit_revert_cl_pipeline import SubmitRevertCLPipeline
 from services import constants
 from services import culprit_action
+from services import gerrit
+from services.test_failure import ci_test_failure
 from services.test_failure import test_culprit_action
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
@@ -26,9 +28,10 @@ class RevertAndNotifyTestCulpritPipeline(GeneratorPipeline):
 
   def RunImpl(self, pipeline_input):
 
-    if not culprit_action.ShouldTakeActionsOnCulprit(pipeline_input):
-      return
-
+    # Get failures for the same failed steps from later builds.
+    continuous_failures_in_builds = (
+        ci_test_failure.GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds(
+            pipeline_input))
     master_name, builder_name, build_number = (
         pipeline_input.build_key.GetParts())
     build_id = BaseBuildModel.CreateBuildId(master_name, builder_name,
@@ -36,9 +39,11 @@ class RevertAndNotifyTestCulpritPipeline(GeneratorPipeline):
     culprits = pipeline_input.culprits
     build_failure_type = failure_type.TEST
 
-    for culprit_key in culprits.itervalues():
+    for culprit in culprits.itervalues():
+      culprit_key = culprit.key
       revert_status = constants.SKIPPED
-      if test_culprit_action.CanAutoCreateRevert(culprit_key, pipeline_input):
+      if test_culprit_action.CanAutoCreateRevert(culprit, pipeline_input,
+                                                 continuous_failures_in_builds):
         revert_status = yield CreateRevertCLPipeline(
             CreateRevertCLParameters(
                 cl_key=culprit_key,

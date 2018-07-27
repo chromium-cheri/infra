@@ -26,7 +26,6 @@ from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 from services import build_failure_analysis
 from services import git
-from services import swarmbot_util
 from services import try_job as try_job_service
 from services.parameters import CompileTryJobResult
 from services.parameters import RunCompileTryJobParameters
@@ -390,6 +389,7 @@ def OnTryJobStateChanged(try_job_id, build_json):
 def IdentifyCompileTryJobCulprit(parameters):
   """Processes try job result and identifies culprit."""
   culprits = None
+  failed_revision = None
   flaky_compile = False
 
   master_name, builder_name, build_number = parameters.build_key.GetParts()
@@ -436,4 +436,7 @@ def IdentifyCompileTryJobCulprit(parameters):
   # Updates suspected_cl.
   UpdateSuspectedCLs(master_name, builder_name, build_number, culprits)
 
+  if failed_revision:
+    for culprit in culprits.itervalues():
+      culprit['failures'] = {'compile': []}
   return culprits, heuristic_cls

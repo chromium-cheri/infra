@@ -4,7 +4,6 @@
 
 import mock
 
-from dto.dict_of_basestring import DictOfBasestring
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from libs import analysis_status
 from libs.list_of_basestring import ListOfBasestring
@@ -17,6 +16,7 @@ from model.wf_suspected_cl import WfSuspectedCL
 from services import consistent_failure_culprits
 from services.parameters import BuildKey
 from services.parameters import CulpritActionParameters
+from services.parameters import CulpritKeyAndResponsibleFailuresDict
 from services.parameters import IdentifyTestTryJobCulpritParameters
 from services.parameters import TestTryJobResult
 from services.test_failure import test_try_job
@@ -57,8 +57,15 @@ class IdentifyTestTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     mock_fn.return_value = culprits_result, ListOfBasestring.FromSerializable(
         [])
 
-    culprits = DictOfBasestring()
-    culprits['rev2'] = culprit.key.urlsafe()
+    culprits = {
+        'rev2': {
+            'key': culprit.key.urlsafe(),
+            'failures': {
+                'step1': ['test1']
+            }
+        }
+    }
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     mock_fn2.return_value = culprits
 
     self.MockGeneratorPipeline(
@@ -97,7 +104,7 @@ class IdentifyTestTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
                 master_name=master_name,
                 builder_name=builder_name,
                 build_number=build_number),
-            culprits=DictOfBasestring(),
+            culprits=None,
             heuristic_cls=ListOfBasestring()),
         mocked_output=False)
     parameters = IdentifyTestTryJobCulpritParameters(

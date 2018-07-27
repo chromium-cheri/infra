@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import copy
 import logging
 import mock
 
@@ -1268,23 +1269,6 @@ class TestTryJobTest(wf_testcase.WaterfallTestCase):
     test_try_job.UpdateCulpritMapWithCulpritInfo(culprit_map, culprits)
     self.assertEqual(expected_culprit_map, culprit_map)
 
-  def testGetCulpritDataForTest(self):
-    culprit_map = {
-        'a_tests': {
-            'tests': {
-                'Test1': {
-                    'revision': 'rev1',
-                    'repo_name': 'chromium'
-                }
-            }
-        }
-    }
-
-    expected_culprit_data = {'a_tests': {'Test1': 'rev1'}}
-
-    self.assertEqual(expected_culprit_data,
-                     test_try_job.GetCulpritDataForTest(culprit_map))
-
   @mock.patch.object(test_try_job, '_GetUpdatedAnalysisResult')
   def testUpdateWfAnalysisWithTryJobResultNoUpdate(self, mock_fn):
     test_try_job.UpdateWfAnalysisWithTryJobResult('m', 'n', 1, None, None, None)
@@ -1757,9 +1741,11 @@ class TestTryJobTest(wf_testcase.WaterfallTestCase):
     culprits, _ = test_try_job.IdentifyTestTryJobCulprits(parameters)
 
     expected_culprits = {
-        'rev1': expected_culprit_info_1,
-        'rev2': expected_culprit_info_2
+        'rev1': copy.deepcopy(expected_culprit_info_1),
+        'rev2': copy.deepcopy(expected_culprit_info_2)
     }
+    expected_culprits['rev1']['failures'] = {'a_test': ['a_test1']}
+    expected_culprits['rev2']['failures'] = {'a_test': ['a_test2']}
     self.assertEqual(culprits, expected_culprits)
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)

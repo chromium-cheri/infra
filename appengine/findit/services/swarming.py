@@ -264,7 +264,7 @@ def GetIsolatedDataForFailedStepsInABuild(
     master_name (str): The name of the main waterfall master.
     builder_name (str): The name of the main waterfall builder.
     build_number (int): The build number to retrieve the isolated sha of.
-    failed_steps (TestFailedSteps): A dict of failed steps.
+    failed_steps (list): A list of failed steps.
 
   Returns:
     build_isolated_data(dict): A dict of isolated data of failed steps in a

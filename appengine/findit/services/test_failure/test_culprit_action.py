@@ -31,21 +31,48 @@ def _GetDailyNumberOfRevertedCulprits(limit):
               WfSuspectedCL.revert_created_time >= earliest_time)).count(limit)
 
 
-def CanAutoCreateRevert(culprit, parameters):
+def _DoFailuresCausedByCulpritStillFail(failures_caused_by_culprit,
+                                        continuous_failures_in_builds):
+  """Goes through failures in later builds to check if failures caused by the
+    culprit are still failing."""
+
+  for failures in continuous_failures_in_builds.itervalues():
+    for step_name, tests in failures_caused_by_culprit.iteritems():
+      failed_tests_in_build = failures.get(step_name)
+      if not failed_tests_in_build:
+        # This step doesn't fail in the build.
+        return False
+
+      if set(tests) - set(failed_tests_in_build):
+        # Some tests don't fail in the build.
+        return False
+
+  return True
+
+
+def CanAutoCreateRevert(culprit, parameters, continuous_failures_in_builds):
   """Checks if Findit can auto create a revert.
 
   Args:
-    culprit (Basestring): Urlsafe key for the suspected cl.
+    culprit (CulpritKeyAndResponsibleFailures): Urlsafe key for the suspected cl
+      and failures it's responsible for.
     parameters (CulpritActionParameters): Parameters to run culprit action
       pipelines.
+    continuous_failures_in_builds (dict): A dict for continuous failures in
+      later builds.
 
   Findit can auto create a revert if:
-    1. Auto create revert for test is turned on;
-    2. The number of reverts in past 24 hours is less than the daily limit;
-    3. The culprit is also being suspected by the heuristic analysis.
+    - The failures the culprit is responsible for are still failing;
+    - Auto create revert for test is turned on;
+    - The number of reverts in past 24 hours is less than the daily limit;
+    - The culprit is also being suspected by the heuristic analysis.
   """
   heuristic_cls = parameters.heuristic_cls
-  if culprit not in heuristic_cls:
+  if culprit.key not in heuristic_cls:
+    return False
+
+  if not _DoFailuresCausedByCulpritStillFail(culprit.failures,
+                                             continuous_failures_in_builds):
     return False
 
   action_settings = waterfall_config.GetActionSettings()

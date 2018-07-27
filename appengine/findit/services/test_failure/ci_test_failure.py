@@ -241,7 +241,7 @@ def UpdateSwarmingSteps(master_name, builder_name, build_number, failed_steps,
   Also creates and saves swarming steps in datastore.
   """
   build_isolated_data = swarming.GetIsolatedDataForFailedStepsInABuild(
-      master_name, builder_name, build_number, failed_steps, http_client)
+      master_name, builder_name, build_number, failed_steps.keys(), http_client)
 
   if not build_isolated_data:
     return False
@@ -297,3 +297,51 @@ def AnyTestHasFirstTimeFailure(tests, build_number):
     if test_failure['first_failure'] == build_number:
       return True
   return False
+
+
+def _GetTestLevelFailuresForBuild(master_name, builder_name, build_number,
+                                  build_info, current_failed_steps):
+  continuous_failed_steps_in_build = list(
+      set.intersection(set(current_failed_steps), set(build_info.failed_steps)))
+  failures_in_build = {k: [] for k in continuous_failed_steps_in_build}
+  http_client = FinditHttpClient()
+  build_isolated_data = swarming.GetIsolatedDataForFailedStepsInABuild(
+      master_name, builder_name, build_number, continuous_failed_steps_in_build,
+      http_client)
+  for step_name, tests in failures_in_build.iteritems():
+    step_isolated_data = build_isolated_data.get(step_name)
+    if not step_isolated_data:
+      continue
+
+    result_log = swarmed_test_util.RetrieveShardedTestResultsFromIsolatedServer(
+        step_isolated_data, http_client)
+    test_results = test_results_util.GetTestResultObject(result_log)
+    _, reliable_failed_tests = (
+        test_results.GetFailedTestsInformation()) if test_results else ({}, {})
+    tests.extend(reliable_failed_tests.keys())
+  return failures_in_build
+
+
+def GetFailedTestsForCurrentFailedStepsInLaterFailedBuilds(parameters):
+  """Gets failed tests in later failed builds for the failed steps in
+   current build.
+
+  Args:
+    parameters(CulpritActionParameters): Parameter to take action on a culprit.
+  """
+  master_name, builder_name, build_number = (parameters.build_key.GetParts())
+
+  current_failed_steps = []
+  culprits = parameters.culprits
+  for culprit in culprits.itervalues():
+    current_failed_steps.extend((culprit.failures or {}).keys())
+  current_failed_steps = list(set(current_failed_steps))
+
+  later_failed_builds = ci_failure.GetLaterBuildsIfTheyAllFailed(
+      master_name, builder_name, build_number)
+  failures_in_builds = {}
+  for later_build_number, build_info in later_failed_builds.iteritems():
+    failures_in_builds[later_build_number] = _GetTestLevelFailuresForBuild(
+        master_name, builder_name, later_build_number, build_info,
+        current_failed_steps)
+  return failures_in_builds

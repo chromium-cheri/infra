@@ -263,10 +263,12 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
   return failure_info, True
 
 
-def AnyNewBuildSucceeded(master_name, builder_name, build_number):
+def GetLaterBuildsIfTheyAllFailed(master_name, builder_name, build_number):
+  """Gets information of all later builds only if all of them failed."""
   latest_build_numbers = buildbot.GetRecentCompletedBuilds(
       master_name, builder_name, FinditHttpClient())
 
+  later_failed_builds = {}
   for newer_build_number in xrange(build_number + 1,
                                    latest_build_numbers[0] + 1):
     # Checks all builds after current build.
@@ -275,9 +277,11 @@ def AnyNewBuildSucceeded(master_name, builder_name, build_number):
     if newer_build_info and newer_build_info.result in [
         buildbot.SUCCESS, buildbot.WARNINGS
     ]:
-      return True
+      # A non-failure build is found, bails out with an empty dict.
+      return {}
+    later_failed_builds[newer_build_number] = newer_build_info
 
-  return False
+  return later_failed_builds
 
 
 def GetGoodRevision(failure_info):

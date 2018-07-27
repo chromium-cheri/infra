@@ -8,7 +8,6 @@ import mock
 
 from common import monitoring
 from common.waterfall import failure_type
-from dto.dict_of_basestring import DictOfBasestring
 from infra_api_clients.codereview import codereview_util
 from libs import analysis_status
 from libs.list_of_basestring import ListOfBasestring
@@ -23,6 +22,7 @@ from services import irc
 from services.parameters import BuildKey
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
+from services.parameters import CulpritKeyAndResponsibleFailuresDict
 from services.parameters import SendNotificationForCulpritParameters
 from services.parameters import SendNotificationToIrcParameters
 from services.parameters import SubmitRevertCLParameters
@@ -31,13 +31,14 @@ from waterfall.test import wf_testcase
 
 class CulpritActionTest(wf_testcase.WaterfallTestCase):
 
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=True)
+  @mock.patch.object(
+      ci_failure, 'GetLaterBuildsIfTheyAllFailed', return_value={})
   def testShouldNotTakeActionsOnCulpritIfBuildGreen(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
-    culprits = DictOfBasestring()
-    culprits['r1'] = 'mockurlsafekey'
+    culprits = {'r1': {'key': 'mockurlsafekey', 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     parameters = CulpritActionParameters(
         build_key=BuildKey(
             master_name=master_name,
@@ -47,13 +48,18 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
         heuristic_cls=ListOfBasestring())
     self.assertFalse(culprit_action.ShouldTakeActionsOnCulprit(parameters))
 
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=False)
+  @mock.patch.object(
+      ci_failure,
+      'GetLaterBuildsIfTheyAllFailed',
+      return_value={123: {
+          'data': 'data'
+      }})
   def testShouldTakeActionsOnCulprit(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
-    culprits = DictOfBasestring()
-    culprits['r1'] = 'mockurlsafekey'
+    culprits = {'r1': {'key': 'mockurlsafekey', 'failures': {'compile': []}}}
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
     parameters = CulpritActionParameters(
         build_key=BuildKey(
             master_name=master_name,
@@ -65,9 +71,7 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
 
   def testShouldForceNotify(self):
     cl_key = 'mockurlsafekey'
-
-    culprit_dict = DictOfBasestring()
-    culprit_dict['rev1'] = cl_key
+    culprits = {'rev1': {'key': cl_key, 'failures': {'compile': []}}}
 
     heuristic_cls = ListOfBasestring()
     heuristic_cls.append(cl_key)
@@ -78,9 +82,7 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
             'builder_name': 'b',
             'build_number': 123
         },
-        'culprits': {
-            'rev1': culprit_dict
-        },
+        'culprits': culprits,
         'heuristic_cls': heuristic_cls
     }
     self.assertTrue(

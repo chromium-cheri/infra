@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import copy
 import logging
 import mock
 
@@ -1305,7 +1306,8 @@ class CompileTryJobTest(wf_testcase.WaterfallTestCase):
         'top_score': None
     }]
 
-    expected_culprits = {'rev2': expected_culprit_info}
+    expected_culprits = {'rev2': copy.deepcopy(expected_culprit_info)}
+    expected_culprits['rev2']['failures'] = {'compile': []}
     parameters = IdentifyCompileTryJobCulpritParameters(
         build_key=BuildKey(
             master_name=master_name,

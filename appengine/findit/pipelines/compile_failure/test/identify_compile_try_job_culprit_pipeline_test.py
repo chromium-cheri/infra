@@ -4,7 +4,6 @@
 
 import mock
 
-from dto.dict_of_basestring import DictOfBasestring
 from gae_libs.pipelines import pipeline_handlers
 from libs.list_of_basestring import ListOfBasestring
 from pipelines.compile_failure import (identify_compile_try_job_culprit_pipeline
@@ -16,6 +15,7 @@ from services.compile_failure import compile_try_job
 from services.parameters import BuildKey
 from services.parameters import CompileTryJobResult
 from services.parameters import CulpritActionParameters
+from services.parameters import CulpritKeyAndResponsibleFailuresDict
 from services.parameters import IdentifyCompileTryJobCulpritParameters
 from waterfall.test import wf_testcase
 
@@ -75,13 +75,23 @@ class IdentifyCompileTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
             'revision': revision,
             'commit_position': 2,
             'url': 'url_2',
-            'repo_name': repo_name
+            'repo_name': repo_name,
+            'failures': {
+                'compile': []
+            }
         }
     }
     mock_fn.return_value = culprits_result, ListOfBasestring()
 
-    culprits = DictOfBasestring()
-    culprits['rev2'] = culprit.key.urlsafe()
+    culprits = {
+        'rev2': {
+            'key': culprit.key.urlsafe(),
+            'failures': {
+                'compile': []
+            }
+        }
+    }
+    culprits = CulpritKeyAndResponsibleFailuresDict.FromSerializable(culprits)
 
     self.MockGeneratorPipeline(
         pipeline_class=revert_pipeline.RevertAndNotifyCompileCulpritPipeline,
