@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1502094_fa407699",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-27T18:21:33Z",
+      "side": 1,
+      "message": "This can be slightly confusing, as heuristic_result\u003dCompileHeuristicAnalysisOutput... yet try_job_with_heuristic\u003dFalse is also set?\n\nIs there any way to infer try_job_with_heuristic with CompileHeuristicAnalysisOutput.FromSerializable? It would be great to reduce the number of parameters in general needed to run things, but if not this is fine",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "111257fbe009a65b7105c55e07b9fc03e9d6c020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
