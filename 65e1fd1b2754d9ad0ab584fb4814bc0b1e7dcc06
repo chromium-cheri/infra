@@ -22,6 +22,30 @@
       "revId": "65e1fd1b2754d9ad0ab584fb4814bc0b1e7dcc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad397e2_ae1d2068",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:00:47Z",
+      "side": 1,
+      "message": "Done (used the Gerrit editor!)\n\nThere are a few more vars with spaces in this file. Is having no spaces the standard ChOps style? I can submit another quick CL to clean up the rest.",
+      "parentUuid": "2166c335_9c72fc22",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "65e1fd1b2754d9ad0ab584fb4814bc0b1e7dcc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
