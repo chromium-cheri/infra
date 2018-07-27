@@ -135,21 +135,10 @@ class MonorailServicer(object):
     if trace and trace.request_id:
       # TODO(jrobbins): Ignore requests with duplicate request_ids.
       logging.info('request_id: %r', trace.request_id)
-    # TODO(jrobbins): open the API to more than just signed in project members.
     if not settings.dev_mode:
-      if not mc.auth.user_id:
-        logging.info('TODO: open API to anon users')
-        raise permissions.PermissionException()
       if trace:
         xsrf.ValidateToken(
           trace.token, mc.auth.user_id, xsrf.XHR_SERVLET_PATH)
-
-      project = self.GetRequestProject(mc.cnxn, request)
-      if project:
-        if not framework_bizobj.UserIsInProject(
-            project, mc.auth.effective_ids):
-          logging.info('TODO: open API to non-project-members')
-          raise permissions.PermissionException()
 
   def GetRequestProject(self, cnxn, request):
     """Return the Project business object that the user is viewing or None."""
