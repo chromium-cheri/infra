@@ -29,7 +29,6 @@ from model.wf_suspected_cl import WfSuspectedCL
 from services import files
 from services import git
 from waterfall import suspected_cl_util
-from waterfall import waterfall_config
 from waterfall.failure_signal import FailureSignal
 
 
@@ -543,7 +542,7 @@ def AnalyzeOneCL(build_number,
                  change_log,
                  deps_info,
                  use_ninja_output=False):
-  """Checkes one CL to see if it's a suspect."""
+  """Checks one CL to see if it's a suspect."""
 
   if change_log and change_log.author.email in NO_BLAME_ACTION_ACCOUNTS:
     # This change should never be flagged as suspect.
@@ -651,3 +650,15 @@ def GetHeuristicSuspectedCLs(master_name, builder_name, build_number):
       suspects.append(culprit.key.urlsafe())
 
   return suspects
+
+
+def ResetAnalysisForANewAnalysis(master_name, builder_name, build_number,
+                                 pipeline_status_path, current_version):
+  analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+  analysis.Reset(
+      pipeline_status_path=pipeline_status_path,
+      status=analysis_status.RUNNING,
+      analysis_result_status=None,
+      start_time=time_util.GetUTCNow(),
+      end_time=None,
+      version=current_version)
