@@ -5,9 +5,9 @@
 package tricium
 
 import (
-	"errors"
 	"fmt"
 
+	"go.chromium.org/luci/common/errors"
 	"golang.org/x/net/context"
 
 	"go.chromium.org/luci/server/auth"
@@ -227,5 +227,5 @@ func LookupDataTypeDetails(sc *ServiceConfig, dt Data_Type) (*Data_TypeDetails, 
 			return d, nil
 		}
 	}
-	return nil, fmt.Errorf("data type undefined: %v", dt)
+	return nil, errors.Reason("data type undefined: %v", dt).Err()
 }
