@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a383368_fcae3830",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:46:15Z",
+      "side": 1,
+      "message": "why .pb.go files changed if no .proto file was changed? i suspect you are using a different version of protoc",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1228479_94fedbb8",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:46:15Z",
+      "side": 1,
+      "message": "BuildbucketServer is a public variable of an internal type. This should be avoided. E.g. godoc wouldn\u0027t display anything useful for BuildbucketServer.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7e2f31_1da67a9b",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:46:15Z",
+      "side": 1,
+      "message": "i am sorry, my suggestion wasn\u0027t accurate. This code panics if it is not a recipe. This should be \n\nrecipe, ok :\u003d params.Worker.Impl.(*admin.\nif !ok {\n\nor \n\nrecipe, _ :\u003d params.Worker.Impl.(*admin.\nif recipe \u003d\u003d nil {",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

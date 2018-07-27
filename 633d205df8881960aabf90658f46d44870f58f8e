@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4f069e98_e3cecbf2",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:46:15Z",
+      "side": 1,
+      "message": "buildbucketServer is an empty struct, so at the moment it does not matter when it is created, i.e. it can be created right before making the RPC, so the parameter can be a part of the struct, to me.\n\nhowever, i believe this code is either not tested, or tests make actual requests to buildbucket. RPCs should be mocked, which requires passing buildbucket interface in a context, like https://chromium.googlesource.com/infra/infra/+/d87dba0d6a5b0ddf35ef40b9b93f9be862148e04/go/src/infra/tricium/appengine/common/config/update.go#207\n\nI\u0027ve sent https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1153212 for RPC v2 mocking.  Mocking v1 is a bit harder because https://godoc.org/go.chromium.org/luci/common/api/buildbucket/buildbucket/v1#Service\nis a struct (not interface). Perhaps you can a define a minimal mock, e.g. \n\n  type BuildbucketV1 interface {\n    Put(...req...)\n  }\n\n\nand implement it on top of actual buidlbucketService",
+      "parentUuid": "0f106932_e952a3e3",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "633d205df8881960aabf90658f46d44870f58f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "610f5b02_52304f54",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 6
