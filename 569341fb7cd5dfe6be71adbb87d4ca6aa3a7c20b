@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1677ed2_aa93668c",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-27T19:18:15Z",
+      "side": 1,
+      "message": "This should probably be an argument passed to ReplaceIssueRef() rather than a constant.",
+      "revId": "569341fb7cd5dfe6be71adbb87d4ca6aa3a7c20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
