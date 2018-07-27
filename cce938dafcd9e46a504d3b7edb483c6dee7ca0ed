@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07ac825f_71f5421a",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-27T23:23:53Z",
+      "side": 1,
+      "message": "`gcps.NewTopic(serverName(c), name+nameSuffix()).String()` isn\u0027t accepted by the compiler; the return type of NewTopic is Subscription, which is really a type alias for string, and the String() method is defined on *Subscription...",
+      "revId": "cce938dafcd9e46a504d3b7edb483c6dee7ca0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d6530fc_86f58a6d",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-27T23:23:53Z",
+      "side": 1,
+      "message": "This function is also used in swarming.go, so I didn\u0027t inline it above. The other functions below are similar so it seemed reasonable to keep them together.",
+      "revId": "cce938dafcd9e46a504d3b7edb483c6dee7ca0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
