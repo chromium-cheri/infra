@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20a9a6b8_6cee558b",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-27T20:38:41Z",
+      "side": 1,
+      "message": "Nit: In other places in Monorail where we have timestamps, we use the fixed32 data format ie: https://cs.chromium.org/chromium/infra/appengine/monorail/api/api_proto/issue_objects.proto?l\u003d116",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "9fa47b430231ef351a51960edbfa48cf098198ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db6164e_d4bf525c",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-27T20:38:41Z",
+      "side": 1,
+      "message": "Nit: Change this to one space.",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "9fa47b430231ef351a51960edbfa48cf098198ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425bced4_25042b2f",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-27T20:38:41Z",
+      "side": 1,
+      "message": "Nit: Make sure to remove this comment and the comment below before you submit. I believe these used to exist but were deleted from the code.",
+      "revId": "9fa47b430231ef351a51960edbfa48cf098198ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
