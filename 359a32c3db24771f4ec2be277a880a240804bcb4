@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89aff090_7f29c60d",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-27T18:37:50Z",
+      "side": 1,
+      "message": "what if analysis is not there? e.g. add assert analysis, \u0027Analysis for {}/{}/{} was deleted unecpextedly\u0027.format(master_name, builder_name, build_number)\n\nIs there any way to make this function accept the wfanalysis itself and return just bool instead of analysis + bool? Not a big deal if not",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 68
+      },
+      "revId": "359a32c3db24771f4ec2be277a880a240804bcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

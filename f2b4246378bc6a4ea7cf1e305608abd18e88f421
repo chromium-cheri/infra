@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38636291_f324d0fa",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-27T18:37:50Z",
+      "side": 1,
+      "message": "nit: will start",
+      "range": {
+        "startLine": 76,
+        "startChar": 49,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "f2b4246378bc6a4ea7cf1e305608abd18e88f421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b605bdd9_ddcf0266",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-27T18:37:50Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be WfAnalysis + bool?",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 42
+      },
+      "revId": "f2b4246378bc6a4ea7cf1e305608abd18e88f421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
