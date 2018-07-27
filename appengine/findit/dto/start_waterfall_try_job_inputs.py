@@ -15,6 +15,7 @@ class StartTryJobInputs(StructuredObject):
   build_key = BuildKey
   build_completed = bool
   force = bool
+  try_job_with_heuristic = bool
 
 
 class StartTestTryJobInputs(StartTryJobInputs):

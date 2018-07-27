@@ -4,6 +4,7 @@
 
 import mock
 
+from common.monitoring import aborted_pipelines
 from common.waterfall import failure_type
 from dto.collect_swarming_task_results_outputs import (
     CollectSwarmingTaskResultsOutputs)
@@ -177,7 +178,8 @@ class StartTestTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=TestHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         consistent_failures=CollectSwarmingTaskResultsOutputs.FromSerializable(
-            {}))
+            {}),
+        try_job_with_heuristic=True)
 
     pipeline = StartTestTryJobPipeline(params)
     pipeline.start()
@@ -199,8 +201,35 @@ class StartTestTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         heuristic_result=TestHeuristicAnalysisOutput.FromSerializable(
             heuristic_result),
         consistent_failures=CollectSwarmingTaskResultsOutputs.FromSerializable(
-            {}))
+            {}),
+        try_job_with_heuristic=False)
     pipeline = StartTestTryJobPipeline(params)
-    result = pipeline.run(params)
+    result = pipeline.RunImpl(params)
     self.assertEqual(list(result), [])
     self.assertFalse(mock_pipeline.called)
+
+  @mock.patch.object(aborted_pipelines, 'increment')
+  def testOnAbortResumedTryJob(self, mock_mon):
+    params = StartTestTryJobInputs(
+        build_key=BuildKey(master_name='m', builder_name='b', build_number=1),
+        build_completed=True,
+        force=False,
+        heuristic_result=None,
+        consistent_failures=None,
+        try_job_with_heuristic=False)
+    pipeline = StartTestTryJobPipeline(params)
+    pipeline.OnAbort(params)
+    mock_mon.assert_called_once_with({'type': 'test'})
+
+  @mock.patch.object(aborted_pipelines, 'increment')
+  def testOnAbort(self, mock_mon):
+    params = StartTestTryJobInputs(
+        build_key=BuildKey(master_name='m', builder_name='b', build_number=1),
+        build_completed=True,
+        force=False,
+        heuristic_result=None,
+        consistent_failures=None,
+        try_job_with_heuristic=True)
+    pipeline = StartTestTryJobPipeline(params)
+    pipeline.OnAbort(params)
+    self.assertFalse(mock_mon.called)

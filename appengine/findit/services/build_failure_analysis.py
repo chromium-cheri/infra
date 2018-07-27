@@ -29,8 +29,6 @@ from model.wf_suspected_cl import WfSuspectedCL
 from services import files
 from services import git
 from waterfall import suspected_cl_util
-from waterfall import waterfall_config
-from waterfall.failure_signal import FailureSignal
 
 
 def _GetChangedLinesForChromiumRepo(repo_info, touched_file, line_numbers,
@@ -53,10 +51,10 @@ def _GetChangedLinesForChromiumRepo(repo_info, touched_file, line_numbers,
     if blame:
       for line_number in line_numbers:
         for region in blame:
-          if region.revision == suspected_revision:
-            if (line_number >= region.start and
-                line_number <= region.start + region.count - 1):
-              changed_line_numbers.append(line_number)
+          if (region.revision == suspected_revision and
+              (line_number >= region.start and
+               line_number <= region.start + region.count - 1)):
+            changed_line_numbers.append(line_number)
 
   return changed_line_numbers
 
@@ -458,8 +456,7 @@ def CheckFiles(failure_signal, change_log, deps_info, check_dependencies=False):
         _CheckFileInDependencyRolls(dependency, rolls, justification, [])
   if not justification.score:
     return None
-  else:
-    return justification.ToDict()
+  return justification.ToDict()
 
 
 class CLInfo(object):
@@ -543,7 +540,7 @@ def AnalyzeOneCL(build_number,
                  change_log,
                  deps_info,
                  use_ninja_output=False):
-  """Checkes one CL to see if it's a suspect."""
+  """Checks one CL to see if it's a suspect."""
 
   if change_log and change_log.author.email in NO_BLAME_ACTION_ACCOUNTS:
     # This change should never be flagged as suspect.
