@@ -7,9 +7,8 @@ package tracker
 import (
 	"testing"
 
-	"golang.org/x/net/context"
-
 	ds "go.chromium.org/gae/service/datastore"
+	"golang.org/x/net/context"
 
 	. "github.com/smartystreets/goconvey/convey"
 

@@ -8,8 +8,6 @@ package common
 import (
 	"net/http"
 
-	"golang.org/x/net/context"
-
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/auth/identity"
@@ -17,6 +15,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
+	"golang.org/x/net/context"
 )
 
 const (

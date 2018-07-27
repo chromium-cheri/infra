@@ -8,10 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"golang.org/x/net/context"
-
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
+	"golang.org/x/net/context"
 
 	"infra/tricium/appengine/common/config"
 )

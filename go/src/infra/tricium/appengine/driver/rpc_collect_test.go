@@ -9,7 +9,6 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	tq "go.chromium.org/gae/service/taskqueue"
-
 	"golang.org/x/net/context"
 
 	"infra/tricium/api/admin/v1"

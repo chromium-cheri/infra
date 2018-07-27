@@ -5,10 +5,9 @@
 package config
 
 import (
-	"golang.org/x/net/context"
-
 	"github.com/golang/protobuf/proto"
 	ds "go.chromium.org/gae/service/datastore"
+	"golang.org/x/net/context"
 
 	"infra/tricium/api/admin/v1"
 )
