@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6162b943_0adc43e9",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-27T17:37:48Z",
+      "side": 1,
+      "message": "Good question; so far for Tricium we\u0027ve been using cproto (invoked without args in the directory with .proto files).",
+      "parentUuid": "6a383368_fcae3830",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1228479_94fedbb8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "For a lot of this, I\u0027m duplicating patterns in https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tricium/appengine/common/swarming.go -- I can make buildbucketServer public and document it if you\u0027d like, but I\u0027m not sure what if any the historical reasons for doing it this way are. @qyearsley might know?",
       "parentUuid": "f1228479_94fedbb8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb40a7b_9949a627",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-27T17:37:48Z",
+      "side": 1,
+      "message": "Hm, I see we have this pattern multiple places in the Tricium codebase now, e.g.\n\n - LuciConfigServer is an instance of configProvider, which implements ProviderAPI.\n - IsolateServer is an instance of isolateServer, which implements IsolateAPI.\n\nIn each of these cases, the public instance is an empty struct.\n\nI\u0027m not sure (since I didn\u0027t write it originally), but one possible idea behind this might be that users of the API would use the same public instance, and thus never need to know about the private struct type.\n\nAnother alternative way of writing this would be to remove LuciConfigServer, IsolateServer, SwarmingServer etc., and rename the type name so it\u0027s public (ConfigProvider, IsolateServer, SwarmingServer, BuildbucketServer), and when it\u0027s used, create a new empty struct whereever it\u0027s used, e.g. use common.BuildbucketServer{}, common.IsolateServer{}, config.ConfigProvider{}, etc.\n\nAny documentation would go above the type definition. Would that be better?",
+      "parentUuid": "02a3b0df_6b3b431d",
       "range": {
         "startLine": 27,
         "startChar": 0,
