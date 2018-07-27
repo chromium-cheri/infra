@@ -34,6 +34,24 @@
       "revId": "462049dd4b5ea8cbef1d11fba184fa6d9e454587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad0746f_0f3646bb",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-27T22:48:31Z",
+      "side": 1,
+      "message": "I changed it.  I had been thinking that some RPC method protos might not define a trace field, but there\u0027s really no downside to having all request protos define trace.  And, I like the way that assumption simplifies this code path.  A caller that does not include trace or trace.token will cause it to default to an empty string, which will fail validation.\n\nLong term, I am thinking that this check will have three allowed cases:\n+ a client is whitelisted by oauth client_id, or \n+ a service account is whitelisted by email address to use any kind of client, or \n+ the request has a valid trace.token indicating that a human is using our web UI\n  (or a fake token for testing in dev_mode).",
+      "parentUuid": "49f70726_54a68503",
+      "revId": "462049dd4b5ea8cbef1d11fba184fa6d9e454587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
