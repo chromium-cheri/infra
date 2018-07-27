@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "06312a9e_fdb283eb",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-27T17:39:52Z",
+      "side": 1,
+      "message": "That\u0027s why these changed -- I rebased and it started yelling at me that it couldn\u0027t find a bunch of proto things, so I reran cproto on both api/v1 and api/admin/v1 and it stopped yelling at me",
+      "parentUuid": "6162b943_0adc43e9",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1228479_94fedbb8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
