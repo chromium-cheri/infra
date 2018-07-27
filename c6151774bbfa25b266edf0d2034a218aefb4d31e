@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1173080e_3dd4df5c",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T16:15:37Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c7a0b982_ff215d6e",
+      "revId": "c6151774bbfa25b266edf0d2034a218aefb4d31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcd76b2_da4a8063",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
         "patchSetId": 2
