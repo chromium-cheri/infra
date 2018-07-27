@@ -6,14 +6,18 @@ import logging
 import mock
 
 from common.waterfall import failure_type
+from libs import analysis_status
 from libs.gitiles.diff import ChangeType
 from model.wf_analysis import WfAnalysis
+from pipelines.compile_failure.analyze_compile_failure_pipeline import (
+    AnalyzeCompileFailureInput)
 from services import build_failure_analysis
 from services import ci_failure
 from services import deps
 from services import git
 from services.compile_failure import compile_failure_analysis
 from services.compile_failure import extract_compile_signal
+from services.parameters import BuildKey
 from services.parameters import CompileFailureInfo
 from services.parameters import CompileHeuristicAnalysisOutput
 from services.parameters import CompileHeuristicAnalysisParameters
@@ -524,3 +528,64 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         sorted(
             compile_failure_analysis.GetSuspectedCLsWithCompileFailures(
                 heuristic_result)))
+
+  def testUpdateAbortedAnalysisNoTryJob(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 124
+    parameter = AnalyzeCompileFailureInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        current_failure_info=CompileFailureInfo.FromSerializable({}),
+        build_completed=False,
+        force=True)
+    WfAnalysis.Create(master_name, builder_name, build_number).put()
+    analysis, run_try_job = compile_failure_analysis.UpdateAbortedAnalysis(
+        parameter)
+    self.assertEqual(analysis_status.ERROR, analysis.status)
+    self.assertTrue(analysis.aborted)
+    self.assertFalse(run_try_job)
+
+  def testUpdateAbortedAnalysisTryJob(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 124
+    parameter = AnalyzeCompileFailureInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        current_failure_info=CompileFailureInfo.FromSerializable({}),
+        build_completed=False,
+        force=True)
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.failure_info = {'failed_steps': {}}
+    analysis.put()
+    analysis, run_try_job = compile_failure_analysis.UpdateAbortedAnalysis(
+        parameter)
+    self.assertEqual(analysis_status.ERROR, analysis.status)
+    self.assertTrue(analysis.aborted)
+    self.assertTrue(run_try_job)
+
+  def testUpdateAbortedAnalysisErrorAfterHeuristic(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 124
+    parameter = AnalyzeCompileFailureInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        current_failure_info=CompileFailureInfo.FromSerializable({}),
+        build_completed=False,
+        force=True)
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.status = analysis_status.COMPLETED
+    analysis.put()
+    analysis, run_try_job = compile_failure_analysis.UpdateAbortedAnalysis(
+        parameter)
+    self.assertEqual(analysis_status.COMPLETED, analysis.status)
+    self.assertTrue(analysis.aborted)
+    self.assertFalse(run_try_job)
