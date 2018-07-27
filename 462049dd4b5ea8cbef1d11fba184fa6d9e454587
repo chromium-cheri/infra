@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec0fd3dd_6586d487",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T19:57:25Z",
+      "side": 1,
+      "message": "What happens if a request method doesn\u0027t specify a XSRF token? Do we enforce having tokens or only enforce that they\u0027re valid if given?",
+      "revId": "462049dd4b5ea8cbef1d11fba184fa6d9e454587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
