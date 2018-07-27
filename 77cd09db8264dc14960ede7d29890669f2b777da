@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f323260_20bf0a09",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Looks like this was left in here",
+      "range": {
+        "startLine": 15,
+        "startChar": 94,
+        "endLine": 15,
+        "endChar": 113
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e1f092_310921df",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Nit: space above",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c56ff3_4dc57a28",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something I think it\u0027d be cleaner if these were split into two (three?) separate test cases",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7210158f_04584249",
+        "filename": "appengine/monorail/elements/test/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "If the test is in elements/ should the source file also be in elements/? Even though it\u0027s not an element? It\u0027s slightly confusing to have the source and test file separated. But it\u0027s also confusing to have a non-element in elements/. Just wanted to bring this up.",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777706d5_b2cd908b",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "I think these should be in the IIFE otherwise they\u0027ll become global.",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62559d8_634d45fb",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Is the function that accepts this Map defined somewhere?",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25516be7_5b1494f4",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Is there a naming convention for these?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e576f31_1ac6d23b",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Can we make a bug to cache these refs?",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "469f6808_5b08ddbd",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "nit: I think JS style is to have 1 newline in between functions",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab8d918_2edcc850",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Should this be \u003d\u003d?",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3490bca_93f3dc16",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "This can be slightly shorter:\n\nconst openRef \u003d components.openRefs.find(ref \u003d\u003e (\n  (ref.localId \u003d\u003d localId) \u0026\u0026 (ref.projectName \u003d\u003d\u003d projectName)\n);",
+      "range": {
+        "startLine": 54,
+        "startChar": 54,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e97887b_12171985",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "(same comments apply here)",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c2fa1a_1113e5e4",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-27T17:30:39Z",
+      "side": 1,
+      "message": "Is there a standard way of adding stuff to window in Monorail? I\u0027ve seen a few different patterns. This lgtm until we\u0027re using JS modules and don\u0027t need the global.",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
