@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "02750d5e_e993436d",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T21:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e1f092_310921df",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31c56ff3_4dc57a28",
         "filename": "appengine/monorail/elements/test/autolink-test.html",
         "patchSetId": 3
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "Will those tests be added to this test method or will they be new methods? Either way unless there\u0027s a huge amount of boilerplate my preference is to split up the tests to make them more readable. Is there an advantage to keeping them together?\n\nKeeping it this way in this CL lgtm though.",
       "parentUuid": "42a6b1b2_c487c6e9",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9588290f_e40a2a42",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T21:05:53Z",
+      "side": 1,
+      "message": "I was thinking one suite per component and under each suite, one test method for the lookup, one test for the extract, and one test for each of the components replacers. For the replacer tests, most components will have more than one (regex, replacer). Since this test method only tests one regex replacer, I was hesitant to split it up.",
+      "parentUuid": "9571824a_ac761531",
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
