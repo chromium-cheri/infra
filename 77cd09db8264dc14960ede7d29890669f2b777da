@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2bc08c8_d850c692",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f323260_20bf0a09",
+      "range": {
+        "startLine": 15,
+        "startChar": 94,
+        "endLine": 15,
+        "endChar": 113
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58e1f092_310921df",
         "filename": "appengine/monorail/elements/test/autolink-test.html",
         "patchSetId": 3
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "42a6b1b2_c487c6e9",
+        "filename": "appengine/monorail/elements/test/autolink-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "I was deciding between keeping this and splitting it into three separate tests.\nI went with what I have now because I will need to add tests for lookup, extract, and all the replace functions of all the components I eventually add.\n\nI wanted to be conservative with splitting into several tests, but I\u0027m fine with splitting up if people feel strongly about it or maybe if we eventually split the autolink.js code into separate js files.",
+      "parentUuid": "31c56ff3_4dc57a28",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7210158f_04584249",
         "filename": "appengine/monorail/elements/test/index.html",
         "patchSetId": 3
@@ -70,6 +112,24 @@
       "writtenOn": "2018-07-27T17:30:39Z",
       "side": 1,
       "message": "If the test is in elements/ should the source file also be in elements/? Even though it\u0027s not an element? It\u0027s slightly confusing to have the source and test file separated. But it\u0027s also confusing to have a non-element in elements/. Just wanted to bring this up.",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0be2e4_50c6c230",
+        "filename": "appengine/monorail/elements/test/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "Yeah, I agree it\u0027s confusing. I wasn\u0027t sure what to do. If we plan on having more js files in monorail that we want to test then I\u0027d do something more organized and create js test folders etc. But it\u0027s just one file so far. Open to ideas.",
+      "parentUuid": "7210158f_04584249",
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "97760bae_255a7a47",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777706d5_b2cd908b",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a62559d8_634d45fb",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 3
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "fba2d037_1e647029",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "Components would be called by some getReferencedArtifacts functions like the one here:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1150971\n\nComponents.01-tracker-crbug would be the equivalent of this:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/features/autolink.py?sq\u003dpackage:chromium\u0026dr\u003dC\u0026q\u003dautolink+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d582\n\nand eventually, I would add the other \u002702-linkify-full-urls\u0027, \u002703-linkify-user-profiles-or-mailto\u0027 to Components.",
+      "parentUuid": "a62559d8_634d45fb",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25516be7_5b1494f4",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 3
@@ -121,6 +217,30 @@
       "writtenOn": "2018-07-27T17:30:39Z",
       "side": 1,
       "message": "Is there a naming convention for these?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96527023_0522652c",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "I copied this straight from autolink components in autolink.py\nI\u0027m happy to use some new convention",
+      "parentUuid": "25516be7_5b1494f4",
       "range": {
         "startLine": 16,
         "startChar": 7,
@@ -167,6 +287,24 @@
     },
     {
       "key": {
+        "uuid": "9e301919_b047a90e",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469f6808_5b08ddbd",
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ab8d918_2edcc850",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 3
@@ -206,6 +344,54 @@
         "startChar": 54,
         "endLine": 55,
         "endChar": 14
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a3c87c_ea84b6be",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "When i remove the \u0027return\u0027 the tests just time out.",
+      "parentUuid": "a3490bca_93f3dc16",
+      "range": {
+        "startLine": 54,
+        "startChar": 54,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2701c98_5d9be046",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T19:10:17Z",
+      "side": 1,
+      "message": "ref.localId would be an int and localId would be a string so using \u0027\u003d\u003d\u003d\u0027 would return false",
+      "parentUuid": "2ab8d918_2edcc850",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 31
       },
       "revId": "77cd09db8264dc14960ede7d29890669f2b777da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
