@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "c581067a_4eb06854",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-27T19:53:35Z",
+      "side": 1,
+      "message": "Do we still need this directive?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "768224faf31f1ff8140522bbc7b8ae9a0d8ad023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48553b6d_13d4cf45",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-27T19:53:35Z",
+      "side": 1,
+      "message": "Mind a brief docstring for this function?",
+      "revId": "768224faf31f1ff8140522bbc7b8ae9a0d8ad023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f2f0693_f9e6ea38",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 3
@@ -13,6 +53,29 @@
       "writtenOn": "2018-07-27T19:48:44Z",
       "side": 1,
       "message": "nit: unexpectedly",
+      "range": {
+        "startLine": 291,
+        "startChar": 48,
+        "endLine": 291,
+        "endChar": 60
+      },
+      "revId": "768224faf31f1ff8140522bbc7b8ae9a0d8ad023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb51cff_8a93904b",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-27T19:53:35Z",
+      "side": 1,
+      "message": "unexpectedly, but consider changing the message to \u0027WfAnalysis... is missing\u0027 because we don\u0027t know for sure that it was deleted, maybe it was never created in the first place, or the parameter was invalid in the first place.",
       "range": {
         "startLine": 291,
         "startChar": 48,
