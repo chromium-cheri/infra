@@ -30,8 +30,12 @@ message Function {
   // The name of the function.
   //
   // This name is used for selection, customization and reporting of
-  // progress/results. The name must be unique among Tricium function
+  // progress/results. The name must be unique among Tricium functions
   // within a Tricium instance.
+  //
+  // This name cannot contain a "_", since this is used as a separator
+  // when mangling worker names.
+  //
   // This field is required.
   string name = 2;
 

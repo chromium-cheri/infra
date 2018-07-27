@@ -7,6 +7,7 @@ package tricium
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"golang.org/x/net/context"
 
@@ -141,9 +142,13 @@ func SupportsConfig(f *Function, config *Config) bool {
 // ValidateFunction checks if the function config entry is valid.
 //
 // A valid function config entry has a name, valid deps and valid impl entries.
+//
 // Note that there are more requirements for a function config to be fully
 // valid in a merged config; for instance, data dependencies are required.
 func ValidateFunction(f *Function, sc *ServiceConfig) error {
+	if strings.ContainsRune(f.Name, '_') {
+		return errors.New("function name must not contain underscore")
+	}
 	switch f.GetType() {
 	case Function_NONE:
 		return errors.New("missing type in function config")
