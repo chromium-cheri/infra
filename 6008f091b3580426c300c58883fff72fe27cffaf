@@ -22,6 +22,30 @@
       "revId": "6008f091b3580426c300c58883fff72fe27cffaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ff184a_921d949f",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-07-27T14:53:48Z",
+      "side": 1,
+      "message": "I think it doesn\u0027t have to be a number, but it\u0027s good idea just in case someobody learns from this config.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1152901",
+      "parentUuid": "27e675d1_ec4f2fb5",
+      "range": {
+        "startLine": 472,
+        "startChar": 8,
+        "endLine": 472,
+        "endChar": 32
+      },
+      "revId": "6008f091b3580426c300c58883fff72fe27cffaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
