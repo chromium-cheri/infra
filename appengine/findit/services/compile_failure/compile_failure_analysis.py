@@ -8,6 +8,7 @@ import logging
 
 from common import constants
 from common.findit_http_client import FinditHttpClient
+from libs import analysis_status
 from model.wf_analysis import WfAnalysis
 from services import build_failure_analysis
 from services import ci_failure
@@ -271,3 +272,37 @@ def GetSuspectedCLsWithCompileFailures(heuristic_result):
           [failure.step_name, suspected_cl.revision, None])
 
   return suspected_cls_with_failures
+
+
+def UpdateAbortedAnalysis(parameters):
+  """Updates analysis and checks if there is enough information to run a try job
+   even if analysis aborts.
+
+  Args:
+    parameters(AnalyzeCompileFailureInput): Inputs to analyze a compile failure.
+
+  Returns:
+    (WfAnalysis, bool): WfAnalysis object and a bool value indicates if can
+      resume the try job or not.
+  """
+  master_name, builder_name, build_number = parameters.build_key.GetParts()
+  analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+  assert analysis, (
+    'WfAnalysis Object for {}/{}/{} was missing'.format(
+        master_name, builder_name, build_number))
+
+  # Heuristic analysis could have already completed, while triggering the
+  # try job kept failing and lead to the abort.
+  run_try_job = False
+  if not analysis.completed:
+    # Heuristic analysis is aborted.
+    analysis.status = analysis_status.ERROR
+    analysis.result_status = None
+
+    if analysis.failure_info:
+      # We need failure_info to run try jobs,
+      # while signals is optional for compile try jobs.
+      run_try_job = True
+  analysis.aborted = True
+  analysis.put()
+  return analysis, run_try_job
