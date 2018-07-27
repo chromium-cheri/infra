@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "02a3b0df_6b3b431d",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-27T17:01:43Z",
+      "side": 1,
+      "message": "For a lot of this, I\u0027m duplicating patterns in https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tricium/appengine/common/swarming.go -- I can make buildbucketServer public and document it if you\u0027d like, but I\u0027m not sure what if any the historical reasons for doing it this way are. @qyearsley might know?",
+      "parentUuid": "f1228479_94fedbb8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce7e2f31_1da67a9b",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
