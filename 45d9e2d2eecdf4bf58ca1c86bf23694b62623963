@@ -150,6 +150,30 @@
     },
     {
       "key": {
+        "uuid": "aac8a1af_b127ab0e",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-27T00:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8785970_8a563ff0",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed064eea_ced0b9c8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 3
