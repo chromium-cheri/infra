@@ -16,6 +16,24 @@
       "revId": "462049dd4b5ea8cbef1d11fba184fa6d9e454587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f70726_54a68503",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-07-27T20:56:58Z",
+      "side": 1,
+      "message": "Wouldn\u0027t enforcing that they\u0027re valid cover the enforcing that they have a token?",
+      "parentUuid": "ec0fd3dd_6586d487",
+      "revId": "462049dd4b5ea8cbef1d11fba184fa6d9e454587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
