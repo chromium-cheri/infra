@@ -14,6 +14,10 @@ class MrCompactComments extends Polymer.Element {
 
   static get properties() {
     return {
+      token: {
+	type: String,
+	statePath: 'token',
+      },
       commentsShownCount: {
         type: Number,
         value: 2,

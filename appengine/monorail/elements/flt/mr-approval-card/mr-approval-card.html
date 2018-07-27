@@ -139,13 +139,14 @@
           on-save="[[_updateSurvey]]"
       >
         <div class="survey">
-          <mr-comment-content content="[[_survey.content]]"></mr-comment-content>
+          <mr-comment-content content="[[_survey.content]]" token="[[token]]"></mr-comment-content>
         </div>
       </mr-inline-editor>
       <h3>Approval comments / Changelog</h3>
       <mr-compact-comments
         comments="[[_comments]]"
         on-submit-comment="[[_onSubmitComment]]"
+        token="[[token]]"
       ></mr-compact-comments>
     </iron-collapse>
     <chops-dialog id="editApproval" aria-labelledby="approvalDialogTitle">
