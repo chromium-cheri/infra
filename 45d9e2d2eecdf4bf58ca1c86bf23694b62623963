@@ -242,6 +242,30 @@
       "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355df3d2_6585c71a",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-27T17:55:09Z",
+      "side": 1,
+      "message": "Got it. In this case, I think we could have a constant in this file for the buildbucket server, e.g.\n\n    const (\n    \tbuildbucketServer \u003d \"https://cr-buildbucket.appspot.com\"\n    \tbuildbucketBasePath \u003d \"/_ah/buildbucket/v1/\"\n    )\n\nOr perhaps even something like\n\n    const (\n    \tbuildbucketBaseURL \u003d \"https://cr-buildbucket.appspot.com/_ah/buildbucket/v1/\"\n    )",
+      "parentUuid": "ee13b349_8bb53b96",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 60
+      },
+      "revId": "45d9e2d2eecdf4bf58ca1c86bf23694b62623963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
