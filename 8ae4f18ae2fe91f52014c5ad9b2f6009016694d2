@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "53739d00_e70b71ad",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "cproto runs protoc with https://github.com/golang/protobuf/tree/master/protoc-gen-go plugin to generate go code. I suspect we are using different versions of protoc-gen-go. \nit should be 427e165155e0a4ff5993a36657c1f733f5b0f782 from\nhttps://chromium.googlesource.com/infra/infra/+/e4c888a1eeee94aa80f7990f7794ef82c3aa0f52/go/deps.lock#72",
+      "parentUuid": "48294899_f71636eb",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1228479_94fedbb8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -168,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "97fd8cf7_c06b293d",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "i am not familiar with tricium codebase overall, i just review the diff. Consistency is more important and  so +1 to keeping this CL consistent with existing code. Sounds like there is some refactoring to do in later CLs. Quinten, feel free to ping me when you have time to think about the refactoring.\n\n---\n\nreading this code more, it seems that BuildbucketServer is used only as TaskServerAPI implementation? Then this can be just\n\n  var BuildbucketServer TaskServerAPI \u003d buildbucketServer{}\n\nor \n\n  func BuildbucketServer() TaskServerAPI {\n    return buildbucketServer{}\n  }\n\nor maybe BuildbucketServer(host string) TaskServerAPI",
+      "parentUuid": "4f16473a_d97bb0e0",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce7e2f31_1da67a9b",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -184,6 +226,155 @@
         "startChar": 1,
         "endLine": 47,
         "endChar": 19
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94a1238_8afbbcda",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "there may be transient failures. Is this code retried on failures?\n\n(prpc client has retries on transient failures built-in)",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5d4e65_ed8c2a47",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "there is no param. same in other places",
+      "range": {
+        "startLine": 59,
+        "startChar": 71,
+        "endLine": 59,
+        "endChar": 75
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9b4e3e_b22c87b3",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "Host is not a URL, e.g. Host must not have https://",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c5ce72_c3103f0c",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "this will not assign result.State \u003d PENDING if it is STATUS_SCHEDULED. I believe you want\n\n\tcase buildbucketpb.Status_SCHEDULED, buildbucketpb.Status_STARTED:",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e277840_6fecda3f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "this panics because result is nil",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3130d165_0bbb8328",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "these two lines can be replaced with simpler\n\n\tif val, ok :\u003d build.GetOutput().GetProperties().GetFields()[\"comments\"]; ok {",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46bcf767_1c4df129",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-27T18:51:46Z",
+      "side": 1,
+      "message": "these 5 lines are equivalent to\n\n  result.BuildbucketOutput \u003d build.GetOutput().GetProperties().GetFields()[\"comments\"].GetStringValue()\n\nGetXXX functions handle zero receivers",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 2
       },
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
