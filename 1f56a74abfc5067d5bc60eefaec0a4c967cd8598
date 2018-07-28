@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65f84161_37545b03",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-28T00:34:30Z",
+      "side": 1,
+      "message": "Nit: remove the outer parentheses. Same for other occurrences.",
+      "range": {
+        "startLine": 342,
+        "startChar": 48,
+        "endLine": 342,
+        "endChar": 78
+      },
+      "revId": "1f56a74abfc5067d5bc60eefaec0a4c967cd8598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154e67e0_18ee7f9c",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-28T00:34:30Z",
+      "side": 1,
+      "message": "I\u0027m wondering should move this function to another module, Since now the data is not from config any more.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "1f56a74abfc5067d5bc60eefaec0a4c967cd8598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f31623f_9b9c2800",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-28T00:34:30Z",
+      "side": 1,
+      "message": "Same for this one",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 13
+      },
+      "revId": "1f56a74abfc5067d5bc60eefaec0a4c967cd8598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
