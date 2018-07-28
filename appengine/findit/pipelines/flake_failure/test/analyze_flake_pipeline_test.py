@@ -6,12 +6,12 @@ import datetime
 import mock
 
 from dto.int_range import IntRange
+from dto.list_of_basestring import ListOfBasestring
 from dto.step_metadata import StepMetadata
 from dto.test_location import TestLocation
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from infra_api_clients import crrev
 from libs import analysis_status
-from libs.list_of_basestring import ListOfBasestring
 from model import result_status
 from model.flake.flake_culprit import FlakeCulprit
 from model.flake.master_flake_analysis import DataPoint

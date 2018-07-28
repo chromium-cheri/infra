@@ -14,7 +14,7 @@ from google.appengine.api import app_identity
 from gae_libs import token
 from infra_api_clients.swarming import swarming_util
 from libs import time_util
-from libs.list_of_basestring import ListOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from waterfall import waterfall_config
 
 _PUBSUB_TOPIC = 'projects/%s/topics/swarming'

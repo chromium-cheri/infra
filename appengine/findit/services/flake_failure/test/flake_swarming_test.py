@@ -8,6 +8,7 @@ import mock
 
 from dto import swarming_task_error
 from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
+from dto.list_of_basestring import ListOfBasestring
 from dto.swarming_task_error import SwarmingTaskError
 from infra_api_clients.swarming import swarming_util
 from infra_api_clients.swarming.swarming_task_request import (
@@ -15,7 +16,6 @@ from infra_api_clients.swarming.swarming_task_request import (
 from infra_api_clients.swarming.swarming_task_request import (
     SwarmingTaskProperties)
 from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
-from libs.list_of_basestring import ListOfBasestring
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.flake_failure.run_flake_swarming_task_pipeline import (
     RunFlakeSwarmingTaskInput)

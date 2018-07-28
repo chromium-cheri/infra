@@ -7,9 +7,9 @@ import mock
 
 from common import constants
 from dto.int_range import IntRange
+from dto.list_of_basestring import ListOfBasestring
 from dto.step_metadata import StepMetadata
 from libs import analysis_status
-from libs.list_of_basestring import ListOfBasestring
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.flake_failure.analyze_flake_pipeline import AnalyzeFlakeInput

@@ -4,13 +4,12 @@
 
 from google.appengine.ext import ndb
 
-from common.findit_http_client import FinditHttpClient
 from dto.flake_try_job_result import FlakeTryJobResult
+from dto.list_of_basestring import ListOfBasestring
 from dto.step_metadata import StepMetadata
 from gae_libs.pipelines import GeneratorPipeline
 from gae_libs.pipelines import pipeline
 from gae_libs.pipelines import SynchronousPipeline
-from libs.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
 from model.isolated_target import IsolatedTarget
 from pipelines.flake_failure.run_flake_try_job_pipeline import (
@@ -19,11 +18,9 @@ from pipelines.flake_failure.run_flake_try_job_pipeline import (
     RunFlakeTryJobPipeline)
 from services import constants
 from services import swarmbot_util
-from services import swarming
 from services.flake_failure import flake_constants
 from services.flake_failure import flake_try_job
 from waterfall import build_util
-from waterfall import buildbot
 
 
 class GetIsolateShaForCommitPositionParameters(StructuredObject):

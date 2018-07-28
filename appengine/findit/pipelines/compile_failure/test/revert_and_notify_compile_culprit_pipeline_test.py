@@ -7,8 +7,8 @@ import mock
 from common import constants
 from common.waterfall import failure_type
 from dto.dict_of_basestring import DictOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipelines import pipeline_handlers
-from libs.list_of_basestring import ListOfBasestring
 from pipelines.compile_failure import (
     revert_and_notify_compile_culprit_pipeline as wrapper_pipeline)
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline

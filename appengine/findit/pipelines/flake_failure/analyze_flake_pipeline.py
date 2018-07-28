@@ -7,13 +7,13 @@ from google.appengine.ext import ndb
 from common import monitoring
 from common.findit_http_client import FinditHttpClient
 from dto.int_range import IntRange
+from dto.list_of_basestring import ListOfBasestring
 from dto.step_metadata import StepMetadata
 from gae_libs.pipelines import GeneratorPipeline
 from gae_libs.pipelines import pipeline
 from infra_api_clients import crrev
 from libs import analysis_status
 from libs import time_util
-from libs.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
 from model import result_status
 from model.base_build_model import BaseBuildModel

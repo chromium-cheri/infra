@@ -2,13 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.testcase import TestCase
 from infra_api_clients.swarming.swarming_task_request import (
     SwarmingTaskInputsRef)
 from infra_api_clients.swarming.swarming_task_request import (
     SwarmingTaskProperties)
 from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
-from libs.list_of_basestring import ListOfBasestring
 
 
 class SwarmingTaskRequestTest(TestCase):

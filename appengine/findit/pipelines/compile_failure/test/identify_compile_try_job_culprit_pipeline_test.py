@@ -5,8 +5,8 @@
 import mock
 
 from dto.dict_of_basestring import DictOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipelines import pipeline_handlers
-from libs.list_of_basestring import ListOfBasestring
 from pipelines.compile_failure import (identify_compile_try_job_culprit_pipeline
                                        as culprit_pipeline)
 from pipelines.compile_failure import (
