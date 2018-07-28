@@ -147,8 +147,7 @@ def TriggerBuildAhead(wf_master, wf_builder, bot):
   dimensions = waterfall_config.GetTrybotDimensions(wf_master, wf_builder)
   if bot:
     dimensions = waterfall_config._MergeDimensions(dimensions, ['id:%s' % bot])
-  master_name, builder_name = waterfall_config.GetSwarmbucketBot(
-      wf_master, wf_builder)
+  master_name, builder_name = waterfall_config.GetTrybot()
   # By setting the revisions to (HEAD~1, HEAD), we get the findit compile recipe
   # to do a build at the tip of the tree without adding any special cases to the
   # recipe.
