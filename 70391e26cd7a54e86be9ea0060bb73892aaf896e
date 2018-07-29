@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ee9226a_438835f7",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-07-29T21:32:34Z",
+      "side": 1,
+      "message": "lines 64-66 are not needed",
+      "revId": "70391e26cd7a54e86be9ea0060bb73892aaf896e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
