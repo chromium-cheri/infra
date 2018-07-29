@@ -19,6 +19,13 @@ from waterfall import build_util
 from waterfall.test import wf_testcase
 
 
+class MockBuildInfo(object):
+
+  def __init__(self, result, failed_steps):
+    self.result = result
+    self.failed_steps = failed_steps
+
+
 class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
 
   def setUp(self):
@@ -484,18 +491,30 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       buildbot, 'GetRecentCompletedBuilds', return_value=[125, 124])
   @mock.patch.object(buildbot, 'GetBuildResult')
-  def testAnyNewBuildSucceededPassedThenFailed(self, mock_fn, *_):
+  def testGetLaterBuildsWithSameFailurePassedThenFailed(self, mock_fn, *_):
     mock_fn.side_effect = [buildbot.SUCCESS, buildbot.FAILURE]
-    self.assertTrue(ci_failure.AnyNewBuildSucceeded('m', 'b', 123))
+    self.assertEquals([], ci_failure.GetLaterBuildsWithSameFailure(
+        'm', 'b', 123))
 
   @mock.patch.object(
-      buildbot, 'GetBuildDataFromMilo', return_value=(200, '{"data": "data"}'))
+      buildbot, 'GetRecentCompletedBuilds', return_value=[125, 124])
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetLaterBuildsWithSameFailureNotStepLevel(self, mock_fn, *_):
+    build_info_1 = MockBuildInfo(result=buildbot.FAILURE, failed_steps=['b'])
+    mock_fn.side_effect = [(200, build_info_1), (200, build_info_1)]
+    self.assertEqual([],
+                     ci_failure.GetLaterBuildsWithSameFailure(
+                         'm', 'b', 123, failed_steps=['a']))
+
   @mock.patch.object(
       buildbot, 'GetRecentCompletedBuilds', return_value=[125, 124])
-  @mock.patch.object(buildbot, 'GetBuildResult')
-  def testAnyNewBuildSucceeded(self, mock_fn, *_):
-    mock_fn.side_effect = [buildbot.FAILURE, buildbot.FAILURE]
-    self.assertFalse(ci_failure.AnyNewBuildSucceeded('m', 'b', 123))
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetLaterBuildsWithSameFailure(self, mock_fn, *_):
+    build_info_1 = MockBuildInfo(result=buildbot.FAILURE, failed_steps=['a'])
+    mock_fn.side_effect = [(200, build_info_1), (200, build_info_1)]
+    self.assertEqual([124, 125],
+                     ci_failure.GetLaterBuildsWithSameFailure(
+                         'm', 'b', 123, failed_steps=['a']))
 
   @mock.patch.object(
       build_util,
