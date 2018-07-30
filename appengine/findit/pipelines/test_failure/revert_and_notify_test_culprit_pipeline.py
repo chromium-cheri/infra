@@ -26,7 +26,7 @@ class RevertAndNotifyTestCulpritPipeline(GeneratorPipeline):
 
   def RunImpl(self, pipeline_input):
 
-    if not culprit_action.ShouldTakeActionsOnCulprit(pipeline_input):
+    if not test_culprit_action.ShouldTakeActionsOnCulprit(pipeline_input):
       return
 
     master_name, builder_name, build_number = (

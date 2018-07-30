@@ -104,7 +104,7 @@ def ShouldTakeActionsOnCulprit(parameters):
     # The compile failure stops, don't need to revert or send notification.
     logging.info(
         'No revert or notification needed for culprit(s) for '
-        '%s/%s/%s since the builder has turned green.', master_name,
+        '%s/%s/%s since the compile failure has stopped.', master_name,
         builder_name, build_number)
     return False
 

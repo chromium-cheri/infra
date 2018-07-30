@@ -15,7 +15,7 @@ from google.appengine.ext import ndb
 from common.waterfall import failure_type
 from libs import time_util
 from model.wf_suspected_cl import WfSuspectedCL
-from services import git
+from services import ci_failure
 from waterfall import waterfall_config
 
 _DEFAULT_AUTO_CREATE_REVERT_DAILY_THRESHOLD_TEST = 10
@@ -99,4 +99,24 @@ def CanAutoCommitRevertByFindit():
     logging.info('Auto commits on %s has met daily limit.',
                  time_util.FormatDatetime(time_util.GetUTCNow()))
     return False
+  return True
+
+
+def ShouldTakeActionsOnCulprit(parameters):
+  """Checks if the step failure continues in later builds to determine
+   should take actions on the culprit or not."""
+  master_name, builder_name, build_number = parameters.build_key.GetParts()
+
+  assert parameters.culprits
+
+  if not ci_failure.GetLaterBuildsWithSameFailure(
+      master_name, builder_name, build_number,
+      parameters.failure_to_culprit_map.keys()):
+    # Some steps stop to fail, don't need to revert or send notification.
+    logging.info(
+        'No revert or notification needed for culprit(s) for '
+        '%s/%s/%s since the failure has stopped.', master_name, builder_name,
+        build_number)
+    return False
+
   return True
