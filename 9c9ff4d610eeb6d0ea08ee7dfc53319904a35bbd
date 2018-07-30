@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "781133f2_102c5ef9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "Huh, it appears for me. Could this be a latency issue? Right now the UI is a bit short of loading indicators, and the project config is obtained through a separate pRPC request.",
+      "parentUuid": "42252259_5d36d50d",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05901d32_e53e9e0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2018-07-30T21:05:10Z",
       "side": 1,
       "message": "Is there a bug for this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad95c986_967cf6c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "Haven\u0027t filed one, but I think this will probably be small enough that I can just fix it in a later CL without filing a bug? (Integrating the UI with the API has been exposing a lot of tiny issues that so far are usually just minor typos that I think don\u0027t necessarily need individual tracking)",
+      "parentUuid": "05901d32_e53e9e0c",
       "range": {
         "startLine": 17,
         "startChar": 15,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "59b94a51_05fa9d45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": ":D I\u0027m glad you like the FLT design! My vision has definitely been to roll the design into the issue detail page later with minor changes (mostly removing the approvals section) and later generalize some of the components.",
+      "parentUuid": "a4d3ccb7_5156948f",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd8057d7_95b50e76",
         "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
         "patchSetId": 2
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "714d947c_e1a8db32",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8057d7_95b50e76",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd93b0b0_a03798b3",
         "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 2
@@ -90,6 +168,24 @@
       "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8d4d5a_3075dc2d",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd93b0b0_a03798b3",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "4ba99704_d909cfdd",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue-dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab307e71_cfb51313",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09e1c53e_79f22dfe",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 2
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "5aef35cc_72b84a29",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure. My overall impression is that the Redux community at large is sort of turning cold on the idea of having form state inside of Redux. ie: Quoted from https://matwrites.com/redux-form-is-dead/ : \"Use React for ephemeral state that doesn\u0027t matter to the app globally and doesn\u0027t mutate in complex ways. For example, a toggle in some UI element, a form input state. Use Redux for state that matters globally or is mutated in complex ways. For example, cached users, or a post draft.\n\nSometimes you\u0027ll want to move from Redux state to React state (when storing something in Redux gets awkward) or the other way around (when more components need to have access to some state that used to be local).\" (Original source: https://github.com/reduxjs/redux/issues/1287 )",
+      "parentUuid": "09e1c53e_79f22dfe",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4303bd9_79b7c9e8",
         "filename": "appengine/monorail/elements/redux/redux-mixin.html",
         "patchSetId": 2
@@ -144,6 +282,30 @@
       "writtenOn": "2018-07-30T21:05:10Z",
       "side": 1,
       "message": "TIL you could do this, I usually use .then().catch().",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65713c5c_181f99d4",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T21:52:42Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "e4303bd9_79b7c9e8",
       "range": {
         "startLine": 109,
         "startChar": 8,
