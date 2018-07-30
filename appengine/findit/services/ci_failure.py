@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Logic related to examine builds and determine regression range."""
 
+from collections import defaultdict
 import hashlib
 import inspect
 import logging
@@ -263,9 +264,18 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
   return failure_info, True
 
 
-def AnyNewBuildSucceeded(master_name, builder_name, build_number):
+def GetLaterBuildsWithAnySameStepFailure(master_name,
+                                         builder_name,
+                                         build_number,
+                                         failed_steps=None):
+  """Gets builds with the same failure as the referred build.
+
+    If failed_steps is provided, this function can drill down to step_level
+    as well.
+  """
   latest_build_numbers = buildbot.GetRecentCompletedBuilds(
       master_name, builder_name, FinditHttpClient())
+  builds_with_same_failed_steps = defaultdict(list)
 
   for newer_build_number in xrange(build_number + 1,
                                    latest_build_numbers[0] + 1):
@@ -275,9 +285,17 @@ def AnyNewBuildSucceeded(master_name, builder_name, build_number):
     if newer_build_info and newer_build_info.result in [
         buildbot.SUCCESS, buildbot.WARNINGS
     ]:
-      return True
+      return {}
 
-  return False
+    for failed_step in failed_steps or []:
+      if failed_step in newer_build_info.failed_steps:
+        builds_with_same_failed_steps[newer_build_number].append(failed_step)
+
+    if not builds_with_same_failed_steps[newer_build_number]:
+      # No same failed steps.
+      return {}
+
+  return builds_with_same_failed_steps
 
 
 def GetGoodRevision(failure_info):
