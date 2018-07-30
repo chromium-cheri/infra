@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "08b57362_74dd9fd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-30T22:51:34Z",
+      "side": 1,
+      "message": "Ahh, good catch! I\u0027ll make a note to add handling for users not being project members. Since I believe in that case most of the edit field should be hidden.",
+      "parentUuid": "8958acd9_6c736bd6",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05901d32_e53e9e0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
