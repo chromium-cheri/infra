@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "e3cbb006_eb030205",
+        "filename": "appengine/findit/templates/config.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-30T01:32:12Z",
+      "side": 1,
+      "message": "does it make sense just to remove this entirely and from config as well? Maybe in a follow up cl",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "1f56a74abfc5067d5bc60eefaec0a4c967cd8598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "154e67e0_18ee7f9c",
         "filename": "appengine/findit/waterfall/waterfall_config.py",
         "patchSetId": 3
@@ -36,6 +59,30 @@
       "writtenOn": "2018-07-28T00:34:30Z",
       "side": 1,
       "message": "I\u0027m wondering should move this function to another module, Since now the data is not from config any more.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "1f56a74abfc5067d5bc60eefaec0a4c967cd8598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54608e25_6a2789f6",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-30T01:32:12Z",
+      "side": 1,
+      "message": "+1, if the config for this is no longer in use this should be moved elsewhere. I\u0027m ok with this being in a followup cl along with removing the code in config",
+      "parentUuid": "154e67e0_18ee7f9c",
       "range": {
         "startLine": 120,
         "startChar": 4,
