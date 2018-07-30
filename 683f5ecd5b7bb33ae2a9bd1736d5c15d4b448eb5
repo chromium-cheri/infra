@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44208e92_c0781298",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T23:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2e5c3d_286ac783",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 17
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4a0c62a_54e9c568",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cb1470d4_14d9f1f6",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T23:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a0c62a_54e9c568",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 23
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c0743ff_c9630f1f",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-24T23:29:14Z",
       "side": 1,
       "message": "is this necessary? the convention is bucket X uses pool X and that\u0027s the default (if this is omitted, the bucket will be \"luci.infra.tricium\")",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 31
+      },
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7921968b_0dbbd423",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T23:28:37Z",
+      "side": 1,
+      "message": "I\u0027m not really sure -- there\u0027s currently a \"tricium\" bucket that is used for running Tricium analyzers now. If we may want to keep recipe and non-recipe analyzers separate, then we could make a separate bucket \"luci.infra.tricium\". Would this have to be added to the chromium-swarm config?",
+      "parentUuid": "4c0743ff_c9630f1f",
       "range": {
         "startLine": 645,
         "startChar": 19,
@@ -100,6 +172,24 @@
       "side": 1,
       "message": "does this builder need to make authenticated requests?",
       "parentUuid": "f5c1e5a3_93f5326d",
+      "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59201ec_6aeb5746",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T23:28:37Z",
+      "side": 1,
+      "message": "Probably not, but it\u0027s possible that we might want to allow this builder to make authenticated requests in the future; some possible analyzer ideas (in go/tricium-ideas) seem like they may need to make requests to external services.",
+      "parentUuid": "19ab608f_e811871e",
       "revId": "683f5ecd5b7bb33ae2a9bd1736d5c15d4b448eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
