@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c995e63_4eb19baf",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T18:50:11Z",
+      "side": 1,
+      "message": "Optional: This could also be called commentFormat (singular).",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "1baf768215ebe0af230d93a0ba5730d67f6a17b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a2c180_a5630439",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T18:50:11Z",
+      "side": 1,
+      "message": "Nit: period at end of line (here and any other full sentence comments).",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "1baf768215ebe0af230d93a0ba5730d67f6a17b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "373bb72d_a2c61e82",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T18:50:11Z",
+      "side": 1,
+      "message": "This comment is probably unnecessary.",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 89
+      },
+      "revId": "1baf768215ebe0af230d93a0ba5730d67f6a17b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edf6174_81324ebe",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T18:50:11Z",
+      "side": 1,
+      "message": "Nit: TODOs should have username.",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "revId": "1baf768215ebe0af230d93a0ba5730d67f6a17b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb01b05_59df10bd",
+        "filename": "go/src/infra/tricium/functions/spellchecker_v2/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-30T18:50:11Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 98,
+        "startChar": 54,
+        "endLine": 98,
+        "endChar": 58
+      },
+      "revId": "1baf768215ebe0af230d93a0ba5730d67f6a17b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
