@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aa85890_9378dfe5",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e8bf0d_dc0ac375",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b41c3dbb_cd4ce6f0",
         "filename": "go/src/infra/qscheduler/qslib/qslib.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-27T22:33:26Z",
       "side": 1,
       "message": "Related constants can be grouped together:\n\nconst (\n  NumPriorities \u003d 3\n\n  FreeBucket \u003d NumPriorities\n)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337b876e_02930444",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Can I still do a separate docstring for each of these in such a case?",
+      "parentUuid": "b41c3dbb_cd4ce6f0",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "15ed4c52_35fd2303",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "The 3 priorities is currently a placeholder, I rather expect it to change at some point in the development. It would be tedious to have an enum {P0, P1, P2, P3, P4, ... P10}",
+      "parentUuid": "35819f35_ce4e026f",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e900a5d0_ffa7039b",
         "filename": "go/src/infra/qscheduler/qslib/qslib.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-07-27T22:33:26Z",
       "side": 1,
       "message": "golang doesn\u0027t like stuttering in variable names.\n\neverything in qslib is around quotas, right? qslib.AccountID is better than qslib.QuotaAccountId (also note capitalization of acronyms)",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a03eefc_82080c51",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Will do. Going to restructure this some more.",
+      "parentUuid": "e900a5d0_ffa7039b",
       "range": {
         "startLine": 12,
         "startChar": 5,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "70a9fb87_7eb1d8c4",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Will do in future revision.",
+      "parentUuid": "edd447db_7a35ef6c",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fef5043_98e61cae",
         "filename": "go/src/infra/qscheduler/qslib/qslib.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "7f2988af7534adb754420e98987903acb3e131f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0026069e_21e46dad",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fef5043_98e61cae",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "2d2451e5_be3b0c6a",
+        "filename": "go/src/infra/qscheduler/qslib/qslib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccff2fd_6a49eb72",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfc7ee85_3fe516ea",
         "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
         "patchSetId": 1
@@ -177,6 +345,24 @@
       "revId": "7f2988af7534adb754420e98987903acb3e131f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994fd89b_75387db2",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc7ee85_3fe516ea",
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "a5667f68_5a84e1f9",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f350bb8_a91d3b58",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9d5b86b_cb76f4b1",
         "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
         "patchSetId": 1
@@ -214,6 +424,30 @@
       "writtenOn": "2018-07-27T22:33:26Z",
       "side": 1,
       "message": "These can be combined via table-driven-tests: https://github.com/golang/go/wiki/TableDrivenTests",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "7f2988af7534adb754420e98987903acb3e131f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570e6b12_30e65ff5",
+        "filename": "go/src/infra/qscheduler/qslib/qslib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-07-30T21:47:33Z",
+      "side": 1,
+      "message": "In general makes sense. In this particular case, I think it is more readable with a separate test case, because the setup and comment about the setup is clearer that way.",
+      "parentUuid": "d9d5b86b_cb76f4b1",
       "range": {
         "startLine": 21,
         "startChar": 0,
