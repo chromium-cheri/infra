@@ -56,6 +56,13 @@ from waterfall import waterfall_config
 
 UNKNOWN = 'UNKNOWN'
 
+_DEFAULT_DIMENSIONS = ['pool:luci.chromium.findit']
+_CI_BUCKET = 'luci.chromium.ci'
+
+SWARMBUCKET_MASTER = 'luci.chromium.findit'
+SWARMBUCKET_BUILDER = 'findit_variable'
+
+
 
 def _ShouldBailOutForOutdatedBuild(build):
   return (build.start_time is None or
@@ -225,18 +232,10 @@ def NeedANewWaterfallTryJob(master_name,
                             build_completed=True):
   """Preliminary check if a new try job is needed.
 
-  Don't need try job if build not completed yet.
-  Checks if a tryserver is setup for the builder,
-  and only runs for builds start within 24 hours, unless it's a forced rerun.
+  Don't need try job if build not completed yet, only runs for builds started
+  within 24 hours, unless it's a forced rerun.
   """
   if not build_completed:
-    return False
-
-  tryserver_mastername, tryserver_buildername = (
-      waterfall_config.GetWaterfallTrybot(master_name, builder_name))
-
-  if not tryserver_mastername or not tryserver_buildername:
-    logging.info('%s, %s is not supported yet.', master_name, builder_name)
     return False
 
   if not force_try_job:
@@ -355,7 +354,6 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
       tryserver_mastername, tryserver_buildername, properties, [],
       additional_parameters, cache_name, dimensions,
       CreatePubSubCallback(runner_id))
-  # This is a no-op if the tryjob is not on swarmbucket.
   swarmbot_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
   error, build = buildbucket_client.TriggerTryJobs([try_job])[0]
 
@@ -430,15 +428,8 @@ def PrepareParametersToScheduleTryJob(master_name, builder_name, build_number,
   match_mastername = failure_info.get('parent_mastername') or master_name
   match_buildername = failure_info.get('parent_buildername') or builder_name
 
-  # Dimensions should be obtained dynamically via the swarmbucket api if the
-  # original failure happened on a LUCI builder. Fallback to the static mapping
-  # otherwise.
-  if failure_info['is_luci']:
-    parameters['dimensions'] = swarmbucket.GetDimensionsForBuilder(
-        failure_info['buildbucket_bucket'], match_buildername)
-  else:
-    parameters['dimensions'] = waterfall_config.GetTrybotDimensions(
-        match_mastername, match_buildername)
+  parameters['dimensions'] = GetTrybotDimensions(
+      failure_info['buildbucket_bucket'], match_buildername)
 
   parameters['cache_name'] = swarmbot_util.GetCacheName(match_mastername,
                                                         match_buildername)
@@ -451,9 +442,10 @@ def PrepareParametersToScheduleTryJob(master_name, builder_name, build_number,
   return parameters
 
 
-def _GetError(
-    buildbucket_build=None, buildbucket_error=None,
-    timed_out=False, no_report=False):
+def _GetError(buildbucket_build=None,
+              buildbucket_error=None,
+              timed_out=False,
+              no_report=False):
   """Determines whether or not a try job error occured.
 
   Args:
@@ -666,14 +658,10 @@ def GetDimensionsFromBuildInfo(build_info):
   parent_mastername = build_info.parent_mastername or build_info.master_name
   parent_buildername = build_info.parent_buildername or build_info.builder_name
 
-  if build_info.is_luci and build_info.buildbucket_bucket:
-    # For luci builds, use swarmbucket.
-    return swarmbucket.GetDimensionsForBuilder(build_info.buildbucket_bucket,
-                                               parent_buildername)
-  else:
-    # Fallback to static mapping otherwise.
-    return waterfall_config.GetTrybotDimensions(parent_mastername,
-                                                parent_buildername) or []
+  return GetTrybotDimensions(
+      parent_mastername,
+      parent_buildername,
+      bucket=build_info.buildbucket_bucket)
 
 
 def GetOrCreateTryJobData(try_job_type, try_job_id, urlsafe_try_job_key):
@@ -760,8 +748,11 @@ def OnTryJobStateChanged(try_job_id, job_type, build_json):
     OnTryJobRunning(parameters, try_job_data, build, error=None)
   else:
     error_dict, error_code = _GetError(buildbucket_build=build)
-    UpdateTryJobMetadata(try_job_data, buildbucket_build=build,
-                         error_dict=error_dict, error_code=error_code)
+    UpdateTryJobMetadata(
+        try_job_data,
+        buildbucket_build=build,
+        error_dict=error_dict,
+        error_code=error_code)
 
 
 def OnTryJobTimeout(try_job_id, job_type):
@@ -793,11 +784,16 @@ def OnTryJobCompleted(params, try_job_data, build, error):
                       'due to exception %s.' % (try_job_id, e.message))
 
   error_dict, error_code = _GetError(
-      buildbucket_build=build, buildbucket_error=error, timed_out=False,
+      buildbucket_build=build,
+      buildbucket_error=error,
+      timed_out=False,
       no_report=report == {})
   UpdateTryJobMetadata(
-      try_job_data, try_job_type, buildbucket_build=build,
-      error_dict=error_dict, error_code=error_code,
+      try_job_data,
+      try_job_type,
+      buildbucket_build=build,
+      error_dict=error_dict,
+      error_code=error_code,
       report=report or {})
   result_to_update = _UpdateTryJobEntity(params['urlsafe_try_job_key'],
                                          try_job_type, try_job_id, build.url,
@@ -814,11 +810,16 @@ def OnTryJobRunning(params, try_job_data, build, error):
   # Update as much try job metadata as soon as possible to avoid data
   # loss in case of errors.
   error_dict, error_code = _GetError(
-      buildbucket_build=build, buildbucket_error=error, timed_out=False,
+      buildbucket_build=build,
+      buildbucket_error=error,
+      timed_out=False,
       no_report=False)
   UpdateTryJobMetadata(
-      try_job_data, try_job_type, buildbucket_build=build,
-      error_dict=error_dict, error_code=error_code,
+      try_job_data,
+      try_job_type,
+      buildbucket_build=build,
+      error_dict=error_dict,
+      error_code=error_code,
       report=None)
 
   return _GetUpdatedParams(
@@ -860,3 +861,24 @@ def GetCulpritsWithoutNoBlameAccountsCLS(culprits):
     updated_culprits[revision] = culprit
 
   return updated_culprits
+
+def GetTrybotDimensions(_wf_mastername, wf_buildername, bucket=None):
+  bucket = bucket or _CI_BUCKET
+  return MergeDimensions(
+      _DEFAULT_DIMENSIONS,
+      swarmbucket.GetDimensionsForBuilder(bucket, wf_buildername))
+
+
+def MergeDimensions(original, overrides):
+  original = original or []
+  overrides = overrides or []
+  # Dimensions is a list of colon separated strings.
+  original_dict = dict([x.split(':', 1) for x in original])
+  overrides_dict = dict([x.split(':', 1) for x in overrides])
+  original_dict.update(overrides_dict)
+  return ['%s:%s' % x for x in original_dict.items()]
+
+
+def GetTrybot():
+  return SWARMBUCKET_MASTER, SWARMBUCKET_BUILDER
+
