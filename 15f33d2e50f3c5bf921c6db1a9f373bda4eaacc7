@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31a3622b_a1718dda",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-30T15:30:10Z",
+      "side": 1,
+      "message": "I think this was better with the temporary variable.  It would allow two statements that each fit within 80 columns.  And, if there is every an error, the traceback will specify a line number that is for a more specific bit of code.",
+      "revId": "15f33d2e50f3c5bf921c6db1a9f373bda4eaacc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec20b0b0_377f03a5",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-07-30T15:30:10Z",
+      "side": 1,
+      "message": "Please add a block-comment before this function to describe its purpose and the @params.",
+      "revId": "15f33d2e50f3c5bf921c6db1a9f373bda4eaacc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
