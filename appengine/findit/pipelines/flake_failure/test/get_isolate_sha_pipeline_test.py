@@ -7,10 +7,10 @@ import mock
 from dto.flake_try_job_report import FlakeTryJobReport
 from dto.flake_try_job_result import FlakeTryJobResult
 from dto.isolated_tests import IsolatedTests
+from dto.list_of_basestring import ListOfBasestring
 from dto.step_metadata import StepMetadata
 from gae_libs import pipelines
 from gae_libs.pipeline_wrapper import pipeline_handlers
-from libs.list_of_basestring import ListOfBasestring
 from model.isolated_target import IsolatedTarget
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.master_flake_analysis import MasterFlakeAnalysis

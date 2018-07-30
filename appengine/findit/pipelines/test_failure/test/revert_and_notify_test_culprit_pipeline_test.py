@@ -7,8 +7,8 @@ import mock
 from common import constants
 from common.waterfall import failure_type
 from dto.dict_of_basestring import DictOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipelines import pipeline_handlers
-from libs.list_of_basestring import ListOfBasestring
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
 from pipelines.send_notification_for_culprit_pipeline import (
     SendNotificationForCulpritPipeline)
@@ -19,7 +19,6 @@ from pipelines.test_failure.revert_and_notify_test_culprit_pipeline import (
 from services import ci_failure
 from services import constants as services_constants
 from services import culprit_action
-from services import gerrit
 from services.parameters import BuildKey
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters

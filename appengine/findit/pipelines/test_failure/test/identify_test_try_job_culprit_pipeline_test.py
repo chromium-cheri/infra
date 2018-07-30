@@ -5,9 +5,9 @@
 import mock
 
 from dto.dict_of_basestring import DictOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from libs import analysis_status
-from libs.list_of_basestring import ListOfBasestring
 from model.wf_try_job import WfTryJob
 from pipelines.test_failure.revert_and_notify_test_culprit_pipeline import (
     RevertAndNotifyTestCulpritPipeline)

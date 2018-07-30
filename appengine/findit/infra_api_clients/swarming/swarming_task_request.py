@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from libs.list_of_basestring import ListOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
 
 

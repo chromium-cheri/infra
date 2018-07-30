@@ -8,9 +8,9 @@ import logging
 from common import exceptions
 from common.waterfall import failure_type
 from dto.flake_try_job_result import FlakeTryJobResult
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipelines import AsynchronousPipeline
 from gae_libs.pipelines import pipeline
-from libs.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
 from services import try_job as try_job_service
 from services.flake_failure import flake_try_job

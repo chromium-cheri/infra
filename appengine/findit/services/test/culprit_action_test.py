@@ -9,9 +9,9 @@ import mock
 from common import monitoring
 from common.waterfall import failure_type
 from dto.dict_of_basestring import DictOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from infra_api_clients.codereview import codereview_util
 from libs import analysis_status
-from libs.list_of_basestring import ListOfBasestring
 from model.base_suspected_cl import RevertCL
 from model.wf_suspected_cl import WfSuspectedCL
 from services import ci_failure

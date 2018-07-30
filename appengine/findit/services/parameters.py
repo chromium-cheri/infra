@@ -6,7 +6,7 @@
     * Parameters for service functions."""
 
 from dto.dict_of_basestring import DictOfBasestring
-from libs.list_of_basestring import ListOfBasestring
+from dto.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
 from libs.structured_object import TypedDict
 from libs.structured_object import TypedList
