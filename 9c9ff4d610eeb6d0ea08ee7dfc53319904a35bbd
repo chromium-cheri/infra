@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42252259_5d36d50d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "The status dropdown doesn\u0027t seem to get populated for me on staging.",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05901d32_e53e9e0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "Is there a bug for this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d3ccb7_5156948f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "Just curious, are there plans to generalize the components going into the FLT page to other issue pages? The FLT pages look really nice, would be awesome if eventually the other issue pages looked like that.",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd8057d7_95b50e76",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "[nit] If you prefer this can be shorter as:\n\n    value: () \u003d\u003e Object.keys(STATUS_CLASS_MAP).map(status \u003d\u003e ({status, rank: 1})",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd93b0b0_a03798b3",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "Left in?",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab307e71_cfb51313",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue-dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "[nit] This can also be\n\n    return labels.map((l) \u003d\u003e l.label)",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e1c53e_79f22dfe",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "Should the data also be going through the redux system?",
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4303bd9_79b7c9e8",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-30T21:05:10Z",
+      "side": 1,
+      "message": "TIL you could do this, I usually use .then().catch().",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "9c9ff4d610eeb6d0ea08ee7dfc53319904a35bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
