@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b358f9a5_71c87566",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:09:37Z",
+      "side": 1,
+      "message": "Add docstring for args and returns?",
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f209c86_c8785eb8",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:09:37Z",
+      "side": 1,
+      "message": "This looks a little bit hacky when bot_counts.count is 0 or bot_counts.available is 0. Maybe use an early return instead?\n\nif not bot_counts.count or not bot_counts.available:\n  return False",
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a1470d_d70b95ea",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:09:37Z",
+      "side": 1,
+      "message": "Please add logs for those asserts so that we can know what\u0027s going on when errors happen.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0495e81b_6d790723",
+        "filename": "appengine/findit/services/flake_failure/flake_constants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:09:37Z",
+      "side": 1,
+      "message": "Default number -\u003e Default minimum number?",
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
