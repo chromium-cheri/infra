@@ -19,7 +19,6 @@ from pipelines.test_failure.revert_and_notify_test_culprit_pipeline import (
 from services import ci_failure
 from services import constants as services_constants
 from services import culprit_action
-from services import gerrit
 from services.parameters import BuildKey
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
@@ -36,7 +35,8 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
       test_culprit_action, 'CanAutoCreateRevert', return_value=False)
   @mock.patch.object(
       test_culprit_action, 'CanAutoCommitRevertByFindit', return_value=False)
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=False)
+  @mock.patch.object(
+      ci_failure, 'GetLaterBuildsWithAnySameStepFailure', return_value=['a'])
   @mock.patch.object(revert_and_notify_test_culprit_pipeline,
                      'CreateInputObjectInstance')
   def testSendNotificationForTestCulpritNoRevert(self, mock_input, *_):
@@ -70,7 +70,8 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
-  @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=True)
+  @mock.patch.object(
+      ci_failure, 'GetLaterBuildsWithAnySameStepFailure', return_value=[])
   @mock.patch.object(revert_and_notify_test_culprit_pipeline,
                      'SendNotificationForCulpritPipeline')
   def testSendNotificationLatestBuildPassed(self, mocked_pipeline, _):
