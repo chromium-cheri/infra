@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c7a226a_a95e2139",
+        "filename": "recipes/recipes/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-31T19:00:23Z",
+      "side": 1,
+      "message": "Add \n  \n  from recipe_engine.recipe_api import Property",
+      "revId": "7046a3adc2f424c7be3ae6a24cbb80503e3f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b661e2_2a8490b2",
+        "filename": "recipes/recipes/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-31T19:00:23Z",
+      "side": 1,
+      "message": "Add\n\n  PROPERTIES \u003d {\n    \u0027source_repo\u0027: Property(help\u003d\u0027Something helpful about this parameter\u0027),\n    \u0027target_repo\u0027: Property(help\u003d\u0027...\u0027),\n    \u0027limit\u0027: Property(help\u003d\u0027...\u0027),\n  }",
+      "revId": "7046a3adc2f424c7be3ae6a24cbb80503e3f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8576752_a51c9aa2",
+        "filename": "recipes/recipes/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-31T19:00:23Z",
+      "side": 1,
+      "message": "Change to\n\n  def RunSteps(api, source_repo, target_repo, limit):",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "7046a3adc2f424c7be3ae6a24cbb80503e3f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07bd584_7641e468",
+        "filename": "recipes/recipes/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-31T19:00:23Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "7046a3adc2f424c7be3ae6a24cbb80503e3f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d58d1be3_4b13bd2b",
+        "filename": "recipes/recipes/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-07-31T19:00:23Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "7046a3adc2f424c7be3ae6a24cbb80503e3f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
