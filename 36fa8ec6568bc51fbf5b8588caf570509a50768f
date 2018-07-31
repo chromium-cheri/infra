@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7f6a91_dfd7d397",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T18:21:32Z",
+      "side": 1,
+      "message": "nit: how about \u0027unknown\u0027? Not a big deal, if there are other places N/A is already used in production we can leave this as is",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "36fa8ec6568bc51fbf5b8588caf570509a50768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
