@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "2d28274a_d5be718e",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "That\u0027s the one I have pinned in my local deps.lock, so it might not be that",
+      "parentUuid": "53739d00_e70b71ad",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1228479_94fedbb8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -210,6 +228,30 @@
     },
     {
       "key": {
+        "uuid": "f147f0a1_615cf93f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97fd8cf7_c06b293d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce7e2f31_1da67a9b",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -233,6 +275,30 @@
     },
     {
       "key": {
+        "uuid": "0c71e481_3e544195",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce7e2f31_1da67a9b",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94a1238_8afbbcda",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -244,6 +310,24 @@
       "writtenOn": "2018-07-27T18:51:46Z",
       "side": 1,
       "message": "there may be transient failures. Is this code retried on failures?\n\n(prpc client has retries on transient failures built-in)",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05116a5c_1da1b3a0",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Not positive. The request is re-queued if the status response is PENDING, but I don\u0027t know if an infra failure would return that.",
+      "parentUuid": "f94a1238_8afbbcda",
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -273,6 +357,30 @@
     },
     {
       "key": {
+        "uuid": "3fb36018_c2ce72cb",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5d4e65_ed8c2a47",
+      "range": {
+        "startLine": 59,
+        "startChar": 71,
+        "endLine": 59,
+        "endChar": 75
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd9b4e3e_b22c87b3",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -287,6 +395,24 @@
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d58f5f4_0f0d97d5",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9b4e3e_b22c87b3",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -313,6 +439,30 @@
     },
     {
       "key": {
+        "uuid": "ca0b726b_d9e0610e",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8c5ce72_c3103f0c",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e277840_6fecda3f",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -333,6 +483,30 @@
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57cd6e6_8d4d759f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e277840_6fecda3f",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -359,6 +533,30 @@
     },
     {
       "key": {
+        "uuid": "5a6403aa_125039a8",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3130d165_0bbb8328",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46bcf767_1c4df129",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -379,6 +577,30 @@
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2dec28_cade8681",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-07-31T01:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bcf767_1c4df129",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
