@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edd0393b_94c13173",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "375e298c_c05b8560",
+      "revId": "002147a1e4f7b7f378ee28c3e9161062a37e34c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630f0449_1913799b",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25db0c17_2d77f62e",
+      "revId": "002147a1e4f7b7f378ee28c3e9161062a37e34c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
