@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38a08620_f201b7d6",
+        "filename": "appengine/findit/pipelines/test_failure/analyze_test_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T17:39:30Z",
+      "side": 1,
+      "message": "add a comment for each of these to explain what they are",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "1e83934e95a0e0ce35e726461716fd480c04d116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
