@@ -290,7 +290,6 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
         DataPoint.Create()
     ]
     analysis.suspected_flake_build_number = 5
-    analysis.confidence_in_suspected_build = .5
     analysis.start_time = datetime.datetime(2017, 1, 1)
     analysis.end_time = datetime.datetime(2017, 1, 2)
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
