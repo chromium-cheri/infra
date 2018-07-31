@@ -34,6 +34,7 @@ DEFAULT_MAX_SIZE = 10000
 
 class RamCache(object):
   """An in-RAM cache with distributed invalidation."""
+  NOT_FOUND = object()
 
   def __init__(self, cache_manager, kind, max_size=None):
     self.cache_manager = cache_manager
@@ -60,9 +61,9 @@ class RamCache(object):
 
     self.cache.update(new_item_dict)
 
-  def GetItem(self, key):
-    """Return the cached item if present, otherwise None."""
-    return self.cache.get(key)
+  def GetItem(self, key, default=None):
+    """Return the cached item if present, otherwise default."""
+    return self.cache.get(key, default)
 
   def HasItem(self, key):
     """Return True if there is a value cached at the given key."""
