@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7149f779_1f33e3fe",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T14:55:36Z",
+      "side": 1,
+      "message": "Done.\n\nI should\u0027ve noticed that ...",
+      "parentUuid": "e9c38407_9ddce4c7",
+      "revId": "9725f823d66e7c492616499e4d82031d42873d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dff4f92_4af8fbde",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "54422d88_c756a41b",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T14:55:36Z",
+      "side": 1,
+      "message": "Hm, by default in my editor I use tabs of width 8... 2 or 4 may be better better.\n\n(BTW for this I\u0027m just using vim\u0027s default behavior for wrapping when `gq` is pressed; this changes when tabstop is set to 2 or 4. Updated now.)",
+      "parentUuid": "1dff4f92_4af8fbde",
+      "range": {
+        "startLine": 148,
+        "startChar": 50,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "9725f823d66e7c492616499e4d82031d42873d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7081e30_e2ef7fd5",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "9725f823d66e7c492616499e4d82031d42873d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c445b550_e9bb4505",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T14:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7081e30_e2ef7fd5",
+      "range": {
+        "startLine": 341,
+        "startChar": 17,
+        "endLine": 341,
+        "endChar": 25
+      },
+      "revId": "9725f823d66e7c492616499e4d82031d42873d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
