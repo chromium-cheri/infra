@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7351fde0_c076b8af",
+        "filename": "appengine/monorail/framework/authdata.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-31T04:45:17Z",
+      "side": 1,
+      "message": "So we don\u0027t request for the user again.",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "19d8e7c7fb9276e86060b630c349b15c0e208dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc21f67_dd6de5ca",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-31T04:45:17Z",
+      "side": 1,
+      "message": "Probably making this a proper cache.",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "19d8e7c7fb9276e86060b630c349b15c0e208dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14824d2_19fdf2ab",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-31T04:45:17Z",
+      "side": 1,
+      "message": "Please ignore :)",
+      "revId": "19d8e7c7fb9276e86060b630c349b15c0e208dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84927863_00d90095",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-31T04:45:17Z",
+      "side": 1,
+      "message": "So we don\u0027t request the user again.",
+      "range": {
+        "startLine": 233,
+        "startChar": 55,
+        "endLine": 233,
+        "endChar": 63
+      },
+      "revId": "19d8e7c7fb9276e86060b630c349b15c0e208dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
