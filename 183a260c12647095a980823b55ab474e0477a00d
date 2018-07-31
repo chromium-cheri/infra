@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c530e0_9c2dac80",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:19:49Z",
+      "side": 1,
+      "message": "run auto format",
+      "parentUuid": "b9d9eeec_fa638382",
+      "revId": "183a260c12647095a980823b55ab474e0477a00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b1103c_b011f19e",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:19:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use \u0027compile\u0027 for the step name?",
+      "range": {
+        "startLine": 260,
+        "startChar": 26,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "183a260c12647095a980823b55ab474e0477a00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
