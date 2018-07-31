@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a16267_ac22c54c",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-07-31T23:15:43Z",
+      "side": 1,
+      "message": "If there are only 3 promises, I think it\u0027d be more readable to assign them all to variables on line 1151 then put them in an array literal on line 1185 when you pass them Promise.all, e.g. Promise.all([optionsPromise, membersPromise, configPromise])",
+      "revId": "a8e2299169d7e5f058c69c10a39dddf57876e5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
