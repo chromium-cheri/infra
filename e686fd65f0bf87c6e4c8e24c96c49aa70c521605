@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87effaa6_6ce3b471",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T00:16:51Z",
+      "side": 1,
+      "message": "can you supply an example dict of what heuristic_result looks like?",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 253,
+        "endChar": 55
+      },
+      "revId": "e686fd65f0bf87c6e4c8e24c96c49aa70c521605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
