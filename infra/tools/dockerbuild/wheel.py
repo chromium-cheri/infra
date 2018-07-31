@@ -356,6 +356,10 @@ SPECS = {s.spec.tag: s for s in (
       only_plat=['manylinux-x86', 'manylinux-x64'],
   ),
 
+  SourceOrPrebuilt('requests-unixsocket', '0.1.5', packaged=(),
+      only_plat=['manylinux-x86', 'manylinux-x64'],
+  ),
+
   Universal('appdirs', '1.4.3'),
   UniversalSource('apache-beam', '2.0.0'),
   UniversalSource('Appium_Python_Client', '0.24',
