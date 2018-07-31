@@ -33,20 +33,12 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend"
 )
 
 // TODO(pprabhu) Move these to luci-config (and out of this package).
 const (
-	// crosskylabadminProdHost is the prod AE instance of this app.
-	crosskylabadminProdHost = "chromeos-skylab-bot-fleet.appspot.com"
-
-	// fleetAdminTaskPriority is the swarming task priority of the created background tasks.
-	//
-	// This must be numerically smaller (i.e. more important) than Skylab's test
-	// task priority range [49-255] and numerically larger than the minimum
-	// allowed Swarming priority (20) for non administrator users.
-	fleetAdminTaskPriority = 30
 	// ensureTasksCount is the number of background tasks maintained against each bot.
 	ensureTasksCount = 3
 	// repairIdleDuration is the duration for which a bot in the fleet must have
@@ -88,6 +80,7 @@ func refreshBotsCronHandler(c *router.Context) error {
 // ensureBackgroundTasksCronHandler ensures that the configured number of admin tasks
 // are pending against the fleet.
 func ensureBackgroundTasksCronHandler(c *router.Context) error {
+	cfg := config.Get(c.Context).Cron
 	count := int32(ensureTasksCount)
 	if int(count) != ensureTasksCount {
 		return fmt.Errorf("Requested too many tasks: %d. Must be less than %d", count, math.MaxInt32)
@@ -97,7 +90,7 @@ func ensureBackgroundTasksCronHandler(c *router.Context) error {
 	tsi := frontend.TaskerServerImpl{}
 	for _, ttype := range ttypes {
 		resp, err := tsi.EnsureBackgroundTasks(c.Context, &fleet.EnsureBackgroundTasksRequest{
-			Priority:  int64(fleetAdminTaskPriority),
+			Priority:  cfg.FleetAdminTaskPriority,
 			TaskCount: count,
 			Type:      ttype,
 		})
@@ -120,10 +113,11 @@ func ensureBackgroundTasksCronHandler(c *router.Context) error {
 
 // triggerRepairOnIdleCronHandler triggers repair tasks on idle bots in the fleet.
 func triggerRepairOnIdleCronHandler(c *router.Context) error {
+	cfg := config.Get(c.Context).Cron
 	tsi := frontend.TaskerServerImpl{}
 	resp, err := tsi.TriggerRepairOnIdle(c.Context, &fleet.TriggerRepairOnIdleRequest{
 		IdleDuration: google.NewDuration(repairIdleDuration),
-		Priority:     int64(fleetAdminTaskPriority),
+		Priority:     cfg.FleetAdminTaskPriority,
 	})
 	if err != nil {
 		return err
@@ -135,9 +129,10 @@ func triggerRepairOnIdleCronHandler(c *router.Context) error {
 
 // triggerRepairOnIdleCronHandler triggers repair tasks on idle bots in the fleet.
 func triggerRepairOnRepairFailedCronHandler(c *router.Context) error {
+	cfg := config.Get(c.Context).Cron
 	tsi := frontend.TaskerServerImpl{}
 	resp, err := tsi.TriggerRepairOnRepairFailed(c.Context, &fleet.TriggerRepairOnRepairFailedRequest{
-		Priority:            int64(fleetAdminTaskPriority),
+		Priority:            cfg.FleetAdminTaskPriority,
 		TimeSinceLastRepair: google.NewDuration(repairAttemptDelayDuration),
 	})
 	if err != nil {
