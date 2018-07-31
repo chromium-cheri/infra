@@ -9,6 +9,7 @@ import logging
 from google.protobuf import struct_pb2
 from google.protobuf import timestamp_pb2
 
+from components import auth
 from proto import build_pb2
 from proto import common_pb2
 import buildtags
@@ -24,6 +25,15 @@ __all__ = [
 
 class MalformedBuild(Exception):
   """A build has unexpected format."""
+
+
+# Header for passing token to validate build messages.
+BUILD_TOKEN_HEADER = 'X-Build-Token'
+
+class BuildToken(auth.TokenKind):
+  """Used for generating tokens to validate build messages."""
+  expiration_sec = model.BUILD_TIMEOUT.total_seconds()
+  secret_key = auth.SecretKey('build_id')
 
 
 def build_to_v2(build, build_steps=None):

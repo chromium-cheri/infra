@@ -19,6 +19,7 @@ from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
 from proto import step_pb2  # pylint: disable=unused-import
 
+from v2 import builds
 from v2 import validation
 from v2 import default_field_masks
 import annotations
@@ -207,6 +208,34 @@ def search_builds_async(req, _ctx, mask):
   )
 
 
+def validate_update_build_interceptor(req, _ctx, details, cont):
+  """Intercepts request to validate it, if it is an UpdateBuildRequest."""
+
+  def _validate(req):
+    """Helper to validate UpdateBuildRequests only."""
+    if not isinstance(req, rpc_pb2.UpdateBuildRequest):
+      return
+
+    # Check call metadata for the build token.
+    metadata = dict(details.invocation_metadata)
+    token = (
+        metadata.get(builds.BUILD_TOKEN_HEADER, None) or
+        metadata.get(builds.BUILD_TOKEN_HEADER.lower(), None))
+    if not token:
+      raise status_code_error_class(prpc.StatusCode.FAILED_PRECONDITION)(
+          "missing token in build update message")
+    builds.BuildToken.validate(token)
+
+  # Actually validate the request. If it fails, the continuation is not called.
+  _validate(req)
+  return cont(req, _ctx, details)
+
+
+def update_build(req, _ctx):
+  # TODO(jchinlee): Implement.
+  return req.build
+
+
 # Maps an rpc_pb2.BatchRequest.Request field name to an async function
 #   (req, ctx) => ndb.Future of res.
 BATCH_REQUEST_TYPE_TO_RPC_IMPL = {
@@ -231,6 +260,9 @@ class BuildsApi(object):
 
   def SearchBuilds(self, req, ctx):
     return search_builds_async(req, ctx).get_result()
+
+  def UpdateBuild(self, req, ctx):
+    return update_build(req, ctx)
 
   def Batch(self, req, ctx):
 
