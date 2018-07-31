@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3edad930_a988584b",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T23:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b358f9a5_71c87566",
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f209c86_c8785eb8",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6631f149_ce412b16",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T23:30:01Z",
+      "side": 1,
+      "message": "I will leave this as-is, as this CL is purely a code move and no functional changes",
+      "parentUuid": "9f209c86_c8785eb8",
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3428587a_9cba3a54",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T23:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d26441c5_a63fcb97",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f35eae_a71d7457",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 2
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fb5eb36b_8cb06c68",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T23:30:01Z",
+      "side": 1,
+      "message": "Good catch, looks like this function is obsolete. Removed.",
+      "parentUuid": "11f35eae_a71d7457",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 36
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7a1470d_d70b95ea",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 2
@@ -102,6 +186,30 @@
       "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "727fc1bc_34c689fb",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T23:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a1470d_d70b95ea",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
