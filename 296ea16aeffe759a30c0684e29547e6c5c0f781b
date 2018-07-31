@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2cd6417_ffeb15e8",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-07-31T17:47:30Z",
+      "side": 1,
+      "message": "nit: unnecessary parens",
+      "range": {
+        "startLine": 387,
+        "startChar": 33,
+        "endLine": 387,
+        "endChar": 74
+      },
+      "revId": "296ea16aeffe759a30c0684e29547e6c5c0f781b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
