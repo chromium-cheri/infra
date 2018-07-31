@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182ab267_92cad313",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:16:14Z",
+      "side": 1,
+      "message": "This counter metric will not give you the \u0027current\u0027 number of analysis in each status, it will tell you how many analyses changed status to the given status type in a given period of time. This will count each analysis once per every status change, but it will not decrement the count of the previous status. Is this what we want?",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "4f939f714f6f405865e2e0763090a661701c90d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e486d7_41f9e5ac",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T18:16:14Z",
+      "side": 1,
+      "message": "this comment goes before line 107, right?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "4f939f714f6f405865e2e0763090a661701c90d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
