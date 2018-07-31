@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95ab1c73_cd2cc8f4",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T22:38:22Z",
+      "side": 1,
+      "message": "We need to clarify what this function does in the docstring. Is it expected to return a set of culprits for which we need to take action?\n\nDoes it filter out the culprits that are no longer a problem because their failures have stopped?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "99ca5e3922475bc9689f7b15edc7545ab8dce5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87fee5d5_0d870eba",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T22:38:22Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "99ca5e3922475bc9689f7b15edc7545ab8dce5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
