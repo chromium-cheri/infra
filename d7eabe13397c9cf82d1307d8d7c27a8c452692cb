@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f12cf87_94d34eaf",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:19:40Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 26
+      },
+      "revId": "d7eabe13397c9cf82d1307d8d7c27a8c452692cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b35067_6b688dfe",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-07-31T21:19:40Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 30
+      },
+      "revId": "d7eabe13397c9cf82d1307d8d7c27a8c452692cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
