@@ -47,13 +47,10 @@ def _GetSuspectedFlakeInfo(analysis):
 
   if not data_point:  # Workaround for analyses by the new pipeline.
     return {
-        'confidence': analysis.confidence_in_suspected_build,
         'build_number': analysis.suspected_flake_build_number,
     }
 
   return {
-      'confidence':
-          analysis.confidence_in_suspected_build,
       'build_number':
           analysis.suspected_flake_build_number,
       'commit_position':
@@ -323,8 +320,9 @@ class CheckFlake(BaseHandler):
       return self.CreateError(
           'Cannot rerun analysis if one is currently running or pending.', 400)
 
-    logging.info('Rerun button pushed, analysis will be reset and triggered.\n'
-                 'Analysis key: %s', key)
+    logging.info(
+        'Rerun button pushed, analysis will be reset and triggered.\n'
+        'Analysis key: %s', key)
 
     request = FlakeAnalysisRequest.Create(analysis.original_test_name, False,
                                           analysis.bug_id)
