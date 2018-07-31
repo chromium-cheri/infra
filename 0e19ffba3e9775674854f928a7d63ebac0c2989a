@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47ef3d07_878282be",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-31T19:42:51Z",
+      "side": 1,
+      "message": "this is a global setting, while what we need is specific to UpdateBuild RPC. The check should be inside UpdateBuild RPC.",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce813f69_c9e7661e",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-31T19:42:51Z",
+      "side": 1,
+      "message": "in an RPC method implementation, metadata is as available in  context https://cs.chromium.org/chromium/infra/luci/appengine/components/components/prpc/context.py?l\u003d27",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21240cc5_b83ba03c",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-31T19:42:51Z",
+      "side": 1,
+      "message": "this is specific to RPC, better to put it in v2/api.py",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9785874_b11c99d3",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-07-31T19:42:51Z",
+      "side": 1,
+      "message": "this file is mostly about conversion between v1 and v2 format. I think a new file is a better place for this class. The file would also need functions to generate and verify tokens like\n\nhttps://cs.chromium.org/chromium/infra/luci/appengine/components/components/auth/handler.py?q\u003dXsrfToken+f:components\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d229\n\nhttps://cs.chromium.org/chromium/infra/luci/appengine/components/components/auth/handler.py?q\u003dXsrfToken+f:components\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d252",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
