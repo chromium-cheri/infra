@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708446a6_f5b7a2e4",
+        "filename": "crdx/chopsui/chops-dialog.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T00:45:56Z",
+      "side": 1,
+      "message": "Not sure why this diff is weird. I think the only thing I did here was wrap the dialog in an IIFC to prevent ESC_KEYCODE from being global.",
+      "revId": "30e6d5d361908075d61827299110a5a50c994376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
