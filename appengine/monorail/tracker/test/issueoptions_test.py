@@ -22,6 +22,7 @@ from tracker import issueoptions
 class IssueOptionsJSONTest(unittest.TestCase):
 
   def setUp(self):
+    permissions._extraPermsCache = {}
     services = service_manager.Services(
         project=fake.ProjectService(),
         config=fake.ConfigService(),

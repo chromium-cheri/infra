@@ -456,7 +456,6 @@ def GetExtraPerms(project, member_id):
     A list of strings for the extra perms granted to the
     specified user in this project.  The list will often be empty.
   """
-
   extra_perms = FindExtraPerms(project, member_id)
 
   if extra_perms:
@@ -465,6 +464,7 @@ def GetExtraPerms(project, member_id):
     return []
 
 
+_extraPermsCache = {}
 def FindExtraPerms(project, member_id):
   """Return a ExtraPerms PB for the given user in the project.
 
@@ -485,11 +485,11 @@ def FindExtraPerms(project, member_id):
   if not framework_bizobj.UserIsInProject(project, {member_id}):
     return None
 
-  for extra_perms in project.extra_perms:
-    if extra_perms.member_id == member_id:
-      return extra_perms
+  if len(_extraPermsCache) == 0:
+    for ep in project.extra_perms:
+      _extraPermsCache[(project.project_id, ep.member_id)] = ep
 
-  return None
+  return _extraPermsCache.get((project.project_id, member_id))
 
 
 def GetCustomPermissions(project):
