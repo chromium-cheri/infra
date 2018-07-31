@@ -16,6 +16,24 @@
       "revId": "a8e2299169d7e5f058c69c10a39dddf57876e5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ae5b2a_c7a0427c",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-07-31T23:29:17Z",
+      "side": 1,
+      "message": "I hope this is more readable.\nI\u0027ll have to add five more: for label options, field options, custom permissions, visible members, and hotlists.",
+      "parentUuid": "41a16267_ac22c54c",
+      "revId": "a8e2299169d7e5f058c69c10a39dddf57876e5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
