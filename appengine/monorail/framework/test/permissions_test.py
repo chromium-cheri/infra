@@ -29,6 +29,7 @@ from tracker import tracker_bizobj
 class PermissionSetTest(unittest.TestCase):
 
   def setUp(self):
+    permissions._extraPermsCache = {}
     self.perms = permissions.PermissionSet(['A', 'b', 'Cc'])
     self.proj = project_pb2.Project()
     self.proj.contributor_ids.append(111L)
@@ -166,6 +167,7 @@ class PermissionsTest(unittest.TestCase):
     return fake.Project(**args)
 
   def setUp(self):
+    permissions._extraPermsCache = {}
     self.live_project = self.MakeProject('live', project_pb2.ProjectState.LIVE)
     self.archived_project = self.MakeProject(
         'archived', project_pb2.ProjectState.ARCHIVED)
@@ -672,6 +674,7 @@ class PermissionsTest(unittest.TestCase):
 class PermissionsCheckTest(unittest.TestCase):
 
   def setUp(self):
+    permissions._extraPermsCache = {}
     self.perms = permissions.PermissionSet(['a', 'b', 'c'])
 
     self.proj = project_pb2.Project()
@@ -724,6 +727,9 @@ class PermissionsCheckTest(unittest.TestCase):
 
 class CanViewProjectContributorListTest(unittest.TestCase):
 
+  def setUp(self):
+    permissions._extraPermsCache = {}
+
   def testCanViewProjectContributorList_NoProject(self):
     mr = testing_helpers.MakeMonorailRequest(path='/')
     self.assertFalse(permissions.CanViewContributorList(mr, mr.project))
@@ -758,6 +764,7 @@ class CanViewProjectContributorListTest(unittest.TestCase):
 class ShouldCheckForAbandonmentTest(unittest.TestCase):
 
   def setUp(self):
+    permissions._extraPermsCache = {}
     self.mr = testing_helpers.Blank(
         project=project_pb2.Project(),
         auth=authdata.AuthData())
@@ -788,6 +795,9 @@ class RestrictionLabelsTest(unittest.TestCase):
 
   ORIG_SUMMARY = 'this is the orginal summary'
   ORIG_LABELS = ['one', 'two']
+
+  def setUp(self):
+    permissions._extraPermsCache = {}
 
   def testIsRestrictLabel(self):
     self.assertFalse(permissions.IsRestrictLabel('Usability'))
@@ -877,6 +887,9 @@ class IssuePermissionsTest(unittest.TestCase):
   RESTRICTED_ISSUE3.labels.append('Restrict-EditIssue-Foo')
 
   PROJECT = project_pb2.Project()
+
+  def setUp(self):
+    permissions._extraPermsCache = {}
 
   def testCanViewIssue_Deleted(self):
     self.assertFalse(permissions.CanViewIssue(

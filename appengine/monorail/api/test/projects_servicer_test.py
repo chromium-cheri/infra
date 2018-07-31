@@ -29,6 +29,7 @@ class ProjectsServicerTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = fake.MonorailConnection()
+    permissions._extraPermsCache = {}
     self.services = service_manager.Services(
         config=fake.ConfigService(),
         issue=fake.IssueService(),
