@@ -36,6 +36,52 @@
     },
     {
       "key": {
+        "uuid": "d26441c5_a63fcb97",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-31T22:41:28Z",
+      "side": 1,
+      "message": "Looks like this function can be private.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f35eae_a71d7457",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-07-31T22:41:28Z",
+      "side": 1,
+      "message": "Is this function used anywhere? Do we need it?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 36
+      },
+      "revId": "6e83fea980aaa69dcf4a260106d5a91723d97034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7a1470d_d70b95ea",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 2
