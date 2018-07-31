@@ -1,0 +1,61 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
+
+<dom-module id="mr-commit-table">
+  <template>
+    <style>
+    tr {
+        font-size: 90%;
+        font-weight: normal;
+        text-align: left;
+        cursor: pointer;
+        margin: 0 auto;
+        padding: 2em 1em;
+        height: 20px;
+    }
+    td {
+        background: #f1f1f1;
+        cursor: pointer;
+        cursor: hand;
+        padding: 4px;
+        padding-left: 8px;
+    }
+    th {
+      border-top: 1px solid #fff;
+      text-decoration: none;
+      margin-right: 0;
+      padding-right: 0;
+      padding-left: 8px;
+      white-space:nowrap;
+      background: #e3e9ff;
+      text-align: left;
+      border: 0;
+      border-right: 1px solid #fff;
+    }
+    th:last-child { border-right: 0; }
+    tr:nth-child(even) { background: #f8f8f8; }
+
+    </style>
+    <table style="width: 80%;" cellspacing="0" cellpadding="0">
+        <tbody>
+          <tr id="headingrow">
+            <th style="width:15%;">Time</th>
+            <th style="width:25%;">Commit SHA</th>
+            <th style="width:30%;">Repo</th>
+            <th style="width:27%;">Commit Message</th>
+          </tr>
+
+          <template is="dom-repeat" items="[[commits]]" as="commit">
+            <tr id="row">
+            <td style="width:15%;">[[commit.commitTime]]</td>
+            <td style="width:25%;">[[commit.commitSha]]</td>
+            <td style="width:30%;">[[commit.commitRepoUrl]]</td>
+            <td style="width:27%;">[[commit.commitMessage]]</td>
+          </tr>
+          </template>
+      </tbody>
+    </table>
+  </template>
+  <script src="./mr-commit-table.js"></script>
+</dom-module>
