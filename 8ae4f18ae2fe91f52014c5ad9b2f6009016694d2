@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "0365a9f2_3ee4189d",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T23:19:54Z",
+      "side": 1,
+      "message": "As long as the tests pass, I\u0027m OK with submitting this; in any case this will be regenerated again later.",
+      "parentUuid": "2d28274a_d5be718e",
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1228479_94fedbb8",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 7
@@ -249,6 +267,29 @@
       "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a98e23_c7f1d5d9",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T23:19:54Z",
+      "side": 1,
+      "message": "All of the \": %v\" in all of the errors in this file can be removed now that we\u0027re using errors.Annotate.",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "8ae4f18ae2fe91f52014c5ad9b2f6009016694d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
