@@ -16,6 +16,24 @@
       "revId": "df86bce68674932f0bfe30f108ae81db9de117dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26d9f1d_95c58b8a",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-07-31T16:42:31Z",
+      "side": 1,
+      "message": "I just blindly copied this from the default mixin without being very clear what it\u0027s for, because maybe it might be necessary for vpython, which might be used for some analyzer recipe that invokes python script resources? But since I\u0027m not sure, I\u0027ll just remove this now.",
+      "parentUuid": "2ff2a3d3_a16ad2d7",
+      "revId": "df86bce68674932f0bfe30f108ae81db9de117dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
