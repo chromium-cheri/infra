@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61f03c49_c5252323",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: It looks like these imports are unused, so you can remove them.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 77
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20831f2e_06a14f01",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Make sure to use 2-space tabs consistnely throughout instead of a mix of 2 and 4. (We use 2 for HTML in Monorail).",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 2
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897c845d_acfd1516",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: You probably only want one cursor property definition.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390b7d65_949cb7e2",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Is this displayed? I think this might be overridden by the later border: 0 (but border-right would work because it\u0027s declared afterwards). Order of properties can be important in CSS since some properties override others.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1721dd2_60ddb591",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Add a space",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a294baab_0cf6ea0f",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Remove trailing space.",
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df308910_278227e9",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Indent all CSS one level within the \u003cstyle\u003e tag.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f594b17_419a5048",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Move this style rule into the CSS instead of inline.",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e459d0_49ecb20b",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: headingrow -\u003e headingRow \n\nContext: We\u0027ve been using camelCase for HTML IDs in Polymer and dash-separators for HTML classes. It\u0027s not super consistent but camelCase IDs allow us to select child elements within the JavaScript for a service by doing this.$.elementId",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6ffd54_424bf7f8",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Note: In general we try to avoid using inline styles instead of CSS rules, but in this case I think it\u0027s okay to use them for width since it can be a pain to get individual table colums the right widths with CSS.",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24ed560c_c564df07",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Why don\u0027t the percentages add up to 100%?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8baecfe_f28bb182",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: It\u0027s okay to only define the widths on the \u003cth\u003e tags because a table by default will make all rows in the same colum the same width.",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85136182_4f4eb3f1",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: These are missing a level of indentation.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9e79c4_b9d22ae0",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "statePath is added by Polymer-Redux through ReduxMixin, so it doesn\u0027t actually do anything here and can be removed.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92270015_7a7159e2",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: Add trailing comma",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459ab585_07fba28b",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: If you don\u0027t have any compound observers to list here, you can just remove this function declaration.",
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44960348_2b736aad",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-07-31T22:57:56Z",
+      "side": 1,
+      "message": "Nit: remove.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "8667a4564d954a2e690767b3686b28a299f10eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
