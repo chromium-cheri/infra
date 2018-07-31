@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9573696_19dc84ca",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-07-31T20:04:39Z",
+      "side": 1,
+      "message": "Could you please change the description to note that we now allow invalid bugs as long as one valid bug with the appropriate approval is also referred to?",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 11
+      },
+      "revId": "cb3421fa012915b8a1e4a145493ee662168e0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
