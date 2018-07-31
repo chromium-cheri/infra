@@ -105,6 +105,7 @@ def get_frontend_routes():  # pragma: no cover
 
   prpc_server = prpc.Server()
   prpc_server.add_interceptor(auth.prpc_interceptor)
+  prpc_server.add_interceptor(v2_api.validate_update_build_interceptor)
   prpc_server.add_service(access.AccessServicer())
   prpc_server.add_service(v2_api.BuildsApi())
   routes += prpc_server.get_routes()
