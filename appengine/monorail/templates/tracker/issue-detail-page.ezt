@@ -348,6 +348,12 @@ runOnLoad(function() {
 
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
+
+  // TODO(CL): Audit when runOnLoad is run, if it's what we want
+
+  // TODO(CL: Replace pseudocode
+  tsMon.recordPageLoaded('issue-detail');
+
   if (typeof(ClientLogger) === "function") {
     let cl = new ClientLogger("issues");
     if (cl.started("new-issue")) {
