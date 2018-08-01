@@ -20,6 +20,42 @@
     },
     {
       "key": {
+        "uuid": "9b704f02_727d6522",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-01T00:52:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c530e0_9c2dac80",
+      "revId": "183a260c12647095a980823b55ab474e0477a00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb6b2900_65d2d6b0",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-01T00:52:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337ea6ec_205a9690",
+      "revId": "183a260c12647095a980823b55ab474e0477a00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3b1103c_b011f19e",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 2
@@ -31,6 +67,30 @@
       "writtenOn": "2018-07-31T18:19:49Z",
       "side": 1,
       "message": "Shouldn\u0027t we use \u0027compile\u0027 for the step name?",
+      "range": {
+        "startLine": 260,
+        "startChar": 26,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "183a260c12647095a980823b55ab474e0477a00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62cda04_fb7407ed",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-01T00:52:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure if canonical_step_name means anything to compile so I set it to N/A. And failure type can help us to find compile analyses. But I don\u0027t really have a strong opinion on it.",
+      "parentUuid": "c3b1103c_b011f19e",
       "range": {
         "startLine": 260,
         "startChar": 26,
