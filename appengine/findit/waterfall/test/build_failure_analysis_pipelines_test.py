@@ -11,6 +11,7 @@ from libs import analysis_status
 from model.wf_analysis import WfAnalysis
 from gae_libs.pipelines import pipeline_handlers
 from services import ci_failure
+from services import monitoring
 from services.parameters import BuildKey
 from services.parameters import CompileFailureInfo
 from services.parameters import TestFailureInfo
@@ -187,8 +188,15 @@ class BuildFailureAnalysisPipelinesTest(wf_testcase.WaterfallTestCase):
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertIsNotNone(analysis)
 
+  @mock.patch.object(
+      ci_failure,
+      'GetStepMetadata',
+      return_value={
+          'canonical_step_name': 'a',
+          'isolate_target_name': 'a'
+      })
   @mock.patch.object(ci_failure, 'GetBuildFailureInfo')
-  def testStartTestPipelineForNewAnalysis(self, mock_info):
+  def testStartTestPipelineForNewAnalysis(self, mock_info, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
