@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "737944d7_b9a57f37",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-01T18:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ef3d07_878282be",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce813f69_c9e7661e",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-31T19:42:51Z",
       "side": 1,
       "message": "in an RPC method implementation, metadata is as available in  context https://cs.chromium.org/chromium/infra/luci/appengine/components/components/prpc/context.py?l\u003d27",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3adc343_50b50c5b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-01T18:25:02Z",
+      "side": 1,
+      "message": "Ack, thanks. Out of curiosity, how come the metadata gets keyed in lowercase?",
+      "parentUuid": "ce813f69_c9e7661e",
       "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a53f0caa_354b4fa5",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-01T18:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21240cc5_b83ba03c",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9785874_b11c99d3",
         "filename": "appengine/cr-buildbucket/v2/builds.py",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2018-07-31T19:42:51Z",
       "side": 1,
       "message": "this file is mostly about conversion between v1 and v2 format. I think a new file is a better place for this class. The file would also need functions to generate and verify tokens like\n\nhttps://cs.chromium.org/chromium/infra/luci/appengine/components/components/auth/handler.py?q\u003dXsrfToken+f:components\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d229\n\nhttps://cs.chromium.org/chromium/infra/luci/appengine/components/components/auth/handler.py?q\u003dXsrfToken+f:components\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d252",
+      "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a59b14_c69231ef",
+        "filename": "appengine/cr-buildbucket/v2/builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-01T18:25:02Z",
+      "side": 1,
+      "message": "Added to v2/tokens.py, let me know if you prefer another name.",
+      "parentUuid": "a9785874_b11c99d3",
       "revId": "0e19ffba3e9775674854f928a7d63ebac0c2989a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
