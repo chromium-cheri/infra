@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef09ad19_a9df378c",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-01T18:25:35Z",
+      "side": 1,
+      "message": "This should still be a big deal, unless the file was marked for deletion?",
+      "revId": "010a5d6aab26c39cb8a123872a9c7ab04ef320e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7922e7_ca85da2f",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-01T18:25:35Z",
+      "side": 1,
+      "message": "log.Fatal kills the process.",
+      "revId": "010a5d6aab26c39cb8a123872a9c7ab04ef320e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
