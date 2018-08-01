@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "961b63df_d4bbc8ef",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-01T18:10:02Z",
+      "side": 1,
+      "message": "Do you think we could move this to footer-script.ezt, since tracker-ac.js needs prpcClient too?",
+      "revId": "75417fb32d25048e8464aca0e188585a041ccbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
