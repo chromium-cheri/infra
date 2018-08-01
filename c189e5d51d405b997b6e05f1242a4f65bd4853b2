@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe416366_ce34f2ec",
+        "filename": "appengine/chromium_build_stats/default/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-01T02:01:25Z",
+      "side": 1,
+      "message": "I prefer not to stick specific go version.\nJust want to use latest stable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "c189e5d51d405b997b6e05f1242a4f65bd4853b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
