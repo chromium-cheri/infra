@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c603f0a_ca6a2575",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-01T15:59:29Z",
+      "side": 1,
+      "message": "Is there a reason to use strings instead of literals for regxeps here? Using literal notation will automatically compile the regexps for you when you declare them: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp\n\nAnother nice side effect of using regexp literals is you don\u0027t have to escape backslashes.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "189bd51f_15711ff3",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 2
