@@ -17,12 +17,16 @@ package config
 import (
 	"net/http"
 
+	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgclient"
 	"go.chromium.org/luci/config/server/cfgclient/textproto"
+	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/router"
 	"golang.org/x/net/context"
 )
+
+const configFile = "config.cfg"
 
 // unique type to prevent assignment.
 type contextKeyType struct{}
@@ -43,7 +47,7 @@ func Middleware(c *router.Context, next router.Handler) {
 		c.Context,
 		cfgclient.AsService,
 		cfgclient.CurrentServiceConfigSet(c.Context),
-		"config.cfg",
+		configFile,
 		textproto.Message(&cfg),
 		nil,
 	)
@@ -53,6 +57,8 @@ func Middleware(c *router.Context, next router.Handler) {
 		return
 	}
 
+	logging.Infof(c.Context, "[xkcd] Loaded config: %#v", cfg)
+
 	c.Context = Use(c.Context, &cfg)
 	next(c)
 }
@@ -60,4 +66,20 @@ func Middleware(c *router.Context, next router.Handler) {
 // Use installs cfg into c.
 func Use(c context.Context, cfg *Config) context.Context {
 	return context.WithValue(c, contextKey, cfg)
+}
+
+// SetupValidation adds validation rules for configuration data pushed via luci-config.
+func SetupValidation() {
+	rules := &validation.Rules
+	rules.Add("services/${appid}", configFile, func(c *validation.Context, configSet, path string, content []byte) error {
+		cfg := &Config{}
+		if err := proto.UnmarshalText(string(content), cfg); err != nil {
+			c.Errorf("not a valid Config proto message: %s", err)
+			logging.Errorf(c.Context, "failed to parse Config: %s", err)
+			logging.Infof(c.Context, "content: %s", content)
+			return nil
+		}
+		logging.Infof(c.Context, "[xkcd] successfully validated content %s", content)
+		return nil
+	})
 }
