@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6970c2db_1b38e3b9",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T22:29:15Z",
+      "side": 1,
+      "message": "Ah! I forgot the templates and JS are split. Lgtm.",
+      "parentUuid": "1e9b19b2_0982c9b3",
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac65fc9_9657e109",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
         "patchSetId": 3
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "So _fieldValues is actually a map that contains fieldRef.fieldNames as the keys, hahaha. And fieldValues (the form this data is in when it comes from the API) is a list, and this is super confusing so I rename _fieldValues to _fieldValueMap.",
       "parentUuid": "9ee72ff6_bf0c2561",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "899174f5_a5908d09",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T22:29:15Z",
+      "side": 1,
+      "message": "Ahh 🤯 that sounds like a great way to make it clearer",
+      "parentUuid": "2ea52e7d_d151f13a",
       "range": {
         "startLine": 43,
         "startChar": 10,
