@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "189bd51f_15711ff3",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T01:03:19Z",
+      "side": 1,
+      "message": "This can be\n\n  !content.slice(0, -end.length).includes(begin)",
+      "range": {
+        "startLine": 176,
+        "startChar": 22,
+        "endLine": 176,
+        "endChar": 73
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa8d1fa_8afe0f45",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T01:03:19Z",
+      "side": 1,
+      "message": "Can this default to https? It looks like this will currently turn google.com into http://google.com but we probably want the default in that case to be https://google.com",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
