@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67822a42_6916fb28",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T20:43:24Z",
+      "side": 1,
+      "message": "This method doesn\u0027t look like it\u0027s used anywhere, and it\u0027s more characters to call the method than to use a list literal, can it be deleted?",
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac65fc9_9657e109",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T20:43:24Z",
+      "side": 1,
+      "message": "Looks like this wasn\u0027t completed",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee72ff6_bf0c2561",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-01T20:43:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like it\u0027ll work since fieldValues is an Array. This should be\n\n  if (!fieldValues.includes(fieldDef.fieldRef.fieldName)) return [];",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
