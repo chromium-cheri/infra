@@ -150,7 +150,7 @@ class ProjectServiceTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertEqual({123: 'proj1', 234: 'proj2'}, name_dict)
 
-  def SetUpGetProjects(self):
+  def SetUpGetProjects(self, roles=None):
     project_rows = [
         (234, 'proj2', 'test proj 2', 'test project', 'live', 'anyone', '', '',
          None, '', 0, 50 * 1024 * 1024, NOW, NOW, None, True, False,
@@ -160,7 +160,7 @@ class ProjectServiceTest(unittest.TestCase):
         project_id=[234]).AndReturn(project_rows)
     self.project_service.user2project_tbl.Select(
         self.cnxn, cols=['project_id', 'user_id', 'role_name'],
-        project_id=[234]).AndReturn([])
+        project_id=[234]).AndReturn(roles or [])
     self.project_service.extraperm_tbl.Select(
         self.cnxn, cols=project_svc.EXTRAPERM_COLS,
         project_id=[234]).AndReturn([])
@@ -456,7 +456,7 @@ class ProjectServiceTest(unittest.TestCase):
     self.cnxn.Commit()
 
   def testUpdateExtraPerms(self):
-    self.SetUpGetProjects()
+    self.SetUpGetProjects(roles=[(234, 111L, 'owner')])
     self.SetUpUpdateExtraPerms()
     self.mox.ReplayAll()
     self.project_service.UpdateExtraPerms(
