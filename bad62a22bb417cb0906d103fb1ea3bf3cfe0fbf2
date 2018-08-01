@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e9b19b2_0982c9b3",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-01T21:07:41Z",
+      "side": 1,
+      "message": "Alas, the dreaded Polymer templating boilerplate! :( This method is used here https://chromium-review.googlesource.com/c/infra/infra/+/1157865/3/appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html#85 to convert a single item into a list type.",
+      "parentUuid": "67822a42_6916fb28",
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac65fc9_9657e109",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7d2fe522_e4cad259",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-01T21:07:41Z",
+      "side": 1,
+      "message": "Whoops, thanks for catching this! Completed the comment.",
+      "parentUuid": "dac65fc9_9657e109",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ee72ff6_bf0c2561",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
         "patchSetId": 3
@@ -62,6 +104,30 @@
       "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea52e7d_d151f13a",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-01T21:07:41Z",
+      "side": 1,
+      "message": "So _fieldValues is actually a map that contains fieldRef.fieldNames as the keys, hahaha. And fieldValues (the form this data is in when it comes from the API) is a list, and this is super confusing so I rename _fieldValues to _fieldValueMap.",
+      "parentUuid": "9ee72ff6_bf0c2561",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
