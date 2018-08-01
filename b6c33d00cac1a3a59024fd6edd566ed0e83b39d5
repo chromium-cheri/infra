@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6520a215_e223b562",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-01T20:40:52Z",
+      "side": 1,
+      "message": "nit: this seems trivial, but we could test this fallback. i.e. in the mock, set parent_mastername/parent_buildername to None and verify that we retrieve the isolate with master_name/builder_name",
+      "range": {
+        "startLine": 107,
+        "startChar": 25,
+        "endLine": 107,
+        "endChar": 79
+      },
+      "revId": "b6c33d00cac1a3a59024fd6edd566ed0e83b39d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
