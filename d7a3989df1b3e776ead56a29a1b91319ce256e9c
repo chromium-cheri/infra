@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8d8e8db_0635bd10",
+        "filename": "appengine/monorail/framework/authdata.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-01T16:29:30Z",
+      "side": 1,
+      "message": "Since you are making all the calls to _FinishInitialization() part of the if-statement, please move them up a line so that they look like part of the if-statement and move the blank line down to help clarify that the return is outside the if-statement.  Same comment on the next two methods.",
+      "revId": "d7a3989df1b3e776ead56a29a1b91319ce256e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b16a4fb_216a3487",
+        "filename": "appengine/monorail/framework/authdata.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-01T16:29:30Z",
+      "side": 1,
+      "message": "The guideline we follow in the existing code is that when passing a keyword argument, always use the keyword.  That lets us add a new keyword parameter in any position without the risk of breaking callers.",
+      "revId": "d7a3989df1b3e776ead56a29a1b91319ce256e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a1dee0_7323a6bc",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-01T16:29:30Z",
+      "side": 1,
+      "message": "Good.  I think this resolves some odd queries that I had noted on:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d3732",
+      "revId": "d7a3989df1b3e776ead56a29a1b91319ce256e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
