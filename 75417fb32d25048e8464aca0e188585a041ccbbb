@@ -16,6 +16,24 @@
       "revId": "75417fb32d25048e8464aca0e188585a041ccbbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e787ab_1c208884",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-01T19:13:55Z",
+      "side": 1,
+      "message": "Not a bad idea! Though I think I might save it for a later CL once things settle a bit mroe since it seems we have a lot of changes being made to these scripts at once.",
+      "parentUuid": "961b63df_d4bbc8ef",
+      "revId": "75417fb32d25048e8464aca0e188585a041ccbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
