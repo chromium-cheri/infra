@@ -18,6 +18,16 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class NotifyCulpritPipelineTest(WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
+  def testNotifyCulpritPipelineShoudNotNotifyForRerun(self):
+    notify_culprit_input = NotifyCulpritInput(
+        analysis_urlsafe_key='', rerun=True)
+    pipeline_job = NotifyCulpritPipeline(notify_culprit_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
+    self.assertFalse(pipeline_job.outputs.default.value)
+
   @mock.patch.object(culprit_util, 'ShouldNotifyCulprit', return_value=False)
   def testNotifyCulpritPipelineShoudNotNotify(self, _):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
@@ -31,7 +41,7 @@ class NotifyCulpritPipelineTest(WaterfallTestCase):
     analysis.put()
 
     notify_culprit_input = NotifyCulpritInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     pipeline_job = NotifyCulpritPipeline(notify_culprit_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -56,7 +66,7 @@ class NotifyCulpritPipelineTest(WaterfallTestCase):
     analysis.put()
 
     notify_culprit_input = NotifyCulpritInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     pipeline_job = NotifyCulpritPipeline(notify_culprit_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -79,7 +89,7 @@ class NotifyCulpritPipelineTest(WaterfallTestCase):
     analysis.put()
 
     notify_culprit_input = NotifyCulpritInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     pipeline_job = NotifyCulpritPipeline(notify_culprit_input)
     pipeline_job.start()
     self.execute_queued_tasks()

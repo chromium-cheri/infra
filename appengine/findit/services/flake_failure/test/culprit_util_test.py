@@ -143,7 +143,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
         failure_type=failure_type.FLAKY_TEST)
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()
@@ -154,6 +156,11 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
 
     self.assertTrue(analysis.has_created_autorevert)
     self.assertTrue(analysis.has_submitted_autorevert)
+
+  def testCreateAndSubmitRevertRerun(self):
+    pipeline_input = CreateAndSubmitRevertInput(
+        analysis_urlsafe_key='', build_id='', rerun=True)
+    self.assertFalse(culprit_util.CreateAndSubmitRevert(pipeline_input, ''))
 
   @mock.patch.object(culprit_util, 'IsAutorevertEnabled', return_value=False)
   @mock.patch.object(
@@ -178,7 +185,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     analysis.put()
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()
@@ -214,7 +223,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     analysis.put()
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()
@@ -249,7 +260,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     analysis.put()
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()
@@ -291,7 +304,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
         failure_type=failure_type.FLAKY_TEST)
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()
@@ -335,7 +350,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
         failure_type=failure_type.FLAKY_TEST)
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()

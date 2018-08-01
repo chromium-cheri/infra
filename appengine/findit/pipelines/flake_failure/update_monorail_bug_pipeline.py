@@ -18,6 +18,9 @@ class UpdateMonorailBugInput(StructuredObject):
   # The urlsafe key to the MasterFlakeAnalysis.
   analysis_urlsafe_key = basestring
 
+  # Whether or not the analysis was triggered as an admin rerun.
+  rerun = bool
+
 
 class UpdateMonorailBugPipeline(SynchronousPipeline):
   """Logs or updates attached bugs with flake analysis results."""
@@ -30,6 +33,11 @@ class UpdateMonorailBugPipeline(SynchronousPipeline):
     Returns:
       (bool) Whether or not a bug was updated.
     """
+
+    if parameters.rerun:
+      # Do not update monorail bugs for admin-triggered reruns.
+      return False
+
     analysis = ndb.Key(urlsafe=parameters.analysis_urlsafe_key).get()
     assert analysis
 

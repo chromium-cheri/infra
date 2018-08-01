@@ -21,6 +21,20 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
+  def testUpdateMonorailBugPipelineShouldNotUpdateBugForRerun(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    update_monorail_bug_input = UpdateMonorailBugInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=True)
+
+    pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
+    self.assertFalse(pipeline_job.outputs.default.value)
+
   @mock.patch.object(
       issue_tracking_service, 'ShouldUpdateBugForAnalysis', return_value=False)
   def testUpdateMonorailBugPipelineShouldNotUpdateBug(self, _):
@@ -28,7 +42,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
     analysis.Save()
 
     update_monorail_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
 
     pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
     pipeline_job.start()
@@ -49,7 +63,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
     analysis.Save()
 
     update_monorail_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
 
     pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
     pipeline_job.start()
@@ -71,7 +85,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
     analysis.Save()
 
     update_monorail_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
 
     pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
     pipeline_job.start()
@@ -105,7 +119,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
     mocked_traverse.return_value = mock_issue
 
     update_monorail_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -135,7 +149,7 @@ class UpdateMonorailPipelineTestShouldNotUpdate(WaterfallTestCase):
     mocked_traverse.return_value = mock_issue
 
     update_monorail_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     pipeline_job = UpdateMonorailBugPipeline(update_monorail_bug_input)
     pipeline_job.start()
     self.execute_queued_tasks()
