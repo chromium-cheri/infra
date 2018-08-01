@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8cefc204_2e26c635",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-01T22:41:34Z",
+      "side": 1,
+      "message": "I suppose it\u0027ll be beside the point after moving to lit-element, but in hindsight do you think splitting html and js for custom elements has been a good idea?",
+      "parentUuid": "6970c2db_1b38e3b9",
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac65fc9_9657e109",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
         "patchSetId": 3
