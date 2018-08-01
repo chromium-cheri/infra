@@ -19,6 +19,7 @@ from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
 from proto import step_pb2  # pylint: disable=unused-import
 
+from v2 import tokens
 from v2 import validation
 from v2 import default_field_masks
 import annotations
@@ -27,6 +28,10 @@ import model
 import search
 import service
 import v2
+
+
+# Header for passing token to validate build messages.
+BUILD_TOKEN_HEADER = 'X-Build-Token'
 
 
 class StatusCodeError(Exception):
@@ -207,6 +212,24 @@ def search_builds_async(req, _ctx, mask):
   )
 
 
+def validate_build_token(_ctx):
+  """Validates build token stored in RPC metadata."""
+  metadata = dict(_ctx.invocation_metadata())
+  token = (
+      metadata.get(BUILD_TOKEN_HEADER.lower(), None) or
+      metadata.get(BUILD_TOKEN_HEADER, None))
+  if not token:
+    raise status_code_error_class(prpc.StatusCode.FAILED_PRECONDITION)(
+        "missing token in build update message")
+  tokens.BuildToken.validate(token)
+
+
+def update_build(req, _ctx):
+  # TODO(jchinlee): Implement.
+  validate_build_token(_ctx)
+  return req.build
+
+
 # Maps an rpc_pb2.BatchRequest.Request field name to an async function
 #   (req, ctx) => ndb.Future of res.
 BATCH_REQUEST_TYPE_TO_RPC_IMPL = {
@@ -231,6 +254,9 @@ class BuildsApi(object):
 
   def SearchBuilds(self, req, ctx):
     return search_builds_async(req, ctx).get_result()
+
+  def UpdateBuild(self, req, ctx):
+    return update_build(req, ctx)
 
   def Batch(self, req, ctx):
 
