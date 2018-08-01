@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df170e49_348326ca",
+        "filename": "appengine/cr-buildbucket/test/handlers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "i believe Unauthenticated grpc code is the most appropriate for an expired token",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b44ec2dd_642fdb82",
+        "filename": "appengine/cr-buildbucket/test/handlers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "tests for v2/api.py must be in v2/test/api_test.py\nthere is already a framework for that. Also they test service class method directly, bypassing http",
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32deb73_d36ec14a",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "nit: \"validate build messages\" is a bit confusing because \"build messages\" may be confused with buildbucket.v2.Build, so we \"validate build messages\" may be interpreted as validation of buildbucket.v2.Build messages.\n\ni think the term we are looking for is authentication. mentioning UpdateBuild would be useful too",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507d1ba4_932bd422",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "this code uses _ prefix in param names if param is not used. This one is used",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 26
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e29ede1_b6f6adb7",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "this is unnecessary because None is default. same in the next line",
+      "range": {
+        "startLine": 219,
+        "startChar": 45,
+        "endLine": 219,
+        "endChar": 51
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a1ac95_7ab8784a",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "this generates a new Python class each time. Let\u0027s define the class only once",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 70
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbeff30_3c842112",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "this codebase uses \u0027 for strings",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a8eab6_0c8a7148",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-01T20:49:38Z",
+      "side": 1,
+      "message": "whatever exception this raises, it must be wrapped with a StatusCodeError",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
