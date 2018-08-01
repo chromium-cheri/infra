@@ -53,6 +53,8 @@ func Middleware(c *router.Context, next router.Handler) {
 		return
 	}
 
+	logging.Infof(c.Context, "[xkcd] Loaded config: %#v", cfg)
+
 	c.Context = Use(c.Context, &cfg)
 	next(c)
 }
