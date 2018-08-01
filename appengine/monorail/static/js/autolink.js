@@ -17,7 +17,9 @@
       {
         lookup: LookupReferencedIssues,
         extractRefs: ExtractCrbugProjectAndIssueIds,
-        replacers: [{re: CRBUG_LINK_STR, replacerFunc: ReplaceCrbugIssueRef}],
+        reStrs: [CRBUG_LINK_STR],
+	replacer: ReplaceCrbugIssueRef,
+
       }
   );
   Components.set(
@@ -25,23 +27,28 @@
       {
         lookup: LookupReferencedIssues,
         extractRefs: ExtractTrackerProjectAndIssueIds,
-        replacers: [{re: ISSUE_TRACKER_STR, replacerFunc: ReplaceTrackerIssueRef}],
+        reStrs: [ISSUE_TRACKER_STR],
+        replacer: ReplaceTrackerIssueRef,
       }
   );
+  // TODO(jojwang):monorail:4033, in getReferencedArtifacts and markupAutolinks loops,
+  // consider skipping processing steps for components that do not have
+  // useful/valid lookup and extractRefs functions (if skipping makes code more readable).
   Components.set(
       '03-user-emails',
       {
         lookup: LookupReferencedUsers,
         extractRefs: (match, _defaultProjectName) => { return match[0]; },
-        replacers: [{re: IMPLIED_EMAIL_STR, replacerFunc: ReplaceUserRef}],
+        reStrs: [IMPLIED_EMAIL_STR],
+        replacer: ReplaceUserRef,
       }
-  )
+  );
 
   // Lookup referenced artifacts functions.
-  function LookupReferencedIssues(issueRefs, token, componentName) {
+  function LookupReferencedIssues(issueRefs, trace, componentName) {
     return new Promise((resolve, reject) => {
       const message = {
-        trace: {token: token},
+        trace: trace,
         issue_refs: issueRefs,
       };
       const listReferencedIssues =  window.prpcClient.call(
@@ -145,7 +152,25 @@
     };
   }
 
+  function getReferencedArtifacts(comments, trace) {
+    return new Promise((resolve, reject) => {
+      let artifactsByComponents = new Map();
+      let fetchPromises = [];
+      const {lookup, extractRefs, reStrs, replacer} = Components.get('01-tracker-crbug');
+      let refs = [];
+      reStrs.forEach(reStr => {
+	let match;
+	const re = new RegExp(reStr, 'gi');
+	while((match = re.exec(comments[3].content)) !== null) {
+	  refs.push(extractRefs(match));
+	};
+      });
+      fetchPromises.push(lookup(refs, trace, '01-tracker-crbug'));
+      resolve(Promise.all(fetchPromises));
+    });
+  }
+
   window.__autolink = window.__autolink || {};
-  Object.assign(window.__autolink, {Components, createIssueRefRun});
+  Object.assign(window.__autolink, {Components, getReferencedArtifacts});
 
 })(window);

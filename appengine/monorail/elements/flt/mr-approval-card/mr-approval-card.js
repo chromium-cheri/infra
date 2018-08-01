@@ -87,6 +87,10 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
         type: Array,
         statePath: 'comments',
       },
+      references: {
+	type: Object,
+	statePath: 'references',
+      },
       opened: {
         type: Boolean,
         reflectToAttribute: true,
@@ -110,6 +114,10 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
       _comments: {
         type: Array,
         computed: '_filterComments(comments, fieldName)',
+      },
+      _references: {
+	type: Object,
+	computed: '_computeReferences(references)',
       },
       _survey: {
         type: String,
@@ -284,6 +292,12 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
     return comments.filter((c) => (
       c.approvalRef && c.approvalRef.fieldName === fieldName
     )).splice(1);
+  }
+
+  _computeReferences(references) {
+    console.log(references);
+    console.log(this.references);
+    return references;
   }
 
   // TODO(zhangtiff): Change data flow here so that this is only computed
