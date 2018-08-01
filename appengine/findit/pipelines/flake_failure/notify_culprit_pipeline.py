@@ -14,6 +14,9 @@ class NotifyCulpritInput(StructuredObject):
   # The urlsafe-key to the MasterFlakeAnalysis that identified the culprit.
   analysis_urlsafe_key = basestring
 
+  # Whether this analysis was triggered as an admin rerun.
+  rerun = bool
+
 
 class NotifyCulpritPipeline(SynchronousPipeline):
   """Pipeline to notify the culprit code review of introducing flakiness."""
@@ -24,6 +27,11 @@ class NotifyCulpritPipeline(SynchronousPipeline):
     """Returns whether or not a notification was sent."""
     # This pipeline should only be called on an existing analysis with an
     # existing culprit.
+
+    if parameters.rerun:
+      # Do not notify culprits for admin-triggered reruns.
+      return False
+
     analysis = ndb.Key(urlsafe=parameters.analysis_urlsafe_key).get()
     assert analysis
 

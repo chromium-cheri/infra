@@ -91,6 +91,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=step_metadata,
         test_location=TestLocation(file='foo/bar', line=1))
 
@@ -182,6 +183,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='foo/bar', line=1))
 
@@ -231,6 +233,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='/foo/bar', line=2))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
@@ -269,6 +272,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
@@ -303,6 +307,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
@@ -337,6 +342,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
@@ -375,6 +381,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)

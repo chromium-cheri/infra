@@ -75,6 +75,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable([]),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=None)
 
@@ -138,19 +139,23 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable([]),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=None)
 
     expected_create_bug_input = CreateBugForFlakePipelineInputObject(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        rerun=False,
         step_metadata=None,
         test_location=test_location)
     expected_create_and_submit_revert_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     expected_update_bug_input = UpdateMonorailBugInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     expected_notify_culprit_input = NotifyCulpritInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
+        analysis_urlsafe_key=analysis.key.urlsafe(), rerun=False)
     expected_report_event_input = ReportEventInput(
         analysis_urlsafe_key=analysis.key.urlsafe())
 
@@ -214,6 +219,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=step_metadata)
 
@@ -246,6 +252,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=step_metadata)
 
@@ -303,6 +310,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=step_metadata)
 
@@ -314,6 +322,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=1,
         step_metadata=step_metadata)
 
@@ -338,6 +347,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=None)
 
@@ -357,6 +367,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable(['os:testOS']),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=None)
 
@@ -375,6 +386,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         commit_position_range=IntRange(lower=None, upper=None),
         dimensions=ListOfBasestring.FromSerializable([]),
         manually_triggered=False,
+        rerun=False,
         retries=0,
         step_metadata=None)
 

@@ -75,6 +75,11 @@ def IsAutorevertEnabled():
 
 def CreateAndSubmitRevert(parameters, runner_id):
   """Wraps the creation and submission of autoreverts for flaky tests."""
+
+  if parameters.rerun:
+    # Dop not create or submit reverts for admin-triggered rerun.
+    return False
+
   analysis = ndb.Key(urlsafe=parameters.analysis_urlsafe_key).get()
   assert analysis
   culprit = ndb.Key(urlsafe=analysis.culprit_urlsafe_key).get()

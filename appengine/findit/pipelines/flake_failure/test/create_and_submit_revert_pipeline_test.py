@@ -33,7 +33,9 @@ class CreateAndSubmitRevertPipelineTest(WaterfallTestCase):
     analysis.put()
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     pipeline_job = CreateAndSubmitRevertPipeline(pipeline_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -55,7 +57,9 @@ class CreateAndSubmitRevertPipelineTest(WaterfallTestCase):
     analysis.put()
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+        rerun=False)
     pipeline_job = CreateAndSubmitRevertPipeline(pipeline_input)
     pipeline_job.OnAbort(pipeline_input)
 

@@ -70,6 +70,11 @@ class AnalyzeFlakeInput(StructuredObject):
   # A flag indicating this pipeline was triggered by a human request.
   manually_triggered = bool
 
+  # Whether this is an admin-triggered rerun of an existing analysis. Not t be
+  # confused with manually_triggered, which can be a manual request via Findit's
+  # homepage.
+  rerun = bool
+
   # The number of times bots have been checked for availability.
   retries = int
 
@@ -168,6 +173,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
             self.CreateInputObjectInstance(
                 CreateBugForFlakePipelineInputObject,
                 analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+                rerun=parameters.rerun,
                 step_metadata=parameters.step_metadata,
                 test_location=test_location))
 
@@ -176,18 +182,22 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
             self.CreateInputObjectInstance(
                 CreateAndSubmitRevertInput,
                 analysis_urlsafe_key=analysis.key.urlsafe(),
-                build_id=build_id))
+                build_id=build_id,
+                rerun=parameters.rerun))
 
         # Update bug with result.
         yield UpdateMonorailBugPipeline(
             self.CreateInputObjectInstance(
                 UpdateMonorailBugInput,
-                analysis_urlsafe_key=analysis_urlsafe_key))
+                analysis_urlsafe_key=analysis_urlsafe_key,
+                rerun=parameters.rerun))
 
         # Update culprit code review.
         yield NotifyCulpritPipeline(
             self.CreateInputObjectInstance(
-                NotifyCulpritInput, analysis_urlsafe_key=analysis_urlsafe_key))
+                NotifyCulpritInput,
+                analysis_urlsafe_key=analysis_urlsafe_key,
+                rerun=parameters.rerun))
 
         # Report events to BQ.
         yield ReportAnalysisEventPipeline(
@@ -251,6 +261,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                 commit_position_range=parameters.commit_position_range,
                 dimensions=parameters.dimensions,
                 manually_triggered=parameters.manually_triggered,
+                rerun=parameters.rerun,
                 retries=0,
                 step_metadata=parameters.step_metadata))
     else:

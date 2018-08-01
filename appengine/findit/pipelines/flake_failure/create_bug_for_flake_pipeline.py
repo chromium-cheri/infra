@@ -51,6 +51,7 @@ _ITERATIONS_TO_CONFIRM_FLAKE_TIMEOUT = 60 * 60  # One hour.
 
 class CreateBugForFlakePipelineInputObject(StructuredObject):
   analysis_urlsafe_key = unicode
+  rerun = bool
   test_location = TestLocation
   step_metadata = StepMetadata
 
@@ -71,6 +72,10 @@ class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
     analysis_urlsafe_key = input_object.analysis_urlsafe_key
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
+
+    if input_object.rerun:
+      # Don't log bugs for admin-triggered reruns.
+      return
 
     if not issue_tracking_service.ShouldFileBugForAnalysis(analysis):
       existing_test_bug_id = (
