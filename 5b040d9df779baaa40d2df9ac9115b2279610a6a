@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "4aaf5d5d_1c2e2b46",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-02T21:24:01Z",
+      "side": 1,
+      "message": "I just remembered that there are some entries in the dictionary that include spaces, to catch things like \"the the\". There aren\u0027t many of these, but it\u0027s worth noting that those won\u0027t work if we split on whitespace.",
+      "range": {
+        "startLine": 96,
+        "startChar": 19,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "5b040d9df779baaa40d2df9ac9115b2279610a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df26589d_e0abe2e5",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 3
@@ -81,6 +104,69 @@
       "writtenOn": "2018-08-02T19:07:02Z",
       "side": 1,
       "message": "You are creating essentially a state machine, but instead of having a single defined state, you scattered the state into multiple booleans. I\u0027d prefer a single state variable.\n\nHere\u0027s an example\n\ntype state int\n\nconst (\n  singleLine state \u003d iota\n  inBlockComment\n  ...\n)\n\nfunc (s *state) processWord(word) *comment {\n  ...\n}\n \nthen the loop looks like:\n\ns :\u003d singleLine\n\nfor scanner.Scan() {\n  for _, word :\u003d range strings.Fields(scanner.Text()) {\n    if c :\u003d s.processWord(word, \u003cother args\u003e); c !\u003d nil {\n      results.Comments \u003d append(results.Comments, c)\n    }\n  }\n}\n\n\nThe code would be more complex than the above but I think it could follow this pattern, which would make it much more readable IMHO.",
+      "revId": "5b040d9df779baaa40d2df9ac9115b2279610a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e78d972_6193ae1c",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-02T21:24:01Z",
+      "side": 1,
+      "message": "It seems like this string (e.g. in the case of C) would look like \"[///**/]\", which I believe might be equivalent to \"[/*]\" (meaning it matches either a slash or star) -- I\u0027m not sure if this is what was intended. For example, the replacement below would change \"*/foo/bar*\" to \"  foo bar\". But maybe that\u0027s kind of what we want.\n\nThis makes me think -- what happens when we have words with punctuation to the left and right side? E.g.: \"another--word\", \"https://misspelling.com/with/several/parts\", \"this/that\", \"_emphasized_\", \"...word.\".\n\nThis is potentially tricky because words can potentially include certain characters, like hyphens, but we may want to trim off certain other characters. We might want to add some examples like this to the test.\n\nOne possible way to handle this without changing much below would be to replace all non-word characters with whitespace, here, regardless of the comment patterns, e.g. something like\n\n    // Define what counts as non-word character at top of file\n    nonWord \u003d regexp.MustCompile(\"[^a-zA-Z0-9\u0027]\")\n    \n    // Somewhere around here, maybe something like\n    wordsToCheck \u003d append(wordsToCheck, strings.Fields(nonWord.ReplaceAllString(splitWord, \" \"))...)",
+      "range": {
+        "startLine": 145,
+        "startChar": 44,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "5b040d9df779baaa40d2df9ac9115b2279610a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fabf412_05ab7843",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-02T21:24:01Z",
+      "side": 1,
+      "message": "regexp.Compile followed by Fatal in the error case is pretty similar to MustCompile (which panics in the error case).",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "5b040d9df779baaa40d2df9ac9115b2279610a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828da83e_2dc4dfb1",
+        "filename": "go/src/infra/tricium/functions/spellchecker/test/tricium/data/files.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-02T21:24:01Z",
+      "side": 1,
+      "message": "For local testing, we could add back example.c and perhaps also add a short Python and text file example.",
       "revId": "5b040d9df779baaa40d2df9ac9115b2279610a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
