@@ -57,26 +57,24 @@ func Middleware(c *router.Context, next router.Handler) {
 		return
 	}
 
-	c.Context = use(c.Context, &cfg)
+	c.Context = Use(c.Context, &cfg)
 	next(c)
 }
 
-// use installs cfg into c.
-func use(c context.Context, cfg *Config) context.Context {
+// Use installs cfg into c.
+func Use(c context.Context, cfg *Config) context.Context {
 	return context.WithValue(c, contextKey, cfg)
 }
 
 // SetupValidation adds validation rules for configuration data pushed via luci-config.
 func SetupValidation() {
 	rules := &validation.Rules
-	rules.Add("services/${appid}", configFile, validateConfig)
-}
-
-func validateConfig(c *validation.Context, configSet, path string, content []byte) error {
-	cfg := &Config{}
-	if err := proto.UnmarshalText(string(content), cfg); err != nil {
-		c.Errorf("not a valid Config proto message: %s", err)
+	rules.Add("services/${appid}", configFile, func(c *validation.Context, configSet, path string, content []byte) error {
+		cfg := &Config{}
+		if err := proto.UnmarshalText(string(content), cfg); err != nil {
+			c.Errorf("not a valid Config proto message: %s", err)
+			return nil
+		}
 		return nil
-	}
-	return nil
+	})
 }
