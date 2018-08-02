@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a0bffc_594dc3d2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-02T21:49:58Z",
+      "side": 1,
+      "message": "This still gets pool as a separate argument instead of pulling it out of c to keep swarming wrapper separate from knowledge about Context / Config etc.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "d42fd180aca78f8916ce6b551a90352edb60dbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
