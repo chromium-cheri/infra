@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc2a772f_d7487676",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-02T02:46:10Z",
+      "side": 1,
+      "message": "Yes,\nI found that when I was using literals to search and match the list of comments, I would run into this problem: https://stackoverflow.com/questions/4724701/regexp-exec-returns-null-sporadically\nAnd I didn\u0027t like having to reset the regex pointer every time I use it.\n\nHowever, this seems to not happen as long as I use \nwhile( (match \u003d re.exec(str) !\u003d\u003d null ) {}\n\nSo I\u0027m changing back to literals for now.",
+      "parentUuid": "9c603f0a_ca6a2575",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "189bd51f_15711ff3",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "256f5e1b_a0094fb6",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-02T02:46:10Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "189bd51f_15711ff3",
+      "range": {
+        "startLine": 176,
+        "startChar": 22,
+        "endLine": 176,
+        "endChar": 73
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fa8d1fa_8afe0f45",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b1fce9_b6d2bf15",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-02T02:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa8d1fa_8afe0f45",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "737d02c68eef0df7b29e957d509fa2f1b90fb9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
