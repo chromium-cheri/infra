@@ -23,6 +23,7 @@ package clients
 
 import (
 	"fmt"
+	"infra/appengine/crosskylabadmin/app/config"
 	"net/http"
 	"strings"
 	"time"
@@ -92,23 +93,24 @@ type SwarmingFactory struct {
 	//
 	// Tests should override SwarmingClientHook to return a fake SwarmingClient.
 	// If nil, a real SwarmingClient will be used.
-	SwarmingClientHook func(c context.Context, host string) (SwarmingClient, error)
+	SwarmingClientHook func(c context.Context) (SwarmingClient, error)
 }
 
 // SwarmingClient returns a SwarmingClient.
 //
 // All Swarming users should use SwarmingClient to obtain a SwarmingClient.
-func (sf *SwarmingFactory) SwarmingClient(c context.Context, host string) (SwarmingClient, error) {
+func (sf *SwarmingFactory) SwarmingClient(c context.Context) (SwarmingClient, error) {
 	if sf.SwarmingClientHook != nil {
-		return sf.SwarmingClientHook(c, host)
+		return sf.SwarmingClientHook(c)
 	}
-	return NewSwarmingClient(c, host)
+	return NewSwarmingClient(c)
 }
 
 type swarmingClientImpl swarming.Service
 
 // NewSwarmingClient returns a SwarmingClient for interaction with the Swarming service.
-func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
+func NewSwarmingClient(c context.Context) (SwarmingClient, error) {
+	host := config.Get(c).Swarming.Host
 	// The Swarming call to list bots requires special previliges (beyond task trigger privilege)
 	// This app is authorized to make those API calls.
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)

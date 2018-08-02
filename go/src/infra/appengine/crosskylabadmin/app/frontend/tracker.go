@@ -30,6 +30,7 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
+	"infra/appengine/crosskylabadmin/app/config"
 )
 
 // TrackerServerImpl implements the fleet.TrackerServer interface.
@@ -43,7 +44,7 @@ func (tsi *TrackerServerImpl) RefreshBots(c context.Context, req *fleet.RefreshB
 		err = grpcutil.GRPCifyAndLogErr(c, err)
 	}()
 
-	sc, err := tsi.SwarmingClient(c, swarmingInstance)
+	sc, err := tsi.SwarmingClient(c)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
@@ -95,9 +96,10 @@ func (tsi *TrackerServerImpl) SummarizeBots(c context.Context, req *fleet.Summar
 func getBotsFromSwarming(c context.Context, sc clients.SwarmingClient, sels []*fleet.BotSelector) ([]*swarming.SwarmingRpcsBotInfo, error) {
 	// No filters implies get all bots.
 	if len(sels) == 0 {
-		bots, err := sc.ListAliveBotsInPool(c, swarmingBotPool, strpair.Map{})
+		pool := config.Get(c).Swarming.BotPool
+		bots, err := sc.ListAliveBotsInPool(c, pool, strpair.Map{})
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to get bots in pool %s", swarmingBotPool).Err()
+			return nil, errors.Annotate(err, "failed to get bots in pool %s", pool).Err()
 		}
 		return bots, nil
 	}
@@ -130,12 +132,13 @@ func getBotsFromSwarming(c context.Context, sc clients.SwarmingClient, sels []*f
 // getFilteredBotsFromSwarming lists bots for a single selector by calling the Swarming service.
 // This function is intended to be used in a parallel.WorkPool().
 func getFilteredBotsFromSwarming(c context.Context, sc clients.SwarmingClient, sel *fleet.BotSelector) ([]*swarming.SwarmingRpcsBotInfo, error) {
+	pool := config.Get(c).Swarming.BotPool
 	dims := strpair.Map{
 		clients.DutIDDimensionKey: []string{sel.DutId},
 	}
-	bs, err := sc.ListAliveBotsInPool(c, swarmingBotPool, dims)
+	bs, err := sc.ListAliveBotsInPool(c, pool, dims)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get bots in pool %s with dimensions %s", swarmingBotPool, dims).Err()
+		return nil, errors.Annotate(err, "failed to get bots in pool %s with dimensions %s", pool, dims).Err()
 	}
 	return bs, nil
 }
