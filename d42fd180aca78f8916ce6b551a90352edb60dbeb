@@ -22,6 +22,30 @@
       "revId": "d42fd180aca78f8916ce6b551a90352edb60dbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f75d18_e28b1ae1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-08-02T22:03:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75a0bffc_594dc3d2",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "d42fd180aca78f8916ce6b551a90352edb60dbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
