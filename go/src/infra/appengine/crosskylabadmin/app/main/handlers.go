@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package app
+package handlers
 
 import (
 	"net/http"
@@ -39,6 +39,8 @@ func init() {
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, mwBase)
 	cron.InstallHandlers(r, mwBase)
+
+	config.SetupValidation()
 
 	http.DefaultServeMux.Handle("/", r)
 }
