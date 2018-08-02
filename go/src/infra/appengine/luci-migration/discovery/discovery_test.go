@@ -61,13 +61,19 @@ func TestDiscovery(t *testing.T) {
 		deletedBuilder := &storage.Builder{
 			ID:      bid("tryserver.chromium.linux", "deleted"),
 			IssueID: storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 55},
+			Migration: storage.BuilderMigration{Status: storage.StatusNoData},
+		}
+		blippedBuilder := &storage.Builder{
+			ID:      bid("tryserver.chromium.linux", "blipped"),
+			IssueID: storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 56},
+			Migration: storage.BuilderMigration{Status: storage.StatusLowConfidence},
 		}
 		migratedBuilder := &storage.Builder{
 			ID:        bid("tryserver.chromium.linux", "migrated"),
 			IssueID:   storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 60},
 			Migration: storage.BuilderMigration{Status: storage.StatusMigrated},
 		}
-		err := datastore.Put(c, chromiumRelNg, deletedBuilder, migratedBuilder)
+		err := datastore.Put(c, chromiumRelNg, deletedBuilder, blippedBuilder, migratedBuilder)
 		So(err, ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
@@ -119,7 +125,7 @@ func TestDiscovery(t *testing.T) {
 		So(bugReqs[0].Issue.Summary, ShouldEqual, "Migrate \"linux_chromium_asan_rel_ng\" to LUCI")
 		So(commentReqs, ShouldHaveLength, 1)
 		So(commentReqs[0].Issue, ShouldResemble, &monorail.IssueRef{ProjectId: "chromium", IssueId: 55})
-		So(commentReqs[0].Comment.Updates.Status, ShouldEqual, monorail.StatusFixed)
+		So(commentReqs[0].Comment.Updates.Status, ShouldNotEqual, monorail.StatusFixed)
 
 		// Verify linux_chromium_asan_rel_ng was discovered.
 		chromiumAsanRelNg := &storage.Builder{
@@ -141,6 +147,19 @@ func TestDiscovery(t *testing.T) {
 		err = datastore.Get(c, chromiumRelNg)
 		So(err, ShouldBeNil)
 		So(chromiumRelNg.IssueID.ID, ShouldEqual, 54) // was not overwritten during discovery
+
+		// Verify lost builder got its entity deleted.
+		err = datastore.Get(c, deletedBuilder)
+		So(err, ShouldResemble, datastore.ErrNoSuchEntity)
+
+		// Verify blipped builder's entity was neither deleted nor rediscovered.
+		blippedBuilder.IssueID = storage.IssueID{}
+		err = datastore.Get(c, blippedBuilder)
+		So(err, ShouldBeNil)
+		So(blippedBuilder.IssueID.ID, ShouldEqual, 56) // was not overwritten during discovery
+		So(blippedBuilder.Migration.Status,
+			ShouldEqual,
+			storage.StatusLowConfidence) // was not overwritten during discovery
 	})
 }
 

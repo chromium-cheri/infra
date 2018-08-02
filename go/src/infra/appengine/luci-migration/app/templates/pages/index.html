@@ -30,6 +30,7 @@ limitations under the License. */}}
           <tr>
             <td>Name</td>
             <td>Total builders</td>
+            <td>LUCI-Prod builders</td>
             <td>WAI builders</td>
             <td>Migrated builders</td>
           </tr>
@@ -41,6 +42,7 @@ limitations under the License. */}}
               <a href="masters/{{$m.Name}}/">{{$m.Name}}</a>
             </td>
             <td>{{$m.TotalBuilderCount}}</td>
+            <td>{{$m.LUCIProdBuilderCount}} ({{$m.LUCIProdBuilderPercent}}%)</td>
             <td>{{$m.WAIBuilderCount}} ({{$m.WAIBuilderPercent}}%)</td>
             <td>{{$m.MigratedBuilderCount}} ({{$m.MigratedBuilderPercent}}%)</td>
           </tr>

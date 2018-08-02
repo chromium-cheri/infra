@@ -36,6 +36,8 @@ type indexViewModel struct {
 type indexMasterViewModel struct {
 	Name string
 
+	LUCIProdBuilderCount   int
+	LUCIProdBuilderPercent int
 	WAIBuilderCount        int
 	WAIBuilderPercent      int
 	MigratedBuilderCount   int
@@ -84,11 +86,14 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 		}
 
 		m.TotalBuilderCount++
-		switch b.Migration.Status {
-		case storage.StatusMigrated:
+		if b.LUCIIsProd {
+			m.LUCIProdBuilderCount++
+		}
+		switch {
+		case b.Migration.Status == storage.StatusMigrated:
 			m.MigratedBuilderCount++
 			fallthrough
-		case storage.StatusLUCIWAI:
+		case b.Migration.Status == storage.StatusLUCIWAI:
 			m.WAIBuilderCount++
 		}
 	})
@@ -101,6 +106,7 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 	for i, name := range masterNames {
 		m := masters[name]
 		if m.TotalBuilderCount > 0 {
+			m.LUCIProdBuilderPercent = 100 * m.LUCIProdBuilderCount / m.TotalBuilderCount
 			m.WAIBuilderPercent = 100 * m.WAIBuilderCount / m.TotalBuilderCount
 			m.MigratedBuilderPercent = 100 * m.MigratedBuilderCount / m.TotalBuilderCount
 		}
