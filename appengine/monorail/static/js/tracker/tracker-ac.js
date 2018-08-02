@@ -1120,6 +1120,16 @@ function TKR_convertConfig(config) {
 }
 
 
+function TKR_convertLabels(labelsResponse) {
+  const jsonData = {};
+
+  jsonData.labels = labelsResponse.labelOptions.map(
+      label => ({name: label.label, doc: label.docstring}));
+
+  return jsonData;
+}
+
+
 /**
  * Contact the server to fetch the set of autocomplete options for the
  * current project.  This is done with XMLHTTPRequest because the list
@@ -1152,17 +1162,25 @@ function TKR_fetchOptions(projectName, token, cct) {
   const membersPromise = CS_fetch(membersURL);
   const configPromise = prpcClient.call('monorail.Projects', 'GetConfig',
       message);
+  const labelsPromise = prpcClient.call('monorail.Projects', 'GetLabelOptions',
+      message);
 
   const allPromises = [];
 
   allPromises.push(
       optionsPromise.then(jsonData => {
         TKR_setUpHotlistsStore(jsonData.hotlists);
-        TKR_setUpLabelStore(jsonData.labels);
         TKR_setUpCustomPermissionsStore(jsonData.custom_permissions);
-        TKR_exclPrefixes = jsonData.excl_prefixes;
+
+        return jsonData;
+  }));
+
+  allPromises.push(
+      labelsPromise.then(labelsResponse => {
+        const jsonData = TKR_convertLabels(labelsResponse);
+
+        TKR_setUpLabelStore(jsonData.labels);
         TKR_prepLabelAC(TKR_labelFieldIDPrefix);
-        TKR_restrict_to_known = jsonData.strict;
 
         return jsonData;
   }));
@@ -1184,6 +1202,8 @@ function TKR_fetchOptions(projectName, token, cct) {
 
         TKR_setUpStatusStore(jsonData.open, jsonData.closed);
         TKR_setUpComponentStore(jsonData.components);
+        TKR_exclPrefixes = jsonData.excl_prefixes;
+        TKR_restrict_to_known = jsonData.strict;
 
         return jsonData;
   }));
