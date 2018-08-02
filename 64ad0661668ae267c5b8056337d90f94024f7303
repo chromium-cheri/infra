@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "b61a32ac_575ae15a",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:19Z",
+      "side": 1,
+      "message": "i think this snippet should be a func in tokens.py\nwe will need an identical one when creating a swarming task",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 71
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "225a3e4d_a9d774c5",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
