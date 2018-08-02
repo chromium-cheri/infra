@@ -14,7 +14,7 @@ appengine/milo/html/parts/graph/viz.js
 /node/runtimes
 # build_cache is used by infra.services.builder_alerts
 build_cache
-go/src/go.chromium.org
+go/src/
 recipes-py
 *.recipe_deps
 !/cipd/README.md
