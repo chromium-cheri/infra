@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4d0755_b0b061fe",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-02T18:58:02Z",
+      "side": 1,
+      "message": "This part of the docstring should be updated.",
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd13abce_2c329173",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-02T18:58:02Z",
+      "side": 1,
+      "message": "Typo: Eithe -\u003e Either.",
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
