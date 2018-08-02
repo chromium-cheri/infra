@@ -89,6 +89,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
     );
 
     getConfig.then((resp) => {
+      console.log(resp);
       this.dispatch({
         type: actionType.FETCH_PROJECT_CONFIG_SUCCESS,
         projectConfig: resp,
