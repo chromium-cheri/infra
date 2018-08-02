@@ -1058,6 +1058,10 @@ function TKR_setUpProjectStore(projects, multiValue) {
  * @param {number} cct The project's cached-content-timestamp.
  */
 function TKR_fetchOptions(projectName, token, cct) {
+  // TODO(CL): Replace pseudocode
+  // TODO(CL): Maybe create a util fn to wrap & instrument calls?
+  window.tsMon.start('autocomplete-load');
+
   const projectPart = projectName ? '/p/' + projectName : '/hosting';
   const optionsURL = `${projectPart}/feeds/issueOptions?token=${token}&cct=${cct}`;
   const membersURL = `${projectPart}/feeds/issueOptionsMembers?token=${token}&cct=${cct}`;
@@ -1102,5 +1106,8 @@ function TKR_fetchOptions(projectName, token, cct) {
     TKR_setUpSearchStore(
        jsonData.labels, jsonData.memberEmails, jsonData.open, jsonData.closed,
        jsonData.components, jsonData.fields, jsonData.nonGroupEmails);
+
+    // TODO(CL): Replace pseudocode
+    window.tsMon.record('autocomplete-load');
   });
 }
