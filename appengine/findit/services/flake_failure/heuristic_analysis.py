@@ -67,6 +67,10 @@ def GetSuspectedRevisions(git_blame, revision_range):
   # to perform a more sophisticated heuristic analysis that examines each
   # revision in greater depth, such as adding or modifying related files and
   # score them appropriately.
+  if not git_blame or not revision_range:
+    # In case there was some failure to get git_blame, return an empty list.
+    return []
+
   return list(
       set(region.revision for region in git_blame) & set(revision_range))
 
@@ -105,6 +109,8 @@ def IdentifySuspectedRevisions(analysis):
   git_repo = CachedGitilesRepository(_FINDIT_HTTP_CLIENT,
                                      constants.CHROMIUM_GIT_REPOSITORY_URL)
   git_blame = git_repo.GetBlame(normalized_file_path, upper_data_point.git_hash)
+  analysis.LogWarning('Failed to get git blame for {}, {}'.format(
+      normalized_file_path, upper_data_point.git_hash))
 
   lower_data_point = analysis.FindMatchingDataPointWithCommitPosition(
       regression_range.lower)

@@ -56,12 +56,13 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
     revision_range = ['r2', 'r3']
     expected_suspected_revisions = ['r2']
 
-    self.assertEqual(expected_suspected_revisions,
-                     heuristic_analysis.GetSuspectedRevisions(
-                         blame, revision_range))
+    self.assertEqual(
+        expected_suspected_revisions,
+        heuristic_analysis.GetSuspectedRevisions(blame, revision_range))
     self.assertEqual([], heuristic_analysis.GetSuspectedRevisions([], ['r1']))
     self.assertEqual([], heuristic_analysis.GetSuspectedRevisions(
         blame, ['r4']))
+    self.assertEqual([], heuristic_analysis.GetSuspectedRevisions(None, None))
 
   def testListCommitPositionsFromSuspectedRanges(self):
     self.assertEqual(  # No heuristic results.
