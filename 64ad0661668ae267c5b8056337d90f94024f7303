@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63e991e7_f78e74b3",
+        "filename": "appengine/cr-buildbucket/test/handlers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "undo changes in this file",
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ca0a4e_9d04604c",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "FailedPrecondition definition from https://godoc.org/google.golang.org/grpc/codes#FailedPrecondition\n\n    // FailedPrecondition indicates operation was rejected because the\n    // system is not in a state required for the operation\u0027s execution.\n    // For example, directory to be deleted may be non-empty, an rmdir\n    // operation is applied to a non-directory, etc.\n    //\n    // A litmus test that may help a service implementor in deciding\n    // between FailedPrecondition, Aborted, and Unavailable:\n    //  (a) Use Unavailable if the client can retry just the failing call.\n    //  (b) Use Aborted if the client should retry at a higher-level\n    //      (e.g., restarting a read-modify-write sequence).\n    //  (c) Use FailedPrecondition if the client should not retry until\n    //      the system state has been explicitly fixed. E.g., if an \"rmdir\"\n    //      fails because the directory is non-empty, FailedPrecondition\n    //      should be returned since the client should not retry unless\n    //      they have first fixed up the directory by deleting files from it.\n    //  (d) Use FailedPrecondition if the client performs conditional\n    //      REST Get/Update/Delete on a resource and the resource on the\n    //      server does not match the condition. E.g., conflicting\n    //      read-modify-write on the same resource.\n\ni don\u0027t think this matches this case. I believe this case is a Unauthenticated because token wasn\u0027t provided",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 28
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e6e3b0_f428ca16",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "this does not verify that token was created for the same build id. The build id in the token must be in \"message\", not embedded.\n\nplease move this snippet to tokens.py, make it a func that accepts a token and a build id",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 37
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2970724_8de7a2a9",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "this is already done in L110. no need to repeat it here\n\nupdate_build does need @rpc_impl_async(\u0027UpdateBuild\u0027) though, and it needs to become async like other rpcs",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 15
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225a3e4d_a9d774c5",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "nit: this code base uses \"actual\" and \"expected\"\nhttps://cs.chromium.org/search/?q\u003dexpected%5C+%3D+f:cr-buildbucket+f:test\u0026sq\u003dpackage:chromium\u0026type\u003dcs\n\nhttps://cs.chromium.org/search/?q\u003dactual%5C+%3D+f:cr-buildbucket+f:test\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 8
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f7998d_1812d97f",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "please add a test where token is for a different build",
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

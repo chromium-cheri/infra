@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "6e13869b_668717de",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-02T17:25:06Z",
+      "side": 1,
+      "message": "looks like lower is the only thing we should check\nhttps://cs.chromium.org/chromium/infra/luci/appengine/components/components/prpc/headers.py?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d99\n\nit is lowered because grpc does so",
+      "parentUuid": "b8476540_d51d2743",
+      "range": {
+        "startLine": 219,
+        "startChar": 45,
+        "endLine": 219,
+        "endChar": 51
+      },
+      "revId": "7bd3a0775b57d26c9d4bb540b0aa09b438974afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4a1ac95_7ab8784a",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 3
