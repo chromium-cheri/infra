@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "871b6861_898c163f",
+        "filename": "appengine/findit/services/flake_failure/heuristic_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-02T17:12:10Z",
+      "side": 1,
+      "message": "Did you miss an if condition?\nif not git_blame:\n  analysis...\n\nAnd do we want to log a warming for revisions below as well?",
+      "revId": "66d135befc93538d263648dd2ee9e05f6379d80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
