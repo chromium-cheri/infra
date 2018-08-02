@@ -466,7 +466,12 @@ runOnLoad(function() {
   if (typeof(ClientLogger) === "function") {
     let l = new ClientLogger("issues");
     l.logStart("new-issue", "user-time");
+    // TODO(CL): Should this be on window? Or more specific elem
     window.addEventListener('submit', function() {
+
+      // TODO(CL): Replace pseudocode
+      window.tsMon.start("new-issue");
+
       l.logStart("new-issue", "server-time");
     });
   }
