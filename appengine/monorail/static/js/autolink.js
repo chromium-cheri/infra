@@ -68,12 +68,11 @@
       }
   );
 
-
   // Lookup referenced artifacts functions.
-  function LookupReferencedIssues(issueRefs, token, componentName) {
+  function LookupReferencedIssues(issueRefs, trace, componentName) {
     return new Promise((resolve, reject) => {
       const message = {
-        trace: {token: token},
+        trace: trace,
         issue_refs: issueRefs,
       };
       const listReferencedIssues =  window.prpcClient.call(
@@ -202,7 +201,25 @@
     };
   }
 
+  function getReferencedArtifacts(comments, trace) {
+    return new Promise((resolve, reject) => {
+      let artifactsByComponents = new Map();
+      let fetchPromises = [];
+      const {lookup, extractRefs, reStrs, replacer} = Components.get('01-tracker-crbug');
+      let refs = [];
+      reStrs.forEach(reStr => {
+	let match;
+	const re = new RegExp(reStr, 'gi');
+	while((match = re.exec(comments[3].content)) !== null) {
+	  refs.push(extractRefs(match));
+	};
+      });
+      fetchPromises.push(lookup(refs, trace, '01-tracker-crbug'));
+      resolve(Promise.all(fetchPromises));
+    });
+  }
+
   window.__autolink = window.__autolink || {};
-  Object.assign(window.__autolink, {Components, createIssueRefRun});
+  Object.assign(window.__autolink, {Components, getReferencedArtifacts});
 
 })(window);
