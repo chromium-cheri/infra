@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "487a41f0_ea2c6dcc",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-02T17:02:42Z",
+      "side": 1,
+      "message": "That\u0027s a good question. I\u0027m not sure. \n\nPros: \n- It\u0027s nice to have less indentation.\n- Can run eslint --fix without having to worry about HTML plugins.\n- Makes big components easier to read. \n\nCons:\n- Takes a bit more work to create new elements and feels overkill for tiny components. \n- Polymer templates and the JS behind them are closely coupled in a way that can make splitting them up a bit difficult to reason about. \n- It\u0027s easy to misconfigure Vulcanize to properly bundle the scripts. \n\nI\u0027ve gotten used to it and haven\u0027t found it to be a problem though. But at the end of the day, I think it\u0027s not super clear that it\u0027s been an obvious improvement. \n\nOne thing I realized in hindsight is that with a component design style, it\u0027s probably better to not have components big enough that you want to split them in the first place. I forgot where I read this but IIRC, React world for example tends to recommend that components be split up such that they\u0027re less ~100 LOC or so.",
+      "parentUuid": "8cefc204_2e26c635",
+      "revId": "bad62a22bb417cb0906d103fb1ea3bf3cfe0fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac65fc9_9657e109",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-field-values.js",
         "patchSetId": 3
