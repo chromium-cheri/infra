@@ -22,6 +22,30 @@
       "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94352146_dc8e0791",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-02T18:07:12Z",
+      "side": 1,
+      "message": "Good point. What\u0027s the best way to determine \"there is an equivalent builder on LUCI set up\" in this codebase?\n\nThis was prompted by a case where there was a builder (https://luci-migration.appspot.com/masters/tryserver.chromium.linux/builders/linux_chromium_ubsan_rel_ng/) marked migrated (which also closed the bug), when in fact the Buildbot builder is happily running builds, and the matching LUCI builder hasn\u0027t even been scheduled. It\u0027s possible this had to do with e.g. crbug/868066; at any rate, the motivation is surface the accurate number of active builders that we\u0027ve flipped to LUCI, which is reflected by LUCIIsProd.\n\nOf course, if we somehow lost Buildbot builders but they\u0027re still marked not on LUCI as prod, then LUCIIsProd will still be inaccurate, which is the purpose of breaking out the cases as in the comment for entity deletion.\n\nThoughts?",
+      "parentUuid": "77e4ddcd_82475af4",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
