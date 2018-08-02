@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "d1e35337_56027785",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-02T20:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4d0755_b0b061fe",
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "829c0c0c_21ca3813",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-02T20:52:54Z",
+      "side": 1,
+      "message": "How was this even working?\nI guess it never had to query the DB...",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 38
+      },
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd13abce_2c329173",
         "filename": "appengine/monorail/services/project_svc.py",
         "patchSetId": 3
@@ -33,6 +74,24 @@
       "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b48f1a9_2876c1d5",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-02T20:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd13abce_2c329173",
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
