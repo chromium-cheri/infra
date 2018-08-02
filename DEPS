@@ -99,7 +99,12 @@ deps = {
         "{chromium_git}/infra/third_party/npm_modules.git@" +
         "f83fafaa22f5ff396cf5306285ca3806d1b2cf1b",
      "condition": "checkout_linux or checkout_mac",
-  }
+  },
+
+  # This is used by chromium_build_stats.
+  "infra/appengine/third_party/catapult":
+     "{external_github}/catapult-project/catapult.git@" +
+     "506457cbd726324f327b80ae11f46c1dfeb8710d",
 }
 
 hooks = [
