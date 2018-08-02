@@ -96,6 +96,10 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
         type: Array,
         statePath: 'comments',
       },
+      references: {
+	type: Object,
+	statePath: 'references',
+      },
       opened: {
         type: Boolean,
         reflectToAttribute: true,
@@ -298,6 +302,10 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
 
   _computeApprovalFieldDefs(fields, approvalName) {
     return computeFunction.computeFieldDefs(fields, null, approvalName);
+  }
+
+  _computeReferences(references) {
+    return references;
   }
 
   // TODO(zhangtiff): Change data flow here so that this is only computed
