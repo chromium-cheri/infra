@@ -11,6 +11,7 @@ test: spellchecker
 	./spellchecker -input=test -output=out
 
 codespell_dict:
+	rm dictionary.txt
 	wget https://raw.githubusercontent.com/codespell-project/codespell/master/codespell_lib/data/dictionary.txt
 
 clean:
