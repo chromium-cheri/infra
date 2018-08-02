@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "723d7c92_2c535468",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-02T16:57:12Z",
+      "side": 1,
+      "message": "While we are using this pattern a lot currently, I think we do want to get rid of using window to pass different pieces of code around eventually. Maybe add a TODO to change this once we switch to ES modules?",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "559df05758074e429287ae42975e624e74fc47c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d683a2_58caabeb",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-02T16:57:12Z",
+      "side": 1,
+      "message": "Since this state key is global for all Reux app state, would it be possible to give this a more descriptive name?",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "559df05758074e429287ae42975e624e74fc47c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeadb573_9da24063",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-02T16:57:12Z",
+      "side": 1,
+      "message": "Quick question: Is this the correct format for pRPC messages? I\u0027ve been using the underscore style from before, and I think it\u0027s been working so far.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "559df05758074e429287ae42975e624e74fc47c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
