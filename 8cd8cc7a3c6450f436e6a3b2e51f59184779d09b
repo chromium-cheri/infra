@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9525c131_7c07fb50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-02T17:04:27Z",
+      "side": 1,
+      "message": "This is fine as-is",
+      "parentUuid": "8c1fc46e_ddb51e98",
+      "range": {
+        "startLine": 7,
+        "startChar": 64,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "8cd8cc7a3c6450f436e6a3b2e51f59184779d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a608a3c6_414ef16f",
         "filename": "appengine/findit/services/flake_failure/heuristic_analysis.py",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "8cd8cc7a3c6450f436e6a3b2e51f59184779d09b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2261ae32_5c9756d0",
+        "filename": "appengine/findit/services/flake_failure/heuristic_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-02T17:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a608a3c6_414ef16f",
+      "revId": "8cd8cc7a3c6450f436e6a3b2e51f59184779d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
