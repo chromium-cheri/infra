@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "560fb32d_d1b29760",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-02T18:31:00Z",
+      "side": 1,
+      "message": "I originally put all three cases into the same switch, so: \"this shouldn\u0027t have changed\" :)\n\nOnly difference should be the additional clause above checking LUCIIsProd. I\u0027ll change that in the next patchset when we figure out what\u0027s going on below.",
+      "parentUuid": "6c7f1919_43d33200",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77e4ddcd_82475af4",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "sounds like this CL tries to solve two problems\n\n\u003e  the motivation is surface the accurate number of active builders that we\u0027ve flipped to LUCI, which is reflected by LUCIIsProd.\n\nI believe https://chromium-review.googlesource.com/c/infra/infra/+/1159860/1/go/src/infra/appengine/luci-migration/app/index.go\ndoes it and that CL part is fine\n\n\u003e Of course, if we somehow lost Buildbot builders but they\u0027re still marked not on LUCI as prod, then LUCIIsProd will still be inaccurate, which is the purpose of breaking out the cases as in the comment for entity deletion.\n\nwhy would LUCIIsProd be inaccurate? I think you meant that LUCIProdBuilderPercent would be inaccurate.\nbecause TotalBuilderCount would be inaccurate, right?\n\nthat\u0027s true. Would it be sufficient to add a boolean field indicating whether a builder exists on bulidbot? and then excluding such builders on the index page?\n\nanother problem with deleting the entity and then recreating it (when milo realizes that builder wasn\u0027t delete) is that it will create new bugs.",
       "parentUuid": "94352146_dc8e0791",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d5d3fad_a12d5b2d",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-02T18:31:00Z",
+      "side": 1,
+      "message": "Exactly, the percentage --- which is really useful for knowing progress --- would be inaccurate (which is also why I put these two changes together; adding only the LUCIIsProd count alone is so helpful alone).\n\nThe Boolean field is a really interesting idea. Originally I\u0027d considered that that would lose the information on builders we\u0027ve already flipped *and* deleted the Buildbot originals, but maybe that\u0027s very useful in and of itself.\n\nIt\u0027s definitely different from the goal of knowing \"overall progress\". But for migration, it fulfills the other goal of knowing \"progress towards flipped and decommed\", which I think is equally valuable.\n\nI\u0027ll check with efoo on how he feels on the use of that information instead of the original. Thanks!",
+      "parentUuid": "4b7dc700_6d273186",
       "range": {
         "startLine": 82,
         "startChar": 0,
