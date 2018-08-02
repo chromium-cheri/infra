@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c1fc46e_ddb51e98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-02T00:00:16Z",
+      "side": 1,
+      "message": "-\u003e fail?",
+      "range": {
+        "startLine": 7,
+        "startChar": 64,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "8cd8cc7a3c6450f436e6a3b2e51f59184779d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a608a3c6_414ef16f",
+        "filename": "appengine/findit/services/flake_failure/heuristic_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-02T00:00:16Z",
+      "side": 1,
+      "message": "Can you add a comment to describe the corner case you mentioned in the CL description?",
+      "revId": "8cd8cc7a3c6450f436e6a3b2e51f59184779d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
