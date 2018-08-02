@@ -101,3 +101,11 @@ runOnLoad(function() {
     '[projectname]', [is arg0 "issuelist"]1[else]5[end], 0, '[set_star_token]');
 });
 </script>
+
+<script type="text/javascript" nonce="[nonce]">
+runOnLoad(function() {
+  // TODO(CL): Audit when runOnLoad is run, if it's what we want
+  // TODO(CL: Replace pseudocode
+  window.tsMonClient.recordPageLoaded('issue-list');
+});
+</script>
