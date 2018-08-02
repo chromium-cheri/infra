@@ -22,6 +22,30 @@
       "revId": "3d483ade031a0c29ebb22815d84359efd33f28f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a27ed9_8b979ee2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-02T19:00:16Z",
+      "side": 1,
+      "message": "Actually, on the contrary, I\u0027ve tried to minimize calls to config.Get(c) to minimize dereferences / casts. But I think I agree with you on second thoughts -- if I\u0027m already passing in Context, I\u0027ll pull out Config at point-of-use.",
+      "parentUuid": "c4e0aa93_fea9e0ca",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "3d483ade031a0c29ebb22815d84359efd33f28f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
