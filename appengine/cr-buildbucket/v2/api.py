@@ -19,6 +19,7 @@ from proto import rpc_pb2  # pylint: disable=unused-import
 from proto import rpc_prpc_pb2
 from proto import step_pb2  # pylint: disable=unused-import
 
+from v2 import tokens
 from v2 import validation
 from v2 import default_field_masks
 import annotations
@@ -27,6 +28,10 @@ import model
 import search
 import service
 import v2
+
+
+# Header for passing token to authenticate build messages, e.g. in UpdateBuild RPC.
+BUILD_TOKEN_HEADER = 'X-Build-Token'
 
 
 class StatusCodeError(Exception):
@@ -48,8 +53,10 @@ def status_code_error_class(code):
   return Error
 
 
+FailedPrecondition = status_code_error_class(prpc.StatusCode.FAILED_PRECONDITION)
 NotFound = status_code_error_class(prpc.StatusCode.NOT_FOUND)
 InvalidArgument = status_code_error_class(prpc.StatusCode.INVALID_ARGUMENT)
+Unauthenticated = status_code_error_class(prpc.StatusCode.UNAUTHENTICATED)
 
 METHODS_BY_NAME = {
     m.name: m
@@ -207,6 +214,32 @@ def search_builds_async(req, _ctx, mask):
   )
 
 
+def validate_build_token(ctx):
+  """Validates build token stored in RPC metadata."""
+  metadata = dict(ctx.invocation_metadata())
+  token = (
+      metadata.get(BUILD_TOKEN_HEADER.lower()) or
+      metadata.get(BUILD_TOKEN_HEADER))
+  if not token:
+    raise FailedPrecondition('missing token in build update message')
+
+  try:
+    tokens.BuildToken.validate(token)
+  except auth.tokens.InvalidTokenError as e:
+    raise Unauthenticated(e.message)
+
+
+def update_build(req, ctx):
+  # TODO(jchinlee): Implement.
+  try:
+    validate_build_token(ctx)
+    return req.build
+  except StatusCodeError as ex:
+    ctx.set_code(ex.code)
+    ctx.set_details(ex.details)
+    return None
+
+
 # Maps an rpc_pb2.BatchRequest.Request field name to an async function
 #   (req, ctx) => ndb.Future of res.
 BATCH_REQUEST_TYPE_TO_RPC_IMPL = {
@@ -231,6 +264,9 @@ class BuildsApi(object):
 
   def SearchBuilds(self, req, ctx):
     return search_builds_async(req, ctx).get_result()
+
+  def UpdateBuild(self, req, ctx):
+    return update_build(req, ctx)
 
   def Batch(self, req, ctx):
 
