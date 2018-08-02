@@ -46,6 +46,30 @@
       "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290059dd_46ee2020",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-02T18:17:00Z",
+      "side": 1,
+      "message": "If there isn\u0027t one existing, how about querying for *some* existing builds for CI builders, similar to tryjobs.go (but without the additional conditions for matching)?",
+      "parentUuid": "94352146_dc8e0791",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
