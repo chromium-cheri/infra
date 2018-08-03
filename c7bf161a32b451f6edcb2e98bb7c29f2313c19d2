@@ -22,6 +22,30 @@
       "revId": "c7bf161a32b451f6edcb2e98bb7c29f2313c19d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe310eb_c29dbd98",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-03T20:03:56Z",
+      "side": 1,
+      "message": "No, this value is not calculated at all thus not useful (having multiple confidence scores can be confusing as well, and a culprit confidence score should supersede a build-level confidence score). This value was previously relevant to the old pipelines to calculate a confidence score for the suspected build which was used to determine whether or not try jobs should be triggered. Seeing as try jobs are meant to be invisible to analysis and will always run any time there is a stable-\u003eflaky range that can\u0027t be rounded off to builds in between this value is no longer being computed.",
+      "parentUuid": "a91701e0_8cc4e410",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 62
+      },
+      "revId": "c7bf161a32b451f6edcb2e98bb7c29f2313c19d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
