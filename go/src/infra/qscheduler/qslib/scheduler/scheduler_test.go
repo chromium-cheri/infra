@@ -90,7 +90,8 @@ func TestReprioritize(t *testing.T) {
 					Request:  &task.Request{Id: "t1", AccountId: "a1"},
 				},
 			},
-			"w2": &types.Worker{Id: "w2",
+			"w2": &types.Worker{
+				Id: "w2",
 				RunningTask: &task.Run{
 					Priority: 0,
 					Request:  &task.Request{Id: "t2", AccountId: "a1"},

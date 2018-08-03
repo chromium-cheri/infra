@@ -79,14 +79,15 @@ func matchIdleBotsWithLabels(state *types.State, requestsAtP priority.List, outp
 
 // matchIdleBots matches requests with any idle workers.
 // Returns true if any job was matched.
-func matchIdleBots(state *types.State, requestsAtP []priority.Request, output chan<- mutaters.Mutater) (anyMatched bool) {
-	anyMatched = false
+func matchIdleBots(state *types.State, requestsAtP []priority.Request, output chan<- mutaters.Mutater) bool {
+	maybeIdle := false
 
 	i := 0
 	idleWorkers := make([]*types.Worker, 0, len(state.Workers))
 	for _, worker := range state.Workers {
 		if worker.IsIdle() {
 			idleWorkers = append(idleWorkers, worker)
+			maybeIdle = true
 		}
 	}
 
@@ -105,12 +106,14 @@ func matchIdleBots(state *types.State, requestsAtP []priority.Request, output ch
 		output <- &m
 		m.Mutate(state)
 		requestsAtP[i] = priority.Request{Scheduled: true}
-		anyMatched = true
 		rI++
 		wI++
+		if wI == len(idleWorkers) {
+			maybeIdle = false
+		}
 	}
 
-	return
+	return maybeIdle
 }
 
 // reprioritizeRunningTasks changes the priority of running tasks by either

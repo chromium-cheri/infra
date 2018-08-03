@@ -16,6 +16,7 @@ package mutaters
 import (
 	"infra/qscheduler/qslib/types"
 	"infra/qscheduler/qslib/types/task"
+	"infra/qscheduler/qslib/types/vector"
 )
 
 // TODO: Turn mutaters code into an independent package called mutaters.
@@ -30,6 +31,7 @@ func (m *AssignIdleWorker) Mutate(state *types.State) {
 	rt := &task.Run{
 		Priority: m.Priority,
 		Request:  state.RequestQueue[m.RequestId],
+		Cost:     vector.New(),
 	}
 	delete(state.RequestQueue, m.RequestId)
 	state.Running = append(state.Running, rt)
