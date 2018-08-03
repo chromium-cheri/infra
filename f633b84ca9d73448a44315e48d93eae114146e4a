@@ -22,6 +22,30 @@
       "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1584eb45_5726b97e",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T22:54:55Z",
+      "side": 1,
+      "message": "Long-term, I think we\u0027ll want to use ES modules. That will require moving off of Polymer 2 since ES Modules and HTML imports don\u0027t really play well together at all, unfortunately. But I don\u0027t predict we\u0027ll end up sharing mr-comment-content before then. \n\n(As a side comment, I do think we definitely want to move towards having all of our various frontends on Chops using the same autolinking/rich text editing systems, but I don\u0027t see that happening in the near-term.)",
+      "parentUuid": "36ab0ec3_68a33a6d",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
