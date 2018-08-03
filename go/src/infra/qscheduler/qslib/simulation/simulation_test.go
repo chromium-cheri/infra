@@ -1,3 +1,16 @@
+// Copyright 2018 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 package simulation
 
 import (
@@ -10,7 +23,7 @@ import "github.com/golang/protobuf/ptypes"
 func TestGenerator(t *testing.T) {
 	t.Parallel()
 
-	images:= imageStream()
+	images := imageStream()
 	// Simulate 10 minutes.
 	t0, times := timeStream(10 * time.Minute)
 
@@ -18,7 +31,7 @@ func TestGenerator(t *testing.T) {
 		AccountId:      "a1",
 		CyclesPerImage: 2,
 		Period:         ptypes.DurationProto(3 * time.Duration(time.Minute)),
-		Num: 2,
+		Num:            2,
 	}
 
 	events := make(chan *EnqueueRequest)
@@ -35,7 +48,7 @@ func TestGenerator(t *testing.T) {
 	for e := range events {
 		expect := expects[0]
 		expects = expects[1:]
-		if len(e.Request.Labels)!=1 || e.Request.Labels[0]!=expect {
+		if len(e.Request.Labels) != 1 || e.Request.Labels[0] != expect {
 			t.Errorf("LabelSet = %+v, expected [%+v]", e.Request.Labels, expect)
 		}
 	}
@@ -44,7 +57,6 @@ func TestGenerator(t *testing.T) {
 	}
 
 }
-
 
 func timeStream(d time.Duration) (time.Time, <-chan time.Time) {
 	t0 := time.Unix(0, 0)
@@ -62,7 +74,7 @@ func timeStream(d time.Duration) (time.Time, <-chan time.Time) {
 }
 
 func imageStream() <-chan string {
-	images:=make (chan string)
+	images := make(chan string)
 	go func() {
 		i := 0
 		for {

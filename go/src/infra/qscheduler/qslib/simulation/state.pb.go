@@ -31,7 +31,7 @@ func (m *Generator) Reset()         { *m = Generator{} }
 func (m *Generator) String() string { return proto.CompactTextString(m) }
 func (*Generator) ProtoMessage()    {}
 func (*Generator) Descriptor() ([]byte, []int) {
-	return fileDescriptor_state_c670750d1562a91e, []int{0}
+	return fileDescriptor_state_9ed07789b05e2763, []int{0}
 }
 func (m *Generator) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_Generator.Unmarshal(m, b)
@@ -70,10 +70,10 @@ func init() {
 }
 
 func init() {
-	proto.RegisterFile("infra/qscheduler/qslib/simulation/state.proto", fileDescriptor_state_c670750d1562a91e)
+	proto.RegisterFile("infra/qscheduler/qslib/simulation/state.proto", fileDescriptor_state_9ed07789b05e2763)
 }
 
-var fileDescriptor_state_c670750d1562a91e = []byte{
+var fileDescriptor_state_9ed07789b05e2763 = []byte{
 	// 173 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x44, 0x8c, 0x31, 0x0b, 0xc2, 0x30,
 	0x10, 0x46, 0xa9, 0xa0, 0xd0, 0xb8, 0x75, 0x2a, 0x05, 0xb1, 0x38, 0x75, 0x31, 0x01, 0x9d, 0x9c,

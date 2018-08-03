@@ -41,7 +41,7 @@ func (m *Workload) Reset()         { *m = Workload{} }
 func (m *Workload) String() string { return proto.CompactTextString(m) }
 func (*Workload) ProtoMessage()    {}
 func (*Workload) Descriptor() ([]byte, []int) {
-	return fileDescriptor_config_d140a6dedc2775f1, []int{0}
+	return fileDescriptor_config_f6955184950ebe18, []int{0}
 }
 func (m *Workload) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_Workload.Unmarshal(m, b)
@@ -108,7 +108,7 @@ func (m *Config) Reset()         { *m = Config{} }
 func (m *Config) String() string { return proto.CompactTextString(m) }
 func (*Config) ProtoMessage()    {}
 func (*Config) Descriptor() ([]byte, []int) {
-	return fileDescriptor_config_d140a6dedc2775f1, []int{1}
+	return fileDescriptor_config_f6955184950ebe18, []int{1}
 }
 func (m *Config) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_Config.Unmarshal(m, b)
@@ -155,10 +155,10 @@ func init() {
 }
 
 func init() {
-	proto.RegisterFile("infra/qscheduler/qslib/simulation/config.proto", fileDescriptor_config_d140a6dedc2775f1)
+	proto.RegisterFile("infra/qscheduler/qslib/simulation/config.proto", fileDescriptor_config_f6955184950ebe18)
 }
 
-var fileDescriptor_config_d140a6dedc2775f1 = []byte{
+var fileDescriptor_config_f6955184950ebe18 = []byte{
 	// 298 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x74, 0x90, 0xb1, 0x4e, 0xf3, 0x30,
 	0x1c, 0xc4, 0xe5, 0xaf, 0x1f, 0x55, 0xf3, 0x8f, 0x40, 0x95, 0xc5, 0x10, 0x2a, 0x01, 0x51, 0xa7,
