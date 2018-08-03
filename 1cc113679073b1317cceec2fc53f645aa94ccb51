@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77b910ec_7c4491b5",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T01:48:39Z",
+      "side": 1,
+      "message": "Changed to use hidden in line 46. Though for some reason using if\u003d\"[[!multi]]\" doesn\u0027t seem to work for the select field for reasons I haven\u0027t figured out yet.",
+      "parentUuid": "7e77a453_91ac0f55",
+      "revId": "1cc113679073b1317cceec2fc53f645aa94ccb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c7cccb_34741415",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1cc113679073b1317cceec2fc53f645aa94ccb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f7a5c4_e3a6e0be",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T01:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c7cccb_34741415",
+      "revId": "1cc113679073b1317cceec2fc53f645aa94ccb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
