@@ -1,0 +1,21 @@
+syntax = "proto3";
+package simulation;
+
+import "google/protobuf/duration.proto";
+
+// AssignIdleWorker represents a state mutation in which a request
+// is assigned to an already idle worker.
+message Workload {
+	// Period of the workload generation cycle
+	google.protobuf.Duration period = 1;
+
+	// Num of task requests to create per cycle.
+	int32 num = 2;
+
+	// CyclesPerImage is the number of cycles in which to use a given
+	// image. (0 is equivalent to 1).
+	int32 cycles_per_image = 3;
+
+	// AccountId of the account that will own generated jobs.
+	string account_id = 4;
+}

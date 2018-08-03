@@ -1,0 +1,10 @@
+syntax = "proto3";
+package simulation;
+
+import "google/protobuf/timestamp.proto";
+
+message Generator {
+  google.protobuf.Timestamp next_cycle = 1;
+
+  int32 next_image = 2;
+}
