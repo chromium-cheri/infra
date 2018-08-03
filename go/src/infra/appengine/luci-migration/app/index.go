@@ -36,6 +36,7 @@ type indexViewModel struct {
 type indexMasterViewModel struct {
 	Name string
 
+	LUCIBuildbotCounts     [2][2]int
 	WAIBuilderCount        int
 	WAIBuilderPercent      int
 	MigratedBuilderCount   int
@@ -84,6 +85,16 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 		}
 
 		m.TotalBuilderCount++
+
+		i, j := 0, 0
+		if b.LUCIIsProd {
+			i = 1
+		}
+		if !b.NotOnBuildbot {
+			j = 1
+		}
+		m.LUCIBuildbotCounts[i][j]++
+
 		switch b.Migration.Status {
 		case storage.StatusMigrated:
 			m.MigratedBuilderCount++

@@ -95,6 +95,17 @@ func masterPage(c context.Context, master *config.Master) (*masterViewModel, err
 		a := model.Builders[i]
 		b := model.Builders[j]
 		switch {
+		// If a is on Buildbot and b is not, show a first.
+		case !a.NotOnBuildbot && b.NotOnBuildbot:
+			return true
+		case a.NotOnBuildbot && !b.NotOnBuildbot:
+			return false
+		// If a is not prod on LUCI and b is, show a first if both are on Buildbot
+		// If neither are, show b first.
+		case !a.LUCIIsProd && b.LUCIIsProd:
+			return !a.NotOnBuildbot
+		case a.LUCIIsProd && !b.LUCIIsProd:
+			return a.NotOnBuildbot
 		case a.Migration.Status < b.Migration.Status:
 			return true
 		case a.Migration.Status > b.Migration.Status:
