@@ -46,6 +46,30 @@
       "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86d9ee7a_ea51e7e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-03T19:48:25Z",
+      "side": 1,
+      "message": "It still happened even after 5 retries or there was no retry? Curious what error it is? Do you have the error logs somewhere or a link to them?",
+      "parentUuid": "a93cb967_2ca94cd0",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 81
+      },
+      "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
