@@ -1,0 +1,124 @@
+// Copyright 2018 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package simulation implements a simulation engine for the quota scheduler,
+// which allows one the scheduling algorithm under various workloads and account
+// configurations .
+package simulation
+
+import (
+	"fmt"
+	"time"
+
+	"infra/qscheduler/qslib/mutaters"
+	"infra/qscheduler/qslib/scheduler"
+	"infra/qscheduler/qslib/types"
+	"infra/qscheduler/qslib/types/task"
+	"infra/qscheduler/qslib/types/vector"
+)
+
+func NewSimulation(c *Config, t0 time.Time) *State {
+	s := types.NewState()
+	for i := int32(0); i < c.NumWorkers; i++ {
+		id := fmt.Sprintf("wk%d", i)
+		s.Workers[id] = &types.Worker{Id: id}
+	}
+
+	for a := range c.QsConfig.AccountConfigs {
+		s.Balances[a] = vector.New()
+	}
+
+	gens := make([]*Generator, len(c.Workloads))
+	for i, w := range c.Workloads {
+		gens[i] = NewGenerator(t0, w)
+	}
+
+	return &State{
+		Generators: gens,
+		QsState:    s,
+	}
+}
+
+func RunSimulation(state *State, config *Config, step time.Duration, nSteps int) {
+	for i := 0; i < nSteps; i++ {
+		t := tT(state.Time)
+		t = t.Add(step)
+		state.Time = tsTs(t)
+		// Run through workload generators.
+		for j, g := range state.Generators {
+			w := config.Workloads[j]
+			reqs, durs := g.advanceTo(t, w)
+			for k, req := range reqs {
+				dur := durs[k]
+				state.QsState.Requests[req.Id] = &req
+				state.RequestDurations[req.Id] = dD(dur)
+			}
+		}
+
+		// TODO: Update account balances.
+
+		// Run through workers and finish completed jobs.
+		for wid, endTime := range state.WorkerFinishTimes {
+			end := tT(endTime)
+			if !end.Before(t) {
+				run := state.QsState.Workers[wid].RunningTask
+				fmt.Printf("Completed req %s on worker %s\n", run.Request, wid)
+				state.QsState.Workers[wid].RunningTask = nil
+				delete(state.WorkerFinishTimes, wid)
+				delete(state.RequestDurations, run.Request.Id)
+				// TODO: record some kind of statistics about the completed job.
+			}
+		}
+
+		// Run through scheduler.
+		muts := scheduler.QuotaSchedule(state.QsState, config.QsConfig)
+		for m := range muts {
+			fmt.Printf("Applying scheduler mutation %v", m)
+			switch m.(type) {
+			case *mutaters.AssignIdleWorker:
+				x := m.(*mutaters.AssignIdleWorker)
+				startTask(state, config, t, x.RequestId, x.WorkerId)
+			case *mutaters.PreemptTask:
+				x := m.(*mutaters.PreemptTask)
+				startTask(state, config, t, x.RequestId, x.WorkerId)
+			}
+		}
+	}
+}
+
+func startTask(state *State, config *Config, t time.Time, reqId string, workerId string) {
+	dur, ok := state.RequestDurations[reqId]
+	if !ok {
+		panic(fmt.Sprintf("No duration known for request id %s", reqId))
+	}
+	finishTime := t.Add(tD(dur))
+
+	req, ok := state.QsState.Requests[reqId]
+	if !ok {
+		panic(fmt.Sprintf("No request known for id %s", reqId))
+	}
+
+	w, ok := state.QsState.Workers[workerId]
+	if !ok {
+		panic(fmt.Sprintf("No worker known for worker id %s", workerId))
+	}
+
+	// TODO: Consider whether this should actually be a task-labels-are-subset-
+	// of-worker check, instead of set equality.
+	if !task.LabelSet(w.Labels).Equal(task.LabelSet(req.Labels)) {
+		finishTime = finishTime.Add(tD(config.ProvisioningTime))
+	}
+
+	state.WorkerFinishTimes[workerId] = tsTs(finishTime)
+}
