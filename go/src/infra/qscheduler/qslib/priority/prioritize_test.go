@@ -113,10 +113,10 @@ func TestDemoteBeyondFanout(t *testing.T) {
 		},
 	}
 	running := []*task.Run{
-		{RequestId:"1", Priority: 0, Request: &task.Request{AccountId: "a1"}},
-		{RequestId:"2", Priority: 0, Request: &task.Request{AccountId: "a1"}},
-		{RequestId:"3", Priority: 0, Request: &task.Request{AccountId: "a2"}},
-		{RequestId:"4", Priority: account.FreeBucket, Request: &task.Request{AccountId: "a3"}},
+		{RequestId: "1", Priority: 0, Request: &task.Request{AccountId: "a1"}},
+		{RequestId: "2", Priority: 0, Request: &task.Request{AccountId: "a1"}},
+		{RequestId: "3", Priority: 0, Request: &task.Request{AccountId: "a2"}},
+		{RequestId: "4", Priority: account.FreeBucket, Request: &task.Request{AccountId: "a3"}},
 	}
 	workers := getWorkers(running)
 

@@ -34,9 +34,9 @@ func stateForMutTest() *types.State {
 		Workers: map[string]*types.Worker{
 			"w1": &types.Worker{
 				RunningTask: &task.Run{
-					Cost:     vector.New(.5, .5, .5),
-					Priority: 1,
-					Request:  &task.Request{AccountId: "a1"},
+					Cost:      vector.New(.5, .5, .5),
+					Priority:  1,
+					Request:   &task.Request{AccountId: "a1"},
 					RequestId: "t2",
 				},
 			},
@@ -80,7 +80,7 @@ func TestMutPreempt(t *testing.T) {
 	mut.Mutate(state)
 
 	gotId, wantId := state.Workers["w1"].RunningTask.RequestId, "t1"
-	if  gotId != wantId {
+	if gotId != wantId {
 		t.Errorf("Got task id %s, want %s", gotId, wantId)
 	}
 

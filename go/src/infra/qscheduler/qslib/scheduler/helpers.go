@@ -22,7 +22,7 @@ import (
 
 type workerWithId struct {
 	Worker *types.Worker
-	Id string
+	Id     string
 }
 
 // CLEANUP-TODO: rename both of these so they are non-exporting

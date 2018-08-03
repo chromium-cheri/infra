@@ -36,8 +36,8 @@ import (
 // FIFO ordering).
 type Request struct {
 	RequestId string
-	Priority int32
-	Request  *task.Request
+	Priority  int32
+	Request   *task.Request
 	// Flag used within scheduler to indicate that a request is already handled.
 	// TODO: This doesn't quite fit the abstraction of this package, consider
 	// moving this tracking to scheduler package, where it is actually used.
@@ -68,8 +68,8 @@ func PrioritizeRequests(state *types.State, config *types.Config) OrderedRequest
 		accoutBalance := state.Balances[req.AccountId]
 		p := account.BestPriorityFor(accoutBalance)
 		list = append(list, Request{
-			Priority: p,
-			Request:  req,
+			Priority:  p,
+			Request:   req,
 			RequestId: id,
 		})
 	}

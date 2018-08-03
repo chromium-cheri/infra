@@ -20,8 +20,8 @@ func (w *Worker) IsIdle() bool {
 }
 
 // NewWorker creates a new worker, with given labels.
-func NewWorker(labels... string) *Worker {
-	return &Worker {
+func NewWorker(labels ...string) *Worker {
+	return &Worker{
 		Labels: labels,
 	}
 }
