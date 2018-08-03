@@ -70,6 +70,30 @@
       "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13537bd_cdee7a17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-03T20:06:24Z",
+      "side": 1,
+      "message": "The 5 retries never had a chance due to the assert firing after the first try. The logs just complain at the assert and stop there, and from code inspection it is clear this was the first of the swarming tasks to fail then the assert happens, preventing further retries of the same task.",
+      "parentUuid": "86d9ee7a_ea51e7e6",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 81
+      },
+      "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
