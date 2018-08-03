@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "06e88785_b32bfcb0",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T23:48:33Z",
+      "side": 1,
+      "message": "Optional: Since we\u0027re not really planning on sharing mr-comment-content, I think it might be easier just to add a statePath variable to mr-comment-content so that you don\u0027t have to pass this data around everywhere. That will make it easier to move mr-comment-content between components in the future.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b235ac_f3d2e294",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T23:48:33Z",
+      "side": 1,
+      "message": "Nit: Can this be moved into a computed property for _textRuns rather than listed as an observer?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36ab0ec3_68a33a6d",
         "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
         "patchSetId": 4
@@ -46,6 +92,30 @@
       "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8254b84b_a1468f23",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T23:48:33Z",
+      "side": 1,
+      "message": "(To be clear, I think sharing by window for now is fine.)",
+      "parentUuid": "1584eb45_5726b97e",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
