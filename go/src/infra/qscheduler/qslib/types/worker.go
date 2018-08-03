@@ -24,7 +24,15 @@ func (w *Worker) IsIdle() bool {
 // SortAscendingCost sorts a slice in-place by ascending cost.
 func SortAscendingCost(ws []*Worker) {
 	less := func(i, j int) bool {
-		return ws[i].RunningTask.Cost.Less(*ws[j].RunningTask.Cost)
+		a := ws[i].RunningTask
+		b := ws[j].RunningTask
+		if a == nil {
+			return true
+		}
+		if b == nil {
+			return false
+		}
+		return a.Cost.Less(*b.Cost)
 	}
 	sort.SliceStable(ws, less)
 }
@@ -32,7 +40,15 @@ func SortAscendingCost(ws []*Worker) {
 // SortDescendingCost sorts a slice in-place by descending cost.
 func SortDescendingCost(ws []*Worker) {
 	less := func(i, j int) bool {
-		return ws[j].RunningTask.Cost.Less(*ws[i].RunningTask.Cost)
+		a := ws[i].RunningTask
+		b := ws[j].RunningTask
+		if a == nil {
+			return true
+		}
+		if b == nil {
+			return false
+		}
+		return b.Cost.Less(*a.Cost)
 	}
 	sort.SliceStable(ws, less)
 }
