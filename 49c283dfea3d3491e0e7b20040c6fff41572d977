@@ -22,6 +22,29 @@
       "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058b69a2_b1d965d3",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-03T21:04:09Z",
+      "side": 1,
+      "message": "Based on the comment, I can\u0027t tell why we check against a static value from the config, and what the rationale is behind theoretical_minimum_pass_rate and theoretical_maximum_pass_rate. Mind updating the comment?",
+      "range": {
+        "startLine": 137,
+        "startChar": 55,
+        "endLine": 137,
+        "endChar": 73
+      },
+      "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
