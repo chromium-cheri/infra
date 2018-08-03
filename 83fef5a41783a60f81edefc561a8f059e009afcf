@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe79d76_54ecba9e",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-03T08:38:53Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/infra/appengine/chromium_build_stats/default/ninja_log.go?l\u003d153\u0026rcl\u003d66ceb572b22ee202bdc55e83b911cb3bde36fc29\n\nIs possible to just copy relevant directory on which go generate depends directly inside the chromium_build_status app?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "83fef5a41783a60f81edefc561a8f059e009afcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
