@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"infra/tricium/api/v1"
+	"regexp"
 )
 
 type commentFormat struct {
@@ -24,14 +25,25 @@ type commentFormat struct {
 	multilineEnd   string
 }
 
+type state int
+
 const (
 	commentsJSONPath = "comment_formats.json"
 	dictPath         = "dictionary.txt"
 )
 
-// TODO(diegomtzg): Do we want to keep a whitelist of words or just remove them from the dictionary?
+const (
+	singleComment state = 1
+	blockComment  state = 2
+	noComment     state = 3
+)
+
 var whitelistWords = []string{"gae"}
 var textFileExts = []string{".txt", ".md"}
+var dict map[string][]string
+
+// Define what counts as non-word characters
+var nonWord = regexp.MustCompile("[^a-zA-Z0-9']")
 
 func main() {
 	inputDir := flag.String("input", "", "Path to root of Tricium input")
@@ -48,7 +60,6 @@ func main() {
 	}
 	log.Printf("Read FILES data: %#v", input)
 
-	dict := buildDict(dictPath)
 	results := &tricium.Data_Results{}
 
 	for _, file := range input.Files {
@@ -58,7 +69,7 @@ func main() {
 			f := openFileOrDie(p)
 			defer closeFileOrDie(f)
 
-			analyzeFile(bufio.NewScanner(f), p, dict, results)
+			analyzeFile(bufio.NewScanner(f), p, results)
 		}
 	}
 
@@ -70,66 +81,124 @@ func main() {
 	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, results)
 }
 
-func analyzeFile(scanner *bufio.Scanner, filePath string, dict map[string][]string,
-	results *tricium.Data_Results) {
+// Note: Because we split the file lines by whitespace (to analyze each word), we don't
+// handle multi-word misspellings, although they do exist in the CodeSpell dictionary.
+func analyzeFile(scanner *bufio.Scanner, filePath string, results *tricium.Data_Results) {
 	lineno := 1
-	inTxtFile, inBlockComment, lastWordInBlock := false, false, false
+	s := noComment
 	fileExt := filepath.Ext(filePath)
 
-	// Skip files with no extension since we don't know what type of file they are.
-	if fileExt == "" {
-		return
-	}
-
-	// The analyzer should check every word if the file is a text document.
-	if inSlice(fileExt, textFileExts) {
-		inTxtFile = true
-	}
-
+	dict = buildDict()
 	commentPatterns := getLangCommentPattern(fileExt)
 
+	// The analyzer should check every word if the file is a
+	// text document or if it has no extension.
+	checkEveryWord := fileExt == "" || inSlice(fileExt, textFileExts)
+
 	for scanner.Scan() {
-		inSingleComment := false
-
 		line := scanner.Text()
-		words := strings.Fields(line)
 
-		// TODO(diegomtzg): Also check string literals, not just comments.
-		for _, word := range words {
-			// Some languages don't have single line comments (e.g. HTML), so ignore this check.
-			if len(commentPatterns.singleLine) > 0 && strings.Contains(word, commentPatterns.singleLine) {
-				inSingleComment = true
-				word = strings.SplitN(word, commentPatterns.singleLine, 2)[1]
-			} else if strings.Contains(word, commentPatterns.multilineStart) {
-				// TODO(diegomtzg): A line could have multiple block comments (currently not supported)
-				inBlockComment = true
-				word = strings.Split(word, commentPatterns.multilineStart)[1]
-			}
-			if strings.Contains(word, commentPatterns.multilineEnd) {
-				lastWordInBlock = true
-				word = strings.Split(word, commentPatterns.multilineEnd)[0]
-			}
-
-			if len(word) > 0 && (inTxtFile || inSingleComment || inBlockComment) {
-				if fixes, ok := dict[word]; ok {
-					if comment := buildMisspellingComment(word, fixes, line, lineno, filePath); comment != nil {
-						results.Comments = append(results.Comments, comment)
-					}
-				}
-			}
-
-			if lastWordInBlock {
-				inBlockComment = false
-				lastWordInBlock = false
+		for _, commentWord := range strings.Fields(line) {
+			if checkEveryWord {
+				var comments []*tricium.Data_Comment
+				analyzeWords(line, commentWord, "", lineno, filePath, &comments)
+				results.Comments = append(results.Comments, comments...)
+			} else {
+				// A single word (delimited by whitespace) could have multiple words delimited by
+				// comment characters, so we split it by said characters and check the words individually.
+				comments := s.processCommentWord(line, commentWord, commentPatterns, lineno, filePath)
+				results.Comments = append(results.Comments, comments...)
 			}
 		}
-		// Line ends, no longer in single-line comment.
-		inSingleComment = false
+
+		// End of line, reset state if it is a single line comment
+		if s == singleComment {
+			s = noComment
+		}
+
 		lineno++
 	}
 	if err := scanner.Err(); err != nil {
 		log.Fatalf("Failed to read file: %v, path: %s", err, filePath)
 	}
+}
+
+// Process word and change state if needed.
+func (s *state) processCommentWord(line string, commentWord string, commentPatterns commentFormat,
+	lineno int, filePath string) []*tricium.Data_Comment {
+	var comments []*tricium.Data_Comment
+	var stopIdx int
+
+	for i := 0; i < len(commentWord); {
+		if *s == singleComment {
+			// Still in single-comment started in a previous word.
+			stopIdx = analyzeWords(line, string(commentWord[i:]), "",
+				lineno, filePath, &comments)
+			i += stopIdx
+
+		} else if *s == blockComment && i+len(commentPatterns.multilineEnd) <= len(commentWord) &&
+			string(commentWord[i:i+len(commentPatterns.multilineEnd)]) == commentPatterns.multilineEnd {
+			// Currently in block comment and found end of block comment character.
+			*s = noComment
+			i += len(commentPatterns.multilineEnd)
+
+		} else if *s == blockComment {
+			// Still in block comment started in a previous line or word.
+			stopIdx = analyzeWords(line, string(commentWord[i:]), commentPatterns.multilineEnd,
+				lineno, filePath, &comments)
+			i += stopIdx
+
+		} else if i+len(commentPatterns.singleLine) <= len(commentWord) &&
+			string(commentWord[i:i+len(commentPatterns.singleLine)]) == commentPatterns.singleLine {
+			// Found single-line comment character
+			*s = singleComment
+			stopIdx = analyzeWords(line, string(commentWord[i+len(commentPatterns.singleLine):]),
+				"", lineno, filePath, &comments)
+			i += len(commentPatterns.singleLine) + stopIdx
+
+		} else if i+len(commentPatterns.multilineStart) <= len(commentWord) &&
+			string(commentWord[i:i+len(commentPatterns.multilineStart)]) == commentPatterns.multilineStart {
+			// Found block comment character
+			*s = blockComment
+			stopIdx = analyzeWords(line, string(commentWord[i+len(commentPatterns.multilineStart):]),
+				commentPatterns.multilineEnd, lineno, filePath, &comments)
+			i += len(commentPatterns.multilineStart) + stopIdx
+
+		} else {
+			// Don't start analyzing words until a comment character is found.
+			i++
+		}
+	}
+
+	return comments
+}
+
+// Analyze words in one commentWord and return once the end of state pattern is found.
+func analyzeWords(line string, commentWord string, stopPattern string,
+	lineno int, filePath string, comments *[]*tricium.Data_Comment) int {
+
+	// If the current word does not contain the end of state pattern or if no end of state
+	// pattern was specified, check the entire word/s for misspellings.
+	stopCharIdx := strings.Index(commentWord, stopPattern)
+	if stopCharIdx < 0 || stopPattern == "" {
+		stopCharIdx = len(commentWord)
+	}
+
+	// Trim to only include parts of the word in current state
+	commentWord = string(commentWord[0:stopCharIdx])
+
+	// Separate a word by non-word characters to get words within it
+	for _, wordToCheck := range strings.Fields(nonWord.ReplaceAllString(commentWord, " ")) {
+		startChar, endChar := findWordInLine(wordToCheck, line)
+		if fixes, ok := dict[wordToCheck]; ok && !inSlice(wordToCheck, whitelistWords) {
+			if c := buildMisspellingComment(wordToCheck, fixes, startChar, endChar,
+				lineno, filePath); c != nil {
+				*comments = append(*comments, c)
+			}
+		}
+	}
+
+	return stopCharIdx
 }
 
 // Finds the character range of a word in a given line.
@@ -141,29 +210,8 @@ func findWordInLine(word string, line string) (int, int) {
 	return startChar, startChar + len(word)
 }
 
-func buildDict(dictPath string) map[string][]string {
-	f := openFileOrDie(dictPath)
-	defer closeFileOrDie(f)
-
-	dictMap := make(map[string][]string)
-	scanner := bufio.NewScanner(f)
-	for scanner.Scan() {
-		line := scanner.Text()
-
-		// Misspellings are at data[0] and fixes are at data[1].
-		data := strings.Split(line, "->")
-		fixes := strings.Split(data[1], ", ")
-		dictMap[data[0]] = fixes
-	}
-	if err := scanner.Err(); err != nil {
-		log.Fatalf("Failed to read file: %v, path: %s", err, dictPath)
-	}
-
-	return dictMap
-}
-
-func buildMisspellingComment(misspelling string, fixes []string, line string, lineno int,
-	path string) *tricium.Data_Comment {
+func buildMisspellingComment(misspelling string, fixes []string, startChar int,
+	endChar int, lineno int, path string) *tricium.Data_Comment {
 	// If there is more than one fix and the last character of the last element of fixes
 	// doesn't have a comma, the word has a reason to be disabled.
 	if len(fixes) > 1 && !strings.HasSuffix(fixes[len(fixes)-1], ",") {
@@ -175,7 +223,6 @@ func buildMisspellingComment(misspelling string, fixes []string, line string, li
 	// Get rid of trailing comma in last fix.
 	fixes[len(fixes)-1] = strings.Replace(fixes[len(fixes)-1], ",", "", -1)
 	log.Printf("ADDING %q with fixes: %q\n", misspelling, fixes)
-	startChar, endChar := findWordInLine(misspelling, line)
 
 	var suggestions []*tricium.Data_Suggestion
 	for _, fix := range fixes {
@@ -209,16 +256,37 @@ func buildMisspellingComment(misspelling string, fixes []string, line string, li
 
 // Gets the appropriate comment pattern for the programming lanaguage determined by the given
 // file extension.
-func getLangCommentPattern(fileExt string) *commentFormat {
+func getLangCommentPattern(fileExt string) commentFormat {
 	commentFmtMap := loadCommentsJSONFile()
 	cmtFormatEntry := commentFmtMap[fileExt]
-	commentPatterns := &commentFormat{
+	commentPatterns := commentFormat{
 		singleLine:     cmtFormatEntry["single-line"],
 		multilineStart: cmtFormatEntry["multi-line start"],
 		multilineEnd:   cmtFormatEntry["multi-line end"],
 	}
 
 	return commentPatterns
+}
+
+func buildDict() map[string][]string {
+	f := openFileOrDie(dictPath)
+	defer closeFileOrDie(f)
+
+	dictMap := make(map[string][]string)
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		line := scanner.Text()
+
+		// Misspellings are at data[0] and fixes are at data[1].
+		data := strings.Split(line, "->")
+		fixes := strings.Split(data[1], ", ")
+		dictMap[data[0]] = fixes
+	}
+	if err := scanner.Err(); err != nil {
+		log.Fatalf("Failed to read file: %v, path: %s", err, dictPath)
+	}
+
+	return dictMap
 }
 
 func loadCommentsJSONFile() map[string]map[string]string {
