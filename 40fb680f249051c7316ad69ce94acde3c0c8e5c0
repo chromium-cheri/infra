@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3260b264_7e0308dd",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-03T00:26:23Z",
+      "side": 1,
+      "message": "TKR_prepLabelAC() doesn\u0027t actually take any arguments:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/static/js/tracker/tracker-editing.js?q\u003dTKR_prepLabelAC\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d834",
+      "range": {
+        "startLine": 1225,
+        "startChar": 20,
+        "endLine": 1225,
+        "endChar": 42
+      },
+      "revId": "40fb680f249051c7316ad69ce94acde3c0c8e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
