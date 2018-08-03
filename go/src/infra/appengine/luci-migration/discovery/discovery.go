@@ -72,10 +72,15 @@ func (d *Builders) Discover(c context.Context, master *config.Master) error {
 
 		q := storage.BuilderMasterFilter(c, nil, master.Name)
 		err := datastore.RunBatch(c, 32, q, func(b *storage.Builder) error {
-			if !toRegister.Del(b.ID.Builder) && b.Migration.Status < storage.StatusMigrated {
-				// The Buildbot builder no longer exists. Perhaps it was migrated!
-				dsWork("mark as migrated", b.ID.Builder, func() error {
-					return d.markMigrated(c, b)
+			// If we "lost" a Buildbot builder and there is no data from the LUCI builder, it may have
+			// been deleted or renamed, or there was a blip in liveness signal.
+			// We can't a priori distinguish between these two cases, so just store that the builder no
+			// longer exists on Buildbot. Filtering these out of the LUCIIsProd percent calculation will
+			// surface how many flipped builders we still need to decom, and how many existing builders
+			// still need to be flipped.
+			if !toRegister.Has(b.ID.Builder) {
+				dsWork("mark lost Buildbot builder", b.ID.Builder, func() error {
+					return d.markLostBuilder(c, b)
 				})
 			}
 			return nil
@@ -93,28 +98,27 @@ func (d *Builders) Discover(c context.Context, master *config.Master) error {
 	})
 }
 
-func (d *Builders) markMigrated(c context.Context, builder *storage.Builder) error {
+func (d *Builders) markLostBuilder(c context.Context, builder *storage.Builder) error {
 	builder.Migration = storage.BuilderMigration{
-		Status: storage.StatusMigrated,
+		Status: storage.StatusUnknown,
 	}
 	if err := bugs.PostComment(c, d.Monorail, builder); err != nil {
-		return errors.Annotate(err, "could not mark the bug as fixed").Err()
+		return errors.Annotate(err, "could not update bug status").Err()
 	}
 
-	// Note: if this transaction ultimately fails (rare case), we will post the
-	// monorail comment again.
 	return datastore.RunInTransaction(c, func(c context.Context) error {
 		if err := datastore.Get(c, builder); err != nil {
 			return err
 		}
 
+		builder.NotOnBuildbot = true
 		builder.Migration = storage.BuilderMigration{
-			Status:       storage.StatusMigrated,
+			Status:       storage.StatusUnknown,
 			AnalysisTime: clock.Now(c),
 		}
 		details := &storage.BuilderMigrationDetails{
-			Parent:      datastore.KeyForObj(c, builder),
-			TrustedHTML: "The builder is marked as Migrated because Buildbot builder no longer exists",
+			Parent: datastore.KeyForObj(c, builder),
+			TrustedHTML: "The builder could not be found on Buildbot so has been marked status Unknown",
 		}
 
 		return datastore.Put(c, builder, details)
@@ -126,6 +130,13 @@ func (d *Builders) registerBuilder(c context.Context, master *config.Master, nam
 		ID:             bid(master.Name, name),
 		SchedulingType: master.SchedulingType,
 		OS:             master.Os,
+	}
+
+	// If the builder already exists, we don't need to register it again.
+	// Do update that it was [re]found on Buildbot, though.
+	if err := datastore.Get(c, builder); err != datastore.ErrNoSuchEntity {
+		builder.NotOnBuildbot = false
+		return datastore.Put(c, builder)
 	}
 
 	// Create a Monorail issue.
