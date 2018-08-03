@@ -5,6 +5,7 @@
 package config
 
 import (
+	"encoding/json"
 	"fmt"
 	"path/filepath"
 
@@ -195,7 +196,20 @@ func createWorker(s *tricium.Selection, sc *tricium.ServiceConfig, f *tricium.Fu
 	}
 	switch ii := i.Impl.(type) {
 	case *tricium.Impl_Recipe:
-		// TODO(juliehockett): Pass along config information.
+		recipe := ii.Recipe
+		var properties map[string]interface{}
+		err := json.Unmarshal([]byte(recipe.Properties), &properties)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to unmarshal").Err()
+		}
+		for _, c := range s.Configs {
+			properties[c.Name] = c.Value
+		}
+		properties_bytes, err := json.Marshal(properties)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to marshal").Err()
+		}
+		recipe.Properties = string(properties_bytes)
 		w.Impl = &admin.Worker_Recipe{Recipe: ii.Recipe}
 	case *tricium.Impl_Cmd:
 		cmd := ii.Cmd

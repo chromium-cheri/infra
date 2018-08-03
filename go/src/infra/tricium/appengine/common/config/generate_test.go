@@ -359,16 +359,13 @@ func TestCreateWorker(t *testing.T) {
 			So(w.Dimensions[0], ShouldEqual, dimension)
 			So(len(w.CipdPackages), ShouldEqual, 1)
 			So(w.Deadline, ShouldEqual, deadline)
-			switch wi := w.Impl.(type) {
-			case *admin.Worker_Cmd:
-				So(len(wi.Cmd.Args), ShouldEqual, 2)
-				So(wi.Cmd.Args[0], ShouldEqual, fmt.Sprintf("--%s", config))
-				So(wi.Cmd.Args[1], ShouldEqual, configValue)
-			case *admin.Worker_Recipe, nil:
+			wi := w.Impl.(*admin.Worker_Cmd)
+			if wi == nil {
 				fail("Incorrect worker type")
-			default:
-				fail("Unset worker type")
 			}
+			So(len(wi.Cmd.Args), ShouldEqual, 2)
+			So(wi.Cmd.Args[0], ShouldEqual, fmt.Sprintf("--%s", config))
+			So(wi.Cmd.Args[1], ShouldEqual, configValue)
 		})
 
 		Convey("Correctly creates recipe-based worker", func() {
@@ -393,6 +390,7 @@ func TestCreateWorker(t *testing.T) {
 								CipdPackage: "path/to/cipd/package",
 								CipdVersion: "version",
 								Name:        "recipe",
+								Properties:  "{\"repository\": \"infra\"}",
 							},
 						},
 						Deadline: deadline,
@@ -416,6 +414,14 @@ func TestCreateWorker(t *testing.T) {
 			So(wi.Recipe.CipdPackage, ShouldEqual, "path/to/cipd/package")
 			So(wi.Recipe.CipdVersion, ShouldEqual, "version")
 			So(wi.Recipe.Name, ShouldEqual, "recipe")
+			So(wi.Recipe.Properties, func(a interface{}, e ...interface{}) string {
+				if a == e[0] || a == e[1] {
+					return ""
+				} else {
+					return fmt.Sprintf("Expected: %v\nActual:%v\n(Should be equal)", a, e)
+				}
+			}, fmt.Sprintf("{\"repository\":\"infra\",\"%s\":\"%s\"}", config, configValue),
+				fmt.Sprintf("{\"%s\":\"%s\",\"repository\":\"infra\"}", config, configValue))
 		})
 	})
 }
