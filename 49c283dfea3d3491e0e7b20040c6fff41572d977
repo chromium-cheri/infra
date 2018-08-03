@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ced7dcb_1a472e15",
+        "filename": "appengine/findit/services/flake_failure/flake_constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-03T20:45:57Z",
+      "side": 1,
+      "message": "Is this too strict? Do we want to allow a little bit tolerance for flake failures due to system, infrastructure etc?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
