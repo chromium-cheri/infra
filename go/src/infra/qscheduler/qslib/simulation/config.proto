@@ -2,9 +2,10 @@ syntax = "proto3";
 package simulation;
 
 import "google/protobuf/duration.proto";
+import "infra/qscheduler/qslib/types/types.proto";
 
-// AssignIdleWorker represents a state mutation in which a request
-// is assigned to an already idle worker.
+// Workload represents a stream of new tasks being enqueued, in the
+// quota scheduler simulation.
 message Workload {
 	// Period of the workload generation cycle
 	google.protobuf.Duration period = 1;
@@ -18,4 +19,18 @@ message Workload {
 
 	// AccountId of the account that will own generated jobs.
 	string account_id = 4;
+}
+
+// Config represents the configuration information for a quotascheduler
+// simulation.
+message Config {
+	// Workloads is the set of workloads to simulate in the simulation.
+	repeated Workload workloads = 1;
+
+	// NumWorkers is the number of workers (conceptually the same as
+	// swarming bots) to run in the simulation.
+	int32 num_workers = 2;
+
+	// QsConfig is the qslib Config instance for use in the simulation.
+	types.Config qs_config = 3;
 }
