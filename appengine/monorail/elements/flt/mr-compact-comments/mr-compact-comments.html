@@ -86,7 +86,11 @@
             </template>
           </div><br />
         </template>
-        <mr-comment-content hidden$="[[comment.descriptionNum]]" content="[[comment.content]]"></mr-comment-content>
+        <mr-comment-content
+          hidden$="[[comment.descriptionNum]]"
+          content="[[comment.content]]"
+          comment-references="[[commentReferences]]">
+          </mr-comment-content>
       </div>
     </template>
     <textarea id="commentText" value="{{_newCommentText::input}}" placeholder="Add a comment"></textarea>
