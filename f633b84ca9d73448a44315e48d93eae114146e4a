@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36ab0ec3_68a33a6d",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-03T22:48:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure how we want to temporarily and long-term pass this function to mr-comment-content.\n\nlong term do we want to pass it to mr-comment-content as one of its properties?\nor if we only plan on using mr-comment-content for the Monorail project, we can keep it this way for now and wait for switching to ES modules.",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
