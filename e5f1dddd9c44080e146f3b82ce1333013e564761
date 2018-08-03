@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0e56d46a_ad28f90a",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560fb32d_d1b29760",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77e4ddcd_82475af4",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 1
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "Exactly, the percentage --- which is really useful for knowing progress --- would be inaccurate (which is also why I put these two changes together; adding only the LUCIIsProd count alone is so helpful alone).\n\nThe Boolean field is a really interesting idea. Originally I\u0027d considered that that would lose the information on builders we\u0027ve already flipped *and* deleted the Buildbot originals, but maybe that\u0027s very useful in and of itself.\n\nIt\u0027s definitely different from the goal of knowing \"overall progress\". But for migration, it fulfills the other goal of knowing \"progress towards flipped and decommed\", which I think is equally valuable.\n\nI\u0027ll check with efoo on how he feels on the use of that information instead of the original. Thanks!",
       "parentUuid": "4b7dc700_6d273186",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5a4d08_15ad9fc1",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:23:09Z",
+      "side": 1,
+      "message": "Deployed to https://16851-fb77271-tainted-jchinlee-dot-luci-migration.appspot.com/ (but since the entities haven\u0027t been updated to account for builders not found on Buildbot they are expected all to show up as on Buildbot).\n\nGeneral idea here is to surface all combinations of what\u0027s on LUCI and what\u0027s on Buildbot, let me know what you think!",
+      "parentUuid": "8d5d3fad_a12d5b2d",
       "range": {
         "startLine": 82,
         "startChar": 0,

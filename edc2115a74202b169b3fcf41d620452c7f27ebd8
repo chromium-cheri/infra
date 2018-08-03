@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d356fcfb_a80bebc5",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:23:09Z",
+      "side": 1,
+      "message": "Inlined because it\u0027s a simple one-off color change, but if you prefer full CSS classes I can do that.",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38b79cc_e66c79b2",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:23:09Z",
+      "side": 1,
+      "message": "Generally prefer positive (e.g. \"OnBuildbot\"), but elected to make it negative because 0 is the default value, and the default should be that an entity is on Buildbot.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
