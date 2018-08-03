@@ -54,7 +54,7 @@ func BestPriorityFor(balance *vector.Vector) int32 {
 // UpdateBalance updates the state of a quota account by recharging the account
 // for the elapsed time and draining the account for currently running jobs.
 // TODO: Use time.Duration instead of float64 to represent elapsed time.
-func UpdateBalance(balance *vector.Vector, c Config, elapsedSecs float64, runningJobs *vector.IntVector) {
+func UpdateBalance(balance *vector.Vector, c *Config, elapsedSecs float64, runningJobs *vector.IntVector) {
 	// TODO: rewrite me using vector math primitives. This also will allow
 	// the vector package to internally call fix() on anything necessary. This
 	// would requre more than just the existing Plus and Minus primitives though,

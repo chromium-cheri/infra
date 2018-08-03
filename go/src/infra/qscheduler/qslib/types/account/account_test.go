@@ -45,7 +45,7 @@ func TestAccountAdvanceWithNoOverflow(t *testing.T) {
 	t.Parallel()
 	expect := *vector.New(0, 2, 4)
 
-	config := Config{
+	config := &Config{
 		ChargeRate: vector.New(1, 2, 3),
 		MaxBalance: vector.New(10, 10, 10),
 	}
@@ -65,7 +65,7 @@ func TestAccountAdvanceWithOverflow(t *testing.T) {
 	//    it to be pulled to a lower value still above max.
 	// P2 bucket will have started above max, but have spend that causes it to be
 	//    pulled below max, and then will recharge to reach max again.
-	config := Config{
+	config := &Config{
 		ChargeRate: vector.New(1, 1, 1),
 		MaxBalance: vector.New(10, 10, 10),
 	}
