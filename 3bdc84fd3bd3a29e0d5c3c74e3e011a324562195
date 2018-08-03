@@ -22,6 +22,30 @@
       "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93cb967_2ca94cd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-03T19:06:43Z",
+      "side": 1,
+      "message": "The root cause was due to a network error causing git.GetBlame to fail and return None, which is extremely rare but does happen from time to time. Updated the CL description to be more clear.",
+      "parentUuid": "17591359_c880a0cd",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 81
+      },
+      "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
