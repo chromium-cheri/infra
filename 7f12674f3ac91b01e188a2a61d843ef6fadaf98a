@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0aa676b_f5c0ad02",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-03T16:16:07Z",
+      "side": 1,
+      "message": "t -\u003e to?",
+      "range": {
+        "startLine": 73,
+        "startChar": 74,
+        "endLine": 73,
+        "endChar": 75
+      },
+      "revId": "7f12674f3ac91b01e188a2a61d843ef6fadaf98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6f51e0_26618e0b",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-03T16:16:07Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with the code. Is this the only place that calls the auto-actions? If so, would it make sense to move the if rerun conditions to here? WDYT?",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "7f12674f3ac91b01e188a2a61d843ef6fadaf98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e28927e_e251360b",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-03T16:16:07Z",
+      "side": 1,
+      "message": "I think there are two issues with putting such an if condition in each type of action:\n1. You made good reasoning in our discussions, but it\u0027s still unclear why we shouldn\u0027t log bugs by looking at the code alone. So, for those who don\u0027t have the context, they won\u0027t be able to understand. I hope a simplified version of your reasoning can be added as a comment in the code, but it needs to be added in multiple places, which is duplicate effort.\n\n2. It\u0027s not the most maintainable solution. Say someone needs to add a new type of auto-action in the future, they\u0027re likely to miss this if condition.\n\nSo, I\u0027m thinking about moving this condition to one level higher. Please see my other comment in pipelines/flake_failure/analyze_flake_pipeline.py.",
+      "revId": "7f12674f3ac91b01e188a2a61d843ef6fadaf98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
