@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82174299_4af468d2",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "Possible alternative name: \"lineComment\"\n\nAlso, instead of explicitly assigning 1, 2, 3, you could optionally also use iota\n\nconst (\n\tlineComment state \u003d iota\n\tblockComment\n        noComment\n)\n\n -- https://dlintw.github.io/gobyexample/public/constants-and-iota.html",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5812eb7_68bd7c64",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "The global vars can also be declared like the consts, i.e.\n\n\tvar (\n\t\twhitelistWords \u003d []string{\"gae\"}\n\t\ttextFileExts \u003d []string{\".txt\", \".md\"}\n\t\tdict map[string][]string\n\t\t// Define what counts as non-word characters.\n\t\tnonWord\t\u003d regexp.MustCompile(\"[^a-zA-Z0-9\u0027]\")\n\t)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156f6c59_79c87eb3",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "I wonder if there\u0027s a way to do this without going character by character here... (Will take a look again on Monday.)",
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6eea49_41ebbb55",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "Nit: period (here and below)",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 41
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb93c02_50dc9987",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "Optional; we could rephrase this comment so that there\u0027s one short summary sentence followed by a more details, i.e.\n\n    // analyzeWords checks words in a string which could contain multiple words separated by punctuation.\n    //\n    // Checks words until the state changes (i.e. we exit a comment). Returns the end index of the word...",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 84
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203c912e_e4319764",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T23:37:03Z",
+      "side": 1,
+      "message": "It seems like maybe this comment could be removed. Or, maybe it would be more useful to have a comment about what the lines should look like.",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 58
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
