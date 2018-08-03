@@ -33,8 +33,16 @@ type IntVector [NumPriorities]int
 
 // New creates an new 0-initialized Vector with the correct
 // underlying slice size.
-func New() *Vector {
-	return &Vector{Values: make([]float64, NumPriorities)}
+//func New() *Vector {
+	//return &Vector{Values: make([]float64, NumPriorities)}
+//}
+
+// New creates a Vector with the supplied components, and with the correct
+// underlying slice size.
+func New(vals ...float64) * Vector{
+	s := make([]float64, NumPriorities)
+	copy(s, vals)
+	return &Vector{Values: s}
 }
 
 // V is a convenient type alias for initializing Vectors with

@@ -83,17 +83,21 @@ func TestReprioritize(t *testing.T) {
 			"a1": vector.Ref(vector.V{2 * account.DemoteThreshold, 2 * account.PromoteThreshold, 0}),
 		},
 		Workers: map[string]*types.Worker{
-			"w1": &types.Worker{Id: "w1", RunningTask: &task.Run{
-				Cost:     vector.Ref(vector.V{1}),
-				Priority: 0,
-				Request:  &task.Request{Id: "t1", AccountId: "a1"},
+			"w1": &types.Worker{
+				Id: "w1",
+				RunningTask: &task.Run{
+					Cost:     vector.Ref(vector.V{1}),
+					Priority: 0,
+					Request:  &task.Request{Id: "t1", AccountId: "a1"},
+				},
 			},
-			},
-			"w2": &types.Worker{Id: "w2", RunningTask: &task.Run{
-				Priority: 0,
-				Request:  &task.Request{Id: "t2", AccountId: "a1"},
-				Cost:     vector.Ref(vector.V{}),
-			},
+			"w2": &types.Worker{
+				Id: "w2",
+				RunningTask: &task.Run{
+					Priority: 0,
+					Request:  &task.Request{Id: "t2", AccountId: "a1"},
+					Cost:     vector.New(),
+				},
 			},
 			"w3": &types.Worker{
 				Id: "w3",
@@ -108,7 +112,7 @@ func TestReprioritize(t *testing.T) {
 				RunningTask: &task.Run{
 					Priority: 2,
 					Request:  &task.Request{Id: "t4", AccountId: "a1"},
-					Cost:     vector.Ref(vector.V{}),
+					Cost:     vector.New(),
 				},
 			},
 		},
