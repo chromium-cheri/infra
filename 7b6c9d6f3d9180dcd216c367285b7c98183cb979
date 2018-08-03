@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d3d563d_1a56f193",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-08-03T00:32:47Z",
+      "side": 1,
+      "message": "did you mean \"borders on\"?\n\n(or, perhaps, \"has on the order of\"?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "7b6c9d6f3d9180dcd216c367285b7c98183cb979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
