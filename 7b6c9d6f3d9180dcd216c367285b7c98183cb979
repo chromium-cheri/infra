@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5d1caed_ee5b094a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-03T16:20:57Z",
+      "side": 1,
+      "message": "au",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "7b6c9d6f3d9180dcd216c367285b7c98183cb979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d3d563d_1a56f193",
         "filename": "infra/libs/git2/repo.py",
         "patchSetId": 1
@@ -22,6 +45,29 @@
       "revId": "7b6c9d6f3d9180dcd216c367285b7c98183cb979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c91043_5f229c6d",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-03T16:20:57Z",
+      "side": 1,
+      "message": "yeah, i am not aware of any way :(",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "7b6c9d6f3d9180dcd216c367285b7c98183cb979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
