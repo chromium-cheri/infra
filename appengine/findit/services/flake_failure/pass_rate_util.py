@@ -113,11 +113,7 @@ def HasSufficientInformation(overall_pass_rate, total_iterations,
         proceed.
   """
   flake_settings = waterfall_config.GetCheckFlakeSettings()
-  lower_flake_threshold = flake_settings.get(
-      'lower_flake_threshold', flake_constants.DEFAULT_LOWER_FLAKE_THRESHOLD)
-  upper_flake_threshold = flake_settings.get(
-      'upper_flake_threshold', flake_constants.DEFAULT_UPPER_FLAKE_THRESHOLD)
-  minimum_iterations = waterfall_config.GetCheckFlakeSettings().get(
+  minimum_iterations = flake_settings.get(
       'minimum_iterations_required_for_confergence',
       flake_constants.MINIMUM_ITERATIONS_REQUIRED_FOR_CONVERGENCE)
 
@@ -126,8 +122,7 @@ def HasSufficientInformation(overall_pass_rate, total_iterations,
 
   if MinimumIterationsReached(total_iterations):
     # The test is already flaky beyond reasonable doubt.
-    if not IsStable(overall_pass_rate, lower_flake_threshold,
-                    upper_flake_threshold):
+    if not IsStableDefaultThresholds(overall_pass_rate):
       return True
 
     # The test is stable thus far. Check for convergence.
@@ -140,14 +135,12 @@ def HasSufficientInformation(overall_pass_rate, total_iterations,
   # theoretical values can it safely be deemed flaky.
   overall_pass_count = float(overall_pass_rate * total_iterations)
   theoretical_minimum_pass_rate = overall_pass_count / minimum_iterations
-  theoretical_maximum_pass_rate = ((
-      overall_pass_count + minimum_iterations - total_iterations) /
-                                   minimum_iterations)
+  theoretical_maximum_pass_rate = (
+      (overall_pass_count + minimum_iterations - total_iterations) /
+      minimum_iterations)
 
-  return (not IsStable(theoretical_minimum_pass_rate, lower_flake_threshold,
-                       upper_flake_threshold) and
-          not IsStable(theoretical_maximum_pass_rate, lower_flake_threshold,
-                       upper_flake_threshold))
+  return (not IsStableDefaultThresholds(theoretical_minimum_pass_rate) and
+          not IsStableDefaultThresholds(theoretical_maximum_pass_rate))
 
 
 def IsFullyStable(pass_rate):
