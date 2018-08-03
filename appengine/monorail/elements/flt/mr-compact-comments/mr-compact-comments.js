@@ -22,6 +22,7 @@ class MrCompactComments extends Polymer.Element {
         type: Array,
         value: [],
       },
+      commentReferences: Object,
       onSubmitComment: Function,
       user: {
         type: String,

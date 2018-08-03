@@ -52,7 +52,7 @@
       '03-user-emails',
       {
         lookup: LookupReferencedUsers,
-        extractRefs: (match, _defaultProjectName) => { return match[0]; },
+        extractRefs: (match, _defaultProjectName) => { return [match[0]]; },
         reStrs: [IMPLIED_EMAIL_RE],
         replacer: ReplaceUserRef,
       }
@@ -61,7 +61,7 @@
       '04-urls',
       {
         lookup: null,
-        extractRefs: (match, _defaultProjectName) => { return match[0]; },
+        extractRefs: (match, _defaultProjectName) => { return [match[0]]; },
         reStrs: [SHORT_LINK_RE, NUMERIC_SHORT_LINK_RE, IMPLIED_LINK_RE, IS_LINK_RE],
         replacer: ReplaceLinkRef,
       }
@@ -84,6 +84,7 @@
   }
 
   function LookupReferencedUsers(emails, trace, componentName) {
+    console.log(emails);
     return new Promise((resolve, reject) => {
       const message = {
         trace: trace,
@@ -92,8 +93,8 @@
       const listReferencedUsers = window.prpcClient.call(
           'monorail.Users', 'ListReferencedUsers', message
       );
-      return listReferencedUsers.then(response => {
-        resolve({'componentName': componentName, 'existingUsers': response.users});
+      return listReferencedUsers.then(response => { console.log(response);
+        resolve({'componentName': componentName, 'existingRefs': response});
       });
     });
   }
@@ -141,12 +142,14 @@
   }
 
   function ReplaceCrbugIssueRef(match, components, defaultProjectName='chromium') {
+    components = components || {};
     const projectName = match.groups.projectName || defaultProjectName;
     const localId = match.groups.localId;
     return [ReplaceIssueRef(match[0], projectName, localId, components)];
   }
 
   function ReplaceTrackerIssueRef(match, components, defaultProjectName='chromium') {
+    components = components || {};
     const issueRefRE = PROJECT_LOCALID_RE;
     let textRuns = [];
     let refMatch;
@@ -170,6 +173,8 @@
   }
 
   function ReplaceUserRef(match, components, _defaultProjectName) {
+    console.log(components);
+    components = components || {};
     let href;
     let textRun = {content: match[0], tag: 'a'};
     if (components.users && components.users.length) {
@@ -229,13 +234,19 @@
           let refs = [];
           reStrs.forEach(re => {
             let match;
+	    re.index = 0;
             comments.forEach(comment => {
               while((match = re.exec(comment.content)) !== null) {
-                refs.push.apply(refs, extractRefs(match));
-              };
+		console.log(match);
+		console.log(extractRefs);
+		console.log(extractRefs(match));
+		refs.push.apply(refs, extractRefs(match));
+	      };
             });
           });
-          fetchPromises.push(lookup(refs, trace, componentName));
+	  if (refs.length) {
+            fetchPromises.push(lookup(refs, trace, componentName));
+	  }
         }
       });
       resolve(Promise.all(fetchPromises));
@@ -258,16 +269,10 @@
   }
 
   function autolinkChunk(chunk, componentRefs) {
-    // TODO(jojwang): monorail:4033, make componentRefs a Map() in
-    // redux-mixin and remove the next 5 lines.
     let textRuns = [{content: chunk}];
-    const componentRefsMap = new Map();
-    componentRefs.forEach(({componentName, existingRefs}) => {
-      componentRefsMap.set(componentName, existingRefs);
-    });
     Components.forEach(({lookup, extractRefs, reStrs, replacer}, componentName) => {
       reStrs.forEach(re => {
-        textRuns = applyLinks(textRuns, replacer, re, componentRefsMap.get(componentName));
+        textRuns = applyLinks(textRuns, replacer, re, componentRefs.get(componentName));
       });
     });
     return textRuns;
