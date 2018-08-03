@@ -61,11 +61,16 @@
         dispatch({type: actionType.FETCH_REFERENCES_START});
 
         window.__autolink.getReferencedArtifacts(comments, trace).then((refs) => {
-          dispatch({
-            type: actionType.FETCH_REFERENCES_SUCCESS,
-            commentReferences: refs,
+          commentRefs = new Map();
+          refs.forEach(({componentName, existingRefs}) => {
+            commentRefs.set(componentName, existingRefs);
           });
-        }, (error) => {
+            console.log(commentRefs);
+            dispatch({
+            type: actionType.FETCH_REFERENCES_SUCCESS,
+            commentReferences: commentRefs,
+          });
+        }, (error) => { console.log(error);
           dispatch({
             type: actionType.FETCH_REFERENCES_FAILURE,
             error,
@@ -141,7 +146,7 @@
       projectConfig: {},
       issue: {},
       comments: [],
-      commentReferences: [],
+      commentReferences: new Map(),
       isStarred: false,
       token: null,
 
@@ -274,8 +279,8 @@
 
         // Request for getting comments for an issue.
         case actionType.FETCH_COMMENTS_START:
-            return Object.assign({}, state, {
-            commentReferences: [],
+          return Object.assign({}, state, {
+            commentReferences: new Map(),
             fetchCommentsError: null,
             fetchingComments: true,
           });
