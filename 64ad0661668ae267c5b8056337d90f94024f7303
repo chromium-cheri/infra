@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8606e6bf_4237cdbc",
+        "filename": "appengine/cr-buildbucket/test/handlers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e991e7_f78e74b3",
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88ca0a4e_9d04604c",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "29dc523d_2c0e8568",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "OK. I\u0027d been going along the lines of \"having a token is required state for executing UpdateBuild RPC\".",
+      "parentUuid": "88ca0a4e_9d04604c",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 28
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00e6e3b0_f428ca16",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2018-08-02T17:25:06Z",
       "side": 1,
       "message": "this does not verify that token was created for the same build id. The build id in the token must be in \"message\", not embedded.\n\nplease move this snippet to tokens.py, make it a func that accepts a token and a build id",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 37
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d49900_1b11b21b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "Ah, this question got eaten by multiple threads https://chromium-review.googlesource.com/c/infra/infra/+/1157125/1..4/appengine/cr-buildbucket/v2/builds.py#b38 :)\n\nLet me know if this is how you mean.",
+      "parentUuid": "00e6e3b0_f428ca16",
       "range": {
         "startLine": 227,
         "startChar": 4,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a9f6f46a_0b13f9ab",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2970724_8de7a2a9",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 15
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b61a32ac_575ae15a",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
@@ -99,6 +189,30 @@
       "writtenOn": "2018-08-02T17:25:19Z",
       "side": 1,
       "message": "i think this snippet should be a func in tokens.py\nwe will need an identical one when creating a swarming task",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 71
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdf7679_562f20a2",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "To confirm, you\u0027d expect generate in tokens.py to take a build_pb2.Build, right? (I\u0027d kept this token generation separate initially in order to generate invalid tokens more directly.)",
+      "parentUuid": "b61a32ac_575ae15a",
       "range": {
         "startLine": 289,
         "startChar": 12,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "7d4bfd09_edcf8b15",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225a3e4d_a9d774c5",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 8
+      },
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8f7998d_1812d97f",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
@@ -148,6 +286,24 @@
       "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e092b9_6bf18150",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-03T20:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f7998d_1812d97f",
+      "revId": "64ad0661668ae267c5b8056337d90f94024f7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
