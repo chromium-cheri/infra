@@ -94,6 +94,30 @@
       "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196b9e78_fa183b85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-03T21:34:45Z",
+      "side": 1,
+      "message": "Sorry for the confusion. By retry, I meant http retry within http client for network errors. What\u0027s the network error? What\u0027s the status code in the http response?",
+      "parentUuid": "f13537bd_cdee7a17",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 81
+      },
+      "revId": "3bdc84fd3bd3a29e0d5c3c74e3e011a324562195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
