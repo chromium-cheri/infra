@@ -15,14 +15,18 @@
 package scheduler
 
 import (
+	"errors"
 	"reflect"
 	"testing"
+	"time"
 
 	"infra/qscheduler/qslib/mutaters"
 	"infra/qscheduler/qslib/types"
 	"infra/qscheduler/qslib/types/account"
 	"infra/qscheduler/qslib/types/task"
 	"infra/qscheduler/qslib/types/vector"
+
+	"github.com/golang/protobuf/ptypes"
 )
 
 func assertMutations(t *testing.T, expects []mutaters.Mutater, actual []mutaters.Mutater) {
@@ -157,4 +161,49 @@ func TestPreempt(t *testing.T) {
 
 	muts := QuotaSchedule(&state, &config)
 	assertMutations(t, expects, muts)
+}
+
+func TestUpdateErrors(t *testing.T) {
+	cases := []struct {
+		State  *types.State
+		Config *types.Config
+		T      time.Time
+		Expect error
+	}{
+		{
+			types.NewState(),
+			types.NewConfig(),
+			time.Unix(0, 0),
+			errors.New("timestamp: nil Timestamp"),
+		},
+		{
+			stateAtTime(time.Unix(100, 0).UTC()),
+			types.NewConfig(),
+			time.Unix(0, 0).UTC(),
+			&UpdateOrderError{Next: time.Unix(0, 0).UTC(), Previous: time.Unix(100, 0).UTC()},
+		},
+		{
+			stateAtTime(time.Unix(0, 0)),
+			types.NewConfig(),
+			time.Unix(1, 0),
+			nil,
+		},
+	}
+
+	for i, test := range cases {
+		e := UpdateAccounts(test.State, test.Config, test.T)
+		if !reflect.DeepEqual(e, test.Expect) {
+			t.Errorf("In case %d, got error: %+v, want error: %+v", i, e, test.Expect)
+		}
+	}
+}
+
+func stateAtTime(t time.Time) *types.State {
+	s := types.NewState()
+	ts, err := ptypes.TimestampProto(t)
+	if err != nil {
+		panic(err)
+	}
+	s.LastAccountUpdate = ts
+	return s
 }

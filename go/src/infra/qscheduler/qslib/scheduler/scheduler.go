@@ -17,6 +17,9 @@ package scheduler
 import (
 	"fmt"
 	"math"
+	"time"
+
+	"github.com/golang/protobuf/ptypes"
 
 	"infra/qscheduler/qslib/mutaters"
 	"infra/qscheduler/qslib/priority"
@@ -25,6 +28,72 @@ import (
 	"infra/qscheduler/qslib/types/task"
 	"infra/qscheduler/qslib/types/vector"
 )
+
+type UpdateOrderError struct {
+	Previous time.Time
+	Next     time.Time
+}
+
+func (e *UpdateOrderError) Error() string {
+	return fmt.Sprintf("Update time %v was older than existing state's time %v.", e.Next, e.Previous)
+}
+
+// UpdateAccounts updates |state|'s quota account balances, based on running
+// jobs, account policies, and the time elapsed since the last update.
+func UpdateAccounts(state *types.State, config *types.Config, t time.Time) error {
+	t0, err := ptypes.Timestamp(state.LastAccountUpdate)
+	if err != nil {
+		return err
+	}
+	if t0.After(t) {
+		return &UpdateOrderError{Previous: t0, Next: t}
+	}
+
+	elapsedSecs := t.Sub(t0).Seconds()
+
+	jobsPerAcct := make(map[string]*vector.IntVector)
+	for _, w := range state.Workers {
+		if !w.IsIdle() {
+			id := w.RunningTask.Request.AccountId
+			c := jobsPerAcct[id]
+			if c == nil {
+				c = &vector.IntVector{}
+				jobsPerAcct[id] = c
+			}
+			rt := w.RunningTask
+			p := rt.Priority
+			if p < vector.NumPriorities {
+				c[w.RunningTask.Priority]++
+				rt.Cost.Values[p] += elapsedSecs
+			}
+		}
+	}
+
+	for id, acct := range config.AccountConfigs {
+		balance := state.Balances[id]
+		if balance == nil {
+			balance = vector.New()
+			state.Balances[id] = balance
+		}
+		runningJobs := jobsPerAcct[id]
+		if runningJobs == nil {
+			runningJobs = &vector.IntVector{}
+		}
+		account.UpdateBalance(balance, acct, elapsedSecs, runningJobs)
+	}
+
+	newT, err := ptypes.TimestampProto(t)
+	if err != nil {
+		// Panic here instead of returning error, because balances would
+		// otherwise be inconsistent with update time, which would be
+		// a corrupt state.
+		panic(err)
+	}
+
+	state.LastAccountUpdate = newT
+
+	return nil
+}
 
 // QuotaSchedule performs a single round of the quota scheduler algorithm
 // on a given state and config, and returns a slice of state mutations.
