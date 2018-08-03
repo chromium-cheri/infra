@@ -96,6 +96,10 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
         type: Array,
         statePath: 'comments',
       },
+      commentReferences: {
+	type: Object,
+	statePath: 'commentReferences',
+      },
       opened: {
         type: Boolean,
         reflectToAttribute: true,

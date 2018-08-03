@@ -17,6 +17,10 @@ class MrIssueDetails extends ReduxMixin(Polymer.Element) {
         type: Array,
         statePath: 'comments',
       },
+      commentReferences: {
+        type: Object,
+        statePath: 'commentReferences',
+      },
       issueId: {
         type: Number,
         statePath: 'issueId',

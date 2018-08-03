@@ -16,6 +16,7 @@ class MrCommentContent extends Polymer.Element {
       content: String,
       // NOTE: This is not secure. It's just to temporarily remove extra HTML
       // that would show as plaintext.
+      commentReferences: Object,
       _contentWithoutHtml: {
         type: String,
         computed: '_stripHtml(content)',
