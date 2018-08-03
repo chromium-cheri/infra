@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e77a453_91ac0f55",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-03T01:39:18Z",
+      "side": 1,
+      "message": "optional:\n\nfor the reasons described in: https://stackoverflow.com/questions/42196261/polymer-1-0-dom-if-vs-hidden\n\nconsider using the dom-if template here instead of \u0027hidden\u0027\n\nand using \u0027hidden\u0027 instead of dom-if at line 46.",
+      "revId": "1cc113679073b1317cceec2fc53f645aa94ccb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c7cccb_34741415",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-03T01:39:18Z",
+      "side": 1,
+      "message": "I think there will be more than one instance of mr-edit-metadata in our app (mr-approval-card and mr-edit-issue-dialog)?\nSo should the default property here be initialized with a function so the values aren\u0027t shared between the instances?",
+      "revId": "1cc113679073b1317cceec2fc53f645aa94ccb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
