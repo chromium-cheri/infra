@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e93727e1_6afdb9b8",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-03T17:16:24Z",
+      "side": 1,
+      "message": "Ok this is tricky and you should probably ignore this but I think you can replace this if statement by writing:\n\n  chunks.filter(Boolean).forEach(chunk \u003d\u003e {",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 18
+      },
+      "revId": "802cbb2f35b85f399a87e6f990ad5a5ff02a235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c385b9d0_0d8f2669",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-03T17:16:24Z",
+      "side": 1,
+      "message": "nit: space in between",
+      "range": {
+        "startLine": 251,
+        "startChar": 28,
+        "endLine": 251,
+        "endChar": 30
+      },
+      "revId": "802cbb2f35b85f399a87e6f990ad5a5ff02a235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f5f9437_ad77d57c",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-03T17:16:24Z",
+      "side": 1,
+      "message": "nit: space in between (would eslint catch this? do we have eslint?)",
+      "range": {
+        "startLine": 253,
+        "startChar": 56,
+        "endLine": 253,
+        "endChar": 58
+      },
+      "revId": "802cbb2f35b85f399a87e6f990ad5a5ff02a235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6511259b_b3e357ad",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-03T17:16:24Z",
+      "side": 1,
+      "message": "nit: space in between",
+      "range": {
+        "startLine": 253,
+        "startChar": 47,
+        "endLine": 253,
+        "endChar": 49
+      },
+      "revId": "802cbb2f35b85f399a87e6f990ad5a5ff02a235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
