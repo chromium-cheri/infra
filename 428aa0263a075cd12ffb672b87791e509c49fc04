@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3397db6a_753f2d16",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-03T22:58:50Z",
+      "side": 1,
+      "message": "I wonder if there\u0027s a simpler way to assert this... maybe unmarshal the JSON and assert that the parsed JSON data includes config: configValue?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 81
+      },
+      "revId": "428aa0263a075cd12ffb672b87791e509c49fc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
