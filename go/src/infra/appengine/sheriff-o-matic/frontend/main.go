@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"strings"
 
+	"infra/appengine/lib/jstsmon"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/handler"
 
@@ -226,6 +227,10 @@ func init() {
 	r.GET("/_cron/annotations/flush_old/", basemw, handler.FlushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, handler.RefreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, handler.PostClientMonHandler)
+
+	// TODO: Remove this because it is just for demonstration purposes.
+	tsp := jstsmon.NewTSMonJSProxy()
+	r.POST("/_/jstsmon", basemw, tsp.RawHandler)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", standard.Base(), noopHandler)
