@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f79cc95_d65af82e",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Feel free to remove this. I think this turned out to not really be needed since the projectName is already part of the comment data.",
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a26e849_5557f1ee",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: I think this would be a bit easier to read if you move this function call outside. \n\nMaybe in a line above, put the result of this in a user_id variable or something.",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35773633_d16fcef7",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: These imports aren\u0027t used so you can remove them.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 77
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e517197_4ddf52d3",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: Make sure to indent your CSS. You\u0027ll want all of the CSS to be at least 2 spaces past the \u003cstyle\u003e tag then each of the individual properties inside the {} should be an additional two spaces away. (Feel free to look at existing Polymer components for reference).",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29cee2db_a5bac7a1",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Note: We usually like to avoid inline CSS styles most of the time since they can become hard to read/maintain.You can add this style in the \u003cstyle\u003e seciton instead.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadcbdbd_5b051ad5",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: Change this to heading-row",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d597e80_69e6bf99",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "These widths don\u0027t seem to add up to 100%. Is that intentional? If you need to make one column bigger, I\u0027d recommend the comment one since that data will be the longest.",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22e6c48_f930fd21",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: Maybe change this to just \"Comment\" since all the other columns are singular.",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fcbd8d7_a9ed36a1",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: You can remove the width declarations here since they\u0027re just the same as the \u003cth\u003e tags, and tables automatically make columns the same width across rows.",
+      "range": {
+        "startLine": 52,
+        "startChar": 22,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fa57df_96481adb",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "For really long comments, I could see this becoming hard to read. Would it be possible to truncate this content?",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e7e096_d7cfa64a",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: It looks like this \u003ctd\u003e is missing a closing tag.",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6b0ab2_911ff153",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: Remove this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d76691_681a80aa",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-03T18:11:44Z",
+      "side": 1,
+      "message": "Nit: There seems to be a bit too much indentation here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "6f1761e216567999d756596125433f323022d530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
