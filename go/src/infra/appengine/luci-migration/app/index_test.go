@@ -73,6 +73,7 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
+					LUCIIsProd: true,
 					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 				&storage.Builder{
@@ -80,6 +81,7 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_rel_ng",
 					},
+					LUCIIsProd: true,
 					Migration: storage.BuilderMigration{Status: storage.StatusMigrated},
 				},
 
@@ -88,6 +90,7 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.mac",
 						Builder: "mac_chromium_asan_rel_ng",
 					},
+					LUCIIsProd: false,
 					Migration: storage.BuilderMigration{Status: storage.StatusLUCIWAI},
 				},
 				&storage.Builder{
@@ -95,6 +98,7 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.mac",
 						Builder: "mac_chromium_rel_ng",
 					},
+					LUCIIsProd: true,
 					Migration: storage.BuilderMigration{Status: storage.StatusMigrated},
 				},
 			)
@@ -106,6 +110,8 @@ func TestIndex(t *testing.T) {
 				Masters: []*indexMasterViewModel{
 					{
 						Name:                   "tryserver.chromium.linux",
+						LUCIProdBuilderCount:   2,
+						LUCIProdBuilderPercent: 100,
 						WAIBuilderCount:        1,
 						WAIBuilderPercent:      50,
 						MigratedBuilderCount:   1,
@@ -114,6 +120,8 @@ func TestIndex(t *testing.T) {
 					},
 					{
 						Name:                   "tryserver.chromium.mac",
+						LUCIProdBuilderCount:   1,
+						LUCIProdBuilderPercent: 50,
 						WAIBuilderCount:        2,
 						WAIBuilderPercent:      100,
 						MigratedBuilderCount:   1,
