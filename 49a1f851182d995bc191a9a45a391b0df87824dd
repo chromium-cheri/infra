@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "369e6c96_718fe3b6",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-04T12:35:49Z",
+      "side": 1,
+      "message": "Quinten, did you want to standardize on jsonpb?",
+      "revId": "49a1f851182d995bc191a9a45a391b0df87824dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
