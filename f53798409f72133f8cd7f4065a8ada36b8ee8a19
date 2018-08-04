@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80d67907_94f2b496",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-04T00:05:16Z",
+      "side": 1,
+      "message": "Nit: This can be changed back to 3.",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 24
+      },
+      "revId": "f53798409f72133f8cd7f4065a8ada36b8ee8a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8f4a33_9feb4a84",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-04T00:05:16Z",
+      "side": 1,
+      "message": "Nit: Add 4 spaces of indentation here.",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "f53798409f72133f8cd7f4065a8ada36b8ee8a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
