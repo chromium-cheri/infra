@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74422d03_966f1c5e",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-04T00:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e88785_b32bfcb0",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89b235ac_f3d2e294",
         "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-03T23:48:33Z",
       "side": 1,
       "message": "Nit: Can this be moved into a computed property for _textRuns rather than listed as an observer?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "f633b84ca9d73448a44315e48d93eae114146e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1c074c_a229ff97",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-04T00:15:23Z",
+      "side": 1,
+      "message": "I originally chose not to have this be a computed function because usually computed functions set the values by returning the values.\n\nI thought it made more sense to have the function as an observer because I could set the value twice, using the same this.set() method. This way whenever the content or commentReferences changes, it can temporarily display the plain text while the textRuns are still being calculated. Although maybe the temporary plain text display does not provide that much value to the user? In that case I think it would make sense to remove the afterNextRender() part and the temporary this.set(\u0027_textRuns\u0027, []); and make this a computed function.\nWDYT?",
+      "parentUuid": "89b235ac_f3d2e294",
       "range": {
         "startLine": 33,
         "startChar": 7,
