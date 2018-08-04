@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29bab6e2_6a6ec050",
+        "filename": "appengine/findit/services/flake_failure/flake_constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-04T01:44:26Z",
+      "side": 1,
+      "message": "Historically it was the little bit of tolerance that gave us false positives. As an experiment we want to use 100% passing and 0% passing as \"stable\" for now, using 0.999999 and 0.000001 for floating point comparisons",
+      "parentUuid": "5ced7dcb_1a472e15",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "058b69a2_b1d965d3",
         "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0289bd49_8cc29e63",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-04T01:44:26Z",
+      "side": 1,
+      "message": "In case of few iterations, such as 10, and say 5 of them pass and we require 100 to determine convergence, we try + 90 passes (to make 95 / 100) and 90 fails (to make 5 / 100). In both cases, they must both be flaky in order to safely assume the original 5 / 10 is flaky.",
+      "parentUuid": "058b69a2_b1d965d3",
+      "range": {
+        "startLine": 137,
+        "startChar": 55,
+        "endLine": 137,
+        "endChar": 73
+      },
+      "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
