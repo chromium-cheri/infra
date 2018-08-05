@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb85107_b0d43485",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Would it be possible to have tsmon.js send the data directly to prodxmon-pa?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac60461_d9c84df8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Would it be useful to keep this in a separate file that isn\u0027t deployed, or as comments in tsmon.js?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1706a428_ba1192c1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right, these numbers are sent to the server, so their specific values are important.\nIt seems fragile to rely on this order to get the right numbers.\nIs there any reason to use a counter instead of hard-coding the numbers explicitly?\nhttps://stackoverflow.com/questions/287903/what-is-the-preferred-syntax-for-defining-enums-in-javascript",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69eeb7a8_ffa3846d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Is there any reason to use CamelCase instead of CAPS_AND_UNDERSCORES like other constants?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c81eb50_9e31085d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Is there any reason not to use object literal notation ala Polymer?\n{some_string: String, some_bool: Boolean}\nJavascript doesn\u0027t have separate Integer and Float types like Java, it just has Number, but you could define them as parseInt and parseFloat.\nI see fields are specified by position, but it would seem more robust and clearer to me if add() required callers to pass a dictionary like {some_string: \"foo\", ...}. Using dictionaries like this is a very strong tradition in catapult.",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb87958_1b24697f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Feel free to ignore this, but we\u0027ve found another style of this pattern to be more readable.\n\nconst byMetricName \u003d new Map();\nfor (const measurement of buf) {\n  if (!byMetricName.has(measurement.name)) byMetricName.set(measurement.name, []);\n  byMetricName.get(measurement.name).push(measurement);\n}",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191d8d5e_42094d22",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Erm, any reason you\u0027re using Map like an object instead of a Map?\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map#Iterating_Maps_with_for..of",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f72465d_6cb9a45c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "I noticed some variables defined with \u0027let\u0027 are never re-assigned. Catapult uses eslint\u0027s prefer-const rule, not sure if you might want that.",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27af5ee0_b2620c86",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Any reason not to use async/await?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c628824f_1503a11c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/tsmon-test.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-05T19:48:08Z",
+      "side": 1,
+      "message": "Any reason not to format this nicely with indentation?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
