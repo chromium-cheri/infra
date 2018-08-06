@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05755f73_73cdae82",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-06T20:21:57Z",
+      "side": 1,
+      "message": "const -\u003e let for \u0027seen\u0027 and \u0027ambigiousNames\u0027 to communicate they\u0027ll be changing later",
+      "range": {
+        "startLine": 1149,
+        "startChar": 2,
+        "endLine": 1149,
+        "endChar": 7
+      },
+      "revId": "ce5e21856d21ccb70b555afc0cc27b11c7c72e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b328e662_ff1361b8",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-06T20:21:57Z",
+      "side": 1,
+      "message": "can we rename this projectRequestMessage?\nsame for userRequest -\u003e userRequestMessage",
+      "range": {
+        "startLine": 1191,
+        "startChar": 8,
+        "endLine": 1191,
+        "endChar": 23
+      },
+      "revId": "ce5e21856d21ccb70b555afc0cc27b11c7c72e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
