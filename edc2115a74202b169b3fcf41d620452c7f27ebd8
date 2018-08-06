@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "1c6ea975_1b5bb2da",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "case a.NotOnBuildbot !\u003d b.NotOnBuildbot:\n  return !a.NotOnBuildbot\n\na comment for myself: I\u0027ve realized same should have been done with L114-117",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19670009_45562d4c",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "i believe it would be simpler to describe it as two different orderings for two cases (1) both are on buildbot (2) both are not on buildbot.\n\n\t\tcase !a.NotOnBulidbot: // both are on buildbot\n\t\t\treturn !a.LUCIIsProd // show non-prod first\n\t\tcase a.NotOnBuildbot: // both are not on buidbot\n\t\t\treturn a.LUCIIsProd // show prod first\n\nWDYT?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d356fcfb_a80bebc5",
         "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
         "patchSetId": 5
@@ -18,6 +64,116 @@
         "startChar": 16,
         "endLine": 48,
         "endChar": 33
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9e4def_d9902326",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "bootstrap already has some classes for this, with slightly less aggressive colors https://getbootstrap.com/docs/3.3/css/#helper-classes-backgrounds",
+      "parentUuid": "d356fcfb_a80bebc5",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4cfac7_660c24f1",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "this query should filter out builds not on buildbot, otherwise L82 will run on the same builder each time this cron job runs.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880c3077_49f0f0c3",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "for a lost builder, this will post a comment each time the cron job runs because it will be considered lost each time.\n\ngiven that we toggle a boolean, as opposed to doing a more intrusive change (delete a builder), I believe we\u0027ve internalized that milo state is flaky, and that changes in milo state (builder appearing and disappearing) should not cause big changes in our state. Flipping a boolean is an example of a small change. Posting a command is a big (very noticeable) change.\n\nThis makes me think we should not post comments (or close bugs) bugs in this method. I think it is acceptable because users are already required to close bugs themselves.",
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4689473_8da3353f",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "Get here and Put below must happen in the same transaction. See how markLostBuilder is implemented.",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e185db76_afff0e3a",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "this doesn\u0027t mean err \u003d\u003d nil. There may be another error",
+      "range": {
+        "startLine": 137,
+        "startChar": 38,
+        "endLine": 137,
+        "endChar": 70
       },
       "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -45,6 +201,30 @@
       "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76207ddb_d99ab5e4",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:40:52Z",
+      "side": 1,
+      "message": "makes perfect sense",
+      "parentUuid": "d38b79cc_e66c79b2",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
