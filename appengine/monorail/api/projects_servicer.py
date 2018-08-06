@@ -52,10 +52,13 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
       config = we.GetProjectConfig(project.project_id)
 
     with mc.profiler.Phase('making user views'):
-      users_involved = tracker_bizobj.UsersInvolvedInConfig(config)
-      users_by_id = framework_views.MakeAllUserViews(
-          mc.cnxn, self.services.user, users_involved)
-      framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
+      users_by_id = {}
+      if request.include_admin_info:
+        users_involved = tracker_bizobj.UsersInvolvedInConfig(config)
+        users_by_id = framework_views.MakeAllUserViews(
+            mc.cnxn, self.services.user, users_involved)
+        framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
+
       label_ids = tracker_bizobj.LabelIDsInvolvedInConfig(config)
       labels_by_id = {
         label_id: self.services.config.LookupLabel(
@@ -63,7 +66,7 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
         for label_id in label_ids}
 
     result = converters.ConvertConfig(
-        project, config, users_by_id, labels_by_id)
+        project, config, users_by_id, labels_by_id, request.include_admin_info)
     return result
 
   @monorail_servicer.PRPCMethod
