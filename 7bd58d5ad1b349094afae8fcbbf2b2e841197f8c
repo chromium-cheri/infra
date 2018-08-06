@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b97f2d_05cf14d1",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:03:52Z",
+      "side": 1,
+      "message": "nit: this lowers a constant. let\u0027s just make the constant itself lower, so we don\u0027t have to do this each time",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 219,
+        "endChar": 49
+      },
+      "revId": "7bd58d5ad1b349094afae8fcbbf2b2e841197f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc0ca20_6e8feb65",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:03:52Z",
+      "side": 1,
+      "message": "nit: request\n\nthis code base reserves term message for the protobuf message itself, while request is a combination of message and headers",
+      "range": {
+        "startLine": 221,
+        "startChar": 57,
+        "endLine": 221,
+        "endChar": 64
+      },
+      "revId": "7bd58d5ad1b349094afae8fcbbf2b2e841197f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d38d53_ace200ce",
+        "filename": "appengine/cr-buildbucket/v2/tokens.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-06T21:03:52Z",
+      "side": 1,
+      "message": "please accept build id. A caller may not necessarily have build, or perhaps the caller would prefer not to fetch the build from the datastore before validating token",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "7bd58d5ad1b349094afae8fcbbf2b2e841197f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
