@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "38375b1d_d427cf13",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "I didn\u0027t know about this! Thank you.",
+      "parentUuid": "82174299_4af468d2",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5812eb7_68bd7c64",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5f3f17c7_45ec100d",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5812eb7_68bd7c64",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f6c59_79c87eb3",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 10
@@ -62,6 +110,24 @@
       "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "594394aa_2eb4a15f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "The tricky part is that some starting patterns have different length than their closing patterns (like HTML, where the start is \u003c!-- and the end is --\u003e). Furthermore, some languages have two character patterns (/*) while others have three (\"\"\"). I thought that due to these differences, the best approach would be to look at each character individually. What do you think?",
+      "parentUuid": "156f6c59_79c87eb3",
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "04b42c37_fd57e0c8",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6eea49_41ebbb55",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 41
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb93c02_50dc9987",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 10
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "7fabc76d_297d33e9",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb93c02_50dc9987",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 84
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "203c912e_e4319764",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 10
@@ -131,6 +245,30 @@
       "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7290a619_4d40e0a7",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-06T17:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203c912e_e4319764",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 58
+      },
+      "revId": "263de2de4c1ec9186ae62db63c40e394f7df9b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
