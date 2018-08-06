@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a2012774_2e53d99c",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-06T17:43:24Z",
+      "side": 1,
+      "message": "It must not have been covered by a unit test.  You can check coverage by running \u0027make coverage\u0027 and browsing the resulting HTML files.  The services/* files are only tested by services/test/*, not any other directory of code or tests because everything else uses testing/fake.py.",
+      "parentUuid": "829c0c0c_21ca3813",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 38
+      },
+      "revId": "5b922c3791944d9c86d110ec21291244bed77fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd13abce_2c329173",
         "filename": "appengine/monorail/services/project_svc.py",
         "patchSetId": 3

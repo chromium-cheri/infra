@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "752614d4_fa98c0a0",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-06T17:43:24Z",
+      "side": 0,
+      "message": "What\u0027s the reason for deleting this?  I think this was here to prevent needless rewriting of the extra perms rows every 30 minutes when /_cron/loadApiClientConfigs runs.",
+      "range": {
+        "startLine": 1225,
+        "startChar": 1,
+        "endLine": 1229,
+        "endChar": 0
+      },
+      "revId": "fb772715512bf18e895335902dec47e0eb87959a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
