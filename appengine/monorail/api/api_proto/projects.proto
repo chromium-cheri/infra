@@ -34,10 +34,11 @@ message ListProjectsResponse {
 }
 
 
-// Next available tag: 3
+// Next available tag: 4
 message GetConfigRequest {
   RequestTrace trace = 1;
   string project_name = 2;
+  bool include_admin_info = 3;
 }
 
 
