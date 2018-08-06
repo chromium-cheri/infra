@@ -117,6 +117,30 @@
       "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2a4012_5959a312",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-06T21:25:14Z",
+      "side": 1,
+      "message": "Latest patch should have this",
+      "parentUuid": "f0fb8610_681ca0a1",
+      "range": {
+        "startLine": 137,
+        "startChar": 55,
+        "endLine": 137,
+        "endChar": 73
+      },
+      "revId": "49c283dfea3d3491e0e7b20040c6fff41572d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
