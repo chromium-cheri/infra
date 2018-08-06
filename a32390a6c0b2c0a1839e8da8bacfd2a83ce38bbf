@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "de68d79b_e4e4572e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T17:30:52Z",
+      "side": 1,
+      "message": "Since it looks like this field is usually set to null, would it possibly make sense to move it later in the argument list?",
+      "range": {
+        "startLine": 85,
+        "startChar": 59,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1706a428_ba1192c1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
         "patchSetId": 10
@@ -149,6 +172,52 @@
       "writtenOn": "2018-08-05T19:48:08Z",
       "side": 1,
       "message": "Any reason not to use async/await?",
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0fb50c_b5050fd7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T17:30:52Z",
+      "side": 1,
+      "message": "Question: What is this metadata field used for? From what I can tell, it seems to be defined here but not really used later?",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 29
+      },
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7931d6fa_c337d6ff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/index.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T17:30:52Z",
+      "side": 1,
+      "message": "Nit: remove these before submitting.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
       "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
