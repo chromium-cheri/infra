@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfcaeb0d_5719132c",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-06T20:28:15Z",
+      "side": 1,
+      "message": "We don\u0027t need labels for autocomplete. We use GetLabelOptions() for that.",
+      "range": {
+        "startLine": 616,
+        "startChar": 4,
+        "endLine": 616,
+        "endChar": 19
+      },
+      "revId": "c879a50127613658bd12631a689c6452b3f9102a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81886806_6bc3bc67",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-06T20:28:15Z",
+      "side": 1,
+      "message": "We could include field_def.docstring in the FieldOptions proto, and then we wouldn\u0027t need FieldDefs at all.",
+      "range": {
+        "startLine": 655,
+        "startChar": 4,
+        "endLine": 655,
+        "endChar": 19
+      },
+      "revId": "c879a50127613658bd12631a689c6452b3f9102a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db6f1b9_62e12ce7",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-06T20:28:15Z",
+      "side": 1,
+      "message": "I don\u0027t think approvals are needed at all for AC.",
+      "range": {
+        "startLine": 685,
+        "startChar": 4,
+        "endLine": 685,
+        "endChar": 22
+      },
+      "revId": "c879a50127613658bd12631a689c6452b3f9102a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
