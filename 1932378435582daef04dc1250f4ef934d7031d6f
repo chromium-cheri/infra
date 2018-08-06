@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf066e5_c5b43508",
+        "filename": "go/src/infra/tricium/functions/spellchecker/Makefile",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "In the latest version, we\u0027re now not checking the dictionary in, which means we want to make sure we download it each time before packaging an deploying.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ce78a6_e6d77053",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "As discussed this morning, we may want to include \"-\" here so that misspellings in hyphenated words can be caught.",
+      "range": {
+        "startLine": 47,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e0af7b_afc8b6c7",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "Nit: capitalize",
+      "range": {
+        "startLine": 129,
+        "startChar": 73,
+        "endLine": 129,
+        "endChar": 74
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edb68f2_4a8dea4b",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 181,
+        "startChar": 41,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f934f4d_06c0bfc4",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "My understanding is: it\u0027s the index in the commentWord of the pattern that indicates the state change; for example if line \u003d \"asdf ghjk*/\" and commentWord is \"ghjk*/\" and stopPattern is \"*/\", then the return value should be 4 (because \"*/\" starts at index 4 of \"ghjk*/\"). Is that right?\n\n(Maybe this description could be slightly reworded.)",
+      "range": {
+        "startLine": 181,
+        "startChar": 74,
+        "endLine": 182,
+        "endChar": 40
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6224f4_81374cc0",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T23:05:07Z",
+      "side": 1,
+      "message": "This could perhaps also be called stopIdx",
+      "range": {
+        "startLine": 188,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
