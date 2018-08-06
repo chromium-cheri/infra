@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41ba14d7_dd2965df",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s probably better to remove this style since the pointer/hand style is used to mean something is interactable (ie: a link or a button) and table rows and just meant to be read.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d153da6_ce0be2fa",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: Remove this as well for hte same reasons as above comment.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6154202_32d79ef7",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: Remove this whitespace.",
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618e7983_ad537811",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: Use let or const rather than var. (var\u0027s scoping can cause subtle bugs). const if the value won\u0027t change and let if it does. \n\nMore info: https://hackernoon.com/why-you-shouldnt-use-var-anymore-f109a58b9b70",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f25823_a09e7db3",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: Add spaces around math operators. ie: n/1000 -\u003e n / 1000",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0fc162_1520667d",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-06T20:09:04Z",
+      "side": 1,
+      "message": "Nit: No spaces around the arguments here. (Sorry, if you want to easily resolve some JS nits, we don\u0027t have linting added to the presubmit for our frontend code yet, but we do have an ES lint config for Monorail that you can use) \n\nIf you do use ESLint, I\u0027d recommend https://github.com/AtomLinter/linter-eslint for use with Atom.",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "3f394920eb244ee5ba7607fba8b3a9eddc4d67b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
