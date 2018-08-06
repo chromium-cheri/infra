@@ -16,6 +16,24 @@
       "revId": "49a1f851182d995bc191a9a45a391b0df87824dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c54c5b_cca1f62d",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-06T14:45:19Z",
+      "side": 1,
+      "message": "This is tricky - I think what we want is to use jsonpb whenever encoding protobuf messages -- but in this case, recipe.Properties is a message field that happens to be JSON and not a whole message, so there\u0027s no need to use jsonpb.\n\nAlso, in this particular case, since we unserialize-change-reserialize here, as long as it\u0027s consistent in this block it\u0027s OK.",
+      "parentUuid": "369e6c96_718fe3b6",
+      "revId": "49a1f851182d995bc191a9a45a391b0df87824dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
