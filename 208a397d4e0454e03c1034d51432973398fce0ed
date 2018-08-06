@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b08e263f_0fa23e61",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-06T21:59:51Z",
+      "side": 1,
+      "message": "Overall: I\u0027d make both StartGenerator and StartWorkRunner functions that have input and output channels, but that do not span goroutines (i.e., Generate() and RunBot()).\nI\u0027d keep all goroutine creation within RunSimulation with two things in mind:\n- goroutines are simply lambdas that then call the real functions\n- Use a separate WaitGroup not tied to anything else to manage the goroutines (possibly the same one for both Generate() and RunBot())\n- Since this function will end up having a lot of goroutine related logic, I\u0027d try really hard to keep all real logic out of this function stashed away in helpers etc.\n\nSo, skeleton of this function as I\u0027m imagining it:\n\n  func RunSimulation(...) {\n    ctx, cancel :\u003d context.WithCancel(context.Background())\n    cventsC :\u003d ...\n\n    eventsWg :\u003d \u0026sync.WaitGroup{}\n    defer func() {\n      eventsWg.Wait()\n    }()\n    eventsWg.Add(1)\n    go func() {\n      defer eventsWg.Done()\n      applyEvents(eventsC ...)\n    }\n\n    generateWg :\u003d \u0026sync.WaitGroup{}\n    defer func() {\n      generateWg.Wait()\n    }()\n    generateWg.Add(len(config.Workloads))\n    for _, wc :\u003d range config.Workloads {\n      go func() {\n        defer generateWg.Done()\n        wc.Generate(ctx, t0, timesC, imagesC, eventsC, reqIDs)\n      }()\n    }\n\n    // Create goroutines for all possible workers and use a channel to assign work.\n    // instead of creating a goroutine for a worker when work arrives for that worker.\n    // this has the additional benefit that we can never mistakenly assign two pieces of work\n    // to a single worker.\n    workersWg :\u003d \u0026sync.WaitGroup{}\n    defer func() {\n      workersWg.Wait()\n    }()\n    // workerIDs is an Array containing all worker IDs\n    // WorkItem wraps all the arguments to StartWorkRunner currently, except WorkerID, which is assumed to be \n    workersWg.Add(len(workerIDs))\n    workers :\u003d make(map[string]Worker)\n    for _, wid in range workerIDs {\n      workers[id] \u003d NewWorker(ctx, wid, eventsC)\n      go func() {\n        workersWg.Done()\n        w.WorkUntilDone()\n      }\n    }\n    \n    // All that remains now is to tick (no goroutines required, dispatching work as necessary to workers). \n    \n  }\n\n  // Worker only knows its WorkerID\n  type Worker struct {\n    Ctx Context\n    ID string\n    Out chan *CompleteJobs\n    pending chan *WorkItems\n  }\n\n  func (w *Worker) Dispatch(requestID string, t, times ...) {\n    // Adds to w.pending, that Work() will then pull out of\n  }\n\n  // Work loops until ctx.Done() executing jobs requested via Dispatch stuffing results in to CompleteJobs\n  func (w *Worker) WorkUntilDone() {\n  }",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "208a397d4e0454e03c1034d51432973398fce0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bfc78ef_d255c7c1",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-06T21:59:51Z",
+      "side": 1,
+      "message": "Add before creating any goroutines https://golang.org/pkg/sync/#WaitGroup.Add",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "208a397d4e0454e03c1034d51432973398fce0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb8a1a0_dd0458fd",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-06T21:59:51Z",
+      "side": 1,
+      "message": "instead\n\ndefer func() {\n  wg.Wait()\n  close(eventChannel)\n}()",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "208a397d4e0454e03c1034d51432973398fce0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
