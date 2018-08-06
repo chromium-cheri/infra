@@ -16,6 +16,41 @@
       "revId": "7787bad80af4bc12c2d341f7de8a1fda02013134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87915341_fdfd19dd",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-06T18:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ddafd0e_8cf2924d",
+      "revId": "7787bad80af4bc12c2d341f7de8a1fda02013134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec454341_5258a0e7",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-06T18:05:49Z",
+      "side": 1,
+      "message": "\u003e What\u0027s the reason for deleting this?  I think this was here to prevent needless rewriting of the extra perms rows every 30 minutes when /_cron/loadApiClientConfigs runs.\n\nBecause the same check is done here again, and this way we don\u0027t call FindExtraPerms twice.",
+      "revId": "7787bad80af4bc12c2d341f7de8a1fda02013134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
