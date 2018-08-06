@@ -20,8 +20,13 @@ class MrCommentList extends Polymer.Element {
         observer: '_listActitivities',
       },
       token: String,
+      day: String,
     }
   }
+
+  _computeDate(day) {
+    this.day = day;
+  };
 
   _listActitivities (userId) {
     const message = {
