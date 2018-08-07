@@ -71,6 +71,74 @@
     },
     {
       "key": {
+        "uuid": "e3ca3c9a_c533940a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "\"string\" after \"line\" can be removed since it\u0027s the same type as commentWord.",
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8d98ee_9ef66d51",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "There\u0027s no need for this to be a variable here, you can define it via :\u003d inside each condition because it\u0027s not used across loops.",
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acbb853_e90a0ebe",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "Optional: I think this would be semantically nicer with:\n\nswitch {\ncase *s \u003d\u003d lineComment:\n  ...\ncase *s \u003d\u003d blockComment \u0026\u0026 i+len(commentPatterns.multilineEnd) \u003c\u003d len(commentWord) \u0026\u0026\n\t\t\tstring(commentWord[i:i+len(commentPatterns.multilineEnd)]) \u003d\u003d commentPatterns.multilineEnd:\n  ...\ncase *s \u003d\u003d blockComment:\n...\ndefault:\n  i++\n}",
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f04732_6378cca4",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "Optional: This can be:\n\n  i +\u003d analyzeWords(line, string(commentWord[i:]), \"\", lineno, filePath, \u0026comments)",
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8edb68f2_4a8dea4b",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 13
@@ -117,6 +185,29 @@
     },
     {
       "key": {
+        "uuid": "2100320c_df5d4ba4",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "these types can be skipped.",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df6224f4_81374cc0",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 13
@@ -134,6 +225,46 @@
         "endLine": 188,
         "endChar": 12
       },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b9e52c_45896889",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "0 is unneeded",
+      "range": {
+        "startLine": 194,
+        "startChar": 34,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6f5c87_f1109848",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-07T02:00:04Z",
+      "side": 1,
+      "message": "optional:\nIt\u0027s fine to do:\n\n  return commentFormat{\n    ...\n  }",
       "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
