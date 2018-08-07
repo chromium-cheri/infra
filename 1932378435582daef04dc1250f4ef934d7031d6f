@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "243e4bc3_e1b053a4",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-07T18:59:34Z",
+      "side": 1,
+      "message": "Given that we use strings.Index below, I think it might be 18 here:\n\n\tstopPattern :\u003d \"*/\"\n\tcommentWord :\u003d \"/*aaaa//bbbb//cccc*/dddd\"\n\tstopCharIdx :\u003d strings.Index(commentWord, stopPattern)\n\tfmt.Println(stopCharIdx) // prints 18\n\nIn any case, optionally we can rephrase the comment here, particularly the phrase \"end index of the word that caused the state to change\".",
+      "parentUuid": "fe78cdfb_5b0c2804",
+      "range": {
+        "startLine": 181,
+        "startChar": 74,
+        "endLine": 182,
+        "endChar": 40
+      },
+      "revId": "1932378435582daef04dc1250f4ef934d7031d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2100320c_df5d4ba4",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 13
