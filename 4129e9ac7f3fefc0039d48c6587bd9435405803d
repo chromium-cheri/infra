@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef0d0bd5_cc3f6f0f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-07T20:10:40Z",
+      "side": 1,
+      "message": "log the offending string",
+      "revId": "4129e9ac7f3fefc0039d48c6587bd9435405803d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac8110d_db172d8d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-07T20:10:40Z",
+      "side": 1,
+      "message": "Log the bug number too.",
+      "revId": "4129e9ac7f3fefc0039d48c6587bd9435405803d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3a68cc_ae559665",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-07T20:10:40Z",
+      "side": 1,
+      "message": "Consider logging the author and label as well.",
+      "revId": "4129e9ac7f3fefc0039d48c6587bd9435405803d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adeebdfa_3710dff9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-07T20:10:40Z",
+      "side": 1,
+      "message": "log \u0027bug 8xxxxx does not have label Merge-Approval-xx\u0027\ne.g. `logging.Errorf(ctx, \"Bug #%s does not have label %s\", bugNumber, mergeLabel\")` \n(no need for .WithError if there\u0027s no undelying error)",
+      "revId": "4129e9ac7f3fefc0039d48c6587bd9435405803d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
