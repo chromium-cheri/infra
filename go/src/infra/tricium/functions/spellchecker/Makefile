@@ -10,6 +10,8 @@ spellchecker: codespell_dict
 test: spellchecker
 	./spellchecker -input=test -output=out
 
+# The dictionary is not being checked in to the repo, so it needs to be downloaded
+# each time before packaging and deploying.
 codespell_dict:
 	wget https://raw.githubusercontent.com/codespell-project/codespell/master/codespell_lib/data/dictionary.txt
 
