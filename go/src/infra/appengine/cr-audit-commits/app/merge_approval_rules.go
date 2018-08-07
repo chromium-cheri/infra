@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"go.chromium.org/luci/common/logging"
 	"golang.org/x/net/context"
 )
 
@@ -55,6 +56,7 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 	for _, bug := range bugList {
 		bugNumber, err := strconv.Atoi(bug)
 		if err != nil {
+			logging.WithError(err).Errorf(ctx, "Found an invalid bug on relevant commit")
 			continue
 		}
 		milestone, success = GetToken(ctx, "MilestoneNumber", ap.RepoCfg.Metadata)
@@ -64,6 +66,7 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 		mergeLabel := fmt.Sprintf(mergeApprovedLabel, milestone)
 		vIssue, err := issueFromID(ctx, ap.RepoCfg, int32(bugNumber), cs)
 		if err != nil {
+			logging.WithError(err).Errorf(ctx, "Found an invalid Monorail bug on relevant commit")
 			continue
 		}
 		// Check if the issue has a merge approval label in the comment history
@@ -81,6 +84,7 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 							return result
 						}
 					}
+					logging.WithError(err).Errorf(ctx, "Found merge approval label from a non TPM")
 					break
 				}
 			}
