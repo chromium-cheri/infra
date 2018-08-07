@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc0bc3cb_ed4599af",
+        "filename": "appengine/monorail/api/api_proto/projects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-07T20:28:32Z",
+      "side": 1,
+      "message": "I\u0027m open to renaming it, but let\u0027s do that in a separate CL.\nIf we include enum options in ListFields(), then we will not need them here.\nThe comment about rank is a good one.  It makes me realize that we never really need to explicitly send ranks so long as the items in the response are given in the right order.",
+      "parentUuid": "0cbb067d_558193fb",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30320e53_201623b2",
         "filename": "appengine/monorail/api/converters.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-07T00:37:24Z",
       "side": 1,
       "message": "Why not ConvertStatusRef?",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 19
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09cf6560_057cb048",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-07T20:28:32Z",
+      "side": 1,
+      "message": "I was trying to highlight that this taking a def and making a ref, whereas other Convert* functions go def-to-def or ref-to-ref.   I changed it to ConvertStatusRef() with different arguments so that it is ref-to-ref.",
+      "parentUuid": "30320e53_201623b2",
       "range": {
         "startLine": 700,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "3d467579be736513002de241e57683ccff913e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99df8f5c_72cf2497",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-07T20:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e128fb45_93db4873",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
