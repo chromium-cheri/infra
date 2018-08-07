@@ -179,7 +179,8 @@ def MarkupDescriptionOnInput(content, tmpl_text):
     The description content text with template lines highlighted.
   """
   tmpl_lines = tmpl_text.split('\n')
-  print(tmpl_lines)
+  logging.info(tmpl_lines)
+  logging.info('HEYYYY')
   tmpl_lines = [pl.strip() for pl in tmpl_lines if pl.strip()]
 
   entered_lines = content.split('\n')
@@ -199,6 +200,7 @@ def _MarkupDescriptionLineOnInput(line, tmpl_lines):
     The same user-entered line, or that line highlighted to
     indicate that it came from the issue template.
   """
+  logging.info(line)
   for tmpl_line in tmpl_lines:
     if line.startswith(tmpl_line):
       return '<b>' + tmpl_line + '</b>' + line[len(tmpl_line):]
