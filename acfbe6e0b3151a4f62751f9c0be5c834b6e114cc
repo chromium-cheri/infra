@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510b5330_e69f79c0",
+        "filename": "appengine/monorail/elements/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T00:41:34Z",
+      "side": 1,
+      "message": "Optional nit: this could be simplified to: \n\n() \u003d\u003e new Map()",
+      "revId": "acfbe6e0b3151a4f62751f9c0be5c834b6e114cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
