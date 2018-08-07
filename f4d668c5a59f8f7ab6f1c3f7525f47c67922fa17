@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab09a2b4_9701ae02",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:33:25Z",
+      "side": 1,
+      "message": "Nit: Can this property be deleted now?",
+      "revId": "f4d668c5a59f8f7ab6f1c3f7525f47c67922fa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d00254_cd7cf1fc",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:33:25Z",
+      "side": 1,
+      "message": "Nit: Since this observer only takes one argument, would it make sense to move its definition into the content property?",
+      "revId": "f4d668c5a59f8f7ab6f1c3f7525f47c67922fa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c788be_3539b0b4",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:33:25Z",
+      "side": 1,
+      "message": "Nit: This variable seems to be unused.",
+      "revId": "f4d668c5a59f8f7ab6f1c3f7525f47c67922fa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc862e1_ed552d3e",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:33:25Z",
+      "side": 1,
+      "message": "Could we use a map instead of a forEach here? ie: \n\nlet markedLines \u003d lines.map((line) \u003d\u003e {\n  // do stuff.\n  return markedLine;\n});",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f4d668c5a59f8f7ab6f1c3f7525f47c67922fa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbad2f08_6b29cd31",
+        "filename": "appengine/monorail/elements/flt/mr-inline-editor/mr-inline-editor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:33:25Z",
+      "side": 1,
+      "message": "Optional nit: I think maybe we could use .find here to simplify this. ie: \n\nconst boldLine \u003d this._boldLines.find((boldLine) \u003d\u003e line.startsWith(boldLine));\nif (boldLine) {\n  markedLine \u003d `\u003cb\u003e${boldLine}\u003c/b\u003e${line.slice(boldLine.length)}`;\n}",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "f4d668c5a59f8f7ab6f1c3f7525f47c67922fa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
