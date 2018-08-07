@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf1349b1_e689524f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:36:33Z",
+      "side": 1,
+      "message": "Alright, matching the existign API SGTM.",
+      "parentUuid": "da63231d_be4e2eba",
+      "range": {
+        "startLine": 85,
+        "startChar": 59,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1706a428_ba1192c1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
         "patchSetId": 10
@@ -408,6 +432,30 @@
       "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a9ef6d_9788dfc6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-07T23:36:33Z",
+      "side": 1,
+      "message": "Cool, keeping it SGTM then.",
+      "parentUuid": "982d29a3_200ecfd1",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 29
+      },
+      "revId": "a32390a6c0b2c0a1839e8da8bacfd2a83ce38bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
