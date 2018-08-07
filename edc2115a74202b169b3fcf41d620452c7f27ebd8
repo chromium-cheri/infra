@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3627b9c_b88af3a5",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6ea975_1b5bb2da",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19670009_45562d4c",
         "filename": "go/src/infra/appengine/luci-migration/app/master.go",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-06T21:40:52Z",
       "side": 1,
       "message": "i believe it would be simpler to describe it as two different orderings for two cases (1) both are on buildbot (2) both are not on buildbot.\n\n\t\tcase !a.NotOnBulidbot: // both are on buildbot\n\t\t\treturn !a.LUCIIsProd // show non-prod first\n\t\tcase a.NotOnBuildbot: // both are not on buidbot\n\t\t\treturn a.LUCIIsProd // show prod first\n\nWDYT?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77be8300_622d8c48",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "This requires further disambiguation, which I\u0027ve added; let me know how you find it (e.g. if it\u0027s too clunky, etc.)",
+      "parentUuid": "19670009_45562d4c",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "78095b07_13658154",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/t6NNVCqe7bP.png",
+      "parentUuid": "fd9e4def_d9902326",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4cfac7_660c24f1",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 5
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "34005721_d34eb44c",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4cfac7_660c24f1",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "880c3077_49f0f0c3",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 5
@@ -132,6 +228,24 @@
       "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922eb5fd_275fcc87",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "Makes sense, removed.",
+      "parentUuid": "880c3077_49f0f0c3",
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +292,54 @@
       "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62196f25_41abb547",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4689473_8da3353f",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a96ceecc_4a161b26",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-07T00:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e185db76_afff0e3a",
+      "range": {
+        "startLine": 137,
+        "startChar": 38,
+        "endLine": 137,
+        "endChar": 70
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
