@@ -30,7 +30,7 @@ const (
 )
 
 // TODO(diegomtzg): Do we want to keep a whitelist of words or just remove them from the dictionary?
-var whitelistWords = []string{"gae"}
+var whitelistWords = []string{"gae", "alph"}
 var textFileExts = []string{".txt", ".md"}
 
 func main() {
