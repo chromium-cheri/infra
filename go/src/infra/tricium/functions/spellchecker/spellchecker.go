@@ -39,7 +39,7 @@ const (
 )
 
 var (
-	whitelistWords = []string{"gae"}
+	whitelistWords = []string{"gae", "alph"}
 	textFileExts   = []string{".txt", ".md"}
 	dict           map[string][]string
 
