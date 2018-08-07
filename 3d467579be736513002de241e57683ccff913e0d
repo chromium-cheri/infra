@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cbb067d_558193fb",
+        "filename": "appengine/monorail/api/api_proto/projects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-07T00:37:24Z",
+      "side": 1,
+      "message": "This never returns the rank, and doesn\u0027t include labels that are hidden by fields.\nShould it accept an \u0027include_admin_info\u0027 argument too?\nAnd maybe rename it to ListLabels?",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30320e53_201623b2",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-07T00:37:24Z",
+      "side": 1,
+      "message": "Why not ConvertStatusRef?",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 19
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e128fb45_93db4873",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-07T00:37:24Z",
+      "side": 1,
+      "message": "Put this inside an \u0027if request.include_admin_info\u0027?",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "3d467579be736513002de241e57683ccff913e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
