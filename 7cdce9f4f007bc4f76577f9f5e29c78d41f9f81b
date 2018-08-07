@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5944b302_ce108b81",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-07T20:22:16Z",
+      "side": 1,
+      "message": "If whitelist is used as a set of strings, prefer map[string]struct{}. This prevents it from storing arbitrary data in the map, and effectively doesn\u0027t allocate any memory for the value (since struct{} cannot have any value other than struct{}{}).",
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b73caa_b29ad4f9",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-07T20:22:16Z",
+      "side": 1,
+      "message": "This URL is already set globally here: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/server/tsmon/settings.go?l\u003d35\u0026rcl\u003d8c41ea1c3e4f371588cb47b89aca8bd5ff5f8679\n\nIs it possible to use that value, or better yet, reuse some of the flushing methods from server/tsmon? This is mostly to avoid hunting for hardcoded constants and protocols next time we have to upgrade the monitoring endpoint.",
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5746884_8ecbbbf2",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-07T20:22:16Z",
+      "side": 1,
+      "message": "Does this mean the handler will send these metrics immediately every time a JS frontend invokes it?\n\nMonitoring data should be flushed roughly once a minute, otherwise we risk losing data on the backend. It\u0027s best to create actual tsmon metrics and populate them with received data (and make them \"global\", so multiple GAE instances don\u0027t step on each other). Then let the normal tsmon flow take over and flush them in due time.",
+      "range": {
+        "startLine": 67,
+        "startChar": 71,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
