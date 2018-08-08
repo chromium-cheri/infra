@@ -125,18 +125,6 @@
     "cmd": [
       "[START_DIR]/packages/bin/npm",
       "install",
-      "--no-save"
-    ],
-    "cwd": "[START_DIR]/infra/appengine/monorail",
-    "env": {
-      "PATH": "[START_DIR]/packages/bin:<PATH>"
-    },
-    "name": "Install node modules"
-  },
-  {
-    "cmd": [
-      "[START_DIR]/packages/bin/npm",
-      "install",
       "-g",
       "bower"
     ],
@@ -150,7 +138,7 @@
       "bower",
       "install"
     ],
-    "cwd": "[START_DIR]/infra/appengine/monorail",
+    "cwd": "[START_DIR]/infra/crdx/chopsui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -162,16 +150,17 @@
       "-a",
       "[START_DIR]/packages/wct",
       "--base",
-      "[START_DIR]/infra/appengine/monorail",
+      "[START_DIR]/infra/crdx/chopsui",
       "--chrome",
       "[START_DIR]/packages/chrome/chrome",
       "--prefix",
-      "elements/test"
+      "test/"
     ],
+    "cwd": "[START_DIR]/infra/crdx/chopsui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
-    "name": "Monorail WCT Tests"
+    "name": "ChOpsUI WCT Tests"
   },
   {
     "cmd": [
@@ -182,18 +171,6 @@
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
     "name": "Print chrome version (2)"
-  },
-  {
-    "cmd": [
-      "[START_DIR]/packages/bin/npm",
-      "install",
-      "--no-save"
-    ],
-    "cwd": "[START_DIR]/infra/go/src/infra/appengine/sheriff-o-matic/frontend",
-    "env": {
-      "PATH": "[START_DIR]/packages/bin:<PATH>"
-    },
-    "name": "Install node modules (2)"
   },
   {
     "cmd": [
@@ -212,11 +189,62 @@
       "bower",
       "install"
     ],
-    "cwd": "[START_DIR]/infra/go/src/infra/appengine/sheriff-o-matic/frontend",
+    "cwd": "[START_DIR]/infra/appengine/monorail",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
     "name": "Install bower packages (2)"
+  },
+  {
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "[START_DIR]/packages/wct",
+      "--base",
+      "[START_DIR]/infra/appengine/monorail",
+      "--chrome",
+      "[START_DIR]/packages/chrome/chrome",
+      "--prefix",
+      "elements/test"
+    ],
+    "cwd": "[START_DIR]/infra/appengine/monorail",
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "Monorail WCT Tests"
+  },
+  {
+    "cmd": [
+      "[START_DIR]/packages/chrome/chrome",
+      "--version"
+    ],
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "Print chrome version (3)"
+  },
+  {
+    "cmd": [
+      "[START_DIR]/packages/bin/npm",
+      "install",
+      "-g",
+      "bower"
+    ],
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "Install bower (3)"
+  },
+  {
+    "cmd": [
+      "bower",
+      "install"
+    ],
+    "cwd": "[START_DIR]/infra/go/src/infra/appengine/sheriff-o-matic/frontend",
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "Install bower packages (3)"
   },
   {
     "cmd": [
@@ -230,6 +258,7 @@
       "--prefix",
       "test/"
     ],
+    "cwd": "[START_DIR]/infra/go/src/infra/appengine/sheriff-o-matic/frontend",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },

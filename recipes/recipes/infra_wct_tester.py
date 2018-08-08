@@ -20,6 +20,10 @@ def RunSteps(api):
 
   api.wct.install()
 
+  chopsui_test_path = api.path['checkout'].join(
+      'crdx', 'chopsui')
+  api.wct.run(chopsui_test_path, 'test/', 'ChOpsUI WCT Tests')
+
   monorail_test_path = api.path['checkout'].join(
       'appengine', 'monorail')
   api.wct.run(monorail_test_path, 'elements/test', 'Monorail WCT Tests')
@@ -32,3 +36,8 @@ def RunSteps(api):
 def GenTests(api):
   yield api.test('basic')
   yield api.test('not-linux') + api.platform('win', 32)
+	# How does one add a fake path a recipe in test so lines 47-48 of
+  # recipes/recipe_modules/wct/api.py get covered and the presubmit
+  # shuts up about it? This looks like it should work but doesn't
+  # and the docs on recipe test apis are where exactly?
+  yield api.test('has package.json') + api.path.add('package.json')
