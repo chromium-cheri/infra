@@ -34,6 +34,24 @@
       "revId": "6dfbe5700be99a5631b8dee53fa70ffdf8d12fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b582f26_5319e028",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T21:54:10Z",
+      "side": 1,
+      "message": "it is possible. task template is impl detail of swarmbucket.\n\nif we expose fallback functionality, it would be somewhere in the config or build request message.",
+      "parentUuid": "20d32ef5_bff05cb2",
+      "revId": "6dfbe5700be99a5631b8dee53fa70ffdf8d12fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
