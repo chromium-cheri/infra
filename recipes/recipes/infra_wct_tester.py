@@ -20,6 +20,10 @@ def RunSteps(api):
 
   api.wct.install()
 
+  chopsui_test_path = api.path['checkout'].join(
+      'crdx', 'chopsui')
+  api.wct.run(chopsui_test_path, 'test/', 'ChOpsUI WCT Tests')
+
   monorail_test_path = api.path['checkout'].join(
       'appengine', 'monorail')
   api.wct.run(monorail_test_path, 'elements/test', 'Monorail WCT Tests')
