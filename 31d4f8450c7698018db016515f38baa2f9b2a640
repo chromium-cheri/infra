@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb5f56a5_0f685bad",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:23:52Z",
+      "side": 1,
+      "message": "we no longer exclude existing builders from toRegister, so it is no longer a list of builders to register.\nconsider renaming to something close to the new meaning, e.g. buildbotBuilders.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8866e9ea_0c0d6094",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:23:52Z",
+      "side": 1,
+      "message": "queries are not strongly consistent, so please check once again that buildbot.NotOnBuildbot is indeed false. If it is not, then just exit",
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93813859_6a883fe0",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:23:52Z",
+      "side": 1,
+      "message": "please don\u0027t call Put if it is already false",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1280913d_e89f3eec",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:23:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "77be8300_622d8c48",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d356fcfb_a80bebc5",
         "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
         "patchSetId": 5
@@ -164,6 +188,30 @@
       "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d718bb4_c7839d29",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:23:52Z",
+      "side": 1,
+      "message": "nice",
+      "parentUuid": "78095b07_13658154",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "edc2115a74202b169b3fcf41d620452c7f27ebd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
