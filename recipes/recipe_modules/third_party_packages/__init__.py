@@ -6,6 +6,7 @@ DEPS = [
   'depot_tools/cipd',
   'depot_tools/git',
   'depot_tools/gitiles',
+  'depot_tools/windows_sdk',
   'recipe_engine/context',
   'recipe_engine/file',
   'recipe_engine/json',
@@ -16,5 +17,4 @@ DEPS = [
   'recipe_engine/raw_io',
   'recipe_engine/step',
   'recipe_engine/url',
-  'windows_sdk',
 ]
