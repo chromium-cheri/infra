@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1072e21e_2ec2c153",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-08T19:27:21Z",
+      "side": 1,
+      "message": "i believe this code is dead. If issue is not found, err will be non-nil.\nfor the same reason, the if statement @L180 is unnecessary\nso overall, L176-183 could be just one line: \n\n  return cs.monorail.GetIssue(ctx, req)",
+      "revId": "2319fff2d6fbd17a33f55fb429eb8cbce90efa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
