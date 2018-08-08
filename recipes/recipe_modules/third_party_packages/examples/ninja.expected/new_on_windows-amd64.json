@@ -147,7 +147,7 @@
       "cipd.bat",
       "ensure",
       "-root",
-      "[START_DIR]\\cipd\\windows_sdk",
+      "[START_DIR]\\windows_sdk",
       "-ensure-file",
       "chrome_internal/third_party/sdk/windows uploaded:2018-06-13",
       "-json-output",
@@ -175,7 +175,7 @@
       "python",
       "-u",
       "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
-      "[START_DIR]\\cipd\\windows_sdk\\win_sdk\\bin\\SetEnv.x64.json",
+      "[START_DIR]\\windows_sdk\\win_sdk\\bin\\SetEnv.x64.json",
       "/path/to/tmp/json"
     ],
     "cwd": "[START_DIR]\\ninja\\checkout",
@@ -212,11 +212,11 @@
     ],
     "cwd": "[START_DIR]\\ninja\\checkout",
     "env": {
-      "VSINSTALLDIR": "[START_DIR]\\cipd\\windows_sdk"
+      "VSINSTALLDIR": "[START_DIR]\\windows_sdk"
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]\\cipd\\windows_sdk\\win_sdk\\bin\\x64"
+        "[START_DIR]\\windows_sdk\\win_sdk\\bin\\x64"
       ]
     },
     "name": "bootstrap"
