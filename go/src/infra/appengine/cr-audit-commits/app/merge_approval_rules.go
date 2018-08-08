@@ -66,6 +66,10 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 		vIssue, err := issueFromID(ctx, ap.RepoCfg, int32(bugNumber), cs)
 		if err != nil {
 			logging.WithError(err).Errorf(ctx, "Found an invalid Monorail bug %s on relevant commit %s", bugNumber, rc.CommitHash)
+			if strings.Contains(err.Error(), "403 Forbidden") {
+				result.RuleResultStatus = ruleSkipped
+				return result
+			}
 			continue
 		}
 		// Check if the issue has a merge approval label in the comment history
