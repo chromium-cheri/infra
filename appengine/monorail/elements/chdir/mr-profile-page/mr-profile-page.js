@@ -19,7 +19,17 @@ class MrProfilePage extends Polymer.Element {
       viewedUser: String,
       viewedUserId: Number,
       token: String,
+      lastVisitStr: String,
+      starredUsers: Array,
     };
+  }
+
+  _checkStarredUsers(list){
+    if(list.length != 0){
+      return list;
+    }else{
+      return ["None"];
+    }
   }
 }
 
