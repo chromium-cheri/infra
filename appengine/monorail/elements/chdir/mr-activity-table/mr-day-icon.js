@@ -10,20 +10,20 @@ class MrDayIcon extends Polymer.Element {
       activityLevel: {
         type: Number,
         reflectToAttribute: true,
-        computed: 'computeActivityLevel(changes, bugs)',
       },
-      changes: {
+      commits: {
         type: Number,
-        value: 0,
+      },
+      comments: {
+        type: Number,
+      },
+      date: {
+        type: Number,
       },
       class: {
         type: String,
         reflectToAttribute: true,
         computed: '_computeClass(selected)',
-      },
-      bugs: {
-        type: Number,
-        value: 0,
       },
       selected: {
         type: Boolean,
@@ -32,7 +32,7 @@ class MrDayIcon extends Polymer.Element {
     };
   }
 
-  computeActivityLevel(cls, bugs) {
+  computeActivityLevel() {
     const activityNum = cls + bugs;
     if (activityNum >= 7) {
       // High.
