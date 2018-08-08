@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "232a9893_e9da2fe1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-08T23:39:19Z",
+      "side": 1,
+      "message": "Consider adding a comment referencing the bug where we request that the audit app be granted such permissions.",
+      "revId": "8f22ee44f6f56ecd8e4c437cefbd9d6a0f4bed05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183e3063_4e2ee2d5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-08T23:39:19Z",
+      "side": 1,
+      "message": "Let\u0027s set the message of the result as well, explaining why the rule was skipped. (so that if we ever find an entry like this in the data store we know what to do).",
+      "revId": "8f22ee44f6f56ecd8e4c437cefbd9d6a0f4bed05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
