@@ -22,6 +22,30 @@
       "revId": "679707b095ffa7acfe28a83c5371b523d40d2bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0144dec_be2f7819",
+        "filename": "appengine/monorail/api/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-08T16:38:21Z",
+      "side": 0,
+      "message": "When editing, there will need to be some way for the user to reorder labels.  But, maybe that will be part of the request object rather than in project_objects.proto.  So, go ahead.",
+      "parentUuid": "c23130c3_401ddbdd",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "679707b095ffa7acfe28a83c5371b523d40d2bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
