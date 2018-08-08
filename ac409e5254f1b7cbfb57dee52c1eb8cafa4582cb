@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "375a3ff6_818b695e",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-08T00:52:45Z",
+      "side": 1,
+      "message": "iannucci@? I tried api.test(\u0027has package.json\u0027) + api.path.mock_add_paths(\u0027package.json\u0027) but that fails with \"AttributeError: \u0027PathTestApi\u0027 object has no attribute \u0027mock_add_paths\u0027\" \n\nWhere is this test api documented?",
+      "revId": "ac409e5254f1b7cbfb57dee52c1eb8cafa4582cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
