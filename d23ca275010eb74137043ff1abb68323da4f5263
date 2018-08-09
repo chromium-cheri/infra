@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3e6f7e3_123a3244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-09T22:27:24Z",
+      "side": 1,
+      "message": "Good description.",
+      "revId": "d23ca275010eb74137043ff1abb68323da4f5263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c7a8cfa_48c35f73",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-09T22:27:24Z",
+      "side": 1,
+      "message": "Thanks for adding a test.\n\nIt\u0027s a bit long, and perhaps the assertions about the all the fields except for the properties are not necessary in this method but I think it\u0027s OK here.",
+      "revId": "d23ca275010eb74137043ff1abb68323da4f5263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
