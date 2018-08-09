@@ -30,33 +30,16 @@ class MrCommitTable extends Polymer.Element {
       },
       user: {
         type: String,
-        observer: '_getCommits',
       },
     };
   }
 
-  _getCommits(user) {
-    const d = new Date();
-    const n = d.getTime();
-    let currentTime = n / 1000;
-    currentTime = Math.ceil(currentTime);
-    let fromTime = currentTime - 31536000;
-
-    const message = {
-      trace: {token: this.token},
-      email: user,
-      from_timestamp: fromTime,
-      until_timestamp: currentTime,
-    };
-
-    const getCommits = window.prpcClient.call(
-      'monorail.Users', 'GetUserCommits', message
-    );
-
-    getCommits.then((resp) => {
-      this.commits = resp.userCommits;
-    }, (error) => {
-    });
+  _checkEmptyList(list){
+    if(list.length != 0){
+      return list;
+    }else{
+      return ["None"];
+    }
   }
 
   _truncateSHA(sha) {

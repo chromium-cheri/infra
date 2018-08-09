@@ -17,30 +17,10 @@ class MrCommentList extends Polymer.Element {
       },
       viewedUserId: {
         type: Number,
-        observer: '_listActitivities',
       },
       token: String,
     }
   }
 
-  _listActitivities (userId) {
-    const message = {
-      trace: {
-        token: this.token,
-      },
-      user_ref: {
-        user_id: userId,
-      },
-    };
-
-    const listActivities = window.prpcClient.call(
-      'monorail.Issues', 'ListActivities', message
-    );
-
-    listActivities.then(
-      (resp) => {this.comments = resp.comments;},
-      (error) => {}
-    );
-  }
 }
 customElements.define(MrCommentList.is, MrCommentList)
