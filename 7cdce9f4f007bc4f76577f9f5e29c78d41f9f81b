@@ -139,6 +139,30 @@
       "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47c4983_2664bb6f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-09T21:12:20Z",
+      "side": 1,
+      "message": "apparently not :)",
+      "parentUuid": "28bfd718_10370e8f",
+      "range": {
+        "startLine": 104,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
