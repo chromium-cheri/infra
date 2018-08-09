@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3b3709c_448e65c3",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-09T01:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5944b302_ce108b81",
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4b73caa_b29ad4f9",
         "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8fe2c453_4bde42a9",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-09T01:52:09Z",
+      "side": 1,
+      "message": "I think I have found an approach that preserves the \"declare all metrics in JS\" simplicity and the \"use plain tsmon Metrics on the server\" reliability. (I do probably have more questions if I can\u0027t figure out how to avoid these \u0027A metric with the name \"frontend/bool_test\" was already registered\u0027 errors when call metric.NewBool on every request...)",
+      "parentUuid": "f4b73caa_b29ad4f9",
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5746884_8ecbbbf2",
         "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
         "patchSetId": 11
@@ -47,6 +83,30 @@
       "writtenOn": "2018-08-07T20:22:16Z",
       "side": 1,
       "message": "Does this mean the handler will send these metrics immediately every time a JS frontend invokes it?\n\nMonitoring data should be flushed roughly once a minute, otherwise we risk losing data on the backend. It\u0027s best to create actual tsmon metrics and populate them with received data (and make them \"global\", so multiple GAE instances don\u0027t step on each other). Then let the normal tsmon flow take over and flush them in due time.",
+      "range": {
+        "startLine": 67,
+        "startChar": 71,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80f02eb_5e932efe",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-09T01:52:09Z",
+      "side": 1,
+      "message": "Two questions:\n- Is there a way to force the metrics to be reported with a custom job name (which is the reason for constructing the tsTarget target.Task struct below)? Can I just pass in a \"job_name\" field like any other metric Field to override the default behavior?\n\n- To make them \"global\" - is that something in the declarations, or do I need to instantiate my own tsmon.State instance and make my own middleware or some such?",
+      "parentUuid": "c5746884_8ecbbbf2",
       "range": {
         "startLine": 67,
         "startChar": 71,
