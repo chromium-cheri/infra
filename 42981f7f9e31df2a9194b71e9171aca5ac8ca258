@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d644d30_79ef96a2",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-09T19:53:39Z",
+      "side": 1,
+      "message": "I\u0027d be simpler if you just decoded the JSON directly into the struct at line 308 instead of copying it, i.e. change line 308 for:\n\n  var commentsMap map[string]commentFormat",
+      "revId": "42981f7f9e31df2a9194b71e9171aca5ac8ca258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
