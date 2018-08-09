@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e9ac81a_3a2520cf",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T17:52:28Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "revId": "304ccf628bc57d8b0f4514f5a38ff16035d3cc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92e3b42_7fa5ee03",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T17:52:28Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "revId": "304ccf628bc57d8b0f4514f5a38ff16035d3cc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3698100_087d37ff",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T17:52:28Z",
+      "side": 1,
+      "message": "Nit: remove the trailing whitespace here",
+      "revId": "304ccf628bc57d8b0f4514f5a38ff16035d3cc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0e9823_9489f804",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T17:52:28Z",
+      "side": 1,
+      "message": "Nit: It looks like this is empty: Can this be removed?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "304ccf628bc57d8b0f4514f5a38ff16035d3cc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
