@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c5d213a_e8b16389",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-09T19:23:18Z",
+      "side": 1,
+      "message": "You are modifying the input slice. While it\u0027s not a big deal specifically here, that\u0027s generally not a good idea as the call site could behave unexpectedly. So I\u0027d prefer to not mutate the input args. You can just construct the string manually:\n\nswitch len(fixes) {\n  case 0:\n    return \"\u003cnothing\u003e\"\n  case 1:\n    return fmt.Sprintf(\"%q\", fixes[0])\n  default:\n   out :\u003d bytes.Buffer{}\n   for i :\u003d 0; \u003c len(fixes)-1; i++ {\n     fmt.Fprintf(\u0026out, \"%q\", fixes[i])\n     if i \u003c len(fixes)-2 {\n       fmt.Fprintf(\u0026out, \", \")\n     }\n   }\n   fmt.Fprintf(\u0026out, \" or %q\", fixes[len(fixes)-1])\n   return out.String()\n}\n\n\nIt\u0027s a bit clunky but I prefer that.",
+      "revId": "e8674e33aac62084658c16040a89188db369c869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
