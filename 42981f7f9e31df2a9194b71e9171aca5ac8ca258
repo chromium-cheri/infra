@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c8858869_65aa2e69",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1287423
+      },
+      "writtenOn": "2018-08-09T19:58:07Z",
+      "side": 1,
+      "message": "The comment patterns are specific to each file, so those should be read on a per file basis, right? I do agree with loading the dictionary only once though.",
+      "range": {
+        "startLine": 93,
+        "startChar": 41,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "42981f7f9e31df2a9194b71e9171aca5ac8ca258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d644d30_79ef96a2",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
