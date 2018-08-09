@@ -1,0 +1,16 @@
+package cmd
+
+import (
+	"log"
+
+	"github.com/libgit2/git2go"
+)
+
+func ensureGitRepo(url, path string) (*git.Repository, error) {
+	r, err := git.OpenRepository(path)
+	if err == nil {
+		return r, nil
+	}
+	log.Printf("Could not open Git repository %s (error: %s), will clone instead", path, err)
+	return git.Clone(url, path, nil)
+}
