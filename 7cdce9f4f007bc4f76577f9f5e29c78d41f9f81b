@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b5b4fd7c_d25ef755",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-09T23:58:47Z",
+      "side": 1,
+      "message": "Global metrics are documented in Python version of gae_ts_mon: https://chromium.googlesource.com/infra/infra/+/993b3a54ec3dd4ac63f3f227d1ae72bc7942c0cc/appengine_module/gae_ts_mon/README.md#global-metrics\n\nFor Go, see https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/tsmon/callback.go?l\u003d61\u0026rcl\u003d0b67d5886e5f420fc1397b1142173201c03f1fa4\n\nand a sample usage: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/tsmon/globalmetrics.go?l\u003d49\u0026rcl\u003d0b67d5886e5f420fc1397b1142173201c03f1fa4\n\nIn your case, the callback doesn\u0027t need to do anything; the \"global\" setting is only useful here to to reset the metric once its sent (so it won\u0027t persist in multiple instances and keep sending many streams with stale data).\n\nIn Python, there is an explicit way to override the target fields for global metrics. I\u0027d expect Go to be able to do the same, but I couldn\u0027t find it right away... If Go tsmon doesn\u0027t allow it yet, we should implement it.",
+      "parentUuid": "e80f02eb_5e932efe",
+      "range": {
+        "startLine": 67,
+        "startChar": 71,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "7cdce9f4f007bc4f76577f9f5e29c78d41f9f81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28bfd718_10370e8f",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/scripts/tsmon.js",
         "patchSetId": 11
