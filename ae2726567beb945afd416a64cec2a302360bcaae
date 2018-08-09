@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c2a741f_23219458",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d5b10d_5b7aa6d9",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2453d1e5_8c8c790d",
         "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5bebd98_7b74b1fa",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453d1e5_8c8c790d",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8cab2afa_af3eab97",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5795d98_1a66a8be",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213b1cbf_6032119e",
         "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd92c03_278a3441",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213b1cbf_6032119e",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1d9ec112_8b58acb7",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27959b58_809b301d",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "381237ba_f4039614",
         "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1d2c46_0244940c",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381237ba_f4039614",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b691c7ba_f03ec0f5",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f174d7be_dd2a69c0",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a543e55d_94263207",
         "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
         "patchSetId": 11
@@ -183,6 +351,30 @@
       "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "738d1340_ea8be4b4",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a543e55d_94263207",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1510e830_90538bea",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7669635f_baa59279",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "164113a7_f1e5d1f7",
         "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
         "patchSetId": 11
@@ -229,6 +445,30 @@
       "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513a0de2_c3acf467",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "164113a7_f1e5d1f7",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
