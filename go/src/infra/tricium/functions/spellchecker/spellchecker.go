@@ -90,12 +90,19 @@ func analyzeFile(scanner *bufio.Scanner, filePath string, results *tricium.Data_
 	s := noComment
 	fileExt := filepath.Ext(filePath)
 
+	// TODO(qyearsley): Read dictionary and comment patterns once for all files,
+	// and pass them in to this functionary (performance optimization).
 	dict = buildDict()
 	commentPatterns := getLangCommentPattern(fileExt)
 
-	// The analyzer should check every word if the file is a
-	// text document or if it has no extension.
-	checkEveryWord := fileExt == "" || inSlice(fileExt, textFileExts)
+	// The analyzer should check every word if the file is a text document.
+	checkEveryWord := inSlice(fileExt, textFileExts)
+
+	if commentPatterns == nil && !checkEveryWord {
+		// If the file type is unknown, skip the file, since there may be
+		// unknown source types that potentially have false positives.
+		return
+	}
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -127,7 +134,7 @@ func analyzeFile(scanner *bufio.Scanner, filePath string, results *tricium.Data_
 
 // Process the given commentWord and change state appropriately depending on which
 // comment characters are found in the given word. Returns the generated Tricium comments.
-func (s *state) processCommentWord(line, commentWord string, commentPatterns commentFormat,
+func (s *state) processCommentWord(line, commentWord string, commentPatterns *commentFormat,
 	lineno int, filePath string) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
 
@@ -257,13 +264,16 @@ func buildMisspellingComment(misspelling string, fixes []string, startChar int,
 
 // Gets the appropriate comment pattern for the programming language determined by the given
 // file extension.
-func getLangCommentPattern(fileExt string) commentFormat {
+func getLangCommentPattern(fileExt string) *commentFormat {
 	commentFmtMap := loadCommentsJSONFile()
-	cmtFormatEntry := commentFmtMap[fileExt]
-	return commentFormat{
-		lineStart:  cmtFormatEntry["line_start"],
-		blockStart: cmtFormatEntry["block_start"],
-		blockEnd:   cmtFormatEntry["block_end"],
+	entry, ok := commentFmtMap[fileExt]
+	if !ok {
+		return nil
+	}
+	return &commentFormat{
+		lineStart:  entry["line_start"],
+		blockStart: entry["block_start"],
+		blockEnd:   entry["block_end"],
 	}
 }
 
