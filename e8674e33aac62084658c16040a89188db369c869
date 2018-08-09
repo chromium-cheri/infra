@@ -16,6 +16,23 @@
       "revId": "e8674e33aac62084658c16040a89188db369c869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f8f772_230ada4f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-09T22:29:07Z",
+      "side": 1,
+      "message": "That approach looks good to me.\n\nNotes:\n - strings.Builder seems to behave the same as bytes.Buffer here, and we\u0027re already using \"strings\" so I used strings.Builder.\n - Based on my personal preferences, I decided against adding a comma before \"or\" if there are two items (\"x or y\") but for adding an \"Oxford\" comma if there are 3 or more (\"x\", \"y\", or \"z\").",
+      "revId": "e8674e33aac62084658c16040a89188db369c869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
