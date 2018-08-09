@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c84061d4_dcb1685e",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae38409d_e5c40fad",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4088bb2_57890fed",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b8f426_06315885",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4088bb2_57890fed",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a83b69b1_5ab4a3b0",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1bd241_f1372c0f",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8cace7_da73ef95",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e34cc7b_acf153cc",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8cace7_da73ef95",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "225a130a_5c933eff",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c455491_8893ff44",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "194e479f_482a4db6",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3972102_13f0cc8d",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194e479f_482a4db6",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6074cc1b_8f7add47",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6b639d_1dca9126",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c97b7f_cfe69724",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bcf6ba1_51b6ae3f",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c97b7f_cfe69724",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6e321503_6b6d71c8",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2188b5c_357a38e3",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6b5800_66e5f9ce",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76970921_0a027a5c",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a6b5800_66e5f9ce",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "068cfe81_af59341a",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccde1be0_3c7cab4d",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56666386_c6aec4c6",
         "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-day-icon.js",
         "patchSetId": 6
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "ecd74232_e9ce18e8",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-day-icon.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56666386_c6aec4c6",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de4a2092_7f8ee3f8",
         "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
         "patchSetId": 6
@@ -292,6 +580,24 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fa25f3_8931e6c9",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de4a2092_7f8ee3f8",
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "99ab2b29_2b0f8142",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77f96987_3eedd61a",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "695e12af_1e974f05",
         "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
         "patchSetId": 6
@@ -329,6 +659,30 @@
       "writtenOn": "2018-08-09T00:40:25Z",
       "side": 1,
       "message": "Nit: You don\u0027t actually need to create an additional div to wrap mr-activity-table. You can set mr-activity-table\u0027s class to activityGraph directly. \n\nYou may need to set display: block on the activityGraph class for it to work as you expect since ShadowDOM roots default to display: inline, but the HTML can be simplified.",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e99aa0e_54c9239f",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "The tables freak out when I remove the divs, even though I add the display block",
+      "parentUuid": "695e12af_1e974f05",
       "range": {
         "startLine": 102,
         "startChar": 8,
@@ -384,6 +738,30 @@
       "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d6ddeab_ede73cae",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1287085
+      },
+      "writtenOn": "2018-08-09T02:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3969d72c_86df9fc9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
