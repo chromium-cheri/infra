@@ -243,9 +243,8 @@ func buildMisspellingComment(misspelling string, fixes []string, startChar int,
 	}
 
 	return &tricium.Data_Comment{
-		Path: path,
-		Message: fmt.Sprintf("%q is a possible misspelling of: %s", misspelling,
-			strings.Join(fixes, ", ")),
+		Path:        path,
+		Message:     fmt.Sprintf("%q is a possible misspelling of %s.", misspelling, fixesMessage(fixes)),
 		Category:    "SpellChecker",
 		StartLine:   int32(lineno),
 		EndLine:     int32(lineno),
@@ -253,6 +252,20 @@ func buildMisspellingComment(misspelling string, fixes []string, startChar int,
 		EndChar:     int32(endChar),
 		Suggestions: suggestions,
 	}
+}
+
+func fixesMessage(fixes []string) string {
+	for i, f := range fixes {
+		fixes[i] = fmt.Sprintf("%q", f)
+	}
+	n := len(fixes)
+	if n == 0 {
+		return "<nothing>"
+	}
+	if n == 1 {
+		return fixes[0]
+	}
+	return fmt.Sprintf("%s, or %s", strings.Join(fixes[0:n-1], ", "), fixes[n-1])
 }
 
 // Gets the appropriate comment pattern for the programming language determined by the given
