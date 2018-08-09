@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9d5b10d_5b7aa6d9",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: Add spaces around the ()",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2453d1e5_8c8c790d",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: spaces here too.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5795d98_1a66a8be",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: And a space here",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213b1cbf_6032119e",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: In general, in JavaScript, we want to always use \u003d\u003d\u003d (triple equals) rather than \u003d\u003d double equals. It\u0027s a bit weird, but double equals does type coercion which means things which are similar but not identical end up being seen as true with \u003d\u003d, which can cause subtle bugs. For example: \n\nundefined \u003d\u003d null -\u003e true\nudefined \u003d\u003d\u003d null -\u003e false \n\n(If you want, it can be interesting to play around with a JavaScript console yourself and see what sorts of strange things JavaScript considers equivalent with double equals haha)",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27959b58_809b301d",
+        "filename": "appengine/monorail/elements/chdir/mr-comments-list/mr-comments-list.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: This whole bit of logic can be simplified to: \n\nreturn !displayedComments || displayComments.length \u003d\u003d\u003d 0;",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381237ba_f4039614",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: spaces around the ()",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f174d7be_dd2a69c0",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: add a space between these two letters.",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a543e55d_94263207",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: space here",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7669635f_baa59279",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "Nit: space here.",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164113a7_f1e5d1f7",
+        "filename": "appengine/monorail/elements/chdir/mr-commit-table/mr-commit-table.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T21:04:58Z",
+      "side": 1,
+      "message": "See my comment from mr-comments-list. Basically the same thing here.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "ae2726567beb945afd416a64cec2a302360bcaae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
