@@ -653,10 +653,8 @@ function TKR_setUpMemberStore(memberDefs, nonGroupMemberDefs) {
  * instead of _AC_Simple_Store?
  * @param {Array} fieldDefs An array of field definitions, only some
  * of which have a 'user_indexes' entry.
- * @param {Array} memberDefs An array of definitions of the project
- * members.  Each definition has a name and docstring.
  */
-function TKR_setUpUserAutocompleteStores(fieldDefs, memberDefs) {
+function TKR_setUpUserAutocompleteStores(fieldDefs) {
   fieldDefs.forEach(fieldDef => {
     if (fieldDef.qualifiedMembers) {
       var us = makeOneUserAutocompleteStore(fieldDef);
@@ -1043,24 +1041,14 @@ function TKR_setUpProjectStore(projects, multiValue) {
 /**
  * Convert the response of issueOptionsMembers to the format expected by
  * TKR_fetchOptions, and update jsonData with it.
- * @param {object} jsonData The object used by TKR_fetchOptions to set up
- * autocomplete.
  * @param {object} membersResponse The response of the issueOptionMembers
  * request.
  */
 function TKR_convertMembersResponse(membersResponse) {
   const jsonData = {};
 
-  // TODO(jeffcarp): Abandon concept of a def object for members.
-  const groupEmailsDict = {};
-  membersResponse.group_emails.forEach(email => groupEmailsDict[email] = true);
-  jsonData.nonGroupEmails = membersResponse.members
-      .filter(email => {
-        return !groupEmailsDict.hasOwnProperty(email);
-      })
-      .map(email => ({name: email}));
-  jsonData.memberEmails =  membersResponse.members.map(
-      email => ({name: email}));
+  const memberEmails = membersResponse.members.map(
+          email => ({name: email}));
 
   jsonData.fields = membersResponse.fields.map(field =>
       ({
@@ -1070,7 +1058,7 @@ function TKR_convertMembersResponse(membersResponse) {
         choices: field.choices,
         docstring: field.docstring,
         qualifiedMembers: (field.user_indexes || []).map(
-            idx => jsonData.memberEmails[idx]),
+            idx => memberEmails[idx]),
       })
   );
 
@@ -1081,7 +1069,7 @@ function TKR_convertMembersResponse(membersResponse) {
 /**
  * Convert the object resulting of a monorail.Projects ListStatuses to
  * the format expected by TKR_fetchOptions.
- * @param {object} config A pRPC ListStatusesResponse object.
+ * @param {object} statusesResponse A pRPC ListStatusesResponse object.
  */
 function TKR_convertStatuses(statusesResponse) {
   const jsonData = {};
@@ -1110,7 +1098,7 @@ function TKR_convertStatuses(statusesResponse) {
 /**
  * Convert the object resulting of a monorail.Projects ListComponents to
  * the format expected by TKR_fetchOptions.
- * @param {object} config A pRPC ListComponentsResponse object.
+ * @param {object} componentsResponse A pRPC ListComponentsResponse object.
  */
 function TKR_convertComponents(componentsResponse) {
   const jsonData = {};
@@ -1131,9 +1119,9 @@ function TKR_convertComponents(componentsResponse) {
 
 
 /**
- * Convert the Config object resulting of a monorail.Projects GetLabelOptions
+ * Convert the object resulting of a monorail.Projects GetLabelOptions
  * call to the format expected by TKR_fetchOptions.
- * @param {object} config A pRPC LabelDef object with the results of the call.
+ * @param {object} labelsResponse A pRPC GetLabelOptionsResponse.
  */
 function TKR_convertLabels(labelsResponse) {
   const jsonData = {};
@@ -1149,10 +1137,29 @@ function TKR_convertLabels(labelsResponse) {
 
 
 /**
- * Convert the Config object resulting of a monorail.Features ListHotlistsByUser
+ * Convert the object resulting of a monorail.Projects GetVisibleMembers
  * call to the format expected by TKR_fetchOptions.
- * @param {object} config A pRPC ListHotlistsByUserResponse with the results of
- * the call.
+ * @param {object} visibleMembersResponse A pRPC GetVisibleMembersResponse.
+ */
+function TKR_convertVisibleMembers(visibleMembersResponse) {
+  const jsonData = {};
+
+  const groupEmails = new Set((visibleMembersResponse.groupRefs || []).map(
+      groupRef => groupRef.displayName));
+
+  jsonData.memberEmails = visibleMembersResponse.userRefs.map(
+      userRef => ({name: userRef.displayName}));
+  jsonData.nonGroupEmails = jsonData.memberEmails.filter(
+      memberEmail => !groupEmails.has(memberEmail));
+
+  return jsonData;
+}
+
+
+/**
+ * Convert the object resulting of a monorail.Features ListHotlistsByUser
+ * call to the format expected by TKR_fetchOptions.
+ * @param {object} hotlistsResponse A pRPC ListHotlistsByUserResponse object.
  */
 function TKR_convertHotlists(hotlistsResponse) {
   if (hotlistsResponse.hotlists === undefined) {
@@ -1224,6 +1231,8 @@ function TKR_fetchOptions(projectName, token, cct) {
       'monorail.Projects', 'ListComponents', projectRequestMessage);
   const labelsPromise = prpcClient.call(
       'monorail.Projects', 'GetLabelOptions', projectRequestMessage);
+  const visibleMembersPromise = prpcClient.call(
+      'monorail.Projects', 'GetVisibleMembers', projectRequestMessage);
   const customPermissionsPromise = prpcClient.call(
       'monorail.Projects', 'GetCustomPermissions', projectRequestMessage);
   const hotlistsPromise = prpcClient.call(
@@ -1235,9 +1244,7 @@ function TKR_fetchOptions(projectName, token, cct) {
       membersPromise.then(membersResponse => {
         const jsonData = TKR_convertMembersResponse(membersResponse);
 
-        TKR_setUpMemberStore(jsonData.memberEmails, jsonData.nonGroupEmails);
-        TKR_prepOwnerField(jsonData.memberEmails);
-        TKR_setUpUserAutocompleteStores(jsonData.fields, jsonData.memberEmails);
+        TKR_setUpUserAutocompleteStores(jsonData.fields);
 
         return jsonData;
   }));
@@ -1267,6 +1274,16 @@ function TKR_fetchOptions(projectName, token, cct) {
 
         TKR_exclPrefixes = jsonData.excl_prefixes;
         TKR_setUpLabelStore(jsonData.labels);
+
+        return jsonData;
+  }));
+
+  allPromises.push(
+      visibleMembersPromise.then(visibleMembersResponse => {
+        const jsonData = TKR_convertVisibleMembers(visibleMembersResponse);
+
+        TKR_setUpMemberStore(jsonData.memberEmails, jsonData.nonGroupEmails);
+        TKR_prepOwnerField(jsonData.memberEmails);
 
         return jsonData;
   }));
