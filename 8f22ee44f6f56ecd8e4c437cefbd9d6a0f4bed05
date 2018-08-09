@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7584f98d_9be43f1d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-08-09T17:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232a9893_e9da2fe1",
+      "revId": "8f22ee44f6f56ecd8e4c437cefbd9d6a0f4bed05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e3063_4e2ee2d5",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8f22ee44f6f56ecd8e4c437cefbd9d6a0f4bed05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc64507_6a53b005",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-08-09T17:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183e3063_4e2ee2d5",
+      "revId": "8f22ee44f6f56ecd8e4c437cefbd9d6a0f4bed05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
