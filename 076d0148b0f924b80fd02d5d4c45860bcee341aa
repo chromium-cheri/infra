@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae38409d_e5c40fad",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: Move this style in the \u003cstyle\u003e tag.",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4088bb2_57890fed",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: For values that don\u0027t change, it\u0027s better to use const instead of let.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1bd241_f1372c0f",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Same as above comment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8cace7_da73ef95",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: Add spaces after each comma",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c455491_8893ff44",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "And here too.",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "194e479f_482a4db6",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6b639d_1dca9126",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: Change this to the : () \u003d\u003e {",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c97b7f_cfe69724",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: Change this to the : () \u003d\u003e {",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2188b5c_357a38e3",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "It\u0027s better to avoid repeating these pRPC requests in the commit table because each pRPC request essentially represents an additional page load to Monorail (done by JavaScript). So it\u0027s expensive and can make the page load slower to do the same request twice. \n\nTry and see what you can do to re-use the same data instead of re-fetching it. There are two main options I could imagine: \n\n- Use 2-way data-binding to get the data from mr-comments-list and mr-commits-table into mr-profile-page, then pass that data here. \n\nor \n\n- You could move both pRPC requests into mr-profile-page and pass the results of each to all components. (If possible, this is slightly more efficient since 2-way data binding is more expensive than one-way data-binding)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6b5800_66e5f9ce",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccde1be0_3c7cab4d",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56666386_c6aec4c6",
+        "filename": "appengine/monorail/elements/chdir/mr-activity-table/mr-day-icon.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Since this function no longer seems to be used, feel free to delete it! (I\u0027m happy to see code I wrote get deleted :))",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4a2092_7f8ee3f8",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Make sure to remove this merge conflcit marker.",
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f96987_3eedd61a",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: remove this space",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695e12af_1e974f05",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: You don\u0027t actually need to create an additional div to wrap mr-activity-table. You can set mr-activity-table\u0027s class to activityGraph directly. \n\nYou may need to set display: block on the activityGraph class for it to work as you expect since ShadowDOM roots default to display: inline, but the HTML can be simplified.",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8af2d34_f99c8bcf",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Same comment as above for these two divs. In general, it\u0027s a good practice to try to avoid adding additional HTML elements if you can.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3969d72c_86df9fc9",
+        "filename": "appengine/monorail/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-09T00:40:25Z",
+      "side": 1,
+      "message": "Nit: Looks like there are some spaces missing around the parentheses here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "076d0148b0f924b80fd02d5d4c45860bcee341aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
