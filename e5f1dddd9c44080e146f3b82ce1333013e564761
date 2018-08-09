@@ -213,6 +213,30 @@
       "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317dcfdf_89da7631",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-09T07:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5a4d08_15ad9fc1",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "e5f1dddd9c44080e146f3b82ce1333013e564761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d6772fe_02ae915d",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-09T07:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb5f56a5_0f685bad",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8866e9ea_0c0d6094",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403c6a75_52d34801",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-09T07:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8866e9ea_0c0d6094",
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cedf940_6010ebe6",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-08-09T07:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93813859_6a883fe0",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "31d4f8450c7698018db016515f38baa2f9b2a640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
