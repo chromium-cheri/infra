@@ -61,6 +61,11 @@ func revisionHandler(c *router.Context) {
 	wg := sync.WaitGroup{}
 	wg.Add(2)
 
+	if err := c.Request.ParseForm(); err != nil {
+		http.Error(c.Writer, err.Error(), http.StatusBadRequest)
+		return
+	}
+
 	go func() {
 		defer wg.Done()
 		hash, err := client.commitHash(c.Request.FormValue("start"))
