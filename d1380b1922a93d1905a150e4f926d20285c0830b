@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6e9a25d_b7ba70be",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T18:01:05Z",
+      "side": 1,
+      "message": "This was the old code that was removed in https://chromium-review.googlesource.com/c/infra/infra/+/1153605/6/appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py so let\u0027s keep it as it is",
+      "parentUuid": "73c131df_7d37ce58",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e800911d_468c9e07",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "58a09811_ba11e8f1",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T18:01:05Z",
+      "side": 1,
+      "message": "Actually I do believe it\u0027s necessary, because if there are targets but the commit position isn\u0027t exact, then we want to skip directly to the try job step and not bother with step_util.GetValidBoundingBuildsForStep (which is not 100% reliable). Without the else, step_util.GetValidBoundingBuildsForStep will always be called",
+      "parentUuid": "7c43aa4b_99b1f330",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3242e05b_0c7322ba",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "98702c24_93701b48",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T18:01:05Z",
+      "side": 1,
+      "message": "Hm this is something I\u0027ve thought about and might work right out of the box (minus heuristic analysis), but the risk is if no builds are able to be found at any commit, we may end up triggering a lot of try jobs (e.g. worst case I\u0027ve seen 100+ data points for some freak analyses) which will eat resources and take forever",
+      "parentUuid": "3242e05b_0c7322ba",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 74
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3235b3eb_279f1d24",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2018-08-10T16:02:26Z",
       "side": 1,
       "message": "Is this hard to cover?",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 32
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c838e0_2df62501",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T18:01:05Z",
+      "side": 1,
+      "message": "It is covered, but the explicit else branch I don\u0027t think needs to be tested (e.g. it would be a test that identifies the negative case but doesn\u0027t actually do anything useful, as there are other tests that cover 206+). Once buildbot is deprecated fully this CL is actually to be reverted",
+      "parentUuid": "3235b3eb_279f1d24",
       "range": {
         "startLine": 192,
         "startChar": 13,
