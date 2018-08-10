@@ -1,4 +1,5 @@
 <link rel="import" href="../../../bower_components/polymer/polymer.html">
+<link rel="import" href="../shared/flt-helpers.html">
 
 <dom-module id="mr-edit-field">
   <template>
@@ -19,10 +20,11 @@
         <template is="dom-repeat" items="[[options]]" as="option">
           <label title$="[[option.docstring]]">
             <input
+              class="enum-input"
               type="checkbox"
-              name$="[[option.label]]"
+              name$="[[name]]"
               value$="[[option.label]]"
-              checked$="[[_opionInValues(values, option.label)]]"
+              checked$="[[_optionInValues(initialValues, option.label)]]"
             />
             [[_stripPrefix(option.label, name)]]
           </label>
@@ -32,7 +34,7 @@
         <template is="dom-repeat" items="[[options]]" as="option">
           <option
             value$="[[option.label]]"
-            selected$="[[_computeIsSelected(value, option.label)]]"
+            selected$="[[_computeIsSelected(_initialValue, option.label)]]"
           >
             [[_stripPrefix(option.label, name)]]
             <template is="dom-if" if="[[option.docstring]]">
@@ -43,7 +45,7 @@
       </select>
     </template>
 
-    <input id="editInput" value$="[[_defaultValue]]" hidden$="[[!_fieldIsBasic]]" />
+    <input id="editInput" value$="[[_initialValue]]" hidden$="[[!_fieldIsBasic]]" />
   </template>
   <script src="./mr-edit-field.js"></script>
 <dom-module>
