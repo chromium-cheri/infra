@@ -28,7 +28,7 @@ func TestPylintParsingFunctions(t *testing.T) {
 			So(results.Comments, ShouldBeEmpty)
 		})
 
-		Convey("Parsing normal pylint output generates the appropriate comments", func() {
+		Convey("Parsing normal cpplint output generates the appropriate comments", func() {
 			output := "test.cpp:2:  Line ends in whitespace.  Consider deleting these extra spaces.  [whitespace/end_of_line] [4]\n" +
 				"test.cpp:0:  No copyright message found.  You should have a line: \"Copyright [year] <Copyright Owner>\"  [legal/copyright] [5]\n" +
 				"test.cpp:141:  If an else has a brace on one side, it should have it on both  [readability/braces] [5]\n" +
