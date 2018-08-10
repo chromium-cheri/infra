@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0548d036_04332776",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-10T17:35:04Z",
+      "side": 1,
+      "message": "We\u0027ll almost definitely want to adjust this later; this is just for initial testing.",
+      "revId": "f09af847d1878c873b2e609f9cbae67d67650838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
