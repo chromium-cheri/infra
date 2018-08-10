@@ -21,6 +21,7 @@ service Projects {
   rpc ListStatuses (ListStatusesRequest) returns (ListStatusesResponse) {}
   rpc ListComponents (ListComponentsRequest) returns (ListComponentsResponse) {}
   rpc ListFields (ListFieldsRequest) returns (ListFieldsResponse) {}
+  rpc StarProject (StarProjectRequest) returns (StarProjectResponse) {}
 }
 
 
@@ -125,4 +126,18 @@ message ListFieldsRequest {
 // Next available tag: 2
 message ListFieldsResponse {
   repeated FieldDef field_defs = 1;
+}
+
+
+// Next available tag: 3
+message StarProjectRequest {
+  RequestTrace trace = 1;
+  string project_name = 2;
+  bool starred = 3;
+}
+
+
+// Next available tag: 2
+message StarProjectResponse {
+  bool starred = 1;
 }

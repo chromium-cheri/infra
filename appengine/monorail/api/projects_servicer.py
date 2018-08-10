@@ -197,3 +197,13 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     result = projects_pb2.ListFieldsResponse(field_defs=field_defs)
     return result
 
+  @monorail_servicer.PRPCMethod
+  def StarProject(self, mc, request):
+    """Star the specified project."""
+    project = self._GetProject(mc, request)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.StarProject(project.project_id, request.starred)
+
+    result = projects_pb2.StarProjectResponse(starred=request.starred)
+    return result

@@ -35,6 +35,7 @@ class ProjectsServicerTest(unittest.TestCase):
         user=fake.UserService(),
         usergroup=fake.UserGroupService(),
         project=fake.ProjectService(),
+        project_star=fake.ProjectStarService(),
         features=fake.FeaturesService())
 
     self.services.user.TestAddUser('owner@example.com', 111L)
@@ -466,3 +467,26 @@ class ProjectsServicerTest(unittest.TestCase):
         sorted(expected_label_names),
         sorted(label.label for label in response.label_options))
 
+  def testStarProject(self):
+    self.assertEqual(0, self.services.project_star.CountItemStars(
+        self.cnxn, self.project.project_id))
+
+    request = projects_pb2.StarProjectRequest(project_name='proj', starred=True)
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+    mc.LookupLoggedInUserPerms(self.project)
+
+    response = self.CallWrapped(
+        self.projects_svcr.StarProject, mc, request)
+
+    self.assertTrue(response.starred)
+    self.assertEqual(1, self.services.project_star.CountItemStars(
+        self.cnxn, self.project.project_id))
+
+    # The same starrer doing it again doesn't drive the count up anymore.
+    response = self.CallWrapped(
+        self.projects_svcr.StarProject, mc, request)
+
+    self.assertTrue(response.starred)
+    self.assertEqual(1, self.services.project_star.CountItemStars(
+        self.cnxn, self.project.project_id))
