@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e98bdd5_2d9fb4e7",
+        "filename": "go/src/infra/appengine/rotang/BROWSE.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-10T02:09:57Z",
+      "side": 1,
+      "message": "This is a pretty chart. :)",
+      "revId": "61f82e35e6148d1a51445cd14f0da3584e21bebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c981300d_1baaceed",
+        "filename": "go/src/infra/appengine/rotang/BROWSE.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-10T02:09:57Z",
+      "side": 1,
+      "message": "Nit: remove trailing whitespace here and below",
+      "revId": "61f82e35e6148d1a51445cd14f0da3584e21bebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5e3c53_bfd9ea99",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-10T02:09:57Z",
+      "side": 1,
+      "message": "Nit: add an s",
+      "range": {
+        "startLine": 350,
+        "startChar": 66,
+        "endLine": 350,
+        "endChar": 67
+      },
+      "revId": "61f82e35e6148d1a51445cd14f0da3584e21bebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
