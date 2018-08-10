@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "46d729d8_38f34e1d",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-10T23:05:17Z",
+      "side": 1,
+      "message": "For analysis, I don\u0027t think we need the exact commit position if the regression range is big enough. If the regression range is only 2, then yes, we need the exact one.\n\nIf the regression range in (100, 150) and the wanted commit position is 125, but we only have 120 or 130, it is pretty good already to use 120 or 130.\n\nThis might need a more though change of how we determine the next commit position to run. That would need some change to the algorithm to pick the next commit position too.",
+      "parentUuid": "b39d0fde_836ca791",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3242e05b_0c7322ba",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -302,6 +326,29 @@
         "startChar": 13,
         "endLine": 192,
         "endChar": 32
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f224c0f_d3b5e3c8",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-10T23:05:17Z",
+      "side": 1,
+      "message": "Where is this pipeline?\n\nCould we call the code there directly instead of starting a new pipeline?\nIf that failed, we could fallback to the compile job below to move on.",
+      "range": {
+        "startLine": 202,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 43
       },
       "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
