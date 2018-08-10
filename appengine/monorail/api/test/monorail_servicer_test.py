@@ -6,8 +6,9 @@
 """Tests for MonorailServicer."""
 
 import unittest
-
+import mock
 import mox
+
 from components.prpc import server
 from components.prpc import codes
 from components.prpc import context
@@ -60,7 +61,7 @@ class UpdateSomethingRequest(testing_helpers.Blank):
   def __init__(self, token, *args, **kwargs):
     super(UpdateSomethingRequest, self).__init__(*args, **kwargs)
     self.trace = testing_helpers.Blank(
-        token=token, reason='', request_id='')
+        token=token, reason='', request_id='', test_account='')
 
 
 class ListSomethingRequest(testing_helpers.Blank):
@@ -68,7 +69,7 @@ class ListSomethingRequest(testing_helpers.Blank):
   def __init__(self, token, *args, **kwargs):
     super(ListSomethingRequest, self).__init__(*args, **kwargs)
     self.trace = testing_helpers.Blank(
-        token=token, reason='', request_id='')
+        token=token, reason='', request_id='', test_account='')
 
 
 
@@ -103,6 +104,7 @@ class MonorailServicerTest(unittest.TestCase):
     self.testbed.activate()
     self.testbed.init_memcache_stub()
     self.testbed.init_datastore_v3_stub()
+    self.testbed.init_user_stub()
 
     self.cnxn = fake.MonorailConnection()
     self.services = service_manager.Services(
@@ -118,6 +120,12 @@ class MonorailServicerTest(unittest.TestCase):
     self.prpc_context = context.ServicerContext()
     self.prpc_context.set_code(codes.StatusCode.OK)
     self.auth = authdata.AuthData(user_id=222L, email='nonmember@example.com')
+
+    self.oauth_patcher = mock.patch(
+        'google.appengine.api.oauth.get_current_user')
+    self.mock_oauth_gcu = self.oauth_patcher.start()
+    self.mock_oauth_gcu.return_value = None
+
 
   def tearDown(self):
     self.mox.UnsetStubs()
@@ -185,18 +193,32 @@ class MonorailServicerTest(unittest.TestCase):
     self.assertTrue(self.svcr.was_called)
     self.assertIsNone(self.svcr.seen_mc.cnxn)  # Because of CleanUp().
 
-  def testGetRequester_Normal(self):
-    """We get the email address of the signed in user."""
+  def testGetRequester_Cookie(self):
+    """We get the email address of the signed in user using cookie auth."""
+    # Signed out.
     self.assertIsNone(self.svcr.GetRequester(self.request))
+
+    # Signed in with cookie auth.
     self.testbed.setup_env(user_email='user@example.com', overwrite=True)
     self.assertEqual('user@example.com', self.svcr.GetRequester(self.request))
+
+  def testGetRequester_Oauth(self):
+    """We get the email address of the signed in user using oauth."""
+    # Signed out.
+    self.assertIsNone(self.svcr.GetRequester(self.request))
+
+    # Signed in with oauth.
+    self.mock_oauth_gcu.return_value = testing_helpers.Blank(
+        email=lambda: 'robot@example.com')
+    self.assertEqual('robot@example.com', self.svcr.GetRequester(self.request))
 
   def testGetRequester_TestAccountOnAppspot(self):
     """Specifying test_account is ignore on deployed server."""
     # pylint: disable=attribute-defined-outside-init
     self.request.trace = testing_helpers.Blank(
         test_account='test@example.com')
-    self.assertIsNone(self.svcr.GetRequester(self.request))
+    with self.assertRaises(exceptions.InputException):
+      self.svcr.GetRequester(self.request)
 
   def testGetRequester_TestAccountOnDev(self):
     """For integration testing, we can set test_account on dev_server."""
@@ -213,7 +235,8 @@ class MonorailServicerTest(unittest.TestCase):
       # pylint: disable=attribute-defined-outside-init
       self.request.trace = testing_helpers.Blank(
           test_account='test@anythingelse.com')
-      self.assertIsNone(self.svcr.GetRequester(self.request))
+      with self.assertRaises(exceptions.InputException):
+        self.svcr.GetRequester(self.request)
     finally:
       settings.dev_mode = orig_dev_mode
 

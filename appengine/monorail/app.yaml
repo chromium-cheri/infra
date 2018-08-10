@@ -56,7 +56,7 @@ handlers:
   secure: always
 
 inbound_services:
-- warmup
+#- warmup
 - mail
 - mail_bounce
 
