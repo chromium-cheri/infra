@@ -7,9 +7,11 @@ package model
 import (
 	"fmt"
 	"io"
+	"sync"
 	"time"
 
 	"golang.org/x/net/context"
+	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"
@@ -216,8 +218,14 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 
 	// Read data from "r" one blob at a time.
 	buf := make([]byte, maxBlobLen)
+
+	var mu sync.Mutex
 	var keys []*datastore.Key
+
 	finished := false
+
+	g, c := errgroup.WithContext(c)
+
 	for !finished {
 		// Read as much as possible into "buf". If we read any data, add another
 		// DataEntry and keep reading.
@@ -235,14 +243,23 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 			return keys, err
 		}
 
-		if count > 0 {
-			dataEntry := &DataEntry{
-				Data:    buf[:count],
-				Created: clock.Get(c).Now().UTC(),
-			}
-			if err := datastore.Put(c, dataEntry); err != nil {
+		if count == 0 {
+			continue
+		}
+
+		dataEntry := &DataEntry{
+			Data:    buf[:count],
+			Created: clock.Get(c).Now().UTC(),
+		}
+
+		g.Go(func() error {
+			err := datastore.Put(c, dataEntry)
+
+			mu.Lock()
+			defer mu.Unlock()
+			if err != nil {
 				logging.WithError(err).Errorf(c, "Failed to put DataEntry #%d.", len(keys))
-				return keys, err
+				return err
 			}
 
 			logging.Fields{
@@ -251,7 +268,12 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 				"id":    dataEntry.ID,
 			}.Debugf(c, "Added data entry.")
 			keys = append(keys, datastore.KeyForObj(c, dataEntry))
-		}
+			return nil
+		})
+	}
+
+	if err := g.Wait(); err != nil {
+		return keys, err
 	}
 
 	return keys, nil
