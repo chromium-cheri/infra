@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c131df_7d37ce58",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T16:02:26Z",
+      "side": 1,
+      "message": "Optional: Build -\u003e BuildBot?",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e800911d_468c9e07",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T16:02:26Z",
+      "side": 1,
+      "message": "Optional: Build -\u003e BuildBot?",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c43aa4b_99b1f330",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T16:02:26Z",
+      "side": 1,
+      "message": "I think you can remove this else to decrease the nest levels to make the code slightly easier to read.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3242e05b_0c7322ba",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T16:02:26Z",
+      "side": 1,
+      "message": "Should we log errors instead and continue falling back to compiling? That way, if there is a bug that makes it fail to get the correct earliest_containing_build, we\u0027re still able to complete the analysis.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 74
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3235b3eb_279f1d24",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T16:02:26Z",
+      "side": 1,
+      "message": "Is this hard to cover?",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 32
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
