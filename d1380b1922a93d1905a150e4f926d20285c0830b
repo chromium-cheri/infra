@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "fa8875d1_a632320f",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T23:19:05Z",
+      "side": 1,
+      "message": "NextCommitPositionPipeline should already have taken care of determining a good commit position to run by the time this pipeline is called. This pipeline\u0027s job is simply to take that commit suggested by NextCommitPositionPipeline (by the time it gets here it\u0027s already been rounded to the nearest builds or isolated targets depending on what\u0027s available) and turning it into an isolate sha.",
+      "parentUuid": "46d729d8_38f34e1d",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3242e05b_0c7322ba",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -344,6 +368,30 @@
       "writtenOn": "2018-08-10T23:05:17Z",
       "side": 1,
       "message": "Where is this pipeline?\n\nCould we call the code there directly instead of starting a new pipeline?\nIf that failed, we could fallback to the compile job below to move on.",
+      "range": {
+        "startLine": 202,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 43
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2bd343_117ca936",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T23:19:05Z",
+      "side": 1,
+      "message": "GetIsolateShaForBuildPipeline is defined in line 92. I\u0027m leaning toward not falling back to compile, as in the worst case if no builds can be found, we compile every revision which can be many data points which will eat tryjob resources.",
+      "parentUuid": "6f224c0f_d3b5e3c8",
       "range": {
         "startLine": 202,
         "startChar": 14,
