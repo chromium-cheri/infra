@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
 // Paths to the required resources relative to the executable directory.
@@ -53,12 +54,15 @@ func main() {
 	}
 	log.Printf("Read FILES data: %#v", input)
 
-	// TODO(diegomtzg): We could specify a certain type of comments to filter out.
+	filters := []string{
+		"-whitespace",
+		"-build/header_guard", // --root must be specified for this check.
+	}
 	cmdName := filepath.Join(exPath, pythonPath)
 	cmdArgs := []string{
 		filepath.Join(exPath, cpplintPath),
 		"--verbose=4",
-		"--filter=-whitespace",
+		fmt.Sprintf("--filter=%s", strings.Join(filters, ",")),
 	}
 	for _, file := range input.Files {
 		cmdArgs = append(cmdArgs, filepath.Join(*inputDir, file.Path))
