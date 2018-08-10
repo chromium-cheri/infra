@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa96cfab_5a82c9c2",
+        "filename": "appengine/findit/model/flake/detection/test/flake_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T23:29:29Z",
+      "side": 1,
+      "message": "It may be better to use assert_called_once_with(args) so you can verify what it got called with too",
+      "range": {
+        "startLine": 73,
+        "startChar": 35,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "8ac0fc2f41e4a156866829730565b940e00929a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
