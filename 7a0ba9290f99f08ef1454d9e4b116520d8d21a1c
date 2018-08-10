@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10777c79_610f8883",
+        "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-10T18:40:53Z",
+      "side": 1,
+      "message": "this can be made to fit using parenthesis e.g. (\n    \u0027https://findit-for-me.com/flake/detection/\u0027\n    \u0027show-flake?key\u003d...\u0027\n    \u0027....\u0027)",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 169
+      },
+      "revId": "7a0ba9290f99f08ef1454d9e4b116520d8d21a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
