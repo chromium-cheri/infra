@@ -7,13 +7,40 @@ import argparse
 import errno
 import json
 import logging
-import urllib2
+import os
+import sys
+
+
+monorail_dir = os.path.dirname(os.path.abspath(__file__ + '/..'))
+third_party_path = os.path.join(monorail_dir, 'third_party')
+if third_party_path not in sys.path:
+  sys.path.insert(0, third_party_path)
+
+import httplib2
+from oauth2client.file import Storage
 
 
 URL_BASE = 'http://localhost:8080/prpc/'
 
+print 111
+
+def make_http(args):
+  http = httplib2.Http()
+
+  print 222
+
+  if True:
+    storage = Storage('monorail-jrobbins4-d1ee53823376.json')
+    print 2221
+    credentials = storage.get()
+    print 2223
+    http = credentials.authorize(http)
+    print 2224
+
+  return http
 
 def make_call(service, method, json_body, args):
+  print 333
   body = json.loads(json_body)
   if args.test_account or args.xsrf_token:
     body['trace'] = {}
@@ -21,17 +48,21 @@ def make_call(service, method, json_body, args):
     body['trace']['token'] = args.xsrf_token
 
   url = '%s%s/%s' % (URL_BASE, service, method)
-  request = urllib2.Request(url)
-  request.add_header('Content-Type', 'application/json')
-  request.add_header('Accept', 'application/json')
+  http = make_http(args)
+  print 444
+  headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      }
   body = json.dumps(body)
-  request.add_data(body)
+  print 555
 
   logging.debug('Body: %r' % body)
   try:
-    contents = urllib2.urlopen(request).read()
+    response, contents = http.request(
+        url, method='POST', body=body, headers=headers)
     logging.info('Received response: %s', contents)
-  except urllib2.URLError as e:
+  except httplib2.HttpLib2Error as e:
     if hasattr(e.reason, 'errno') and e.reason.errno == errno.ECONNREFUSED:
       print '[Error] Could not reach server. Is it running?'
     else:
