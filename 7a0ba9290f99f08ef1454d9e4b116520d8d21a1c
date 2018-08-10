@@ -22,6 +22,30 @@
       "revId": "7a0ba9290f99f08ef1454d9e4b116520d8d21a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12cc1c1_4db23564",
+        "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-10T21:48:43Z",
+      "side": 1,
+      "message": "Good point! And actually, it is more reasonable to use flake.key.urlsafe instead of the exact string.",
+      "parentUuid": "10777c79_610f8883",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 169
+      },
+      "revId": "7a0ba9290f99f08ef1454d9e4b116520d8d21a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
