@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "632f8f54_d0e4d4a5",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-11T00:35:58Z",
+      "side": 1,
+      "message": "Ack.\n\nCould we do below:\n\nIf not targets:\n  try step_util.GetValidBoundingBuildsForStep\n  return\n\nIf targets:\n  checking\n\nother code.",
+      "parentUuid": "fa8875d1_a632320f",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3242e05b_0c7322ba",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -392,6 +416,30 @@
       "side": 1,
       "message": "GetIsolateShaForBuildPipeline is defined in line 92. I\u0027m leaning toward not falling back to compile, as in the worst case if no builds can be found, we compile every revision which can be many data points which will eat tryjob resources.",
       "parentUuid": "6f224c0f_d3b5e3c8",
+      "range": {
+        "startLine": 202,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 43
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c59ff05_1f5d5c23",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-11T00:35:58Z",
+      "side": 1,
+      "message": "Good point on not to fall back to always compiling.\n\nBut could we just call swarming.GetIsolatedShaForStep directly here?\n\nThe code looks complex with the new pipeline.",
+      "parentUuid": "9a2bd343_117ca936",
       "range": {
         "startLine": 202,
         "startChar": 14,
