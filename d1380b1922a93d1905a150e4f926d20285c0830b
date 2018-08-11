@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "98681945_33cc9279",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-11T00:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632f8f54_d0e4d4a5",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3242e05b_0c7322ba",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 2
@@ -440,6 +464,30 @@
       "side": 1,
       "message": "Good point on not to fall back to always compiling.\n\nBut could we just call swarming.GetIsolatedShaForStep directly here?\n\nThe code looks complex with the new pipeline.",
       "parentUuid": "9a2bd343_117ca936",
+      "range": {
+        "startLine": 202,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 43
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688eac97_c22444bf",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-11T00:59:58Z",
+      "side": 1,
+      "message": "We had a similar discussion before with team, but as it turns out due to current limitations in GeneratorPipeline we can\u0027t use \"return swarming.GetIsolateShaOutput()\" or \"yield swarming.GetIsolateShaOutput\" due to it not being a pipeline future, so the only way around it is to wrap the function call in a SynchronousPipeline as is done here.",
+      "parentUuid": "1c59ff05_1f5d5c23",
       "range": {
         "startLine": 202,
         "startChar": 14,
