@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d0c6626_74d03336",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-11T01:17:38Z",
+      "side": 1,
+      "message": "you mean it\u0027s a blocklist? Because \u0027filter\u0027 is a bit generic here.",
+      "revId": "9e2a3171578102a2558e68bc982da2db8d7d98cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce3f392_eb7f162a",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-11T01:17:38Z",
+      "side": 1,
+      "message": "It\u0027s abusing Sprintf a bit, the following would work as well:\n\n  \"--filter\u003d\" + strings.Join(filters, \",\"),",
+      "revId": "9e2a3171578102a2558e68bc982da2db8d7d98cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
