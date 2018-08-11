@@ -497,6 +497,30 @@
       "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c98875_25302545",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-11T01:13:06Z",
+      "side": 1,
+      "message": "hm, OK. We need to think about how to rework the code here to separate those sync code path and async code path.",
+      "parentUuid": "688eac97_c22444bf",
+      "range": {
+        "startLine": 202,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 43
+      },
+      "revId": "d1380b1922a93d1905a150e4f926d20285c0830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
