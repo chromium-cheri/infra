@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dc11cb66_8c88fb2c",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-13T16:36:05Z",
+      "side": 1,
+      "message": "My thought was not to resuse, but more to keep the model simple. The refactoring mentioned below sgtm.",
+      "parentUuid": "bd0d2276_b33a52f9",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "8ac0fc2f41e4a156866829730565b940e00929a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f6b7e00_398a31d2",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "a86fdeec_54254a47",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-13T16:36:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad201dd8_77af2b1e",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "8ac0fc2f41e4a156866829730565b940e00929a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b535b4f_b7113d36",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
@@ -272,6 +320,30 @@
       "side": 1,
       "message": "This may not be the best place to discuss this. I\u0027ll start a email thread.",
       "parentUuid": "3b535b4f_b7113d36",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 57
+      },
+      "revId": "8ac0fc2f41e4a156866829730565b940e00929a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c5e275_d6ac7d9c",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-13T16:36:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fe0fb97_5f1db95e",
       "range": {
         "startLine": 80,
         "startChar": 15,
