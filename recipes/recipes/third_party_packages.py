@@ -4,140 +4,110 @@
 
 """This recipe builds and packages third party software, such as Git."""
 
+import hashlib
+
 from recipe_engine.recipe_api import Property
+from recipe_engine.config import ConfigList, ConfigGroup, Single, List
 
 
 DEPS = [
-  'depot_tools/cipd',
-  'depot_tools/gitiles',
+  'recipe_engine/file',
+  'recipe_engine/path',
   'recipe_engine/platform',
-  'recipe_engine/properties',
   'recipe_engine/runtime',
   'recipe_engine/step',
+
+  'depot_tools/cipd',
+  'depot_tools/git',
+
   'third_party_packages',
 ]
 
+
 PROPERTIES = {
-  'cross_platform': Property(
+  'package_locations': Property(
+      help=('URL of repo containing package definitions.'
+            'Cross-compiling requires docker on $PATH.'),
+      kind=ConfigList(
+        lambda: ConfigGroup(
+          repo=Single(str),
+          ref=Single(str, required=False),
+          subdir=Single(str),
+        ),
+      )
+  ),
+  'to_build': Property(
+    help=(
+      'The names of the packages to build and upload. Leave empty to build '
+      'and upload all known packages. Version should be like "1.2.3", or '
+      '"latest" to resolve the latest known version from source.'),
+    kind=ConfigList(
+      lambda: ConfigGroup(
+        name=Single(str),
+        version=Single(str),
+      )),
+    default=(),
+  ),
+  'platform': Property(
       kind=str, default=None,
-      help=('Target cross-compile platform. Must be in '
-            '("linux-arm64", "linux-armv6l", "linux-mips32", "linux-mips64"). '
-            'Requires working docker implementation on $PATH.')),
+      help=(
+        'Target platform. Must be a valid CIPD ${platform}. Cross-compiling '
+        'requires docker on $PATH.')),
 }
 
-def RunSteps(api, cross_platform):
-  api.third_party_packages.init_cross_platform(cross_platform)
-  api.third_party_packages.dry_run = api.runtime.is_experimental
-  if not api.runtime.is_experimental and not api.runtime.is_luci:
-    # TODO(Tandrii): delete with buildbot.
-    api.cipd.set_service_account_credentials(
-        api.cipd.default_bot_service_account_credentials)
 
-  with api.step.defer_results():
-    with api.step.nest('python'):
-      api.third_party_packages.python.package()
-    with api.step.nest('git'):
-      api.third_party_packages.git.package()
-    with api.step.nest('gcloud'):
-      api.third_party_packages.gcloud.package()
-    with api.step.nest('gsutil'):
-      api.third_party_packages.gsutil.package()
-    with api.step.nest('ninja'):
-      api.third_party_packages.ninja.package()
-    with api.step.nest('cmake'):
-      api.third_party_packages.cmake.package()
-    with api.step.nest('swig'):
-      api.third_party_packages.swig.package()
-    with api.step.nest('go'):
-      api.third_party_packages.go.package()
-    with api.step.nest('dep'):
-      api.third_party_packages.dep.package()
+def RunSteps(api, package_locations, to_build, platform):
+  package_repos = api.path['cache'].join('builder', 'package_repos')
+  current_repos = set(p.pieces[-1] for p in api.file.glob_paths(
+    'read cached checkouts', package_repos, '*',
+    test_data=[
+      package_repos.join('deadbeef'),
+      package_repos.join('badc0ffe'),
+    ]
+  ))
+
+  actual_repos = set()
+  with api.step.nest('load packages from desired repos'):
+    for pl in package_locations:
+      repo = pl['repo']
+      ref = pl.get('ref', 'refs/heads/master')
+      subdir = pl['subdir']
+
+      hash_name = hashlib.sha1("%s:%s" % (repo, ref)).hexdigest()
+      actual_repos.add(hash_name)
+
+      checkout_path = package_repos.join(hash_name)
+      api.git.checkout(
+        repo, ref, checkout_path,
+        submodules=False, use_git_cache=True)
+
+      api.third_party_packages.load_packages_from_path(
+        checkout_path.join(*subdir.split('/')))
+
+  with api.step.nest('remove unused repos'):
+    leftovers = current_repos - actual_repos
+    for hash_name in leftovers:
+      api.file.rmtree('rm %s' % (hash_name,),
+                      package_locations.join(hash_name))
+
+  if not platform:
+    # NOTE: If you want something else, pass it explicitly to the recipe.
+    platform = '%s-%s' % (
+      { # platform name -> GOOS
+        'linux': 'linux',
+        'win': 'windows',
+        'mac': 'mac',
+      }[api.platform.name],
+      { # bitness -> GOARCH
+        ('intel', 32): '386',
+        ('intel', 64): 'amd64',
+      }[(api.platform.arch, api.platform.bits)]
+    )
+
+  api.third_party_packages.ensure_uploaded(to_build, platform)
 
 
 def GenTests(api):
-  def GenTestData():
-    platform = 'linux-amd64'
-    def cipd_search(parent_step, package_name, version):
-      return api.step_data(
-          '%s.cipd search %s version:%s' % (
-              parent_step, package_name, version),
-          api.cipd.example_search(
-              package_name,
-              instances=0))
-
-    return (
-      api.platform.name('linux') +
-      api.platform.bits(64) +
-      api.step_data('git.refs',
-        api.gitiles.make_refs_test_data('refs/tags/v2.12.2.2')) +
-      cipd_search(
-        'git',
-        api.third_party_packages.git.PACKAGE_PREFIX + platform,
-        '2.12.2.2' + api.third_party_packages.git.PACKAGE_VERSION_SUFFIX) +
-      api.step_data('python.refs',
-        api.gitiles.make_refs_test_data('refs/tags/v2.1.2')) +
-      cipd_search(
-        'python',
-        api.third_party_packages.python.PACKAGE_PREFIX + platform,
-        '2.1.2' + api.third_party_packages.python.PACKAGE_VERSION_SUFFIX) +
-      cipd_search(
-        'gcloud',
-        api.third_party_packages.gcloud.PACKAGE_TEMPLATE % {
-          'platform': platform,
-        },
-        '1.2.3' + api.third_party_packages.gcloud.PACKAGE_VERSION_SUFFIX) +
-      cipd_search(
-        'gsutil',
-        api.third_party_packages.gsutil.PACKAGE_NAME,
-        '4.21' + api.third_party_packages.gsutil.PACKAGE_VERSION_SUFFIX) +
-      api.step_data('ninja.refs',
-        api.gitiles.make_refs_test_data('refs/tags/v1.7.2')) +
-      cipd_search(
-        'ninja',
-        api.third_party_packages.ninja.PACKAGE_PREFIX + platform,
-        '1.7.2' + api.third_party_packages.ninja.PACKAGE_VERSION_SUFFIX) +
-      api.step_data('cmake.refs',
-        api.gitiles.make_refs_test_data('refs/tags/v3.9.1')) +
-      cipd_search(
-        'cmake',
-        api.third_party_packages.cmake.PACKAGE_PREFIX + platform,
-        '3.9.1' + api.third_party_packages.cmake.PACKAGE_VERSION_SUFFIX) +
-      api.step_data('swig.refs',
-        api.gitiles.make_refs_test_data('refs/tags/rel-3.0.12')) +
-      cipd_search(
-        'swig',
-        api.third_party_packages.swig.PACKAGE_PREFIX + platform,
-        '3.0.12' + api.third_party_packages.swig.PACKAGE_VERSION_SUFFIX) +
-      cipd_search(
-        'go',
-        api.third_party_packages.go.PACKAGE_TEMPLATE % {
-          'platform': platform,
-        },
-        '1.2.3' + api.third_party_packages.go.PACKAGE_VERSION_SUFFIX) +
-      api.step_data('dep.refs',
-        api.gitiles.make_refs_test_data('refs/tags/v0.3.1')) +
-      cipd_search(
-        'dep',
-        api.third_party_packages.dep.PACKAGE_PREFIX + platform,
-        '0.3.1' + api.third_party_packages.dep.PACKAGE_VERSION_SUFFIX)
-    )
-
   yield (
       api.test('basic') +
-      GenTestData() +
       api.runtime(is_luci=True, is_experimental=False))
-
-  yield (
-      api.test('basic-buildbot') +
-      GenTestData())
-
-  yield (
-      api.test('dry_run') +
-      GenTestData() +
-      api.runtime(is_luci=True, is_experimental=True))
-
-  yield (
-      api.test('cross_compile') +
-      api.properties(cross_platform='linux-arm64') +
-      GenTestData() +
-      api.runtime(is_luci=True, is_experimental=True))
