@@ -23,6 +23,8 @@ import (
 // The current format is {path}:{line}:{column} [{category}/{symbol}] {msg}
 var msgRegex = regexp.MustCompile(`^(.+?):([0-9]+):([0-9]+) \[(.+)/(.+)\] (.+)$`)
 
+const msgTemplate = "{path}:{line}:{column} [{category}/{symbol}] {msg}"
+
 // Paths to the required resources relative to the executable directory.
 const (
 	pythonPath        = "python/bin/python"
@@ -64,11 +66,12 @@ func main() {
 	// Invoke Pylint on the given paths.
 	// In the output, we want relative paths from the repository root, which
 	// will be the same as relative paths from the input directory root.
-	// TODO(qyearsley): Specify the output format with a flag so that
-	// the output format doesn't depend on the pylintrc file.
 	cmdName := filepath.Join(exPath, pythonPath)
-	cmdArgs := []string{filepath.Join(exPath, pylintPath), "--rcfile",
-		filepath.Join(exPath, "pylintrc")}
+	cmdArgs := []string{
+		filepath.Join(exPath, pylintPath),
+		fmt.Sprintf(`--rcfile="%s"`, filepath.Join(exPath, "pylintrc")),
+		fmt.Sprintf(`--msg-template="%s"`, msgTemplate),
+	}
 	for _, file := range files {
 		cmdArgs = append(cmdArgs, filepath.Join(*inputDir, file.Path))
 	}
