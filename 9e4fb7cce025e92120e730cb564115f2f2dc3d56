@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b655d062_3c159f47",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue-dialog.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-13T16:30:17Z",
+      "side": 1,
+      "message": "does this work if there\u0027s just a localId (no \u003cproject\u003e:) match in the regex?",
+      "revId": "9e4fb7cce025e92120e730cb564115f2f2dc3d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41758a93_9672231d",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-13T16:30:17Z",
+      "side": 1,
+      "message": "+ a bunch! But do be careful to not turn it into metaprogramming if you go down this route.",
+      "revId": "9e4fb7cce025e92120e730cb564115f2f2dc3d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
