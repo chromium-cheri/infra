@@ -16,6 +16,24 @@
       "revId": "76697e9579c74acc65add0234c0b732124322472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201ae6be_106ad0c4",
+        "filename": "appengine/monorail/doc/example.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 0,
+      "message": "Yes.  I tried to follow this example and found that it hung.  The storage.get() method body starts by doing acquire_lock(), so doing it twice makes it hang.",
+      "parentUuid": "7ee2c1aa_557a84f1",
+      "revId": "76697e9579c74acc65add0234c0b732124322472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

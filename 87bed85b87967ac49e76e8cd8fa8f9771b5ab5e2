@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cef7ded_5888044e",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc72f44_ce18f647",
+      "range": {
+        "startLine": 162,
+        "startChar": 26,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3813b432_2f0d46c2",
         "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b35cd357_5d896711",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3813b432_2f0d46c2",
+      "range": {
+        "startLine": 303,
+        "startChar": 7,
+        "endLine": 303,
+        "endChar": 19
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c6fb0ba_26f57bc8",
         "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-13T02:32:29Z",
       "side": 1,
       "message": "A requester",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2d1211_4cc69bf0",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Re-wrote docstring.",
+      "parentUuid": "6c6fb0ba_26f57bc8",
       "range": {
         "startLine": 325,
         "startChar": 7,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8b559c83_27995119",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8184615a_9d4085d7",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c146f039_058e8eb7",
         "filename": "appengine/monorail/api/test_call",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb081c22_ddecdae4",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c146f039_058e8eb7",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "39f9c466_0bd3343b",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba8b9bf_32d5ff4b",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02f51dbd_b2afb5bc",
         "filename": "appengine/monorail/api/test_call",
         "patchSetId": 4
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3a36b1a4_cd75edf2",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f51dbd_b2afb5bc",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f64aa9d_f2202ab0",
         "filename": "appengine/monorail/api/test_call",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2018-08-13T19:13:07Z",
       "side": 1,
       "message": "Do we all have to do this? \nCan we choose one service account that monorail devs can all do tests with.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739d8204_b4c6df55",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Yes, I added --use_app_credentials and an example for how to do that.",
+      "parentUuid": "9f64aa9d_f2202ab0",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "3d1dbe34_52239fad",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22722fa0_29679e23",
+      "range": {
+        "startLine": 121,
+        "startChar": 23,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0d989fc_767d752b",
         "filename": "appengine/monorail/app.yaml",
         "patchSetId": 4
@@ -220,6 +436,24 @@
       "writtenOn": "2018-08-13T02:32:29Z",
       "side": 1,
       "message": "Looks like this was left in",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0483688_c2ab8008",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Reverted all the .yaml files.",
+      "parentUuid": "c0d989fc_767d752b",
       "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -243,6 +477,24 @@
     },
     {
       "key": {
+        "uuid": "14cab58c_34d7d163",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8621e199_dd85535a",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd318701_b0de70f7",
         "filename": "appengine/monorail/module-latency-insensitive.yaml",
         "patchSetId": 4
@@ -260,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "6b4b5d01_f5069180",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd318701_b0de70f7",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f894a48_e85e2037",
         "filename": "appengine/monorail/third_party/cachetools",
         "patchSetId": 4
@@ -271,6 +541,24 @@
       "writtenOn": "2018-08-13T02:32:29Z",
       "side": 1,
       "message": "Maybe this CL needs a rebase?",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3902050_9a67ca46",
+        "filename": "appengine/monorail/third_party/cachetools",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-13T21:14:45Z",
+      "side": 1,
+      "message": "No, I needed to add all these third party files to make service accounts work.",
+      "parentUuid": "5f894a48_e85e2037",
       "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
