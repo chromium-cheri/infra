@@ -34,6 +34,10 @@ const (
 	// BypassSentinel must be the BypassENV value (verbatim) in order to trigger
 	// vpython bypass.
 	BypassSentinel = "manually managed python not supported by chrome operations"
+
+	// ServiceURLENV is an environment variable that is used to override cipd
+	// service url.
+	ServiceURLENV = "VPYTHON_SERVICE_URL"
 )
 
 var cipdPackageLoader = cipd.PackageLoader{
@@ -86,6 +90,10 @@ func mainImpl(c context.Context, argv []string, env environ.Env) int {
 			logging.WithError(err).Warningf(c,
 				"Failed to resolve user home directory. No CIPD cache will be enabled.")
 		}
+	}
+
+	if serviceURL, ok := env.Get(ServiceURLENV); ok {
+		cipdPackageLoader.Options.ServiceURL = serviceURL
 	}
 
 	// Determine if we're bypassing "vpython".
