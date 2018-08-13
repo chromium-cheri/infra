@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d39ddf65_e8d5bba0",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-13T16:59:25Z",
+      "side": 1,
+      "message": "\"Filter\" is a very generic word, but I still think it makes sense here.\n\nThis list could also include \"+category\" entries to enable some warnings, e.g. \"-whitespace\", \"+whitespace/tab\". This is meant to be the list to use for the \"--filter\" argument to cpplint. I\u0027d like to later allow this list to be overridden by a flag passed to cpplint_parser, so that the filter list can be specified in the project config.",
+      "parentUuid": "6d0c6626_74d03336",
+      "revId": "9e2a3171578102a2558e68bc982da2db8d7d98cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cce3f392_eb7f162a",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "9e2a3171578102a2558e68bc982da2db8d7d98cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff79f33_1a3f5937",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-13T16:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce3f392_eb7f162a",
+      "revId": "9e2a3171578102a2558e68bc982da2db8d7d98cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
