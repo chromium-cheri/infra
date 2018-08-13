@@ -61,7 +61,7 @@ func (s buildbucketServer) Trigger(c context.Context, params *TriggerParameters)
 		"params": req.ParametersJson,
 	}.Infof(c, "[buildbucket] Trigger request.")
 	res, err := buildbucketService.Put(req).Context(c).Do()
-	if err != nil || res.Build == nil {
+	if err != nil || res == nil || res.Build == nil {
 		return nil, errors.Annotate(err, "failed to trigger buildbucket build").Err()
 	}
 
