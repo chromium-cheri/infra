@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c873acab_de8007d9",
+        "filename": "go/src/infra/appengine/test-results/model/test_file.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-13T16:00:02Z",
+      "side": 1,
+      "message": "Please make this a named constant, Needn\u0027t be exported but add a comment about what it\u0027s for at least.",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 28
+      },
+      "revId": "d3317fdbe203f191bc755b01a55bf7d564c1ddcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
