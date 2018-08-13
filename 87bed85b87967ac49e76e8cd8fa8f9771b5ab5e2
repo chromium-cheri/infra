@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dc72f44_ce18f647",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "Should this be \"if we don\u0027t want to\"?",
+      "range": {
+        "startLine": 162,
+        "startChar": 26,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3813b432_2f0d46c2",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "A requester",
+      "range": {
+        "startLine": 303,
+        "startChar": 7,
+        "endLine": 303,
+        "endChar": 19
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c6fb0ba_26f57bc8",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "A requester",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8184615a_9d4085d7",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure how these will be formatted on Gitiles but can these be formatted as code? E.g.\n\n`./api/test_call monorail.Projects ListComponents \u0027{\"project_name\": \"monorail\", \"include_admin_info\": true}\u0027`",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c146f039_058e8eb7",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "s/incognitio/incognito/",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba8b9bf_32d5ff4b",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "Can this be more specific on how to find it? What variable is it assigned to?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f51dbd_b2afb5bc",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "signed-in",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22722fa0_29679e23",
+        "filename": "appengine/monorail/api/test_call",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "I think it\u0027d be more precise if this were called `host` or `hostname`",
+      "range": {
+        "startLine": 121,
+        "startChar": 23,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d989fc_767d752b",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "Looks like this was left in",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8621e199_dd85535a",
+        "filename": "appengine/monorail/module-besearch.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "Here too",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd318701_b0de70f7",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f894a48_e85e2037",
+        "filename": "appengine/monorail/third_party/cachetools",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-13T02:32:29Z",
+      "side": 1,
+      "message": "Maybe this CL needs a rebase?",
+      "revId": "87bed85b87967ac49e76e8cd8fa8f9771b5ab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
