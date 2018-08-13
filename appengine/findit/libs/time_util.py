@@ -47,12 +47,12 @@ def FormatTimedelta(delta):
   return '%02d:%02d:%02d' % (hours, minutes, seconds)
 
 
-def FormatDatetime(date):
+def FormatDatetime(date, format_template='%Y-%m-%d %H:%M:%S UTC'):
   """Returns a string representing the given UTC datetime."""
   if not date:
     return None
   else:
-    return date.strftime('%Y-%m-%d %H:%M:%S UTC')
+    return date.strftime(format_template)
 
 
 def DatetimeFromString(date):

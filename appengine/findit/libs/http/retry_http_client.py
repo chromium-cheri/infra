@@ -138,7 +138,7 @@ class RetryHttpClient(object):
   def Get(self,
           url,
           params=None,
-          timeout_seconds=60,
+          timeout_seconds=180,
           max_retries=5,
           retry_backoff=1.5,
           headers=None):
@@ -169,7 +169,7 @@ class RetryHttpClient(object):
   def Post(self,
            url,
            data,
-           timeout_seconds=60,
+           timeout_seconds=180,
            max_retries=5,
            retry_backoff=1.5,
            headers=None):
