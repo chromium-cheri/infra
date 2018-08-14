@@ -17,6 +17,24 @@
       "revId": "e3c5bef8311c09f507aba285a705c120022c6eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd2c398e_42bdab9f",
+        "filename": "appengine/monorail/framework/test/sorting_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-14T22:54:28Z",
+      "side": 1,
+      "message": "Ack.\nMaybe add the # pylint comment, and why we keep it?",
+      "parentUuid": "7fe3afd8_74dca162",
+      "revId": "e3c5bef8311c09f507aba285a705c120022c6eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
