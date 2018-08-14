@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6e738db_ff140b0f",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-14T06:17:44Z",
+      "side": 1,
+      "message": "can we use go:generate?\n\ne.g. in gen.go (or \u003cany\u003e.go)\n\n//go:generate protoc --go_out\u003d./ ninjalog.proto\n\nso run\n $ ./goenv.sh go generate ninjalog\n\n?",
+      "revId": "077a95e932645de7ed0e7ab3bfd7d1e5536248d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
