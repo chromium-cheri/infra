@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81c92901_5018a77d",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-14T23:12:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55112461_b88c9784",
+      "revId": "7a53c4c025b5d810dcc59d1032a9ac34e0524f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "948e69dd_63928f2d",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "side": 1,
       "message": ":/",
       "parentUuid": "948e69dd_63928f2d",
+      "revId": "7a53c4c025b5d810dcc59d1032a9ac34e0524f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9875033a_ee752698",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-14T23:12:02Z",
+      "side": 1,
+      "message": "Well, I guess it\u0027s true that there aren\u0027t many cases like that; even for beng@ (the most commonly occuring username that\u0027s in the dictionary of possible misspellings), almost all of the occurrences are TODO(beng).",
+      "parentUuid": "0b166e05_d9c51e64",
       "revId": "7a53c4c025b5d810dcc59d1032a9ac34e0524f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
