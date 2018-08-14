@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "948e69dd_63928f2d",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-14T22:47:33Z",
+      "side": 1,
+      "message": "I know for usernames we decided to avoid flagging TODOs and email addresses, but sometimes usernames do appear in comments separate from TODOs and email addresses, e.g. https://cs.chromium.org/chromium/src/ui/views/view_unittest.cc?l\u003d2375",
+      "revId": "7a53c4c025b5d810dcc59d1032a9ac34e0524f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
