@@ -18,6 +18,8 @@
 package simulation
 
 import (
+	"github.com/golang/protobuf/ptypes/duration"
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"fmt"
 	"time"
 
@@ -47,6 +49,9 @@ func NewSimulation(c *Config, t0 time.Time) *State {
 	return &State{
 		Generators: gens,
 		QsState:    s,
+		RequestDurations: make(map[string]*duration.Duration),
+		WorkerFinishTimes: make(map[string]*timestamp.Timestamp),
+		Time: tsTs(t0),
 	}
 }
 
@@ -55,6 +60,7 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 		t := tT(state.Time)
 		t = t.Add(step)
 		state.Time = tsTs(t)
+		fmt.Println("Tick at time ", t)
 		// Run through workload generators.
 		for j, g := range state.Generators {
 			w := config.Workloads[j]
@@ -85,7 +91,7 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 		// Run through scheduler.
 		muts := scheduler.QuotaSchedule(state.QsState, config.QsConfig)
 		for m := range muts {
-			fmt.Printf("Applying scheduler mutation %+v", m)
+			fmt.Printf("Applying scheduler mutation %+v\n", m)
 			switch m.(type) {
 			case *mutaters.AssignIdleWorker:
 				x := m.(*mutaters.AssignIdleWorker)
@@ -105,15 +111,12 @@ func startTask(state *State, config *Config, t time.Time, reqId string, workerId
 	}
 	finishTime := t.Add(tD(dur))
 
-	req, ok := state.QsState.Requests[reqId]
-	if !ok {
-		panic(fmt.Sprintf("No request known for id %s", reqId))
-	}
-
 	w, ok := state.QsState.Workers[workerId]
 	if !ok {
 		panic(fmt.Sprintf("No worker known for worker id %s", workerId))
 	}
+
+
 
 	// TODO: Consider whether this should actually be a task-labels-are-subset-
 	// of-worker check, instead of set equality.

@@ -25,5 +25,5 @@ func main() {
 	c := simulation.DefaultConfig()
 	s := simulation.NewSimulation(c, time.Now())
 
-	simulation.RunSimulation(s, c, time.Second, 1000)
+	simulation.RunSimulation(s, c, time.Second, 10000)
 }
