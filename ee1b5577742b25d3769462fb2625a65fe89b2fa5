@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a613b7fc_a61c620b",
+        "filename": "appengine/chromium_build_stats/Makefile~",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-14T07:09:22Z",
+      "side": 1,
+      "message": "Please remove this backup file.",
+      "revId": "ee1b5577742b25d3769462fb2625a65fe89b2fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d81e41_92c2f9a9",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-14T07:09:22Z",
+      "side": 1,
+      "message": "(nit) `\u003d 2` (add space between \u003d and 2)",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "ee1b5577742b25d3769462fb2625a65fe89b2fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
