@@ -14,7 +14,7 @@
 
 // Package simulation implements a simulation engine for the quota scheduler,
 // which allows one the scheduling algorithm under various workloads and account
-// configurations .
+// configurations.
 package simulation
 
 import (
@@ -60,6 +60,7 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 			w := config.Workloads[j]
 			reqs, durs := g.advanceTo(t, w)
 			for k, req := range reqs {
+				fmt.Printf("Adding request %s\n", req.Id)
 				dur := durs[k]
 				state.QsState.Requests[req.Id] = &req
 				state.RequestDurations[req.Id] = dD(dur)
@@ -84,7 +85,7 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 		// Run through scheduler.
 		muts := scheduler.QuotaSchedule(state.QsState, config.QsConfig)
 		for m := range muts {
-			fmt.Printf("Applying scheduler mutation %v", m)
+			fmt.Printf("Applying scheduler mutation %+v", m)
 			switch m.(type) {
 			case *mutaters.AssignIdleWorker:
 				x := m.(*mutaters.AssignIdleWorker)

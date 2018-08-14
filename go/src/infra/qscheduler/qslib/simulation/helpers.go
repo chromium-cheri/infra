@@ -4,11 +4,14 @@ import (
 	"context"
 	"fmt"
 	"time"
-)
-import (
+
 	"github.com/golang/protobuf/ptypes"
 	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/golang/protobuf/ptypes/timestamp"
+
+	"infra/qscheduler/qslib/types"
+	"infra/qscheduler/qslib/types/account"
+	"infra/qscheduler/qslib/types/vector"
 )
 
 func tsTs(t time.Time) *timestamp.Timestamp {
@@ -77,4 +80,30 @@ func stringStream(ctx context.Context, prefix string) <-chan string {
 		}
 	}()
 	return images
+}
+
+func DefaultConfig() *Config {
+	return &Config{
+		NumWorkers:       10,
+		ProvisioningTime: dD(5 * time.Minute),
+		QsConfig: &types.Config{
+			AccountConfigs: map[string]*account.Config{
+				"a1": &account.Config{
+					ChargeRate: vector.New(5, 5, 5),
+					MaxBalance: vector.New(15, 15, 15),
+					MaxFanout:  5,
+				},
+			},
+		},
+		Workloads: []*Workload{
+			&Workload{
+				AccountId:      "a1",
+				CyclesPerImage: 1,
+				Duration:       dD(5 * time.Minute),
+				Num:            20,
+				Period:         dD(30 * time.Minute),
+				Tag:            "a1_burst",
+			},
+		},
+	}
 }
