@@ -73,11 +73,24 @@ class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
     assert analysis
 
     if not issue_tracking_service.ShouldFileBugForAnalysis(analysis):
-      existing_test_bug_id = (
+      custom_field_bug_id = (
           issue_tracking_service.GetExistingBugIdForCustomizedField(
               analysis.test_name))
-      if existing_test_bug_id and not analysis.bug_id:
-        analysis.Update(bug_id=existing_test_bug_id)
+      if custom_field_bug_id and not analysis.bug_id:
+        analysis.Update(bug_id=custom_field_bug_id)
+        return
+
+      label_bug_id = issue_tracking_service.GetOpenBugIdForLabel(
+          label=analysis.test_name)
+      if label_bug_id and not analysis.bug_id:
+        analysis.Update(bug_id=label_bug_id)
+        return
+
+      test_name_bug = issue_tracking_service.GetExistingOpenBugForTest(
+          analysis.test_name)
+      if test_name_bug and not analysis.bug_id:
+        analysis.Update(bug_id=test_name_bug.id)
+
       return
 
     most_recent_build_number = build_util.GetLatestBuildNumber(

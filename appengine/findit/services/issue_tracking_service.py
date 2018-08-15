@@ -131,9 +131,23 @@ def _GetOpenIssues(query, monorail_project):
 def OpenBugAlreadyExistsForLabel(
     test_name, monorail_project=flake_constants.CHROMIUM_PROJECT_NAME):
   """Returns True if the bug with the given label exists on monorail."""
-  assert test_name
-  open_issues = _GetOpenIssues('label:%s' % test_name, monorail_project)
-  return len(open_issues) > 0
+  return GetOpenBugIdForLabel(test_name, monorail_project) is not None
+
+
+def GetOpenBugIdForLabel(
+    label, monorail_project=flake_constants.CHROMIUM_PROJECT_NAME):
+  """Returns the id of the bug matches the given label.
+
+  Args:
+    label: The label to search for.
+    monorail_project: The monorail project to search for.
+
+  Returns:
+    Id of the bug if it exists, otherwise, None.
+  """
+  assert label, 'Bug label cannot be None or empty.'
+  open_issues = _GetOpenIssues('label:%s' % label, monorail_project)
+  return open_issues[0].id if open_issues else None
 
 
 def OpenBugAlreadyExistsForId(bug_id, project_id='chromium'):
