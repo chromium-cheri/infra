@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1095b1c7_1df81fa1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-15T21:31:03Z",
+      "side": 1,
+      "message": "double check: will this remove the existing labels?",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "5e3ebbc582e2e7ebfe696f9b2bfb6b5598f09278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
