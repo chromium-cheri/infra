@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be3714bc_d8d73280",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "fix comment about return value",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfaa7559_f28b13a5",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/helpers.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "446b9833_3e2ecc25",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "sentence fragment",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63343df7_ec644895",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "group imports properly",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a98c7_f9e35aad",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "drop",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5d4970_27451f44",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-15T22:22:08Z",
+      "side": 1,
+      "message": "rename to MaxChargeSeconds",
+      "revId": "16993bb8529fb9e33e51a910c50c692dacfcf3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
