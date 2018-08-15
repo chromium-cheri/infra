@@ -77,7 +77,9 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearch')
     frontendsearchpipeline._StartBackendSearch(
       self.mr, ['proj'], [789], mox.IsA(tracker_pb2.ProjectIssueConfig),
-      unfiltered_iids, {}, nonviewable_iids, set(), self.services).AndReturn([])
+      unfiltered_iids, {}, nonviewable_iids, set(), self.services,
+      self.mr.me_user_id,
+      self.mr.auth.user_id or 0, 100, []).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -99,8 +101,9 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearch')
     frontendsearchpipeline._StartBackendSearch(
       self.mr, ['other', 'proj'], [789, 790],
-      mox.IsA(tracker_pb2.ProjectIssueConfig),
-      unfiltered_iids, {}, nonviewable_iids, set(), self.services).AndReturn([])
+      mox.IsA(tracker_pb2.ProjectIssueConfig), unfiltered_iids, {},
+      nonviewable_iids, set(), self.services, self.mr.me_user_id,
+      self.mr.auth.user_id or 0, 100, []).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -125,7 +128,9 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     frontendsearchpipeline._StartBackendSearch(
       self.mr, ['proj'], [789],
       mox.IsA(tracker_pb2.ProjectIssueConfig),
-      unfiltered_iids, {}, nonviewable_iids, set(), self.services).AndReturn([])
+      unfiltered_iids, {}, nonviewable_iids, set(), self.services,
+      self.mr.me_user_id,
+      self.mr.auth.user_id, 100, None).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -683,7 +688,8 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     mr = testing_helpers.MakeMonorailRequest(path='/p/proj/issues/list?q=foo')
     mr.me_user_id = 111L
     frontendsearchpipeline._StartBackendSearchCall(
-      mr, ['proj'], (2, 'priority=high'), processed_invalidations_up_to)
+        ['proj'], (2, 'priority=high'), processed_invalidations_up_to,
+        111L, 0, 100, None)
     self.mox.VerifyAll()
 
   def testStartBackendNonviewableCall(self):
@@ -721,8 +727,9 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
 
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearchCall')
     frontendsearchpipeline._HandleBackendSearchResponse(
-     mr, ['proj'], rpc_tuple, rpc_tuples, 0, filtered_iids,
-      search_limit_reached, processed_invalidations_up_to, error_responses)
+        ['proj'], rpc_tuple, rpc_tuples, 0, filtered_iids,
+        search_limit_reached, processed_invalidations_up_to, error_responses,
+        111L, 0, 100, None)
     self.assertEqual([], rpc_tuples)
     self.assertIn(2, error_responses)
 
@@ -748,8 +755,9 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     mr.me_user_id = 111L
     error_responses = set()
     frontendsearchpipeline._HandleBackendSearchResponse(
-      mr, ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
-      search_limit_reached, processed_invalidations_up_to, error_responses)
+      ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
+      search_limit_reached, processed_invalidations_up_to, error_responses,
+      111L, 0, 100, None)
     self.assertEqual([], rpc_tuples)
     self.assertEqual({2: []}, filtered_iids)
     self.assertEqual({2: False}, search_limit_reached)
@@ -777,8 +785,9 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     mr.me_user_id = 111L
     error_responses = set()
     frontendsearchpipeline._HandleBackendSearchResponse(
-      mr, ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
-      search_limit_reached, processed_invalidations_up_to, error_responses)
+      ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
+      search_limit_reached, processed_invalidations_up_to, error_responses,
+      111L, 0, 100, None)
     self.assertEqual([], rpc_tuples)
     self.assertEqual({2: [10002, 10042]}, filtered_iids)
     self.assertEqual({2: False}, search_limit_reached)
@@ -801,13 +810,15 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearchCall')
     a_fake_rpc = testing_helpers.Blank(callback=None)
     rpc = frontendsearchpipeline._StartBackendSearchCall(
-      mr, ['proj'], 2, processed_invalidations_up_to, failfast=False
+        ['proj'], 2, processed_invalidations_up_to,
+        111L, 0, 100, None, failfast=False
       ).AndReturn(a_fake_rpc)
     self.mox.ReplayAll()
 
     frontendsearchpipeline._HandleBackendSearchResponse(
-      mr, ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
-      search_limit_reached, processed_invalidations_up_to, error_responses)
+        ['proj'], rpc_tuple, rpc_tuples, 2, filtered_iids,
+        search_limit_reached, processed_invalidations_up_to, error_responses,
+        111L, 0, 100, None)
     self.mox.VerifyAll()
     _, retry_shard_id, retry_rpc = rpc_tuples[0]
     self.assertEqual(2, retry_shard_id)
