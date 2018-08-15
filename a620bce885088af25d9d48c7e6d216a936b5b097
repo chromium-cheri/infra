@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "707facd4_1e59c266",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-15T16:20:47Z",
+      "side": 1,
+      "message": "can you just return early if !fieldsResponse and not do these checks at all?",
+      "parentUuid": "c5b438a4_021bd109",
+      "range": {
+        "startLine": 1143,
+        "startChar": 20,
+        "endLine": 1143,
+        "endChar": 34
+      },
+      "revId": "a620bce885088af25d9d48c7e6d216a936b5b097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85f5d221_b264d6ed",
         "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
         "patchSetId": 2
