@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a327dcaa_3dc0e3f8",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T17:53:25Z",
+      "side": 1,
+      "message": "this is essentially duplicate of L713-714.\n\nplease move cache_fallback population into a third loop over task_properties[\u0027caches\u0027] after the second loop",
+      "revId": "01c57946ece0398cf43e2dd09e9253400689a2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
