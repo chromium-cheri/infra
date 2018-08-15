@@ -86,12 +86,18 @@ func (m *PreemptTask) Mutate(state *types.State) {
 		panic(fmt.Sprintf("No task with id %s", m.RequestId))
 	}
 
+	// Refund the cost of the preempted task.
 	oldAcc := worker.RunningTask.Request.AccountId
 	newAcc := newTask.AccountId
 
-	oldBal := state.Balances[oldAcc].Plus(*cost)
-	state.Balances[oldAcc] = &oldBal
+	// It is possible that oldAcc no longer exists, in which case don't attempt
+	// to credit it.
+	if _, ok := state.Balances[oldAcc]; ok {
+		oldBal := state.Balances[oldAcc].Plus(*cost)
+		state.Balances[oldAcc] = &oldBal
+	}
 
+	// Charge the preempting account for the cost of the preempted task.
 	newBal := state.Balances[newAcc].Minus(*cost)
 	state.Balances[newAcc] = &newBal
 

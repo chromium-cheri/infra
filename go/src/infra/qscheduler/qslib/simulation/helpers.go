@@ -61,6 +61,7 @@ func stringStream(ctx context.Context, prefix string) <-chan string {
 	return images
 }
 
+// DefaultConfig is a gelper that returns a default simulation config.
 func DefaultConfig() *Config {
 	return &Config{
 		NumWorkers:       10,

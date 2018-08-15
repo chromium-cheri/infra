@@ -32,6 +32,8 @@ import (
 	"infra/qscheduler/qslib/types/vector"
 )
 
+// NewSimulation creates a new simulation state given a simulation config and
+// starting time.
 func NewSimulation(c *Config, t0 time.Time) *State {
 	s := types.NewState()
 	for i := int32(0); i < c.NumWorkers; i++ {
@@ -58,6 +60,8 @@ func NewSimulation(c *Config, t0 time.Time) *State {
 	}
 }
 
+// RunSimulation runs a simulation state forward by nSteps time steps, separated
+// by a given step duration.
 func RunSimulation(state *State, config *Config, step time.Duration, nSteps int) {
 	t0 := tutils.Timestamp(state.Time)
 	for i := 0; i < nSteps; i++ {
@@ -114,6 +118,8 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 	}
 }
 
+// startTask starts a task on a worker within a simulation, and computes and records the
+// time at which that task should finish.
 func startTask(state *State, config *Config, t time.Time, reqId string, workerId string) {
 	dur, ok := state.RequestDurations[reqId]
 	if !ok {
