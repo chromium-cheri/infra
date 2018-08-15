@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53e4a7c4_7031c9dc",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-15T21:06:04Z",
+      "side": 1,
+      "message": "json.Unmarshal takes a pointer, not the ref, so it won\u0027t compile without it",
+      "parentUuid": "45a3aaec_d3ec701f",
+      "range": {
+        "startLine": 117,
+        "startChar": 58,
+        "endLine": 117,
+        "endChar": 59
+      },
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "826ff98f_51dc1857",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7541d6b7_64a98a48",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-15T21:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826ff98f_51dc1857",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "684f4e6c_445db517",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06294e3_eeb3abd1",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-15T21:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684f4e6c_445db517",
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
