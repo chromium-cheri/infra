@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b4e4b5_037a28c4",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-15T18:26:19Z",
+      "side": 1,
+      "message": "I think this can be simplified to:\n\nif not analysis.bug_id:\n  bug_id \u003d (issue_tracking_service.GetExistingBugIdForCustomizedField(analysis.test_name) or\n            issue_tracking_service.GetOpenBugIdForLabel(label\u003danalysis.test_name) or\n            issue_tracking_service.GetExistingOpenBugForTest(analysis.test_name))\n  analysis.Update(bug_id\u003dbug_id)  # This will no-op if none of the above yields a bug id.\n  return",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "a1070d165d20e5c1f5950a447e0985c0ed8b6ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
