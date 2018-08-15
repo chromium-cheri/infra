@@ -22,6 +22,30 @@
       "revId": "a1070d165d20e5c1f5950a447e0985c0ed8b6ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9fab66_411923d8",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-15T22:44:51Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "85b4e4b5_037a28c4",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "a1070d165d20e5c1f5950a447e0985c0ed8b6ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
