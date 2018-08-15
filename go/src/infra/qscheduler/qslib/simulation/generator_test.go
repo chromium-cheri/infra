@@ -24,8 +24,7 @@ import (
 
 // Test the workload generator produces the expected output.
 func TestGenerator(t *testing.T) {
-	reqs := make([]task.Request, 0)
-	durs := make([]time.Duration, 0)
+	gens := make([]GeneratedTask, 0)
 
 	ti := time.Unix(0, 0)
 	w := &Workload{
@@ -42,88 +41,77 @@ func TestGenerator(t *testing.T) {
 
 	for i := 0; i < nSeconds; i++ {
 		ti = ti.Add(time.Second)
-		r, d := g.advanceTo(ti, w)
-		reqs = append(reqs, r...)
-		durs = append(durs, d...)
+		gen := g.advanceTo(ti, w)
+		gens = append(gens, gen...)
 	}
 
-	expects := []struct {
-		req task.Request
-		dur time.Duration
-	}{
+	expects := []GeneratedTask{
 		// Cycle 1
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(120, 0)),
-				Id:          "req_w1_0",
 				Labels:      []string{"image_w1_0"},
 			},
 			time.Minute,
+			"req_w1_0",
 		},
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(120, 0)),
-				Id:          "req_w1_1",
 				Labels:      []string{"image_w1_0"},
 			},
 			time.Minute,
+			"req_w1_1",
 		},
 		// Cycle 2
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(240, 0)),
-				Id:          "req_w1_2",
 				Labels:      []string{"image_w1_0"},
 			},
 			time.Minute,
+			"req_w1_2",
 		},
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(240, 0)),
-				Id:          "req_w1_3",
 				Labels:      []string{"image_w1_0"},
 			},
 			time.Minute,
+			"req_w1_3",
 		},
 		// Cycle 3 (new image)
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(360, 0)),
-				Id:          "req_w1_4",
 				Labels:      []string{"image_w1_1"},
 			},
 			time.Minute,
+			"req_w1_4",
 		},
 		{
-			task.Request{
+			&task.Request{
 				AccountId:   "a1",
 				EnqueueTime: tsTs(time.Unix(360, 0)),
-				Id:          "req_w1_5",
 				Labels:      []string{"image_w1_1"},
 			},
 			time.Minute,
+			"req_w1_5",
 		},
 	}
 
-	if len(reqs) != len(durs) {
-		t.Errorf("Got unequal request and durations, want same length.")
-	}
-
-	if len(expects) != len(reqs) {
-		t.Errorf("Got %d reqs, want %d", len(reqs), len(expects))
+	if len(expects) != len(gens) {
+		t.Errorf("Got %d reqs, want %d", len(gens), len(expects))
 	}
 
 	for i, e := range expects {
-		if e.dur != durs[i] {
-			t.Errorf("Got %dth duration %v, want %v", i, durs[i], e.dur)
-		}
-		if !reflect.DeepEqual(e.req, reqs[i]) {
-			t.Errorf("Got %dth req %v, want %v", i, reqs[i], e.req)
+		if !(reflect.DeepEqual(e, gens[i])) {
+			t.Errorf("Got %dth generated task %+v, want %+v", i, gens[i], e)
 		}
 	}
 }

@@ -34,7 +34,7 @@ func NewSimulation(c *Config, t0 time.Time) *State {
 	s := types.NewState()
 	for i := int32(0); i < c.NumWorkers; i++ {
 		id := fmt.Sprintf("wk%d", i)
-		s.Workers[id] = &types.Worker{Id: id, Labels: []string{}}
+		s.Workers[id] = &types.Worker{Labels: []string{}}
 	}
 
 	for a := range c.QsConfig.AccountConfigs {
@@ -64,15 +64,12 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 		// Run through workload generators.
 		for j, g := range state.Generators {
 			w := config.Workloads[j]
-			reqs, durs := g.advanceTo(t, w)
-			for k, req := range reqs {
-				// req is for-block scoped, but we need a truly local scope
-				// copy below to take the address of.
-				r := req
-				fmt.Printf("Adding request %s\n", r.Id)
-				dur := durs[k]
-				state.QsState.Requests[r.Id] = &r
-				state.RequestDurations[r.Id] = dD(dur)
+			gens := g.advanceTo(t, w)
+			for _, gen := range gens {
+				fmt.Printf("Adding request %s\n", gen.Id)
+				dur := gen.Duration
+				state.QsState.Requests[gen.Id] = gen.Request
+				state.RequestDurations[gen.Id] = dD(dur)
 			}
 		}
 
@@ -86,7 +83,7 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 				fmt.Printf("Completed req %s on worker %s\n", run.Request, wid)
 				state.QsState.Workers[wid].RunningTask = nil
 				delete(state.WorkerFinishTimes, wid)
-				delete(state.RequestDurations, run.Request.Id)
+				delete(state.RequestDurations, run.RequestId)
 				// TODO: record some kind of statistics about the completed job.
 			}
 		}

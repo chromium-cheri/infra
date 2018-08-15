@@ -21,11 +21,16 @@ import (
 	"infra/qscheduler/qslib/types/task"
 )
 
+type GeneratedTask struct {
+	Request *task.Request
+	Duration time.Duration
+	Id string
+}
+
 // advanceTo runs a generator forward to time t, and returns parallel slices
 // of new task requests and their corresponding durations.
-func (g *Generator) advanceTo(t time.Time, w *Workload) ([]task.Request, []time.Duration) {
-	reqs := make([]task.Request, 0)
-	durs := make([]time.Duration, 0)
+func (g *Generator) advanceTo(t time.Time, w *Workload) []GeneratedTask {
+	gens := make([]GeneratedTask, 0)
 
 	for !t.Before(tT(g.NextCycle)) {
 		// Generate new image if necessary.
@@ -41,20 +46,23 @@ func (g *Generator) advanceTo(t time.Time, w *Workload) ([]task.Request, []time.
 		// Generate and emit new jobs.
 		for i := int32(0); i < w.Num; i++ {
 			rid := fmt.Sprintf("req_%s_%d", w.Tag, g.ReqCount)
-			reqs = append(reqs, task.Request{
+			gens = append(gens,
+				GeneratedTask{
+					Request: &task.Request{
 				AccountId:   w.AccountId,
 				EnqueueTime: tsTs(t),
-				Id:          rid,
 				Labels:      []string{image},
-			})
-			durs = append(durs, tD(w.Duration))
-
+				},
+				Id: rid,
+				Duration: tD(w.Duration),
+			},
+			)
 			g.ReqCount++
 		}
 
 		g.NextCycle = addTime(g.NextCycle, w.Period)
 	}
-	return reqs, durs
+	return gens
 }
 
 // NewGenerator creates a new Generator instance for supplied workload.
