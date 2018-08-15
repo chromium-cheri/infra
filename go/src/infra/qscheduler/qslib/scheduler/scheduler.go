@@ -29,11 +29,14 @@ import (
 	"infra/qscheduler/qslib/types/vector"
 )
 
+// UpdateOrderError is an error that indicates that UpdateAccounts attempted to update a state
+// backwards in time.
 type UpdateOrderError struct {
 	Previous time.Time
 	Next     time.Time
 }
 
+// Error() implements the error interface.
 func (e *UpdateOrderError) Error() string {
 	return fmt.Sprintf("Update time %v was older than existing state's time %v.", e.Next, e.Previous)
 }
@@ -261,7 +264,7 @@ func reprioritizeRunningTasks(state *types.State, config *types.Config, priority
 // which demotes some jobs (selected from candidates) from priority to priority + 1.
 func doDemote(state *types.State, candidates []workerWithId, chargeRate float64, priority int32) []mutaters.Mutater {
 	output := make([]mutaters.Mutater, 0)
-	SortAscendingCost(candidates)
+	sortAscendingCost(candidates)
 
 	numberToDemote := minInt(len(candidates), int(math.Ceil(-chargeRate)))
 	for _, toDemote := range candidates[:numberToDemote] {
@@ -281,7 +284,7 @@ func doDemote(state *types.State, candidates []workerWithId, chargeRate float64,
 func doPromote(state *types.State, candidates []workerWithId, chargeRate float64, priority int32) []mutaters.Mutater {
 	output := make([]mutaters.Mutater, 0)
 	// We sort here in decreasing cost order.
-	SortDescendingCost(candidates)
+	sortDescendingCost(candidates)
 
 	numberToPromote := minInt(len(candidates), int(math.Ceil(chargeRate)))
 
@@ -343,7 +346,7 @@ func preemptRunningTasks(state *types.State, jobsAtP []priority.Request, priorit
 		}
 	}
 
-	SortAscendingCost(candidates)
+	sortAscendingCost(candidates)
 
 	for rI, cI := 0, 0; rI < len(jobsAtP) && cI < len(candidates); rI++ {
 		request := jobsAtP[rI]
@@ -369,6 +372,7 @@ func preemptRunningTasks(state *types.State, jobsAtP []priority.Request, priorit
 	return output
 }
 
+// minInt returns the lesser of two integers.
 func minInt(a, b int) int {
 	if a < b {
 		return a
