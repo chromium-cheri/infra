@@ -696,6 +696,12 @@ def _add_named_caches(builder_cfg, task_properties):
   names = set()
   paths = set()
   cache_fallbacks = {}
+  # Look for named cache fallback from the swarming task template itself.
+  for d in task_properties['caches']:
+    v = d.pop('wait_for_warm_cache_secs')
+    if v:
+      cache_fallbacks.setdefault(v, []).append(d['name'])
+  # Look for builder specific named caches.
   for c in builder_cfg.caches:
     if c.path.startswith('cache/'):  # pragma: no cover
       # TODO(nodir): remove this code path onces clients remove "cache/" from

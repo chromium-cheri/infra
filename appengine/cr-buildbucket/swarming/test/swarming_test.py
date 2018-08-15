@@ -202,7 +202,8 @@ class SwarmingTest(BaseTest):
                 ],
                 'caches': [{
                     'path': '${cache_dir}/builder',
-                    'name': 'builder_${builder_hash}'
+                    'name': 'builder_${builder_hash}',
+                    'wait_for_warm_cache_secs': 5 * 60,
                 }],
                 'cipd_input': {
                     'packages': [
@@ -759,11 +760,18 @@ class SwarmingTest(BaseTest):
         ],
         'pool_task_template':
             'CANARY_NEVER',
-        'task_slices': [{
-            'expiration_secs': '3600',
-            'properties': props_def,
-            'wait_for_capacity': False,
-        }],
+        'task_slices': [
+            {
+                'expiration_secs': '3600',
+                'properties': props_def,
+                'wait_for_capacity': False,
+            },
+            {
+                'expiration_secs': '3600',
+                'properties': props_def,
+                'wait_for_capacity': False,
+            },
+        ],
         'pubsub_topic':
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
@@ -1136,11 +1144,18 @@ class SwarmingTest(BaseTest):
         ],
         'pool_task_template':
             'CANARY_PREFER',
-        'task_slices': [{
-            'expiration_secs': '3600',
-            'properties': props_def,
-            'wait_for_capacity': False,
-        }],
+        'task_slices': [
+            {
+                'expiration_secs': '3600',
+                'properties': props_def,
+                'wait_for_capacity': False,
+            },
+            {
+                'expiration_secs': '3600',
+                'properties': props_def,
+                'wait_for_capacity': False,
+            },
+        ],
         'pubsub_topic':
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
