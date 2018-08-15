@@ -21,6 +21,7 @@ import (
 	"infra/qscheduler/qslib/types/task"
 )
 
+// GeneratedTask describes a task that has been emitted by a generator.
 type GeneratedTask struct {
 	Request  *task.Request
 	Duration time.Duration

@@ -20,23 +20,22 @@ import (
 	"infra/qscheduler/qslib/types"
 )
 
+// workerWithId is a (Worker, Id) tuple.
 type workerWithId struct {
 	Worker *types.Worker
 	Id     string
 }
 
-// CLEANUP-TODO: rename both of these so they are non-exporting
-
-// SortAscendingCost sorts a slice in-place by ascending cost.
-func SortAscendingCost(ws []workerWithId) {
+// sortAscendingCost sorts a slice in-place by ascending cost.
+func sortAscendingCost(ws []workerWithId) {
 	less := func(i, j int) bool {
 		return ws[i].Worker.RunningTask.Cost.Less(*ws[j].Worker.RunningTask.Cost)
 	}
 	sort.SliceStable(ws, less)
 }
 
-// SortDescendingCost sorts a slice in-place by descending cost.
-func SortDescendingCost(ws []workerWithId) {
+// sortDescendingCost sorts a slice in-place by descending cost.
+func sortDescendingCost(ws []workerWithId) {
 	less := func(i, j int) bool {
 		return ws[j].Worker.RunningTask.Cost.Less(*ws[i].Worker.RunningTask.Cost)
 	}
