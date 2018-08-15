@@ -171,8 +171,10 @@
 
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
-  _fetchOptions('[projectname]', CS_env.token,
-    [project.cached_content_timestamp]);
+  setTimeout(() => {
+    _fetchOptions('[projectname]', CS_env.token,
+      [project.cached_content_timestamp]);
+  }, 10);
   _fetchUserProjects(false);
 
   _onload();
