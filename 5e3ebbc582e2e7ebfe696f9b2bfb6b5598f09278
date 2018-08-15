@@ -70,6 +70,30 @@
       "revId": "5e3ebbc582e2e7ebfe696f9b2bfb6b5598f09278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe146b1_f94810fb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-15T22:57:15Z",
+      "side": 1,
+      "message": "Many thanks for the confirmation!",
+      "parentUuid": "bc7d28f8_4e8e5f4e",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "5e3ebbc582e2e7ebfe696f9b2bfb6b5598f09278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
