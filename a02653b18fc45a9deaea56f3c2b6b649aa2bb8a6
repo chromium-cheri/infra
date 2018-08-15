@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88dd7fb8_e3aca8a3",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-15T02:32:43Z",
+      "side": 1,
+      "message": "this trigger already exists above in the file. And ditto infra/infra. You can re-use them.\n(i guess ideally and eventually scheduler should automatically de-dup them, but today this results in additional QPS on Gitiles)",
+      "range": {
+        "startLine": 469,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 3
+      },
+      "revId": "a02653b18fc45a9deaea56f3c2b6b649aa2bb8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316bc76f_1a14c138",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-15T02:32:43Z",
+      "side": 1,
+      "message": "is this intentional?",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 30
+      },
+      "revId": "a02653b18fc45a9deaea56f3c2b6b649aa2bb8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
