@@ -207,8 +207,6 @@ func createWorker(s *tricium.Selection, sc *tricium.ServiceConfig, f *tricium.Fu
 		for _, c := range s.Configs {
 			properties[c.Name] = c.Value
 		}
-		properties["ref"] = gitRef
-		properties["repository"] = gitURL
 		properties_bytes, err := json.Marshal(properties)
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to marshal").Err()

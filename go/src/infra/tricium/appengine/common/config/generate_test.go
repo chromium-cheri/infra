@@ -423,10 +423,8 @@ func TestCreateWorker(t *testing.T) {
 				fail("Unable to marshal properties")
 			}
 			expectedProperties := map[string]interface{}{
-				"prop":       "infra",
-				"enable":     "all",
-				"ref":        "refs/1234/2",
-				"repository": "https://chromium-review.googlesource.com/infra",
+				"prop":   "infra",
+				"enable": "all",
 			}
 			So(actualProperties, ShouldResemble, expectedProperties)
 		})
@@ -482,9 +480,7 @@ func TestCreateWorker(t *testing.T) {
 				fail("Unable to marshal properties")
 			}
 			expectedProperties := map[string]interface{}{
-				"enable":     "all",
-				"ref":        "refs/1234/2",
-				"repository": "https://chromium-review.googlesource.com/infra",
+				"enable": "all",
 			}
 			So(actualProperties, ShouldResemble, expectedProperties)
 		})
