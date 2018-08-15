@@ -4,3 +4,6 @@
 
 generate: gopath/src/ninjalog/ninjalog.proto
 	go generate ./...
+
+deploy:
+	../goenv.sh goapp deploy -application chromium-build-stats-staging
