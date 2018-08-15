@@ -20,6 +20,7 @@ const (
 	auditCompleted
 	auditCompletedWithViolation
 	auditFailed
+	auditSkipped
 )
 
 // ToString returns a human-readable version of this status.
@@ -33,6 +34,11 @@ func (as AuditStatus) ToString() string {
 		return "Violation Found"
 	case auditFailed:
 		return "Audit Failed"
+	// A revision's audit will be marked as skipped only manually to account
+	// for history editing in the repo. Such as Gerrit outage on 2018-08-09,
+	// requiem postmortem 103738.
+	case auditSkipped:
+		return "Audit Skipped"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(as))
 	}
@@ -65,6 +71,8 @@ func (as AuditStatus) ToShortString() string {
 		return "failed"
 	case auditScheduled:
 		return "pending"
+	case auditSkipped:
+		return "skipped"
 	default:
 		return fmt.Sprintf("unknown:%d", int(as))
 	}
