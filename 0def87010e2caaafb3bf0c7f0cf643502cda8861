@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466c80c3_ef6aa6b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-15T00:20:39Z",
+      "side": 1,
+      "message": "Why not delete them? They are not on the master branch anymore, and won\u0027t be reachable after the reset above.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "0def87010e2caaafb3bf0c7f0cf643502cda8861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0738fac1_c0ebc8c9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-15T00:20:39Z",
+      "side": 1,
+      "message": "is it a bug number or something?",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "0def87010e2caaafb3bf0c7f0cf643502cda8861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
