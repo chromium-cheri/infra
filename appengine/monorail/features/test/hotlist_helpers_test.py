@@ -6,6 +6,7 @@
 """Unit tests for helpers module."""
 
 import unittest
+import logging
 
 from features import hotlist_helpers
 from features import features_constants

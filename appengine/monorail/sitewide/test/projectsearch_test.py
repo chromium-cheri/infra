@@ -6,6 +6,7 @@
 """Unittests for the projectsearch module."""
 
 import unittest
+import logging
 
 import mox
 
