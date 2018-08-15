@@ -33,6 +33,8 @@ import (
 // 01/01/2018 @ 1:00 am UTC
 var epoch = time.Unix(1514768400, 0)
 
+// assertMutations is a testing helper that does a itemwise comparison of two
+// slices of mutaters.Mutater, and fails if they are unequal.
 func assertMutations(t *testing.T, expects []mutaters.Mutater, actual []mutaters.Mutater) {
 	for i, mut := range actual {
 		expect := expects[0]
@@ -46,6 +48,8 @@ func assertMutations(t *testing.T, expects []mutaters.Mutater, actual []mutaters
 	}
 }
 
+// TestMatchWithIdleWorkers tests that the scheduler correctly matches
+// requests with idle workers, if they are available.
 func TestMatchWithIdleWorkers(t *testing.T) {
 	t.Parallel()
 	state := types.State{
@@ -77,6 +81,9 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 	assertMutations(t, expects, muts)
 }
 
+// TestReprioritize tests that the scheduler correctly changes the priority
+// of running jobs (promote or demote) if the account balance makes that
+// necessary.
 func TestReprioritize(t *testing.T) {
 	t.Parallel()
 	// Prepare a situation in which one P0 job (out of 2 running) will be
@@ -131,6 +138,8 @@ func TestReprioritize(t *testing.T) {
 	assertMutations(t, expects, muts)
 }
 
+// TestPreempt tests that the scheduler correctly preempts lower priority jobs
+// running on a worker, when a higher priority job appears to take its place.
 func TestPreempt(t *testing.T) {
 	t.Parallel()
 	config := types.Config{
@@ -167,6 +176,8 @@ func TestPreempt(t *testing.T) {
 	assertMutations(t, expects, muts)
 }
 
+// TestUpdateErrors test that UpdateBalance returns the correct errors
+// under error conditions.
 func TestUpdateErrors(t *testing.T) {
 	cases := []struct {
 		State  *types.State
@@ -202,6 +213,8 @@ func TestUpdateErrors(t *testing.T) {
 	}
 }
 
+// TestUpdateBalance tests that UpdateBalance makes the correct modifications
+// to account balances and task run costs.
 func TestUpdateBalance(t *testing.T) {
 	t0, _ := ptypes.TimestampProto(epoch)
 	t1, _ := ptypes.TimestampProto(epoch.Add(1 * time.Second))
@@ -311,6 +324,8 @@ func TestUpdateBalance(t *testing.T) {
 	}
 }
 
+// stateAtTime is a testing helper that creates an initialized but empty
+// types.State instance with the given time as its LastAccountUpdate time.
 func stateAtTime(t time.Time) *types.State {
 	s := types.NewState()
 	ts, err := ptypes.TimestampProto(t)
