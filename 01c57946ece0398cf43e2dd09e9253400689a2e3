@@ -16,6 +16,24 @@
       "revId": "01c57946ece0398cf43e2dd09e9253400689a2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bf6d0a_f3d90c24",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-15T18:56:32Z",
+      "side": 1,
+      "message": "One loops over builder_cfg.caches, the other over template_caches, these are different data sets.",
+      "parentUuid": "a327dcaa_3dc0e3f8",
+      "revId": "01c57946ece0398cf43e2dd09e9253400689a2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
