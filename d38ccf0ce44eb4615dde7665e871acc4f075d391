@@ -22,6 +22,30 @@
       "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f290333b_b1721e6f",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-15T18:56:15Z",
+      "side": 1,
+      "message": "I\u0027m somewhat confused about the structure the buildbucket API expects. My impression was that it was looking for something along the lines of:\n\n\"recipe\": {\n    \"name\": \"recipe\"\n    \"properties\": {\n        \"key\": \"val\",\n        \"key2\": \"val2\"\n    }\n}\n\nwhich is what this produces. We\u0027d likely need to add a properties_j value to this proto to support json as a value.",
+      "parentUuid": "206acf8e_ff25bfd4",
+      "range": {
+        "startLine": 148,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
