@@ -46,6 +46,30 @@
       "revId": "5e3ebbc582e2e7ebfe696f9b2bfb6b5598f09278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7d28f8_4e8e5f4e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-15T22:55:08Z",
+      "side": 1,
+      "message": "Roberto is correct. Calling update adds labels. You can remove labels by prepending a minus sign. Also, setting an exclusive label or label for a single-valued enum custom field will implicitly remove old values.",
+      "parentUuid": "80980af5_ea6c5918",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "5e3ebbc582e2e7ebfe696f9b2bfb6b5598f09278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
