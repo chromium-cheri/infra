@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "559786dd_afda7c3a",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-15T03:56:49Z",
+      "side": 1,
+      "message": "I thought it would be safer to pass in None rather than mr.project_name even though, technically, mr.project_name should always be None here and for the other hotlist servlets.",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 12
+      },
+      "revId": "323b46df21682081544a69f3744811e09030f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
