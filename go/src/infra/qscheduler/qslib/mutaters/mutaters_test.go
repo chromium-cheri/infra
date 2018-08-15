@@ -22,6 +22,8 @@ import (
 	"infra/qscheduler/qslib/types/vector"
 )
 
+// stateForMutTest is a test helper that creates and returns a "before" state
+// used within tests below to apply a mutater to.
 func stateForMutTest() *types.State {
 	return &types.State{
 		Balances: map[string]*vector.Vector{
@@ -45,6 +47,7 @@ func stateForMutTest() *types.State {
 	}
 }
 
+// TestMutMatch tests that the AssignIdleWorker Mutate method behaves correctly.
 func TestMutMatch(t *testing.T) {
 	t.Parallel()
 	state := stateForMutTest()
@@ -63,6 +66,7 @@ func TestMutMatch(t *testing.T) {
 	}
 }
 
+// TestMutReprioritize tests that the ChangePriority Mutate method behaves correctly.
 func TestMutReprioritize(t *testing.T) {
 	t.Parallel()
 	state := stateForMutTest()
@@ -73,6 +77,7 @@ func TestMutReprioritize(t *testing.T) {
 	}
 }
 
+// TestMutPreempt tests that the PreemptTask Mutate method behaves correctly.
 func TestMutPreempt(t *testing.T) {
 	t.Parallel()
 	state := stateForMutTest()
