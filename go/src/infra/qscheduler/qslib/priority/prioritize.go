@@ -35,6 +35,7 @@ import (
 // for it (based on quota account balance, max fanout for that account, and
 // FIFO ordering).
 type Request struct {
+	RequestId string
 	Priority int32
 	Request  *task.Request
 	// Flag used within scheduler to indicate that a request is already handled.
@@ -63,12 +64,13 @@ func PrioritizeRequests(state *types.State, config *types.Config) OrderedRequest
 	// Initial pass: compute priority for each task based purely on account
 	// balance.
 	list := make(OrderedRequests, 0, len(state.Requests))
-	for _, req := range state.Requests {
+	for id, req := range state.Requests {
 		accoutBalance := state.Balances[req.AccountId]
 		p := account.BestPriorityFor(accoutBalance)
 		list = append(list, Request{
 			Priority: p,
 			Request:  req,
+			RequestId: id,
 		})
 	}
 
