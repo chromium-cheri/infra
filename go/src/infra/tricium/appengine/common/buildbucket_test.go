@@ -23,11 +23,12 @@ func TestParametersJSON(t *testing.T) {
 		}
 		recipe := &admin.Worker_Recipe{&tricium.Recipe{
 			Name:       "recipe",
-			Properties: "{\"enable\": \"all\"}",
+			Properties: "{\"enable\":\"all\"}",
 		}}
-		actual, err := swarmingParametersJSON(serverURL, w, recipe)
+		gerritTags := []string{"gerrit_project:infra"}
+		actual, err := swarmingParametersJSON(serverURL, w, recipe, gerritTags)
 		So(err, ShouldBeNil)
-		expected := `{"builder_name":"tricium","swarming":{"hostname":"https://chromium-swarm-dev.appspot.com","override_builder_cfg":{"dimensions":["pool:Chrome","os:Ubuntu13.04"],"recipe":{"name":"recipe","properties_j":"{\"enable\": \"all\"}"}}}}`
+		expected := `{"builder_name":"tricium","properties":{"enable":"all","gerrit_tags":["gerrit_project:infra"]},"swarming":{"hostname":"https://chromium-swarm-dev.appspot.com","override_builder_cfg":{"dimensions":["pool:Chrome","os:Ubuntu13.04"],"recipe":{"name":"recipe"}}}}`
 		So(actual, ShouldEqual, expected)
 	})
 }
