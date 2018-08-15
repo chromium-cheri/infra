@@ -54,7 +54,8 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	if err != nil {
 		return errors.Annotate(err, "failed to get worker %q", req.Worker).Err()
 	}
-	tags := swarmingTags(c, req.Worker, req.RunId)
+	gerritTags :=  gerritDetailsTags(c, req.RunId)
+	tags := swarmingTags(c, req.Worker, req.RunId, gerritTags)
 	// TODO(emso): Auth check.
 	// TODO(emso): Runtime type check.
 
@@ -76,6 +77,7 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 			Worker:           worker,
 			PubsubUserdata:   userdata,
 			Tags:             tags,
+			GerritTags:       gerritTags,
 		})
 		if err != nil {
 			return errors.Annotate(err, "failed to call trigger on buildbucket API").Err()
@@ -124,7 +126,7 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 // These tags can be used later when querying tasks, so
 // any attribute of a job that we may want to query or filter
 // by could be added as a tag.
-func swarmingTags(c context.Context, worker string, runID int64) []string {
+func swarmingTags(c context.Context, worker string, runID int64, gerritTags []string) []string {
 	function, platform, err := track.ExtractFunctionPlatform(worker)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "failed to split worker name: %s", worker)
@@ -136,7 +138,13 @@ func swarmingTags(c context.Context, worker string, runID int64) []string {
 		"run_id:" + strconv.FormatInt(runID, 10),
 		"tricium:1",
 	}
+	tags = append(tags, gerritTags...)
+	return tags
+}
+
+func gerritDetailsTags(c context.Context, runID int64) []string {
 	// Add Gerrit details if applicable.
+	var tags []string
 	request := &track.AnalyzeRequest{ID: runID}
 	if err := ds.Get(c, request); err != nil {
 		logging.WithError(err).Errorf(c, "failed to get request for run ID: %d", runID)

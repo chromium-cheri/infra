@@ -7,6 +7,7 @@ package common
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/buildbucket/proto"
 	bbapi "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
@@ -49,7 +50,7 @@ func (s buildbucketServer) Trigger(c context.Context, params *TriggerParameters)
 		return nil, errors.Annotate(err, "buildbucket client function must be a recipe").Err()
 	}
 
-	parametersJSON, err := swarmingParametersJSON(params.Server, params.Worker, recipe)
+	parametersJSON, err := swarmingParametersJSON(params.Server, params.Worker, recipe, params.GerritTags)
 	if err != nil {
 		return nil, err
 	}
@@ -109,8 +110,17 @@ func (s buildbucketServer) Collect(c context.Context, params *CollectParameters)
 	return result, nil
 }
 
-func swarmingParametersJSON(serverURL string, worker *admin.Worker, recipe *admin.Worker_Recipe) (string, error) {
+func swarmingParametersJSON(serverURL string, worker *admin.Worker, recipe *admin.Worker_Recipe, gerritTags []string) (string, error) {
 	// Prepare swarming overrides.
+	recipe.Recipe.Properties = append(recipe.Recipe.Properties, gerritTags...)
+	properties := make(map[string]string)
+	for _, prop := range recipe.Recipe.Properties {
+		kv := strings.Split(prop, ":")
+		if (len(kv) != 2) {
+			return "", errors.Reason("invalid property value (must be key:value)").Err()
+		}
+		properties[kv[0]] = kv[1]
+	}
 	parameters := map[string]interface{}{
 		"builder_name": "tricium",
 		"swarming": map[string]interface{}{
@@ -118,8 +128,8 @@ func swarmingParametersJSON(serverURL string, worker *admin.Worker, recipe *admi
 			"override_builder_cfg": map[string]interface{}{
 				"dimensions": worker.Dimensions,
 				"recipe": map[string]interface{}{
-					"name":         recipe.Recipe.Name,
-					"properties_j": recipe.Recipe.Properties,
+					"name":       recipe.Recipe.Name,
+					"properties": properties,
 				},
 			},
 		},

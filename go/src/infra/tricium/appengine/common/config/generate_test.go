@@ -5,7 +5,6 @@
 package config
 
 import (
-	"encoding/json"
 	"fmt"
 	"testing"
 
@@ -393,7 +392,7 @@ func TestCreateWorker(t *testing.T) {
 								CipdPackage: "path/to/cipd/package",
 								CipdVersion: "version",
 								Name:        "recipe",
-								Properties:  "{\"prop\": \"infra\"}",
+								Properties:  []string{"prop:infra"},
 							},
 						},
 						Deadline: deadline,
@@ -417,18 +416,7 @@ func TestCreateWorker(t *testing.T) {
 			So(wi.Recipe.CipdPackage, ShouldEqual, "path/to/cipd/package")
 			So(wi.Recipe.CipdVersion, ShouldEqual, "version")
 			So(wi.Recipe.Name, ShouldEqual, "recipe")
-			var actualProperties map[string]interface{}
-			err = json.Unmarshal([]byte(wi.Recipe.Properties), &actualProperties)
-			if err != nil {
-				fail("Unable to marshal properties")
-			}
-			expectedProperties := map[string]interface{}{
-				"prop":       "infra",
-				"enable":     "all",
-				"ref":        "refs/1234/2",
-				"repository": "https://chromium-review.googlesource.com/infra",
-			}
-			So(actualProperties, ShouldResemble, expectedProperties)
+			So(wi.Recipe.Properties, ShouldResemble, []string{"prop:infra","enable:all"})
 		})
 
 		Convey("Correctly creates recipe-based worker with no properties", func() {
@@ -461,14 +449,6 @@ func TestCreateWorker(t *testing.T) {
 			}
 			w, err := createWorker(selection, sc, f, gitRef, gitURL)
 			So(err, ShouldBeNil)
-			So(w.Name, ShouldEqual, fmt.Sprintf("%s_%s", analyzer, platform))
-			So(w.Needs, ShouldEqual, f.Needs)
-			So(w.Provides, ShouldEqual, f.Provides)
-			So(w.ProvidesForPlatform, ShouldEqual, platform)
-			So(len(w.Dimensions), ShouldEqual, 1)
-			So(w.Dimensions[0], ShouldEqual, dimension)
-			So(len(w.CipdPackages), ShouldEqual, 1)
-			So(w.Deadline, ShouldEqual, deadline)
 			wi := w.Impl.(*admin.Worker_Recipe)
 			if wi == nil {
 				fail("Incorrect worker type")
@@ -476,17 +456,7 @@ func TestCreateWorker(t *testing.T) {
 			So(wi.Recipe.CipdPackage, ShouldEqual, "path/to/cipd/package")
 			So(wi.Recipe.CipdVersion, ShouldEqual, "version")
 			So(wi.Recipe.Name, ShouldEqual, "recipe")
-			var actualProperties map[string]interface{}
-			err = json.Unmarshal([]byte(wi.Recipe.Properties), &actualProperties)
-			if err != nil {
-				fail("Unable to marshal properties")
-			}
-			expectedProperties := map[string]interface{}{
-				"enable":     "all",
-				"ref":        "refs/1234/2",
-				"repository": "https://chromium-review.googlesource.com/infra",
-			}
-			So(actualProperties, ShouldResemble, expectedProperties)
+			So(wi.Recipe.Properties, ShouldResemble, []string{"enable:all"})
 		})
 	})
 }

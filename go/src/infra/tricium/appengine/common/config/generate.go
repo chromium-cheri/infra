@@ -5,7 +5,6 @@
 package config
 
 import (
-	"encoding/json"
 	"fmt"
 	"path/filepath"
 
@@ -196,24 +195,9 @@ func createWorker(s *tricium.Selection, sc *tricium.ServiceConfig, f *tricium.Fu
 	}
 	switch ii := i.Impl.(type) {
 	case *tricium.Impl_Recipe:
-		recipe := ii.Recipe
-		properties := make(map[string]interface{})
-		if recipe.Properties != "" {
-			err := json.Unmarshal([]byte(recipe.Properties), &properties)
-			if err != nil {
-				return nil, errors.Annotate(err, "failed to unmarshal").Err()
-			}
-		}
 		for _, c := range s.Configs {
-			properties[c.Name] = c.Value
+			ii.Recipe.Properties = append(ii.Recipe.Properties, fmt.Sprintf("%s:%s", c.Name, c.Value))
 		}
-		properties["ref"] = gitRef
-		properties["repository"] = gitURL
-		properties_bytes, err := json.Marshal(properties)
-		if err != nil {
-			return nil, errors.Annotate(err, "failed to marshal").Err()
-		}
-		recipe.Properties = string(properties_bytes)
 		w.Impl = &admin.Worker_Recipe{Recipe: ii.Recipe}
 	case *tricium.Impl_Cmd:
 		cmd := ii.Cmd
