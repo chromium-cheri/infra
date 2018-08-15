@@ -1135,6 +1135,10 @@ function TKR_convertVisibleMembers(visibleMembersResponse) {
  */
 function TKR_convertFields(fieldsResponse) {
   const jsonData = {};
+  if (!fieldsResponse.hasOwnProperty('fieldDefs')) {
+    jsonData.fields = [];
+    return jsonData;
+  }
 
   jsonData.fields = fieldsResponse.fieldDefs.map(field =>
       ({
@@ -1292,6 +1296,9 @@ function TKR_fetchOptions(projectName) {
   // We won't need custom permissions or hotlists later, so there'se no need to
   // add them to allPromises.
   customPermissionsPromise.then(customPermissionsResponse => {
+    if (!customPermissionsResponse.hasOwnProperty('permissions')) {
+      customPermissionsResponse.permissions = [];
+    }
     TKR_setUpCustomPermissionsStore(customPermissionsResponse.permissions);
   });
 
