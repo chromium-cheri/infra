@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45a3aaec_d3ec701f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T20:56:14Z",
+      "side": 1,
+      "message": "nit: unnecessary. map is passed by ref",
+      "range": {
+        "startLine": 117,
+        "startChar": 58,
+        "endLine": 117,
+        "endChar": 59
+      },
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826ff98f_51dc1857",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T20:56:14Z",
+      "side": 1,
+      "message": "this won\u0027t work as expected with tag contains two colons",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684f4e6c_445db517",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T20:56:14Z",
+      "side": 1,
+      "message": "this is still not a single property as an array, but a property per tag.\nthe problem with this approach is that a tag may override a property defined in the config, or it may be hard/impossible to determine what were the original gerrit tags.\n\nwhy not just\n\n  properties[\"gerrit_tags\"] \u003d gerritTags",
+      "revId": "aaa6e4b1dfeb761b2e2af3439eaebb5a7469e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
