@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "206acf8e_ff25bfd4",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T17:41:29Z",
+      "side": 1,
+      "message": "what is format of value? does it support only string property values or is it json?\n\nsince buildbucket configs were designed, iannucci@ added heredocs support\nhttps://godoc.org/go.chromium.org/luci/common/proto#ParseMultilineStrings\nwhich make it much nicer to write multiline JSON blobs in text proto. Please consider using that instead of repeated string.",
+      "range": {
+        "startLine": 148,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
