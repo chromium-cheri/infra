@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "062f5c2e_33ca36f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-15T00:22:54Z",
+      "side": 1,
+      "message": "Okay, I guess you are right. I am abandoning this change, and instead will delete them.",
+      "parentUuid": "466c80c3_ef6aa6b7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "0def87010e2caaafb3bf0c7f0cf643502cda8861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0738fac1_c0ebc8c9",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 1
