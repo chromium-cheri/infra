@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8664a468_f2effe0f",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-15T18:33:33Z",
+      "side": 1,
+      "message": "This is not meant to land-as is. It\u0027s here as a discussion starter.\n\nga.js is not available when _fetchOptions is called. ga.js is included in master-footer.ezt which also includes \u003c/body\u003e\u003c/html\u003e, so master-footer.ezt always needs to be included last.\n\nThere are a few ways I can think of to move forward:\n1. Break out ga.js from master-footer.ezt and include it above _fetchOptions everywhere it\u0027s called.\n2. Introduce a new callback, like `runOnLoad`, that\u0027s called after ga.js is loaded.\n3. I think the \"proper\" FE way to solve this loading problem would be to use ES module imports, but that\u0027s likely a long-term solution.",
+      "revId": "552580170ceb63f5f57975bce350d5b47171a18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
