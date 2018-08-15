@@ -46,6 +46,133 @@
       "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed592794_00cfaff0",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "buildbucket API expects a JSON object of properties, with a JSON object property per buildbucket property.\nHowever, this is irrelevant for this proto. They don\u0027t have to be the same, it is trivial to convert one to another.\n\nwhy this proto is being changed? Its current format, before this CL, is a JSON object with properties. This is exactly what buildbucket expects, no conversion needed",
+      "parentUuid": "f290333b_b1721e6f",
+      "range": {
+        "startLine": 148,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfe003f_d7eb5dab",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "please put them into a single property as an array",
+      "range": {
+        "startLine": 115,
+        "startChar": 61,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0dfc96_ace515c6",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "input parameter should be mutated",
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d691a7_c7ea2621",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "if recipe.Recipe.Properties is a JSON object with all properties, then this can be just json.Unmarshall call",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f6e6a8_5efa8b19",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "this should be a top-level parameter",
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46aee7c3_a9573d9d",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-15T19:25:32Z",
+      "side": 1,
+      "message": "gofmt",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "d38ccf0ce44eb4615dde7665e871acc4f075d391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
