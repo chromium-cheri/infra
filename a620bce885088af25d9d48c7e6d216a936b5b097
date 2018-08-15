@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5b438a4_021bd109",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-15T01:31:02Z",
+      "side": 1,
+      "message": "(fieldsResponse.fieldDefs || [])",
+      "range": {
+        "startLine": 1143,
+        "startChar": 20,
+        "endLine": 1143,
+        "endChar": 34
+      },
+      "revId": "a620bce885088af25d9d48c7e6d216a936b5b097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f5d221_b264d6ed",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-15T01:31:02Z",
+      "side": 1,
+      "message": "What about \u0027customPermissionsResponse.permissions || []\u0027?\nNot sure what style is better, so this (and above) are questions rather than suggestions.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 36,
+        "endLine": 1302,
+        "endChar": 73
+      },
+      "revId": "a620bce885088af25d9d48c7e6d216a936b5b097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
