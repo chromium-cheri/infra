@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4581ff42_1a6277af",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-16T22:03:28Z",
+      "side": 1,
+      "message": "Some of these files don\u0027t appear to reference computeFunctions/selectors, so why do they import them?",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685a85d2_7e59d5f0",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-16T22:03:28Z",
+      "side": 1,
+      "message": "When combining more than one of [filter, map, reduce], for-loops may be more readable:\n\nconst options \u003d [];\nfor (const label of labelDefs) {\n  if (!label...startsWith...) continue;\n  options.append({...label, optionName});\n}\nreturn options;",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d563dd_b93a9e35",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-16T22:03:28Z",
+      "side": 1,
+      "message": "Is it ok to modify labelDefs here?",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d46ad4d_1c5dc418",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-16T22:03:28Z",
+      "side": 1,
+      "message": "Map or object?",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f93fefa_4adccbc5",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-08-16T22:03:28Z",
+      "side": 1,
+      "message": "The reducer returns the accumulator object, so this pattern may be more readable:\n\nconst acc \u003d {};\nfor (const v of fieldValues) {\n  const fieldName \u003d v.fieldRef.fieldName;\n  ...\n}\nreturn acc;",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
