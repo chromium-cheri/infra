@@ -70,6 +70,11 @@ class AnalyzeFlakeInput(StructuredObject):
   # A flag indicating this pipeline was triggered by a human request.
   manually_triggered = bool
 
+  # Whether this is an admin-triggered rerun of an existing analysis. Not to be
+  # confused with manually_triggered, which can be a manual request via Findit's
+  # homepage.
+  rerun = bool
+
   # The number of times bots have been checked for availability.
   retries = int
 
@@ -162,6 +167,12 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                                               analysis.original_builder_name,
                                               analysis.original_build_number)
 
+      if parameters.rerun:
+        # Only perform auto actions during automatic analysis to prevent
+        # spamming.
+        analysis.LogInfo('Bailing out of taking auto actions for admin rerun')
+        return
+
       with pipeline.InOrder():
         # Log Monorail bug.
         yield CreateBugForFlakePipeline(
@@ -251,6 +262,7 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                 commit_position_range=parameters.commit_position_range,
                 dimensions=parameters.dimensions,
                 manually_triggered=parameters.manually_triggered,
+                rerun=parameters.rerun,
                 retries=0,
                 step_metadata=parameters.step_metadata))
     else:
