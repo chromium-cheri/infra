@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa805ea_ae320edd",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-16T02:47:29Z",
+      "side": 1,
+      "message": "Should this be None?",
+      "range": {
+        "startLine": 538,
+        "startChar": 16,
+        "endLine": 538,
+        "endChar": 20
+      },
+      "revId": "89a92f867d9d99965b0adbac4b0b9bc335d2a68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
