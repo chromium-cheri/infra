@@ -60,4 +60,8 @@ message Config {
 	// ProvisioningTime is the additional time that tasks must run for
 	// if the worker does not already match the task's provisionable labels.
 	google.protobuf.Duration provisioning_time = 4;
+
+	// ExpirationTime is the time after which, if an enqueued task is still
+	// not running on a worker, it will be cancelled.
+	google.protobuf.Duration expiration_time = 5;
 }

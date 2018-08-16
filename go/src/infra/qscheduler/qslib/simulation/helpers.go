@@ -68,6 +68,7 @@ func DefaultConfig() *Config {
 	return &Config{
 		NumWorkers:       10,
 		ProvisioningTime: dD(5 * time.Minute),
+		ExpirationTime:   dD(60 * time.Minute),
 		QsConfig: &types.Config{
 			AccountConfigs: map[string]*account.Config{
 				"burst": &account.Config{
@@ -82,7 +83,7 @@ func DefaultConfig() *Config {
 				AccountId:      "burst",
 				CyclesPerImage: 1,
 				Duration:       dD(5 * time.Minute),
-				Num:            10,
+				Num:            100,
 				Period:         dD(30 * time.Minute),
 				Tag:            "burst",
 			},
