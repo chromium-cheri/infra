@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe4517d3_0e43729d",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-16T09:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b86a476_36036c6f",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "308fb27f8c4510036cbebb3b60af1e57afea152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64a09a9_ac888beb",
         "filename": "appengine/chromium_build_stats/default/pubsub.go",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "308fb27f8c4510036cbebb3b60af1e57afea152e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f5f8f6_49da24f2",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-16T09:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64a09a9_ac888beb",
+      "revId": "308fb27f8c4510036cbebb3b60af1e57afea152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
