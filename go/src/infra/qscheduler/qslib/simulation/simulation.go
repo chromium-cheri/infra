@@ -113,7 +113,13 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 			}
 		}
 
-		// TODO: Expire tasks that are too old.
+		// Cancel too-old requests.
+		for rid, req := range state.QsState.Requests {
+			if tD(config.ExpirationTime) > t.Sub(tT(req.EnqueueTime)) {
+				fmt.Printf("Cancelled req %s due to timeout.\n", rid)
+				delete(state.QsState.Requests, rid)
+			}
+		}
 	}
 }
 
