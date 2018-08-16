@@ -143,7 +143,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
         failure_type=failure_type.FLAKY_TEST)
 
     pipeline_input = CreateAndSubmitRevertInput(
-        analysis_urlsafe_key=analysis.key.urlsafe(), build_id=build_id)
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        build_id=build_id,
+    )
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     enabled_fn.assert_called_once()

@@ -24,6 +24,7 @@ class NotifyCulpritPipeline(SynchronousPipeline):
     """Returns whether or not a notification was sent."""
     # This pipeline should only be called on an existing analysis with an
     # existing culprit.
+
     analysis = ndb.Key(urlsafe=parameters.analysis_urlsafe_key).get()
     assert analysis
 
