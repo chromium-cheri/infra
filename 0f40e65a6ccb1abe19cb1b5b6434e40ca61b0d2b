@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92cadcb2_3d18a4d1",
+        "filename": "appengine/chromium_build_stats/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T02:04:06Z",
+      "side": 1,
+      "message": "Can I ask you to add these repository in DEPS as you did in\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1173934\n?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "0f40e65a6ccb1abe19cb1b5b6434e40ca61b0d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9a9d6e_74f37e42",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T02:04:06Z",
+      "side": 1,
+      "message": "Use log.Errorf instead. fmt.Errorf is used to return some err with error explanation",
+      "revId": "0f40e65a6ccb1abe19cb1b5b6434e40ca61b0d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
