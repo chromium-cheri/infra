@@ -53,3 +53,10 @@ vhang@chromium.org
 vhang@google.com
 zhangtiff@chromium.org
 zhangtiff@google.com
+
+
+# For go pkgs used in appengine/chromium_build_stats
+per-file DEPS=shinyak@chromium.org
+per-file DEPS=sque@chromium.org
+per-file DEPS=tikuta@chromium.org
+per-file DEPS=yyanagisawa@chromium.org
