@@ -36,7 +36,7 @@ func (m *AssignIdleWorker) Reset()         { *m = AssignIdleWorker{} }
 func (m *AssignIdleWorker) String() string { return proto.CompactTextString(m) }
 func (*AssignIdleWorker) ProtoMessage()    {}
 func (*AssignIdleWorker) Descriptor() ([]byte, []int) {
-	return fileDescriptor_mutaters_2591548ebb18680b, []int{0}
+	return fileDescriptor_mutaters_d420d645690ae915, []int{0}
 }
 func (m *AssignIdleWorker) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_AssignIdleWorker.Unmarshal(m, b)
@@ -93,7 +93,7 @@ func (m *ChangePriority) Reset()         { *m = ChangePriority{} }
 func (m *ChangePriority) String() string { return proto.CompactTextString(m) }
 func (*ChangePriority) ProtoMessage()    {}
 func (*ChangePriority) Descriptor() ([]byte, []int) {
-	return fileDescriptor_mutaters_2591548ebb18680b, []int{1}
+	return fileDescriptor_mutaters_d420d645690ae915, []int{1}
 }
 func (m *ChangePriority) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_ChangePriority.Unmarshal(m, b)
@@ -146,7 +146,7 @@ func (m *PreemptTask) Reset()         { *m = PreemptTask{} }
 func (m *PreemptTask) String() string { return proto.CompactTextString(m) }
 func (*PreemptTask) ProtoMessage()    {}
 func (*PreemptTask) Descriptor() ([]byte, []int) {
-	return fileDescriptor_mutaters_2591548ebb18680b, []int{2}
+	return fileDescriptor_mutaters_d420d645690ae915, []int{2}
 }
 func (m *PreemptTask) XXX_Unmarshal(b []byte) error {
 	return xxx_messageInfo_PreemptTask.Unmarshal(m, b)
@@ -194,10 +194,10 @@ func init() {
 }
 
 func init() {
-	proto.RegisterFile("infra/qscheduler/qslib/mutaters/mutaters.proto", fileDescriptor_mutaters_2591548ebb18680b)
+	proto.RegisterFile("infra/qscheduler/qslib/mutaters/mutaters.proto", fileDescriptor_mutaters_d420d645690ae915)
 }
 
-var fileDescriptor_mutaters_2591548ebb18680b = []byte{
+var fileDescriptor_mutaters_d420d645690ae915 = []byte{
 	// 206 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xb4, 0x90, 0x41, 0x4b, 0x80, 0x40,
 	0x10, 0x85, 0xd1, 0x28, 0x74, 0x8c, 0x88, 0x3d, 0x49, 0x11, 0x98, 0x27, 0x4f, 0x7a, 0xe8, 0x17,

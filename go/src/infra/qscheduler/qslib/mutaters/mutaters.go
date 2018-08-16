@@ -51,7 +51,6 @@ func (m *AssignIdleWorker) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask = rt
 }
 
-
 // Explain implements Mutater.
 func (m *AssignIdleWorker) Explain() string {
 	return fmt.Sprintf("Assigning request %s to idle worker %s at priority %d.", m.RequestId, m.WorkerId, m.Priority)
@@ -63,7 +62,6 @@ func (m *AssignIdleWorker) Explain() string {
 func (m *ChangePriority) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask.Priority = m.NewPriority
 }
-
 
 // Explain implements Mutater.
 func (m *ChangePriority) Explain() string {

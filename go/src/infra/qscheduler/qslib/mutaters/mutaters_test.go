@@ -24,6 +24,9 @@ import (
 
 // stateForMutTest is a test helper that creates and returns a "before" state
 // used within tests below to apply a mutater to.
+//
+// TODO: Eliminate this, and construct a simple before and after state in
+// each test case.
 func stateForMutTest() *types.State {
 	return &types.State{
 		Balances: map[string]*vector.Vector{
