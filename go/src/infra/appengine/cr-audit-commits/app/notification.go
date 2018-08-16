@@ -6,6 +6,7 @@ package crauditcommits
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/context"
@@ -59,6 +60,15 @@ func fileBugForMergeApprovalViolation(ctx context.Context, cfg *RepoConfig, rc *
 		return "", fmt.Errorf("MilestoneNumber not specified in repository configuration")
 	}
 	labels := []string{"CommitLog-Audit-Violation", "Merge-Without-Approval", fmt.Sprintf("M-%s", milestone)}
+	bug, success := GetToken(ctx, "BugNumber", cfg.Metadata)
+	if success {
+		bugID, _ := strconv.Atoi(bug)
+		err := postComment(ctx, cfg, int32(bugID), resultText(cfg, rc, true), cs, labels)
+		if err != nil {
+			return "", err
+		}
+		return fmt.Sprintf("Comment posted on BUG=%d", int32(bugID)), nil
+	}
 	return fileBugForViolation(ctx, cfg, rc, cs, state, components, labels)
 }
 
