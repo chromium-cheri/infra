@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a95a81_3313324c",
+        "filename": "cr-buildbucket-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-08-16T21:27:51Z",
+      "side": 1,
+      "message": "Note there\u0027s no such group on chrome-infra-auth-dev.appspot.com. (No big deal, can create later if needed). Or you can use \u0027googlers\u0027 or some other existing group.",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "88bb4f5a2ba071008079e37dc2c4fe856c591fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94465a12_31d9297d",
+        "filename": "cr-buildbucket-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-08-16T21:27:51Z",
+      "side": 1,
+      "message": "can this be changed to infra-tricium-dev@chops-service-accounts.iam.gserviceaccount.com? I can setup the actual account and configure it to be usable by chromium-swarm-dev.",
+      "range": {
+        "startLine": 121,
+        "startChar": 24,
+        "endLine": 121,
+        "endChar": 84
+      },
+      "revId": "88bb4f5a2ba071008079e37dc2c4fe856c591fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
