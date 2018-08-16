@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91739645_5285b1bb",
+        "filename": "DEPS",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T04:27:08Z",
+      "side": 1,
+      "message": "I will remove this after moving chromium_build_stats to go/src/infra/appengine",
+      "revId": "b587a60ca61e9bc7a1de27c88bd6d864a66d01d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
