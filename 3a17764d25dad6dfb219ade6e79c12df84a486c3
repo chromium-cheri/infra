@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5d8721_f92082d4",
+        "filename": "appengine/chromium_build_stats/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T01:59:45Z",
+      "side": 1,
+      "message": "better to rename this to deploy_staging and have deploy command for chromium-build-stats project.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "3a17764d25dad6dfb219ade6e79c12df84a486c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
