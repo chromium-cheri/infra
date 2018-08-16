@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aabda97c_8bc79c8f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-16T20:29:13Z",
+      "side": 1,
+      "message": "Actually, you should use result.MetaData here (sorry for weird capitalization) and in the fileBugForViolation function.\n\nThe reason is that RepoCfg may be shared by other rules and audits (if not currently, at least potentially)",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "58f560b6e306d4f4e7ae0345822ee56d3805b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd580aa_c62d8a01",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-16T20:29:13Z",
+      "side": 1,
+      "message": "you should also check that state is equal to \"\", because if it\u0027s not, it means that we already posted a comment (or filed a bug or whatever). (See comments in lines 26-35)",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "58f560b6e306d4f4e7ae0345822ee56d3805b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
