@@ -76,8 +76,12 @@ func (m *PreemptTask) Mutate(state *types.State) {
 	oldAcc := worker.RunningTask.Request.AccountId
 	newAcc := newTask.AccountId
 
-	oldBal := state.Balances[oldAcc].Plus(*cost)
-	state.Balances[oldAcc] = &oldBal
+	// It is possible that oldAcc no longer exists, in which case don't attempt
+	// reimbursement.
+	if _, ok := state.Balances[oldAcc]; ok {
+		oldBal := state.Balances[oldAcc].Plus(*cost)
+		state.Balances[oldAcc] = &oldBal
+	}
 
 	newBal := state.Balances[newAcc].Minus(*cost)
 	state.Balances[newAcc] = &newBal
