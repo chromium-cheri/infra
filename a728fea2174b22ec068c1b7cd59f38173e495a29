@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd5ce25d_c74f25d8",
+        "filename": "go/src/infra/appengine/test-results/model/test_file.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T23:11:51Z",
+      "side": 1,
+      "message": "I should copy buf[:count] here.\nhttps://play.golang.org/p/73qUqxoPRIN",
+      "revId": "a728fea2174b22ec068c1b7cd59f38173e495a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
