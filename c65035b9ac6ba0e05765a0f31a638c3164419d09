@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c37a6e50_cb6af583",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Originally I had this as \"current_flakiness\" but realized it was confusing when passing it around to be merged and the updated version returned",
+      "parentUuid": "44e358f6_73af6d58",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36d032b0_9b87fca2",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-16T17:12:35Z",
       "side": 1,
       "message": "It\u0027s better to move master_name, builder_name, build_number, step_name, test_name to be next to each other as this is the group of fields used to identify a build.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31df378e_6bdf6e90",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "These are meant to be alphabetized which I\u0027ve found to be much easier when writing tests",
+      "parentUuid": "36d032b0_9b87fca2",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f47d4d8_93cf7e99",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5eb58ab_22b45672",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 57
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06b8aea8_13c946fc",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-16T17:12:35Z",
       "side": 1,
       "message": "This pipeline is no-op when incoming_swarming_task_output is None, I think it\u0027s unnecessary to call it, can we just return directly?",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efb862b_2a0f18f0",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "This is a pipeline limitation, GeneratorPipeline can only yield a pipeline future but can\u0027t return the result itself so for now the best we can do is wrap it in a SynchronousPipeline. There have been some talks among team to find a way to get GeneratorPipeline to yield a result directly too but we don\u0027t have that capability yet.",
+      "parentUuid": "06b8aea8_13c946fc",
       "range": {
         "startLine": 136,
         "startChar": 12,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b26d2cd3_73169040",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "These are alphabetized to make debugging significantly easier (e.g. seeing what\u0027s missing in case a field is not set or has an unexpected type in the unit test output)",
+      "parentUuid": "91f0897c_837209c3",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b886695_adc8000b",
         "filename": "appengine/findit/services/flake_failure/data_point_util.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac19ec9_adb3f701",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b886695_adc8000b",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b4d8c7ad_e1d9dec3",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70dfb42b_844d92d4",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2593afc5_f1581840",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -177,6 +345,24 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4611fb09_85da6223",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2593afc5_f1581840",
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "5e793993_d4cadf37",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d401d75_ddf1a883",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f32f55_3afb04a1",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -223,6 +433,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e94d09_0b231962",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "14f32f55_3afb04a1",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +506,54 @@
     },
     {
       "key": {
+        "uuid": "8b4fb2ff_31ecde80",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b668c5_8f512b5c",
+      "range": {
+        "startLine": 43,
+        "startChar": 62,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6509b19_4d80912f",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5742940_7e225936",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc5b922_4064d908",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -292,6 +574,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f124918a_c69e53e2",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "This comment was incorrect, removed.",
+      "parentUuid": "5fc5b922_4064d908",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 78
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "3ad0c8aa_bc8af791",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f0bff8_ed573fdd",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a9b1e24_57fb4cac",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -341,6 +671,30 @@
     },
     {
       "key": {
+        "uuid": "9b0f9606_b79ea168",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "That case is the implicit else branch (code simply continues). This is designed such that even if there is an error but there are still useful results, then ignore the error and just use what\u0027s available",
+      "parentUuid": "4a9b1e24_57fb4cac",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6144084d_13322fc7",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -361,6 +715,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22413cb6_c1af61bd",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-16T20:13:36Z",
+      "side": 1,
+      "message": "This is for the first swarming task only. If the first task ended in an unrecoverable error, we still don\u0027t have a pass rate, but failed_swarming_task_attempts will be 1. In that case the code will choose the fallback iterations/timeout as there won\u0027t be sufficient information to estimate timeout/iterations. Note if there are multiple attempts and the pass rate is still None the code won\u0027t reach here as it\u0027s caught in 75-81.",
+      "parentUuid": "6144084d_13322fc7",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
