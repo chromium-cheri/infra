@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3a5b9eb_e4e5d7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T02:30:20Z",
+      "side": 1,
+      "message": "Changed to be top-level owners.",
+      "parentUuid": "cc1708b3_2eae2d9f",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "d003c261ed421b607235afeeb3aa229d0f554775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60d4aa49_89416b50",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-16T02:21:02Z",
       "side": 1,
       "message": "This is unusual in infra/infra repo. Recommended route today is to use go/env.py (see `go` dir) for all Go DEPS needs s.t. we vendor all DEPS. Mind elaborating what\u0027s the intended use?",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "d003c261ed421b607235afeeb3aa229d0f554775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bef89a9_887b72ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T02:30:20Z",
+      "side": 1,
+      "message": "Because we have chromium-build-stats in under appengine dir not under go/src/infra/appengine\n\nBut I will migrate this to go/src/... to follow other golang\u0027s applications.",
+      "parentUuid": "60d4aa49_89416b50",
       "range": {
         "startLine": 9,
         "startChar": 30,
