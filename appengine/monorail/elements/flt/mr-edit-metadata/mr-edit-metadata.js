@@ -74,7 +74,7 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
       },
       _fieldValueMap: {
         type: Object,
-        computed: '_computeFieldValueMap(fieldValues)',
+        statePath: selectors.issueFieldValueMapSelector,
         value: () => {},
       },
     };
@@ -202,10 +202,6 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
     });
   }
 
-  _computeFieldValueMap(fields) {
-    return computeFunction.computeFieldValueMap(fields);
-  }
-
   // For simulating && in templating.
   _and(a, b) {
     return a && b;
@@ -236,8 +232,14 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
     return components.map((c) => c.path);
   }
 
-  _optionsForField(labelDefs, name) {
-    return computeFunction.computeOptionsForField(labelDefs, name);
+  _optionsForField(labelDefs, fieldName) {
+    return labelDefs.filter((label) => {
+      return label.label.toLowerCase().startsWith(fieldName.toLowerCase());
+    }).map((enumLabel) => {
+      enumLabel.optionName = enumLabel.label.substring(
+        fieldName.length + 1);
+      return enumLabel;
+    });
   }
 
   _valuesForField(fieldValueMap, name) {

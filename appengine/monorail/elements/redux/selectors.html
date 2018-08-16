@@ -1,0 +1,98 @@
+<script src="../../node_modules/reselect/dist/reselect.js"></script>
+<script>
+  (function(window) {
+    const createSelector = Reselect.createSelector;
+
+    // TODO(zhangtiff): Eventually Monorail's Redux state will store
+    // multiple issues, and this selector will have to find the viewed
+    // issue based on a viewed issue ref.
+    const viewedIssueSelector = state => state.issue;
+    const fieldDefsSelector = state => state.projectConfig.fieldDefs;
+    const issueFieldValuesSelector = createSelector(
+      viewedIssueSelector,
+      issue => issue.fieldValues,
+    );
+    const issueTypeSelector = createSelector(
+      issueFieldValuesSelector,
+      fieldValues => {
+        if (!fieldValues) return null;
+        const typeFieldValue = fieldValues.find(
+          (f) => (f.fieldRef.fieldName === 'Type')
+        );
+        if (typeFieldValue) {
+          return typeFieldValue.value;
+        }
+        return null;
+      },
+    );
+    // values (from issue.fieldValues) is an array with one entry per value.
+    // We want to turn this into a map of fieldNames -> values.
+    const issueFieldValueMapSelector = createSelector(
+      issueFieldValuesSelector,
+      (fieldValues) => {
+        if (!fieldValues) return {};
+        return fieldValues.reduce((acc, v) => {
+          const fieldName = v.fieldRef.fieldName;
+          if (!(fieldName in acc)) {
+            acc[fieldName] = [v.value];
+          } else {
+            acc[fieldName].push(v.value);
+          }
+          return acc;
+        }, {});
+      }
+    );
+    const fieldDefsForIssueSelector = createSelector(
+      fieldDefsSelector,
+      issueTypeSelector,
+      (fieldDefs, issueType) => {
+        if (!fieldDefs) return [];
+        issueType = issueType || '';
+        return fieldDefs.filter((f) => {
+          // Skip approval type and phase fields here.
+          if (f.fieldRef.approvalName || f.fieldRef.type === 'APPROVAL_TYPE'
+              || f.isPhaseField) {
+            return false;
+          }
+
+          // If this fieldDef belongs to only one type, filter out the field if
+          // that type isn't the specified issueType.
+          if (f.applicableType && issueType.toLowerCase()
+              !== f.applicableType.toLowerCase()) {
+            return false;
+          }
+
+          return true;
+        });
+      }
+    );
+    const fieldDefsByApprovalNameSelector = createSelector(
+      fieldDefsSelector,
+      (fieldDefs) => {
+        if (!fieldDefs) return {};
+        return fieldDefs.reduce((acc, f) => {
+          if(f.fieldRef && f.fieldRef.approvalName) {
+            if (f.fieldRef.approvalName in acc) {
+              acc[f.fieldRef.approvalName].push(f);
+            } else {
+              acc[f.fieldRef.approvalName] = [f];
+            }
+          }
+          return acc;
+        }, {});
+      }
+    );
+
+    const selectors = Object.freeze({
+      viewedIssueSelector,
+      fieldDefsSelector,
+      issueFieldValuesSelector,
+      issueTypeSelector,
+      issueFieldValueMapSelector,
+      fieldDefsForIssueSelector,
+      fieldDefsByApprovalNameSelector,
+    });
+
+    window.selectors = selectors || {};
+  })(window);
+</script>
