@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d2944de_05e38c1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-16T23:43:48Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1bde4d_456e9c21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-16T23:43:48Z",
+      "side": 1,
+      "message": "typo\n\nDoes Tricium not work for commit message?",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb8c68bd_551ef20b",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 2
@@ -13,6 +59,30 @@
       "writtenOn": "2018-08-16T21:01:06Z",
       "side": 1,
       "message": "I wonder if we should log an error or warning if there are unexpectedly multiple bugs with the customized field.\n\nWe could return all IDs to the caller, and the caller can decided if getting many is unexpected.\n\nSame below.",
+      "range": {
+        "startLine": 358,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 51
+      },
+      "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875e41fa_822b8082",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-16T23:43:48Z",
+      "side": 1,
+      "message": "For customized field, it should be really rare, because only Findit uses it and it is hidden by default on Monorail. So I would not worry about this case.\n\nFor searching on summary, it might worth to check for duplicate bugs and maybe always return the one with minimium issue id \u003d earliest bug.\n\nUnrelated to this CL, Findit normalizes the test name but human might not. When searching for a matched bug, we need to work hard in that case...",
+      "parentUuid": "eb8c68bd_551ef20b",
       "range": {
         "startLine": 358,
         "startChar": 1,
