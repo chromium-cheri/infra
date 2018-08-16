@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb8c68bd_551ef20b",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-16T21:01:06Z",
+      "side": 1,
+      "message": "I wonder if we should log an error or warning if there are unexpectedly multiple bugs with the customized field.\n\nWe could return all IDs to the caller, and the caller can decided if getting many is unexpected.\n\nSame below.",
+      "range": {
+        "startLine": 358,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 51
+      },
+      "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
