@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0a2689_9943248f",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:49:53Z",
+      "side": 1,
+      "message": "I believe you have to send HTTP response in error case, too.\nUse http.Error here.\nhttps://golang.org/pkg/net/http/#Error\n\nMaybe write something like the following:\n```\nhttp.Error(w, \"failed to read body request\", http.StatusInternalServerError)\n```\n\nNote: I don\u0027t recommend you include `err` in http response, since we\u0027re not sure what `err` contains. It might contain some secret information. So, I recommend you return only a fixed error message (as http response).",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d235e282_9fd1524a",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:49:53Z",
+      "side": 1,
+      "message": "not fmt.Errorf, but log.Errorf. fmt.Errorf just generates an error object, and it does not log anything.\n\nAlso, return error response here.",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb09e18_5b00bbed",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:49:53Z",
+      "side": 1,
+      "message": "http.Error here, too.",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472d2b3d_23729ad6",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:49:53Z",
+      "side": 1,
+      "message": "Could you add a comment like this?\n\n```\n// TODO(namiko): Send the read file to bigquery.\n```\n\nYou read a file from GCS, but not send it to BigQuery yet, right?",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4034ba5c_5927a193",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:49:53Z",
+      "side": 1,
+      "message": "Probably, it\u0027s better to send `OK` explicitly.\n\nfmt.Fprintln(w, \"OK\")",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
