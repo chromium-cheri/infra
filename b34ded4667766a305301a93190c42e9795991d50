@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f5ab46_b81c7839",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T10:07:02Z",
+      "side": 1,
+      "message": "This change basically seems OK.\nAnd I\u0027d like you to change incrementally.\nSo Can I ask you to summarize this change instead of current description?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b34ded4667766a305301a93190c42e9795991d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b339573_dbaf2f82",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T10:07:02Z",
+      "side": 1,
+      "message": "remove this line?",
+      "revId": "b34ded4667766a305301a93190c42e9795991d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74321979_70a7ae04",
+        "filename": "appengine/chromium_build_stats/default/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T10:07:02Z",
+      "side": 1,
+      "message": "return after this error message?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "b34ded4667766a305301a93190c42e9795991d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
