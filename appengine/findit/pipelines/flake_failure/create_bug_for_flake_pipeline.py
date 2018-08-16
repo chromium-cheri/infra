@@ -139,11 +139,16 @@ class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
         yield DetermineApproximatePassRatePipeline(
             self.CreateInputObjectInstance(
                 DetermineApproximatePassRateInput,
-                analysis_urlsafe_key=analysis_urlsafe_key,
+                builder_name=analysis.builder_name,
                 commit_position=most_recent_commit_position,
+                flakiness_thus_far=None,
                 get_isolate_sha_output=get_sha_output,
                 previous_swarming_task_output=None,
-                revision=most_recent_build_info.chromium_revision))
+                master_name=analysis.master_name,
+                reference_build_number=analysis.build_number,
+                revision=most_recent_build_info.chromium_revision,
+                step_name=analysis.step_name,
+                test_name=analysis.test_name))
 
         # Create the bug.
         yield _CreateBugIfStillFlaky(create_bug_input)
