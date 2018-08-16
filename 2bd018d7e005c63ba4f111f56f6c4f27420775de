@@ -16,6 +16,24 @@
       "revId": "2bd018d7e005c63ba4f111f56f6c4f27420775de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63a1203_9d5d1699",
+        "filename": "go/src/infra/tools/wct/wct.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-16T23:08:28Z",
+      "side": 0,
+      "message": "flags are self documenting when you run it with -help, but for real examples there are some makefiles that run it with various settings e.g.\nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/frontend/Makefile?l\u003d25\nhttps://cs.chromium.org/chromium/infra/crdx/chopsui/Makefile?l\u003d6\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/Makefile?l\u003d92",
+      "parentUuid": "1bef0c30_25f95d8b",
+      "revId": "2bd018d7e005c63ba4f111f56f6c4f27420775de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
