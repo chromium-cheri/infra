@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b38568c_4ecaac74",
+        "filename": "appengine/chromium_build_stats/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-16T02:33:37Z",
+      "side": 1,
+      "message": "The first target of Makefile is the default target of `make`.\nUsual developer expects `make` (without arguments) does build.\n\nSo, I recommend you move `build` target here.",
+      "revId": "3a17764d25dad6dfb219ade6e79c12df84a486c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b5d8721_f92082d4",
         "filename": "appengine/chromium_build_stats/Makefile",
         "patchSetId": 5
