@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "56e06083_e5a80296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-16T08:32:34Z",
+      "side": 1,
+      "message": "bug number?",
+      "revId": "0ef10cd6f61dd8905d051c2743a30eeaaa76dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b0a2689_9943248f",
         "filename": "appengine/chromium_build_stats/default/pubsub.go",
         "patchSetId": 3
