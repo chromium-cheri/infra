@@ -29,7 +29,11 @@ func TestAssign(t *testing.T) {
 	t.Parallel()
 	state := &State{
 		Requests: map[string]*task.Request{"t1": &task.Request{}},
+<<<<<<< HEAD:go/src/infra/qscheduler/qslib/types/mutators_test.go
 		Workers:  map[string]*Worker{"w1": &Worker{}},
+=======
+		Workers:  map[string]*types.Worker{"w1": types.NewWorker()},
+>>>>>>> 43431c692... qscheduler: use types.NewWorker() in various places:go/src/infra/qscheduler/qslib/mutators/mutaters_test.go
 	}
 
 	expect := &State{
