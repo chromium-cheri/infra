@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9438f1_2f1a7d53",
+        "filename": "go/src/infra/qscheduler/qslib/mutaters/mutaters.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-17T00:14:42Z",
+      "side": 1,
+      "message": "The scope of this comment is the refund. As written, you have:\n\u003ccomment for refund\u003e\n\u003cdeclaration for refund\u003e\n\u003cdeclaration for charge\u003e\n\u003cmore comments for refund\u003e\n\u003crefund\u003e\n\u003ccomment for charge\u003e\n\u003ccharge\u003e\n\nEither move \u003ccomment for refund\u003e to above \u003cmore comments for refund\u003e (i.e. move line 91 to line 95) or move \u003cdeclaration for charge\u003e to above \u003ccharge\u003e (i.e. move line 93 to line 103).",
+      "revId": "c69be7a26d03c3c7e2dc5204472143b5cb15ce29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695de44b_6b549ccf",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-17T00:14:42Z",
+      "side": 1,
+      "message": "h",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "c69be7a26d03c3c7e2dc5204472143b5cb15ce29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
