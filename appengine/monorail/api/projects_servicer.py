@@ -178,7 +178,10 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       config = we.GetProjectConfig(project.project_id)
 
-    users_by_id = tracker_helpers.GetVisibleMembers(mc, project, self.services)
+    users_by_id = {}
+    if request.include_user_choices:
+      users_by_id = tracker_helpers.GetVisibleMembers(
+          mc, project, self.services)
 
     field_defs = []
     for fd in config.field_defs:
