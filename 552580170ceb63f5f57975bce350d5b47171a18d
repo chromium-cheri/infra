@@ -16,6 +16,24 @@
       "revId": "552580170ceb63f5f57975bce350d5b47171a18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcf1d89_5d8bf5e1",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-17T19:47:26Z",
+      "side": 1,
+      "message": "Another option:\n4. Add a global queue, e.g. `window.__loggerQueue \u003d []`, in a \u003cscript\u003e tag in \u003chead\u003e and have ClientLogger pick up and send any events from it when it\u0027s instantiated. Or since instantiating ClientLogger is cheap, we can instantiate it in \u003chead\u003e and make the queue a property on it.",
+      "parentUuid": "8664a468_f2effe0f",
+      "revId": "552580170ceb63f5f57975bce350d5b47171a18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
