@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65c23ee0_e337d6bd",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-17T00:55:20Z",
+      "side": 1,
+      "message": "Monorail splits up all of its Polymer components into separate HTML and JS files so the html imports end up being in differet files than where the code is used. \n\nThis pattern was taken from SoM, which took it from PolyGerrit though, in hindsight, I think it might have made more sense to just keep Polymer components in one file. That will change anyways once we upgrade to Polymer/lit-element, though.",
+      "parentUuid": "4581ff42_1a6277af",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "685a85d2_7e59d5f0",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73e4d33_dbcc4e1c",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-17T00:55:20Z",
+      "side": 1,
+      "message": "That\u0027s much better! Thank you, I got too caught up in using maps, filters, and reduce and forogt about classic for loops. :)",
+      "parentUuid": "685a85d2_7e59d5f0",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "50477117_1a2c00c2",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-17T00:55:20Z",
+      "side": 1,
+      "message": "Nope! that\u0027s a bug. :)",
+      "parentUuid": "d6d563dd_b93a9e35",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d46ad4d_1c5dc418",
         "filename": "appengine/monorail/elements/redux/selectors.html",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a96b3edd_3c1f1c20",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-17T00:55:20Z",
+      "side": 1,
+      "message": "Changed to a map. I still have a bad habit of using Objects as maps.",
+      "parentUuid": "4d46ad4d_1c5dc418",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f93fefa_4adccbc5",
         "filename": "appengine/monorail/elements/redux/selectors.html",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e642bb86_ba66a8d4",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-17T00:55:20Z",
+      "side": 1,
+      "message": "Thanks! I agree, that\u0027s more readable. Changed here and below as well.",
+      "parentUuid": "9f93fefa_4adccbc5",
+      "revId": "0a4fb1d897fd089af2ef848778046c7a5a0c13ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
