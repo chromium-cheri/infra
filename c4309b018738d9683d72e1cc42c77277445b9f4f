@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c65eecf5_732b974c",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "Please add\nRequestTrace trace \u003d 1;",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56cb1348_c5315525",
         "filename": "appengine/monorail/api/converters.py",
         "patchSetId": 1
@@ -13,6 +30,63 @@
       "writtenOn": "2018-08-17T00:19:25Z",
       "side": 1,
       "message": "TODO: Add tests for this change.",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d4bb51_0eb6d142",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "You could replace all these lines with a call to _GetProjectIssueAndConfig().  You would need to add an if-statement inside that function to check that request.issue_ref.local_id is non-zero.  If local_id is zero, that function could return None for the issue.  Maybe add a keyword parameter issue_is_optional\u003dFalse for stricter error checking for all other callers.",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 59
+      },
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8188ba_c07cfec0",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "Do you need to set all these keyword args to None?  Wouldn\u0027t they default to None if they are simply not added to kwargs?",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3038b51_6e7d687a",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "It would be good to add one-line docstrings to each of these test cases to say what is being tested.  E.g., \"\"\"When no rules match, we respond with just owner availability.\"\"\"",
       "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +110,64 @@
         "endLine": 471,
         "endChar": 10
       },
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b609d1ba_afe34bf0",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "Ah, that explains the extra 0s in some other test cases.",
+      "parentUuid": "e34619cd_4667ed45",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 10
+      },
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab81eabc_1ac8fc23",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "One-line docstrings would be helpful here too.",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb045c1_abd91d1e",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-17T16:45:56Z",
+      "side": 1,
+      "message": "Please add a docstring.",
       "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
