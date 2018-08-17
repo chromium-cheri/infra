@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a1cc97c_004ed6f2",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-17T16:58:27Z",
+      "side": 1,
+      "message": "how about?\n\nreturn min(issue.id for issue in open_issues)",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 387,
+        "endChar": 26
+      },
+      "revId": "3fd89ad7a11f4f97a6fa18bdf3440d2a96e70fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
