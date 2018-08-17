@@ -16,6 +16,24 @@
       "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a8fb53_5a20c3ec",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-17T19:17:11Z",
+      "side": 1,
+      "message": "This particular test case is revamped in a upcoming CL, but used NewWorker in a few places in follow up CL https://chromium-review.googlesource.com/c/infra/infra/+/1180250",
+      "parentUuid": "159db4ba_8437c878",
+      "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
