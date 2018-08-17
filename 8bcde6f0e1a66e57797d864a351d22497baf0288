@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ebf7e71_37f144f9",
+        "filename": "appengine/chromium_build_stats/.expect_tests_pretest.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-17T02:49:53Z",
+      "side": 0,
+      "message": "maybe not used file?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd692535_ad493a84",
+        "filename": "appengine/chromium_build_stats/PRESUBMIT.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-17T02:49:53Z",
+      "side": 0,
+      "message": "deprecate because thew new place has PRESUBMIT.py better than this one?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460666a4_3ca02dda",
+        "filename": "appengine/chromium_build_stats/default/tmpl/dummy.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-17T02:49:53Z",
+      "side": 0,
+      "message": "maybe not used file?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "617b38ac_f12ede2e",
+        "filename": "appengine/chromium_build_stats/goenv.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-17T02:49:53Z",
+      "side": 0,
+      "message": "The new place has its own way to start appengine service, and deprecate this file?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8397883_754b115f",
+        "filename": "go/deps.lock",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-17T02:49:53Z",
+      "side": 0,
+      "message": "why the modules need to be updated?\nwhy opensensus.io/exporter/stackderiver is added?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
