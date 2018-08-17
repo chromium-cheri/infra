@@ -15,6 +15,7 @@ syntax = "proto3";
 package simulation;
 
 import "google/protobuf/duration.proto";
+import "infra/qscheduler/qslib/types/types.proto";
 
 // Workload represents a stream of new tasks being enqueued, in the quota
 // scheduler simulation.
@@ -43,3 +44,20 @@ message Workload {
 	string tag = 6;
 }
 
+// Config represents the configuration information for a quotascheduler
+// simulation.
+message Config {
+	// Workloads is the set of workloads to simulate in the simulation.
+	repeated Workload workloads = 1;
+
+	// NumWorkers is the number of workers (conceptually the same as
+	// swarming bots) to run in the simulation.
+	int32 num_workers = 2;
+
+	// QsConfig is the qslib Config instance for use in the simulation.
+	types.Config qs_config = 3;
+
+	// ProvisioningTime is the additional time that tasks must run for
+	// if the worker does not already match the task's provisionable labels.
+	google.protobuf.Duration provisioning_time = 4;
+}
