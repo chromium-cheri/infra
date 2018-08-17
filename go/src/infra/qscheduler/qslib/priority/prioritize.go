@@ -24,11 +24,11 @@ package priority
 import (
 	"sort"
 
-	"github.com/golang/protobuf/ptypes"
-
 	"infra/qscheduler/qslib/types"
 	"infra/qscheduler/qslib/types/account"
 	"infra/qscheduler/qslib/types/task"
+
+	"github.com/golang/protobuf/ptypes"
 )
 
 // Request represents a request along with the computed priority
