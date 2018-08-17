@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "48fefe30_08bf9794",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-17T01:09:15Z",
+      "side": 1,
+      "message": "For identifier, it seems better to be group together.",
+      "parentUuid": "31df378e_6bdf6e90",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5eb58ab_22b45672",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 3
