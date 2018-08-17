@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8ee08aa_fd052aeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525aeb17_a3b70bd0",
+      "revId": "4eadc611a57ebbb2906a96bdd3a87927f221b859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d02cff71_2896a088",
         "filename": "go/src/infra/appengine/chromium_build_stats/chromium_build_stats.infra_testing",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4e4b56b8_1ce283ee",
+        "filename": "go/src/infra/appengine/chromium_build_stats/chromium_build_stats.infra_testing",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 1,
+      "message": "This is used to specify allowed test coverage ratio.",
+      "parentUuid": "d02cff71_2896a088",
+      "revId": "4eadc611a57ebbb2906a96bdd3a87927f221b859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8487c6e6_046429fe",
         "filename": "go/src/infra/appengine/chromium_build_stats/compiler_proxy_log.go",
         "patchSetId": 14
@@ -47,6 +83,24 @@
       "writtenOn": "2018-08-17T02:49:53Z",
       "side": 1,
       "message": "Adjusting to syntax change due to update of the library?",
+      "revId": "4eadc611a57ebbb2906a96bdd3a87927f221b859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142aabf2_da2cfbdb",
+        "filename": "go/src/infra/appengine/chromium_build_stats/compiler_proxy_log.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "8487c6e6_046429fe",
       "revId": "4eadc611a57ebbb2906a96bdd3a87927f221b859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

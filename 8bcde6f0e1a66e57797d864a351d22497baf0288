@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f6c8f76_ba5d0c13",
+        "filename": "appengine/chromium_build_stats/.expect_tests_pretest.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 0,
+      "message": "I think so, this looks for appengine service written in python.",
+      "parentUuid": "2ebf7e71_37f144f9",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd692535_ad493a84",
         "filename": "appengine/chromium_build_stats/PRESUBMIT.py",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-17T02:49:53Z",
       "side": 0,
       "message": "deprecate because thew new place has PRESUBMIT.py better than this one?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1699d761_05c05a01",
+        "filename": "appengine/chromium_build_stats/PRESUBMIT.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 0,
+      "message": "Yes, PRESUBMIT.py in go/src assumes that we have go/src in GOPATH.\nBut this has different assumption about GOPATH, also this has less check compared to go/src dir.",
+      "parentUuid": "dd692535_ad493a84",
       "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e706f575_923daa35",
+        "filename": "appengine/chromium_build_stats/default/tmpl/dummy.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 0,
+      "message": "This was used to generate trace-viewer.html, but I added trace-viewer.html here.\nSo this is not neccesary now.",
+      "parentUuid": "460666a4_3ca02dda",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "617b38ac_f12ede2e",
         "filename": "appengine/chromium_build_stats/goenv.sh",
         "patchSetId": 14
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0cc61cd9_48402953",
+        "filename": "appengine/chromium_build_stats/goenv.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 0,
+      "message": "Yes, let me do document update in other patches.",
+      "parentUuid": "617b38ac_f12ede2e",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8397883_754b115f",
         "filename": "go/deps.lock",
         "patchSetId": 14
@@ -81,6 +153,24 @@
       "writtenOn": "2018-08-17T02:49:53Z",
       "side": 0,
       "message": "why the modules need to be updated?\nwhy opensensus.io/exporter/stackderiver is added?",
+      "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513d40a4_b8b7dd46",
+        "filename": "go/deps.lock",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-17T03:19:02Z",
+      "side": 0,
+      "message": "Maybe we don\u0027t need to update deps.\nLet me try to revert deps files",
+      "parentUuid": "c8397883_754b115f",
       "revId": "8bcde6f0e1a66e57797d864a351d22497baf0288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
