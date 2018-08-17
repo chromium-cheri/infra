@@ -60,6 +60,8 @@ MAX_SAMPLE_CHUNK_SIZE = int(math.sqrt(settings.search_limit_per_shard))
 PREFERRED_NUM_CHUNKS = 50
 
 
+# TODO(jojwang): monorail:4127: combine some url parameters info or
+# query info into dicts or tuples to make argument manager easier.
 class FrontendSearchPipeline(object):
   """Manage the process of issue search, including backends and caching.
 
@@ -72,6 +74,19 @@ class FrontendSearchPipeline(object):
     self.mr = mr
     self.url_params = [(name, self.mr.GetParam(name)) for name in
                        framework_helpers.RECOGNIZED_PARAMS]
+    self.cnxn = mr.cnxn
+    self.me_user_id = mr.me_user_id
+    self.logged_in_user_id = mr.auth.user_id or 0
+    self.can = mr.can
+    self.items_per_page = mr.num
+    self.paginate_start = mr.start
+    self.subqueries = mr.query.split(' OR ')
+    self.url_params = [(name, self.mr.GetParam(name)) for name in
+                       framework_helpers.RECOGNIZED_PARAMS]
+    self.group_by_spec = mr.group_by_spec
+    self.sort_spec = mr.sort_spec
+    self.warnings = mr.warnings
+
     self.services = services
     self.default_results_per_page = default_results_per_page
     self.grid_mode = (mr.mode == 'grid')
@@ -129,12 +144,13 @@ class FrontendSearchPipeline(object):
     """Use backends to search each shard and store their results."""
     with self.mr.profiler.Phase('Checking cache and calling Backends'):
       rpc_tuples = _StartBackendSearch(
-          self.mr, self.query_project_names, self.query_project_ids,
+          self.cnxn, self.query_project_names, self.query_project_ids,
           self.harmonized_config, self.unfiltered_iids,
           self.search_limit_reached, self.nonviewable_iids,
-          self.error_responses, self.services, self.mr.me_user_id,
-          self.mr.auth.user_id or 0, self.mr.num + self.mr.start,
-          self.url_params)
+          self.error_responses, self.services, me_user_id,
+          self.logged_in_user_id, self.items_per_page + self.paginate_start,
+          self.url_params, self.subqueries, self.can, self.group_by_spec,
+          self.sort_spec, self.warnings, self.use_cached_searches)
 
     with self.mr.profiler.Phase('Waiting for Backends'):
       try:
@@ -513,15 +529,15 @@ def _MakeBackendCallback(func, *args):
 
 
 def _StartBackendSearch(
-    mr, query_project_names, query_project_ids, harmonized_config,
+    cnxn, query_project_names, query_project_ids, harmonized_config,
     unfiltered_iids_dict, search_limit_reached_dict,
     nonviewable_iids, error_responses, services, me_user_id,
-    logged_in_user_id, new_url_num, url_params):
+    logged_in_user_id, new_url_num, url_params, subqueries, can, group_by_spec,
+    sort_spec, warnings, use_cached_searches):
   """Request that our backends search and return a list of matching issue IDs.
 
   Args:
-    mr: commonly used info parsed from the request, including query and
-        sort spec.
+    cnxn: TODO
     query_project_names: set of project names to search.
     query_project_ids: list of project IDs to search.
     harmonized_config: combined ProjectIssueConfig for all projects being
@@ -543,6 +559,12 @@ def _StartBackendSearch(
     new_url_num: the new value of the 'num' parameter
     url_params: list of (param_name, param_value) we want to keep
         in any new urls.
+    subqueries:
+    can: TODO
+    group_by_spec: TODO
+    sort_spec: TODO
+    warnings: TODO
+    use_cached_searches: TODO
 
   Returns:
     A list of rpc_tuples that can be passed to _FinishBackendSearch to wait
@@ -552,14 +574,16 @@ def _StartBackendSearch(
     Any data found in memcache is immediately put into unfiltered_iids_dict.
     As the backends finish their work, _HandleBackendSearchResponse will update
     unfiltered_iids_dict for those shards.
+
+    Any warnings produced throughout this process will be added to the list
+    warnings
   """
   rpc_tuples = []
-  subqueries = mr.query.split(' OR ')
   needed_shard_keys = set()
   for subquery in subqueries:
     subquery, warnings = searchpipeline.ReplaceKeywordsWithUserID(
-        mr.me_user_id, subquery)
-    mr.warnings.extend(warnings)
+        me_user_id, subquery)
+    warnings.extend(warnings)
     for shard_id in range(settings.num_logical_shards):
       needed_shard_keys.add((shard_id, subquery))
 
@@ -568,11 +592,12 @@ def _StartBackendSearch(
   project_shard_timestamps = _GetProjectTimestamps(
       query_project_ids, needed_shard_keys)
 
-  if mr.use_cached_searches:
+  if use_cached_searches:
     cached_unfiltered_iids_dict, cached_search_limit_reached_dict = (
         _GetCachedSearchResults(
-            mr, query_project_ids, needed_shard_keys,
-            harmonized_config, project_shard_timestamps, services))
+            cnxn, query_project_ids, needed_shard_keys,
+            harmonized_config, project_shard_timestamps, services, me_user_id,
+            can, group_by_spec, sort_spec, warnings))
     unfiltered_iids_dict.update(cached_unfiltered_iids_dict)
     search_limit_reached_dict.update(cached_search_limit_reached_dict)
   for cache_hit_shard_key in unfiltered_iids_dict:
@@ -581,10 +606,11 @@ def _StartBackendSearch(
   # 2. Each kept cache hit will have unfiltered IIDs, so we filter them by
   # removing non-viewable IDs.
   _GetNonviewableIIDs(
-    query_project_ids, mr.auth.user_id, set(range(settings.num_logical_shards)),
+    query_project_ids, logged_in_user_id,
+    set(range(settings.num_logical_shards)),
     rpc_tuples, nonviewable_iids, project_shard_timestamps,
     services.cache_manager.processed_invalidations_up_to,
-    mr.use_cached_searches)
+    use_cached_searches)
 
   # 3. Hit backends for any shards that are still needed.  When these results
   # come back, they are also put into unfiltered_iids_dict.
@@ -732,8 +758,9 @@ def _AccumulateNonviewableIIDs(
 
 
 def _GetCachedSearchResults(
-    mr, query_project_ids, needed_shard_keys, harmonized_config,
-    project_shard_timestamps, services):
+    cnxn, query_project_ids, needed_shard_keys, harmonized_config,
+    project_shard_timestamps, services, me_user_id, can, group_by_spec,
+    sort_spec, warnings):
   """Return a dict of cached search results that are not already stale.
 
   If it were not for cross-project search, we would simply cache when we do a
@@ -748,7 +775,7 @@ def _GetCachedSearchResults(
   after its search result cache timestamp, because it is stale.
 
   Args:
-    mr: common information parsed from the request.
+    cnxn: monorail connection to the database.
     query_project_ids: list of project ID numbers for all projects being
         searched.
     needed_shard_keys: set of shard keys that need to be checked.
@@ -757,6 +784,15 @@ def _GetCachedSearchResults(
     project_shard_timestamps: a dict {(project_id, shard_id): timestamp, ...}
         that tells when each shard was last invalidated.
     services: connections to backends.
+    me_user_id: None when no user is logged in, or user ID of the logged in
+        user when doing an interactive search, or the viewed user ID when
+        viewing someone else's dashboard, or the subscribing user's ID when
+        evaluating subscriptions.
+    can: "canned query" number to scope the user's search.
+    group_by_spec: string that lists the grouping order.
+    sort_spec: string that lists the sort order.
+    warnings: list to accumulate warning messages.
+
 
   Returns:
     Tuple consisting of:
@@ -770,13 +806,13 @@ def _GetCachedSearchResults(
   projects_str = ','.join(str(pid) for pid in sorted(query_project_ids))
   projects_str = projects_str or 'all'
   canned_query = savedqueries_helpers.SavedQueryIDToCond(
-      mr.cnxn, services.features, mr.can)
+      cnxn, services.features, can)
   canned_query, warnings = searchpipeline.ReplaceKeywordsWithUserID(
-      mr.me_user_id, canned_query)
-  mr.warnings.extend(warnings)
+      me_user_id, canned_query)
+  warnings.extend(warnings)
 
   sd = sorting.ComputeSortDirectives(
-      harmonized_config, mr.group_by_spec, mr.sort_spec)
+      harmonized_config, group_by_spec, sort_spec)
   sd_str = ' '.join(sd)
   memcache_key_prefix = '%s;%s' % (projects_str, canned_query)
   limit_reached_key_prefix = '%s;%s' % (projects_str, canned_query)
