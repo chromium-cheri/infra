@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, minimum-scale=1.0">
 <base href="/">
 <script src="scripts/clientmon.js"></script>
+<script src="bower_components/chopsui/tsmon-client.js"></script>
 
 <script src="bower_components/webcomponentsjs/webcomponents-loader.js"></script>
 
@@ -77,4 +78,72 @@ crdx('setFeedbackButtonLink', 'https://goto.google.com/som-bug');
     console.log('dev mode ga:', i, s, o, g, r, a, m);
   };
 {{end}}
+
+// TODO: Remove this because it is just for demonstration purposes.
+let TSMonClient = window.chops.tsmon.TSMonClient;
+let tsm = new TSMonClient()
+
+let boolTest = tsm.bool('frontend/bool_test', 'test bool', null, []);
+boolTest.set(true);
+
+let counterTest = tsm.counter('frontend/counter_test', 'test counter', null, [TSMonClient.stringField("some_string")]);
+
+setTimeout(() => {
+  counterTest.add(1, ["foo"]);
+}, 100);
+
+setTimeout(() => {
+  counterTest.add(2, ["foo"]);
+}, 200);
+
+setTimeout(() => {
+  counterTest.add(3, ["foo"]);
+}, 300);
+
+
+let cumulativeDistributionTest = tsm.counter('frontend/cumulativedistribution_test', 'test cumulative distribution', null, []);
+setTimeout(() => {
+  cumulativeDistributionTest.add(1);
+}, 200);
+
+let floatTest = tsm.float('frontend/float_test', 'test float', null, []);
+setTimeout(() => {
+  floatTest.set(1.0);
+}, 300);
+
+let floatCounterTest = tsm.counter('frontend/floatcounter_test', 'test float counter', null, [TSMonClient.stringField("some_string"), TSMonClient.boolField("some_bool"), TSMonClient.intField("some_int")]);
+setTimeout(() => {
+  floatCounterTest.add(1, ["foo", true, 42]);
+}, 400);
+
+let intTest = tsm.int('frontend/int_test', 'test int', null, []);
+setTimeout(() => {
+  intTest.set(1);
+}, 500);
+
+let stringTest = tsm.string('frontend/string_test', 'test string', null, []);
+setTimeout(() => {
+  stringTest.set('foo');
+}, 600);
+
+// Test error reporting use case.  This may be able to replace clientmon.js.
+let errorCount = tsm.counter('unhandled_errors', 'unhandled errors', null, []);
+
+window.addEventListener('error', evt => {
+  errorCount.add(1);
+});
+
+setTimeout(() => {
+  throw "whee";
+}, 100);
+
+setTimeout(() => {
+  throw "whee";
+}, 200);
+
+setTimeout(() => {
+  throw "whee";
+}, 300);
+
+
 </script>
