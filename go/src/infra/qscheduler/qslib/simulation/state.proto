@@ -15,6 +15,8 @@ syntax = "proto3";
 package simulation;
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+import "infra/qscheduler/qslib/types/types.proto";
 
 // Generator represents the state of a workload generator.
 //
@@ -34,3 +36,24 @@ message Generator {
 	int32 req_count = 4;
 }
 
+// State represents the state of a scheduler simulation.
+message State {
+	// Time is the current time in the simulation.
+	google.protobuf.Timestamp time = 1;
+
+	// Generators is the list of workload generator objects for this simulation.
+	repeated Generator generators = 2;
+
+	//QsState is the current qslib State of the simulation.
+	types.State qs_state = 3;
+
+	// RequestDurations is a map from request IDs to the duration that
+	// that request should run for, once assigned to a device, not
+	// including any label provisioning time.
+	map<string, google.protobuf.Duration> request_durations = 4;
+
+	// WorkerFinishTimes is a map from worker id, to the time at which
+	// the worker will complete its current task. Idle workers should be
+	// absent from this map.
+	map<string, google.protobuf.Timestamp> worker_finish_times = 5;
+}

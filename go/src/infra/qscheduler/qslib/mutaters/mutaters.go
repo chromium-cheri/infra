@@ -30,6 +30,7 @@ type Mutater interface {
 	// Mutate modifies the given state, according to the behavior of the
 	// Mutater.
 	Mutate(state *types.State)
+	Explain() string
 }
 
 // Mutate implements Mutater.
@@ -50,11 +51,21 @@ func (m *AssignIdleWorker) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask = rt
 }
 
+// Explain implements Mutater.
+func (m *AssignIdleWorker) Explain() string {
+	return fmt.Sprintf("Assigning request %s to idle worker %s at priority %d.", m.RequestId, m.WorkerId, m.Priority)
+}
+
 // Mutate implements Mutater.
 //
 // Change the priority of a running task.
 func (m *ChangePriority) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask.Priority = m.NewPriority
+}
+
+// Explain implements Mutater.
+func (m *ChangePriority) Explain() string {
+	return fmt.Sprintf("Changing priority of job on worker %s to %d.", m.WorkerId, m.NewPriority)
 }
 
 // Mutate implements Mutater.
@@ -87,4 +98,9 @@ func (m *PreemptTask) Mutate(state *types.State) {
 	delete(state.Requests, m.RequestId)
 	state.Requests[oldTask.RequestId] = oldTask.Request
 	worker.RunningTask = &task.Run{Cost: cost, Priority: m.Priority, Request: newTask, RequestId: m.RequestId}
+}
+
+// Explain implements Mutater.Explain().
+func (m *PreemptTask) Explain() string {
+	return fmt.Sprintf("Preempting the current task on worker %s, and replacing with request %s at priority %d.", m.WorkerId, m.RequestId, m.Priority)
 }
