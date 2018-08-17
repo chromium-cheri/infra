@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1a82edc0_70719c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-17T08:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e54b8c8_896c50cb",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b34ded4667766a305301a93190c42e9795991d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b339573_dbaf2f82",
         "filename": "appengine/chromium_build_stats/default/pubsub.go",
         "patchSetId": 6
