@@ -30,7 +30,7 @@ func TestAssign(t *testing.T) {
 	t.Parallel()
 	state := &types.State{
 		Requests: map[string]*task.Request{"t1": &task.Request{}},
-		Workers:  map[string]*types.Worker{"w1": &types.Worker{}},
+		Workers:  map[string]*types.Worker{"w1": types.NewWorker()},
 	}
 
 	expect := &types.State{

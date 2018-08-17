@@ -37,7 +37,7 @@ func NewSimulation(c *Config, t0 time.Time) *State {
 	s := types.NewState()
 	for i := int32(0); i < c.NumWorkers; i++ {
 		id := fmt.Sprintf("wk%d", i)
-		s.Workers[id] = &types.Worker{Labels: []string{}}
+		s.Workers[id] = types.NewWorker()
 	}
 
 	for a := range c.QsConfig.AccountConfigs {
