@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "158ef15a_b21e8ea1",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-17T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d4bb51_0eb6d142",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 59
+      },
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b8188ba_c07cfec0",
         "filename": "appengine/monorail/api/test/issues_servicer_test.py",
         "patchSetId": 1
@@ -70,6 +94,24 @@
       "writtenOn": "2018-08-17T16:45:56Z",
       "side": 1,
       "message": "Do you need to set all these keyword args to None?  Wouldn\u0027t they default to None if they are simply not added to kwargs?",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02dd9ef_df1d1a5c",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-17T20:42:44Z",
+      "side": 1,
+      "message": "Yes, I need to set all these keyword args to None. They won\u0027t default to None, not even with a defaultdict, since they\u0027re not optional arguments in CreateFieldDef.",
+      "parentUuid": "2b8188ba_c07cfec0",
       "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -90,6 +132,24 @@
       "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee62ae67_95ac4b84",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-17T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3038b51_6e7d687a",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "d0a4f39b_34420156",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-17T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab81eabc_1ac8fc23",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb045c1_abd91d1e",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -171,6 +249,24 @@
       "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bdc83a_c9ef4c04",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-17T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb045c1_abd91d1e",
+      "revId": "c4309b018738d9683d72e1cc42c77277445b9f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
