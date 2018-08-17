@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c13240d5_956718eb",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:06:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c37a6e50_cb6af583",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d032b0_9b87fca2",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "For identifier, it seems better to be group together.",
       "parentUuid": "31df378e_6bdf6e90",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2338ffd_5cf859d2",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:06:14Z",
+      "side": 1,
+      "message": "Though tests are very important, I think we should still prefer making production code easier to read/write than test code.",
+      "parentUuid": "48fefe30_08bf9794",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -211,6 +259,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510941db_c720ea33",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:06:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2efb862b_2a0f18f0",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -719,6 +791,30 @@
     },
     {
       "key": {
+        "uuid": "b72a6405_53abf8d8",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:06:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b0f9606_b79ea168",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6144084d_13322fc7",
         "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
         "patchSetId": 3
@@ -754,6 +850,30 @@
       "side": 1,
       "message": "This is for the first swarming task only. If the first task ended in an unrecoverable error, we still don\u0027t have a pass rate, but failed_swarming_task_attempts will be 1. In that case the code will choose the fallback iterations/timeout as there won\u0027t be sufficient information to estimate timeout/iterations. Note if there are multiple attempts and the pass rate is still None the code won\u0027t reach here as it\u0027s caught in 75-81.",
       "parentUuid": "6144084d_13322fc7",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8b8e9e6_4c5413d9",
+        "filename": "appengine/findit/services/flake_failure/flakiness_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:06:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22413cb6_c1af61bd",
       "range": {
         "startLine": 91,
         "startChar": 6,
