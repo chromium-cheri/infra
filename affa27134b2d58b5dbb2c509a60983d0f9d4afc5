@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "159db4ba_8437c878",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-17T00:20:17Z",
+      "side": 1,
+      "message": "Do you want to leverage the new NewWorker here? types.NewWorker(\"label1\")",
+      "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
