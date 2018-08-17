@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb46b86b_09d7f1f7",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-17T21:08:35Z",
+      "side": 1,
+      "message": "and use issueUpdateFormElement.addEventListener(\u0027submit\u0027, ...) instead of catching it on the entire window.",
+      "revId": "a79cdbdd181fa2f06a260539b8015694734abb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
