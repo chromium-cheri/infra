@@ -24,7 +24,7 @@ import (
 	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/golang/protobuf/ptypes/timestamp"
 
-	"infra/qscheduler/qslib/mutaters"
+	"infra/qscheduler/qslib/mutators"
 	"infra/qscheduler/qslib/scheduler"
 	"infra/qscheduler/qslib/tutils"
 	"infra/qscheduler/qslib/types"
@@ -105,11 +105,11 @@ func RunSimulation(state *State, config *Config, step time.Duration, nSteps int)
 		for _, m := range muts {
 			fmt.Println(m.Explain())
 			switch m.(type) {
-			case *mutaters.AssignIdleWorker:
-				x := m.(*mutaters.AssignIdleWorker)
+			case *mutators.AssignIdleWorker:
+				x := m.(*mutators.AssignIdleWorker)
 				startTask(state, config, t, x.RequestId, x.WorkerId)
-			case *mutaters.PreemptTask:
-				x := m.(*mutaters.PreemptTask)
+			case *mutators.PreemptTask:
+				x := m.(*mutators.PreemptTask)
 				startTask(state, config, t, x.RequestId, x.WorkerId)
 			}
 		}

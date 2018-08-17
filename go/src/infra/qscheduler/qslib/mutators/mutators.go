@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package mutaters contains proto definitions and implementations of Mutaters,
+// Package mutators contains proto definitions and implementations of Mutators,
 // represent scheduler-induced state changes.
-package mutaters
+package mutators
 
 import (
 	"fmt"
@@ -24,16 +24,16 @@ import (
 	"infra/qscheduler/qslib/types/vector"
 )
 
-// Mutater is an interface that describes operations that mutate a types.State
+// Mutator is an interface that describes operations that mutate a types.State
 // TODO: Consider moving this interface definition to scheduler package.
-type Mutater interface {
+type Mutator interface {
 	// Mutate modifies the given state, according to the behavior of the
-	// Mutater.
+	// Mutator.
 	Mutate(state *types.State)
 	Explain() string
 }
 
-// Mutate implements Mutater.
+// Mutate implements Mutator.
 //
 // Assign a request to an idle worker. Panic if the worker wasn't previously idle.
 func (m *AssignIdleWorker) Mutate(state *types.State) {
@@ -51,24 +51,24 @@ func (m *AssignIdleWorker) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask = rt
 }
 
-// Explain implements Mutater.
+// Explain implements Mutator.
 func (m *AssignIdleWorker) Explain() string {
 	return fmt.Sprintf("Assigning request %s to idle worker %s at priority %d.", m.RequestId, m.WorkerId, m.Priority)
 }
 
-// Mutate implements Mutater.
+// Mutate implements Mutator.
 //
 // Change the priority of a running task.
 func (m *ChangePriority) Mutate(state *types.State) {
 	state.Workers[m.WorkerId].RunningTask.Priority = m.NewPriority
 }
 
-// Explain implements Mutater.
+// Explain implements Mutator.
 func (m *ChangePriority) Explain() string {
 	return fmt.Sprintf("Changing priority of job on worker %s to %d.", m.WorkerId, m.NewPriority)
 }
 
-// Mutate implements Mutater.
+// Mutate implements Mutator.
 //
 // Interrupt the current task on a worker with a new task. Reimburse the
 // interrupted account with funds from the interrupting account.
@@ -106,7 +106,7 @@ func (m *PreemptTask) Mutate(state *types.State) {
 	worker.RunningTask = &task.Run{Cost: cost, Priority: m.Priority, Request: newTask, RequestId: m.RequestId}
 }
 
-// Explain implements Mutater.Explain().
+// Explain implements Mutator.Explain().
 func (m *PreemptTask) Explain() string {
 	return fmt.Sprintf("Preempting the current task on worker %s, and replacing with request %s at priority %d.", m.WorkerId, m.RequestId, m.Priority)
 }
