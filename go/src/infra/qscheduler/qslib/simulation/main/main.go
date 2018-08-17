@@ -16,14 +16,34 @@
 package main
 
 import (
+	"fmt"
 	"time"
+//	"sort"
+
+	"github.com/buger/goterm"
 
 	"infra/qscheduler/qslib/simulation"
 )
+
+func DisplayState(state *simulation.State){
+	goterm.Clear()
+	workerTable := goterm.NewTable(5, 5, 2, ' ', 0)
+	fmt.Fprintf(workerTable, "Worker\tTask\n")
+
+	for id, w := range state.QsState.Workers {
+		fmt.Fprintf(workerTable, "%s\t%s\n", id, w.IsIdle())
+	}
+	goterm.Print(workerTable.String())
+	goterm.Flush()
+
+}
 
 func main() {
 	c := simulation.DefaultConfig()
 	s := simulation.NewSimulation(c, time.Now())
 
-	simulation.RunSimulation(s, c, 1*time.Second, 100000)
+	DisplayState(s)
+
+
+	//simulation.RunSimulation(s, c, 1*time.Second, 1)
 }

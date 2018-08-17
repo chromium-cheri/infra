@@ -76,6 +76,18 @@ func DefaultConfig() *Config {
 					MaxChargeSeconds: 60 * 30,
 					MaxFanout:        5,
 				},
+				"steady": &account.Config{
+					ChargeRate:       vector.New(2.5, 2.5, 2.5),
+					MaxChargeSeconds: 60 * 4,
+				},
+				"low": &account.Config{
+					ChargeRate:       vector.New(0, 1, 10),
+					MaxChargeSeconds: 60 * 3,
+				},
+				"focus": &account.Config{
+					ChargeRate:       vector.New(1.2, 1.2, 1.2),
+					MaxChargeSeconds: 60 * 5,
+				},
 			},
 		},
 		Workloads: []*Workload{
@@ -83,9 +95,33 @@ func DefaultConfig() *Config {
 				AccountId:      "burst",
 				CyclesPerImage: 1,
 				Duration:       dD(5 * time.Minute),
-				Num:            100,
+				Num:            10,
 				Period:         dD(30 * time.Minute),
 				Tag:            "burst",
+			},
+			&Workload{
+				AccountId:      "steady",
+				CyclesPerImage: 10,
+				Duration:       dD(5 * time.Minute),
+				Num:            1,
+				Period:         dD(3 * time.Minute),
+				Tag:            "steady",
+			},
+			&Workload{
+				AccountId:      "low",
+				CyclesPerImage: 10,
+				Duration:       dD(5 * time.Minute),
+				Num:            2,
+				Period:         dD(2 * time.Minute),
+				Tag:            "low",
+			},
+			&Workload{
+				AccountId:      "focus",
+				CyclesPerImage: 1,
+				Duration:       dD(25 * time.Minute),
+				Num:            1,
+				Period:         dD(25 * time.Minute),
+				Tag:            "focus",
 			},
 		},
 	}
