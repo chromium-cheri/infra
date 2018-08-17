@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c972bc2b_ad034ae7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-17T21:39:53Z",
+      "side": 1,
+      "message": "For the info to check whether the test is still flaky at the latest CI build, where are we going to store it? If there are two analyses of the same test (same master/builder/step/test, but at different build), will one run surface on both or not? Do we need to care about this case or not?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb84ad35_61bb5dc6",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
