@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"infra/qscheduler/qslib/mutaters"
+	"infra/qscheduler/qslib/mutators"
 	"infra/qscheduler/qslib/types"
 	"infra/qscheduler/qslib/types/account"
 	"infra/qscheduler/qslib/types/task"
@@ -59,9 +59,9 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 		},
 	}
 
-	expects := []mutaters.Mutater{
-		&mutaters.AssignIdleWorker{Priority: 0, RequestId: "t1", WorkerId: "w1"},
-		&mutaters.AssignIdleWorker{Priority: 0, RequestId: "t2", WorkerId: "w0"},
+	expects := []mutators.Mutator{
+		&mutators.AssignIdleWorker{Priority: 0, RequestId: "t1", WorkerId: "w1"},
+		&mutators.AssignIdleWorker{Priority: 0, RequestId: "t2", WorkerId: "w0"},
 	}
 
 	muts := QuotaSchedule(&state, &config)
@@ -119,9 +119,9 @@ func TestReprioritize(t *testing.T) {
 		},
 	}
 
-	expects := []mutaters.Mutater{
-		&mutaters.ChangePriority{NewPriority: 1, WorkerId: "w2"},
-		&mutaters.ChangePriority{NewPriority: 1, WorkerId: "w3"},
+	expects := []mutators.Mutator{
+		&mutators.ChangePriority{NewPriority: 1, WorkerId: "w2"},
+		&mutators.ChangePriority{NewPriority: 1, WorkerId: "w3"},
 	}
 
 	muts := QuotaSchedule(&state, &config)
@@ -138,7 +138,7 @@ func TestPreempt(t *testing.T) {
 	cases := []struct {
 		State  *types.State
 		Config *types.Config
-		Expect []mutaters.Mutater
+		Expect []mutators.Mutator
 	}{
 		// Case 0
 		//
@@ -169,7 +169,7 @@ func TestPreempt(t *testing.T) {
 					"a2": account.NewConfig(),
 				},
 			},
-			[]mutaters.Mutater{&mutaters.PreemptTask{Priority: 0, WorkerId: "w1", RequestId: "t1"}},
+			[]mutators.Mutator{&mutators.PreemptTask{Priority: 0, WorkerId: "w1", RequestId: "t1"}},
 		},
 		// Case 1
 		//
@@ -220,7 +220,7 @@ func TestPreempt(t *testing.T) {
 				},
 			},
 			// No preemptions or other mutations should result.
-			[]mutaters.Mutater{},
+			[]mutators.Mutator{},
 		},
 	}
 
