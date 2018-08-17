@@ -34,6 +34,24 @@
       "revId": "552580170ceb63f5f57975bce350d5b47171a18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff86244_18770dd5",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-17T20:36:15Z",
+      "side": 1,
+      "message": "Scratch that, I had a better idea. Removing the GA loading from the runOnLoad queue fixes this problem. The GA \u003cscript\u003e tag and calls are already async and in the footer, so it shouldn\u0027t slow down the page. See latest patchset.",
+      "parentUuid": "cbcf1d89_5d8bf5e1",
+      "revId": "552580170ceb63f5f57975bce350d5b47171a18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
