@@ -22,6 +22,30 @@
       "revId": "6f1568c58edb800fb385c5d544bce6c051ba5503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d77a80_1c4366bb",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-17T00:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d93807_1e619594",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 54
+      },
+      "revId": "6f1568c58edb800fb385c5d544bce6c051ba5503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
