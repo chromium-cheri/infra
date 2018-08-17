@@ -92,6 +92,30 @@
       "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b0d2f6_9d7849d4",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-17T16:53:10Z",
+      "side": 1,
+      "message": "Return minimum issue id is a good idea! Updated the code and wrote a test for it.\n\nActually, it\u0027s not a problem for value parameter tests: query \"suite.test\" matches with \"suite.test/0 is flaky.\", I\u0027m not sure about type parameter tests, but I haven\u0027t even seen one bug filed for type parameter tests yet, so it should be pretty rare and I wouldn\u0027t worry too much about it now.",
+      "parentUuid": "875e41fa_822b8082",
+      "range": {
+        "startLine": 358,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 51
+      },
+      "revId": "89ab8bab1c61f8fbbb2652095e3ba88686b30213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
