@@ -40,6 +40,7 @@ class ClientLogger {
   constructor(category) {
     this.category = category;
     const startedEvtsStr = sessionStorage[`ClientLogger.${category}.started`];
+
     if (startedEvtsStr) {
       this.startedEvents = JSON.parse(startedEvtsStr);
     } else {
