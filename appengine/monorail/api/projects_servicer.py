@@ -178,21 +178,41 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       config = we.GetProjectConfig(project.project_id)
 
-    users_by_id = tracker_helpers.GetVisibleMembers(mc, project, self.services)
+    users_for_perm = {
+        fd.needs_perm: set() for fd in config.field_defs if fd.needs_perm}
 
-    field_defs = []
-    for fd in config.field_defs:
-      if fd.is_deleted:
-        continue
+    users_by_id = {}
+    # Only look for members if there are user fields that need permissions.
+    if request.include_user_choices and users_for_perm:
+      users_by_id = tracker_helpers.GetVisibleMembers(
+          mc, project, self.services)
 
-      user_choices = []
-      if fd.needs_perm and request.include_user_choices:
-        qualified_users = field_helpers.FilterValidUserFieldValues(
-            mc, project, self.services, fd, users_by_id.values())
-        user_choices = [uv.user_id for uv in qualified_users]
+      # Iterate only over users that have extra permissions, so we don't
+      # have to search the extra perms more than once for each user.
+      for extra_perm in project.extra_perms:
+        for perm, users in users_for_perm.iteritems():
+          if perm in extra_perm.perms:
+            users.add(extra_perm.member_id)
 
-      field_defs.append(converters.ConvertFieldDef(
-          fd, user_choices, users_by_id, config, request.include_admin_info))
+      # Then, iterate over all users, but don't compute extra permissions.
+      effective_ids_by_user = self.services.usergroup.LookupAllMemberships(
+          mc.cnxn, users_by_id)
+      for user_id, uv in users_by_id.iteritems():
+        effective_ids = effective_ids_by_user[user_id].union([user_id])
+        user_perms = permissions.GetPermissions(
+            uv.user, effective_ids, project)
+        for perm, users in users_for_perm.iteritems():
+          if user_perms.HasPerm(perm, None, None, []):
+            users.add(user_id)
+          if not effective_ids.isdisjoint(users):
+            users.add(user_id)
+
+    field_defs = [
+      converters.ConvertFieldDef(
+          fd, users_for_perm.get(fd.needs_perm, []), users_by_id, config,
+          request.include_admin_info)
+      for fd in config.field_defs
+      if not fd.is_deleted]
 
     result = projects_pb2.ListFieldsResponse(field_defs=field_defs)
     return result

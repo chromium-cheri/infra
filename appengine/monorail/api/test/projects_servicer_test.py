@@ -450,6 +450,9 @@ class ProjectsServicerTest(unittest.TestCase):
     self.AddField('Foo Field', needs_perm='FooPerm')
     self.project.extra_perms = [
         project_pb2.Project.ExtraPerms(
+            member_id=111L,
+            perms=['UnrelatedPerm']),
+        project_pb2.Project.ExtraPerms(
             member_id=222L,
             perms=['FooPerm'])]
 
@@ -465,6 +468,29 @@ class ProjectsServicerTest(unittest.TestCase):
     self.assertEqual('Foo Field', field.field_ref.field_name)
     self.assertEqual(
         [222L],
+        sorted([user_ref.user_id for user_ref in field.user_choices]))
+
+  def testListFields_IndirectPermission(self):
+    self.AddField('Foo Field', needs_perm='FooPerm')
+    self.project.contributor_ids.extend([999L])
+    self.project.extra_perms = [
+        project_pb2.Project.ExtraPerms(
+            member_id=999L,
+            perms=['FooPerm', 'BarPerm'])]
+
+    request = projects_pb2.ListFieldsRequest(
+        project_name='proj', include_user_choices=True)
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+    mc.LookupLoggedInUserPerms(self.project)
+    response = self.CallWrapped(
+        self.projects_svcr.ListFields, mc, request)
+
+    self.assertEqual(1, len(response.field_defs))
+    field = response.field_defs[0]
+    self.assertEqual('Foo Field', field.field_ref.field_name)
+    self.assertEqual(
+        [111L, 444L, 999L],
         sorted([user_ref.user_id for user_ref in field.user_choices]))
 
   def testListFields_NoPermissionsNeeded(self):
