@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cfdfeba_3c305536",
+        "filename": "go/src/infra/qscheduler/qslib/mutaters/mutaters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T03:04:38Z",
+      "side": 1,
+      "message": "Document.",
+      "revId": "fabad47e4c0625d7c2152e31e58ebf8e8b1028c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3503cb06_840fd874",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T03:04:38Z",
+      "side": 1,
+      "message": "Document all functions.",
+      "revId": "fabad47e4c0625d7c2152e31e58ebf8e8b1028c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa536150_d556bf0a",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T03:04:38Z",
+      "side": 1,
+      "message": "Where are these used?",
+      "revId": "fabad47e4c0625d7c2152e31e58ebf8e8b1028c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da8422f_3f2e15dc",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T03:04:38Z",
+      "side": 1,
+      "message": "Document all functions.",
+      "revId": "fabad47e4c0625d7c2152e31e58ebf8e8b1028c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5357ee3_772f5777",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/simulation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T03:04:38Z",
+      "side": 1,
+      "message": "NewWorker?",
+      "revId": "fabad47e4c0625d7c2152e31e58ebf8e8b1028c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
