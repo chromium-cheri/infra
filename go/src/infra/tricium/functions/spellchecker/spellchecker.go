@@ -116,16 +116,21 @@ func analyzeFile(scanner *bufio.Scanner, filePath string, results *tricium.Data_
 
 	for scanner.Scan() {
 		line := scanner.Text()
+		offset := 0
 
 		// Note: Because we split the file lines by whitespace (to analyze each word), we don't
 		// handle multi-word misspellings, although they do exist in the CodeSpell dictionary.
 		for _, commentWord := range strings.Fields(line) {
+			var comments []*tricium.Data_Comment
+			onlyWordComment := nonWord.ReplaceAllString(commentWord, "")
+
+			startChar := offset + strings.Index(line[offset:], onlyWordComment)
+			offset = startChar + len(onlyWordComment)
 			if checkEveryWord {
-				var comments []*tricium.Data_Comment
-				analyzeWords(line, commentWord, "", lineno, filePath, &comments)
+				analyzeWords(line, commentWord, "", lineno, startChar, filePath, &comments)
 				results.Comments = append(results.Comments, comments...)
 			} else {
-				comments := s.processCommentWord(line, commentWord, commentPatterns, lineno, filePath)
+				s.processCommentWord(line, commentWord, commentPatterns, lineno, startChar, filePath, &comments)
 				results.Comments = append(results.Comments, comments...)
 			}
 		}
@@ -145,15 +150,13 @@ func analyzeFile(scanner *bufio.Scanner, filePath string, results *tricium.Data_
 // Process the given commentWord and change state appropriately depending on which
 // comment characters are found in the given word. Returns the generated Tricium comments.
 func (s *state) processCommentWord(line, commentWord string, commentPatterns *commentFormat,
-	lineno int, filePath string) []*tricium.Data_Comment {
-	var comments []*tricium.Data_Comment
-
+	lineno int, startChar int, filePath string, comments *[]*tricium.Data_Comment) {
 	for i := 0; i < len(commentWord); {
 		switch {
 		case *s == lineComment:
 			// Still in single-comment started in a previous word.
 			i += analyzeWords(line, string(commentWord[i:]), "",
-				lineno, filePath, &comments)
+				lineno, startChar, filePath, comments)
 		case *s == blockComment && i+len(commentPatterns.BlockEnd) <= len(commentWord) &&
 			string(commentWord[i:i+len(commentPatterns.BlockEnd)]) == commentPatterns.BlockEnd:
 			// Currently in block comment and found end of block comment character.
@@ -162,28 +165,26 @@ func (s *state) processCommentWord(line, commentWord string, commentPatterns *co
 		case *s == blockComment:
 			// Still in block comment started in a previous line or word.
 			i += analyzeWords(line, string(commentWord[i:]), commentPatterns.BlockEnd,
-				lineno, filePath, &comments)
+				lineno, startChar, filePath, comments)
 		case len(commentPatterns.LineStart) > 0 && i+len(commentPatterns.LineStart) <= len(commentWord) &&
 			string(commentWord[i:i+len(commentPatterns.LineStart)]) == commentPatterns.LineStart:
 			// Found single-line comment character.
 			*s = lineComment
 			stopIdx := analyzeWords(line, string(commentWord[i+len(commentPatterns.LineStart):]),
-				"", lineno, filePath, &comments)
+				"", lineno, startChar, filePath, comments)
 			i += len(commentPatterns.LineStart) + stopIdx
 		case i+len(commentPatterns.BlockStart) <= len(commentWord) &&
 			string(commentWord[i:i+len(commentPatterns.BlockStart)]) == commentPatterns.BlockStart:
 			// Found block comment character.
 			*s = blockComment
 			stopIdx := analyzeWords(line, string(commentWord[i+len(commentPatterns.BlockStart):]),
-				commentPatterns.BlockEnd, lineno, filePath, &comments)
+				commentPatterns.BlockEnd, lineno, startChar, filePath, comments)
 			i += len(commentPatterns.BlockStart) + stopIdx
 		default:
 			// Don't start analyzing words until a comment character is found.
 			i++
 		}
 	}
-
-	return comments
 }
 
 // Checks words in a string which could contain multiple words separated by
@@ -193,7 +194,7 @@ func (s *state) processCommentWord(line, commentWord string, commentPatterns *co
 // index after the word that caused the state to change so that calling
 // function can continue from there.
 func analyzeWords(line, commentWord, stopPattern string,
-	lineno int, filePath string, comments *[]*tricium.Data_Comment) int {
+	lineno int, startChar int, filePath string, comments *[]*tricium.Data_Comment) int {
 
 	// If the current word does not contain the end of state pattern or if no end of state
 	// pattern was specified, check the entire word/s for misspellings.
@@ -215,9 +216,8 @@ func analyzeWords(line, commentWord, stopPattern string,
 	// A single word (delimited by whitespace) could have multiple words delimited by
 	// comment characters, so we split it by said characters and check the words individually.
 	for _, wordToCheck := range strings.Fields(nonWord.ReplaceAllString(commentWord, " ")) {
-		startChar, endChar := findWordInLine(wordToCheck, line)
 		if fixes, ok := dict[strings.ToLower(wordToCheck)]; ok && !inSlice(wordToCheck, whitelistWords) {
-			if c := buildMisspellingComment(wordToCheck, fixes, startChar, endChar,
+			if c := buildMisspellingComment(wordToCheck, fixes, startChar,
 				lineno, filePath); c != nil {
 				*comments = append(*comments, c)
 			}
@@ -227,18 +227,8 @@ func analyzeWords(line, commentWord, stopPattern string,
 	return stopIdx
 }
 
-// Finds the character range of a word in a given line.
-func findWordInLine(word string, line string) (int, int) {
-	startChar := strings.Index(line, word)
-	if startChar == -1 {
-		return 0, 0
-	}
-	return startChar, startChar + len(word)
-}
-
 // Helper function to convert misspelling information into a tricium comment.
-func buildMisspellingComment(misspelling string, fixes []string, startChar int,
-	endChar int, lineno int, path string) *tricium.Data_Comment {
+func buildMisspellingComment(misspelling string, fixes []string, startChar int, lineno int, path string) *tricium.Data_Comment {
 	// If there is more than one fix and the last character of the last element of fixes
 	// doesn't have a comma, the word has a reason to be disabled.
 	if len(fixes) > 1 && !strings.HasSuffix(fixes[len(fixes)-1], ",") {
@@ -280,7 +270,7 @@ func buildMisspellingComment(misspelling string, fixes []string, startChar int,
 		StartLine:   int32(lineno),
 		EndLine:     int32(lineno),
 		StartChar:   int32(startChar),
-		EndChar:     int32(endChar),
+		EndChar:     int32(startChar + len(misspelling)),
 		Suggestions: suggestions,
 	}
 }
