@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "4cff9f0d_8cacdc30",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "0cab3b24_266e3d38",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3d004e6_48ce2d6b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f3c7c5_02615cfd",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "872ba568_59422cec",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2018-08-18T00:36:28Z",
       "side": 1,
       "message": "Is it possible for p \u003e\u003d vector.NumPriorities?",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dc0877_b1a1bd22",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "p \u003d NumPriorities is possible (that means the FreeBucket , which we don\u0027t want to count because we don\u0027t track quota for FreeBucket).\n\nComment needed?",
+      "parentUuid": "872ba568_59422cec",
       "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "f6590f34_f467f043",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a66dae_08dad57b",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "126f1ef4_f1482bd3",
         "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
         "patchSetId": 2
@@ -90,6 +168,24 @@
       "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97b4c80_abd47758",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126f1ef4_f1482bd3",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "52d92f49_10b9ad17",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b484200_21fad868",
+      "range": {
+        "startLine": 65,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43bad241_f2c699d1",
         "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
         "patchSetId": 2
@@ -130,6 +250,24 @@
       "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46e3ada_f9e465a2",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "the balance can go below zero. If it becomes too negative, then jobs will start being demoted until the account starts to get a net positive recharge rate. There\u0027s no minimum balance.",
+      "parentUuid": "43bad241_f2c699d1",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +291,30 @@
       "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf19395_09c6f84f",
+        "filename": "go/src/infra/qscheduler/qslib/types/types.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T01:34:36Z",
+      "side": 1,
+      "message": "This is used within this CL, when calculating how much time has elapsed since last account update.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1180264/2/go/src/infra/qscheduler/qslib/scheduler/scheduler.go#44",
+      "parentUuid": "7e9c8be8_d6e82f65",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
