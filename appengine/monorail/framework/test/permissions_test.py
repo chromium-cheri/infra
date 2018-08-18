@@ -92,6 +92,14 @@ class PermissionSetTest(unittest.TestCase):
     self.assertFalse(self.perms.CanUsePerm('G', effective_ids, self.proj, []))
     self.assertFalse(self.perms.CanUsePerm('Z', effective_ids, self.proj, []))
 
+  def testCanUsePerm_StandardPerm(self):
+    effective_ids = {111L}
+    perms = permissions.PermissionSet([permissions.VIEW])
+    self.assertTrue(perms.CanUsePerm(
+        permissions.VIEW, effective_ids, self.proj, []))
+    self.assertFalse(perms.CanUsePerm(
+        permissions.SET_STAR, effective_ids, self.proj, []))
+
   def testHasPerm_InPermSet(self):
     self.assertTrue(self.perms.HasPerm('a', 0, None))
     self.assertTrue(self.perms.HasPerm('a', 0, self.proj))
@@ -116,6 +124,13 @@ class PermissionSetTest(unittest.TestCase):
 
     # TODO(jrobbins): also test consider_restrictions=False and
     # restriction labels directly in this class.
+
+  def testHasPerm_InExtraPermsDontConsiderExtraPerms(self):
+    self.assertFalse(self.perms.HasPerm('d', 111L, self.proj, False))
+    self.assertFalse(self.perms.HasPerm('D', 111L, self.proj, False))
+    self.assertTrue(self.perms.HasPerm('Cc', 111L, self.proj, False))
+    self.assertTrue(self.perms.HasPerm('CC', 111L, self.proj, False))
+    self.assertFalse(self.perms.HasPerm('Z', 111L, self.proj, False))
 
   def testHasPerm_GrantedPerms(self):
     self.assertTrue(self.perms.CanUsePerm(
