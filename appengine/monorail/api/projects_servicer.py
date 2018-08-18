@@ -178,21 +178,49 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       config = we.GetProjectConfig(project.project_id)
 
-    users_by_id = tracker_helpers.GetVisibleMembers(mc, project, self.services)
+    users_for_perm = {
+        fd.needs_perm: [] for fd in config.field_defs if fd.needs_perm}
 
-    field_defs = []
-    for fd in config.field_defs:
-      if fd.is_deleted:
-        continue
+    users_by_id = {}
+    # Only look for members if there are user fields that need permissions.
+    if request.include_user_choices and users_for_perm:
+      users_by_id = tracker_helpers.GetVisibleMembers(
+          mc, project, self.services)
 
-      user_choices = []
-      if fd.needs_perm and request.include_user_choices:
-        qualified_users = field_helpers.FilterValidUserFieldValues(
-            mc, project, self.services, fd, users_by_id.values())
-        user_choices = [uv.user_id for uv in qualified_users]
+      # For fields that need standard permissions, iterate over all users, and
+      # don't compute custom permissions.
+      standard_perms_needed = {
+          perm for perm in users_for_perm
+          if perm in permissions.STANDARD_PERMISSIONS}
+      if standard_perms_needed:
+        effective_ids_by_user = self.services.usergroup.LookupAllMemberships(
+            mc.cnxn, users_by_id)
+        for user_id, uv in users_by_id.iteritems():
+          effective_ids = effective_ids_by_user[user_id].union([user_id])
+          user_perms = permissions.GetPermissions(
+              uv.user, effective_ids, project)
+          for perm in standard_perms_needed:
+            if user_perms.HasPerm(perm, None, None, []):
+              users_for_perm[perm].append(user_id)
 
-      field_defs.append(converters.ConvertFieldDef(
-          fd, user_choices, users_by_id, config, request.include_admin_info))
+      # For fields that need custom permissions, iterate only over the users
+      # that have custom permissions.
+      custom_perms_needed = {
+          perm for perm in users_for_perm
+          if perm not in standard_perms_needed}
+      if custom_perms_needed:
+        for extra_perm in project.extra_perms:
+          for perm in extra_perm.perms:
+            if perm in custom_perms_needed:
+              users_for_perm[perm].append(extra_perm.member_id)
+
+
+    field_defs = [
+      converters.ConvertFieldDef(
+          fd, users_for_perm.get(fd.needs_perm, []), users_by_id, config,
+          request.include_admin_info)
+      for fd in config.field_defs
+      if not fd.is_deleted]
 
     result = projects_pb2.ListFieldsResponse(field_defs=field_defs)
     return result
