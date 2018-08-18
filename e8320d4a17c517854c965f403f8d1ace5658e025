@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb337d4_958d36ca",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:26:49Z",
+      "side": 1,
+      "message": "This was in the right place the first time.",
+      "revId": "e8320d4a17c517854c965f403f8d1ace5658e025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55162781_8da62014",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:26:49Z",
+      "side": 1,
+      "message": "And this.",
+      "revId": "e8320d4a17c517854c965f403f8d1ace5658e025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74e6843_5b127017",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:26:49Z",
+      "side": 1,
+      "message": "Inline.",
+      "revId": "e8320d4a17c517854c965f403f8d1ace5658e025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
