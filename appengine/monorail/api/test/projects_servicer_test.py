@@ -450,6 +450,9 @@ class ProjectsServicerTest(unittest.TestCase):
     self.AddField('Foo Field', needs_perm='FooPerm')
     self.project.extra_perms = [
         project_pb2.Project.ExtraPerms(
+            member_id=111L,
+            perms=['UnrelatedPerm']),
+        project_pb2.Project.ExtraPerms(
             member_id=222L,
             perms=['FooPerm'])]
 
