@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e126e3_b71e372f",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "Is \"image\" defined in documentation anywhere?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f94e851_d47b8283",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "This seems odd. Maybe require valid values to be strictly positive.",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5f3a78_467ac1c4",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "Move github imports below.\n\nfmt\ntime\n\ngithub\ngithub\n\ninfra\ninfra",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac77372e_1645d0f6",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "Document (+ fields).",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988d1158_7240e32e",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "Is this necessary? Can\u0027t you just diff t and g.NextCycle, then divide by w.Period to see how many tasks you need to emit? If I understand correctly the number of emissions is e :\u003d (t - g.NextCycle) / w.Period. Then you can emit w.Num tasks e times, subtracting 1 from g.ImageIn each time, and switching to a new image whenever g.ImageIn hits 0.\n\nIn any case, document the relationship between t, g.NextCycle, and w.Period.",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80721991_c5b46968",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "How about cycles_remaining or cycles_for_image (analogous to cycles_per_image in config.proto)? image_in seems unclear to me.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c667b6_51aeb9d5",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "image_id then?",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f50dd7e_a7cdd0c0",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T02:45:37Z",
+      "side": 1,
+      "message": "req_id?",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
