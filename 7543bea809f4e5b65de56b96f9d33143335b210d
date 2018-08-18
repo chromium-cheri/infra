@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "496593b6_cf04345e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T03:19:35Z",
+      "side": 1,
+      "message": "It was a delicate move-then-rename operation that had implications in several CLs up and down the stack, at the time.\n\nAt this point, I\u0027ve come to terms with fixing a lot of cherry-pick conflicts as I land things one by one, so done.",
+      "parentUuid": "2628d70f_dafc01fe",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "7543bea809f4e5b65de56b96f9d33143335b210d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df608ffa_2a6bdf65",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 9
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "248b71e7_ae1518ae",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T03:19:35Z",
+      "side": 1,
+      "message": "In fact I did, just forgot to remove this todo. Done.",
+      "parentUuid": "df608ffa_2a6bdf65",
+      "revId": "7543bea809f4e5b65de56b96f9d33143335b210d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a54824_c112351c",
         "filename": "go/src/infra/qscheduler/qslib/types/task/task.proto",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "7543bea809f4e5b65de56b96f9d33143335b210d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8ec53e_965093c3",
+        "filename": "go/src/infra/qscheduler/qslib/types/task/task.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T03:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a54824_c112351c",
+      "revId": "7543bea809f4e5b65de56b96f9d33143335b210d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

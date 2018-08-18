@@ -52,6 +52,24 @@
       "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f6da4f5_89fd4deb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-18T03:19:35Z",
+      "side": 1,
+      "message": "This test is completely revamped in an upcoming CL, and I didn\u0027t want to risk making more potentially merge-conflict-inducing changes.",
+      "parentUuid": "3208337f_5a391e83",
+      "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
