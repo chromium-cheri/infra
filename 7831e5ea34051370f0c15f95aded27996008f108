@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45aa93ba_2cecfd61",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-18T01:50:22Z",
+      "side": 1,
+      "message": "Next CL: Remove this and pass everything in separately.",
+      "range": {
+        "startLine": 73,
+        "startChar": 21,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "7831e5ea34051370f0c15f95aded27996008f108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
