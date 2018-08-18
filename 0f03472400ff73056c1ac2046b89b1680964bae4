@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cab3b24_266e3d38",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Outside the scope of this CL, but consider a name other than IntVector, as it\u0027s not very descriptive. It\u0027s not immediately obvious that Vector means a number-of-priority-buckets-length array.",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f3c7c5_02615cfd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Add a comment explaining this block. If my understanding is correct, you\u0027re just counting the number of jobs in each priority bucket per account and updating the amount of time each task has spent running at each priority, so 20 lines of code can be summarized in 2 lines of comment.",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872ba568_59422cec",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Is it possible for p \u003e\u003d vector.NumPriorities?",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a66dae_08dad57b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "This block is much more straightforward, but I\u0027d probably add a comment anyway.",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126f1ef4_f1482bd3",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Isn\u0027t this what Vector is already for? Here you\u0027re creating a slice of float64s, populating it, then passing it to vector.New which creates another slice of float64s and copies the values from the input slice.\n\nHow about building the Vector directly:\nv :\u003d vector.New()\nv.Values[priority] \u003d val\nreturn v",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b484200_21fad868",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Keep terminology consistent. Based on the function comment I think this should be \"recharging\".",
+      "range": {
+        "startLine": 65,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43bad241_f2c699d1",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Is there a minBalance? What happens if enough job-seconds have elapsed to bring the balance below 0?",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9c8be8_d6e82f65",
+        "filename": "go/src/infra/qscheduler/qslib/types/types.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T00:36:28Z",
+      "side": 1,
+      "message": "Where is this set? It seems unused to me, meaning it\u0027s probably out of scope.",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
