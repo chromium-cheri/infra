@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "b2c43908_0463fa53",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:39:37Z",
+      "side": 1,
+      "message": "Also the part about accumulating elapsed time.",
+      "parentUuid": "b3d004e6_48ce2d6b",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "872ba568_59422cec",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "p \u003d NumPriorities is possible (that means the FreeBucket , which we don\u0027t want to count because we don\u0027t track quota for FreeBucket).\n\nComment needed?",
       "parentUuid": "872ba568_59422cec",
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5aa43b7_ec9f55e3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:39:37Z",
+      "side": 1,
+      "message": "Yeah, maybe. It would help to understand why you don\u0027t just always adjust these two values. I thought maybe you were doing bounds checking (like, don\u0027t do anything if p \u003d\u003d 100000).",
+      "parentUuid": "83dc0877_b1a1bd22",
       "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -306,6 +342,30 @@
       "side": 1,
       "message": "This is used within this CL, when calculating how much time has elapsed since last account update.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1180264/2/go/src/infra/qscheduler/qslib/scheduler/scheduler.go#44",
       "parentUuid": "7e9c8be8_d6e82f65",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "0f03472400ff73056c1ac2046b89b1680964bae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57b90898_29550a93",
+        "filename": "go/src/infra/qscheduler/qslib/types/types.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-18T01:39:37Z",
+      "side": 1,
+      "message": "Ah, I was searching for the proto name not the go name. Got it.",
+      "parentUuid": "fbf19395_09c6f84f",
       "range": {
         "startLine": 55,
         "startChar": 28,
