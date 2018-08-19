@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "bc6ed818_86ad78cb",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "I find it more convenient to make 0 a meaningful behavior, as it is the default when constructing a Workload instance.",
+      "parentUuid": "2f94e851_d47b8283",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5221edb9_d7b1180f",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Renamed to LabelSet here and elsewhere, hopefully that is more clear?",
+      "parentUuid": "e4e126e3_b71e372f",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5f3a78_467ac1c4",
         "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c81427f_7b0d6d6f",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5f3a78_467ac1c4",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "78537ddb_f074a7de",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac77372e_1645d0f6",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "988d1158_7240e32e",
         "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418e7503_4f8f321b",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Moved the g.NextCycle increment up to immediately below this line, which I think makes it a lot more clear what the relationship is.\n\nI think calculating the number of cycles that need to be generated and combining that with the image increment logic would be less clear than this.",
+      "parentUuid": "988d1158_7240e32e",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "7c75732b_6614596d",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80721991_c5b46968",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61c667b6_51aeb9d5",
         "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
         "patchSetId": 2
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "fc3dc231_c918e893",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c667b6_51aeb9d5",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f50dd7e_a7cdd0c0",
         "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
         "patchSetId": 2
@@ -156,6 +306,24 @@
       "writtenOn": "2018-08-18T02:45:37Z",
       "side": 1,
       "message": "req_id?",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f467eff_6d98f0e1",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-19T03:41:08Z",
+      "side": 1,
+      "message": "That\u0027s easily confusable with request id strings (referred to in many places as request ids). This int is only a component that is used to generate the request id, it isn\u0027t the id itself.",
+      "parentUuid": "4f50dd7e_a7cdd0c0",
       "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
