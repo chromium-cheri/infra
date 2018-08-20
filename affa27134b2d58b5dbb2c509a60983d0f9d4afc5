@@ -70,6 +70,24 @@
       "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "427475e3_8d4bcb66",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-20T22:32:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s a good reason to avoid addressing reviewer comments. If you don\u0027t want to risk creating merge conflicts for yourself then I think you should avoid working so far ahead on CLs that depend on CLs which depend on CLs that aren\u0027t reviewed/approved yet. Alternately, think more carefully about each CL so you don\u0027t have to immediately follow it up with multiple refactors. It\u0027s really hard to keep track of what\u0027s been addressed and what hasn\u0027t when something that\u0027s commented on one CL is addressed in another.",
+      "parentUuid": "0f6da4f5_89fd4deb",
+      "revId": "affa27134b2d58b5dbb2c509a60983d0f9d4afc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
