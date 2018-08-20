@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32e5dc17_a0d0bcd7",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-20T20:57:19Z",
+      "side": 1,
+      "message": "doesn\u0027t gclient \u003csomething or other\u003e install these from cipd, or build them from checkout?\n\ne.g. https://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/som/model/gen/generate.go?g\u003d0\u0026l\u003d7 just depends on \u0027go generate\u0027 to do all the protoc stuff.\n\nasking because I\u0027ve run into problems after \u0027go install\u0027ing stuff over my infra checkout in the past.",
+      "revId": "9f60fd212e088e8d8bcacfc69da2c6333a0562cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
