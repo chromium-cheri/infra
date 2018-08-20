@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2bb2383e_eb2fb40f",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-20T17:45:40Z",
+      "side": 1,
+      "message": "does eslint catch this? I think I\u0027ve done this at least once.",
+      "parentUuid": "bac5be0a_85a3cd09",
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68c40688_e2fa713d",
         "filename": "appengine/monorail/elements/redux/selectors.html",
         "patchSetId": 7
