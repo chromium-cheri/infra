@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5fb6766_0c842dbd",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_launched_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-20T22:06:28Z",
+      "side": 1,
+      "message": "buildbucket?",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "8d269782e28131e5ec82c08294f02cb5ef5e3fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e86595_3fe47bb7",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_launched_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-20T22:06:28Z",
+      "side": 1,
+      "message": "Thanks for adding tests!\n\nOptionally, for organization of tests, I think it might be slightly better/more consistent to use one Convey() for each case, although this could potentially be refactored separately.",
+      "revId": "8d269782e28131e5ec82c08294f02cb5ef5e3fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
