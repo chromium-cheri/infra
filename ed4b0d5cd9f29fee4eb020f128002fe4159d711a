@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "edf20dc6_395d3a9e",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7642e5e5_ea55f86d",
+      "range": {
+        "startLine": 55,
+        "startChar": 53,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb4ea1fe_90ff43b6",
         "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e30938_febfeaa9",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb4ea1fe_90ff43b6",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "916af51d_15b4a258",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646f7cae_13b8282b",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1cbb59a_29f2ff2f",
         "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-20T22:18:02Z",
       "side": 1,
       "message": "Computing a percentage of overlap is not needed here. Could we have a simpler IntervalsOverlap function?",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 67,
+        "endChar": 64
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f6f9f3_aa4dd2da",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Do you mean a general bool whether they overlap or not? The present implementation allows for deducing a bool from the returned value, but at the end we still need to assign a numeric \"confidence score\" and currently 1 - the percent gives us a number",
+      "parentUuid": "d1cbb59a_29f2ff2f",
       "range": {
         "startLine": 67,
         "startChar": 30,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "848a6632_ca507b9e",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bf5eca_ceb66dd5",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409f6ff0_cf888472",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6eb28e5_67dde703",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-20T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "409f6ff0_cf888472",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "ed4b0d5cd9f29fee4eb020f128002fe4159d711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
