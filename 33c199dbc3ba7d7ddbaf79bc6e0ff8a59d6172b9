@@ -46,6 +46,30 @@
       "revId": "33c199dbc3ba7d7ddbaf79bc6e0ff8a59d6172b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703280c3_39c2a86d",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-08-20T19:41:15Z",
+      "side": 1,
+      "message": "Ah, thanks for catching this. I\u0027ll abandon the change then, and respond on the bug.",
+      "parentUuid": "de5fb818_c7fa43c4",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "33c199dbc3ba7d7ddbaf79bc6e0ff8a59d6172b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
