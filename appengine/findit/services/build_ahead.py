@@ -219,10 +219,11 @@ def _UpdateRunningBuilds():
         if build.status == build.COMPLETED:
           build_ahead = BuildAheadTryJob.Get(build.id)
           build_ahead.MarkComplete(build.response)
-          if build.response['result'] == 'SUCCESS':
-            # If the build ahead was successful, record the fact that the cache
-            # is fully built at this commit position, on this particular bot.
-            _RecordFullBuild(build, build_ahead)
+          # Whether the build was successful or not, mark the cache as built. We
+          # don't want to keep chosing the same builder over and over if there's
+          # something wrong with its configuration that prevents the build from
+          # completing successfully.
+          _RecordFullBuild(build, build_ahead)
         else:
           result.append(build)
   return result
