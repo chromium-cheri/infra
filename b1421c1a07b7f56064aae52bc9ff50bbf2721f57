@@ -22,6 +22,30 @@
       "revId": "b1421c1a07b7f56064aae52bc9ff50bbf2721f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e71555_6ea5a3d5",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-20T19:54:38Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "13f331b2_0dae15b5",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "b1421c1a07b7f56064aae52bc9ff50bbf2721f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
