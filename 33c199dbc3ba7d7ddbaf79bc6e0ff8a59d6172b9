@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbdd1b63_0051b32f",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-08-20T18:50:05Z",
+      "side": 1,
+      "message": "is it alright it is a first internal master here? Does test-results have a notion of \"internal\" results? Would it be alright if tests results from internal.chrome.fyi are publicly visible?",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "33c199dbc3ba7d7ddbaf79bc6e0ff8a59d6172b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
