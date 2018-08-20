@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac59543e_b994ab42",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-20T02:26:21Z",
+      "side": 1,
+      "message": "parsed",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d52b6a_fe455704",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-20T02:26:21Z",
+      "side": 1,
+      "message": "I\u0027m feeling a guilty but...\ncould you use http.StatusBadRequest here?\n\nStatusBadRequest means a request is invalid.\nStatusInternalServerError means a request itself is valid, but the server failed to process the request.",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 77
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bf2de3_8e006ae9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-20T02:26:21Z",
+      "side": 1,
+      "message": "http.StatusBadRequest, here, too.\nThe rest of StatusInternalServerError can be kept.",
+      "range": {
+        "startLine": 41,
+        "startChar": 41,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d359d18e_72d1110b",
         "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
         "patchSetId": 19
@@ -160,6 +229,23 @@
       "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37787f3b_5d52a0e0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-20T02:26:21Z",
+      "side": 1,
+      "message": "(This might be large, so it might be better to remove this log.\nBut OK to keep this while developing, since it helps you debug.)",
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
