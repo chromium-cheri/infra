@@ -22,6 +22,30 @@
       "revId": "33c199dbc3ba7d7ddbaf79bc6e0ff8a59d6172b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5fb818_c7fa43c4",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-20T19:04:36Z",
+      "side": 1,
+      "message": "test-results is *not* ACLd so I recommend not doing this.",
+      "parentUuid": "fbdd1b63_0051b32f",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "33c199dbc3ba7d7ddbaf79bc6e0ff8a59d6172b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
