@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbfc09f2_7b7c3eee",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T21:29:35Z",
+      "side": 1,
+      "message": "Up for discussion. My best idea is to put it in master-footer.ezt",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
