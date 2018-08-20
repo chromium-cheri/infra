@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab93d058_70aa97fb",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "nit: It\u0027s unexpected seeing your Plus/Minus methods on Vector side by side with the standard library Add/Subtract.  What\u0027s smut opinion using Plus/Minus vs Add/Subtract?",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "556c8811_5c1ec24c",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "typo capital A",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f6927e_22ff83e1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "meta comment: some of the tests are very rigid, such that you cannot tweak the behavior of the code without scrapping all of the tests. e.g. if you want to experiment with adding some randomness into the reprioritization algorithm or pre-emption.\n\nThe tested behavior basically becomes a \"lite-public\" API that cannot be changed without some cost.\n\nNo action requested, just an observation.",
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5fe7a72_a0d2e837",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "These should say what the correct behavior is, so someone else who broke the test can easily figure out what they broke (especially the edge cases tests like this one).",
+      "range": {
+        "startLine": 63,
+        "startChar": 65,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c8c683_6d923d02",
+        "filename": "go/src/infra/qscheduler/qslib/types/vector/vector_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "I forgot the wording of my original comment, so hopefully this doesn\u0027t seem contradictory.  For very obvious tests, a comment is not necessary (but doesn\u0027t hurt).\n\nConventional naming for examples is ExampleFunction or ExampleType_Method\n\nhttps://golang.org/pkg/testing/#hdr-Examples\n\nFor straightforward test functions like this I think you may as well follow the same naming convention (or if smut/ChOps has differing opinions, that\u0027s fine too).\n\nSo this would be TestVector_Equal, and the behavior of the Equal method on Vector is fairly self-explanatory.  For more complex functions or edge case behaviors the extra context in the comment about what the expected behavior is is helpful.",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f822a1_dd35982d",
+        "filename": "go/src/infra/qscheduler/qslib/types/vector/vector_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:00:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
