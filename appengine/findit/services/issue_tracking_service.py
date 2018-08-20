@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """Functions for interfacing with Mororail bugs."""
+import abc
 import logging
 import textwrap
 
@@ -70,6 +71,84 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N).
 Feedback is welcome! Please use component Tools>Test>FindIt>Flakiness.""")
 
 _FLAKE_DETECTION_LABEL_TEXT = 'Test-Findit-Detected'
+
+
+class FlakyTestIssueGenerator(object):
+  """Encapsulates details needed to create or update a Monorail issue."""
+  __metaclass__ = abc.ABCMeta
+
+  @abc.abstractmethod
+  def GetTestName(self):
+    """Gets the name of the test to create or update issue for.
+    
+    Returns:
+      A string representing the test name.
+    """
+    return
+
+  @abc.abstractmethod
+  def GetMonorailProject(self):
+    """Gets the name of the Monorail project the issue is for.
+
+    Returns:
+      A string representing the Monorail project.
+    """
+    return
+
+  @abc.abstractmethod
+  def GenerateDescription(self):
+    """Generates description for the issue to be created.
+    
+    Returns:
+      A string representing the description.
+    """
+    return
+
+  @abc.abstractmethod
+  def GenerateLabels(self):
+    """Generates labels for the issue to be created.
+    
+    Returns:
+      A list of string representing the labels.
+    """
+    return
+
+  @abc.abstractmethod
+  def GenerateComment(self):
+    """Generates a comment to post an update to the issue.
+
+    Returns:
+      A string representing the comment.
+    """
+    return
+
+  def GenerateStatus(self):
+    """Generates status for the issue to be created.
+    
+    Returns:
+      A string representing the status, for example: Untriaged.
+    """
+    return 'Untriaged'
+
+  def GenerateSummary(self):
+    """Generates summary for the issue to be created.
+    
+    Returns:
+      A string representing the summary.
+    """
+    return '%s is flaky' % self.GetTestName()
+
+  def GenerateFlakyTestCustomizedField(self):
+    """Generates Flaky-Test customized fields for the issue to be created.
+
+    Returns:
+      A CustomizedField type whose value is the test name.
+    """
+    return CustomizedField(_FLAKY_TEST_CUSTOMIZED_FIELD, self.GetTestName())
+
+  def _GetCommonFlakyTestLabel(self):
+    """TODO"""
+    return [_TEST_FLAKY_Label, _SHERIFF_CHROMIUM_LABEL]  # TODO
 
 
 def AddFinditLabelToIssue(issue):
