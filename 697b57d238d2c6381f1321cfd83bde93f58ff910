@@ -22,6 +22,30 @@
       "revId": "697b57d238d2c6381f1321cfd83bde93f58ff910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed03b63_e8878385",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-08-20T23:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fa696f_4feb0999",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "697b57d238d2c6381f1321cfd83bde93f58ff910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
