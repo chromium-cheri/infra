@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d1fbff_b9c4b09a",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-20T20:58:31Z",
+      "side": 1,
+      "message": "This is fine as a quick workaround. But this will mislead the bot selection when build-aheads fails. We\u0027d better look for a better solution after this is mitigated.\n\nUnrelated to this CL:\nDo we have alerts or monitoring for failed build aheads? If not, what if all build-ahead failed in this style?",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 226,
+        "endChar": 46
+      },
+      "revId": "0d0e048bc57b65a306f90962c0185fd9d5baa349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
