@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6751e9c9_3c90c105",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-20T23:55:10Z",
+      "side": 1,
+      "message": "In my opinion this is clearer because it says exactly where to look in the code, unless you convert cases to a map and attach the same descriptive labels there. The disadvantage of that approach is that map iteration order is non-deterministic. I suppose you could add a \"label string\" field to each struct above, keep it as a slice, and then use the label here.",
+      "parentUuid": "55915996_cecd59e3",
+      "range": {
+        "startLine": 70,
+        "startChar": 78,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52267140_c0a4571f",
         "filename": "go/src/infra/qscheduler/qslib/simulation/generator_test.go",
         "patchSetId": 6
