@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "05a61fd5_1fdef4f6",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T21:33:23Z",
+      "side": 1,
+      "message": "Comment not about code in this file but about mr-dropdown: it does look a little weird to have the \"🔽\" symbol on the left, as it is by default in mr-dropdown. On master in Monorail that symbol is on the right. Should we modify mr-dropdown to optionally put the 🔽 on the right?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbfc09f2_7b7c3eee",
         "filename": "appengine/monorail/templates/framework/maintabs.ezt",
         "patchSetId": 4
