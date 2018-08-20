@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "251c1982_031d3193",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T17:42:15Z",
+      "side": 1,
+      "message": "Aha, I missed that this was causing some fields not to be displayed. Fixed. Thanks for catching this!",
+      "parentUuid": "991586ff_9bb6752d",
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e6ac41f_1f117373",
         "filename": "appengine/monorail/elements/redux/selectors.html",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac5be0a_85a3cd09",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T17:42:15Z",
+      "side": 1,
+      "message": "Fixed. Thanks!",
+      "parentUuid": "5e6ac41f_1f117373",
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1827318_c2657798",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T17:42:15Z",
+      "side": 1,
+      "message": "Good point, removed the \"Selector\" suffix.",
+      "parentUuid": "68c40688_e2fa713d",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
