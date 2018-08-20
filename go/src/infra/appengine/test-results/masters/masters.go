@@ -135,6 +135,10 @@ var Known = []*Master{
 		Name:       "TryServerChromiumWin",
 		Identifier: "tryserver.chromium.win",
 	},
+	{
+		Name:       "ChromeFYIInternal",
+		Identifier: "internal.chrome.fyi",
+	},
 }
 
 // Master represents the properties of a master.
