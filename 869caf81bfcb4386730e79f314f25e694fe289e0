@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbbbfe28_46f1deee",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-20T20:27:15Z",
+      "side": 1,
+      "message": "Let me see if I understand this...\n\nSuppose we have a line like \"start ...mispeling... end\"; then,\non the second iteration of this loop, \n\n  offset would be set to 5  (0 + len(\"start\")) from the previous iteration\n  onlyWordComment would be set to \"mispeling\"\n  startChar would be set to 5  (5 + 0)\n\nBut in the line \"start ...mispeling... end\", the \"mispeling\" actually starts at index 9, not 5.\n\nThat is, I think it looks like our start char is too low because we\u0027re disregarding both spaces and non-word characters from the line.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e53f30_13a347eb",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-20T20:27:15Z",
+      "side": 1,
+      "message": "I see that analyzeWords below already takes a pointer to slice of comments (*[]*tricium.Data_Comment), so making this consistent with the below function seems OK.\n\nIn general though, I\u0027m not sure if this is better; I would generally prefer a function to return what it produces rather than modifying something that is passed in.\n\nAlso, it\u0027s good practice to keep refactoring changes separate from behavior changes.",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 80
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e8a095e_80df4e9e",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-20T20:27:15Z",
+      "side": 1,
+      "message": "Excellent, removing the need for endChar is definitely a simplification here.",
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
