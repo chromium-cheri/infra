@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "58748bac_f780cce4",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T21:37:56Z",
+      "side": 1,
+      "message": "I feel like I\u0027ve seen this both ways, but I definitely don\u0027t have a strong preference. Personally, I\u0027d rather just pick a side and stick with it than make it configurable since I think it\u0027d good to make our menus consistent. I have no objections to moving the arrow to the right. :)",
+      "parentUuid": "05a61fd5_1fdef4f6",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7962e8d8_02f6cfd5",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T21:37:56Z",
+      "side": 1,
+      "message": "Thanks for factoring this out into its own component! Now that this is separate, do you think it might make sense to replace the menu HTML and JS ( ie: https://cs.chromium.org/chromium/infra/appengine/monorail/elements/mr-header/mr-header.html?l\u003d22 ) in mr-header with mr-account-dropdown so that the same menu is not hardcoded is in two places?",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbfc09f2_7b7c3eee",
         "filename": "appengine/monorail/templates/framework/maintabs.ezt",
         "patchSetId": 4
@@ -36,6 +77,30 @@
       "writtenOn": "2018-08-20T21:29:35Z",
       "side": 1,
       "message": "Up for discussion. My best idea is to put it in master-footer.ezt",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b07b4611_da19c42c",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-20T21:37:56Z",
+      "side": 1,
+      "message": "Putting this in the footer makes sense to me, but I don\u0027t really have a lot of knowledge on what\u0027s best to do here.",
+      "parentUuid": "cbfc09f2_7b7c3eee",
       "range": {
         "startLine": 62,
         "startChar": 5,
