@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4a8834_36b9fb0d",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-20T20:50:28Z",
+      "side": 1,
+      "message": "is there a named const for this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "0c1dd5497d5af17ac5df6ddbbfe32a848f2feef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84c7468_07c4fba7",
+        "filename": "appengine/monorail/elements/redux/selectors_test.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-08-20T20:50:28Z",
+      "side": 1,
+      "message": "same comment about named constants for these",
+      "range": {
+        "startLine": 70,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "0c1dd5497d5af17ac5df6ddbbfe32a848f2feef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
