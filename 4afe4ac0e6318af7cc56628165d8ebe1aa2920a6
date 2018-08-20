@@ -16,6 +16,24 @@
       "revId": "4afe4ac0e6318af7cc56628165d8ebe1aa2920a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18968cec_f1fc4a37",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-20T22:54:22Z",
+      "side": 1,
+      "message": "They got lost in the shuffle. Managing this stack of changes is becoming a challenge.\n\nI\u0027ve added the comments back.",
+      "parentUuid": "f8bbdefb_b478611e",
+      "revId": "4afe4ac0e6318af7cc56628165d8ebe1aa2920a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
