@@ -16,6 +16,24 @@
       "revId": "d5296bb4962a2bed08b1c24fcd6f412c3b1b00c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62fe483d_e2e29c9f",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/legacy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-08-20T02:44:01Z",
+      "side": 1,
+      "message": "It\u0027s a way to confirm that the Legacy type confirms with the RotaGenerator interface .. \n\nIf not the compilation will fail. I find it handy when messing around with interfaces.",
+      "parentUuid": "828a0b3b_5c925aa7",
+      "revId": "d5296bb4962a2bed08b1c24fcd6f412c3b1b00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
