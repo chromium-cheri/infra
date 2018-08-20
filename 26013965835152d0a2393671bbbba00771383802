@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "922c17bc_37fd15ea",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-20T18:25:42Z",
+      "side": 1,
+      "message": "my bad, my comment for this got hidden in Patch Set 6. But I had \"Next CL: Remove this and pass everything in separately.\" because I didn\u0027t want to make this CL any bigger. Removing mr now would require altering everything that calls FrontendSearchPipeline, which is a lot.",
+      "parentUuid": "f17ea004_241df633",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a075cfbc_5c0242d0",
         "filename": "appengine/monorail/search/frontendsearchpipeline.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "26013965835152d0a2393671bbbba00771383802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b82114_6930c02c",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-20T18:25:42Z",
+      "side": 1,
+      "message": "Whoops, sorry about that",
+      "parentUuid": "a075cfbc_5c0242d0",
+      "range": {
+        "startLine": 542,
+        "startChar": 10,
+        "endLine": 542,
+        "endChar": 14
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1faebe16_71bfc8d3",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-20T18:25:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a06d45e_d18e4c93",
+      "range": {
+        "startLine": 564,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 29
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86469dff_27653c69",
         "filename": "appengine/monorail/search/frontendsearchpipeline.py",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "26013965835152d0a2393671bbbba00771383802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640e09f0_7f8ca38c",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-20T18:25:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86469dff_27653c69",
+      "range": {
+        "startLine": 581,
+        "startChar": 11,
+        "endLine": 581,
+        "endChar": 12
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
