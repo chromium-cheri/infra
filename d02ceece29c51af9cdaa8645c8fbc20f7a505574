@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc1afd3d_ddd67aaa",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T04:10:42Z",
+      "side": 1,
+      "message": "nit but add TODO before \"Delete ...\"?",
+      "revId": "d02ceece29c51af9cdaa8645c8fbc20f7a505574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
