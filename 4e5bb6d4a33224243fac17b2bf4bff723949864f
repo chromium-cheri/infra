@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "991586ff_9bb6752d",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1290511
+      },
+      "writtenOn": "2018-08-20T17:27:03Z",
+      "side": 1,
+      "message": "Maps do no support the \"in\" operator. Try the following commands in DevTools:\n\n  const m \u003d new Map();\n  m.set(\u0027foo\u0027, \u0027bar\u0027);\n  \u0027foo\u0027 in m           // false\n  m.has(\u0027foo\u0027)         // true\n\nSo I\u0027d recommend to use the `has` method:\n\n  if (!acc.has(fieldName)) {",
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6ac41f_1f117373",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1290511
+      },
+      "writtenOn": "2018-08-20T17:27:03Z",
+      "side": 1,
+      "message": "Maps do no support the \"in\" operator. Try this:\n\n  if (acc.has(fd.fieldRef.approvalName)) {",
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c40688_e2fa713d",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1290511
+      },
+      "writtenOn": "2018-08-20T17:27:03Z",
+      "side": 1,
+      "message": "Since selectors are being held in `window.selectors`, it might be redundant to have \"Selector\" suffixing each selector name.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "4e5bb6d4a33224243fac17b2bf4bff723949864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
