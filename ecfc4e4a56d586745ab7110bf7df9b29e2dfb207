@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d359d18e_72d1110b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "Can you make this Debugf?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0ec7ec_5642dffd",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "If this is rare case, Infof might be ok but if we see this often, I suggest to make this Debugf.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379b9f2f_243f61f7",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "Can you make this Debugf?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b869c2_e73e29b6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "I think you do not need this log because when you see the message L56, we can expect \"pub/sub ok!\" is also shown.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 10
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05bd5b5f_d0d193e9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "nit but if I were implementing this function, and if I would write yet another function for sending the read file to BigQuery, I would make this return (string, error).\n\nI guess you might know you can use \"_\" for unused return variables, right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 68,
+        "endLine": 69,
+        "endChar": 73
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25586524_e237dd5d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "Can you move this after L75?\nOtherwise, client would leak if L81 is executed.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b2c7ae_d271bb48",
+        "filename": "go/src/infra/appengine/chromium_build_stats/pubsub.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-08-20T02:20:30Z",
+      "side": 1,
+      "message": "can you move this after L82?\nOtherwise, r would leak if L92 is executed.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 4
+      },
+      "revId": "ecfc4e4a56d586745ab7110bf7df9b29e2dfb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
