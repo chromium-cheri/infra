@@ -49,10 +49,23 @@
     [end]
 
     <td width="100%" id="userbar">
-      [include "user-bar.ezt"]
+      <mr-account-dropdown
+        email="[if-any logged_in_user][logged_in_user.email][end]"
+        profile-path="[if-any logged_in_user][logged_in_user.profile_url][end]"
+        login-url="[if-any login_url][login_url][end]"
+        logout-url="[if-any login_url][logout_url][end]">
+      </mr-account-dropdown>
     </td>
   </tr>
 </table>
+
+<!-- TODO(CL): load this elsewhere? -->
+[if-any dev_mode]
+  <link rel="import" href="/elements/mr-account-dropdown/mr-account-dropdown.html?version=[app_version]" nonce="[nonce]">
+[else]
+  <link rel="import" href="/elements/mr-account-dropdown/mr-account-dropdown.vulcanized.html?version=[app_version]" nonce="[nonce]">
+  <script src="/elements/mr-account-dropdown/mr-account-dropdown.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
+[end]
 
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
