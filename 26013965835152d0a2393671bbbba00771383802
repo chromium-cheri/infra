@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f17ea004_241df633",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T17:52:27Z",
+      "side": 1,
+      "message": "If this CL is about removing the MR dependency, should this class still take an mr instance? Or can the params below be made into params of `__init__` to remove the mr dependency completely?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a075cfbc_5c0242d0",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T17:52:27Z",
+      "side": 1,
+      "message": "Looks like this still needs to be written",
+      "range": {
+        "startLine": 542,
+        "startChar": 10,
+        "endLine": 542,
+        "endChar": 14
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a06d45e_d18e4c93",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T17:52:27Z",
+      "side": 1,
+      "message": "And these",
+      "range": {
+        "startLine": 564,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 29
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86469dff_27653c69",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-20T17:52:27Z",
+      "side": 1,
+      "message": "Nit: .",
+      "range": {
+        "startLine": 581,
+        "startChar": 11,
+        "endLine": 581,
+        "endChar": 12
+      },
+      "revId": "26013965835152d0a2393671bbbba00771383802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
