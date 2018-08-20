@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0705fe4_2de7de9d",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_launched_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-20T22:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fb6766_0c842dbd",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "8d269782e28131e5ec82c08294f02cb5ef5e3fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47e86595_3fe47bb7",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_launched_test.go",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "8d269782e28131e5ec82c08294f02cb5ef5e3fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a5dc77_7f041d28",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_launched_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-08-20T22:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e86595_3fe47bb7",
+      "revId": "8d269782e28131e5ec82c08294f02cb5ef5e3fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
