@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55915996_cecd59e3",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:12:12Z",
+      "side": 1,
+      "message": "You should print a descriptive label for the case, not just 1, 2, etc.",
+      "range": {
+        "startLine": 70,
+        "startChar": 78,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52267140_c0a4571f",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-20T23:12:12Z",
+      "side": 1,
+      "message": "public imports before\n\n(if using goimports, you should configure it so it recognizes infra/ as private)",
+      "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
