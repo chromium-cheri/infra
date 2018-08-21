@@ -11,13 +11,16 @@ import (
 
 	"go.chromium.org/gae/service/datastore"
 	"golang.org/x/net/context"
+	"golang.org/x/oauth2"
 )
 
 const (
-	rotaKind   = "DsRotaConfig"
-	memberKind = "DsMember"
-	rootKind   = "DsRoot"
-	root       = "root"
+	rotaKind       = "DsRotaConfig"
+	memberKind     = "DsMember"
+	rootKind       = "DsRoot"
+	root           = "root"
+	shiftEntryKind = "DsShiftEntry"
+	shiftKind      = "DsShifts"
 )
 
 // DsRoot identifies the root of the Rota datastore.
@@ -41,10 +44,35 @@ type DsMember struct {
 	TZ     string
 }
 
+// DsToken represents a Oauth2 token.
+type DsToken struct {
+	Key   *datastore.Key `gae:"$parent"`
+	Email string         `gae:"$id"`
+	Token oauth2.Token
+}
+
+// DsShifts is the parent entry used for DsShiftEntry.
+type DsShifts struct {
+	Key  *datastore.Key `gae:"$parent"`
+	Name string         `gae:"$id"`
+}
+
+// DsShiftEntry represents a single shift entry.
+type DsShiftEntry struct {
+	Key       *datastore.Key `gae:"$parent"`
+	Name      string
+	ID        int `gae:"$id"`
+	StartTime time.Time
+	EndTime   time.Time
+	OnCall    []rotang.ShiftMember
+	Comment   string
+}
+
 // _ make sure Store confirms with the Storer and TokenStore interfaces.
 var (
 	_ rotang.ConfigStorer = &Store{}
 	_ rotang.MemberStorer = &Store{}
+	_ rotang.ShiftStorer  = &Store{}
 )
 
 // Store represents a datatore entity.
@@ -185,12 +213,175 @@ func convertMembers(dsMembers []DsMember) ([]rotang.Member, error) {
 	return members, nil
 }
 
+// AddShifts adds shift entries.
+func (s *Store) AddShifts(ctx context.Context, rota string, entries []rotang.ShiftEntry) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	dsShifts := &DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	}
+	dsRota := &DsRotaConfig{
+		Key: rootKey(ctx),
+		ID:  rota,
+	}
+
+	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		if err := datastore.Get(ctx, dsRota); err != nil {
+			return err
+		}
+		memberSet := make(map[string]struct{})
+		for _, m := range dsRota.Members {
+			memberSet[m.Email] = struct{}{}
+		}
+
+		if err := datastore.Get(ctx, dsShifts); err != nil {
+			if err == datastore.ErrNoSuchEntity {
+				if err := datastore.Put(ctx, dsShifts); err != nil {
+					return err
+				}
+			}
+		}
+
+		current, err := s.AllShifts(ctx, rota)
+		if err != nil && status.Code(err) != codes.NotFound {
+			return err
+		}
+		shiftSet := make(map[int64]struct{})
+		for _, e := range current {
+			shiftSet[e.StartTime.Unix()] = struct{}{}
+		}
+
+		for _, e := range entries {
+			if _, ok := shiftSet[e.StartTime.Unix()]; ok {
+				return status.Errorf(codes.AlreadyExists, "shift already exists at time: %v", e.StartTime)
+			}
+			for _, o := range e.OnCall {
+				if _, ok := memberSet[o.Email]; !ok {
+					return status.Errorf(codes.NotFound, "shift member: %q not a member of rota: %q", o.Email, rota)
+				}
+
+			}
+			shiftEntry := &DsShiftEntry{
+				Key:       datastore.NewKey(ctx, shiftKind, rota, 0, datastore.KeyForObj(ctx, dsShifts)),
+				Name:      e.Name,
+				StartTime: e.StartTime.UTC(),
+				EndTime:   e.EndTime.UTC(),
+				Comment:   e.Comment,
+				OnCall:    e.OnCall,
+			}
+			if err := datastore.Put(ctx, shiftEntry); err != nil {
+				return err
+			}
+			shiftSet[e.StartTime.Unix()] = struct{}{}
+		}
+		return nil
+	}, nil)
+}
+
+// DeleteShift deletes the identified shift.
+func (s *Store) DeleteShift(ctx context.Context, rota string, start time.Time) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	queryShift := datastore.NewQuery(shiftEntryKind).Eq("StartTime", start.UTC()).Ancestor(datastore.KeyForObj(ctx, &DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	}))
+	var dsEntries []DsShiftEntry
+	if err := datastore.GetAll(ctx, queryShift, &dsEntries); err != nil {
+		return err
+	}
+	if len(dsEntries) != 1 {
+		return status.Errorf(codes.NotFound, "shift entry for time: %v, not found", start)
+	}
+
+	return nil
+}
+
+// UpdateShift updates the information in the identified shift.
+func (s *Store) UpdateShift(ctx context.Context, rota string, shift *rotang.ShiftEntry) error {
+	return nil
+}
+
+// AllShifts fetches all shifts from rota.
+func (s *Store) AllShifts(ctx context.Context, rota string) ([]rotang.ShiftEntry, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	dsShifts := DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	}
+	if err := datastore.Get(ctx, &dsShifts); err != nil {
+		if err == datastore.ErrNoSuchEntity {
+			return nil, status.Errorf(codes.NotFound, "shifts not found")
+		}
+		return nil, err
+	}
+	queryShifts := datastore.NewQuery(shiftEntryKind).Ancestor(datastore.KeyForObj(ctx, &DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	}))
+	var dsEntries []DsShiftEntry
+	if err := datastore.GetAll(ctx, queryShifts, &dsEntries); err != nil {
+		return nil, err
+	}
+
+	var shifts []rotang.ShiftEntry
+	for _, shift := range dsEntries {
+		shifts = append(shifts, rotang.ShiftEntry{
+			Name:      shift.Name,
+			StartTime: shift.StartTime,
+			EndTime:   shift.EndTime,
+			Comment:   shift.Comment,
+			OnCall:    shift.OnCall,
+		})
+	}
+
+	return shifts, nil
+}
+
+// Shift returns the requested shift.
+func (s *Store) Shift(ctx context.Context, start time.Time) (*rotang.ShiftEntry, error) {
+	return nil, nil
+}
+
+// DeleteAllShifts deletes all shifts from the specified rota.
+func (s *Store) DeleteAllShifts(ctx context.Context, rota string) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	shiftKey, err := datastore.KeyForObjErr(ctx, &DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	})
+	if err != nil {
+		return err
+	}
+	var shifts []DsShiftEntry
+	if err := datastore.GetAll(ctx, datastore.NewQuery(shiftEntryKind).Ancestor(shiftKey), &shifts); err != nil {
+		return err
+	}
+
+	return datastore.Delete(ctx, shifts, &DsShifts{
+		Key:  rootKey(ctx),
+		Name: rota,
+	})
+}
+
 // CreateRotaConfig stores a rotang.Configuration in Datastore.
 func (s *Store) CreateRotaConfig(ctx context.Context, rotation *rotang.Configuration) error {
 	// The datastore doesn't seem to check the context so might as well do it here.
 	if err := ctx.Err(); err != nil {
 		return err
 	}
+
+	if rotation == nil {
+		return status.Errorf(codes.InvalidArgument, "rotation can not be nil")
+	}
+
 	rotation.Config.Shifts.StartTime = rotation.Config.Shifts.StartTime.UTC()
 
 	cfg := DsRotaConfig{
@@ -327,7 +518,7 @@ func (s *Store) DeleteRotaConfig(ctx context.Context, name string) error {
 }
 
 // AddRotaMember adds a members to the specified rota.
-func (s *Store) AddRotaMember(ctx context.Context, rota string, member rotang.ShiftMember) error {
+func (s *Store) AddRotaMember(ctx context.Context, rota string, member *rotang.ShiftMember) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
@@ -347,10 +538,10 @@ func (s *Store) AddRotaMember(ctx context.Context, rota string, member rotang.Sh
 		}
 		for _, m := range cfg.Members {
 			if m.Email == member.Email {
-				return status.Errorf(codes.AlreadyExists, "member already exists")
+				return status.Errorf(codes.AlreadyExists, "member already exist")
 			}
 		}
-		cfg.Members = append(cfg.Members, member)
+		cfg.Members = append(cfg.Members, *member)
 
 		return datastore.Put(ctx, &cfg)
 	}, nil)
