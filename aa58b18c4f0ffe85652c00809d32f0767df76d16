@@ -22,6 +22,30 @@
       "revId": "aa58b18c4f0ffe85652c00809d32f0767df76d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408d0532_cdbfee58",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-21T01:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d11b6d_387a31e2",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "aa58b18c4f0ffe85652c00809d32f0767df76d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
