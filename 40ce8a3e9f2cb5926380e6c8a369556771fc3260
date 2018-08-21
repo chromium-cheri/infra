@@ -25,6 +25,159 @@
     },
     {
       "key": {
+        "uuid": "4a8d4656_4e94db95",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "I\u0027m surprised you can use SciPy here. Is this running in App Engine Standard Environment or something else?\n\nIf we can use SciPy, it might be easier to use `scipy.stats.fisher_exact()` than to roll our own statistics here.",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b71d7d8_29d8bdf9",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: extra \u0027s\u0027 in \u0027successes\u0027",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63993b91_074402d8",
+        "filename": "appengine/findit/libs/math/test/statistics_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: `assertAlmostEqual()`",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0a266e_77da0837",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "We\u0027d eliminate some redundant conversions if we make `WilsonScoreConfidenceInterval()` take in `pass_rate` instead of `successes`.",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26717f21_eca5e981",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "Add a TODO or comment to indicate that `percent_overlap` doesn\u0027t have any statistical meaning.",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece59b05_b49beadc",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: unused",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79de3825_61c4e92e",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: not \"percent\", which means 0 to 100.",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "886c23d7_d5a6077c",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "I find the directionality of this to be unexpected. How about if we make it the average of the overlaps over range_1 and range_2?",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ebe11f_f249d41c",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: be more specific, e.g. \"lower bound must be lower than upper bound\"",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61c003cd_a76ba0c7",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 7
@@ -42,6 +195,23 @@
         "endLine": 41,
         "endChar": 59
       },
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4cafe4_813a023a",
+        "filename": "appengine/findit/services/test/math_util_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-21T18:09:09Z",
+      "side": 1,
+      "message": "nit: `assertAlmostEqual()`",
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
