@@ -4,7 +4,7 @@
 <h1> rota-ng </h1>
 <a href="https://docs.google.com/document/d/1WdvMckyfzfx9anU1hLHJ16EuvXv4Keo8aUmSTQRuNp4/edit"> Design </a>
 <br/>
-<p> Rota-NG is used to generate oncall rotas for primarily Chrome related teams. </p>
+<p> Rota-NG is used to genereate oncall rotas for primarily Chrome related teams. </p>
 
 
 <p> The code can be found at
@@ -12,4 +12,52 @@
 Rota NG Source
 </a>
 </p>
-<a href="upload">Upload Legacy JSON rota configuration</a><br>
+<a href="generate">Generate rotas</a><br>
+<a href="upload">Upload Legacy JSON rota configuraton</a><br>
+<a href="list">List configurations in backend store</a><br>
+<a href="tokens">Save a calendar token</a><br>
+<a href="rotalist">Fetch rotas from calendar</a><br>
+
+{{if .Rotas}} 
+<div class="container">
+  <div class="row">
+    <div class="Table">
+      <h2>Rotations you are a member of</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <td><b>Name</b></td>
+            <td><b>Oncall</b></td>
+          </tr>
+        </thead>
+        <tbody>
+        {{range $r := .Rotas}}
+          <tr>
+            <td><a href="oncall/{{$r.Rota}}">{{$r.Rota}}</a></td>
+            <td>
+              {{if $r.Oncallers}}
+              <table class=table>
+                <tbody>
+                  {{range $o := $r.Oncallers}}
+                  <tr>
+                    <td>{{$o.Email}}</td>
+                    {{if eq $.User.Email $o.Email}}
+                      <td><b>&lt;= You are oncall!</b></td>
+                    {{end}}
+                  </tr>
+                  {{end}}
+                </tbody>
+              </table>
+              {{else}}
+                <i>No-one currently oncall!</i>
+              {{end}}
+            </td>
+          </tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}
+</body>
