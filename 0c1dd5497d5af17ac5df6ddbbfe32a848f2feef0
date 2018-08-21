@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2a71675_7e83bf4e",
+        "filename": "appengine/monorail/elements/redux/selectors.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-21T04:52:55Z",
+      "side": 1,
+      "message": "Added some named constants (and changed to named constants everywhere else these types were used).",
+      "parentUuid": "af4a8834_36b9fb0d",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "0c1dd5497d5af17ac5df6ddbbfe32a848f2feef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b84c7468_07c4fba7",
         "filename": "appengine/monorail/elements/redux/selectors_test.html",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "0c1dd5497d5af17ac5df6ddbbfe32a848f2feef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9ecd17_3cfd5b9f",
+        "filename": "appengine/monorail/elements/redux/selectors_test.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-21T04:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84c7468_07c4fba7",
+      "range": {
+        "startLine": 70,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "0c1dd5497d5af17ac5df6ddbbfe32a848f2feef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
