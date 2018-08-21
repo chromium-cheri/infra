@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0f3933_d5216e25",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-21T01:36:58Z",
+      "side": 1,
+      "message": "Moved this here, since this is quite simple and is not used by anyone else.",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 20
+      },
+      "revId": "2b2aa6701d5736f6d79d2d32e5a0cf9a811d560b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
