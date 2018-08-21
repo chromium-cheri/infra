@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0896d98_0bfaed72",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-21T18:56:31Z",
+      "side": 1,
+      "message": "check if config.field_defs is deleted since you\u0027re doing it in line 200 too",
+      "range": {
+        "startLine": 182,
+        "startChar": 64,
+        "endLine": 182,
+        "endChar": 65
+      },
+      "revId": "9433f0727b6c13aea62110aaf6a6b2f13727b3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba095f2f_258db446",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-21T18:56:31Z",
+      "side": 1,
+      "message": "optional: you could move this under \n\u0027if request.include_user_choices\u0027 to avoid unnecessarily calculating it",
+      "revId": "9433f0727b6c13aea62110aaf6a6b2f13727b3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aaff146_81c16270",
+        "filename": "appengine/monorail/project/project_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-21T18:56:31Z",
+      "side": 1,
+      "message": "Can we rename to user_view?",
+      "range": {
+        "startLine": 195,
+        "startChar": 15,
+        "endLine": 195,
+        "endChar": 17
+      },
+      "revId": "9433f0727b6c13aea62110aaf6a6b2f13727b3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
