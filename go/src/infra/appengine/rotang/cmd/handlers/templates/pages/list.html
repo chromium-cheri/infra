@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <title>List rotations</title>
+</head>
+<body>
+
+<h1>Configurations in store</h1>
+
+{{with .Rotas}}
+<div class="container">
+  <div class="row">
+    <div class="Table">
+      <h2>Rota table</h2>
+      <table class="table" border=1>
+        <thead>
+          <tr>
+            <td><b>Name</b></td>
+            <td><b>Description</b></td>
+           </tr>
+        </thead>
+        <tbody>
+        {{range $c := .}}
+           <tr>
+             <td>{{$c.Config.Name}}</td>
+             <td>{{$c.Config.Description}}</td>
+           </tr>
+         {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+{{end}}
