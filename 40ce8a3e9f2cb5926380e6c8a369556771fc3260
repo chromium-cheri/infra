@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab2dd1d8_c3eae22f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-21T17:01:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 69,
+        "endLine": 10,
+        "endChar": 77
+      },
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c003cd_a76ba0c7",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-21T17:01:26Z",
+      "side": 1,
+      "message": "If range_1.upper \u003e range_2.upper, then this is greater than 1, is it what we want?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
