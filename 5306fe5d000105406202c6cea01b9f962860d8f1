@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c6f92b_76fdc31d",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T23:37:27Z",
+      "side": 1,
+      "message": "Can we make this an OrderedDict?\nThat way we don\u0027t have to sort when searching.\n\nNit: should we order it by alpha in ascending order?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9240f514_711419a4",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T23:37:27Z",
+      "side": 1,
+      "message": "nit: why not fold this into GetZFromAlpha?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7953f02d_bceedaa2",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T23:37:27Z",
+      "side": 1,
+      "message": "Actually, the \u0027precomputed z\u0027 for the given alpha is what is unavailable.",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be600042_994d67a1",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T23:37:27Z",
+      "side": 1,
+      "message": "It may be more readable to do `\n```\nif not alpha in _ALPHA_TO_Z:\n  precomputed_alpha \u003d sorted(_ALPHA_TO_Z.keys(), key\u003dlambda x: abs(x-alpha))[0]\n  logging.warning(...)\n  return ALPHA_TO_Z[precomputed_alpha]\nreturn _ALPHA_TO_Z[alpha]\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
