@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0c032550_81566d40",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-21T00:38:42Z",
+      "side": 1,
+      "message": "Ack.\n\nIf I get to a situation with more than a ~4 test cases (which I do foresee eventually) then I will add a label string.",
+      "parentUuid": "6751e9c9_3c90c105",
+      "range": {
+        "startLine": 70,
+        "startChar": 78,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52267140_c0a4571f",
         "filename": "go/src/infra/qscheduler/qslib/simulation/generator_test.go",
         "patchSetId": 6
@@ -63,6 +87,24 @@
       "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cfe2a4_04cc5099",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-21T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52267140_c0a4571f",
+      "revId": "c3c2e59d944864e4e1eb62f745ee62dadfda5a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
