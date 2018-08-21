@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "18c74165_b5fbbf50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-21T22:18:14Z",
+      "side": 1,
+      "message": "Independent execution is fine for now. But that would use more VM resource if there are multiple analyses of around the same revisions.\n\nIf we want to have the info be shared, the design here would be affected.",
+      "parentUuid": "afc23028_7c95197a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb84ad35_61bb5dc6",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24240944_7dfe2a31",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-21T22:18:14Z",
+      "side": 1,
+      "message": "If the data is not saved, is our current functionality broken by this change?",
+      "parentUuid": "7c928506_063cc14f",
+      "range": {
+        "startLine": 139,
+        "startChar": 14,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
