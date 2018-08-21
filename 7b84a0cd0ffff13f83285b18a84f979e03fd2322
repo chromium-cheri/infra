@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "480c2b79_b82cb834",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-21T00:41:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5221edb9_d7b1180f",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d5f3a78_467ac1c4",
         "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
         "patchSetId": 2
@@ -198,6 +222,24 @@
       "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2123ad4f_89091af9",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-21T00:41:33Z",
+      "side": 1,
+      "message": "Even if you don\u0027t change it, I\u0027d still prefer some more comments. A commented explanation goes a long way. The negative condition and lengthy (compared to i++) post statement makes it require a few extra moments to understand. Something like:\n// Advance the generator to time t in w.Period steps.\nfor !t.Before(...) {\n  g.NextCycle \u003d ...\n  ...\nWould be helpful I think.",
+      "parentUuid": "418e7503_4f8f321b",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -327,6 +369,24 @@
       "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fdaab3_2815befd",
+        "filename": "go/src/infra/qscheduler/qslib/simulation/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-21T00:41:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f467eff_6d98f0e1",
+      "revId": "7b84a0cd0ffff13f83285b18a84f979e03fd2322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
