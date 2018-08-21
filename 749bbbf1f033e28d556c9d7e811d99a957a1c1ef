@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77855969_ac792d8d",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml.m4",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-21T01:35:13Z",
+      "side": 1,
+      "message": "Oops, realized we probably don\u0027t want 40 instances of this, will fix",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "749bbbf1f033e28d556c9d7e811d99a957a1c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
