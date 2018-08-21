@@ -69,6 +69,23 @@
       "revId": "2b2aa6701d5736f6d79d2d32e5a0cf9a811d560b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d433a9_b54c8f8d",
+        "filename": "appengine/monorail/api/test/converters_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-21T18:18:52Z",
+      "side": 1,
+      "message": "This name and docstring seem backwards.  It is field values that are shifted into labels.",
+      "revId": "2b2aa6701d5736f6d79d2d32e5a0cf9a811d560b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
