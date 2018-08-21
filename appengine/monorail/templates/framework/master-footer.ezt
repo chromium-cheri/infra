@@ -108,5 +108,13 @@ a.src=g;m.parentNode.insertBefore(a,m)
 
 <script type="text/javascript" defer src="/static/js/framework/ga.js?version=[app_version]" nonce="[nonce]"></script>
 
+<!-- Load account dropdown element for Monorail header. -->
+[if-any dev_mode]
+  <link rel="import" href="/elements/mr-header/mr-account-dropdown.html?version=[app_version]" nonce="[nonce]">
+[else]
+  <link rel="import" href="/elements/mr-header/mr-account-dropdown.vulcanized.html?version=[app_version]" nonce="[nonce]">
+  <script src="/elements/mr-header/mr-account-dropdown.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
+[end]
+
  </body>
 </html>
