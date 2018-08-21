@@ -12,6 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package scheduler implements the quotascheduler algorithm for a single
+// consistent quotascheduler pool.
+//
+// This package does not provide any facilities for awaiting acknowledgement
+// of scheduler decisions, or for reconciling or reconstructuing quotascheduler
+// state with the state of a real worker pool (such as swarming). For such usage,
+// see the reconciler package.
 package scheduler
 
 import (
