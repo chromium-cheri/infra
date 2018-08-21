@@ -16,6 +16,24 @@
       "revId": "f634d4d244e6338621cc9a1515bafd3f97eaa0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ca49fa_017c41bd",
+        "filename": "go/src/infra/qscheduler/qslib/types/mutators_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-21T01:01:50Z",
+      "side": 1,
+      "message": "Oops.",
+      "parentUuid": "198edcbe_c77def6e",
+      "revId": "f634d4d244e6338621cc9a1515bafd3f97eaa0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
