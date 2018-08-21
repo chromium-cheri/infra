@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791127f0_a14190d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "Maybe prefix with `[deps2submodules]` so we know what \u0027it\u0027 is",
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa36232_03aa5abb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "yes it is :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37e5fdaa_398341e8",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "I always wonder why they didn\u0027t call this StableDict or something",
+      "range": {
+        "startLine": 220,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 15
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76ee5c1e_52e683c4",
+        "filename": "infra/libs/deps2submodules/gitlinks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "docstring with types would be helpful here",
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d20048_b90860c9",
+        "filename": "infra/libs/deps2submodules/gitlinks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "as docstring?",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a32ea86_5c326401",
+        "filename": "infra/libs/deps2submodules/gitlinks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "docstring? :D",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fed3836_0f0616a0",
+        "filename": "infra/libs/deps2submodules/gitlinks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "docstr... :P",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab41f513_7ce2cb70",
+        "filename": "infra/libs/deps2submodules/gitlinks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "fwiw, I think git always deals with fwdslashes at this point.\n\nYou could also directly import e.g. posixpath",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22fae6e1_1bb20808",
+        "filename": "infra/libs/git2/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-21T00:42:41Z",
+      "side": 1,
+      "message": "mktree",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "16933d1e9a6885557009db65e882241ec5b89b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
