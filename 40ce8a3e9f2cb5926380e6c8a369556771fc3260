@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "340b5691_c00c54af",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is available in appengine, but I\u0027ve seen other libraries unavailable too. Per discussion with Roberto to be safe we\u0027ve implemented a custom z function for the popular alpha vaules.",
+      "parentUuid": "4a8d4656_4e94db95",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b71d7d8_29d8bdf9",
         "filename": "appengine/findit/libs/math/statistics.py",
         "patchSetId": 7
@@ -56,6 +74,24 @@
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9baeae6e_29c5ae5a",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b71d7d8_29d8bdf9",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "cad0e346_d4928cfc",
+        "filename": "appengine/findit/libs/math/test/statistics_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63993b91_074402d8",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a0a266e_77da0837",
         "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
         "patchSetId": 7
@@ -90,6 +144,24 @@
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00702da_63c1a8c2",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0a266e_77da0837",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "780db28f_12c46e9b",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26717f21_eca5e981",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ece59b05_b49beadc",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 7
@@ -124,6 +214,24 @@
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe058014_fa9e183f",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece59b05_b49beadc",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "d701309b_ccc8c479",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79de3825_61c4e92e",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "886c23d7_d5a6077c",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 7
@@ -155,6 +281,24 @@
       "writtenOn": "2018-08-21T18:09:09Z",
       "side": 1,
       "message": "I find the directionality of this to be unexpected. How about if we make it the average of the overlaps over range_1 and range_2?",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5d00a6_b348fbf7",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "The average will throw off the calculation quite considerably:\n\ne.g. range_1 \u003d [0.0, 1.0], range_2 \u003d [0.99, 1.0]. The overlap is 0.01, yet the average  will be 49.95% which the calling code may have trouble interpreting the significance of, hence forcing the proportion to be relative to 1 of the 2.",
+      "parentUuid": "886c23d7_d5a6077c",
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -175,6 +319,24 @@
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447fd9e5_4e9bc39a",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ebe11f_f249d41c",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "65ca2360_a71646db",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "61c003cd_a76ba0c7",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da4cafe4_813a023a",
         "filename": "appengine/findit/services/test/math_util_test.py",
         "patchSetId": 7
@@ -215,6 +401,24 @@
       "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69381667_3bf6d62f",
+        "filename": "appengine/findit/services/test/math_util_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T22:53:42Z",
+      "side": 1,
+      "message": "Awesome! Didn\u0027t know this one was available.",
+      "parentUuid": "da4cafe4_813a023a",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
