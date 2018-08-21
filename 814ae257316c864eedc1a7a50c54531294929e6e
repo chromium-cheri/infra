@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d99cfac_0b172253",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T20:33:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be more like ObservedPassRate?\n\nIt is not clear from the comments and/or docstring, if this is to be associated with a build, a tryjob, swarming tasks, or which combination of them.\n\nAlso, are URLs the best way to identify the associated tryjobs? I think build ids may be somewhat better, as we can derive the urls from them.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c10112_53e00f2b",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T20:33:26Z",
+      "side": 1,
+      "message": "This refers exclusively to a CI build, right?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc31baf8_96487a52",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T20:33:26Z",
+      "side": 1,
+      "message": "elapsed_seconds sounds like you started a stop watch when the iterations started, but if I understand correctly this is more like the accumulated run time of the iterations that have been thus far been executed and whose results have been read. Right?\n\nHow about total_test_run_seconds or something similar?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef72ff2_6dac8c1b",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T20:33:26Z",
+      "side": 1,
+      "message": "nit: current_pass_rate or current_observed_pass_rate",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a669d7_eb8f06c1",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-21T20:33:26Z",
+      "side": 1,
+      "message": "sp.",
+      "range": {
+        "startLine": 115,
+        "startChar": 28,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
