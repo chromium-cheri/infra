@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "bba234e7_0cecf1b1",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T01:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2338ffd_5cf859d2",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5eb58ab_22b45672",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -330,6 +354,30 @@
       "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316dc720_3ad9417e",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-21T01:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26d2cd3_73169040",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "c65035b9ac6ba0e05765a0f31a638c3164419d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
