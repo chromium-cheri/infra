@@ -25,18 +25,27 @@ func TestHandleIndex(t *testing.T) {
 		ctx: &router.Context{
 			Context: ctxCancel,
 			Writer:  httptest.NewRecorder(),
-			Request: getRequest("/"),
+			Request: getRequest("/", ""),
 		},
 	},
 		{
-			name: "Index Success",
+			name: "Index Success - No user",
 			ctx: &router.Context{
 				Context: ctx,
 				Writer:  httptest.NewRecorder(),
-				Request: getRequest("/"),
+				Request: getRequest("/", ""),
+			},
+		}, {
+			name: "Index Success - User",
+			ctx: &router.Context{
+				Context: ctx,
+				Writer:  httptest.NewRecorder(),
+				Request: getRequest("/", "testuser@google.com"),
 			},
 		},
 	}
+
+	h := New("http://localhost:8080", "", "")
 
 	for _, tst := range tests {
 		t.Run(tst.name, func(t *testing.T) {
@@ -44,7 +53,7 @@ func TestHandleIndex(t *testing.T) {
 				Loader: templates.FileSystemLoader(templatesLocation),
 			}, nil)
 
-			HandleIndex(tst.ctx)
+			h.HandleIndex(tst.ctx)
 
 			recorder := tst.ctx.Writer.(*httptest.ResponseRecorder)
 			if got, want := (recorder.Code != http.StatusOK), tst.fail; got != want {

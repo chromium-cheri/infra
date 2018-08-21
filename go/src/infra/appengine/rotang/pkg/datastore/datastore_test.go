@@ -797,112 +797,6 @@ func TestCreateMember(t *testing.T) {
 	}
 }
 
-func TestStoreConfiguration(t *testing.T) {
-	ctx := newTestContext()
-	ctxCancel, cancel := context.WithCancel(ctx)
-	cancel()
-
-	tests := []struct {
-		name       string
-		ctx        context.Context
-		fail       bool
-		in         rotang.Configuration
-		memberPool []rotang.Member
-	}{
-		{
-			name: "Store success",
-			ctx:  ctx,
-			in: rotang.Configuration{
-				Config: rotang.Config{
-					Description:    "Test description",
-					Name:           "Sheriff Oncall Rotation",
-					Calendar:       "testCalendarLink@testland.com",
-					DaysToSchedule: 10,
-					Email: rotang.Email{
-						Subject: "Chrome OS build sheriff reminder",
-						Body:    "Some reminder",
-					},
-					Shifts: rotang.ShiftConfig{
-						ShiftMembers: 1,
-					},
-				},
-				Members: []rotang.ShiftMember{
-					{
-						Email: "letestbot@google.com",
-					},
-					{
-						Email: "testsheriff@google.com",
-					},
-					{
-						Email: "anothersheriff@google.com",
-					},
-				},
-			},
-			memberPool: []rotang.Member{
-				{
-					Name:  "Test Bot",
-					Email: "letestbot@google.com",
-				},
-				{
-					Name:  "Test Sheriff",
-					Email: "testsheriff@google.com",
-				},
-				{
-					Name:  "Another Test Sheriff",
-					Email: "anothersheriff@google.com",
-				},
-			},
-		}, {
-			name: "Store invalid context",
-			ctx:  ctxCancel,
-			in: rotang.Configuration{
-				Config: rotang.Config{
-					Name: "bleh",
-				},
-			},
-			fail: true,
-		},
-	}
-
-	store, err := New(ctx)
-	if err != nil {
-		t.Fatalf("New(_) failed: %v", err)
-	}
-
-L1:
-	for _, tst := range tests {
-		for _, m := range tst.memberPool {
-			if err := store.CreateMember(ctx, &m); err != nil {
-				t.Errorf("%s: store.CreateMember(_, _) failed: %v", tst.name, err)
-				continue L1
-			}
-			// TODO(olakar): Fix this.
-			defer store.DeleteMember(ctx, m.Email)
-		}
-		err := store.CreateRotaConfig(tst.ctx, &tst.in)
-		if got, want := (err != nil), tst.fail; got != want {
-			t.Errorf("%s: datastore.StoreRota() = %t want: %t, err: %v", tst.name, got, want, err)
-			continue
-		}
-		if err != nil {
-			continue
-		}
-		got, err := store.RotaConfig(ctx, tst.in.Config.Name)
-		if err != nil {
-			t.Fatalf("%s: FetchRota(ctx, %q) failed: %v", tst.name, tst.in.Config.Name, err)
-		}
-		sort.Slice(tst.in.Members, func(i, j int) bool {
-			return tst.in.Members[i].Email < tst.in.Members[j].Email
-		})
-		sort.Slice(got[0].Members, func(i, j int) bool {
-			return got[0].Members[i].Email < got[0].Members[j].Email
-		})
-		if diff := pretty.Compare(tst.in, got[0]); diff != "" {
-			t.Errorf("%s: FetchRota(ctx, \"Chrome OS Build Sheriff\") differs -want +got: %v", tst.name, diff)
-		}
-	}
-}
-
 func TestUpdateRotaConfig(t *testing.T) {
 	ctx := newTestContext()
 	ctxCancel, cancel := context.WithCancel(ctx)
@@ -1520,7 +1414,7 @@ func TestAddMember(t *testing.T) {
 			}
 			defer s.DeleteRotaConfig(ctx, tst.put.Config.Name)
 
-			err := s.AddRotaMember(tst.ctx, tst.rota, tst.in)
+			err := s.AddRotaMember(tst.ctx, tst.rota, &tst.in)
 			if got, want := (err != nil), tst.fail; got != want {
 				t.Fatalf("%s: s.AddRotaMember(ctx, %q, _) = %t want: %t, err: %v", tst.name, tst.rota, got, want, err)
 			}
