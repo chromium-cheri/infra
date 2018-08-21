@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52ae2895_b3fa4ddb",
+        "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-21T00:06:01Z",
+      "side": 1,
+      "message": "Prefer Add/Subtract due to your rationale, but don\u0027t feel strongly about it.",
+      "parentUuid": "ab93d058_70aa97fb",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "556c8811_5c1ec24c",
         "filename": "go/src/infra/qscheduler/qslib/priority/prioritize_test.go",
         "patchSetId": 11
@@ -99,6 +123,30 @@
       "writtenOn": "2018-08-20T23:00:43Z",
       "side": 1,
       "message": "I forgot the wording of my original comment, so hopefully this doesn\u0027t seem contradictory.  For very obvious tests, a comment is not necessary (but doesn\u0027t hurt).\n\nConventional naming for examples is ExampleFunction or ExampleType_Method\n\nhttps://golang.org/pkg/testing/#hdr-Examples\n\nFor straightforward test functions like this I think you may as well follow the same naming convention (or if smut/ChOps has differing opinions, that\u0027s fine too).\n\nSo this would be TestVector_Equal, and the behavior of the Equal method on Vector is fairly self-explanatory.  For more complex functions or edge case behaviors the extra context in the comment about what the expected behavior is is helpful.",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "e4cfcb1abc7da84d1c6413b7d23a76a83512e553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a23948c_88eb7b41",
+        "filename": "go/src/infra/qscheduler/qslib/types/vector/vector_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-21T00:06:01Z",
+      "side": 1,
+      "message": "We generally use TestX, the way it is here. If you have one method, M, and you want to encapsulate all the tests for M in one function we\u0027d use goconvey. The function would be called TestM and convey would allow descriptors like \"test normal case\", \"test edge case\", \"test degenerate case\", etc.",
+      "parentUuid": "c3c8c683_6d923d02",
       "range": {
         "startLine": 49,
         "startChar": 3,
