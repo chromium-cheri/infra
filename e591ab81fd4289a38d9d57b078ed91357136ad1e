@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2c5b4c9f_81c51116",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-21T21:25:07Z",
+      "side": 1,
+      "message": "In the future I have a feeling the need might arise to make it configurable. I\u0027m happy moving it to the right for now. Look for it in the next patchset.",
+      "parentUuid": "58748bac_f780cce4",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7962e8d8_02f6cfd5",
         "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.js",
         "patchSetId": 4
@@ -63,6 +87,24 @@
       "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871d0d7c_13b36486",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-21T21:25:07Z",
+      "side": 1,
+      "message": "I didn\u0027t want to accidentally mess up anything in FLT. I\u0027ll try to combine them in the next patchset. PTAL.",
+      "parentUuid": "7962e8d8_02f6cfd5",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +152,30 @@
       "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca65e1b_e594ca31",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-21T21:25:07Z",
+      "side": 1,
+      "message": "Will put in footer for now.",
+      "parentUuid": "b07b4611_da19c42c",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
