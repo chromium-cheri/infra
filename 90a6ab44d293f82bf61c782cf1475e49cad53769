@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5ac528d_366df617",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-21T18:54:21Z",
+      "side": 0,
+      "message": "Good point.  You could add a TODO comment saying that we don\u0027t always need sets to be created and returned and merged and checked, instead we could return a boolean from a lower-level of our call tree.",
+      "parentUuid": "75f21292_2d81e96b",
+      "range": {
+        "startLine": 212,
+        "startChar": 47,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8da9454_79502173",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-18T03:21:28Z",
       "side": 0,
       "message": "I\u0027m assuming it\u0027s safe to delete this, so I don\u0027t have to update this as well (since FilterValidUserFieldValues was removed).",
+      "range": {
+        "startLine": 165,
+        "startChar": 38,
+        "endLine": 165,
+        "endChar": 64
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0a0cce_46c7fab1",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-21T18:54:21Z",
+      "side": 0,
+      "message": "Sure.",
+      "parentUuid": "d8da9454_79502173",
       "range": {
         "startLine": 165,
         "startChar": 38,

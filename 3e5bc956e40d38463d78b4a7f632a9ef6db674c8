@@ -46,6 +46,30 @@
       "revId": "3e5bc956e40d38463d78b4a7f632a9ef6db674c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b88674_aecbfc91",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-21T18:54:21Z",
+      "side": 1,
+      "message": "Yes, this should be faster in prod, at least until someone starts using a user-type field with a needed permission in /p/chromium on prod.",
+      "parentUuid": "2536e37f_9e2cbdd0",
+      "range": {
+        "startLine": 186,
+        "startChar": 36,
+        "endLine": 186,
+        "endChar": 54
+      },
+      "revId": "3e5bc956e40d38463d78b4a7f632a9ef6db674c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
