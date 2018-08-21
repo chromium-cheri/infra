@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7f0469f5_2631788b",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-21T20:20:21Z",
+      "side": 0,
+      "message": "Can you elaborate what do you mean with returning a Boolean from a lower level of our call tree?",
+      "parentUuid": "f5ac528d_366df617",
+      "range": {
+        "startLine": 212,
+        "startChar": 47,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8da9454_79502173",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 7
