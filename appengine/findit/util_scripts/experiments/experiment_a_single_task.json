@@ -1,0 +1,64 @@
+{
+    "rows": [
+        {
+            "swarming_task_ids": [
+                "3f78174faca36310"
+            ],
+            "results": {
+                "errored_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_tries": 100,
+                "successful_tasks": 1,
+                "total_passes": 100,
+                "total_tasks": 1
+            },
+            "isolate_hash": "fd4454258e116e999f16ccd6de5faca7b737fbf4"
+        },
+        {
+            "swarming_task_ids": [
+                "3f7817545cb02f10"
+            ],
+            "results": {
+                "errored_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_tries": 100,
+                "successful_tasks": 1,
+                "total_passes": 99,
+                "total_tasks": 1
+            },
+            "isolate_hash": "ca8c6b3c106f5fd03df487ab062479ff315ee9a4"
+        },
+        {
+            "swarming_task_ids": [
+                "3f781759aea85110"
+            ],
+            "results": {
+                "errored_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_tries": 100,
+                "successful_tasks": 1,
+                "total_passes": 91,
+                "total_tasks": 1
+            },
+            "isolate_hash": "4ff8e831b038aa18c40715eccf45eda7820484a5"
+        },
+        {
+            "swarming_task_ids": [
+                "3f78175e00ce3410"
+            ],
+            "results": {
+                "errored_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_tries": 100,
+                "successful_tasks": 1,
+                "total_passes": 77,
+                "total_tasks": 1
+            },
+            "isolate_hash": "d18714f2fe36f603836b8592fbfdc486fe661de5"
+        }
+    ],
+    "repeats_per_task": 100,
+    "dimensions": "os:Windows-7-SP1,pool:Chrome",
+    "additional_args_template": "--test-launcher-summary-output=${ISOLATED_OUTDIR}/output.json --gtest_filter=ServiceWorkerLazyBackgroundTestWithNativeBindings/ServiceWorkerLazyBackgroundTest.FilteredEventsAfterRestart/0 --gtest_repeat=%d --test-launcher-retry-limit=0 --gtest_also_run_disabled_tests",
+    "task_count": 1
+}
