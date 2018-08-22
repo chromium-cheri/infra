@@ -70,6 +70,30 @@
       "revId": "3e5bc956e40d38463d78b4a7f632a9ef6db674c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff705a7_08fc1510",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-22T01:35:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6b88674_aecbfc91",
+      "range": {
+        "startLine": 186,
+        "startChar": 36,
+        "endLine": 186,
+        "endChar": 54
+      },
+      "revId": "3e5bc956e40d38463d78b4a7f632a9ef6db674c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

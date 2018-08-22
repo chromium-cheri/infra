@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "d1d5c0c4_5ec82f46",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-22T01:35:10Z",
+      "side": 0,
+      "message": "Added a TODO for 1.\nI think what I did for 2. covers the TODO.",
+      "parentUuid": "8eec14c0_3c21ff35",
+      "range": {
+        "startLine": 212,
+        "startChar": 47,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8da9454_79502173",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 7
@@ -141,6 +165,30 @@
       "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519772c0_cb6ce653",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-22T01:35:10Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fd0a0cce_46c7fab1",
+      "range": {
+        "startLine": 165,
+        "startChar": 38,
+        "endLine": 165,
+        "endChar": 64
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
