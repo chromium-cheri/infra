@@ -96,6 +96,30 @@ def validate_search_builds_request(req):
   _validate_paged_request(req)
 
 
+def validate_schedule_build_request(req):
+  _check_fields_truth(req, ('request_id',))
+
+  if not req.HasField('builder') and not req.template_build_id:
+    _err('builder or template_build_id is required')
+
+  if req.HasField('builder'):  # pragma: no branch
+    with _enter('builder'):
+      validate_builder_id(req.builder)
+
+  with _enter('properties'):
+    for k, v in req.properties.fields.iteritems():
+      if k in ('buildbucket', 'buildername', 'blamelist'):
+        _err('property "%s" is reserved', k)
+      elif k == '$recipe_engine/runtime':
+        for k2 in v.struct_value.fields:
+          if k2 in ('is_luci', 'is_experimental'):
+            _err('property path ["%s", "%s"] is reserved', k, k2)
+
+  if req.HasField('gitiles_commit'):
+    with _enter('gitiles_commit'):
+      validate_gitiles_commit(req.gitiles_commit)
+
+
 def validate_build_predicate(predicate):
   """Validates rpc_pb2.BuildPredicate."""
   if predicate.HasField('builder'):
