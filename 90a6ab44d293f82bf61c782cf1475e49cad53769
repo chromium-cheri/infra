@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8eec14c0_3c21ff35",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-22T00:33:54Z",
+      "side": 0,
+      "message": "Here\u0027s two ideas for future CLs:\n\n1. Instead of set().union(*((p.lower() for p in GetExtraPerms(project, user_id) for user_id in effective_ids), avoid constructing those set objects and instead do something like.\nextra_perms \u003d set()\nfor user_id in effective_ids:\n  AccumulateExtraPerms(project, user_id, extra_perms)\nInside AccumulateExtraPerms() it would repeatedly do set.add() rather than construct and merge sets.\n\n2. In HasPerm(), instead of \nif extra_perms is None:\n  extra_perms \u003d [p.lower() for p in GetExtraPerms(project, user_id)]\nreturn perm_name in extra_perms\ntry something like\nif extra_perms is None:\n  return ExtraPermsContainsPerm(project, user_id, perm_name)\nelse:\n  return perm_name in extra_perms\n\nThe new function ExtraPermsContainsPerm() would loop through the extra perms and return True on the first match found, false of it completes the loop without finding a match.",
+      "parentUuid": "7f0469f5_2631788b",
+      "range": {
+        "startLine": 212,
+        "startChar": 47,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "90a6ab44d293f82bf61c782cf1475e49cad53769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8da9454_79502173",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 7
