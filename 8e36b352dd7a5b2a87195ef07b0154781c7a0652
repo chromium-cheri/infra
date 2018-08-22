@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42987edc_b798f16c",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-22T22:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ffd4bb_e84f1152",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03df8874_ed348124",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-22T22:10:21Z",
       "side": 1,
       "message": "Curious: does the response include dimensions for each builder?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 68
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a118c9_83faaa41",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-22T22:34:14Z",
+      "side": 1,
+      "message": "Good point. It does! I will be testing this in the script to check dimension coverage for the dedicated pool.\n\n+Nodir: Could we be using this instead of get_task_def?",
+      "parentUuid": "03df8874_ed348124",
       "range": {
         "startLine": 99,
         "startChar": 9,
@@ -68,6 +116,30 @@
       "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310355ff_0a15e245",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-22T22:34:14Z",
+      "side": 1,
+      "message": "Done. Moved it outside of the for. Now we call GetBuilders once per platform.",
+      "parentUuid": "776c1171_9d280bd4",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 70
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
