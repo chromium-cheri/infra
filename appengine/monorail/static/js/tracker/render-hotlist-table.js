@@ -351,31 +351,49 @@ function renderHotlistTable(tableData, pageSettings) {
 */
 function activateDragDrop(tableData, pageSettings, hotlistID){
   function onHotlistRerank(srcID, targetID, position) {
-    var data = {
-      target_id: targetID,
-      moved_ids: srcID,
-      split_above: position == 'above',
-      colspec: pageSettings['colSpec'],
-      can: pageSettings['can']
+    // Find the index of the items to move
+    var from, to;
+    for (var i = 0; i < tableData.length; i++) {
+      if (tableData[i]['issueID'] === srcID) {
+        from = i;
+      } else if (tableData[i]['issueID'] === targetID) {
+        to = i;
+      }
     }
-    CS_doPost(hotlistID + '/rerank.do', onHotlistResponse, data);
+    if (position === 'below') {
+      to += 1;
+    }
+    if (to > from) {
+      to -= 1;
+    }
+    if (to === from) {
+      // We don't need to rerank anything if the start and end items are the
+      // same.
+      _initDragAndDrop($('resultstable'), onHotlistRerank, true);
+    } else {
+      // Move the row from the |from| position to the |to| position.
+      var fromRow = tableData[from];
+      tableData.splice(from, 1);
+      tableData.splice(to, 0, fromRow);
+      // And update the ranks for the affected rows.
+      [from, to] = [Math.min(from, to), Math.max(from, to)];
+      for (var i = from; i <= to; ++i) {
+        tableData[i].cells[0].values[0].item = i + 1;
+      }
+      // Update the displayed hotlist...
+      renderHotlistTable(tableData, pageSettings);
+      // ... and the hotlist on the server.
+      // TODO(jojwang): pass pagination state to server
+      var data = {
+        target_id: targetID,
+        moved_ids: srcID,
+        split_above: position == 'above',
+      }
+      CS_doPost(hotlistID + '/rerank.do', onHotlistResponse, data);
+    }
   }
 
   function onHotlistResponse(event) {
-    var xhr = event.target;
-    if (xhr.readyState != 4) {
-      return;
-    }
-    if (xhr.status != 200) {
-      window.console.error('200 page error')
-      // TODO(jojwang): fill this in more
-      return;
-    }
-    var response = CS_parseJSON(xhr);
-    renderHotlistTable(
-        (response['table_data'] == '' ? tableData : response['table_data']),
-        pageSettings);
-    // TODO(jojwang): pass pagination state to server
     _initDragAndDrop($('resultstable'), onHotlistRerank, true);
   }
   _initDragAndDrop($('resultstable'), onHotlistRerank, true);
