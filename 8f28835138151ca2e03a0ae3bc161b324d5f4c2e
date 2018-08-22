@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5dd521e9_d4c727bb",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T18:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae839ee_a0bc5246",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c1be9b3_efce15e1",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cb490a2a_33c2a47f",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T18:13:20Z",
+      "side": 1,
+      "message": "Nice find!",
+      "parentUuid": "5c1be9b3_efce15e1",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a98b8b_08da7f67",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 10
@@ -50,6 +86,24 @@
       "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f5626e_622af557",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T18:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a98b8b_08da7f67",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
