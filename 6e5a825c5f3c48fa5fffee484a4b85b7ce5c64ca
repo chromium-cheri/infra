@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39104806_f440463c",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-22T23:54:34Z",
+      "side": 1,
+      "message": "Builder_pairs is what we get from bot_db. It should be a subset of the builders we get from swarmbucket (it excludes non-compiling testers) modulo any virtual builders that only exist in bot_db.",
+      "parentUuid": "dd370417_2770cb45",
+      "range": {
+        "startLine": 131,
+        "startChar": 35,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15c4b3f_7ff50e29",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b995d3a4_9f11312d",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-22T23:54:34Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "f15c4b3f_7ff50e29",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
