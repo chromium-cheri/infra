@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "68792e7f_c4661dc1",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-08-22T06:17:23Z",
+      "side": 1,
+      "message": "Turns out I can remove them all with no difference in what\u0027s displayed .. :)",
+      "parentUuid": "8ced2b8d_449d0aa5",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aada3333_e9c0891f",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/index.html",
         "patchSetId": 5
@@ -79,6 +103,30 @@
       "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d050cc_09cb2796",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-08-22T06:17:23Z",
+      "side": 1,
+      "message": "Great one!",
+      "parentUuid": "aada3333_e9c0891f",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "cd39f489_bbb076f0",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/list.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-08-22T06:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d089a4_acac6d10",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e21b3a7_7e81fbd7",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/list.html",
         "patchSetId": 5
@@ -125,6 +197,30 @@
       "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b057958_d3875a3d",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/list.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-08-22T06:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e21b3a7_7e81fbd7",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
