@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4b0bdc3_3a5fac44",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-22T01:23:16Z",
+      "side": 1,
+      "message": "\u003e Also, optionally consider putting the list of keys that trigger the menu in a configurable Polymer property.\n\nThis sounds like a good idea, I think that list should be constant throughout the app, so maybe it\u0027d make sense as a project constant? To keep scope down in this CL I\u0027m happy to implement either way as a follow-up CL.",
+      "parentUuid": "6e06bec1_bdfa580e",
+      "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd659c89_a742fd3c",
         "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
         "patchSetId": 7
@@ -62,6 +80,30 @@
       "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dc54cd_c4f326b9",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-22T01:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb56e35c_adcf4f4b",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
