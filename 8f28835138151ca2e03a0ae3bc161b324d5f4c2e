@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ae839ee_a0bc5246",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-22T16:49:19Z",
+      "side": 1,
+      "message": "nit: Now it doesn\u0027t seem like we use the ordering for anything, so no need for an OrderedDict.",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c1be9b3_efce15e1",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-22T16:49:19Z",
+      "side": 1,
+      "message": "I think this is just `min(range1.upper, range2.upper) - max(range_1.lower, range_2.lower)`",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a98b8b_08da7f67",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-22T16:49:19Z",
+      "side": 1,
+      "message": "nit: 0 is a special case where you can compare to 0 directly using `\u003d\u003d` here. (Because the purpose is to prevent a float division by zero error, which can only happen if the denominator is exactly 0.)",
+      "revId": "8f28835138151ca2e03a0ae3bc161b324d5f4c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
