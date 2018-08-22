@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "975dd3b6_5c50918d",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "I\u0027d rather not rename this to anything \"pass rate\" related, as calling it observed_pass_rate is easy to confuse with \"pass_rate\" which is a float already in use in many places.\n\nThe point behind storing separate build_url vs try_job_url is when displaying the data points in the UI the try job data points are a different color from the build artifacts one, and it\u0027s very easy to check for whichever is available (mutually exclusive).\n\nIf we want to shift towards a single build_id and use that to derive the url, then we won\u0027t have an easy way to tell at the UI level what type of data point to show without significant changes on top of this already huge CL. AFAIK due to the luci migration not being complete yet build_id is not available yet for all builds yet. I\u0027ve opened a TODO for this functionality, as this is outside the scope of this CL.",
+      "parentUuid": "6ac11e65_1b301bae",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9c10112_53e00f2b",
         "filename": "appengine/findit/dto/flakiness.py",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2018-08-21T20:33:26Z",
       "side": 1,
       "message": "This refers exclusively to a CI build, right?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf723e8_de966b91",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "I believe so",
+      "parentUuid": "b9c10112_53e00f2b",
       "range": {
         "startLine": 14,
         "startChar": 2,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "742f12c8_b01da81a",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc31baf8_96487a52",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef72ff2_6dac8c1b",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 5
@@ -106,6 +178,30 @@
       "writtenOn": "2018-08-21T20:33:26Z",
       "side": 1,
       "message": "nit: current_pass_rate or current_observed_pass_rate",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3767bc6_50dda36c",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "*_pass_rate sounds like it\u0027ll be a float as \"pass_rate\" is used commonly throughout already.",
+      "parentUuid": "7ef72ff2_6dac8c1b",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -138,6 +234,30 @@
       "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d014c5_d8fdd567",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a669d7_eb8f06c1",
+      "range": {
+        "startLine": 115,
+        "startChar": 28,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "814ae257316c864eedc1a7a50c54531294929e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c4584acb_ddd564a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "The info can be shared by decoupling DataPoint from MasterFlakeAnalysis and queried first before running any swarming tasks. While it\u0027s outside the scope of this CL it\u0027s planned for this quarter\u0027s speed improvement OKR.",
+      "parentUuid": "18c74165_b5fbbf50",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb84ad35_61bb5dc6",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
@@ -141,6 +165,30 @@
       "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4b7a09_30228ca9",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T17:51:18Z",
+      "side": 1,
+      "message": "This should be fine, UpdateFlakeAnalysisDataPointsPipeline is called in the latest patch to preserve this functionality, but it will be removed soon.",
+      "parentUuid": "24240944_7dfe2a31",
+      "range": {
+        "startLine": 139,
+        "startChar": 14,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "691dda3d229e8fcbc2582f3e395701a1146636ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
