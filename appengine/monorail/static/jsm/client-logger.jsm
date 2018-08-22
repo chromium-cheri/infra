@@ -184,4 +184,5 @@ class ClientLogger {
   }
 }
 
-
+// Until the rest of the app is in modules, this must be exposed on window.
+window.ClientLogger = ClientLogger;
