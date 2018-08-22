@@ -216,11 +216,11 @@ class SpamService(object):
           user_id=reporting_user_id)
 
   def RecordClassifierIssueVerdict(self, cnxn, issue, is_spam, confidence,
-        fail_open):
+        fail_open, commit=True):
     reason = REASON_FAIL_OPEN if fail_open else REASON_CLASSIFIER
     self.verdict_tbl.InsertRow(cnxn, issue_id=issue.issue_id, is_spam=is_spam,
         reason=reason, classifier_confidence=confidence,
-        project_id=issue.project_id)
+        project_id=issue.project_id, commit=commit)
     if is_spam:
       self.issue_actions.increment({'type': 'classifier'})
     # This is called at issue creation time, so there's nothing else to do here.

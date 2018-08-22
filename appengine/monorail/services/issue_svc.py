@@ -705,12 +705,12 @@ class IssueService(object):
               av.approval_id)
 
     issue.local_id = self.AllocateNextLocalID(cnxn, project_id)
-    issue_id = self.InsertIssue(cnxn, issue)
+    issue_id = self.InsertIssue(cnxn, issue, commit=False)
     comment.issue_id = issue_id
     self.InsertComment(cnxn, comment)
     for approval_comment in approval_comments:
       approval_comment.issue_id = issue_id
-      self.InsertComment(cnxn, approval_comment)
+      self.InsertComment(cnxn, approval_comment, commit=False)
 
     issue.issue_id = issue_id
 
@@ -722,8 +722,8 @@ class IssueService(object):
       confidence = 1.0 - confidence
 
     services.spam.RecordClassifierIssueVerdict(
-      cnxn, issue, predicted_label=='spam',
-      confidence, classification['failed_open'])
+      cnxn, issue, predicted_label=='spam', confidence,
+      classification['failed_open'], commit=False)
 
     if permissions.HasRestrictions(issue, 'view'):
       self._config_service.InvalidateMemcache(
@@ -737,14 +737,16 @@ class IssueService(object):
           cnxn, add_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockingAmendment(
               [(issue.project_name, issue.local_id)], [],
-              default_project_name=add_issue.project_name)])
+              default_project_name=add_issue.project_name)],
+          commit=False)
     blocking_add_issues = self.GetIssues(cnxn, blocking or [])
     for add_issue in blocking_add_issues:
       self.CreateIssueComment(
           cnxn, add_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockedOnAmendment(
               [(issue.project_name, issue.local_id)], [],
-              default_project_name=add_issue.project_name)])
+              default_project_name=add_issue.project_name)],
+          commit=False)
 
     self._UpdateIssuesModified(
         cnxn, iids_to_invalidate, modified_timestamp=timestamp)
@@ -754,6 +756,11 @@ class IssueService(object):
           cnxn, [issue], services.user, self, self._config_service)
     else:
       self.EnqueueIssuesForIndexing(cnxn, [issue.issue_id])
+
+    # In order to guard against incomplete issues being created, we wrap up
+    # the issue creation in an SQL transaction by passing commit=False to all
+    # SQL calls above and commit the transaction here.
+    cnxn.Commit()
 
     return issue.local_id, comment
 
@@ -979,12 +986,13 @@ class IssueService(object):
         limit=10000)
     return [row[0] for row in rows]
 
-  def InsertIssue(self, cnxn, issue):
+  def InsertIssue(self, cnxn, issue, commit=True):
     """Store the given issue in SQL.
 
     Args:
       cnxn: connection to SQL database.
       issue: Issue PB to insert into the database.
+      commit: Default True. Pass False to leave the SQL transaction open.
 
     Returns:
       The int issue_id of the newly created issue.
@@ -1025,7 +1033,8 @@ class IssueService(object):
     self._UpdateIssuesRelation(cnxn, [issue], commit=False)
     self._UpdateIssuesApprovals(cnxn, issue, commit=False)
     self.chart_service.StoreIssueSnapshots(cnxn, [issue], commit=False)
-    cnxn.Commit()
+    if commit:
+      cnxn.Commit()
     self._config_service.InvalidateMemcache([issue])
 
     return issue_id
@@ -1815,7 +1824,7 @@ class IssueService(object):
           cnxn, dest_project.project_id)
       issue_id = self.InsertIssue(cnxn, new_issue)
       comment.issue_id = issue_id
-      self.InsertComment(cnxn, comment)
+      self.InsertComment(cnxn, comment, commit=False)
 
       if permissions.HasRestrictions(new_issue, 'view'):
         self._config_service.InvalidateMemcache(
