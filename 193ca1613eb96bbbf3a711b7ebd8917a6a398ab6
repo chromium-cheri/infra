@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b254977a_911dbea4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "I can\u0027t seem to find any references to this being used after it\u0027s passed into the new Handler. What will this token be used for and how will we populate it?",
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859d7811_87bbd6bf",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "Does this only work on localhost? Could this be changed to a relative URL?",
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ced2b8d_449d0aa5",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "Minor HTML Nit: This is quite a few nested divs. Would it be possible to remove any of these divs without changing what\u0027s displayed?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aada3333_e9c0891f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "Nit: You can use \u003cth\u003e\u003c/th\u003e instead of \u003ctd\u003e\u003cb\u003e\u003c/b\u003e\u003c/td\u003e",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d089a4_acac6d10",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/list.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "Same comment as in the last file.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e21b3a7_7e81fbd7",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/list.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:22:56Z",
+      "side": 1,
+      "message": "\u003cth\u003e\u003c/th\u003e can be used here as well.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "193ca1613eb96bbbf3a711b7ebd8917a6a398ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
