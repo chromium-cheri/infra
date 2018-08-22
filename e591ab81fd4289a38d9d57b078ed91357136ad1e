@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "918e94b2_4b51683d",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-22T00:57:57Z",
+      "side": 1,
+      "message": "You mentioned this before and I forgot to address it, my bad. I\u0027ll add a little margin to the element.",
+      "parentUuid": "ed4c553b_3802922a",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3117e72_c3c59478",
         "filename": "appengine/monorail/templates/framework/maintabs.ezt",
         "patchSetId": 4
@@ -157,6 +175,24 @@
       "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93f4f81_c7240a9a",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-22T00:57:57Z",
+      "side": 1,
+      "message": "I also forgot to address this - added a `text-align: left` rule to mr-dropdown`.",
+      "parentUuid": "d3117e72_c3c59478",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
