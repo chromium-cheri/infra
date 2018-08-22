@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd370417_2770cb45",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-22T22:54:56Z",
+      "side": 1,
+      "message": "is builder_pairs subset of waterfall_builders? if no, why not iterate over waterfall_builders?\nswarmbucket response contains mastername for each builder",
+      "range": {
+        "startLine": 131,
+        "startChar": 35,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
