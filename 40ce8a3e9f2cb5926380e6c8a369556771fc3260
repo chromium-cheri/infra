@@ -305,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "b9da89bd_8c065651",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-22T00:59:32Z",
+      "side": 1,
+      "message": "In that scenario, the overlap of range_2 is 100%. It\u0027s not clear which way is correct. Maybe what the calling code is looking for (and therefore what this function should return) is the maximum of the overlaps?",
+      "parentUuid": "8f5d00a6_b348fbf7",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1ebe11f_f249d41c",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 7

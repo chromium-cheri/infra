@@ -91,6 +91,30 @@
       "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7924816a_c26ad48f",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-22T00:59:32Z",
+      "side": 1,
+      "message": "Interesting idea! We can also further optimize by doing:\nprecomputed_alpha \u003d min(_ALPHA_TO_Z.keys(), key\u003dlambda x: abs(x-alpha))",
+      "parentUuid": "be600042_994d67a1",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
