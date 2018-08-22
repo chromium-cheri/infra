@@ -6,9 +6,36 @@ import mock
 import textwrap
 
 from libs import time_util
+from model.flake.detection.flake import Flake
+from model.flake.detection.flake_issue import FlakeIssue
 from monorail_api import Issue
 from services import issue_tracking_service
 from waterfall.test import wf_testcase
+
+
+class TestIssueGenerator(issue_tracking_service.FlakyTestIssueGenerator):
+  """A FlakyTestIssueGenerator used for testing."""
+
+  def GetNormalizedStepName(self):
+    return 'step'
+
+  def GetNormalizedTestName(self):
+    return 'test'
+
+  def GetDescription(self, previous_tracking_bug_id=None):
+    if previous_tracking_bug_id:
+      return 'description with previous tracking bug id: %s.' % previous_tracking_bug_id
+
+    return 'description without previous tracking bug id.'
+
+  def GetComment(self, previous_tracking_bug_id):
+    if previous_tracking_bug_id:
+      return 'comment with previous tracking bug id: %s.' % previous_tracking_bug_id
+
+    return 'comment without previous tracking bug id.'
+
+  def GetLabels(self):
+    return ['label1', 'label2']
 
 
 class IssueTrackingServiceTest(wf_testcase.WaterfallTestCase):
@@ -171,169 +198,6 @@ class IssueTrackingServiceTest(wf_testcase.WaterfallTestCase):
         mock.call.getIssue(234),
         mock.call.getIssue(123)
     ])
-
-  @mock.patch.object(issue_tracking_service, 'CreateBug')
-  def testCreateBugForFlakeDetection(self, mock_create_bug_fn):
-
-    def assign_issue_id(issue, _):
-      issue.id = 12345
-      return issue.id
-
-    mock_create_bug_fn.side_effect = assign_issue_id
-
-    normalized_step_name = 'target'
-    normalized_test_name = 'suite.test'
-    num_occurrences = 5
-    monorail_project = 'chromium'
-    flake_url = 'https://findit-for-me-staging.com/flake/detection/show-flake?key=1212'  # pylint: disable=line-too-long
-    previous_tracking_bug_id = None
-
-    issue_id = issue_tracking_service.CreateBugForFlakeDetection(
-        normalized_step_name=normalized_step_name,
-        normalized_test_name=normalized_test_name,
-        num_occurrences=num_occurrences,
-        monorail_project=monorail_project,
-        flake_url=flake_url,
-        previous_tracking_bug_id=previous_tracking_bug_id)
-    mock_create_bug_fn.assert_called_once()
-    self.assertEqual(12345, issue_id)
-
-    expected_status = 'Untriaged'
-    expected_summary = 'suite.test is flaky'
-
-    expected_description = textwrap.dedent("""
-target: suite.test is flaky.
-
-Findit detected 5 flake occurrences of this test within the past
-24 hours. List of all flake occurrences can be found at:
-https://findit-for-me-staging.com/flake/detection/show-flake?key=1212.
-
-Flaky tests should be disabled within 30 minutes unless culprit CL is found and
-reverted, please disable it first and then find an appropriate owner.
-
-Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N). If this
-result was incorrect, please apply the label Test-Findit-Wrong and mark the bug
-as untriaged.""")
-
-    expected_labels = [
-        'Test-Findit-Detected', 'Sheriff-Chromium', 'Pri-1', 'Type-Bug',
-        'Test-Flaky'
-    ]
-
-    issue = mock_create_bug_fn.call_args_list[0][0][0]
-    self.assertEqual(expected_status, issue.status)
-    self.assertEqual(expected_summary, issue.summary)
-    self.assertEqual(expected_description, issue.description)
-    self.assertEqual(expected_labels, issue.labels)
-    self.assertEqual(1, len(issue.field_values))
-    self.assertEqual('Flaky-Test', issue.field_values[0].to_dict()['fieldName'])
-    self.assertEqual('suite.test',
-                     issue.field_values[0].to_dict()['fieldValue'])
-
-  @mock.patch.object(issue_tracking_service, 'CreateBug')
-  def testCreateBugForFlakeDetectionWithPreviousBugId(self, mock_create_bug_fn):
-    normalized_step_name = 'target'
-    normalized_test_name = 'suite.test'
-    num_occurrences = 5
-    monorail_project = 'chromium'
-    previous_tracking_bug_id = 56789
-    flake_url = 'https://findit-for-me-staging.com/flake/detection/show-flake?key=1212'  # pylint: disable=line-too-long
-
-    issue_tracking_service.CreateBugForFlakeDetection(
-        normalized_step_name=normalized_step_name,
-        normalized_test_name=normalized_test_name,
-        num_occurrences=num_occurrences,
-        monorail_project=monorail_project,
-        flake_url=flake_url,
-        previous_tracking_bug_id=previous_tracking_bug_id)
-
-    expected_previous_bug_description = (
-        '\n\nThis flaky test was previously tracked in bug 56789.\n\n')
-    issue = mock_create_bug_fn.call_args_list[0][0][0]
-    self.assertIn(expected_previous_bug_description, issue.description)
-
-  @mock.patch.object(issue_tracking_service, 'GetBugForId')
-  @mock.patch.object(issue_tracking_service, 'UpdateBug')
-  def testUpdateBugForFlakeDetection(self, mock_update_bug_fn,
-                                     mock_get_bug_for_id):
-    normalized_test_name = 'suite.test'
-    num_occurrences = 5
-    monorail_project = 'chromium'
-    flake_url = 'https://findit-for-me-staging.com/flake/detection/show-flake?key=1212'  # pylint: disable=line-too-long
-    issue_id = 12345
-    issue = Issue({
-        'status': 'Available',
-        'summary': 'summary',
-        'description': 'description',
-        'projectId': monorail_project,
-        'labels': [],
-        'fieldValues': [],
-        'state': 'open',
-    })
-
-    mock_get_bug_for_id.return_value = issue
-    issue_tracking_service.UpdateBugForFlakeDetection(
-        bug_id=issue_id,
-        normalized_test_name=normalized_test_name,
-        num_occurrences=num_occurrences,
-        monorail_project=monorail_project,
-        flake_url=flake_url)
-
-    expected_labels = ['Test-Findit-Detected', 'Sheriff-Chromium', 'Test-Flaky']
-    issue = mock_update_bug_fn.call_args_list[0][0][0]
-    self.assertEqual(expected_labels, issue.labels)
-    self.assertEqual(1, len(issue.field_values))
-    self.assertEqual('Flaky-Test', issue.field_values[0].to_dict()['fieldName'])
-    self.assertEqual('suite.test',
-                     issue.field_values[0].to_dict()['fieldValue'])
-
-    expected_comment = textwrap.dedent("""
-Findit detected 5 new flake occurrences of this test. To see the
-list of flake occurrences, please visit:
-https://findit-for-me-staging.com/flake/detection/show-flake?key=1212.
-
-Since flakiness is ongoing, the issue was moved back into the Sheriff Bug Queue
-(unless already there).
-
-Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N).
-Feedback is welcome! Please use component Tools>Test>FindIt>Flakiness.""")
-
-    comment = mock_update_bug_fn.call_args_list[0][0][1]
-    self.assertEqual(expected_comment, comment)
-
-  @mock.patch.object(issue_tracking_service, 'GetBugForId')
-  @mock.patch.object(issue_tracking_service, 'UpdateBug')
-  def testUpdateBugForFlakeDetectionWithPreviousBugId(self, mock_update_bug_fn,
-                                                      mock_get_bug_for_id):
-    normalized_test_name = 'suite.test'
-    num_occurrences = 5
-    monorail_project = 'chromium'
-    flake_url = 'https://findit-for-me-staging.com/flake/detection/show-flake?key=1212'  # pylint: disable=line-too-long
-    issue_id = 12345
-    previous_tracking_bug_id = 56789
-    issue = Issue({
-        'status': 'Available',
-        'summary': 'summary',
-        'description': 'description',
-        'projectId': monorail_project,
-        'labels': [],
-        'fieldValues': [],
-        'state': 'open',
-    })
-
-    mock_get_bug_for_id.return_value = issue
-    issue_tracking_service.UpdateBugForFlakeDetection(
-        bug_id=issue_id,
-        normalized_test_name=normalized_test_name,
-        num_occurrences=num_occurrences,
-        monorail_project=monorail_project,
-        flake_url=flake_url,
-        previous_tracking_bug_id=previous_tracking_bug_id)
-
-    expected_previous_bug_description = (
-        '\n\nThis flaky test was previously tracked in bug 56789.\n\n')
-    comment = mock_update_bug_fn.call_args_list[0][0][1]
-    self.assertIn(expected_previous_bug_description, comment)
 
   # This test tests that an open issue related to flaky tests will NOT be found
   # if it ONLY has the test name inside the summary.
@@ -575,3 +439,327 @@ Feedback is welcome! Please use component Tools>Test>FindIt>Flakiness.""")
         123,
         issue_tracking_service.SearchOpenIssueIdForFlakyTest(
             'suite.test', 'chromium'))
+
+  # This test tests that creating issue via issue generator without previous
+  # tracking bug id works properly.
+  @mock.patch.object(issue_tracking_service, 'UpdateBug')
+  @mock.patch.object(issue_tracking_service, 'CreateBug', return_value=12345)
+  def testCreateIssueWithIssueGenerator(self, mock_create_bug_fn,
+                                        mock_update_bug_fn):
+    test_issue_generator = TestIssueGenerator()
+    issue_id = issue_tracking_service.CreateIssueWithIssueGenerator(
+        test_issue_generator)
+
+    mock_create_bug_fn.assert_called_once()
+    mock_update_bug_fn.assert_not_called()
+    self.assertEqual(12345, issue_id)
+    issue = mock_create_bug_fn.call_args_list[0][0][0]
+    self.assertEqual('Untriaged', issue.status)
+    self.assertEqual('test is flaky', issue.summary)
+    self.assertEqual('description without previous tracking bug id.',
+                     issue.description)
+    self.assertEqual(['label1', 'label2', 'Pri-1'], issue.labels)
+    self.assertEqual(1, len(issue.field_values))
+    self.assertEqual('Flaky-Test', issue.field_values[0].to_dict()['fieldName'])
+    self.assertEqual('test', issue.field_values[0].to_dict()['fieldValue'])
+
+  # This test tests that creating issue via issue generator with previous
+  # tracking bug id works properly.
+  @mock.patch.object(issue_tracking_service, 'UpdateBug')
+  @mock.patch.object(issue_tracking_service, 'CreateBug', return_value=12345)
+  def testCreateIssueWithIssueGeneratorWithPreviousTrackingBugId(
+      self, mock_create_bug_fn, mock_update_bug_fn):
+    test_issue_generator = TestIssueGenerator()
+    issue_id = issue_tracking_service.CreateIssueWithIssueGenerator(
+        test_issue_generator, 56789)
+
+    mock_create_bug_fn.assert_called_once()
+    mock_update_bug_fn.assert_not_called()
+    self.assertEqual(12345, issue_id)
+    issue = mock_create_bug_fn.call_args_list[0][0][0]
+    self.assertEqual('Untriaged', issue.status)
+    self.assertEqual('test is flaky', issue.summary)
+    self.assertEqual('description with previous tracking bug id: 56789.',
+                     issue.description)
+    self.assertEqual(['label1', 'label2', 'Pri-1'], issue.labels)
+    self.assertEqual(1, len(issue.field_values))
+    self.assertEqual('Flaky-Test', issue.field_values[0].to_dict()['fieldName'])
+    self.assertEqual('test', issue.field_values[0].to_dict()['fieldValue'])
+
+  # This test tests that updating issue via issue generator without previous
+  # tracking bug id works properly.
+  @mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(issue_tracking_service, 'UpdateBug')
+  @mock.patch.object(issue_tracking_service, 'CreateBug')
+  def testUpdateIssueWithIssueGenerator(
+      self, mock_create_bug_fn, mock_update_bug_fn, mock_get_bug_for_id):
+    issue_id = 12345
+    issue = Issue({
+        'status': 'Available',
+        'summary': 'summary',
+        'description': 'description',
+        'projectId': 'chromium',
+        'labels': [],
+        'fieldValues': [],
+        'state': 'open',
+    })
+    mock_get_bug_for_id.return_value = issue
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateIssueWithIssueGenerator(
+        issue_id, test_issue_generator)
+
+    mock_create_bug_fn.assert_not_called()
+    mock_update_bug_fn.assert_called_once()
+    issue = mock_update_bug_fn.call_args_list[0][0][0]
+    comment = mock_update_bug_fn.call_args_list[0][0][1]
+    self.assertEqual('comment without previous tracking bug id.', comment)
+    self.assertEqual(['label1', 'label2'], issue.labels)
+    self.assertEqual(1, len(issue.field_values))
+    self.assertEqual('Flaky-Test', issue.field_values[0].to_dict()['fieldName'])
+    self.assertEqual('test', issue.field_values[0].to_dict()['fieldValue'])
+
+  # This test tests that updating issue via issue generator with previous
+  # tracking id works properly.
+  @mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(issue_tracking_service, 'UpdateBug')
+  @mock.patch.object(issue_tracking_service, 'CreateBug')
+  def testUpdateIssueWithIssueGeneratorWithPreviousTrackingId(
+      self, mock_create_bug_fn, mock_update_bug_fn, mock_get_bug_for_id):
+    issue_id = 12345
+    issue = Issue({
+        'status': 'Available',
+        'summary': 'summary',
+        'description': 'description',
+        'projectId': 'chromium',
+        'labels': [],
+        'fieldValues': [],
+        'state': 'open',
+    })
+    mock_get_bug_for_id.return_value = issue
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateIssueWithIssueGenerator(
+        issue_id, test_issue_generator, 56789)
+
+    mock_create_bug_fn.assert_not_called()
+    mock_update_bug_fn.assert_called_once_with(
+        issue, 'comment with previous tracking bug id: 56789.', 'chromium')
+
+  # This test tests that if a flake has a flake issue attached and the bug is
+  # open (not merged) on Monorail, then should directly update that bug.
+  @mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  @mock.patch.object(issue_tracking_service, 'CreateIssueWithIssueGenerator')
+  def testHasFlakeAndFlakeIssueAndBugOpen(
+      self, mock_create_with_issue_generator_fn,
+      mock_update_with_issue_generator_fn, mock_get_bug_for_id):
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='step',
+        normalized_test_name='test')
+    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
+    flake_issue.put()
+    flake.flake_issue_key = flake_issue.key
+    flake.put()
+
+    mock_get_bug_for_id.return_value.id = 12345
+    mock_get_bug_for_id.return_value.open = True
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_with_issue_generator_fn.assert_not_called()
+    mock_update_with_issue_generator_fn.assert_called_once_with(
+        12345, test_issue_generator, None)
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual(1, len(fetched_flake_issues))
+    self.assertEqual(12345, fetched_flake_issues[0].issue_id)
+
+  # This test tests that if a flake has a flake issue attached and the bug was
+  # merged to another bug on Monorail, and that destination bug is open, then
+  # should update the destination bug.
+  @mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  @mock.patch.object(issue_tracking_service, 'CreateIssueWithIssueGenerator')
+  def testHasFlakeAndFlakeIssueAndBugWasMergedToAnOpenBug(
+      self, mock_create_with_issue_generator_fn,
+      mock_update_with_issue_generator_fn, mock_get_bug_for_id):
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='step',
+        normalized_test_name='test')
+    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
+    flake_issue.put()
+    flake.flake_issue_key = flake_issue.key
+    flake.put()
+
+    mock_get_bug_for_id.return_value.id = 45678
+    mock_get_bug_for_id.return_value.open = True
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_with_issue_generator_fn.assert_not_called()
+    mock_update_with_issue_generator_fn.assert_called_once_with(
+        45678, test_issue_generator, 12345)
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual(1, len(fetched_flake_issues))
+    self.assertEqual(45678, fetched_flake_issues[0].issue_id)
+
+  # This test tests that if a flake has a flake issue attached and the bug was
+  # merged to another bug on Monorail, but that destination bug was closed, then
+  # should create a new one if an existing open bug is not found on Monorail.
+  @mock.patch.object(
+      issue_tracking_service,
+      'SearchOpenIssueIdForFlakyTest',
+      return_value=None)
+  @mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  @mock.patch.object(
+      issue_tracking_service,
+      'CreateIssueWithIssueGenerator',
+      return_value=66666)
+  def testHasFlakeAndFlakeIssueAndBugWasMergedToAClosedBug(
+      self, mock_create_with_issue_generator_fn,
+      mock_update_with_issue_generator_fn, mock_get_bug_for_id, _):
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='step',
+        normalized_test_name='test')
+    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
+    flake_issue.put()
+    flake.flake_issue_key = flake_issue.key
+    flake.put()
+
+    mock_get_bug_for_id.return_value.id = 56789
+    mock_get_bug_for_id.return_value.open = False
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_with_issue_generator_fn.assert_called_once_with(
+        test_issue_generator, 56789)
+    mock_update_with_issue_generator_fn.assert_not_called()
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual(1, len(fetched_flake_issues))
+    self.assertEqual(66666, fetched_flake_issues[0].issue_id)
+
+  # This test tests that if there is no existing flake for a test, but find an
+  # existing issue about this flaky test on Monorail, then should create a new
+  # flake, attach the issue to the flake and update the issue.
+  """@mock.patch.object(
+      issue_tracking_service,
+      'SearchOpenIssueIdForFlakyTest',
+      return_value=66666)
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  @mock.patch.object(issue_tracking_service, 'CreateIssueWithIssueGenerator')
+  def testHasNoFlakeAndFoundAnExistingOpenIssue(
+      self, mock_create_with_issue_generator_fn,
+      mock_update_with_issue_generator_fn, mock_search_for_open_issue_id):
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_with_issue_generator_fn.assert_not_called()
+    mock_update_with_issue_generator_fn.assert_called_once_with(
+        66666, test_issue_generator, None)
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual('step', fetched_flakes[0].normalized_step_name)
+    self.assertEqual('test', fetched_flakes[0].normalized_test_name)
+    self.assertEqual(1, len(fetched_flake_issues))
+    self.assertEqual(66666, fetched_flake_issues[0].issue_id)"""
+
+  # This test tests that if there is no existing flake for a test, and couldn't
+  # find an existing issue about this flaky test on Monorail, then should create
+  # a new flake, create a new issue and attach the issue to the flake.
+  """@mock.patch.object(
+      issue_tracking_service,
+      'SearchOpenIssueIdForFlakyTest',
+      return_value=None)
+  @mock.patch.object(issue_tracking_service, 'CreateBug')
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  def testHasNoFlakeAndNotFoundAnExistingOpenIssue(
+      self, mock_update_with_issue_generator_fn, mock_create_bug_fn,
+      mock_search_for_open_issue_id):
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_bug_fn.assert_not_called()
+    mock_update_with_issue_generator_fn.assert_called_once()
+    issue_id = mock_update_with_issue_generator_fn.call_args_list[0][0][0]
+    issue_generator = mock_update_with_issue_generator_fn.call_args_list[0][0][
+        1]
+    previous_tracking_bug_id = mock_update_with_issue_generator_fn.call_args_list[
+        0][0][2]
+    self.assertEqual(66666, issue_id)
+    self.assertEqual(test_issue_generator, issue_generator)
+    self.assertEqual(None, previous_tracking_bug_id)
+
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual('step', fetched_flakes[0].normalized_step_name)
+    self.assertEqual('test', fetched_flakes[0].normalized_test_name)
+    self.assertEqual(1, len(fetched_flake_issues))
+    self.assertEqual(66666, fetched_flake_issues[0].issue_id)"""
+
+  # This test tests that if there is no existing flake for a test, but find an
+  # existing issue about this flaky test on Monorail, then should create a new
+  # flake, attach the issue to the flake and update the issue.
+  """@mock.patch.object(issue_tracking_service, 'GetBugForId')
+  @mock.patch.object(
+      issue_tracking_service,
+      'SearchOpenIssueIdForFlakyTest',
+      return_value=66666)
+  @mock.patch.object(issue_tracking_service, 'CreateBug')
+  @mock.patch.object(issue_tracking_service, 'UpdateIssueWithIssueGenerator')
+  def testHasNoFlakeAndssssssFoundAnExistingOpenIssue(
+      self, mock_update_with_issue_generator_fn, mock_create_bug_fn,
+      mock_search_for_open_issue_id, mock_get_bug_for_id):
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='step',
+        normalized_test_name='test')
+    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
+    flake_issue.put()
+    flake.flake_issue_key = flake_issue.key
+    flake.put()
+
+    mock_get_bug_for_id.return_value.id = 45678
+    mock_get_bug_for_id.return_value.open = False
+
+    test_issue_generator = TestIssueGenerator()
+    issue_tracking_service.UpdateFlakeAndBugIfExistsOrCreate(
+        test_issue_generator)
+
+    mock_create_bug_fn.assert_not_called()
+    mock_update_with_issue_generator_fn.assert_called_once()
+    issue_id = mock_update_with_issue_generator_fn.call_args_list[0][0][0]
+    issue_generator = mock_update_with_issue_generator_fn.call_args_list[0][0][
+        1]
+    previous_tracking_bug_id = mock_update_with_issue_generator_fn.call_args_list[
+        0][0][2]
+    self.assertEqual(66666, issue_id)
+    self.assertEqual(test_issue_generator, issue_generator)
+    self.assertEqual(45678, previous_tracking_bug_id)
+
+    fetched_flakes = Flake.query().fetch()
+    fetched_flake_issues = FlakeIssue.query().fetch()
+    self.assertEqual(1, len(fetched_flakes))
+    self.assertEqual('step', fetched_flakes[0].normalized_step_name)
+    self.assertEqual('test', fetched_flakes[0].normalized_test_name)
+    self.assertEqual(2, len(fetched_flake_issues))
+    self.assertEqual(66666, fetched_flake_issues[1].issue_id)"""

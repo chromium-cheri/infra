@@ -20,7 +20,9 @@ class FlakeIssue(ndb.Model):
   # The issue id.
   issue_id = ndb.IntegerProperty(required=True)
 
-  # Track the last time this issue was created or updated by Findit.
+  # Track the last time this issue was created or updated by Flake Detection.
+  # TODO: rename to last_updated_time_by_flake_detection before releasing to
+  # production. TODO: remove auto_now_add, and deal with None.
   last_updated_time = ndb.DateTimeProperty(required=True, auto_now_add=True)
 
   @staticmethod
