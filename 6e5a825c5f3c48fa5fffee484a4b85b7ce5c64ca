@@ -22,6 +22,29 @@
       "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15c4b3f_7ff50e29",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-22T23:30:33Z",
+      "side": 1,
+      "message": "this is placeholder for builder_name, right?",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "6e5a825c5f3c48fa5fffee484a4b85b7ce5c64ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
