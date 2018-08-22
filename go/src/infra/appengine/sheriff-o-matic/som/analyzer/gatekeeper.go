@@ -17,13 +17,39 @@ type GatekeeperRules struct {
 	treeCfgs map[string][]messages.TreeMasterConfig
 }
 
+func addCategories(ctx context.Context, builderCfg *messages.BuilderConfig, categories []string, cfg *messages.GatekeeperConfig, master, builder string) {
+	for _, category := range categories {
+		categoryCfg, ok := cfg.Categories[category]
+		if !ok {
+			logging.Errorf(ctx, "Category %s referenced but not defined for %s:%s", category, master, builder)
+			continue
+		}
+
+		builderCfg.ExcludedSteps = append(builderCfg.ExcludedSteps, categoryCfg.ExcludedSteps...)
+		builderCfg.ForgivingSteps = append(builderCfg.ForgivingSteps, categoryCfg.ForgivingSteps...)
+		builderCfg.ForgivingOptional = append(builderCfg.ForgivingOptional, categoryCfg.ForgivingOptional...)
+		builderCfg.SheriffClasses = append(builderCfg.SheriffClasses, categoryCfg.SheriffClasses...)
+		builderCfg.ClosingSteps = append(builderCfg.ClosingSteps, categoryCfg.ClosingSteps...)
+		builderCfg.ClosingOptional = append(builderCfg.ClosingOptional, categoryCfg.ClosingOptional...)
+	}
+}
+
 // NewGatekeeperRules returns a new instance of GatekeeperRules initialized
 // with cfg.
 func NewGatekeeperRules(ctx context.Context, cfgs []*messages.GatekeeperConfig, treeCfgs map[string][]messages.TreeMasterConfig) *GatekeeperRules {
-	for _, cfg := range cfgs {
-		for master, masterCfgs := range cfg.Masters {
+	for i := range cfgs {
+		cfg := cfgs[i]
+		for master := range cfg.Masters {
+			masterCfgs := cfg.Masters[master]
 			if len(masterCfgs) != 1 {
 				logging.Errorf(ctx, "Multiple configs for master: %s", master)
+			}
+
+			masterCfg := masterCfgs[0]
+			for builder := range masterCfg.Builders {
+				builderCfg := masterCfg.Builders[builder]
+				addCategories(ctx, &builderCfg, builderCfg.Categories, cfg, master, builder)
+				addCategories(ctx, &builderCfg, masterCfg.Categories, cfg, master, builder)
 			}
 		}
 	}
