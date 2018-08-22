@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e06bec1_bdfa580e",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T01:14:03Z",
+      "side": 1,
+      "message": "Consider making this work on spacebar as well since that\u0027s another standard browser button key. Also, optionally consider putting the list of keys that trigger the menu in a configurable Polymer property.",
+      "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd659c89_a742fd3c",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T01:14:03Z",
+      "side": 1,
+      "message": "Cool, I didn\u0027t know that event.key for string keycodes existed!",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb56e35c_adcf4f4b",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T01:14:03Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "6bd70ad5df4165d4fd41e3dc8eeb66f9d8367ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
