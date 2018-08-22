@@ -323,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "8496f9b6_3f521877",
+        "filename": "appengine/findit/services/math_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T07:50:22Z",
+      "side": 1,
+      "message": "Maximum is better, this makes the calling code more pessimistic as it does 1 minus whatever\u0027s returned here.",
+      "parentUuid": "b9da89bd_8c065651",
+      "revId": "40ce8a3e9f2cb5926380e6c8a369556771fc3260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1ebe11f_f249d41c",
         "filename": "appengine/findit/services/math_util.py",
         "patchSetId": 7

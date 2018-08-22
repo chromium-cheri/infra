@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18062e62_bc27544b",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T07:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c6f92b_76fdc31d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9240f514_711419a4",
         "filename": "appengine/findit/libs/math/statistics.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "120746c8_a276d1dc",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T07:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9240f514_711419a4",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7953f02d_bceedaa2",
         "filename": "appengine/findit/libs/math/statistics.py",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a0d98e_c2801252",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T07:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7953f02d_bceedaa2",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +187,30 @@
       "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0001c3_4d5d0e32",
+        "filename": "appengine/findit/libs/math/statistics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-22T07:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7924816a_c26ad48f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "5306fe5d000105406202c6cea01b9f962860d8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
