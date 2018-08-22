@@ -65,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "4da800e7_522855ab",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "Change to total_iterations so that the number of tasks could be derived automatically and we don\u0027t have to do the math ourselves?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "3d359e25d70873b5a5429f58be22b5b82e0e896e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b33239c_b1f5662b",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 3

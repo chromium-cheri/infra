@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d25fd21_7e15fe6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "Could we make it more clear that this doesn\u0027t change the current behavior right now but it is for experiment instead? It is a little misleading from this subject and the code.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82663a44_c60fa784",
+        "filename": "appengine/findit/util_scripts/experiments/collect_result.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "retrieves",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c6e695_e29e6e31",
+        "filename": "appengine/findit/util_scripts/experiments/collect_result.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "Make it clear that it updates the given file to avoid surprise.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b3924f_c006989c",
+        "filename": "appengine/findit/util_scripts/experiments/compare_experiments.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "Document how to set it up to run this if it is needed?",
+      "range": {
+        "startLine": 4,
+        "startChar": 5,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881dd36a_c9249e5d",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "This seems not the direct purpose of this script.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b83e92_8d4b065b",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "What if an exception is thrown due to network issue in the middle of triggering 100 Swarming tasks?\n\nSwarming has a tagging mechanism and it seems helpful here. For each Swarming task, we could add these tags:\n1) flakiness_experiment_round\u003d1\n2) isolate_hash\u003dblabla\n3) test_name\u003dsuite.test\nYou may add more if needed. But you may check existing tags to avoid unexpected conflicts.\n\nLater, we just need to query the task list with these tags to resume from where we left off and we don\u0027t need to save the Swarming task ids locally.",
+      "range": {
+        "startLine": 35,
+        "startChar": 63,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee52b786_a1c1271e",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "If we want to do larger experiment, we might want to get this automatically from our ndb instead. For example, we retrieve a list of flake analyses with some criteria, and for each flake analysis we could get all the needed info from its record (dimensions, parameters, etc).\n\nThis is needed when we start a larger experiment.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b9f244_2cc9a86f",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:36:29Z",
+      "side": 1,
+      "message": "Optional: is the error still there when running local script with remote api? If not, I\u0027d suggest we switch over",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
