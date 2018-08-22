@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "173bbc95_7d5e9334",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-08-22T19:27:40Z",
+      "side": 1,
+      "message": "nit: technically gatekeeper uses set operations here. Don\u0027t think it really matters tho\n\nhttps://cs.chromium.org/chromium/build/scripts/slave/gatekeeper_ng_config.py?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d277",
+      "revId": "ee34f3e4e9fd31b9578a970c34d0004a70110372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
