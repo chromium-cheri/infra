@@ -108,6 +108,58 @@
     },
     {
       "key": {
+        "uuid": "e66a13bf_ad85f6d5",
+        "filename": "appengine/monorail/elements/mr-account-dropdown/mr-account-dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:05:31Z",
+      "side": 1,
+      "message": "Understandable fear though I think it\u0027s okay here. The FLT dropdown mostly aims to be the same as the main Monorail one anyways so consistency is a bonus. :)",
+      "parentUuid": "871d0d7c_13b36486",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4c553b_3802922a",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:05:31Z",
+      "side": 1,
+      "message": "Tiny nit: I think it looks a little odd to have the menu flush against the right side of the screen. Would it be possible to add padding or margins so that\u0027s there\u0027s a gap?",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3117e72_c3c59478",
+        "filename": "appengine/monorail/templates/framework/maintabs.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-22T00:05:31Z",
+      "side": 1,
+      "message": "Optional comment: I noticed there doesn\u0027t seem to be any CSS in particluar added that seems to make the text align on the right side of the menu. Is this change intentional?",
+      "revId": "e591ab81fd4289a38d9d57b078ed91357136ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbfc09f2_7b7c3eee",
         "filename": "appengine/monorail/templates/framework/maintabs.ezt",
         "patchSetId": 4
