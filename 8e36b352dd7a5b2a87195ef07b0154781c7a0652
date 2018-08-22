@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71ffd4bb_e84f1152",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:10:21Z",
+      "side": 1,
+      "message": "no need for empty line in between?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03df8874_ed348124",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:10:21Z",
+      "side": 1,
+      "message": "Curious: does the response include dimensions for each builder?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 68
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776c1171_9d280bd4",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-22T22:10:21Z",
+      "side": 1,
+      "message": "even though this is cached, but each call still requires a http request I think. Could we improve it?",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 70
+      },
+      "revId": "8e36b352dd7a5b2a87195ef07b0154781c7a0652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
