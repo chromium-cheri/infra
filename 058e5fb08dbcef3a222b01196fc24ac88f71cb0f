@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bd94196e_9e1d4596",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-23T18:46:01Z",
+      "side": 1,
+      "message": "\u003e (host, project, id, ref) \nmissed this possibility. Thanks.",
+      "parentUuid": "6dbce552_7f6c3f8d",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "058e5fb08dbcef3a222b01196fc24ac88f71cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a3d5fe4_408640be",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "simplicity. Note that cpython caches compiled expressions\nhttps://github.com/python/cpython/blob/096329f0b2bf5e3f0a16363aa631d993ce078737/Lib/re.py#L276\nso there wouldn\u0027t be a performance improvement if we compiled this in advance",
       "parentUuid": "6a3d5fe4_408640be",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "058e5fb08dbcef3a222b01196fc24ac88f71cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e687eaa_adabe0b7",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-23T18:46:01Z",
+      "side": 1,
+      "message": "i wasn\u0027t sure about Py 2.7. I don\u0027t mind either way.",
+      "parentUuid": "1394b69c_c5f604fa",
       "range": {
         "startLine": 150,
         "startChar": 2,
