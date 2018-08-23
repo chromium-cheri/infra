@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab063e4f_09f4f3fd",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-23T02:44:16Z",
+      "side": 1,
+      "message": "nit: could we abandon \u0027var\u0027 for \u0027let\u0027 in all new code?",
+      "range": {
+        "startLine": 1813,
+        "startChar": 4,
+        "endLine": 1813,
+        "endChar": 7
+      },
+      "revId": "60bf15889dcf5248a4a3a6935c3f303e6767975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41182d7_ada87c59",
+        "filename": "appengine/monorail/static/js/tracker/tracker-util.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-23T02:44:16Z",
+      "side": 1,
+      "message": "Does this work?\nI would expect you would need to do \n\nissueRef.includes(\u0027:\u0027)",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "60bf15889dcf5248a4a3a6935c3f303e6767975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
