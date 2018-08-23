@@ -93,6 +93,6 @@ def GetBuilders(bucket, service_url=_DEFAULT_SWARMBUCKET_SERVICE_URL):
     A list of str where each value is the name of a builder in the given bucket.
   """
   request = {'bucket': bucket}
-  response = _CallSwarmbucketAPI(service_url, 'get_builders', request)
+  response = _CallSwarmbucketAPI(service_url, 'builders', request)
   assert response, 'Could not retrieve builders for %s via swarmbucket' % bucket
-  return [b.get('name') for b in response['buckets'][0]['builders']]
+  return {b.get('name'):b for b in response['buckets'][0]['builders']}
