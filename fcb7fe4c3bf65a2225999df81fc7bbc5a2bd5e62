@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdc54645_1837ab91",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-23T18:33:24Z",
+      "side": 1,
+      "message": "what if method is neither. maybe add an assertion in the beginning of the func?",
+      "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
