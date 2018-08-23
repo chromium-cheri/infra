@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73df0f2b_bccc24a9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/bigquery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T05:47:31Z",
+      "side": 1,
+      "message": "why only bigquery.go has been moved to app?\n\nI think go/src/infra/appengine/chromium_build_stats/app is main point of the appengine app, package chromiumbuildstats (or package app, package main), and no go/src/infra/appengine/chromium_build_stats/*.go (same as go/src/infra/appengine/cr-audit-commits)",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e18020d_d7ca6944",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T05:47:31Z",
+      "side": 1,
+      "message": "period at the end \n(doc comment should be sentence)",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7ddd58_f16f23ea",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T05:47:31Z",
+      "side": 1,
+      "message": "would you move proto go in other package in other CL?",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50af869_a73b4f68",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T05:47:31Z",
+      "side": 1,
+      "message": "cmp.Diff(want, got, cmp.Comparer(proto.Equal))",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51770fb9_a6fcf03b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T05:47:31Z",
+      "side": 1,
+      "message": "why not print diff?",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
