@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e8186c52_4741fecf",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-23T18:44:20Z",
+      "side": 1,
+      "message": "Can you add a comment to explain the best practice of choosing between GET and POST? This method is called twice, one with GET and the other one with POST, but it\u0027s unclear why.",
+      "range": {
+        "startLine": 19,
+        "startChar": 58,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdc54645_1837ab91",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 3
