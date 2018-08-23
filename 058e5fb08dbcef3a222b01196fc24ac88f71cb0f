@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b0f16f7_288ed5d9",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-23T17:52:02Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "058e5fb08dbcef3a222b01196fc24ac88f71cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbabead7_a7a0ad0b",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-23T17:52:02Z",
+      "side": 1,
+      "message": "doesn\u0027t the same apply to input gitiles commit? at least validate_gitiles_commit seems to ensure this already.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "058e5fb08dbcef3a222b01196fc24ac88f71cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3d5fe4_408640be",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-23T17:52:02Z",
+      "side": 1,
+      "message": "any reason not to compile this in advance?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "058e5fb08dbcef3a222b01196fc24ac88f71cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
