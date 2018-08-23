@@ -44,7 +44,8 @@ handlers:
   secure: always
 
 #TODO(tikuta): move these files outside this directory.
-nobuild_files:
-- ninjalog/
-- compilerproxylog/
-- logstore/
+# nobuild_files:
+# - ninjalog/
+# - compilerproxylog/
+# - logstore/
+# - app/

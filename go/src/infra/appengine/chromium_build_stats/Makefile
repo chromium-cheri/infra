@@ -5,7 +5,7 @@
 build:
 	go build ./...
 
-generate: ninjalog/ninjalog.proto
+generate: proto/ninjalog.proto
 	go generate ./...
 
 deploy-staging:

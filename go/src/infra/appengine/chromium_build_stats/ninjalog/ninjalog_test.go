@@ -13,7 +13,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
+	"github.com/google/go-cmp/cmp"
 )
 
 var (
@@ -467,7 +469,7 @@ func TestWeightedTime(t *testing.T) {
 	}
 }
 
-func TestConvertToNinjaTask(t *testing.T) {
+func TestToProto(t *testing.T) {
 	info := NinjaLog{
 		Filename: ".ninja_log",
 		Start:    1,
@@ -475,7 +477,7 @@ func TestConvertToNinjaTask(t *testing.T) {
 		Metadata: metadataTestCase,
 	}
 
-	got := ConvertToNinjaTask(info)
+	got := ToProto(&info)
 	wantWeightedTime := map[string]time.Duration{
 		"resources/inspector/devtools_extension_api.js":                     2*time.Millisecond + 1*time.Millisecond/2 + 1*time.Millisecond/3 + 61*time.Millisecond/4 + 1*time.Millisecond/5 + 45*time.Millisecond/6,
 		"gen/angle/commit_id.py":                                            1*time.Millisecond/2 + 1*time.Millisecond/3 + 61*time.Millisecond/4 + 1*time.Millisecond/5 + 45*time.Millisecond/6 + 97*time.Millisecond/5 + 2*time.Millisecond/4,
@@ -543,9 +545,8 @@ func TestConvertToNinjaTask(t *testing.T) {
 			WeightedDuration: ptypes.DurationProto(wantWeightedTime["obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp"]),
 		},
 	}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("ConvertToNinjaTask(%v)=%v; want=%v", info, got, want)
-
+	if diff := cmp.Diff(want, got, cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("ToProto(%v)\n differs: (-want +got)%v", info, diff)
 	}
 }
 
