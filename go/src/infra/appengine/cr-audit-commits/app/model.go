@@ -77,6 +77,7 @@ const (
 	ruleFailed RuleStatus = iota
 	rulePassed
 	ruleSkipped
+	NotificationRequired
 )
 
 // ToString returns a human-readable version of this status.
@@ -88,6 +89,8 @@ func (rs RuleStatus) ToString() string {
 		return "Rule Passed"
 	case ruleSkipped:
 		return "Rule Skipped"
+	case NotificationRequired:
+		return "Notification Required"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(rs))
 	}

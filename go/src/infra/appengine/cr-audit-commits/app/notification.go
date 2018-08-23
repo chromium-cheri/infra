@@ -13,6 +13,7 @@ import (
 
 	"go.chromium.org/gae/service/info"
 	"go.chromium.org/gae/service/mail"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/monorail"
 )
@@ -72,6 +73,43 @@ func fileBugForMergeApprovalViolation(ctx context.Context, cfg *RepoConfig, rc *
 		}
 	}
 	return fileBugForViolation(ctx, cfg, rc, cs, state, components, labels)
+}
+
+func commentOnBugToAcknowledgeMerge(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+	milestone, ok := GetToken(ctx, "MilestoneNumber", cfg.Metadata)
+	mergeAckLabel := fmt.Sprintf("Merge-Merged-%s-%s", milestone, cfg.BranchName)
+	mergeLabel := fmt.Sprintf("-Merge-Approved-%s", milestone)
+	labels := []string{mergeLabel, mergeAckLabel}
+
+	if !ok {
+		return "", fmt.Errorf("MilestoneNumber not specified in repository configuration")
+	}
+	for _, result := range rc.Result {
+		bugID, success := GetToken(ctx, "BugNumbers", result.MetaData)
+		if success && state == "" {
+			bugList := strings.Split(bugID, ",")
+			for _, bug := range bugList {
+				bugNumber, err := strconv.Atoi(bug)
+				if err != nil {
+					logging.WithError(err).Errorf(ctx, "Found an invalid bug %s on relevant commit %s", bug, rc.CommitHash)
+					continue
+				}
+				vIssue, err := issueFromID(ctx, cfg, int32(bugNumber), cs)
+				if err != nil {
+					logging.WithError(err).Errorf(ctx, "Found an invalid Monorail bug %s on relevant commit %s", bugNumber, rc.CommitHash)
+					continue
+				}
+				mergeAckComment := "The following revision refers to this bug: %s\nCommit: %s\nAuthor: %s\nCommiter: %s\nDate: %s\n%s"
+				comment := fmt.Sprintf(mergeAckComment, cfg.LinkToCommit(rc.CommitHash), rc.CommitHash, rc.AuthorAccount, rc.CommitterAccount, rc.CommitTime, rc.CommitMessage)
+				err = postComment(ctx, cfg, int32(vIssue.Id), comment, cs, labels)
+				if err != nil {
+					return "", err
+				}
+				return fmt.Sprintf("Comment posted on BUG=%d", bugNumber), nil
+			}
+		}
+	}
+	return state, nil
 }
 
 // sendEmailForViolation should be called by notification functions to send
