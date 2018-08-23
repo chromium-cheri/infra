@@ -138,6 +138,24 @@
       "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3de6f19_7daf8b8f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T07:44:38Z",
+      "side": 1,
+      "message": "I didn\u0027t come up with better message, is it ok like this?",
+      "parentUuid": "51770fb9_a6fcf03b",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
