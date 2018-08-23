@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ebe06a82_30651724",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-08-23T04:45:41Z",
+      "side": 1,
+      "message": "This is also defined in chromiumbuildstats.\nCould you explain why we can\u0027t share the function?\nOr, you want to move it to here?",
+      "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbf0388c_31c1688e",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 3
