@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "c4475eb2_95343c82",
+        "filename": "appengine/findit/util_scripts/experiments/experiment_a_100_tasks.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "nit: extra \u0027a\u0027 in file name?\n\nWhat are these files for? Are they for testing?",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "881dd36a_c9249e5d",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -117,6 +134,40 @@
     },
     {
       "key": {
+        "uuid": "e35bf48e_645fbd0e",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "Is there a reason for this particular format? E.g. is it how the dimensions are stored in NDB? Seems the easiest thing would be to use the format that Swarming already takes, so no conversion is needed.",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2752877a_39eacc81",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "It feels unintuitive for additional_args to be a format string that takes the repeats_per_task as its only argument. Would it be inconvenient to put the repeats directly into the args string?",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31b83e92_8d4b065b",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -131,6 +182,29 @@
       "range": {
         "startLine": 35,
         "startChar": 63,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd2a2c8_c8b6b94e",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "It\u0027s a little unusual to have the input and output be the same file. Is there a benefit to this approach?",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
         "endLine": 36,
         "endChar": 50
       },
@@ -179,6 +253,46 @@
         "startChar": 0,
         "endLine": 95,
         "endChar": 0
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7435db0f_9582c9a2",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "Can you reduce the nesting level here? By doing things like assigning to more variables, and reversing the `if` statement above using `continue`, or pulling something out to a separate function.",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc7aa21_e7b98573",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-08-23T00:41:47Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d 1`",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 24
       },
       "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
