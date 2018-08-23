@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "27000ccf_e91ab16b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-23T08:20:16Z",
+      "side": 1,
+      "message": "Sorry, I overlooked the change.",
+      "parentUuid": "9b8d7aef_e4e2b117",
+      "revId": "6ce5f550f50d45c0882b130b8b36f1fb03c617dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a50af869_a73b4f68",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 6
