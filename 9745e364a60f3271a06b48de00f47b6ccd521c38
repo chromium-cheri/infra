@@ -42,6 +42,52 @@
     },
     {
       "key": {
+        "uuid": "dd580ca4_b494eda8",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "For config, I\u0027d recommend starting with just a const block, then move to a luci-config driven proto.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7ef45f_edc90c8f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "I think I\u0027ve said this before: It almost feels like you want a qslib.Scheduler opaque struct that hides the state (and also QSConfig) (reconciler has no business actually knowing the internal state) and only exports the methods that will be called from here (the qslib API)",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac749b61_4b3863f1",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 1
@@ -53,6 +99,29 @@
       "writtenOn": "2018-08-22T01:05:22Z",
       "side": 1,
       "message": "Document all these.",
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bf389c_cf57332c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "This struct identifies a Worker. Nothing in this type designates the worker as having something to do with reaping a task.\n\nJust name this Worker\n\nand I\u0027d rename the function below as ReapFor(ws Worker[])",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 18
+      },
       "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -75,6 +144,144 @@
         "startChar": 9,
         "endLine": 70,
         "endChar": 10
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621efd89_89ae36a8",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "nitty nit: for those workers, if any.\n\n(I overuse parens (so trying to keep you from doing the same)) ;)",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b2cdc7_9c0979a5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "This is the public API for reconciler. You almost surely need an optional error return:\n\n  func (state *State) Reap(workers []ReapingWorker) ([]Assignment, error)\n\nditto for other public functions below.",
+      "range": {
+        "startLine": 81,
+        "startChar": 20,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f680047_e8c483e4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "opinion: I\u0027d actually keep these separate. The function that return these types are going to remain separate, and logically these are two operations.\n\n(i.e., any use of a common type would first switch on the \"type\" of the returned value and then do something. So they are different types to begin with).",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 86
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5ffe1a_09b36dce",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "As above, optionally return an error.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afeb8252_8c80cb35",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "For this type and for the function below, I\u0027d be happier with a name that makes it obvious that information flow is in the opposite direction than that above.\n\nApropos to Assignment and Cancellation how about Affirmation / Ratification (those were the simplest I could find at https://www.thesaurus.com/browse/acknowledgment)",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07beae4_e5e1f37a",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-23T16:00:01Z",
+      "side": 1,
+      "message": "Incomplete?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 79
       },
       "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
