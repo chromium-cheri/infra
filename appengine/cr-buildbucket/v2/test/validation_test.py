@@ -192,6 +192,66 @@ class SearchBuildsRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'page_size: must be not be negative')
 
 
+class ScheduleBuildRequestTests(BaseTestCase):
+  func_name = 'validate_schedule_build_request'
+
+  def test_valid(self):
+    msg = rpc_pb2.ScheduleBuildRequest(
+        request_id='request id',
+        builder=build_pb2.BuilderID(
+            project='chromium', bucket='try', builder='linux-rel'
+        ),
+    )
+    msg.properties.update({'a': 1, '$recipe_engine/runtime': {'b': 1}})
+    self.assert_valid(msg)
+
+  def test_empty(self):
+    msg = rpc_pb2.ScheduleBuildRequest()
+    self.assert_invalid(msg, 'request_id: required')
+
+  def test_no_builder_and_template_build_id(self):
+    msg = rpc_pb2.ScheduleBuildRequest(request_id='request id')
+    self.assert_invalid(msg, 'builder or template_build_id is required')
+
+  def test_incomplete_builder(self):
+    msg = rpc_pb2.ScheduleBuildRequest(
+        request_id='request id',
+        builder=build_pb2.BuilderID(project='chromium', bucket='try'),
+    )
+    self.assert_invalid(msg, 'builder.builder: required')
+
+  def test_reserved_properties(self):
+    properties = [
+        {'buildbucket': 1},
+        {'buildername': 1},
+        {'blamelist': 1},
+        {'$recipe_engine/runtime': {'is_luci': 1}},
+        {'$recipe_engine/runtime': {'is_experimental': 1}},
+    ]
+    for p in properties:
+      msg = rpc_pb2.ScheduleBuildRequest(
+          request_id='request id',
+          builder=build_pb2.BuilderID(
+              project='chromium', bucket='try', builder='linux-rel'
+          ),
+      )
+      msg.properties.update(p)
+      print msg.properties
+      self.assert_invalid(msg, r'property .+ is reserved')
+
+  def test_gitiles_commit_incomplete(self):
+    msg = rpc_pb2.ScheduleBuildRequest(
+        request_id='request id',
+        builder=build_pb2.BuilderID(
+            project='chromium', bucket='try', builder='linux-rel'
+        ),
+        gitiles_commit=common_pb2.GitilesCommit(
+            host='gerrit.example.com', project='project'
+        ),
+    )
+    self.assert_invalid(msg, 'gitiles_commit: id or ref is required')
+
+
 class BuildPredicateTests(BaseTestCase):
   func_name = 'validate_build_predicate'
 
