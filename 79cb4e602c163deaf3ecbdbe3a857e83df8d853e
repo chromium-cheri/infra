@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "b69e5de6_5c03b4ea",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T08:33:27Z",
+      "side": 1,
+      "message": "need to fix comment?",
+      "revId": "79cb4e602c163deaf3ecbdbe3a857e83df8d853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "083636c6_ee6cd802",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
         "patchSetId": 9
