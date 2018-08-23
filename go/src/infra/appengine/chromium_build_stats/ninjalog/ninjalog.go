@@ -453,8 +453,8 @@ func StatsByType(steps []Step, weighted map[string]time.Duration, typeOf func(St
 	return stats
 }
 
-// ConvertToNinjaTask converts ninjalog to structs of protocol buffer
-func ConvertToNinjaTask(info NinjaLog) []*NinjaTask {
+// ToProto converts ninjalog to structs of protocol buffer
+func ToProto(info *NinjaLog) []*NinjaTask {
 	var ninjaTasks []*NinjaTask
 	weightedTime := WeightedTime(info.Steps)
 	for _, s := range info.Steps {
