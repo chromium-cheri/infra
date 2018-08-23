@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b125211e_44b64c61",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T07:57:31Z",
+      "side": 1,
+      "message": "this file should be app directory, and we can remove these entries?",
+      "revId": "305d1fa5854da7d084721988f4a757fcf3ca186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84abfa6f_14b4860a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T07:57:31Z",
+      "side": 1,
+      "message": "print diff as \"diff -want +got\", so cmp.Diff(want, got, ..\nhttp://go/go-test-comments#print-diffs",
+      "revId": "305d1fa5854da7d084721988f4a757fcf3ca186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a910b52_df7d9ec4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-23T07:57:31Z",
+      "side": 1,
+      "message": "ToProto",
+      "revId": "305d1fa5854da7d084721988f4a757fcf3ca186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
