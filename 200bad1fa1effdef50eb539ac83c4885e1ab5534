@@ -16,6 +16,24 @@
       "revId": "200bad1fa1effdef50eb539ac83c4885e1ab5534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e1b87f_2d8c78b6",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-23T18:40:16Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea! There\u0027s a lot of duplication right now and it\u0027s easy to miss things.",
+      "parentUuid": "64a846d0_8fdd5345",
+      "revId": "200bad1fa1effdef50eb539ac83c4885e1ab5534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
