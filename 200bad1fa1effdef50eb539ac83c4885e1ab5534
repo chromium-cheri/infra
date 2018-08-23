@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a846d0_8fdd5345",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-23T03:02:18Z",
+      "side": 1,
+      "message": "Slightly unrelated: what do you think about starting a separate included header file somewhere that contains stuff we want in both Polymer+non-Polymer page headers? Like this line for instance, and for stuff like the \u003cmeta name\u003dreferrer\u003e tag we want to make sure appears everywhere.",
+      "revId": "200bad1fa1effdef50eb539ac83c4885e1ab5534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
