@@ -105,7 +105,7 @@ class Context(object):
 
     try:
       fd, _ = tempfile.mkstemp(text=True)
-      with os.fdopen(fd) as fh:
+      with os.fdopen(fd, 'w+') as fh:
         sys.stderr = sys.stdout = fh
         try:
           self.local.reify()
