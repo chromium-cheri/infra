@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5051364e_ad2b3ff0",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-23T18:54:40Z",
+      "side": 1,
+      "message": "it is not up to the caller to choose the method. A given API either accepts GET or POST (or accepts both, but does different things)",
+      "parentUuid": "e8186c52_4741fecf",
+      "range": {
+        "startLine": 19,
+        "startChar": 58,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdc54645_1837ab91",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 3
