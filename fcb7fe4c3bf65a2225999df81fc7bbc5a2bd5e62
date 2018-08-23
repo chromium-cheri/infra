@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "daca7aed_b0053df3",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-23T19:13:14Z",
+      "side": 1,
+      "message": "I see! Thanks for explaining!",
+      "parentUuid": "5051364e_ad2b3ff0",
+      "range": {
+        "startLine": 19,
+        "startChar": 58,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdc54645_1837ab91",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 3
@@ -60,6 +84,29 @@
       "writtenOn": "2018-08-23T18:33:24Z",
       "side": 1,
       "message": "what if method is neither. maybe add an assertion in the beginning of the func?",
+      "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a9d4f3_71bacba4",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-23T19:13:14Z",
+      "side": 1,
+      "message": "Can we assert the \u0027method\u0027 argument of the urlfetch.fetch in the tests?",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 15
+      },
       "revId": "fcb7fe4c3bf65a2225999df81fc7bbc5a2bd5e62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
