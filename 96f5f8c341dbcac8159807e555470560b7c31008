@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ed9de3e_3a21eb65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T07:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76e40db_e378f367",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebe06a82_30651724",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/bigquery.go",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0b0d4d_16d7d8a5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T07:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe06a82_30651724",
+      "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
