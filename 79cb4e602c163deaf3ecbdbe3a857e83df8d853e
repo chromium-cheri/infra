@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4bd0e2ad_bc11bd74",
+        "filename": "go/src/infra/appengine/chromium_build_stats/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T08:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75100e0f_0b672013",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "79cb4e602c163deaf3ecbdbe3a857e83df8d853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b69e5de6_5c03b4ea",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
         "patchSetId": 9
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "f7c45ec6_9453befc",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T08:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083636c6_ee6cd802",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "79cb4e602c163deaf3ecbdbe3a857e83df8d853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f490622_de805db8",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 9
@@ -79,6 +127,24 @@
       "revId": "79cb4e602c163deaf3ecbdbe3a857e83df8d853e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0fb9b7_cb4eba78",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-08-23T08:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f490622_de805db8",
+      "revId": "79cb4e602c163deaf3ecbdbe3a857e83df8d853e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
