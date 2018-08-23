@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76e40db_e378f367",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-23T04:26:24Z",
+      "side": 1,
+      "message": "better to mention the patch continuation from",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf0388c_31c1688e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-08-23T04:26:24Z",
+      "side": 1,
+      "message": "Can I ask you to use Diff?\nhttps://godoc.org/github.com/google/go-cmp/cmp#Diff",
+      "revId": "96f5f8c341dbcac8159807e555470560b7c31008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
