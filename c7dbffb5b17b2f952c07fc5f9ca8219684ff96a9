@@ -70,6 +70,24 @@
       "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdf5e89c_6cb34f10",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2018-08-24T18:15:36Z",
+      "side": 0,
+      "message": "The classes have the advantage that it\u0027s easy to catch particular types of exceptions at call sites, but I\u0027m not sure how useful that is in this case.",
+      "parentUuid": "edde9d2b_1f0dd448",
+      "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
