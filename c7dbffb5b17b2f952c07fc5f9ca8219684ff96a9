@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf42f230_62571d04",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2018-08-24T01:03:05Z",
+      "side": 0,
+      "message": "I like this old style better, it feels more type-safe.\n\nWhat are the upcoming changes that are going to make the new style preferable?",
+      "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
