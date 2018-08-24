@@ -163,6 +163,7 @@ func TestCook(t *testing.T) {
 				So(cook.kitchenProps, ShouldResemble, &kitchenProperties{
 					GitAuth:  true,
 					DevShell: true,
+					FirebaseAuth: true,
 				})
 
 				// Check recipes.py input.
