@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "343476a4_d816caef",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T20:07:07Z",
+      "side": 1,
+      "message": "this wasn\u0027t done. To clarify: entire payload can be inlined into the its only place of usage",
+      "parentUuid": "dbdc4dc7_fa7c1eb8",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec43bcd3_70e05e52",
         "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
         "patchSetId": 1
