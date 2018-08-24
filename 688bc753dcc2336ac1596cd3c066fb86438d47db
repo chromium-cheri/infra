@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cb20ffc_2f7d1c2b",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T19:44:53Z",
+      "side": 1,
+      "message": "we should call Close",
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252ab086_280509e8",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T19:44:53Z",
+      "side": 1,
+      "message": "we don\u0027t pass port number. How would a client guess it?",
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
