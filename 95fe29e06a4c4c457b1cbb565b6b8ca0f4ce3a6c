@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f7ceb0_4671a363",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-24T04:12:09Z",
+      "side": 1,
+      "message": "nit: \n\nnpb \"infra/appengine/chromium_build_stats/ninjaproto\"\n\nand use *npb.NinjaTask",
+      "revId": "95fe29e06a4c4c457b1cbb565b6b8ca0f4ce3a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e347a44d_cf4637ef",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-08-24T04:12:09Z",
+      "side": 1,
+      "message": "npb \"infra/appengine/chromium_build_stats/ninjaproto\"\n\nmove below github imports",
+      "revId": "95fe29e06a4c4c457b1cbb565b6b8ca0f4ce3a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
