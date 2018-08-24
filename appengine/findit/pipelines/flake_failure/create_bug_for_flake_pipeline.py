@@ -47,6 +47,7 @@ Analysis: {}
 
 Please revert the culprit, or disable the test and find the appropriate owner.
 
+If this result is incorrect, please file a bug using:
 {}""")
 
 # TODO(crbug.com/783335): Allow these values to be configurable.
