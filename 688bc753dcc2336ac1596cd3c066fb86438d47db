@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ca02259b_727cf59b",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-08-24T23:00:35Z",
+      "side": 1,
+      "message": "firebaseSrv",
+      "range": {
+        "startLine": 207,
+        "startChar": 32,
+        "endLine": 207,
+        "endChar": 41
+      },
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cb20ffc_2f7d1c2b",
         "filename": "go/src/infra/tools/kitchen/auth.go",
         "patchSetId": 1
@@ -13,6 +36,52 @@
       "writtenOn": "2018-08-24T19:44:53Z",
       "side": 1,
       "message": "we should call Close",
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3dbe040_b1e48f9d",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-08-24T23:00:35Z",
+      "side": 1,
+      "message": "This should be the address of the firebaseSrv, that\u0027s where firebase will connect and get the token from.",
+      "range": {
+        "startLine": 317,
+        "startChar": 29,
+        "endLine": 317,
+        "endChar": 45
+      },
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62541e17_986f8716",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2018-08-24T23:00:35Z",
+      "side": 1,
+      "message": "I think this should be FIREBASE_TOKEN_URL.",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 26
+      },
       "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
