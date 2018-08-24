@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e29024d_dc580f38",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "4248c454_f7e629e2",
+      "range": {
+        "startLine": 692,
+        "startChar": 2,
+        "endLine": 692,
+        "endChar": 15
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dfe361_83f54420",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-24T18:13:31Z",
       "side": 1,
       "message": "Is changing from _CreateBugIfStillFlaky to CreateBugPipeline related to this change? Or just fixes a different bug?",
+      "range": {
+        "startLine": 154,
+        "startChar": 12,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc40492_a6ef00ba",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Yes, as CreateBugIfStillFlakyPipeline is a separate pipeline (that checks for flakiness then calls this one too in 230-\u003eend). This pipeline just creates the bug directly, as in this branch it\u0027s not necessary to check for recent flakiness (no new builds since the analysis started, thus the check would be redundant)",
+      "parentUuid": "03dfe361_83f54420",
       "range": {
         "startLine": 154,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a8aeeeff_b2556f1f",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6813f6ac_a71ab0f5",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 58
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1854b784_52234508",
         "filename": "appengine/findit/pipelines/flake_failure/save_post_analysis_data_point_pipeline.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c688b8ec_6b640ebf",
+        "filename": "appengine/findit/pipelines/flake_failure/save_post_analysis_data_point_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1854b784_52234508",
+      "range": {
+        "startLine": 4,
+        "startChar": 29,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b34ef1b_2dc3140e",
         "filename": "appengine/findit/pipelines/flake_failure/save_post_analysis_data_point_pipeline.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2018-08-24T18:13:31Z",
       "side": 1,
       "message": "Can we create a general SaveDataPointPipeline (if we don\u0027t have one yet) and control which data points to update in the input?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2115f528_ee54fc44",
+        "filename": "appengine/findit/pipelines/flake_failure/save_post_analysis_data_point_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "That\u0027s possible, but I think would make the code a bit messier and harder to change later on if we need to add anything. For example, UpdateAnalysisDataPointsPipeline also checks for errors in the incoming Flakiness and raises a pipeline abort due to not being able to continue analysis (while looking back, if no information can be determined then the lookback algorithm will not know what to do next), whereas this one should not as analysis is already finished and can always be retried at a different commit if something is wrong with any of the verification data points.",
+      "parentUuid": "2b34ef1b_2dc3140e",
       "range": {
         "startLine": 22,
         "startChar": 6,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "983bc6bb_af999b5a",
+        "filename": "appengine/findit/pipelines/flake_failure/test/save_post_analysis_data_point_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68716054_38532979",
+      "range": {
+        "startLine": 23,
+        "startChar": 39,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ea9884f_71fc6198",
         "filename": "appengine/findit/pipelines/flake_failure/test/update_flake_analysis_data_points_pipeline_test.py",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14947ded_9a213d2e",
+        "filename": "appengine/findit/pipelines/flake_failure/test/update_flake_analysis_data_points_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-24T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea9884f_71fc6198",
+      "range": {
+        "startLine": 25,
+        "startChar": 39,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "9b6c3ab6428104d9e240378648e389c31c505eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
