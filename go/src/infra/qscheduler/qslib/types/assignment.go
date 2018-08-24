@@ -41,6 +41,10 @@ func (m *Assignment) Apply(state *State) {
 		}
 		if m.Type == Assignment_PREEMPT_WORKER {
 			oldTask := worker.RunningTask
+			if oldTask.RequestId != m.AbortedRequestId {
+				panic(fmt.Sprintf("Attempted to abort task %s, expected %s", oldTask.RequestId, m.AbortedRequestId))
+			}
+
 			cost = oldTask.Cost
 
 			// Refund the cost of the preempted task, unless the old task's account no

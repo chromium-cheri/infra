@@ -116,7 +116,7 @@ func UpdateAccounts(state *types.State, config *types.Config, t time.Time) error
 //
 // TODO: Revisit how to make this function an interruptable goroutine-based
 // calculation.
-func QuotaSchedule(state *types.State, config *types.Config) []*types.Assignment {
+func QuotaSchedule(state *types.State, config *types.Config, t time.Time) []*types.Assignment {
 	var output []*types.Assignment
 	requests := priority.PrioritizeRequests(state, config)
 
@@ -130,29 +130,29 @@ func QuotaSchedule(state *types.State, config *types.Config) []*types.Assignment
 		jobsAtP := requests.ForPriority(p)
 		// Step 1: Match any requests to idle workers that have matching
 		// provisionable labels.
-		output = append(output, matchIdleBotsWithLabels(state, jobsAtP)...)
+		output = append(output, matchIdleBotsWithLabels(state, jobsAtP, t)...)
 		// Step 2: Match request to any remaining idle workers, regardless of
 		// provisionable labels.
-		output = append(output, matchIdleBots(state, jobsAtP)...)
+		output = append(output, matchIdleBots(state, jobsAtP, t)...)
 		// Step 3: Demote (out of this level) or promote (into this level) any
 		// already running tasks that qualify.
 		reprioritizeRunningTasks(state, config, p)
 		// Step 4: Preempt any lower priority running tasks.
-		output = append(output, preemptRunningTasks(state, jobsAtP, p)...)
+		output = append(output, preemptRunningTasks(state, jobsAtP, p, t)...)
 	}
 
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
 	// idle workers. The reprioritize and preempt stages do not apply here.
 	freeJobs := requests.ForPriority(account.FreeBucket)
-	output = append(output, matchIdleBotsWithLabels(state, freeJobs)...)
-	output = append(output, matchIdleBots(state, freeJobs)...)
+	output = append(output, matchIdleBotsWithLabels(state, freeJobs, t)...)
+	output = append(output, matchIdleBots(state, freeJobs, t)...)
 
 	return output
 }
 
 // matchIdleBotsWithLabels matches requests with idle workers that already
 // share all of that request's provisionable labels.
-func matchIdleBotsWithLabels(state *types.State, requestsAtP priority.OrderedRequests) []*types.Assignment {
+func matchIdleBotsWithLabels(state *types.State, requestsAtP priority.OrderedRequests, t time.Time) []*types.Assignment {
 	var output []*types.Assignment
 	for i, request := range requestsAtP {
 		if request.Scheduled {
@@ -168,6 +168,7 @@ func matchIdleBotsWithLabels(state *types.State, requestsAtP priority.OrderedReq
 					WorkerId:  wid,
 					RequestId: request.RequestId,
 					Priority:  request.Priority,
+					Time:      tutils.TimestampProto(t),
 				}
 				output = append(output, m)
 				m.Apply(state)
@@ -180,7 +181,7 @@ func matchIdleBotsWithLabels(state *types.State, requestsAtP priority.OrderedReq
 }
 
 // matchIdleBots matches requests with any idle workers.
-func matchIdleBots(state *types.State, requestsAtP []priority.Request) []*types.Assignment {
+func matchIdleBots(state *types.State, requestsAtP []priority.Request, t time.Time) []*types.Assignment {
 	var output []*types.Assignment
 
 	// TODO: Use maybeIdle to communicate back to caller that there is no need
@@ -210,6 +211,7 @@ func matchIdleBots(state *types.State, requestsAtP []priority.Request) []*types.
 			WorkerId:  wid,
 			RequestId: request.RequestId,
 			Priority:  request.Priority,
+			Time:      tutils.TimestampProto(t),
 		}
 		output = append(output, m)
 		m.Apply(state)
@@ -321,7 +323,7 @@ func workersBelow(ws map[string]*types.Worker, priority int32, accountID string)
 // preemptRunningTasks interrupts lower priority already-running tasks, and
 // replaces them with higher priority tasks. When doing so, it also reimburses
 // the account that had been charged for the task.
-func preemptRunningTasks(state *types.State, jobsAtP []priority.Request, priority int32) []*types.Assignment {
+func preemptRunningTasks(state *types.State, jobsAtP []priority.Request, priority int32, t time.Time) []*types.Assignment {
 	var output []*types.Assignment
 	candidates := make([]workerWithId, 0, len(state.Workers))
 	// Accounts that are already running a lower priority job are not
@@ -354,7 +356,14 @@ func preemptRunningTasks(state *types.State, jobsAtP []priority.Request, priorit
 		if !ok || requestAccountBalance.Less(*cost) {
 			continue
 		}
-		mut := &types.Assignment{Type: types.Assignment_PREEMPT_WORKER, Priority: priority, RequestId: request.RequestId, WorkerId: candidate.Id}
+		mut := &types.Assignment{
+			Type:             types.Assignment_PREEMPT_WORKER,
+			Priority:         priority,
+			RequestId:        request.RequestId,
+			AbortedRequestId: candidate.Worker.RunningTask.RequestId,
+			WorkerId:         candidate.Id,
+			Time:             tutils.TimestampProto(t),
+		}
 		output = append(output, mut)
 		mut.Apply(state)
 		request.Scheduled = true

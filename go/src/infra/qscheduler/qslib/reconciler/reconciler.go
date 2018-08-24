@@ -17,25 +17,13 @@
 package reconciler
 
 import (
+	"fmt"
+	"time"
+
+	"infra/qscheduler/qslib/scheduler"
 	"infra/qscheduler/qslib/types"
 	"infra/qscheduler/qslib/types/task"
 )
-
-// WorkerQueue represents the queue of qscheduler operations that are pending
-// for a given worker.
-//
-// At present, the queue of operations for a worker can be at most 2 elements
-// in length, and consists of either:
-// - An Abort Job operation followed by an Assign Job operation.
-// - An Assign Job operation.
-//
-// Therefore, instead of representing this as a list of operations, it is
-// convenient to flatten this queue into a single object.
-//
-// TODO: Turn this into a proto, because it will need to get serialized.
-type WorkerQueue struct {
-	// TODO: Implement me.
-}
 
 // Config represents configuration options for a reconciler.
 type Config struct {
@@ -62,40 +50,57 @@ type State struct {
 	// Config is the reconciler configuration.
 	Config *Config
 
-	// WorkerQueues is a map from worker ids to a queue of pending actions
+	// WorkerAssignments is a map from worker ids to a queue of pending actions
 	// (a WorkerQueue), if there are any pending actions.
-	WorkerQueues map[string]*WorkerQueue
+	WorkerAssignments map[string]*types.Assignment
 }
 
-// ReapingWorker represents a worker that is idle and would like to reap a task.
-type ReapingWorker struct {
-	// Id is the Id of the idle worker.
-	Id string
+// ReapingWorkers describes a set of workers that are reaping new tasks.
+//
+// It is a map from worker id to the Provisionable Label set of the worker.
+type ReapingWorkers map[string]task.LabelSet
 
-	// ProvisionableLabels is the set of provisionable labels of the idle worker.
-	ProvisionableLabels task.LabelSet
-}
-
-// Assignment represents a scheduler-initated operation to assign a task to a worker.
-type Assignment struct {
-	// WorkerId is the id the worker that is being assigned a task.
-	WorkerId string
-
-	// RequestId is the id of the task request that is being assigned.
-	RequestId string
-}
+// Assignments describes a set of request ids to be assigned to workers.
+//
+// It is a map from worker id to request id.
+type Assignments map[string]string
 
 // ReapFor accepts a slice of idle workers, and returns tasks to be reaped
 // for those workers, if any.
-func (state *State) ReapFor(workers []ReapingWorker) ([]Assignment, error) {
+func (state *State) ReapFor(workers ReapingWorkers, t time.Time) (Assignments, error) {
+	idleWorkers := make(ReapingWorkers)
+	ans := make(Assignments)
+
 	// For any workers that already have an assignment in their workerqueue, yield
 	// that.
-	//
-	// Otherwise, consider these workers as Idle, and initiate a new round
-	// of the quotascheduler algorithm for them.
+	for id, labels := range workers {
+		if a, ok := state.WorkerAssignments[id]; ok {
+			ans[id] = a.RequestId
+		} else {
+			idleWorkers[id] = labels
+		}
+	}
 
-	// TODO: Implement me.
-	return nil, nil
+	if err := scheduler.UpdateAccounts(state.QsState, state.QsConfig, t); err != nil {
+		return nil, err
+	}
+
+	// Mark newly idle workers as idle, with appropriate provisionable labels.
+	for id, labels := range idleWorkers {
+		state.QsState.Workers[id] = types.NewWorker(labels...)
+	}
+
+	assignments := scheduler.QuotaSchedule(state.QsState, state.QsConfig, t)
+
+	for _, a := range assignments {
+		state.WorkerAssignments[a.WorkerId] = a
+
+		if _, ok := workers[a.WorkerId]; ok {
+			ans[a.WorkerId] = a.RequestId
+		}
+	}
+
+	return ans, nil
 }
 
 // Cancellation represents a scheduler-initated operation to cancel a task on a worker.
@@ -110,23 +115,18 @@ type Cancellation struct {
 
 // GetCancellations returns the set of workers and tasks that should be cancelled.
 func (state *State) GetCancellations() ([]Cancellation, error) {
-	// TODO: implement me
-	return nil, nil
-}
-
-// TaskUpdate represents a change in the state of an existing task, or the
-// creation of a new task.
-type TaskUpdate struct {
-	// TODO: Implement me.
-	// Should specify things like:
-	// - task id
-	// - task state (New, Assigned, Cancelled)
-	// - worker id (if state is Assigned)
+	var cancellations []Cancellation
+	for _, a := range state.WorkerAssignments {
+		if a.Type == types.Assignment_PREEMPT_WORKER {
+			cancellations = append(cancellations, Cancellation{a.WorkerId, a.AbortedRequestId})
+		}
+	}
+	return cancellations, nil
 }
 
 // UpdateTasks is called to inform a quotascheduler about task state changes.
 //
-// Task stateu changes include: creation of new tasks, assignment of task to
+// Task state changes include: creation of new tasks, assignment of task to
 // worker, cancellation of a task.
 //
 // UpdateTasks must be called in order to acknowledge that previously returned
@@ -134,6 +134,60 @@ type TaskUpdate struct {
 // GetCancellations will return stale data until internal timeouts within reconciler
 // expire).
 func (state *State) UpdateTasks(updates []TaskUpdate) error {
-	// TODO: Implement me.
+	// TODO: Resolve whether updates should be time-order sorted, and if so
+	// whether to do that sorting here or to require if from the caller.
+
+	for _, u := range updates {
+		switch u.Type {
+		case TaskUpdate_NEW:
+			// TODO: Handle new tasks that are already running on a worker.
+			state.QsState.Requests[u.RequestId] = &task.Request{
+				AccountId: u.AccountId,
+				// TODO: u.Time corresponds to the pubsub message time
+				// rather than the task enqueue time. Consider adding a new
+				// field to TaskUpdate for specifying EnqueueTime separately.
+				EnqueueTime: u.Time,
+				Labels:      u.ProvisionableLabels,
+			}
+
+		case TaskUpdate_ASSIGNED:
+			// TODO: Gracefully handle a task being assigned to an unexpected worker.
+			a := state.WorkerAssignments[u.WorkerId]
+			if a.WorkerId != u.WorkerId {
+				// This should never happen, it indicates a mismatch between
+				// the keys of WorkerAssignments and the values.
+				panic(fmt.Sprintf("Expected worker id %s, got %s", u.WorkerId, a.WorkerId))
+			}
+			if a.RequestId != u.RequestId {
+				panic(fmt.Sprintf("Unexpected assignment of task %s to worker %s, expected task %s.", u.RequestId, u.WorkerId, a.RequestId))
+			}
+			delete(state.WorkerAssignments, u.WorkerId)
+
+		case TaskUpdate_INTERRUPTED:
+			// TODO: Gracefully handle unexpected interruption updates.
+			a := state.WorkerAssignments[u.WorkerId]
+			if a.WorkerId != u.WorkerId {
+				// This should never happen, it indicates a mismatch between
+				// the keys of WorkerAssignments and the values.
+				panic(fmt.Sprintf("Expected worker id %s, got %s", u.WorkerId, a.WorkerId))
+			}
+			if a.Type != types.Assignment_PREEMPT_WORKER {
+				panic(fmt.Sprintf("Unexpected interruption of task %s on worker %s", u.RequestId, u.WorkerId))
+			}
+			if a.RequestId != u.RequestId {
+				panic(fmt.Sprintf("Got interruption of task %s on worker %s, expected task %s", u.RequestId, u.WorkerId, a.RequestId))
+			}
+			// The expected interruption occurred, so remove it from queue and
+			// replace it by an idle-assignment for the worker.
+			state.WorkerAssignments[a.WorkerId] = &types.Assignment{
+				Priority:  a.Priority,
+				RequestId: a.RequestId,
+				Time:      u.Time,
+				Type:      types.Assignment_IDLE_WORKER,
+				WorkerId:  a.WorkerId,
+			}
+		}
+	}
+
 	return nil
 }
