@@ -1,5 +1,5 @@
   <script type="text/javascript" src="/bower_components/chopsui/prpc-client.js?version=[app_version]" nonce="[nonce]"></script>
-  <script type="text/javascript" src="/bower_components/webcomponentsjs/webcomponents-loader.js" nonce="[nonce]"></script>
+  <script type="text/javascript" src="/bower_components/webcomponentsjs/webcomponents-loader.js?version=[app_version]" nonce="[nonce]"></script>
   <script type="text/javascript" defer src="/static/js/framework/externs.js?version=[app_version]" nonce="[nonce]"></script>
   <script type="text/javascript" defer src="/static/js/framework/env.js?version=[app_version]" nonce="[nonce]"></script>
   <script type="text/javascript" defer src="/static/js/framework/framework-ajax.js?version=[app_version]" nonce="[nonce]"></script>
@@ -108,6 +108,28 @@ a.src=g;m.parentNode.insertBefore(a,m)
 </script>
 
 <script type="text/javascript" defer src="/static/js/framework/ga.js?version=[app_version]" nonce="[nonce]"></script>
+
+<script nonce="[nonce]">
+document.addEventListener('WebComponentsReady', () => {
+  console.log('WebComponentsReady')
+  if (document.querySelector('mr-flipper')) {
+    console.log('loading flipper')
+
+    const link = document.createElement('link');
+    link.rel = 'import';
+    link.nonce = '[nonce]';
+    link.href = '/elements/mr-flipper/mr-flipper.vulcanized.html?version=[app_version]';
+    document.head.appendChild(link);
+
+    const script = document.createElement('script');
+    script.src = '/elements/mr-flipper/mr-flipper.vulcanized.js?version=[app_version]';
+    script.type = 'application/javascript';
+    script.nonce = '[nonce]';
+    document.body.appendChild(script);
+  }
+});
+</script>
+
 
  </body>
 </html>

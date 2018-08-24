@@ -397,6 +397,7 @@ class IssueDetail(issuepeek.IssuePeek):
         'remaining_issue_hotlists': remaining_issue_hotlist_views,
 
         'is_member': ezt.boolean(is_member),
+        'load_flipper': ezt.boolean(True),
     }
 
   def GatherHelpData(self, mr, page_data):

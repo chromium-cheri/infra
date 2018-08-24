@@ -759,6 +759,7 @@ class Servlet(webapp2.RequestHandler):
         'viewing_user_page': ezt.boolean(False),
 
         'is_member': ezt.boolean(False),
+        'load_flipper': ezt.boolean(False),
         }
 
     if mr.project:
