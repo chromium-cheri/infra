@@ -90,7 +90,13 @@ func TestPreempt(t *testing.T) {
 			}},
 	}
 
-	mut := &Assignment{Type: Assignment_PREEMPT_WORKER, Priority: 1, RequestId: "t2", WorkerId: "w1"}
+	mut := &Assignment{
+		Type:             Assignment_PREEMPT_WORKER,
+		Priority:         1,
+		RequestId:        "t2",
+		AbortedRequestId: "t1",
+		WorkerId:         "w1",
+	}
 	mut.Apply(state)
 
 	if diff := pretty.Compare(state, expect); diff != "" {

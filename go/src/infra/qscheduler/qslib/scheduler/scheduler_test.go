@@ -34,6 +34,9 @@ import (
 // 01/01/2018 @ 1:00 am UTC
 var epoch = time.Unix(1514768400, 0)
 
+// epochProto is the proto equivalent of epoch, an arbitrary time.
+var epochProto = tutils.TimestampProto(epoch)
+
 // TestMatchWithIdleWorkers tests that the scheduler correctly matches
 // requests with idle workers, if they are available.
 func TestMatchWithIdleWorkers(t *testing.T) {
@@ -59,11 +62,11 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 	}
 
 	expects := []*types.Assignment{
-		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t1", WorkerId: "w1"},
-		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t2", WorkerId: "w0"},
+		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t1", WorkerId: "w1", Time: epochProto},
+		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t2", WorkerId: "w0", Time: epochProto},
 	}
 
-	muts := QuotaSchedule(&state, &config)
+	muts := QuotaSchedule(&state, &config, epoch)
 
 	if diff := pretty.Compare(muts, expects); diff != "" {
 		t.Errorf(fmt.Sprintf("Unexpected mutations diff (-got +want): %s", diff))
@@ -122,7 +125,7 @@ func TestReprioritize(t *testing.T) {
 	expects.Workers["w2"].RunningTask.Priority = 1
 	expects.Workers["w3"].RunningTask.Priority = 1
 
-	muts := QuotaSchedule(&state, &config)
+	muts := QuotaSchedule(&state, &config, epoch)
 	if len(muts) != 0 {
 		t.Errorf("Unexpected muts, got %s want {}", muts)
 	}
@@ -171,7 +174,14 @@ func TestPreempt(t *testing.T) {
 				},
 			},
 			[]*types.Assignment{
-				&types.Assignment{Type: types.Assignment_PREEMPT_WORKER, Priority: 0, WorkerId: "w1", RequestId: "t1"},
+				&types.Assignment{
+					Type:             types.Assignment_PREEMPT_WORKER,
+					Priority:         0,
+					WorkerId:         "w1",
+					RequestId:        "t1",
+					AbortedRequestId: "t2",
+					Time:             epochProto,
+				},
 			},
 		},
 		// Case 1
@@ -228,7 +238,7 @@ func TestPreempt(t *testing.T) {
 	}
 
 	for i, test := range cases {
-		actual := QuotaSchedule(test.State, test.Config)
+		actual := QuotaSchedule(test.State, test.Config, epoch)
 		if diff := pretty.Compare(actual, test.Expect); diff != "" {
 			t.Errorf(fmt.Sprintf("Case %d, unexpected mutations diff (-got +want): %s", i, diff))
 		}
