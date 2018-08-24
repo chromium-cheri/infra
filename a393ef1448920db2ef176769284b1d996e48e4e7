@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f550a4e_347a2327",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-24T21:42:18Z",
+      "side": 1,
+      "message": "This removed the functionality of loading\n\n    \u003clink rel\u003d\"import\" href\u003d\"/elements/mr-flipper/mr-flipper.html?version\u003d[app_version]\" nonce\u003d\"[nonce]\"\u003e\n\nin dev mode, which would need to be reinstated",
+      "revId": "a393ef1448920db2ef176769284b1d996e48e4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
