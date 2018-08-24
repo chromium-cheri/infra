@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637d3f71_d68a067c",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T00:33:49Z",
+      "side": 1,
+      "message": "please inline",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050c392a_7d4209ad",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T00:33:49Z",
+      "side": 1,
+      "message": "this won\u0027t work: https://play.golang.org/p/COT4dkE-y7R\n\nshould be \n\n  ID int64 `json:\"id,string\"`",
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de130cfc_07b7a2ca",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T00:33:49Z",
+      "side": 1,
+      "message": "please inline\n\nvar p struct {\n   ...\n   Build struct { \n      ID int64 `json:\"id, string\"`\n   } `json:\"build\"`\n}",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec43bcd3_70e05e52",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T00:33:49Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9fbfe1_bbb35855",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T00:33:49Z",
+      "side": 1,
+      "message": "it is up to owners of this code, but this code is trying to handle two distinct use cases (swarming and buildbucket) that are similar, but different enough to justify forking this code, so that there are two functions, one for swarming and one for buildbucket. Individually, they would be easier to read.\n\nsame for handlePubSubMessage. I think it would be simpler if this code does not combine two different use cases into one handler. This is outside of the scope, though.",
+      "revId": "40f475dc1eeed42020c5d1910fb1bab49b6efa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
