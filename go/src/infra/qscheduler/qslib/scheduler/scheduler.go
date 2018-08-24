@@ -197,6 +197,7 @@ func matchIdleBotsWithLabels(state *State, requestsAtP orderedRequests) []*Assig
 					WorkerId:  wid,
 					RequestId: request.RequestId,
 					Priority:  request.Priority,
+					Time:      state.LastUpdateTime,
 				}
 				output = append(output, m)
 				m.apply(state)
@@ -239,6 +240,7 @@ func matchIdleBots(state *State, requestsAtP []prioritizedRequest) []*Assignment
 			WorkerId:  wid,
 			RequestId: request.RequestId,
 			Priority:  request.Priority,
+			Time:      state.LastUpdateTime,
 		}
 		output = append(output, m)
 		m.apply(state)
