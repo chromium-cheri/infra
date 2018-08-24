@@ -617,6 +617,17 @@ class ConverterFunctionsTest(unittest.TestCase):
     self.assertEqual(expected_2, actual[2])
     self.assertEqual(expected_3, actual[3])
 
+  def testIngestCommentList(self):
+    actual = converters.IngestCannedQuery(issue_objects_pb2.OWNED)
+    self.assertEqual(4, actual)
+
+    actual = converters.IngestCannedQuery(issue_objects_pb2.TO_VERIFY)
+    self.assertEqual(7, actual)
+
+    listIssueReq = issues_pb2.ListIssuesRequest()
+    actual = converters.IngestCannedQuery(listIssueReq.canned_query)
+    self.assertEqual(1, actual)
+
   def testIngestUserRefs_ClearTheOwnerField(self):
     """We can look up user IDs for protoc UserRefs."""
     ref = common_pb2.UserRef(user_id=0)

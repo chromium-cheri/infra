@@ -397,6 +397,11 @@ def ConvertCommentList(issue, comments, users_by_id, config, logged_in_user_id):
   return result
 
 
+def IngestCannedQuery(canned_query):
+  """Return the number monorail uses to represent the given CannedQuery."""
+  return canned_query + 1
+
+
 def IngestUserRefs(cnxn, user_refs, user_service, autocreate=False):
   """Return IDs of specified users or raise NoSuchUserException."""
   # 1. Verify that all specified user IDs actually match existing users.

@@ -449,14 +449,15 @@ class WorkEnv(object):
 
   def ListIssues(self, query_string, query_project_names, me_user_id,
                  items_per_page, paginate_start, url_params, can,
-                 group_by_spec, sort_spec, use_cached_searches, mode):
+                 group_by_spec, sort_spec, use_cached_searches, mode,
+                 project=None):
     """Do an issue search w/ mc + passed in args to return a pipeline object."""
     # Permission to view a project is checked in Frontendsearchpipeline().
     # Individual results are filtered by permissions in SearchForIIDs().
 
     with self.mc.profiler.Phase('searching issues'):
       pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-          self.mc.cnxn, self.services, self.mc.project, self.mc.auth,
+          self.mc.cnxn, self.services, project, self.mc.auth,
           me_user_id, query_string, query_project_names,
           items_per_page, paginate_start, url_params, can, group_by_spec,
           sort_spec, self.mc.warnings, self.mc.errors, use_cached_searches,
