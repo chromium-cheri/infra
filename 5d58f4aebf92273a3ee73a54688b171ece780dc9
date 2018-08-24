@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1391d1_65c95be3",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-24T02:36:46Z",
+      "side": 1,
+      "message": "is this because v2 is only for LUCI?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "5d58f4aebf92273a3ee73a54688b171ece780dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
