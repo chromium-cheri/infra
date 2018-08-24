@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "f2c2ba6e_d8d95161",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-08-24T22:30:48Z",
+      "side": 1,
+      "message": "It creates more review load for no reason.",
+      "parentUuid": "6a908fc4_ac9209b1",
+      "revId": "9745e364a60f3271a06b48de00f47b6ccd521c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd580ca4_b494eda8",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 1
