@@ -41,20 +41,14 @@ class StatusCodeError(Exception):
     self.details = details
 
 
-def status_code_error_class(code):
-  code_name = code[1]
+def throw(code, *details_and_args):
+  """Raises a StatusCodeError."""
+  if details_and_args:
+    details = details_and_args[0] % details_and_args[1:]
+  else:
+    details = code[1]
+  raise StatusCodeError(code, details)
 
-  class Error(StatusCodeError):
-
-    def __init__(self, details=code_name):
-      super(Error, self).__init__(code, details)
-
-  return Error
-
-
-NotFound = status_code_error_class(prpc.StatusCode.NOT_FOUND)
-InvalidArgument = status_code_error_class(prpc.StatusCode.INVALID_ARGUMENT)
-Unauthenticated = status_code_error_class(prpc.StatusCode.UNAUTHENTICATED)
 
 METHODS_BY_NAME = {
     m.name: m
@@ -93,7 +87,7 @@ def rpc_impl_async(rpc_name):
                 req.fields, res_class.DESCRIPTOR
             )
           except ValueError as ex:
-            raise InvalidArgument('invalid fields: %s' % ex)
+            throw(prpc.StatusCode.INVALID_ARGUMENT, 'invalid fields: %s', ex)
 
         try:
           res = yield fn_async(req, ctx, mask)
@@ -101,9 +95,9 @@ def rpc_impl_async(rpc_name):
             mask.trim(res)
           raise ndb.Return(res)
         except auth.AuthorizationError:
-          raise NotFound()
+          throw(prpc.StatusCode.NOT_FOUND)
         except validation.Error as ex:
-          raise InvalidArgument(ex.message)
+          throw(prpc.StatusCode.INVALID_ARGUMENT, '%s', ex.message)
 
       except StatusCodeError as ex:
         ctx.set_code(ex.code)
@@ -198,7 +192,7 @@ def get_build_async(req, _ctx, mask):
     build_v1 = found[0] if found else None
 
   if not build_v1:
-    raise NotFound()
+    throw(prpc.StatusCode.NOT_FOUND)
   raise ndb.Return((yield builds_to_v2_async([build_v1], mask))[0])
 
 
@@ -227,12 +221,15 @@ def validate_build_token(req, ctx):
   metadata = dict(ctx.invocation_metadata())
   token = metadata.get(BUILD_TOKEN_HEADER)
   if not token:
-    raise Unauthenticated('missing token in build update request')
+    throw(
+        prpc.StatusCode.UNAUTHENTICATED,
+        'missing token in build update request',
+    )
 
   try:
     tokens.validate_build_token(token, req.build.id)
   except auth.tokens.InvalidTokenError as e:
-    raise Unauthenticated(e.message)
+    throw(prpc.StatusCode.UNAUTHENTICATED, '%s', e.message)
 
 
 @rpc_impl_async('UpdateBuild')
