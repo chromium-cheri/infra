@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b83556c8_09c5965b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_ack_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-24T19:31:24Z",
+      "side": 1,
+      "message": "I would set this to ruleSkipped until after we have found the bug, and set the result.Metadata. So, in case of error we don\u0027t try to postComment to a non-existing bug.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "e3f3afe3a1d06b93a665a83d6459fb0d84a7a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45afeb9c_be9a755d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-24T19:31:24Z",
+      "side": 1,
+      "message": "start with lowercase. We don\u0027t want to export these constants as they are only relevant to audit app.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "e3f3afe3a1d06b93a665a83d6459fb0d84a7a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9c0055_af7c06cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-24T19:31:24Z",
+      "side": 1,
+      "message": "I think this should be immediately after milestone, ok :\u003d GetToken(...",
+      "revId": "e3f3afe3a1d06b93a665a83d6459fb0d84a7a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d600473_756d25d5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-24T19:31:24Z",
+      "side": 1,
+      "message": "We also need to check that rc.Result is equal to notificationRequired (to make sure that the rule actually wants us to do the notification)",
+      "revId": "e3f3afe3a1d06b93a665a83d6459fb0d84a7a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
