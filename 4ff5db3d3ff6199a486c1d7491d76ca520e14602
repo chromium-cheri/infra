@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e6bf371_f269e68a",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-24T02:31:32Z",
+      "side": 1,
+      "message": "i think this can be performed inside __init__ above should allow to generate error classes as before on the left.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "4ff5db3d3ff6199a486c1d7491d76ca520e14602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
