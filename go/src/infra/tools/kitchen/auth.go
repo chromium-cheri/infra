@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/integration/devshell"
 	"go.chromium.org/luci/auth/integration/gsutil"
+	"go.chromium.org/luci/auth/integration/firebase"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
@@ -123,6 +124,9 @@ type AuthContext struct {
 	gsutilState string         // path to a kitchen-managed state directory
 	gsutilBoto  string         // path to a generated .boto file
 
+	firebaseSrv   	 *firebase.Server // firebase auth shim server
+	firebaseTokenURL string           // firebase auth token
+
 	devShellSrv  *devshell.Server // DevShell server instance
 	devShellAddr *net.TCPAddr     // address local DevShell instance is listening on
 
@@ -197,6 +201,14 @@ func (ac *AuthContext) Launch(ctx context.Context, tempDir string) (err error) {
 			return errors.Annotate(err, "failed to start gsutil auth shim server for %q account", ac.ID).Err()
 		}
 
+		// Launch firebase auth shim server. It will create an auth token.
+		ac.firebaseSrv = &firebase.Server{
+			Source:   source,
+		}
+		if ac.firebaseTokenURL, err = ac.firebaseSrv.Start(ctx); err != nil {
+			return errors.Annotate(err, "failed to start firebase auth shim server for %q account", ac.ID).Err()
+		}
+
 		// Presence of DevShell env var breaks gsutil on Windows. Luckily, we rarely
 		// need to use gcloud in Windows, and gsutil (which we do use on Windows
 		// extensively) is covered by gsutil auth shim server setup above.
@@ -237,6 +249,12 @@ func (ac *AuthContext) Close() {
 		}
 	}
 
+	if ac.firebaseSrv != nil {
+		if err := ac.firebaseSrv.Stop(ac.ctx); err != nil {
+			logging.Errorf(ac.ctx, "Failed to stop firebase shim server for %q account: %s", ac.ID, err)
+		}
+	}
+
 	if ac.devShellSrv != nil {
 		if err := ac.devShellSrv.Stop(ac.ctx); err != nil {
 			logging.Errorf(ac.ctx, "Failed to stop DevShell server for %q account: %s", ac.ID, err)
@@ -257,6 +275,8 @@ func (ac *AuthContext) Close() {
 	ac.gsutilSrv = nil
 	ac.gsutilState = ""
 	ac.gsutilBoto = ""
+	ac.firebaseSrv = nil
+	ac.firebaseTokenURL = ""
 	ac.devShellSrv = nil
 	ac.devShellAddr = nil
 	ac.gitHome = ""
@@ -299,6 +319,9 @@ func (ac *AuthContext) ExportIntoEnv(env environ.Env) environ.Env {
 				// See https://crbug.com/788058#c14.
 				logging.Warningf(ac.ctx, "Disabling devshell auth for account %q", ac.ID)
 			}
+
+			// Point firebase to the generated token.
+			env.Set("FIREBASE_TOKEN_URL", ac.firebaseTokenURL)
 		}
 	}
 
