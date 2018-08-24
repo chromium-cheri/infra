@@ -22,6 +22,30 @@
       "revId": "4ff5db3d3ff6199a486c1d7491d76ca520e14602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a61e55_360a7eb4",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T15:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6bf371_f269e68a",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "4ff5db3d3ff6199a486c1d7491d76ca520e14602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

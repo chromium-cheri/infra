@@ -34,6 +34,24 @@
       "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3453797_b0f92b98",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T15:10:18Z",
+      "side": 0,
+      "message": "I\u0027d like to return other error codes, but creating a class for each one seems overkill. I\u0027ve restored shortcuts for not_found and invalid_argument because they are used the most often, but they are now functions, not classes. It is simpler.",
+      "parentUuid": "b599daae_cc599ae4",
+      "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
