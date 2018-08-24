@@ -197,6 +197,7 @@ func matchIdleBotsWithLabels(state *State, requestsAtP orderedRequests) []*Assig
 					WorkerId:  wid,
 					RequestId: request.RequestId,
 					Priority:  request.Priority,
+					Time:      state.LastUpdateTime,
 				}
 				output = append(output, m)
 				m.apply(state)
@@ -239,6 +240,7 @@ func matchIdleBots(state *State, requestsAtP []prioritizedRequest) []*Assignment
 			WorkerId:  wid,
 			RequestId: request.RequestId,
 			Priority:  request.Priority,
+			Time:      state.LastUpdateTime,
 		}
 		output = append(output, m)
 		m.apply(state)
@@ -383,7 +385,13 @@ func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority in
 		if !ok || requestAccountBalance.Less(*cost) {
 			continue
 		}
-		mut := &Assignment{Type: Assignment_PREEMPT_WORKER, Priority: priority, RequestId: request.RequestId, WorkerId: candidate.id}
+		mut := &Assignment{
+			Type: Assignment_PREEMPT_WORKER,
+			Priority: priority,
+			RequestId: request.RequestId,
+			AbortedRequestId: candidate.worker.RunningTask.RequestId,
+			WorkerId: candidate.id,
+		}
 		output = append(output, mut)
 		mut.apply(state)
 		request.Scheduled = true

@@ -171,7 +171,7 @@ func TestSchedulerPreempt(t *testing.T) {
 				},
 			},
 			[]*Assignment{
-				&Assignment{Type: Assignment_PREEMPT_WORKER, Priority: 0, WorkerId: "w1", RequestId: "t1"},
+				&Assignment{Type: Assignment_PREEMPT_WORKER, Priority: 0, WorkerId: "w1", RequestId: "t1", AbortedRequestId: "t2"},
 			},
 		},
 		// Case 1

@@ -12,9 +12,23 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package reconciler implements logic necessary to reconcile API calls
-// (Update, Reap, etc) to qslib with a quotascheduler state. This is the
-// main interface that external clients to qslib should use.
+// Package reconciler implements logic necessary to reconcile API calls to qslib
+// with a quotascheduler state. This is the main interface that external clients
+// to qslib should use.
+//
+// reconciler provides a State struct with the following principle methods:
+//
+//  - AssignTasks: Informs the quotascheduler that the given workers
+//    are idle and determines new tasks for them to be assigned.
+//  - GetCancellations(): Determine which workers should have their currently
+//    running tasks aborted.
+//  - Notify(task updates): Informs the quotascheduler of task state changes,
+//    to enqueue new tasks or acknowledge that scheduler assignments (from
+//    ReapFor and GetCancellations) have been completed.
+//
+// Not yet implemented methods:
+//  - UpdateConfig(config): Informs quotascheduler of a new configuration,
+//    (for instance, containing new account policies).
 package reconciler
 
 import (
@@ -168,27 +182,80 @@ type Cancellation struct {
 }
 
 // GetCancellations returns the set of workers and tasks that should be cancelled.
-func (state *State) GetCancellations(t time.Time) []Cancellation {
-	// TODO: implement me
+func (state *State) GetCancellations() ([]Cancellation, error) {
+	var cancellations []Cancellation
+	for wid, a := range state.WorkerQueues {
+		if a.TaskToAbort != "" {
+			cancellations = append(cancellations, Cancellation{wid, a.TaskToAbort})
+		}
+	}
+	return cancellations, nil
+}
+
+// Notify is called to inform a quotascheduler about task state changes.
+//
+// Task state changes include: creation of new tasks, assignment of task to
+// worker, cancellation of a task.
+//
+// UpdateTasks must be called in order to acknowledge that previously returned
+// scheduler operations have been completed (otherwise: subsequent ReapFor or
+// GetCancellations will return stale data until internal timeouts within reconciler
+// expire).
+/*func (state *State) Notify(scheduler updates ...*TaskUpdate) error {
+	// TODO: Determine whether updates should be time-order sorted, and if so
+	// whether to do that sorting here or to require if from the caller.
+
+	for _, u := range updates {
+		switch u.Type {
+		case TaskUpdate_NEW:
+			// TODO: Handle new tasks that are already running on a worker.
+			state.QsState.Requests[u.RequestId] = &task.Request{
+				AccountId: u.AccountId,
+				// TODO: u.Time corresponds to the pubsub message time
+				// rather than the task enqueue time. Consider adding a new
+				// field to TaskUpdate for specifying EnqueueTime separately.
+				EnqueueTime: u.Time,
+				Labels:      u.ProvisionableLabels,
+			}
+
+		case TaskUpdate_ASSIGNED:
+			// TODO: Gracefully handle a task being assigned to an unexpected worker.
+			a := state.WorkerAssignments[u.WorkerId]
+			if a.WorkerId != u.WorkerId {
+				// This should never happen, it indicates a mismatch between
+				// the keys of WorkerAssignments and the values.
+				panic(fmt.Sprintf("Expected worker id %s, got %s", u.WorkerId, a.WorkerId))
+			}
+			if a.RequestId != u.RequestId {
+				panic(fmt.Sprintf("Unexpected assignment of task %s to worker %s, expected task %s.", u.RequestId, u.WorkerId, a.RequestId))
+			}
+			delete(state.WorkerAssignments, u.WorkerId)
+
+		case TaskUpdate_INTERRUPTED:
+			// TODO: Gracefully handle unexpected interruption updates.
+			a := state.WorkerAssignments[u.WorkerId]
+			if a.WorkerId != u.WorkerId {
+				// This should never happen, it indicates a mismatch between
+				// the keys of WorkerAssignments and the values.
+				panic(fmt.Sprintf("Expected worker id %s, got %s", u.WorkerId, a.WorkerId))
+			}
+			if a.Type != types.Assignment_PREEMPT_WORKER {
+				panic(fmt.Sprintf("Unexpected interruption of task %s on worker %s", u.RequestId, u.WorkerId))
+			}
+			if a.RequestId != u.RequestId {
+				panic(fmt.Sprintf("Got interruption of task %s on worker %s, expected task %s", u.RequestId, u.WorkerId, a.RequestId))
+			}
+			// The expected interruption occurred, so remove it from queue and
+			// replace it by an idle-assignment for the worker.
+			state.WorkerAssignments[a.WorkerId] = &types.Assignment{
+				Priority:  a.Priority,
+				RequestId: a.RequestId,
+				Time:      u.Time,
+				Type:      types.Assignment_IDLE_WORKER,
+				WorkerId:  a.WorkerId,
+			}
+		}
+	}
+
 	return nil
-}
-
-// TaskUpdate represents a change in the state of an existing task, or the
-// creation of a new task.
-type TaskUpdate struct {
-	// TODO: Implement me.
-	// Should specify things like:
-	// - task id
-	// - task state (New, Assigned, Cancelled)
-	// - worker id (if state is Assigned)
-	Time time.Time
-}
-
-// UpdateTasks is called to inform a quotascheduler about task state changes
-// (creation of new tasks, assignment of task to worker, cancellation of a task).
-// These updates must be sent to acknowledge that previously returned
-// scheduler operations have been completed (otherwise, future calls to AssignTasks
-// or GetCancellations will continue to return their previous results).
-func (state *State) UpdateTasks(updates []TaskUpdate) {
-	// TODO: Implement me.
-}
+}*/
