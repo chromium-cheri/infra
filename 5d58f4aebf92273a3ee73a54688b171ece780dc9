@@ -22,6 +22,30 @@
       "revId": "5d58f4aebf92273a3ee73a54688b171ece780dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b4b360_2c96f944",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T20:41:38Z",
+      "side": 1,
+      "message": "yeah, at least for now. The protocol is generic though, so we may want to revise this later.",
+      "parentUuid": "4d1391d1_65c95be3",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "5d58f4aebf92273a3ee73a54688b171ece780dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
