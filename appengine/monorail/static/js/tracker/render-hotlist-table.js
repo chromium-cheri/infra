@@ -295,7 +295,7 @@ function renderGroupRow(group) {
  * @param {dict} tableData dict of relevant values from 'table_data'
  * @param {dict} pageSettings dict of relevant settings for the hotlist and user viewing the page.
  */
-function renderHotlistTable(tableData, pageSettings) {
+function renderHotlistTable(tableData, rowOrder, pageSettings) {
   var tbody;
   var table = $('resultstable');
 
@@ -309,7 +309,10 @@ function renderHotlistTable(tableData, pageSettings) {
     }
   }
 
-  tableData.forEach(function(tableRow) {
+  console.log(tableData);
+  console.log(rowOrder);
+  rowOrder.forEach(rowIndex => {
+    let tableRow = tableData[rowIndex];
     if (tableRow['group'] !== 'no'){
       //add current tbody to table, need a new tbody with group row
       if (typeof tbody !== 'undefined') {
@@ -355,8 +358,6 @@ function activateDragDrop(tableData, pageSettings, hotlistID){
       target_id: targetID,
       moved_ids: srcID,
       split_above: position == 'above',
-      colspec: pageSettings['colSpec'],
-      can: pageSettings['can']
     }
     CS_doPost(hotlistID + '/rerank.do', onHotlistResponse, data);
   }
@@ -372,9 +373,15 @@ function activateDragDrop(tableData, pageSettings, hotlistID){
       return;
     }
     var response = CS_parseJSON(xhr);
-    renderHotlistTable(
-        (response['table_data'] == '' ? tableData : response['table_data']),
-        pageSettings);
+    console.log(response);
+    if (response.row_order) {
+      response.row_order.forEach((rowIndex, rank) => {
+        tableData[rowIndex].cells[0].values[0].item = rank + 1;
+      });
+      console.log(tableData);
+      console.log(response.row_order);
+      renderHotlistTable(tableData, response.row_order, pageSettings);
+    }
     // TODO(jojwang): pass pagination state to server
     _initDragAndDrop($('resultstable'), onHotlistRerank, true);
   }

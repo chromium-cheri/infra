@@ -34,69 +34,25 @@ class RerankHotlistIssue(jsonfeed.JsonFeed):
   def HandleRequest(self, mr):
     changed_ranks = self._GetNewRankings(mr)
 
-    if changed_ranks:
-      relations_to_change = dict(
-          (issue_id, rank) for issue_id, rank in changed_ranks)
+    if not changed_ranks:
+      return {}
 
-      self.services.features.UpdateHotlistItemsFields(
-          mr.cnxn, mr.hotlist_id, new_ranks=relations_to_change)
+    relations_to_change = dict(
+        (issue_id, rank) for issue_id, rank in changed_ranks)
 
-      hotlist_items = self.services.features.GetHotlist(
-          mr.cnxn, mr.hotlist_id).items
+    self.services.features.UpdateHotlistItemsFields(
+        mr.cnxn, mr.hotlist_id, new_ranks=relations_to_change)
 
-      # Note: Cannot use mr.hotlist because hotlist_issues
-      # of mr.hotlist is not updated
+    hotlist_items = self.services.features.GetHotlist(
+        mr.cnxn, mr.hotlist_id).items
 
-      sorting.InvalidateArtValuesKeys(
-          mr.cnxn, [hotlist_item.issue_id for hotlist_item in hotlist_items])
-      (table_data, _) = hotlist_helpers.CreateHotlistTableData(
-          mr, hotlist_items, self.services)
+    # Note: Cannot use mr.hotlist because hotlist_issues
+    # of mr.hotlist is not updated
 
-      json_table_data = [{
-          'cells': [{
-              'type': cell.type,
-              'values': [{
-                  'item': value.item,
-                  'isDerived': value.is_derived,
-              } for value in cell.values],
-              'colIndex': cell.col_index,
-              'align': cell.align,
-              'noWrap': cell.NOWRAP,
-              'nonColLabels': [{
-                  'value': label.value,
-                  'isDerived': label.is_derived,
-              } for label in cell.non_column_labels],
-          } for cell in table_row.cells],
-          'issueRef': table_row.issue_ref,
-          'idx': table_row.idx,
-          'projectName': table_row.project_name,
-          'projectURL': table_row.project_url,
-          'localID': table_row.local_id,
-          'issueID': table_row.issue_id,
-          'isStarred': table_row.starred,
-          'issueCleanURL': table_row.issue_clean_url,
-          'issueContextURL': table_row.issue_ctx_url,
-      } for table_row in table_data]
+    sorting.InvalidateArtValuesKeys(
+        mr.cnxn, [hotlist_item.issue_id for hotlist_item in hotlist_items])
 
-      for row, json_row in zip(
-          [table_row for table_row in table_data], json_table_data):
-        if (row.group and row.group.cells):
-          json_row.update({'group': {
-              'rowsInGroup': row.group.rows_in_group,
-              'cells': [{'groupName': cell.group_name,
-                         'values': [{
-                          # TODO(jojwang): check if this gives error when there
-                          # is no value.item
-                             'item': value.item if value.item else 'None',
-                         } for value in cell.values],
-              } for cell in row.group.cells],
-          }})
-        else:
-          json_row['group'] = 'no'
-
-      return {'table_data': json_table_data}
-    else:
-      return {'table_data': ''}
+    return {'row_order': [item.issue_id for item in reversed(hotlist_items)]}
 
   def _GetHotlist(self, mr):
     """Retrieve the current hotlist."""
