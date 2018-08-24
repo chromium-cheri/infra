@@ -88,6 +88,24 @@
       "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72daee50_db0cda4a",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-24T19:20:41Z",
+      "side": 0,
+      "message": "i think it is sort of dangerous in this case. We do not hide StatusError, so an error-code-agnostic piece of code might prefer to raise StatusError with a NOT_FOUND code, as opposed to raising NotFound class, so from the perspective of catching exceptions, I think this CL is an improvement.",
+      "parentUuid": "fdf5e89c_6cb34f10",
+      "revId": "c7dbffb5b17b2f952c07fc5f9ca8219684ff96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
