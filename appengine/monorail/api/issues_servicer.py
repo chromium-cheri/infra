@@ -74,6 +74,22 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def ListIssues(self, mc, request):
+    use_cached_searches = not settings.dev_mode
+    with work_env.WorkEnv(mc, self.services) as we:
+      pipeline = we.ListIssues(request.query, request.project_names,
+                               mc.auth.user_id, request.max_items,
+                               request.paginate_start, [], request.canned_query,
+                               request.group_by_spec, request.sort_spec,
+                               use_cached_searches, 'list')
+      if not mc.errors.AnyErrors():
+        pipeline.SearchForIIDs()
+        pipeline.MergeAndSortIssues()
+        pipeline.Paginate()
+      # TODO(jojwang): else
+
+
+  @monorail_servicer.PRPCMethod
   def ListReferencedIssues(self, mc, request):
     """Return the specified issues in a response proto."""
     if not request.issue_refs:
