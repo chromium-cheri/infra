@@ -74,6 +74,38 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def ListIssues(self, mc, request):
+    use_cached_searches = not settings.dev_mode
+    with work_env.WorkEnv(mc, self.services) as we:
+      pipeline = we.ListIssues(request.query, request.project_names,
+                               mc.auth.user_id, request.max_items,
+                               request.paginate_start, [], request.canned_query,
+                               request.group_by_spec, request.sort_spec,
+                               use_cached_searches, 'list')
+
+    if not mc.errors.AnyErrors():
+      pipeline.SearchForIIDs()
+      pipeline.MergeAndSortIssues()
+      pipeline.Paginate()
+    # TODO(jojwang): else
+
+    with mc.profiler.Phase('reveal emails to members'):
+      projects = services.project.GetProjectsByName(
+          mc.cnxn, request.project_names)
+      for p in projects:
+        framework_views.RevealAllEmailsToMembers(mc.auth, p, users_by_id)
+
+    converted_results = []
+    with work_env.WorkEnv(mc, self.services) as we:
+      for issue in pipeline.visible_results:
+        related_refs = we.GetRelatedIssueRefs(issue)
+        converted_results.push(converters.ConvertIssue(
+            issue, users_by_id, related_refs, pipeline.harmonized_config))
+    return issues_pb2.ListIssuesResponse(
+        issues=converted_results, total_results=len(converted_results))
+
+
+  @monorail_servicer.PRPCMethod
   def ListReferencedIssues(self, mc, request):
     """Return the specified issues in a response proto."""
     if not request.issue_refs:
