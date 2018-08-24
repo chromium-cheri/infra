@@ -58,9 +58,9 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 		},
 	}
 
-	expects := []types.Mutator{
-		&types.AssignIdleWorker{Priority: 0, RequestId: "t1", WorkerId: "w1"},
-		&types.AssignIdleWorker{Priority: 0, RequestId: "t2", WorkerId: "w0"},
+	expects := []*types.Assignment{
+		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t1", WorkerId: "w1"},
+		&types.Assignment{Type: types.Assignment_IDLE_WORKER, Priority: 0, RequestId: "t2", WorkerId: "w0"},
 	}
 
 	muts := QuotaSchedule(&state, &config)
@@ -118,15 +118,17 @@ func TestReprioritize(t *testing.T) {
 		},
 	}
 
-	expects := []types.Mutator{
-		&types.ChangePriority{NewPriority: 1, WorkerId: "w2"},
-		&types.ChangePriority{NewPriority: 1, WorkerId: "w3"},
-	}
+	expects := state.Clone()
+	expects.Workers["w2"].RunningTask.Priority = 1
+	expects.Workers["w3"].RunningTask.Priority = 1
 
 	muts := QuotaSchedule(&state, &config)
+	if len(muts) != 0 {
+		t.Errorf("Unexpected muts, got %s want {}", muts)
+	}
 
-	if diff := pretty.Compare(muts, expects); diff != "" {
-		t.Errorf(fmt.Sprintf("Unexpected mutations diff (-got +want): %s", diff))
+	if diff := pretty.Compare(state, expects); diff != "" {
+		t.Errorf(fmt.Sprintf("Unexpected state diff (-got +want): %s", diff))
 	}
 }
 
@@ -137,7 +139,7 @@ func TestPreempt(t *testing.T) {
 	cases := []struct {
 		State  *types.State
 		Config *types.Config
-		Expect []types.Mutator
+		Expect []*types.Assignment
 	}{
 		// Case 0
 		//
@@ -168,7 +170,9 @@ func TestPreempt(t *testing.T) {
 					"a2": account.NewConfig(),
 				},
 			},
-			[]types.Mutator{&types.PreemptTask{Priority: 0, WorkerId: "w1", RequestId: "t1"}},
+			[]*types.Assignment{
+				&types.Assignment{Type: types.Assignment_PREEMPT_WORKER, Priority: 0, WorkerId: "w1", RequestId: "t1"},
+			},
 		},
 		// Case 1
 		//
@@ -219,7 +223,7 @@ func TestPreempt(t *testing.T) {
 				},
 			},
 			// No preemptions or other mutations should result.
-			[]types.Mutator{},
+			[]*types.Assignment{},
 		},
 	}
 
