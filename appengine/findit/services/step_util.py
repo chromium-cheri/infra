@@ -54,7 +54,7 @@ def _GetLowerBoundBuildNumber(
     upper_bound_build_number,
     # The default window is the number of builds
     # Findit will look back for an analysis.
-    default_build_number_window_size=500):
+    default_build_number_window_size=1000):
   """Determines the lowest bound build number relative to an upper bound.
 
   Args:
@@ -222,7 +222,8 @@ def GetValidBoundingBuildsForStep(
   assert latest_build_info.commit_position is not None
 
   lower_bound_build_number = _GetLowerBoundBuildNumber(
-      lower_bound_build_number, upper_bound_build_number)
+      lower_bound_build_number, upper_bound_build_number,
+      max(upper_bound_build_number / 2, 1000))
   logging.info('Found lower_bound_build_number to be %d.',
                lower_bound_build_number)
 
