@@ -1,8 +1,14 @@
 package: .
 import:
+- package: contrib.go.opencensus.io/exporter/stackdriver
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/census-ecosystem/opencensus-go-exporter-stackdriver.git
 - package: github.com/andygrunwald/go-gerrit
   version: master
   repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
+- package: github.com/aws/aws-sdk-go
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/aws/aws-sdk-go.git
 - package: github.com/dustin/go-humanize
   version: master
   repo: https://chromium.googlesource.com/external/github.com/dustin/go-humanize.git
@@ -367,6 +373,10 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonschema.git
 - package: github.com/juju/errors
   repo: https://chromium.googlesource.com/external/github.com/juju/errors.git
+  version: master
+# TODO(ayatane): github.com/pkg/errors added to tide over skylab migration.
+- package: github.com/pkg/errors
+  repo: https://chromium.googlesource.com/external/github.com/pkg/errors.git
   version: master
 - package: github.com/kylelemons/godebug
   repo: https://chromium.googlesource.com/external/github.com/kylelemons/godebug.git
