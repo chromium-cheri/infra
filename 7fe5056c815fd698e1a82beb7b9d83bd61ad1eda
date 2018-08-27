@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24ab873f_de78fdcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-27T23:15:55Z",
+      "side": 1,
+      "message": "Yes. Unfortunately when searching buildbot we have to guess. The original parameters for where to guess were too restricitve (forced to be within 500 builds from the triggering build, but the farther back Flake Analyzer goes, the easier it is to hit that limit and return wrong results)",
+      "parentUuid": "3c504840_89c407fa",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfdd63e5_cc1e6fc7",
         "filename": "appengine/findit/dto/flakiness.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ca40b601_6eebcd11",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-27T23:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdd63e5_cc1e6fc7",
+      "range": {
+        "startLine": 15,
+        "startChar": 56,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0b16d2b_b4bb97e9",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a7c1265_7b27fa12",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-27T23:15:55Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "b0b16d2b_b4bb97e9",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 72
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
