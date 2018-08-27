@@ -98,14 +98,14 @@
     'implicit': True,  # Required by apache_beam
   },
   'docker': {
-    'version': '2.0.1',
     'build': '0',
-    'gs': '08f6444eaa8f51682e8cc6430a08e7fcc764f82a.tar.gz',
+    'gs': '4eb4c396d4185e19d86a2765a4e28dfba514dc2d.tar.gz',
+    'version': '3.5.0'
   },
   'docker_pycreds': {
     'build': '0',
-    'gs': '02e65f3b4a75bd65cd4c312835961d3551967454.tar.gz',
-    'version': '0.2.1',
+    'gs': 'f6f9d96037a3befc7b5647f9bc09882bc130e52d.tar.gz',
+    'version': '0.3.0',
     'implicit': True,  # Required by docker
   },
   'enum34': {
