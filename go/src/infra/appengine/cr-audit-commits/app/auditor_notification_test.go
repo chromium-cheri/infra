@@ -109,7 +109,7 @@ func TestNotifier(t *testing.T) {
 				rc := &RelevantCommit{
 					RepoStateKey:     rsk,
 					CommitHash:       "badc0de",
-					Status:           auditCompletedWithViolation,
+					Status:           auditCompletedWithActionRequired,
 					Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad", ""}},
 					CommitterAccount: "committer@test.com",
 					AuthorAccount:    "author@test.com",
@@ -194,7 +194,7 @@ func TestNotifier(t *testing.T) {
 			rc := &RelevantCommit{
 				RepoStateKey:     rsk,
 				CommitHash:       "badc0de",
-				Status:           auditCompletedWithViolation,
+				Status:           auditCompletedWithActionRequired,
 				Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad", ""}},
 				CommitterAccount: "committer@test.com",
 				AuthorAccount:    "author@test.com",
