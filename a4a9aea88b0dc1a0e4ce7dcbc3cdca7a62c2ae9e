@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b225f76_f8ec79aa",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-27T23:40:32Z",
+      "side": 1,
+      "message": "What are friends in Monorail? Also optional: make bug for this TODO?",
+      "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea7b127_280e06fb",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-27T23:40:32Z",
+      "side": 1,
+      "message": "Just confirming: do user views implement __lt__ so they can be used with sorted()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bff6c677_41007ed8",
         "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
         "patchSetId": 1
@@ -13,6 +53,24 @@
       "writtenOn": "2018-08-27T23:13:32Z",
       "side": 1,
       "message": "The markup for headings on this page is silly.  I did it this way for consistency with other headings.   If you want, I can redo all headings in this CL, or leave it for a follow-up.  They should be more like just \u003ch4\u003eUser groups\u003c/h4\u003e.",
+      "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50e12ae_0247d0eb",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-27T23:40:32Z",
+      "side": 1,
+      "message": "Consistency sgtm. It can all get redone in Polymer.",
+      "parentUuid": "bff6c677_41007ed8",
       "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
