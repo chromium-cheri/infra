@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7ff23812_000b0a38",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-08-27T21:06:34Z",
+      "side": 1,
+      "message": "You are correct, I did https://play.golang.com/p/GvWPoUojeHd to test this out. You can leave as is, or do what I suggested in that. Up to you.",
+      "parentUuid": "94a538ab_c5ab264e",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "973a872dcd4409f4159d039b3a31abb71da2d072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "289b0c57_5323434b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
         "patchSetId": 2
@@ -140,6 +164,30 @@
       "revId": "973a872dcd4409f4159d039b3a31abb71da2d072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4059e0ec_d40c7f01",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-08-27T21:06:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70e24b69_be684373",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "973a872dcd4409f4159d039b3a31abb71da2d072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
