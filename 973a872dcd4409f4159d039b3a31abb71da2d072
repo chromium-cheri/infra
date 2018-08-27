@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "eaac4da2_b150db74",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-08-27T22:09:45Z",
+      "side": 1,
+      "message": "Thanks for checking. Leaving as-is.",
+      "parentUuid": "7ff23812_000b0a38",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "973a872dcd4409f4159d039b3a31abb71da2d072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "289b0c57_5323434b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/gatekeeper.go",
         "patchSetId": 2
