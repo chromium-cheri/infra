@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c504840_89c407fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-27T21:37:36Z",
+      "side": 1,
+      "message": "This change makes it more likely to find the build, but still can\u0027t guarantee it, am I understanding it correctly?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdd63e5_cc1e6fc7",
+        "filename": "appengine/findit/dto/flakiness.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-27T21:37:36Z",
+      "side": 1,
+      "message": "Make them to be on the same line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 56,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b16d2b_b4bb97e9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-27T21:37:36Z",
+      "side": 1,
+      "message": "What\u0027s the point of sorting?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 72
+      },
+      "revId": "7fe5056c815fd698e1a82beb7b9d83bd61ad1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
