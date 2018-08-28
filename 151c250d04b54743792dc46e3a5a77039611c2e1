@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0cf82da_1aa2d2e7",
+        "filename": "appengine/monorail/proto/usergroup_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-28T17:53:05Z",
+      "side": 1,
+      "message": "Is this a type of group for hobbits?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "151c250d04b54743792dc46e3a5a77039611c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcfb753a_e49b3af0",
+        "filename": "appengine/monorail/templates/sitewide/group-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-28T17:53:05Z",
+      "side": 1,
+      "message": "This value doesn\u0027t seem to be used anywhere in this CL?",
+      "revId": "151c250d04b54743792dc46e3a5a77039611c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
