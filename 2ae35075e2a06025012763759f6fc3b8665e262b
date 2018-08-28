@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "587cbc76_25b75ac1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-28T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156cc85a_e543e3c6",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "2ae35075e2a06025012763759f6fc3b8665e262b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8be521f1_d72a1a6c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "so, i allowed this because Aviv is actively working here, but indeed TODO(username) is what we typically do. I\u0027m hoping tricium will start complaining about it soon.",
       "parentUuid": "a68e9307_09f13cdc",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "2ae35075e2a06025012763759f6fc3b8665e262b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0636da33_5f95804c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-28T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db791f20_af5061e3",
       "range": {
         "startLine": 37,
         "startChar": 3,
