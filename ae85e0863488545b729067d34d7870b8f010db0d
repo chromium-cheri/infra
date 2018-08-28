@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4515b6b9_15cd0777",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-28T20:07:11Z",
+      "side": 1,
+      "message": "add a comment why this is always True",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 44
+      },
+      "revId": "ae85e0863488545b729067d34d7870b8f010db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d957e5_08ecb11c",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-28T20:07:11Z",
+      "side": 1,
+      "message": "This looks fragile, how about _SHERIFF_CHROIMUM_LABEL.lower() in label.lower() or some basic operations to make this more general? (The trade off is it might also yield false positives). Generally optional imo",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 454,
+        "endChar": 40
+      },
+      "revId": "ae85e0863488545b729067d34d7870b8f010db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0e4cd4_e78c4a7b",
+        "filename": "appengine/findit/services/test/issue_tracking_service_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-28T20:07:11Z",
+      "side": 1,
+      "message": "Add a comment why this is always False",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "ae85e0863488545b729067d34d7870b8f010db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
