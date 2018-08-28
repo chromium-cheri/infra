@@ -61,5 +61,5 @@ class IsolatedTargetTest(TestCase):
                                    'Linux Builder', 'chromium.googlesource.com',
                                    'chromium/src', 'refs/heads/master', '',
                                    'browser_tests', 'a1b2c3d4', 55000)
-    self.assertEqual('https://ci.chromium.org/p/chromium/builds/10000',
+    self.assertEqual('https://ci.chromium.org/b/10000',
                      target.build_url)
