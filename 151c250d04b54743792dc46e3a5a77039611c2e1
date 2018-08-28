@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "358d122e_481f9afd",
+        "filename": "appengine/monorail/proto/usergroup_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T19:47:42Z",
+      "side": 1,
+      "message": "TODO(frodo): Rename \"user groups\" to \"fellowships\" :).",
+      "parentUuid": "c0cf82da_1aa2d2e7",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "151c250d04b54743792dc46e3a5a77039611c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcfb753a_e49b3af0",
         "filename": "appengine/monorail/templates/sitewide/group-detail-page.ezt",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2018-08-28T17:53:05Z",
       "side": 1,
       "message": "This value doesn\u0027t seem to be used anywhere in this CL?",
+      "revId": "151c250d04b54743792dc46e3a5a77039611c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb17afd_69bc6d2f",
+        "filename": "appengine/monorail/templates/sitewide/group-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T19:47:42Z",
+      "side": 1,
+      "message": "It is checked in servlet.py.  It was always needed, this servlet just never worked until now.",
+      "parentUuid": "fcfb753a_e49b3af0",
       "revId": "151c250d04b54743792dc46e3a5a77039611c2e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
