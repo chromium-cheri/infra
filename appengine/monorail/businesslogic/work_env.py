@@ -76,10 +76,14 @@ class WorkEnv(object):
       self.mc.profiler.EndPhase()
     return False  # Re-raise any exception in the with-block.
 
+  def _UserCanViewProject(self, project):
+    """Test if the user may view the given project."""
+    return permissions.UserCanViewProject(
+        self.mc.auth.user_pb, self.mc.auth.effective_ids, project)
+
   def _AssertUserCanViewProject(self, project):
     """Make sure the user may view the given project."""
-    if not permissions.UserCanViewProject(
-        self.mc.auth.user_pb, self.mc.auth.effective_ids, project):
+    if not self._UserCanViewProject(project):
       raise permissions.PermissionException(
           'User is not allowed to view this project')
 
@@ -210,6 +214,30 @@ class WorkEnv(object):
     self._AssertUserCanViewProject(project)
     return project
 
+  def GetProjectsByName(self, project_names, use_cache=True):
+    """Return the named project.
+
+    Args:
+      project_names: string names of the projects to retrieve.
+      use_cache: set to false when doing read-modify-write.
+
+    Returns:
+      The specified projects.
+    """
+    with self.mc.profiler.Phase('getting projects %r' % project_names):
+      projects = self.services.project.GetProjectsByName(
+          self.mc.cnxn, project_names, use_cache=use_cache)
+
+    if len(projects) != len(set(project_names)):
+      raise exceptions.NoSuchProjectException()
+
+    projects = {
+        project_name: project
+        for project_name, project in projects.iteritems()
+        if self._UserCanViewProject(project)}
+
+    return projects
+
   def GetProjectByName(self, project_name, use_cache=True):
     """Return the named project.
 
@@ -223,14 +251,12 @@ class WorkEnv(object):
     Raises:
       NoSuchProjectException: There is no project with that name.
     """
-    with self.mc.profiler.Phase('getting project %r' % project_name):
-      project = self.services.project.GetProjectByName(
-          self.mc.cnxn, project_name, use_cache=use_cache)
-    if not project:
-      raise exceptions.NoSuchProjectException()
+    projects = self.GetProjectsByName([project_name], use_cache)
+    if not projects:
+      raise permissions.PermissionException(
+          'User is not allowed to view this project')
 
-    self._AssertUserCanViewProject(project)
-    return project
+    return projects[project_name]
 
   def UpdateProject(
       self, project_id, summary=None, description=None,
