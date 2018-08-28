@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a5fa333_05cb597f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699e5410_6d88bcd0",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f94371_adfa05a2",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0775f267_8ed6979e",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:52:31Z",
+      "side": 1,
+      "message": "Very nice catch! Restore is better.",
+      "parentUuid": "76f94371_adfa05a2",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "31bc3f51_9794357c",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4d49a2_37e30775",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8e3fce4_a8009a08",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "96fda441_666e35cd",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e3fce4_a8009a08",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50d9a915_fe119a5f",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1aceb0_d19f9145",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d9a915_fe119a5f",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 2
+      },
+      "revId": "3fc7a4f5c4999edd55cfa8fb53107b7d3c9d5894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
