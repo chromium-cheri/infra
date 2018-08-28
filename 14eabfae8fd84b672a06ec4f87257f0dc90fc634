@@ -22,6 +22,30 @@
       "revId": "14eabfae8fd84b672a06ec4f87257f0dc90fc634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3135d6df_67832de2",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-28T23:31:00Z",
+      "side": 1,
+      "message": "From what I have seen there should always be an extension in the test names, that\u0027s also why we are able to generate test location from test name. \n\nI think an extension should only contain letters, but I think upper case may also possible. Changed the regex to include upper case letters as well.",
+      "parentUuid": "091b3472_4edacca5",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "14eabfae8fd84b672a06ec4f87257f0dc90fc634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
