@@ -22,6 +22,64 @@
       "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad87924_36cef15c",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T16:15:43Z",
+      "side": 1,
+      "message": "This should use settings.max_artifact_search_results_per_page.",
+      "parentUuid": "6350b199_8fbe7457",
+      "range": {
+        "startLine": 632,
+        "startChar": 4,
+        "endLine": 632,
+        "endChar": 20
+      },
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df524858_d31fc2d7",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T16:15:43Z",
+      "side": 1,
+      "message": "This might be a good place to validate some input assumptions:\n pagination.start should be \u003e\u003d 0\n max_items \u003e 0\nIf one of those fails validation, raise InputError with a descriptive error message.",
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42521a6b_688ed21d",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T16:15:43Z",
+      "side": 1,
+      "message": "Needs docstring.",
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
