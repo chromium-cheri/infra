@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e993a8d3_fc34ba8f",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-08-28T13:15:59Z",
+      "side": 1,
+      "message": "Yes, I also see that case also several others. This approach is a no go! In the unit tests, it failed the case for \"/*blockcomment*///comment\" because the commentWord can consist of multiple words if they have no whitespace in between and when I remove the characters, it errors the .index() that follows.\n\nI am now planning to use a different method.\nIn the loop, we break line using regex instead of Fields so we get the index range of each field.\n\"func (re *Regexp) FindAllStringIndex(s string, n int) [][]int\"\n\nThis regex would work https://regexr.com/3uj2v\nNow for \"scan all words\",\nWe can go straight with these indexes and pass it in the analyseWords, no extra steps.\n\nFor preprocessing step,\nWe still have the special characters, so we can still process states without issue. Before passing on the processed comment words to analyseWords, the startChar passed on will be \"actualStart + i\".\n\ne.g. for \"rabbit /*blockcomment*///comment\"\n\"blockcomment*///comment\" will be passed to analyse with startChar \u003d 8 (actual) + 2\nNow the stopidx is found properly as rest of function is independent.\nIn next turn\n\"comment\" is passed to analyse with startChar \u003d 8 (actual) + 19\nAnd rest of working happens.\n\nDoes it sound better? Also there is a tradeoff that splitting via regex is slightly slower than Fields, is it fine? :P\nAlso how do you format inline code text as monospace? `like this in markdown`",
+      "parentUuid": "cbbbfe28_46f1deee",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66e53f30_13a347eb",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cd193388_0203b983",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-08-28T13:15:59Z",
+      "side": 1,
+      "message": "Should I revert and make a seperate patch for this refactor?",
+      "parentUuid": "66e53f30_13a347eb",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 80
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e8a095e_80df4e9e",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 3
@@ -59,6 +107,24 @@
       "writtenOn": "2018-08-20T20:27:15Z",
       "side": 1,
       "message": "Excellent, removing the need for endChar is definitely a simplification here.",
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15917534_d5090136",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-08-28T13:15:59Z",
+      "side": 1,
+      "message": "Thanks! :)",
+      "parentUuid": "9e8a095e_80df4e9e",
       "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
