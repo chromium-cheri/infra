@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "091b3472_4edacca5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-28T23:23:30Z",
+      "side": 1,
+      "message": "Just to double-check, can we be certain that there will always be an extension, and that it will always contain only lowercase letters?",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "14eabfae8fd84b672a06ec4f87257f0dc90fc634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
