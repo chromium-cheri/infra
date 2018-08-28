@@ -474,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "85a61922_4ae36083",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-08-28T00:42:13Z",
+      "side": 1,
+      "message": "There isn\u0027t yet any code that quotascheduler integrates with that refers to anything by ID. If and when that eventuality occurs (it will likely be at some boundary between swarming and quotascheduler) then I think that layer can resolve this, and expose ID to clients outside of qslib.\n\nInternal consistency should supersede other conventions (which are, as far as this module is concerned, arbitrary). Indeed, the first setence of the rule that you site asks that words have a *consistent* case.\n\nAnyway, this discussion is not worth delaying the work over, and we can easily discuss and rename later.",
+      "parentUuid": "ac1d0f63_718f3d0b",
+      "range": {
+        "startLine": 128,
+        "startChar": 7,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "2ae35075e2a06025012763759f6fc3b8665e262b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea395ce_dd49bf38",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.proto",
         "patchSetId": 2
