@@ -91,8 +91,8 @@ class WorkEnv(object):
       raise permissions.PermissionException(
         'User lacks permission %r in project %s' % (perm, project.project_name))
 
-  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
-    """Make sure the user may view the issue."""
+  def _UserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Test if the user may view the issue."""
     project = self.GetProject(issue.project_id)
     config = self.GetProjectConfig(issue.project_id)
     granted_perms = tracker_bizobj.GetGrantedPerms(
@@ -101,6 +101,12 @@ class WorkEnv(object):
         self.mc.auth.effective_ids, self.mc.perms, project, issue,
         allow_viewing_deleted=allow_viewing_deleted,
         granted_perms=granted_perms)
+    return project, granted_perms, permit_view
+
+  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Make sure the user may view the issue."""
+    project, granted_perms, permit_view = self._UserCanViewIssue(
+        issue, allow_viewing_deleted)
     if not permit_view:
       raise permissions.PermissionException(
           'User is not allowed to view this issue')
@@ -556,18 +562,54 @@ class WorkEnv(object):
       exceptions.InputException: Something was not specified properly.
       exceptions.NoSuchIssueException: The issue does not exist.
     """
-    if project_id is None:
-      raise exceptions.InputException('No project specified')
     if local_id is None:
       raise exceptions.InputException('No issue local_id specified')
 
-    with self.mc.profiler.Phase('getting issue %r:%r' % (project_id, local_id)):
-      issue = self.services.issue.GetIssueByLocalID(
-          self.mc.cnxn, project_id, local_id, use_cache=use_cache)
+    issues = self.GetIssuesByLocalIDs(
+        project_id, [local_id], use_cache, allow_viewing_deleted)
 
-    self._AssertUserCanViewIssue(
-        issue, allow_viewing_deleted=allow_viewing_deleted)
-    return issue
+    logging.info(issues)
+    if not issues:
+      raise permissions.PermissionException(
+          'User is not allowed to view this issue')
+
+    return issues[0]
+
+  def GetIssuesByLocalIDs(
+      self, project_id, local_ids, use_cache=True,
+      allow_viewing_deleted=False):
+    """Return the specified issues
+
+    Args:
+      project_id: int project ID of the project that contains the issues.
+      local_id: int issues local id numbers.
+      use_cache: set to False when doing read-modify-write operations.
+      allow_viewing_deleted: set to True to return a deleted issue so that
+          an authorized user may undelete it.
+
+    Returns:
+      The specified Issue PBs.
+
+    Raises:
+      exceptions.InputException: Something was not specified properly.
+      exceptions.NoSuchIssueException: The issue does not exist.
+    """
+    if project_id is None:
+      raise exceptions.InputException('No project specified')
+
+    with self.mc.profiler.Phase('getting issues %r:%r' % (
+        project_id, local_ids)):
+      issues = self.services.issue.GetIssuesByLocalIDs(
+          self.mc.cnxn, project_id, local_ids, use_cache=use_cache)
+
+    if len(issues) != len(local_ids):
+      raise exceptions.NoSuchIssueException()
+
+    issues = [
+        issue for issue in issues
+        if self._UserCanViewIssue(issue, allow_viewing_deleted)[-1]]
+
+    return issues
 
   def GetRelatedIssueRefs(self, issue):
     """Return a dict {iid: (project_name, local_id)} for all related issues."""
