@@ -22,6 +22,30 @@
       "revId": "049862964a9a59275aa9aadc260c1cdc79aa7427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354c1e74_6ecede3f",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-28T23:17:45Z",
+      "side": 1,
+      "message": "Changed it to `(pre Sept. 2018)` to be more vague, as we don\u0027t know if we\u0027ll be able to deploy tomorrow.",
+      "parentUuid": "916e9708_a8e8b7ea",
+      "range": {
+        "startLine": 71,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "049862964a9a59275aa9aadc260c1cdc79aa7427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
