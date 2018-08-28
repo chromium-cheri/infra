@@ -22,6 +22,30 @@
       "revId": "3d3315f37151986dad769740ac1f566d5991a242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a27dd78_14b18c30",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-28T18:46:34Z",
+      "side": 1,
+      "message": "No, neither git cl format nor make format removes them, that\u0027s so weird, I remember they worked before. I\u0027ll manually remove them.",
+      "parentUuid": "2178b144_a7092b18",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 4
+      },
+      "revId": "3d3315f37151986dad769740ac1f566d5991a242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
