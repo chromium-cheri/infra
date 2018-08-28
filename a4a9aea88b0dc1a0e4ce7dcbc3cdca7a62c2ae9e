@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e414f944_a19ca6c5",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T00:35:33Z",
+      "side": 1,
+      "message": "Good suggestion.  See https://bugs.chromium.org/p/monorail/issues/detail?id\u003d4202\u0026q\u003d4202",
+      "parentUuid": "8b225f76_f8ec79aa",
+      "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aea7b127_280e06fb",
         "filename": "appengine/monorail/sitewide/userprofile.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2018-08-27T23:40:32Z",
       "side": 1,
       "message": "Just confirming: do user views implement __lt__ so they can be used with sorted()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "a4a9aea88b0dc1a0e4ce7dcbc3cdca7a62c2ae9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36b096e_b6a52f27",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-28T00:35:33Z",
+      "side": 1,
+      "message": "Doh.  Fixed.",
+      "parentUuid": "aea7b127_280e06fb",
       "range": {
         "startLine": 62,
         "startChar": 25,
