@@ -386,6 +386,15 @@ class WorkEnvTest(unittest.TestCase):
       with self.work_env as we:
         _actual = we.GetIssueByLocalID(789, 1)
 
+  def testGetIssueByLocalID_NoPermission(self):
+    """We reject attempts to get an issue we don't have permission to."""
+    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
+    issue.labels = ['Restrict-View-CoreTeam']
+    self.services.issue.TestAddIssue(issue)
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        _actual = we.GetIssueByLocalID(789, 1)
+
   def testGetRelatedIssueRefs_None(self):
     """We handle issues that have no related issues."""
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L)
@@ -619,7 +628,16 @@ class WorkEnvTest(unittest.TestCase):
 
   # FUTURE: CreateComment()
 
-  def testGetIssueComments_Normal(self):
+  def testListIssueComments_NoPermission(self):
+    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
+    issue.labels = ['Restrict-View-CoreTeam']
+    self.services.issue.TestAddIssue(issue)
+
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        _actual_comments = we.ListIssueComments(issue)
+
+  def testListIssueComments_Normal(self):
     """We can get an existing issue by project_id and local_id."""
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
     self.services.issue.TestAddIssue(issue)
