@@ -392,7 +392,7 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.TestAddIssue(issue)
 
     with self.work_env as we:
-      actual = we.GetRelatedIssueRefs(issue)
+      actual = we.GetRelatedIssueRefs([issue])
 
     self.assertEqual({}, actual)
 
@@ -411,7 +411,7 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.TestAddIssue(better)
 
     with self.work_env as we:
-      actual = we.GetRelatedIssueRefs(issue)
+      actual = we.GetRelatedIssueRefs([issue])
 
     self.assertEqual(
         {sooner.issue_id: ('proj', 2),
