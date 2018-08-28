@@ -37,6 +37,10 @@ class MrEditField extends Polymer.Element {
         type: String,
         computed: '_computeInitialValue(initialValues)',
       },
+      _inputType: {
+        type: String,
+        computed: '_computeInputType(type)',
+      },
       // Set to true if a field uses a standard input instead of any sort of
       // fancier edit type.
       _fieldIsBasic: {
@@ -78,13 +82,13 @@ class MrEditField extends Polymer.Element {
 
   getValuesAdded() {
     if (!this.multi && !this.getValue().length) return [];
-    return fltHelpers.arrayDifference(this.getValues(), this.initialValues,
+    return mrHelpers.arrayDifference(this.getValues(), this.initialValues,
       this._equalsIgnoreCase);
   }
 
   getValuesRemoved() {
     if (!this.multi && this.getValue().length > 0) return [];
-    return fltHelpers.arrayDifference(this.initialValues, this.getValues(),
+    return mrHelpers.arrayDifference(this.initialValues, this.getValues(),
       this._equalsIgnoreCase);
   }
 
@@ -116,7 +120,7 @@ class MrEditField extends Polymer.Element {
   // TODO(zhangtiff): We want to gradually make this list longer as we handle
   // all custom input cases.
   _computeFieldIsBasic(type) {
-    return !(this._fieldIsEnum(type));
+    return !this._fieldIsEnum(type);
   }
 
   _fieldIsDate(type) {
@@ -145,6 +149,12 @@ class MrEditField extends Polymer.Element {
 
   _computeInitialValue(values) {
     return values.join(',');
+  }
+
+  _computeInputType(type) {
+    if (this._fieldIsInt(type)) return 'number';
+    if (this._fieldIsDate(type)) return 'date';
+    return 'text';
   }
 
   _getInput() {
