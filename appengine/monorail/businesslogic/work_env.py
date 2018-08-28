@@ -91,8 +91,8 @@ class WorkEnv(object):
       raise permissions.PermissionException(
         'User lacks permission %r in project %s' % (perm, project.project_name))
 
-  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
-    """Make sure the user may view the issue."""
+  def _UserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Check if the user can view the current issue."""
     project = self.GetProject(issue.project_id)
     config = self.GetProjectConfig(issue.project_id)
     granted_perms = tracker_bizobj.GetGrantedPerms(
@@ -101,10 +101,17 @@ class WorkEnv(object):
         self.mc.auth.effective_ids, self.mc.perms, project, issue,
         allow_viewing_deleted=allow_viewing_deleted,
         granted_perms=granted_perms)
-    if not permit_view:
+    if permit_view:
+      return project, granted_perms
+    return False
+
+  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Make sure the user may view the issue."""
+    result = self._UserCanViewIssue(issue, allow_viewing_deleted)
+    if not result:
       raise permissions.PermissionException(
           'User is not allowed to view this issue')
-    return project, granted_perms
+    return result
 
   def _AssertPermInIssue(self, issue, perm):
     """Make sure the user may use perm on the given issue."""
@@ -501,6 +508,28 @@ class WorkEnv(object):
       # current issue.
       prev_iid, cur_index, next_iid = pipeline.DetermineIssuePosition(issue)
       return prev_iid, cur_index, next_iid, pipeline.total_count
+
+  def GetIssuesDict(self, issue_ids, use_cache=True,
+                    allow_viewing_deleted=False):
+    """Return the specified issue.
+
+    Args:
+      issue_ids: int global issue IDs.
+      use_cache: set to false to ensure fresh issues.
+      allow_viewing_deleted: set to true to allow user to view a deleted issues.
+
+    Returns:
+      The requested Issue PBs.
+    """
+    with self.mc.profiler.Phase('getting issues %r' % issue_ids):
+      issues = self.services.issue.GetIssuesDict(
+          self.mc.cnxn, issue_ids, use_cache=use_cache)
+
+    issues = {
+        issue_id: issue
+        for issue_id, issue in issues.iteritems()
+        if self._UserCanViewIssue(issue, allow_viewing_deleted)}
+    return issues
 
   def GetIssue(self, issue_id, use_cache=True, allow_viewing_deleted=False):
     """Return the specified issue.

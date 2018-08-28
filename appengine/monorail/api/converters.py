@@ -807,6 +807,19 @@ def ConvertHotlist(hotlist, users_by_id):
   return result
 
 
+def ConvertHotlistItem(hotlist_item, issues_by_id, users_by_id):
+  issue = issues_by_id[hotlist_item.issue_id]
+  issue_ref = ConvertIssueRef((issue.project_name, issue.local_id))
+  adder_ref = ConvertUserRef(hotlist_item.adder_id, None, users_by_id)
+  result = features_objects_pb2.HotlistItem(
+      issue_ref=issue_ref,
+      rank=hotlist_item.rank,
+      adder_ref=adder_ref,
+      added_timestamp=hotlist_item.date_added,
+      note=hotlist_item.note)
+  return result
+
+
 def ConvertValueAndWhy(value_and_why):
   return common_pb2.ValueAndWhy(
       value=value_and_why.get('value'),
