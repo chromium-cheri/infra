@@ -12,6 +12,7 @@ from api.api_proto import features_prpc_pb2
 from businesslogic import work_env
 from features import features_bizobj
 from framework import framework_views
+from framework import paginate
 
 
 class FeaturesServicer(monorail_servicer.MonorailServicer):
@@ -74,4 +75,36 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
       star_count = we.GetHotlistStarCount(hotlist_id)
 
     result = features_pb2.StarHotlistResponse(star_count=star_count)
+    return result
+
+  @monorail_servicer.PRPCMethod
+  def ListHotlistIssues(self, mc, request):
+    hotlist_id = converters.IngestHotlistRef(
+        mc.cnxn, self.services.user, self.services.features,
+        request.hotlist_ref)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      hotlist_items = we.GetHotlist(hotlist_id).items
+      issue_ids = [item.issue_id for item in hotlist_items]
+      issues_by_id = we.GetIssuesDict(issue_ids)
+
+    with mc.profiler.Phase('making user views'):
+      users_involved = [item.adder_id for item in hotlist_items]
+      users_by_id = framework_views.MakeAllUserViews(
+          mc.cnxn, self.services.user, users_involved)
+      framework_views.RevealAllEmailsToMembers(mc.auth, None, users_by_id)
+
+    hotlist_items = [
+        hotlist_item for hotlist_item in hotlist_items
+        if hotlist_item.issue_id in issues_by_id]
+
+    start, max_items = converters.IngestPagination(request.pagination)
+    pagination = paginate.ArtifactPagination(
+        hotlist_items, max_items, start, None, None)
+
+    hotlist_items = [
+        converters.ConvertHotlistItem(
+            hotlist_item, issues_by_id, users_by_id)
+        for hotlist_item in pagination.visible_results]
+    result = features_pb2.ListHotlistIssuesResponse(issues=hotlist_items)
     return result
