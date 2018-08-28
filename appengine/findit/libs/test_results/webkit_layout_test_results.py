@@ -56,6 +56,7 @@ NON_TEST_OUTCOME_EXPECTATIONS = ('REBASELINE', 'SKIP', 'SLOW', 'WONTFIX')
 _BASE_FILE_PATH = 'third_party/WebKit/LayoutTests'
 
 _VIRTUAL_TEST_NAME_PATTERN = re.compile(r'^virtual/[^/]+/(.*)$')
+_TEST_FILE_PATTERN = re.compile(r'^(([^/]+/)+[^/]+\.\w+).*$')
 
 
 class WebkitLayoutTestResults(BaseTestResults):
@@ -173,9 +174,18 @@ class WebkitLayoutTestResults(BaseTestResults):
     if not self.DoesTestExist(test_name):
       return None, 'test_location not found for %s.' % test_name
 
-    match = _VIRTUAL_TEST_NAME_PATTERN.match(test_name)
-    if match:
-      test_name = match.group(1)
+    # Removes virtual layer and the layer after it from test name if exists.
+    # For example: change 'virtual/abc/def/g.html' to 'def/g.html'
+    virtual_test_match = _VIRTUAL_TEST_NAME_PATTERN.match(test_name)
+    if virtual_test_match:
+      test_name = virtual_test_match.group(1)
+
+    # Removes any additional info after filename extension if exist.
+    # For example: change 'def/g.html?5000-6000' to 'def/g.html'
+    test_file_match = _TEST_FILE_PATTERN.match(test_name)
+    if test_file_match:
+      test_name = test_file_match.group(1)
+
     return {
         'line': None,
         'file': '%s/%s' % (_BASE_FILE_PATH, test_name),
