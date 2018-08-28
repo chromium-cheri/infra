@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "fe5ec717_5538e834",
+        "filename": "appengine/monorail/api/api_proto/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "Thanks for doing this, I did not foresee the need for this so quickly!",
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94fa5388_cc8f025f",
+        "filename": "appengine/monorail/api/api_proto/features.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "4",
+      "range": {
+        "startLine": 61,
+        "startChar": 23,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a457a1_e8a1edab",
+        "filename": "appengine/monorail/api/api_proto/features.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "can we call this \u0027item\u0027? or \u0027hotlist_item\u0027?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68733bd_9d4d9788",
+        "filename": "appengine/monorail/api/api_proto/features_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "Why are we doing IssueRef rather than Issue?\nWhen displaying the issues in the hotlist, where will we be getting all the info we need to display the issue fields? eg. issue owner, cc, custom field values, status, etc.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6350b199_8fbe7457",
         "filename": "appengine/monorail/api/converters.py",
         "patchSetId": 2
@@ -77,6 +163,52 @@
       "writtenOn": "2018-08-28T16:15:43Z",
       "side": 1,
       "message": "Needs docstring.",
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f839640d_b0332774",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "nit: I think changing \u0027result\u0027 -\u003e \u0027project, granted_perms\u0027 would improve readability. \nI know it\u0027s just a quick glance to see what _UserCanViewIssue returns, but I think it shouldn\u0027t be necessary for someone to have to look at another function to know what the current function returns.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c227bb59_575358aa",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-08-28T21:52:03Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 519,
+        "startChar": 63,
+        "endLine": 519,
+        "endChar": 64
+      },
       "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
