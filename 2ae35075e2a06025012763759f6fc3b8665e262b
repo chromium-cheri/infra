@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "17b0dd46_002c9765",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-28T00:21:33Z",
+      "side": 1,
+      "message": "I\u0027ll defer to tandrii for a second opinion, but I am against this.\n\nIt is a bigger pain to have to remember that something is Id because it came from package X and package X also contains protobufs, than it is to remember that something is Id because it is a protobuf.  Generally, it is very easy to tell if something is a protobuf because everything is a pointer, but there is no way to tell a priori if a package contains protobufs and thus uses the Id scheme except by looking it up.  I also think it\u0027s easier to remember if a struct is a protobuf than if a package contains a protobuf.",
+      "parentUuid": "a3733555_0fb5357a",
+      "range": {
+        "startLine": 128,
+        "startChar": 7,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "2ae35075e2a06025012763759f6fc3b8665e262b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea395ce_dd49bf38",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.proto",
         "patchSetId": 2
