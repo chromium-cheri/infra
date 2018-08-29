@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "7555ba69_564dec74",
+        "filename": "packages/shared_with_appengine/proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T22:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca44bf03_81586454",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e97625d6_c28cdda4",
         "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
         "patchSetId": 9
@@ -105,6 +123,24 @@
       "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79eaa33_4924dd49",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T22:39:17Z",
+      "side": 1,
+      "message": "Keeping it in swarming to maintain the same directory structure as appengine/cr-buildbucket",
+      "parentUuid": "e97625d6_c28cdda4",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +240,24 @@
       "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a37aba_1a3259a4",
+        "filename": "packages/shared_with_appengine/swarming/test/flatten_swarmingcfg_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T22:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9de333_7c201aa5",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
