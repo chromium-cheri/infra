@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eabc43cc_0225b7bd",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-29T23:43:00Z",
+      "side": 1,
+      "message": "We need to figure out how to handle this more properly though. It seems at least we\u0027d better have some monitoring in place for such failures.",
+      "range": {
+        "startLine": 334,
+        "startChar": 27,
+        "endLine": 334,
+        "endChar": 40
+      },
+      "revId": "df7348e19769a8611606a074dff99fbbb865bf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
