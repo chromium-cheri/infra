@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca930521_6f317785",
+        "filename": "packages/shared_with_appengine/proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T20:15:49Z",
+      "side": 1,
+      "message": "this is specific to buildbucket, while the symlink is packages/shared_with_appengine which is not specific to buildbucket.\n\ni think this symlink should be packages/shared_with_appengine/buildbucket/proto",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e97625d6_c28cdda4",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T20:15:49Z",
+      "side": 1,
+      "message": "i think it should be in packages/shard_with_appengine/buildbucket/...\nbecause it is more specific to buildbucket than to swarming",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9424c4bf_041fbc0a",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T20:15:49Z",
+      "side": 1,
+      "message": "bulidbucket builders",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 58
+      },
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad0a8cd_96b568a0",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T20:15:49Z",
+      "side": 1,
+      "message": "two blank lines between top-level statements",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9de333_7c201aa5",
+        "filename": "packages/shared_with_appengine/swarming/test/flatten_swarmingcfg_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T20:15:49Z",
+      "side": 1,
+      "message": "remove one line",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
