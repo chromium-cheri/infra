@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9ce9ed1b_5be80319",
+        "filename": "packages/shared_with_appengine/proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T20:25:23Z",
+      "side": 1,
+      "message": "How\u0027s about I rename it to \"shared-with-cr-buildbucket\"?\nNow that I\u0027m only sharing the config flattening code, the sharing is strictly with appengine/cr-buildbucket",
+      "parentUuid": "ca930521_6f317785",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e97625d6_c28cdda4",
         "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
         "patchSetId": 9
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "d3ae3a32_cacc823e",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T20:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9424c4bf_041fbc0a",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 58
+      },
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad0a8cd_96b568a0",
         "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
         "patchSetId": 9
@@ -73,6 +115,24 @@
       "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0bfb97_45fe0009",
+        "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T20:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad0a8cd_96b568a0",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
