@@ -52,6 +52,24 @@
       "revId": "a8186ff1eb30cee101781d25b1ed67cf7b9ef17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc5ac792_fc793000",
+        "filename": "appengine/monorail/elements/mr-flipper/mr-flipper.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T00:20:03Z",
+      "side": 0,
+      "message": "Oh, that makes sense. Just played around a bit and this seems to be consistent: https://codepen.io/anon/pen/ZMpbzg \n\nIt seems inherit goes up the dom tree until it finds whichever parent first has the inherited property set. I don\u0027t use inherit often, so it\u0027s not something I\u0027ve run into much. Neat.",
+      "parentUuid": "a8f304ed_55ccaf6e",
+      "revId": "a8186ff1eb30cee101781d25b1ed67cf7b9ef17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
