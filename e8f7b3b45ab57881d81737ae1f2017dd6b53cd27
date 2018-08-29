@@ -34,6 +34,47 @@
       "revId": "e8f7b3b45ab57881d81737ae1f2017dd6b53cd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da1d641_332bdb30",
+        "filename": "packages/shared_with_cr-buildbucket/.coveragerc",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T23:20:52Z",
+      "side": 1,
+      "message": "what we have here is ok",
+      "parentUuid": "52958fd8_ef5e049a",
+      "revId": "e8f7b3b45ab57881d81737ae1f2017dd6b53cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39ba196b_cb6b35fd",
+        "filename": "packages/shared_with_cr-buildbucket/.coveragerc",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-29T23:20:52Z",
+      "side": 1,
+      "message": "outdated?",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "e8f7b3b45ab57881d81737ae1f2017dd6b53cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
