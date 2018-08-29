@@ -40,6 +40,15 @@ def SetAppEnginePaths(root_dir=None):
 
 def SetUpSystemPaths(root_dir=None):  # pragma: no cover
   """Inserts root path, first_party, third_party and appengine sdk paths."""
+  # Use infra/ENV/bin/python if not.
+  infra_ENV_bin_python = os.path.abspath(
+      os.path.join(
+          os.path.dirname(__file__), os.path.pardir, os.path.pardir,
+          os.path.pardir, 'ENV', 'bin', 'python'))
+  current_python = os.path.abspath(sys.executable)
+  if infra_ENV_bin_python != current_python:
+    sys.exit(subprocess.call([infra_ENV_bin_python] + sys.argv))
+
   # If no root directory is provided, default to findit root directory.
   root_dir = root_dir or os.path.realpath(
       os.path.join(os.path.dirname(__file__), os.path.pardir))
@@ -134,8 +143,8 @@ def RunTasks(tasks):  # pragma: no cover
   result_semaphore = threading.Semaphore(0)
   # Push task to task queue for execution.
   for task in tasks:
-    TASK_QUEUE.put((task['function'], task.get('args', []), task.get(
-        'kwargs', {}), result_semaphore))
+    TASK_QUEUE.put((task['function'], task.get('args', []),
+                    task.get('kwargs', {}), result_semaphore))
 
   # Wait until all tasks to be executed.
   for _ in tasks:
