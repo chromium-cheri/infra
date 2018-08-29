@@ -56,3 +56,12 @@ func TestUnmarshalInitializesBotInfo(t *testing.T) {
 		t.Errorf("Got %v, expected %v", bi, exp)
 	}
 }
+
+func TestUnmarshalInvalidData(t *testing.T) {
+	t.Parallel()
+	var bi BotInfo
+	err := Unmarshal([]byte("asdf"), &bi)
+	if err == nil {
+		t.Errorf(`Unmarshal("asdf"); expected error`)
+	}
+}
