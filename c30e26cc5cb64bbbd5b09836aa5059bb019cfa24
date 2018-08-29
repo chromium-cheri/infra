@@ -46,6 +46,30 @@
       "revId": "c30e26cc5cb64bbbd5b09836aa5059bb019cfa24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dda820e_554db808",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T18:27:07Z",
+      "side": 1,
+      "message": "YOur reasoning makes sense, but since I don\u0027t know how ndb operates and yet I can imagine a scenario where fix above won\u0027t help:\n\ndef cached_read():\n  value \u003d _read_cache_or_ds()  # which may read stale data from cache\n  _update_cache(value)  # and perpetuate bad data",
+      "parentUuid": "27a56ae1_8d962974",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "c30e26cc5cb64bbbd5b09836aa5059bb019cfa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
