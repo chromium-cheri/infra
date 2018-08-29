@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4323c51f_b2579bf5",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-08-29T18:27:17Z",
+      "side": 1,
+      "message": "I made loading more programmatic so that it didn\u0027t turn into spaghetti, PTAL",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
