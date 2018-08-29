@@ -12,6 +12,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"strconv"
+	"sync"
 	"time"
 
 	"golang.org/x/net/context"
@@ -416,60 +417,71 @@ func updateIncremental(c context.Context, incr *model.AggregateResult) error {
 		err  error
 	}, len(names))
 
+	var wg sync.WaitGroup
+
 	for i, name := range names {
-		p.Name = name
-		tf, err := getTestFileAlt(c, p, u.DeprecatedMaster)
-		if err != nil {
-			if _, ok := err.(ErrNoMatches); ok {
+		p, i, name := p, i, name
+		wg.Add(1)
+
+		go func() {
+			defer wg.Done()
+
+			p.Name = name
+			tf, err := getTestFileAlt(c, p, u.DeprecatedMaster)
+			if err != nil {
+				if _, ok := err.(ErrNoMatches); ok {
+					files[i].tf = createEmptyAggregateTestFileEntity(p)
+					return
+				}
+				logging.WithError(err).Errorf(c, "updateIncremental: getTestFileAlt")
+				files[i].err = err
+				return
+			}
+
+			reader, err := tf.DataReader(c)
+			if err != nil {
+				logging.WithError(err).Errorf(c, "updateIncremental: GetData")
+				files[i].err = err
+				return
+			}
+			var a model.AggregateResult
+
+			logging.Debugf(c, "start json decode %s", name)
+			if err := json.NewDecoder(reader).Decode(&a); err != nil || tf.Builder != a.Builder {
+				if err != nil {
+					logging.WithError(err).Warningf(c, "updateIncremental: unmarshal TestFile data. Deleting corrupted entity.")
+					files[i].err = statusError{err, http.StatusBadRequest}
+				} else {
+					logging.Warningf(c, "Builder in TestFile entity for aggregated file "+
+						"does not match data in linked JSON file. Deleting corrupted entity.")
+				}
+
+				// Try to delete data entities linked to the corrupted aggregate file.
+				if err = datastore.Delete(c, tf.DataKeys); err != nil {
+					logging.WithError(err).Warningf(
+						c, "Failed to delete data keys linked with corrupted entity")
+				}
+
+				// Delete entity for the corrupted aggregate file.
+				err = datastore.Delete(c, datastore.KeyForObj(c, tf))
+				if err != nil {
+					logging.WithError(err).Errorf(c, "updateIncremental: delete entity")
+					files[i].err = statusError{err, http.StatusInternalServerError}
+					return
+				}
+
+				// Create a new empty entity.
 				files[i].tf = createEmptyAggregateTestFileEntity(p)
-				continue
+				return
 			}
-			logging.WithError(err).Errorf(c, "updateIncremental: getTestFileAlt")
-			files[i].err = err
-			continue
-		}
+			logging.Debugf(c, "end json decode %s", name)
 
-		reader, err := tf.DataReader(c)
-		if err != nil {
-			logging.WithError(err).Errorf(c, "updateIncremental: GetData")
-			files[i].err = err
-			continue
-		}
-		var a model.AggregateResult
-
-		logging.Debugf(c, "start json decode %s", name)
-		if err := json.NewDecoder(reader).Decode(&a); err != nil || tf.Builder != a.Builder {
-			if err != nil {
-				logging.WithError(err).Warningf(c, "updateIncremental: unmarshal TestFile data. Deleting corrupted entity.")
-				files[i].err = statusError{err, http.StatusBadRequest}
-			} else {
-				logging.Warningf(c, "Builder in TestFile entity for aggregated file "+
-					"does not match data in linked JSON file. Deleting corrupted entity.")
-			}
-
-			// Try to delete data entities linked to the corrupted aggregate file.
-			if err = datastore.Delete(c, tf.DataKeys); err != nil {
-				logging.WithError(err).Warningf(
-					c, "Failed to delete data keys linked with corrupted entity")
-			}
-
-			// Delete entity for the corrupted aggregate file.
-			err = datastore.Delete(c, datastore.KeyForObj(c, tf))
-			if err != nil {
-				logging.WithError(err).Errorf(c, "updateIncremental: delete entity")
-				files[i].err = statusError{err, http.StatusInternalServerError}
-				continue
-			}
-
-			// Create a new empty entity.
-			files[i].tf = createEmptyAggregateTestFileEntity(p)
-			continue
-		}
-		logging.Debugf(c, "end json decode %s", name)
-
-		files[i].tf = tf
-		files[i].aggr = &a
+			files[i].tf = tf
+			files[i].aggr = &a
+		}()
 	}
+
+	wg.Wait()
 
 	for idx, file := range files {
 		if file.err != nil {
