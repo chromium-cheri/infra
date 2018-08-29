@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72f92e4d_182f7c8f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-29T17:58:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t raise NoSuchProjectException if the client requests a non-existent project name.  You could do:\nfor pn in project_names:\n  if pn not in projects:\n    raise exceptions.NoSuchProjectException(\u0027Project %r not found\u0027 % pn)",
+      "revId": "c980f25757269121a77f9805264052ae633b5a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0fe0e4_51df79f2",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-29T17:58:05Z",
+      "side": 1,
+      "message": "Can you add a comment to explain the purpose of these new statements?\nI think that you are filtering out non-existent projects.",
+      "revId": "c980f25757269121a77f9805264052ae633b5a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
