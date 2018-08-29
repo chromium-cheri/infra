@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e34a612_76016409",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-29T17:20:29Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "e8e481ad_8eb985a3",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb7a77c7_a530550f",
         "filename": "appengine/findit/services/monitoring.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3840bc53_26121e27",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-29T17:20:29Z",
+      "side": 1,
+      "message": "Yes, \u0027cq false rejection\u0027 alone is confusing, but should be OK in the context of flake detection. Added \u0027cq hidden flake\u0027.",
+      "parentUuid": "fb7a77c7_a530550f",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c716cac_bac8d9cb",
         "filename": "appengine/findit/services/monitoring.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3898a99e_a168bc33",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-29T17:20:29Z",
+      "side": 1,
+      "message": "We\u0027re not sure if we want to file bug for hidden flakes yet, there are just too many of them, filing bugs for them might create too much noise.",
+      "parentUuid": "9c716cac_bac8d9cb",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
