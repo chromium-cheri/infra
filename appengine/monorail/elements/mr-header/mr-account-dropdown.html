@@ -8,6 +8,10 @@
         margin: 0 4px;
         color: #0000cc;
       }
+      a.signin {
+        font-weight: bold;
+        margin: 0 8px;
+      }
     </style>
 
     <template is="dom-if" if="[[email]]">
@@ -16,7 +20,7 @@
       </mr-dropdown>
     </template>
     <template is="dom-if" if="[[!email]]">
-      <a href="[[loginUrl]]" style="font-weight: bold;">Sign in</a>
+      <a href="[[loginUrl]]" class="signin">Sign in</a>
     </template>
 
   </template>
