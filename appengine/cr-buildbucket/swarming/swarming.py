@@ -52,6 +52,7 @@ from third_party import annotations_pb2
 
 from . import isolate
 from . import swarmingcfg as swarmingcfg_module
+from . import flatten_swarmingcfg
 from proto.config import project_config_pb2
 import buildtags
 import config
@@ -264,7 +265,7 @@ def _prepare_builder_config(builder_cfg, swarming_param):
     ctx = validation.Context.raise_on_error(
         exc_type=errors.InvalidInputError,
         prefix='swarming.override_builder_cfg parameter: ')
-    swarmingcfg_module.merge_builder(result, override_builder_cfg)
+    flatten_swarmingcfg.merge_builder(result, override_builder_cfg)
     swarmingcfg_module.validate_builder_cfg(result, [], True, ctx)
   return result
 

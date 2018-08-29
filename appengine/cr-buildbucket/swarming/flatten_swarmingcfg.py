@@ -1,0 +1,1 @@
+../../../packages/shared_with_appengine/swarming/flatten_swarmingcfg.py
