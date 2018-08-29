@@ -16,6 +16,24 @@
       "revId": "e8f7b3b45ab57881d81737ae1f2017dd6b53cd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52958fd8_ef5e049a",
+        "filename": "packages/shared_with_cr-buildbucket/.coveragerc",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T22:57:49Z",
+      "side": 1,
+      "message": "No, I meant to call it what I have here.\nAre you asking me to rename it to packages/cr-buildbucket/?",
+      "parentUuid": "81ed1f9b_8dcc9a31",
+      "revId": "e8f7b3b45ab57881d81737ae1f2017dd6b53cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
