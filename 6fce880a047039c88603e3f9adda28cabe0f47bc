@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46993289_908403b9",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-29T23:46:26Z",
+      "side": 1,
+      "message": "is super() needed here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2954cb3e_6f9861ec",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-29T23:46:26Z",
+      "side": 1,
+      "message": "should we still return a description if the culprit url is None? Is this even possible?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea36ea1d_0bac8e0b",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-29T23:46:26Z",
+      "side": 1,
+      "message": "add assert message",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e4b147_89fc2746",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-29T23:46:26Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
