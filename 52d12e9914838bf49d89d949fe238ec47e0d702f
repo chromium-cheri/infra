@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "c86f3b53_9de3106d",
+        "filename": "packages/shared_with_appengine/proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-29T23:32:13Z",
+      "side": 1,
+      "message": "Ah you\u0027re right. I apologize, I\u0027m not at my best today.\nChanged to packages/cr-buildbucket/. I like shorter names, all else being equal, and I don\u0027t think the shared_with_ is really all that helpful.",
+      "parentUuid": "e0b927d4_47a39fed",
+      "revId": "52d12e9914838bf49d89d949fe238ec47e0d702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e97625d6_c28cdda4",
         "filename": "packages/shared_with_appengine/swarming/flatten_swarmingcfg.py",
         "patchSetId": 9
