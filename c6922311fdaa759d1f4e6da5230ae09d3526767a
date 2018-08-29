@@ -320,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "0f200a38_65cacc23",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-08-29T21:59:27Z",
+      "side": 1,
+      "message": "I was meaning ___Source as \u0027FillInTheBlankSource\u0027, not a special syntax or leading underscore :)",
+      "parentUuid": "db5c185b_0cdd4247",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28dfe31c_7e881e3f",
         "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
         "patchSetId": 2
