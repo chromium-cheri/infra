@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a801c8c9_9a894502",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-29T18:39:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure how much of an issue performance might be, but I suspect that it\u0027s fine if it\u0027s a bit slower, as long as it\u0027s correct and makes sense.\n\nFormatting text as monospace in Gerrit code review comments is done by indenting lines in a paragraph, e.g. by 4 spaces.",
+      "parentUuid": "e993a8d3_fc34ba8f",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66e53f30_13a347eb",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Should I revert and make a seperate patch for this refactor?",
       "parentUuid": "66e53f30_13a347eb",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 80
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d97c172_24037ff6",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-08-29T18:39:23Z",
+      "side": 1,
+      "message": "I think that might be good, but I don\u0027t have a very strong opinion about this.",
+      "parentUuid": "cd193388_0203b983",
       "range": {
         "startLine": 153,
         "startChar": 44,
