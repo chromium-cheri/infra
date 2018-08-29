@@ -266,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "7d5b6c48_74aea361",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-29T17:43:26Z",
+      "side": 1,
+      "message": "Good point.  I forgot that we used unsigned ints.",
+      "parentUuid": "202ca2cf_107f8751",
+      "revId": "d1c22151eb558aadfc426a7523b36e6b122e3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42521a6b_688ed21d",
         "filename": "appengine/monorail/api/features_servicer.py",
         "patchSetId": 2
