@@ -3,22 +3,23 @@
 # found in the LICENSE file.
 
 import json
-
-from components import utils
-utils.fix_protobuf_package()
+import logging
+import unittest
 
 from google import protobuf
 
-from components import config as config_component
-from testing_utils import testing
+from components.config import validation_context
 
 from proto.config import project_config_pb2
 from proto.config import service_config_pb2
-from test import config_test
 from swarming import swarmingcfg
 
 
-class ProjectCfgTest(testing.AppengineTestCase):
+def errmsg(text):
+  return validation_context.Message(severity=logging.ERROR, text=text)
+
+
+class ProjectCfgTest(unittest.TestCase):
 
   def cfg_test(self, swarming_text, mixins_text, expected_errors):
     swarming_cfg = project_config_pb2.Swarming()
@@ -28,10 +29,10 @@ class ProjectCfgTest(testing.AppengineTestCase):
     protobuf.text_format.Merge(mixins_text, buildbucket_cfg)
     mixins = {m.name: m for m in buildbucket_cfg.builder_mixins}
 
-    ctx = config_component.validation.Context()
+    ctx = validation_context.Context()
     swarmingcfg.validate_project_cfg(swarming_cfg, mixins, True, ctx)
     self.assertEqual(
-        map(config_test.errmsg, expected_errors),
+        map(errmsg, expected_errors),
         ctx.result().messages
     )
 
@@ -76,10 +77,10 @@ class ProjectCfgTest(testing.AppengineTestCase):
   def test_validate_recipe_properties(self):
 
     def test(properties, properties_j, expected_errors):
-      ctx = config_component.validation.Context()
+      ctx = validation_context.Context()
       swarmingcfg.validate_recipe_properties(properties, properties_j, ctx)
       self.assertEqual(
-          map(config_test.errmsg, expected_errors),
+          map(errmsg, expected_errors),
           ctx.result().messages
       )
 
@@ -400,12 +401,12 @@ class ProjectCfgTest(testing.AppengineTestCase):
   def test_validate_builder_mixins(self):
 
     def test(cfg_text, expected_errors):
-      ctx = config_component.validation.Context()
+      ctx = validation_context.Context()
       cfg = project_config_pb2.BuildbucketCfg()
       protobuf.text_format.Merge(cfg_text, cfg)
       swarmingcfg.validate_builder_mixins(cfg.builder_mixins, ctx)
       self.assertEqual(
-          map(config_test.errmsg, expected_errors),
+          map(errmsg, expected_errors),
           ctx.result().messages
       )
 
@@ -499,7 +500,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
   def test_builder_with_mixins(self):
 
     def test(cfg_text, expected_errors):
-      ctx = config_component.validation.Context()
+      ctx = validation_context.Context()
       cfg = project_config_pb2.BuildbucketCfg()
       protobuf.text_format.Merge(cfg_text, cfg)
       swarmingcfg.validate_builder_mixins(cfg.builder_mixins, ctx)
@@ -509,7 +510,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
           cfg.buckets[0].swarming, mixins, True, ctx
       )
       self.assertEqual(
-          map(config_test.errmsg, expected_errors),
+          map(errmsg, expected_errors),
           ctx.result().messages
       )
 
@@ -864,17 +865,17 @@ class ProjectCfgTest(testing.AppengineTestCase):
     self.assertEqual(b.luci_migration_host, '-')
 
 
-class ServiceCfgTest(testing.AppengineTestCase):
+class ServiceCfgTest(unittest.TestCase):
 
   def cfg_test(self, swarming_text, expected_errors):
-    ctx = config_component.validation.Context()
+    ctx = validation_context.Context()
 
     settings = service_config_pb2.SwarmingSettings()
     protobuf.text_format.Merge(swarming_text, settings)
 
     swarmingcfg.validate_service_cfg(settings, ctx)
     self.assertEqual(
-        map(config_test.errmsg, expected_errors),
+        map(errmsg, expected_errors),
         ctx.result().messages
     )
 
