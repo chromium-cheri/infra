@@ -40,6 +40,11 @@ func sendEventsToBigQuery(c context.Context, tres []*gen.TestResultEvent) error 
 	up := bq.NewUploader(c, client, bqTestResultsDataset, bqTestResultsTable)
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
+
+	// Set larger batch size than default (500) to increase throughput for
+	// large number of TestResultEvent.
+	up.BatchSize = 1000
+
 	m := make([]proto.Message, len(tres))
 	for i, t := range tres {
 		m[i] = t
