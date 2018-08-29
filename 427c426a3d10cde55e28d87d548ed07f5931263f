@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e481ad_8eb985a3",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-29T17:07:15Z",
+      "side": 1,
+      "message": "Nit: should \u0027onFlakeDetectionQueryFailed\u0027 be \u0027OnFlakeDetectionQueryFailed\u0027? Same below.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7a77c7_a530550f",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-29T17:07:15Z",
+      "side": 1,
+      "message": "If there are any other types, maybe also list them here?\n\nActually, it\u0027s not very direct to me that \u0027cq false rejection\u0027 is a flake type. I think you mean the \u0027flakes that cause cq false rejection\u0027 (so maybe the other type may be \u0027cq hidden flake\u0027?), right?",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c716cac_bac8d9cb",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-29T17:07:15Z",
+      "side": 1,
+      "message": "No need to include flake type in this metric?",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "427c426a3d10cde55e28d87d548ed07f5931263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
