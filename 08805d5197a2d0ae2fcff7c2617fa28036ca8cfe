@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c4a9275_d856fa2b",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/random_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T02:24:15Z",
+      "side": 1,
+      "message": "this file and others are missing LICENSE header. Can you please add them? It\u0027s fine to add them in follow up CL.",
+      "revId": "08805d5197a2d0ae2fcff7c2617fa28036ca8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
