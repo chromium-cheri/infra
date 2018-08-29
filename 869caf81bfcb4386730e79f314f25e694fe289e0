@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f4dc883_03f8bac8",
+        "filename": "go/src/github.com/karrick/godirwalk",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-29T22:55:15Z",
+      "side": 1,
+      "message": "This got added by accident. You\u0027ll have to remove them manually. If I recall correctly, `git rm -rf go/src/github.com/karrick/godirwalk \u0026\u0026 git commit -a --amend -C HEAD` while at the root of the checkout.",
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbbbfe28_46f1deee",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 3
@@ -61,6 +78,30 @@
       "side": 1,
       "message": "I\u0027m not sure how much of an issue performance might be, but I suspect that it\u0027s fine if it\u0027s a bit slower, as long as it\u0027s correct and makes sense.\n\nFormatting text as monospace in Gerrit code review comments is done by indenting lines in a paragraph, e.g. by 4 spaces.",
       "parentUuid": "e993a8d3_fc34ba8f",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9706f5f7_e292c272",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-29T22:55:15Z",
+      "side": 1,
+      "message": "The current way to calculate the startChar is hard to read. A simple loop, calling unicode.IsSpace() and keeping track of the word boundary, would be simpler to follow (and wouldn\u0027t require memory allocation).",
+      "parentUuid": "a801c8c9_9a894502",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -137,6 +178,76 @@
         "startChar": 44,
         "endLine": 153,
         "endChar": 80
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5822888e_eca2490a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-29T22:55:15Z",
+      "side": 1,
+      "message": "Well, that was done in line 197 too. I agree this is not the best design but this is good enough here.",
+      "parentUuid": "6d97c172_24037ff6",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 80
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce49e28_35334f70",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-29T22:55:15Z",
+      "side": 1,
+      "message": "You can skip the type, since it\u0027ll be inferred from startChar int",
+      "range": {
+        "startLine": 197,
+        "startChar": 7,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27cb767_55053200",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-08-29T22:55:15Z",
+      "side": 1,
+      "message": "You can skip this, the `int` repetition was an error.",
+      "range": {
+        "startLine": 231,
+        "startChar": 75,
+        "endLine": 231,
+        "endChar": 78
       },
       "revId": "869caf81bfcb4386730e79f314f25e694fe289e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
