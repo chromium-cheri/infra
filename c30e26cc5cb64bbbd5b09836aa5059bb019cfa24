@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "675e6a93_b2d76207",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T00:41:08Z",
+      "side": 1,
+      "message": "tbh, i\u0027m not convinced this will resolve the problem you outline after 10 minutes.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "c30e26cc5cb64bbbd5b09836aa5059bb019cfa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
