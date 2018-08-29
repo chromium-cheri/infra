@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172b8b80_54fdfe31",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-29T18:40:09Z",
+      "side": 1,
+      "message": "the issue with this (which shouldn\u0027t happen in the current implementation but may make it harder to debug in thefuture) is that if a commit has both a ruleFailed and a notificationRequired result, whether this works depends on the order of the results.\n\nI would just continue the loop if the result status is different from ruleFailed.\n\nThen at the end, if ruleFailed was found, call fileBugForViolation normally, or if it wasn\u0027t found, simply return the state as \"No violation found\" without an error.",
+      "revId": "f58854efb88e416cad91840bb75fdefc4a096ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbba8f5_e20f3ddf",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-29T18:40:09Z",
+      "side": 1,
+      "message": "We could do here something similar as the comment above, simply skip over results that are not equal to notificationRequired. and at the end, if no notificationRequired result was found, set the state to \u0027No notification required\u0027.",
+      "revId": "f58854efb88e416cad91840bb75fdefc4a096ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
