@@ -76,10 +76,14 @@ class WorkEnv(object):
       self.mc.profiler.EndPhase()
     return False  # Re-raise any exception in the with-block.
 
+  def _UserCanViewProject(self, project):
+    """Test if the user may view the given project."""
+    return permissions.UserCanViewProject(
+        self.mc.auth.user_pb, self.mc.auth.effective_ids, project)
+
   def _AssertUserCanViewProject(self, project):
     """Make sure the user may view the given project."""
-    if not permissions.UserCanViewProject(
-        self.mc.auth.user_pb, self.mc.auth.effective_ids, project):
+    if not self._UserCanViewProject(project):
       raise permissions.PermissionException(
           'User is not allowed to view this project')
 
@@ -91,8 +95,8 @@ class WorkEnv(object):
       raise permissions.PermissionException(
         'User lacks permission %r in project %s' % (perm, project.project_name))
 
-  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
-    """Make sure the user may view the issue."""
+  def _UserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Test if the user may view the issue."""
     project = self.GetProject(issue.project_id)
     config = self.GetProjectConfig(issue.project_id)
     granted_perms = tracker_bizobj.GetGrantedPerms(
@@ -101,6 +105,12 @@ class WorkEnv(object):
         self.mc.auth.effective_ids, self.mc.perms, project, issue,
         allow_viewing_deleted=allow_viewing_deleted,
         granted_perms=granted_perms)
+    return project, granted_perms, permit_view
+
+  def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
+    """Make sure the user may view the issue."""
+    project, granted_perms, permit_view = self._UserCanViewIssue(
+        issue, allow_viewing_deleted)
     if not permit_view:
       raise permissions.PermissionException(
           'User is not allowed to view this issue')
@@ -210,6 +220,30 @@ class WorkEnv(object):
     self._AssertUserCanViewProject(project)
     return project
 
+  def GetProjectsByName(self, project_names, use_cache=True):
+    """Return the named project.
+
+    Args:
+      project_names: string names of the projects to retrieve.
+      use_cache: set to false when doing read-modify-write.
+
+    Returns:
+      The specified projects.
+    """
+    with self.mc.profiler.Phase('getting projects %r' % project_names):
+      projects = self.services.project.GetProjectsByName(
+          self.mc.cnxn, project_names, use_cache=use_cache)
+
+    if len(projects) != len(set(project_names)):
+      raise exceptions.NoSuchProjectException()
+
+    projects = {
+        project_name: project
+        for project_name, project in projects.iteritems()
+        if self._UserCanViewProject(project)}
+
+    return projects
+
   def GetProjectByName(self, project_name, use_cache=True):
     """Return the named project.
 
@@ -223,14 +257,12 @@ class WorkEnv(object):
     Raises:
       NoSuchProjectException: There is no project with that name.
     """
-    with self.mc.profiler.Phase('getting project %r' % project_name):
-      project = self.services.project.GetProjectByName(
-          self.mc.cnxn, project_name, use_cache=use_cache)
-    if not project:
-      raise exceptions.NoSuchProjectException()
+    projects = self.GetProjectsByName([project_name], use_cache)
+    if not projects:
+      raise permissions.PermissionException(
+          'User is not allowed to view this project')
 
-    self._AssertUserCanViewProject(project)
-    return project
+    return projects[project_name]
 
   def UpdateProject(
       self, project_id, summary=None, description=None,
@@ -372,6 +404,27 @@ class WorkEnv(object):
           self.mc.auth.effective_ids, self.mc.auth.user_pb)
     return viewable_projects
 
+  def GetProjectConfigs(self, project_ids, use_cache=True):
+    """Return the specifed configs.
+
+    Args:
+      project_ids: int IDs of the projects to retrieve.
+      use_cache: set to false when doing read-modify-write.
+
+    Returns:
+      The specified configs.
+    """
+    with self.mc.profiler.Phase('getting configs for %r' % project_ids):
+      configs = self.services.config.GetProjectConfigs(
+          self.mc.cnxn, project_ids, use_cache=use_cache)
+
+    configs = {
+        project_id: project_config
+        for project_id, project_config in configs.iteritems()
+        if self._UserCanViewProject(self.GetProject(project_id))}
+
+    return configs
+
   def GetProjectConfig(self, project_id, use_cache=True):
     """Return the specifed config.
 
@@ -385,15 +438,11 @@ class WorkEnv(object):
     Raises:
       NoSuchProjectException: There is no matching config.
     """
-    # Use the same permission check as GetProject().
-    _project = self.GetProject(project_id)
-
-    with self.mc.profiler.Phase('getting config for %r' % project_id):
-      config = self.services.config.GetProjectConfig(
-          self.mc.cnxn, project_id, use_cache=use_cache)
-    if not config:
+    configs = self.GetProjectConfigs([project_id], use_cache)
+    if not configs:
       raise exceptions.NoSuchProjectException()
-    return config
+    logging.info(configs)
+    return configs[project_id]
 
   # FUTURE: labels, statuses, fields, components, rules, templates, and views.
   # FUTURE: project saved queries.
@@ -502,6 +551,31 @@ class WorkEnv(object):
       prev_iid, cur_index, next_iid = pipeline.DetermineIssuePosition(issue)
       return prev_iid, cur_index, next_iid, pipeline.total_count
 
+  def GetIssuesDict(self, issue_ids, use_cache=True,
+                    allow_viewing_deleted=False):
+    """Return the specified issue.
+
+    Args:
+      issue_ids: int global issue IDs.
+      use_cache: set to false to ensure fresh issues.
+      allow_viewing_deleted: set to true to allow user to view a deleted issues.
+
+    Returns:
+      The requested Issue PBs.
+    """
+    with self.mc.profiler.Phase('getting issues %r' % issue_ids):
+      issues = self.services.issue.GetIssuesDict(
+          self.mc.cnxn, issue_ids, use_cache=use_cache)
+
+    if len(issues) != len(set(issue_ids)):
+      raise exceptions.NoSuchIssueException()
+
+    issues = {
+        issue_id: issue
+        for issue_id, issue in issues.iteritems()
+        if self._UserCanViewIssue(issue, allow_viewing_deleted)[-1]}
+    return issues
+
   def GetIssue(self, issue_id, use_cache=True, allow_viewing_deleted=False):
     """Return the specified issue.
 
@@ -569,12 +643,15 @@ class WorkEnv(object):
         issue, allow_viewing_deleted=allow_viewing_deleted)
     return issue
 
-  def GetRelatedIssueRefs(self, issue):
+  def GetRelatedIssueRefs(self, issues):
     """Return a dict {iid: (project_name, local_id)} for all related issues."""
+    related_iids = set()
     with self.mc.profiler.Phase('getting related issue refs'):
-      related_iids = list(issue.blocked_on_iids) + list(issue.blocking_iids)
-      if issue.merged_into:
-        related_iids.append(issue.merged_into)
+      for issue in issues:
+        related_iids.update(issue.blocked_on_iids)
+        related_iids.update(issue.blocking_iids)
+        if issue.merged_into:
+          related_iids.add(issue.merged_into)
       logging.info('related_iids is %r', related_iids)
       return self.services.issue.LookupIssueRefs(self.mc.cnxn, related_iids)
 
