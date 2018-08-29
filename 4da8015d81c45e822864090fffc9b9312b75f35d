@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "ebb25c2c_96e29f55",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Random thoughts: I think in Monorail usually emails, relative to users are called \"displayName\", which might make sense as a convention to use since it\u0027s what Monorail calls this, but email is clearer to an outside person. \n\nOne thing that slightly complicates this is that not all users have their full emails available. (ie: depending on settings they might be shortened like zh...@google.com) So sometimes we use userId to identify users. But users should always have access to their full email for their own account, so in this particular case, this isn\u0027t a problem.",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f6fa1c3_6eb6fe87",
+        "filename": "appengine/monorail/elements/mr-header/mr-account-dropdown.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Optional nit: Not sure which styles are causing this, but I think it does look a bit odd to lose the previously blue menu text. Maybe see if you can find a way to re-blueify things.",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4014b5_5aca3173",
+        "filename": "appengine/monorail/elements/mr-header/mr-account-dropdown.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Optional nit: Consider using px for horizontal padding per https://chopsui-gallery.appspot.com/help/style (using consistent horizontal pixel widths tends to help make things tend to naturally line up nicely with minimal effort)",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac82ab3_bd08677d",
+        "filename": "appengine/monorail/elements/mr-header/mr-account-dropdown.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Optional nit: I think maybe the total space between the dropdown link and the right side of the page could be reduced by half or so. Just the padding would probably be fine.",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78344efd_5a21f804",
+        "filename": "appengine/monorail/elements/mr-header/mr-account-dropdown.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Optional nit: Perhaps it might be nicer to apply this padding to mr-dropdown instead of mr-account-dropdown since that would allow users to click the dropdown without having to click the text/icon exactly.",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1791fb_028f8e6f",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Should this also include spacebar? (both space and enter usually are the browser defaults for activating a button by keypress)",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4323c51f_b2579bf5",
         "filename": "appengine/monorail/templates/framework/master-footer.ezt",
         "patchSetId": 9
@@ -16,6 +118,24 @@
       "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6867901_2c830184",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-29T18:51:06Z",
+      "side": 1,
+      "message": "Thanks! That will be really helpful when using this loader for more components.",
+      "parentUuid": "4323c51f_b2579bf5",
+      "revId": "4da8015d81c45e822864090fffc9b9312b75f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
