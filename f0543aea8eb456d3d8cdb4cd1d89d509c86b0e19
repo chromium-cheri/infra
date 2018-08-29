@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb1a9c81_bd839687",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-29T23:44:02Z",
+      "side": 1,
+      "message": "I thought about making this transactional, but there should be no ill side effects to creating a duplicate record in case of race condition and I think we\u0027d be better off without the contention.",
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc224ab_6e4df16a",
+        "filename": "appengine/findit/util_scripts/remote_queries/get_test_component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-29T23:44:02Z",
+      "side": 1,
+      "message": "I will not commit this script, its only purpose is to show how I tested this locally.",
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
