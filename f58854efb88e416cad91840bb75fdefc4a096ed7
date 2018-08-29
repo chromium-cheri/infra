@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "42cf56d1_e1240cc1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-29T21:55:50Z",
+      "side": 1,
+      "message": "doesn\u0027t look correct",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "f58854efb88e416cad91840bb75fdefc4a096ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "172b8b80_54fdfe31",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 2
