@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6196235_887c5b85",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "this is really good doc. Given that it\u0027s useful for people creating/editing 3pp files,\ni think it\u0027s better to move this into README.md",
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa85cec_32458746",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "incl. upload?",
+      "range": {
+        "startLine": 138,
+        "startChar": 47,
+        "endLine": 138,
+        "endChar": 78
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806cc70b_a33a4630",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "what\u0027s the use case for \u0027ignore\u0027?",
+      "range": {
+        "startLine": 221,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016e208b_e0a4e783",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "third",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42b97ce_cf3c738a",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "and",
+      "range": {
+        "startLine": 7,
+        "startChar": 74,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da63e175_cd860577",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "any reason why you want embedded messages with difficult to follow indentation level vs defining all messages at top level?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28dfe31c_7e881e3f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "moving this thing upwards would have helped me read this.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb4b0a3_a6666047",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 79,
+        "startChar": 57,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30114a36_178ef240",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "y",
+      "range": {
+        "startLine": 190,
+        "startChar": 19,
+        "endLine": 190,
+        "endChar": 22
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e506117_f1e13d74",
+        "filename": "recipes/recipes/third_party_packages_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-29T20:21:16Z",
+      "side": 1,
+      "message": "8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c6922311fdaa759d1f4e6da5230ae09d3526767a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
