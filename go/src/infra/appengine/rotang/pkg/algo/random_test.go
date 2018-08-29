@@ -21,7 +21,7 @@ func TestGenerateRandom(t *testing.T) {
 		previous  string
 		want      []rotang.ShiftEntry
 	}{{
-		name:  "Random when not providing any previous shifts",
+		name:  "Random",
 		start: midnight,
 		cfg: &rotang.Configuration{
 			Config: rotang.Config{
@@ -88,7 +88,7 @@ func TestGenerateRandom(t *testing.T) {
 				Comment:   "",
 			},
 		}}, {
-		name: "Simple reverse",
+		name: "Random with previous",
 		cfg: &rotang.Configuration{
 			Config: rotang.Config{
 				Name: "Test Rota",
@@ -102,7 +102,7 @@ func TestGenerateRandom(t *testing.T) {
 						},
 					},
 					ShiftMembers: 1,
-					Generator:    "Fair",
+					Generator:    "Random",
 				},
 			},
 		},
