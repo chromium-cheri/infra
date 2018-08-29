@@ -742,9 +742,9 @@ class ProjectService(object):
       self.test_projects.pop(project.project_name, None)
 
   def GetProjectsByName(self, _cnxn, project_name_list, use_cache=True):
-    return {
-        pn: self.test_projects[pn] for pn in project_name_list
-        if pn in self.test_projects}
+    if any(pn not in self.test_projects for pn in project_name_list):
+      raise exceptions.NoSuchProjectException()
+    return {pn: self.test_projects[pn] for pn in project_name_list}
 
   def GetProjectByName(self, _cnxn, name, use_cache=True):
     return self.test_projects.get(name)

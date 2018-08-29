@@ -183,6 +183,7 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual(response.open_refs[0],
                      common_pb2.IssueRef(project_name='proj', local_id=1))
 
+
   def testListReferencedIssues_MissingInput(self):
     request = issues_pb2.ListReferencedIssuesRequest(
         issue_refs=[common_pb2.IssueRef(local_id=1)])

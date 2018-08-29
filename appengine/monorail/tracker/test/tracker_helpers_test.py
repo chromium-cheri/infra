@@ -70,6 +70,7 @@ class HelpersTest(unittest.TestCase):
       self.services.user.TestAddUser(email, user_id)
 
     self.services.project.TestAddProject('testproj', project_id=789)
+    self.services.project.TestAddProject('otherproj', project_id=790)
     self.issue1 = fake.MakeTestIssue(789, 1, 'one', 'New', 111L)
     self.issue1.project_name = 'testproj'
     self.services.issue.TestAddIssue(self.issue1)
