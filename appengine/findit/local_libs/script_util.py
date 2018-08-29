@@ -61,6 +61,8 @@ def SetUpSystemPaths(root_dir=None):  # pragma: no cover
   import google
   # protobuf and GAE have package name conflict on 'google'.
   # Add this to solve the conflict.
+  print google.__path__
+  import pdb; pdb.set_trace()
   google.__path__.insert(0, os.path.join(third_party_dir, 'google'))
 
 

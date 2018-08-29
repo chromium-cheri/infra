@@ -6,13 +6,25 @@
 import collections
 import json
 import logging
+import os
+import sys
 import urllib
+
+print '-' * 80
+print ', '.join(sys.path)
+print os.environ['PYTHONPATH']
+print '-' * 80
+from google import protobuf
+print protobuf.__path__
+print protobuf.__version__
+import pdb; pdb.set_trace()
 
 from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.rpc_pb2 import GetBuildRequest
 from common.findit_http_client import FinditHttpClient
 from gae_libs.http import auth_util
 from libs.math.integers import constrain
+
 
 # https://github.com/grpc/grpc-go/blob/master/codes/codes.go
 GRPC_OK = '0'
