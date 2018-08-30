@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "134aba1e_1dd120c0",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T17:31:41Z",
+      "side": 1,
+      "message": "How do we plan to deal with:\n1. Different tests with the same test name? (Do we want to include project and step_name to identify a test?)\n2. Tests are moved to a different location?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1daff3_71db1914",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T17:31:41Z",
+      "side": 1,
+      "message": "Worth a comment to explain why could there be multiple entities with same test name and why is it OK to just pick one of them randomly.",
+      "range": {
+        "startLine": 17,
+        "startChar": 55,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "841b099d_addb5203",
         "filename": "appengine/findit/model/test_location.py",
         "patchSetId": 2
