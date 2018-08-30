@@ -13,6 +13,53 @@
 
 var DEBOUNCE_THRESH_MS = 2000;
 
+
+window.prpcClient = new window.chops.rpc.PrpcClient({
+  insecure: Boolean(location.hostname === 'localhost'),
+  fetchImpl: (url, options) => {
+    options.credentials = 'same-origin';
+    return fetch(url, options);
+  },
+});
+
+
+function isTokenExpired(opt_tokenExpiresSec) {
+  var expiresSec = opt_tokenExpiresSec || CS_env.tokenExpiresSec;
+  var tokenExpiresDate = new Date(expiresSec * 1000);
+  return tokenExpiresDate <= new Date();
+}
+
+
+function ensureTokenIsValid(opt_token, opt_tokenPath, opt_tokenExpiresSec) {
+  let token = opt_token || window.CS_env.token;
+  let tokenPath = opt_tokenPath || 'token';
+  let tokenExpiresSec = CS_env.tokenExpiresSec;
+  if (isTokenExpired(tokenExpiresSec)) {
+    const message = {
+      trace: {token: window.CS_env.token},
+      token: token,
+      tokenPath: tokenPath};
+    const refreshTokenPromise = window.prpcClient.call(
+        'monorail.Sitewide', 'RefreshToken', message);
+    return refreshTokenPromise;
+  } else {
+    return new Promise(resolve => {
+      resolve({
+        token: token,
+        tokenExpiresSec: tokenExpiresSec});
+    });
+  }
+}
+
+
+function prpcCall(service, method, message) {
+  return ensureTokenIsValid().then(() => {
+    message.trace.token = window.CS_env.token;
+    window.prpcClient.call(service, method, message);
+  });
+}
+
+
 /*
  * Simple debouncer to handle text input.  Don't try to hit the server
  * until the user has stopped typing for a few seconds.  E.g.,
@@ -67,7 +114,6 @@ function CS_postData(args, opt_token) {
   return params.join('&');
 }
 
-
 /**
  * Helper for an extremely common kind of XHR: a POST with an XHRF token
  * where we silently ignore server or connectivity errors.  If the token
@@ -79,33 +125,15 @@ function CS_postData(args, opt_token) {
  * @param {Object} args parameters to encode as POST data.
  */
 function CS_doPost(url, callback, args, opt_token, opt_tokenPath) {
-  if (isTokenExpired()) {
-    var refreshXHR = XH_XmlHttpCreate();
-    var refreshURL = '/hosting/tokenRefresh.do';
-    var refreshArgs = {
-        form_token: opt_token || CS_env.token,
-        form_token_path: opt_tokenPath || 'xhr'
-    };
-    var refreshCallback = function(event) {
-        var xhr = event.target;
-        if (xhr.readyState != 4 || xhr.status != 200)
-            return;
-        var resp = CS_parseJSON(xhr);
-        CS_env[opt_tokenPath || 'token'] = resp.form_token;
-        CS_env.tokenExpiresSec = Number(resp.token_expires_sec);
-        var retryXh = XH_XmlHttpCreate();
-        XH_XmlHttpPOST(
-            retryXh, url, CS_postData(args, resp.form_token), callback);
-    };
-    XH_XmlHttpPOST(
-        refreshXHR, refreshURL, CS_postData(refreshArgs), refreshCallback);
-  } else {
+  ensureTokenIsValid(opt_token, opt_tokenPath).then(freshToken => {
+    CS_env[opt_tokenPath || 'token'] = freshToken.token;
+    CS_env.tokenExpiresSec = Number(freshToken.tokenExpiresSec);
     var xh = XH_XmlHttpCreate();
     XH_XmlHttpPOST(
         xh, url,
-        CS_postData(args, CS_env[opt_tokenPath] || opt_token),
+        CS_postData(args, CS_env[freshToken.tokenPath] || freshToken.token),
         callback);
-  }
+  });
 }
 
 
@@ -144,13 +172,6 @@ function CS_fetch(url) {
 }
 
 
-function isTokenExpired(opt_tokenExpiresSec) {
-  var expiresSec = opt_tokenExpiresSec || CS_env.tokenExpiresSec;
-  var tokenExpiresDate = new Date(expiresSec * 1000);
-  return tokenExpiresDate <= new Date();
-}
-
-
 /**
  * After we refresh the form token, we need to actually submit the form.
  * formToSubmit keeps track of which form the user was trying to submit.
@@ -168,27 +189,16 @@ function refreshTokens(event, formToken, formTokenPath, tokenExpiresSec) {
 
   formToSubmit = event.target;
   event.preventDefault();
-  CS_doPost("/hosting/tokenRefresh.do", gotXSRFToken,
-            {form_token: formToken,
-             form_token_path: formTokenPath});
-}
+  const refreshTokenPromise = ensureTokenIsValid(
+      formToken, formTokenPath, tokenExpiresSec);
 
-
-/**
- * If we got a new XSRF token from the server, use it to actually
- * submit the form that the user wanted to submit.
- */
-function gotXSRFToken(event) {
-  var xhr = event.target;
-  if (xhr.readyState != 4 || xhr.status != 200)
-    return;
-  var resp = CS_parseJSON(xhr);
-  var freshFormToken = resp["form_token"];
-  var tokenFields = document.querySelectorAll("input[name=token]");
-  for (var i = 0; i < tokenFields.length; ++i) {
-      tokenFields[i].value = freshFormToken;
-  }
-  if (formToSubmit) {
-    formToSubmit.submit();
-  }
+  refreshTokenPromise.then(freshToken => {
+    var tokenFields = document.querySelectorAll("input[name=token]");
+    for (var i = 0; i < tokenFields.length; ++i) {
+        tokenFields[i].value = freshToken.token;
+    }
+    if (formToSubmit) {
+      formToSubmit.submit();
+    }
+  });
 }
