@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c41d4f2_10084930",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-08-30T23:58:45Z",
+      "side": 1,
+      "message": "What should happen if we fail to refresh the token (maybe it was too old)?",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "36cb6ed22f8da8214988ea1b57a10f61efeaac44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
