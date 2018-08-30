@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3d5c3e0_dfd08288",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "95411b87_3b229acb",
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0886050b_19af4f6c",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97ecea0_d4db37bc",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0886050b_19af4f6c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "030c568a_a503d5c3",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a830d7a_64c8ae4c",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2954cb3e_6f9861ec",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 5
@@ -100,6 +166,30 @@
       "writtenOn": "2018-08-29T23:46:26Z",
       "side": 1,
       "message": "should we still return a description if the culprit url is None? Is this even possible?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14bae317_74a0bbb9",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "I don\u0027t know, this function mirrored from create_bug_for_flake_pipeline, you\u0027re most familiar with flake analyzer, WDYT?",
+      "parentUuid": "2954cb3e_6f9861ec",
       "range": {
         "startLine": 80,
         "startChar": 4,
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "adae4e9f_cafe7c0b",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea36ea1d_0bac8e0b",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6e4b147_89fc2746",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 5
@@ -155,6 +269,30 @@
       "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e251717_43cced52",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-30T20:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e4b147_89fc2746",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "6fce880a047039c88603e3f9adda28cabe0f47bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
