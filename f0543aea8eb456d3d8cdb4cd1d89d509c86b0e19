@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "356cf336_df72ae8f",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-30T18:08:02Z",
+      "side": 1,
+      "message": "Just talked with nodir@ about how to do this using v2 API. And we can get the logs more easily using v2 API, though nodir@ needs to make a small change in the API which can happen by next week. \n\nBug is here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d879256",
+      "parentUuid": "2eb198f4_99a477d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb1a9c81_bd839687",
         "filename": "appengine/findit/services/flake_reporting/test_location.py",
         "patchSetId": 2
