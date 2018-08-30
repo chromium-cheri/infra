@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4d21e80_e6d3624c",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_dedicated_swarming_pool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T23:05:46Z",
+      "side": 1,
+      "message": "Is os the only dimension we need to care about? I thought it\u0027s better to use the dimension name from all the builders to filter out instead of a hard-coded one.",
+      "range": {
+        "startLine": 32,
+        "startChar": 58,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "546813cb8028d109685660400f25da62e1c5cdac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee95d7ad_c5c90a1f",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_dedicated_swarming_pool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T23:05:46Z",
+      "side": 1,
+      "message": "maybe add a concrete example for referrence",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "546813cb8028d109685660400f25da62e1c5cdac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2cc494b_c21401be",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_dedicated_swarming_pool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T23:05:46Z",
+      "side": 1,
+      "message": "Just pass in the dimensions instead of the bot",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "546813cb8028d109685660400f25da62e1c5cdac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
