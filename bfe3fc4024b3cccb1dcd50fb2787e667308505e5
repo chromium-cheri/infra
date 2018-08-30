@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "682fa95e_7f2ff2a2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/annotations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T19:35:23Z",
+      "side": 1,
+      "message": "that\u0027s a great question. I suspect we require this because any number between 0 and 100 is arbitrary, and 0 as a default is bad. So, we end up creating gazillion .infra_testing files.",
+      "parentUuid": "fdbb7a83_06f3099c",
+      "revId": "bfe3fc4024b3cccb1dcd50fb2787e667308505e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5161c231_963d1597",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/state_test.go",
         "patchSetId": 1
