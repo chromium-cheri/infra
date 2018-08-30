@@ -67,6 +67,6 @@ def GetBuilders(master_filter=None, bot_type_filter=None, platform_filter=None):
       if platform_filter and builder_config.get('testing', {}).get(
           'platform', 'None') not in platform_filter:
         continue
-      result.append((master_name, builder_name))
+      result.append((master_name, builder_name, builder_config))
 
   return result
