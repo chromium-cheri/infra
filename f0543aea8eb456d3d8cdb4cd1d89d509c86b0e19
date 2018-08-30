@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "841b099d_addb5203",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T00:44:58Z",
+      "side": 1,
+      "message": "hm, how about making test path as part of the Flake model model/flake/detection/flake.py ?\n\nLater on, the Flake model will be the starting point for flake analysis/report.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b218e0a_ffcbb3a1",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T00:44:58Z",
+      "side": 1,
+      "message": "chanli@: will it be possible to switch to using build-id and step-name to get the step metadata?",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb1a9c81_bd839687",
         "filename": "appengine/findit/services/flake_reporting/test_location.py",
         "patchSetId": 2
@@ -13,6 +59,52 @@
       "writtenOn": "2018-08-29T23:44:02Z",
       "side": 1,
       "message": "I thought about making this transactional, but there should be no ill side effects to creating a duplicate record in case of race condition and I think we\u0027d be better off without the contention.",
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d1b623_5862cdef",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T00:44:58Z",
+      "side": 1,
+      "message": "If the exact dir doesn\u0027t match a component, we\u0027d better default back to the one in the parent directory recursively.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32bee259_e95cd422",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-08-30T00:44:58Z",
+      "side": 1,
+      "message": "add docstrings for these functions",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 18
+      },
       "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
