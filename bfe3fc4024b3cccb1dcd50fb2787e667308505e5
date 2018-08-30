@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee24549_d2d7c172",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T00:51:22Z",
+      "side": 1,
+      "message": "Test coverage for these methods isn\u0027t useful, and in an unlikely case we want to change annotations, these tests are actually harmful.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "bfe3fc4024b3cccb1dcd50fb2787e667308505e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321c89cd_243a6bf4",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/annotations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T00:51:22Z",
+      "side": 1,
+      "message": "so much boilerplate :(\n\nYou should seriously consider using GoConvey for this:\n\nfunc Test(t *testing.T){\n  t.Parallel()\n  Convey(\"...\", t, func(){ \n    var b bytes.Buffer\n    Convey(\"Cursor\", func(){\n      StepCursor(\u0026b, \"foo\")\n      So(b.String(), ShouldEqual, \"@@@STEP_CURSOR foo@@@\\n\")\n    })\n    Convey(\"Cursor\", func(){\n      StepCursor(\u0026b, \"foo\")\n      So(b.String(), ShouldEqual, \"@@@STEP_CURSOR foo@@@\\n\")\n    })\n    ...\n  })\n}",
+      "revId": "bfe3fc4024b3cccb1dcd50fb2787e667308505e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5161c231_963d1597",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T00:51:22Z",
+      "side": 1,
+      "message": "Re usefulness of tests:\ni find this integration-like test to be the most valuable in this package.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "bfe3fc4024b3cccb1dcd50fb2787e667308505e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaadddfb_20102d6e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotations/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T00:51:22Z",
+      "side": 1,
+      "message": "nit: GoConvey\u0027s So(got, ShouldEqual, want)\nis shorter and nicer :)",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "bfe3fc4024b3cccb1dcd50fb2787e667308505e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
