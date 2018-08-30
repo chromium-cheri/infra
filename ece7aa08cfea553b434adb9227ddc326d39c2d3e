@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708e9e36_8b0e445f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swarming/botcache/botcache.infra_testing",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-08-30T01:06:34Z",
+      "side": 1,
+      "message": "so, this is good, but you could also just increase the minimum one to whatever it is and avoid adding new test, which IMHO adds little value.",
+      "revId": "ece7aa08cfea553b434adb9227ddc326d39c2d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
