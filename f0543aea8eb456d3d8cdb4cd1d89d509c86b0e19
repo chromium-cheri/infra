@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2eb198f4_99a477d1",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-30T01:33:43Z",
+      "side": 1,
+      "message": "So there is also GetTryJobStepLog() in build_util.py which is using try_job_id (I think that should be build-id, if they all mean buildbucket_id). \n\nThough this is using buildbucket API v1, but not v2. \n\nI will talk with nodir@ to check alternative in v2 API.",
+      "parentUuid": "2b218e0a_ffcbb3a1",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "f0543aea8eb456d3d8cdb4cd1d89d509c86b0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb1a9c81_bd839687",
         "filename": "appengine/findit/services/flake_reporting/test_location.py",
         "patchSetId": 2
