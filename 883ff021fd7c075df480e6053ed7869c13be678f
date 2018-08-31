@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb31826c_9a7e0519",
+        "filename": "infra/libs/protoutil/multiline_proto.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "this file was copied. Please add a README.md in this dir specifying where from and including the revision\n\ne.g. https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/third_party/README.md?q\u003d/%5C%2B/%5Ba-f0-9%5D+f:readme++-f:README.recipes+-f:README.chromium+f:infra\u0026dr\u003dC\u0026l\u003d2",
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54af748_58ed7908",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "nit: consider \u0027\u0027\u0027\nit might be more readable",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0989dcc0_ea1b8c58",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "undefined",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b029a3_8efd9a38",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "undefined",
+      "range": {
+        "startLine": 48,
+        "startChar": 70,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992ca691_19a5b08b",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "i think bulider_mixins should be dropped after flattening like L51",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a6173a_6efde4c7",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-08-31T23:16:12Z",
+      "side": 1,
+      "message": "argv[1] is ignored",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
