@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1c696b_9ef6e09d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-31T22:35:36Z",
+      "side": 1,
+      "message": "nit: sp.",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "0f8ed59e1b87ca7d282c40ec0524c96a9cd088b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057cf493_d01fd5c2",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-31T22:35:36Z",
+      "side": 1,
+      "message": "this is not the cl to address this in, but I think this name is a little weird. Wouldn\u0027t CreateOrUpdateIssue() read better? The \u0027IfExists\u0027 part seems unnecessary (one cannot update an issue that doesn\u0027t exist)",
+      "range": {
+        "startLine": 348,
+        "startChar": 29,
+        "endLine": 348,
+        "endChar": 56
+      },
+      "revId": "0f8ed59e1b87ca7d282c40ec0524c96a9cd088b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f420ab53_1e717137",
+        "filename": "appengine/findit/services/flake_detection/test/flake_report_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-08-31T22:35:36Z",
+      "side": 1,
+      "message": "Mention where this constant is defined.",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "0f8ed59e1b87ca7d282c40ec0524c96a9cd088b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
