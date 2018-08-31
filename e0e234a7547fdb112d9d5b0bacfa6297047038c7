@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a96bd620_232091bc",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-31T16:44:06Z",
+      "side": 1,
+      "message": "I feel this config is a litter counterintuitive, how about just \u0027create_and_update_bug\u0027?",
+      "range": {
+        "startLine": 347,
+        "startChar": 9,
+        "endLine": 347,
+        "endChar": 38
+      },
+      "revId": "e0e234a7547fdb112d9d5b0bacfa6297047038c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98e1b9e_712b757c",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-31T16:44:06Z",
+      "side": 1,
+      "message": "Same for this function, _IsCreateAndUpdateBugEnabled instead?",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 33
+      },
+      "revId": "e0e234a7547fdb112d9d5b0bacfa6297047038c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
