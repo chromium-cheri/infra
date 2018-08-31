@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d507933_27fab367",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-31T17:34:38Z",
+      "side": 1,
+      "message": "optional: are there any cases we\u0027d want to create but not update or vice versa? Generally I\u0027m not a fan of variables that serve the function of \"and\" or \"or\", especially if they\u0027re designed to be 1 in the same. If this setting is to be a catch all for bug-related operations, how about just \"update_bug\" since creation is technically an update to a bug?",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "7f448727d5b622b5b5016c971d742f04007fda78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f034b8b2_d5bc8091",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-08-31T17:34:38Z",
+      "side": 1,
+      "message": "probably safer to set this to False by default in case something is wrong",
+      "range": {
+        "startLine": 304,
+        "startChar": 31,
+        "endLine": 304,
+        "endChar": 35
+      },
+      "revId": "7f448727d5b622b5b5016c971d742f04007fda78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
