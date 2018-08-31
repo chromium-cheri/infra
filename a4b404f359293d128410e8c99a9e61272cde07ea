@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fbe6447b_90808251",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-08-31T20:31:07Z",
+      "side": 1,
+      "message": "Polymer elements should be able to include plain JavaScript files. https://cs.chromium.org/chromium/infra/appengine/monorail/static/js/autolink.js is currently used by Polymer pages so maybe somewhere similar to there would make sense.",
+      "parentUuid": "22399e13_fd56daad",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "a4b404f359293d128410e8c99a9e61272cde07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa85465_70877a9f",
         "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
         "patchSetId": 4
