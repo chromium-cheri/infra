@@ -199,7 +199,10 @@ _DEFAULT_CHECK_FLAKE_SETTINGS = {
     'minimum_confidence_to_create_bug': .9
 }
 
-_DEFAULT_FLAKE_DETECTION_SETTINGS = {'create_and_update_bug': True}
+_DEFAULT_FLAKE_DETECTION_SETTINGS = {
+    'create_and_update_bug': True,
+    'report_flakes_to_flake_analyzer': True,
+}
 
 _DEFAULT_CODE_REVIEW_SETTINGS = {
     'rietveld_hosts': ['codereview.chromium.org'],
