@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "91e744ea_2ae71503",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer (and shorter) to do:\n\n ta :\u003d foo{}\n if {\n   ta.bar \u003d baz\n }\n\nthan use an extra variable\n\n var x thing\n if {\n   x \u003d baz\n }\n ta :\u003d foo{\n   bar: x,\n }\n\nMostly I\u0027m trying to reduce the number of variables the reader needs to track.  Conceptually, we are just constructing the TaskArgs struct, the big blob of code below is just setup for the LogDogPipe.\n\ne.g., conceptually\n\n ta :\u003d foo{}\n if {\n   ta.a \u003d ...\n }\n ta.b \u003d ...\n\nvs\n\n var a\n if {\n   a \u003d ...\n }\n b :\u003d ...\n ta :\u003d foo{\n   a,\n   b,\n }",
+      "parentUuid": "f7a1eb3e_aaad9f75",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f3f350e_31485d78",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -165,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "989ec223_e8932db9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Ack, as you have pointed out this function is kind of big.  I\u0027m going to refactor later, but for now I will use more explicit names to help the reader.",
+      "parentUuid": "4f3f350e_31485d78",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf072f4_9628efec",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Ack, I\u0027m going to remove that soon anyway since parsing annotations from stdout is considered deprecated in Swarming and we don\u0027t need it after we enable logdog",
+      "parentUuid": "759b2f5d_3eee3e12",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad15b37d_810d88de",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -185,6 +257,30 @@
       "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67917ec4_47c48f4d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Done, this originally needed two waitgroups, didn\u0027t realize that I removed that need.",
+      "parentUuid": "ad15b37d_810d88de",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3966755b_c33bf39a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbb1766_891e7806",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b6e9ec_6cf15805",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -234,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "74543832_9f7eb3b2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b6e9ec_6cf15805",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "806d9c2f_5171ca7f",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -254,6 +398,30 @@
       "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7224617e_75286548",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T20:39:28Z",
+      "side": 1,
+      "message": "Done, this used to be needed",
+      "parentUuid": "806d9c2f_5171ca7f",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
