@@ -350,7 +350,7 @@ runOnLoad(function() {
       cl.logEnd("issue-search");
     }
     if (cl.started("issue-update")) {
-      cl.logEnd("issue-update");
+      cl.logEnd("issue-update", 60);
     }
   }
 });
