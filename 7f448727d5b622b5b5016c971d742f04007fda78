@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb708fd1_996af79c",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-31T17:52:46Z",
+      "side": 1,
+      "message": "I don\u0027t see such a use case. \u0027update_bug\u0027 sounds more succinct, but I\u0027m concerned about consistency, in almost everywhere in our code, we use \"create\" for create and \"update\" for update only, so I\u0027d rather be more verbose for consistency.",
+      "parentUuid": "5d507933_27fab367",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "7f448727d5b622b5b5016c971d742f04007fda78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f034b8b2_d5bc8091",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7f448727d5b622b5b5016c971d742f04007fda78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a53d3d_bb79e26a",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-08-31T17:52:46Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "f034b8b2_d5bc8091",
+      "range": {
+        "startLine": 304,
+        "startChar": 31,
+        "endLine": 304,
+        "endChar": 35
+      },
+      "revId": "7f448727d5b622b5b5016c971d742f04007fda78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
