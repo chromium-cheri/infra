@@ -101,45 +101,67 @@ func runSwarmingTask(a *args) (err error) {
 	}()
 	return harness.Run(b,
 		func(b *swarming.Bot, resultsDir string) error {
-			var wg sync.WaitGroup
-			var err2 error
-			var w *os.File
-			if a.logdogAnnotationURL != "" {
-				streamAddr, err := types.ParseURL(a.logdogAnnotationURL)
-				if err != nil {
-					return errors.Errorf("invalid LogDog annotation URL %s: %s",
-						a.logdogAnnotationURL, err)
-				}
-				var r *os.File
-				r, w, err = os.Pipe()
-				if err != nil {
-					return errors.Wrap(err, "make LogDog pipe")
-				}
-				defer r.Close()
-				defer w.Close()
-				wg.Add(1)
-				go func() {
-					defer wg.Done()
-					if err := copyToLogDog(ctx, streamAddr, r); err != nil {
-						err2 = errors.Wrapf(err, "output to LogDog")
-					}
-				}()
-			}
 			ta := lucifer.TaskArgs{
 				AbortSock:  filepath.Join(resultsDir, "abort_sock"),
 				GCPProject: gcpProject,
 				ResultsDir: resultsDir,
-				LogDogPipe: w,
 			}
-			if err := runLuciferTask(b, a, w, ta, b.DUTName()); err != nil {
-				return errors.Wrap(err, "run lucifer task")
+			var annotWriter io.WriteCloser
+			annotWriter = os.Stdout
+
+			var wg sync.WaitGroup
+			var wg2 sync.WaitGroup
+			if a.logdogAnnotationURL != "" {
+				streamAddr, err := types.ParseURL(a.logdogAnnotationURL)
+				if err != nil {
+					return errors.Wrapf(err, "invalid LogDog annotation URL %s",
+						a.logdogAnnotationURL)
+				}
+
+				pipeReader, pipeWriter := io.Pipe()
+				defer pipeReader.Close()
+				defer pipeWriter.Close()
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					if err := copyToLogDog(ctx, streamAddr, pipeReader); err != nil {
+						log.Printf("Error outputting to LogDog: %s", err)
+					}
+				}()
+				annotWriter = pipeWriter
+
+				fifoPath := filepath.Join(resultsDir, "logdog.fifo")
+				if err := makeFIFO(fifoPath); err != nil {
+					return err
+				}
+				wg2.Add(1)
+				go func() {
+					defer wg2.Done()
+					f, err := os.OpenFile(fifoPath, os.O_RDONLY, 0666)
+					if err != nil {
+						log.Printf("Error opening fifo: %s", err)
+						return
+					}
+					defer f.Close()
+					if _, err := io.Copy(pipeWriter, f); err != nil {
+						log.Printf("Error copying FIFO to LogDog: %s", err)
+					}
+				}()
+				ta.LogDogFile = fifoPath
 			}
-			if w != nil {
-				w.Close()
+
+			err := runLuciferTask(b, a, annotWriter, ta, b.DUTName())
+			log.Printf("Waiting for FIFO read")
+			wg2.Wait()
+			if annotWriter != os.Stdout {
+				annotWriter.Close()
 			}
 			log.Printf("Waiting for LogDog copy")
 			wg.Wait()
-			return err2
+			if err != nil {
+				return errors.Wrap(err, "run lucifer task")
+			}
+			return nil
 		},
 	)
 }
