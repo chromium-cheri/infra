@@ -62,7 +62,7 @@ class MrProfilePage extends Polymer.Element {
       untilTimestamp: currentTime,
     };
 
-    const getCommits = window.prpcClient.call(
+    const getCommits = window.__prpc.call(
       'monorail.Users', 'GetUserCommits', commitMessage
     );
 
@@ -80,7 +80,7 @@ class MrProfilePage extends Polymer.Element {
       },
     };
 
-    const listActivities = window.prpcClient.call(
+    const listActivities = window.__prpc.call(
       'monorail.Issues', 'ListActivities', commentMessage
     );
 

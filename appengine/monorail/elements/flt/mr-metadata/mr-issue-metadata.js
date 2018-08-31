@@ -82,7 +82,7 @@ class MrIssueMetadata extends ReduxMixin(Polymer.Element) {
       starred: newIsStarred,
     };
 
-    const starIssue = window.prpcClient.call(
+    const starIssue = window.__prpc.call(
       'monorail.Issues', 'StarIssue', message
     );
 

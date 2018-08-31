@@ -84,7 +84,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       projectName,
     };
 
-    const getConfig = window.prpcClient.call(
+    const getConfig = window.__prpc.call(
       'monorail.Projects', 'GetConfig', message
     );
 

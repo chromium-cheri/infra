@@ -135,14 +135,11 @@
               document.location.search.substring(1));
           const query = params.get('q');
           const message = {
-            trace: {
-              token: window.CS_env.token,
-            },
             timestamp: timestamp,
             projectName: this.projectName,
             query: query,
           };
-          const callPromise = window.prpcClient.call('monorail.Issues',
+          const callPromise = window.__prpc.call('monorail.Issues',
               'IssueSnapshot', message);
           return callPromise.then(response => {
             resolve({

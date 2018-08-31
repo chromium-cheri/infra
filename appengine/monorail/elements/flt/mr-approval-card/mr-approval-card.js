@@ -244,7 +244,7 @@ class MrApprovalCard extends ReduxMixin(Polymer.Element) {
 
     this.dispatch({type: actionType.UPDATE_APPROVAL_START});
 
-    window.prpcClient.call(
+    window.__prpc.call(
       'monorail.Issues', 'UpdateApproval', message
     ).then((resp) => {
       this.dispatch({
