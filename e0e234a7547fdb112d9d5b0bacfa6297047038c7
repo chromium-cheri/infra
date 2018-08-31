@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "abee9df0_3dc55440",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-08-31T16:59:40Z",
+      "side": 1,
+      "message": "On a second thought, should we have two separated config for this? For example, is it possible that someday we want to update existing bugs but not create new ones?",
+      "parentUuid": "e3df02cd_01075103",
+      "range": {
+        "startLine": 347,
+        "startChar": 9,
+        "endLine": 347,
+        "endChar": 38
+      },
+      "revId": "e0e234a7547fdb112d9d5b0bacfa6297047038c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c98e1b9e_712b757c",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 2
