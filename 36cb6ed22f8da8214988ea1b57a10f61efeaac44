@@ -22,6 +22,30 @@
       "revId": "36cb6ed22f8da8214988ea1b57a10f61efeaac44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958a4618_afc6a933",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-08-31T17:42:49Z",
+      "side": 1,
+      "message": "You can add a TODO comment to display a message telling the user to refresh the page.",
+      "parentUuid": "3c41d4f2_10084930",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "36cb6ed22f8da8214988ea1b57a10f61efeaac44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
