@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b50b23ea_4add6885",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotee/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76411717_0561d3e9",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a0d3551_dfd17ef7",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/logdog.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084dd394_21bd2ad7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-08-31T19:06:45Z",
+      "side": 1,
+      "message": "Done, there used to be other changes here, not going to change everywhere for now, but going to land this since I already did it.",
+      "parentUuid": "9a0d3551_dfd17ef7",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
