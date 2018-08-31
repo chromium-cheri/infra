@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76411717_0561d3e9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/annotee/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "separate CL?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0d3551_dfd17ef7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "Separate CL? Do this everywhere?",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a1eb3e_aaad9f75",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "Why did you move this struct definition above the setup. This forced you to set LogDogPipe later, and made for a worse diff. I think it\u0027s cleaner to initialize fifoPath to be empty and set it optionally if logdog annotations are enabled, but keep the struct definition in one place like before.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3f350e_31485d78",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "golang would prefer just annotW even, or extract into a function and use aw. If you need long variable names for clarity, extract function and still use tiny names ;)\n\nAlso, simply:\n\n  var aw io.WriteCloser \u003d os.Stdout",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759b2f5d_3eee3e12",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "Looks like this fallback is redundant: https://cs.chromium.org/chromium/infra/go/src/infra/cmd/skylab_swarming_worker/lucifer_posix.go?type\u003dcs\u0026q\u003drunLuciferJob\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d82",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad15b37d_810d88de",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "These are necessarily used across a large block of code. I\u0027d name them more meaningfully.\n\nOTOH, I am not sure it\u0027s worthwhile waiting for the two goroutines separately. You can use the same WaitGroup for both.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abbb1766_891e7806",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "Can you add a comment about the setup here. In particular, it\u0027s not clear to me why you have to copy from the unix-fifo to another in-memory fifo before sending to logdog.\n\nWhy can\u0027t copyToLogDog work with the unix fifo?\n\nEDIT: It was not clear to me until I saw that annotWriter needs to be used from this process for some annotations as well. Please add comments to this effect.",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b6e9ec_6cf15805",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "There is potential for deadlock here although not on linux: \nhttp://man7.org/linux/man-pages/man7/fifo.7.html\n\nIn POSIX, opening a fifo for read can block until the fifo is opened for write.\nIn that case, if lucifer fails to run, this open will block, blocking skylab_swarming_worker.",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806d9c2f_5171ca7f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-08-31T18:20:16Z",
+      "side": 1,
+      "message": "unnecessary? You already defer pipeWriter.Close() on line 123.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "836afc187e3c766906ceefa59b43a635537e1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
