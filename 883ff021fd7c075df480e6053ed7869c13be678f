@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0916128_36821fb9",
+        "filename": "infra/libs/protoutil/multiline_proto.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "As noted in the commit message, I plan on deleting the other copy and turning it into a sym-link to this one.\nUnless cross-repo sym-links are not allowed? \nIf I do that then do you still want the README?",
+      "parentUuid": "cb31826c_9a7e0519",
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a54af748_58ed7908",
         "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a3fcf9_f1db218a",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54af748_58ed7908",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "e40d4c45_f29663ff",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b029a3_8efd9a38",
+      "range": {
+        "startLine": 48,
+        "startChar": 70,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f1d3ab_c3070228",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0989dcc0_ea1b8c58",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "992ca691_19a5b08b",
         "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
         "patchSetId": 5
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "00dd37f7_fae38fb1",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992ca691_19a5b08b",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79a6173a_6efde4c7",
         "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
         "patchSetId": 5
@@ -122,6 +236,30 @@
       "writtenOn": "2018-08-31T23:16:12Z",
       "side": 1,
       "message": "argv[1] is ignored",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "883ff021fd7c075df480e6053ed7869c13be678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60254e62_b04390b1",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-08-31T23:43:10Z",
+      "side": 1,
+      "message": "Not sure what you mean.\nIf argv[0] \u003d \u0027zero\u0027, argv[1] \u003d \u0027one\u0027, then len(argv) \u003d\u003d 2 and 2 \u003e\u003d 2, so we return USAGE.",
+      "parentUuid": "79a6173a_6efde4c7",
       "range": {
         "startLine": 71,
         "startChar": 15,
