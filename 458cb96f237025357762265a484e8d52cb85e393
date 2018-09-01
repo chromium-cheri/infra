@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628aa926_ef17cbb9",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "Typo: s/CUMULTAIVE/CUMULATIVE/",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8dee91e_4b4b3d37",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "btw there\u0027s a typo here s/CUMULTAIVE/CUMULATIVE/",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220e0bd0_be8f4e58",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "Looks like there\u0027s an extra newline here?",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e30b89_6a58752a",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "This should be removed before this CL lands",
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f889d1_24249922",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "I\u0027m betting this could be generalized to be useful across Chops by living in chopsui standalone or in a util class.",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cc60f1_f3986c99",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-01T01:10:16Z",
+      "side": 1,
+      "message": "I think here and below using `const` is preferable",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 9
+      },
+      "revId": "458cb96f237025357762265a484e8d52cb85e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
