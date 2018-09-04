@@ -63,10 +63,11 @@ def _EstimateSwarmingIterationTimeout(flakiness):
   time_per_iteration = (
       float(flakiness.total_test_run_seconds) / float(flakiness.iterations))
 
-  return int(
-      check_flake_settings.get('swarming_task_cushion',
-                               (flake_constants.SWARMING_TASK_CUSHION_MULTIPLIER
-                                * time_per_iteration)))
+  # Add padding to for a more pessimistic timeout.
+  cushion_multiplier = check_flake_settings.get(
+      'swarming_task_cushion', flake_constants.SWARMING_TASK_CUSHION_MULTIPLIER)
+
+  return int(round(cushion_multiplier * time_per_iteration))
 
 
 def _EstimateTimeoutForTask(estimated_timeout_per_test,
