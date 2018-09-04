@@ -16,6 +16,24 @@
       "revId": "20e1aad0a8a5aae44b78e507775aac734890e5a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924afb03_cef66f9e",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2018-09-04T16:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e084d37_a8297917",
+      "revId": "20e1aad0a8a5aae44b78e507775aac734890e5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
