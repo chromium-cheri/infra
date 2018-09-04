@@ -2,14 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package chromiumbuildstats
+package app
 
 import (
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"path"
+	"strings"
 
 	"cloud.google.com/go/storage"
 	pubsub "google.golang.org/api/pubsub/v1"
@@ -57,6 +60,13 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	bucketID := request.PubsubMessage.Attributes["bucketId"]
 	log.Debugf(ctx, "objectId: %v, bucketId: %v", filename, bucketID)
 
+	basename := path.Base(filename)
+	if !strings.Contains(basename, "ninja_log") {
+		log.Debugf(ctx, "not ninjalog file: %v", filename)
+		fmt.Fprintln(w, "This is not ninjalog file!")
+		return
+	}
+
 	info, err := getFile(ctx, filename, bucketID)
 	if err != nil {
 		http.Error(w, "failed to get file", http.StatusInternalServerError)
@@ -64,7 +74,7 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	if err := sendToBigquery(ctx, *info); err != nil {
+	if err := SendToBigquery(ctx, info); err != nil {
 		http.Error(w, "failed to send BigQuery", http.StatusInternalServerError)
 		log.Errorf(ctx, "failed to send BigQuery: %v", err)
 		return
@@ -72,7 +82,7 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	fmt.Fprintln(w, "OK")
 }
 
-/* fetch gcs upload file */
+// getFile fetches GCS upload file.
 func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.NinjaLog, error) {
 	// Creates a client.
 	client, err := storage.NewClient(ctx)
@@ -98,7 +108,30 @@ func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.N
 		}
 	}()
 
-	info, err := ninjalog.Parse(filename, r)
+	unzip, err := gzip.NewReader(r)
+	if err != nil {
+		log.Warningf(ctx, "failed to unzip file: %v", err)
+
+		reader, err := client.Bucket(bucketID).Object(filename).NewReader(ctx)
+		if err != nil {
+			log.Errorf(ctx, "failed to get reader: %v", err)
+			return nil, err
+		}
+		defer func() {
+			if err := reader.Close(); err != nil {
+				log.Warningf(ctx, "failed to close client: %v", err)
+			}
+		}()
+
+		info, err := ninjalog.Parse(filename, reader)
+		if err != nil {
+			log.Errorf(ctx, "failed to parse ninjalog: %v", err)
+			return nil, err
+		}
+		return info, nil
+	}
+
+	info, err := ninjalog.Parse(filename, unzip)
 	if err != nil {
 		log.Errorf(ctx, "failed to parse ninjalog: %v", err)
 		return nil, err
