@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "10e3ce7a_e56ef988",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T11:28:36Z",
+      "side": 1,
+      "message": "I prefer to use zipreader or zr like example in https://golang.org/pkg/compress/gzip/",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 6
+      },
+      "revId": "d05db67e913facca665ab9082e9759bed4f43cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04ad9b04_67882c4f",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 6
