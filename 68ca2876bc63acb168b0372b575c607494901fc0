@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ba2880_b435f465",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T12:11:21Z",
+      "side": 1,
+      "message": "access ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "68ca2876bc63acb168b0372b575c607494901fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca66ef80_03916067",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T12:11:21Z",
+      "side": 1,
+      "message": "remove this change from this patch?",
+      "revId": "68ca2876bc63acb168b0372b575c607494901fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16fed87_78ebfa6e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T12:11:21Z",
+      "side": 1,
+      "message": "Did you confirm this actually work?\n\nBelow instruction suggest to use /_ah/push-handlers/.*\nhttps://cloud.google.com/pubsub/docs/push#app-engine-standard-endpoints\n\nAlso you will need to change path for http handler",
+      "revId": "68ca2876bc63acb168b0372b575c607494901fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
