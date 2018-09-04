@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "542bedf4_700bb814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T11:15:07Z",
+      "side": 1,
+      "message": "nit: having Change-Id line at the bottom of description is usual.",
+      "revId": "07023db5839bf9c4179ca546c818ffaafdfb877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e2fa9b_8ab29ac3",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-04T11:15:07Z",
+      "side": 1,
+      "message": "I think we can use strings.HasPrefix here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "07023db5839bf9c4179ca546c818ffaafdfb877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
