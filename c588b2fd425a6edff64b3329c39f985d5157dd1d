@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "374eb529_e718748e",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-04T23:11:28Z",
+      "side": 1,
+      "message": "Discussed with Sergey - since the server is forwarding these metrics as they come, and the minimum gap between metrics should be around a minute, the client should be forwarding the events every minute, so this should be 60000.",
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
