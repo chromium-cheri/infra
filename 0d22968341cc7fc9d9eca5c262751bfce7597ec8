@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9dab3ef_e2d87c6b",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.infra_testing",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-04T20:38:28Z",
+      "side": 1,
+      "message": "Can the coverage be expanded in this CL to make reducing this unnecessary?",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54767b6_e6d8b637",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-04T20:38:28Z",
+      "side": 1,
+      "message": "Should there be an else case here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360e68b0_389f7291",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-04T20:38:28Z",
+      "side": 1,
+      "message": "Can a new index be added? What\u0027s the average size of shifts?",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471d91ab_70a4f5e3",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-04T20:38:28Z",
+      "side": 1,
+      "message": "Should there also be a log line for this case?",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 10
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
