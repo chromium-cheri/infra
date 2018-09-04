@@ -81,7 +81,7 @@
         trace: trace,
         issueRefs: issueRefs,
       };
-      const listReferencedIssues =  window.prpcClient.call(
+      const listReferencedIssues =  window.__prpc.call(
           'monorail.Issues', 'ListReferencedIssues', message
       );
       return listReferencedIssues.then(response => {
@@ -96,7 +96,7 @@
         trace: trace,
         emails: emails,
       };
-      const listReferencedUsers = window.prpcClient.call(
+      const listReferencedUsers = window.__prpc.call(
           'monorail.Users', 'ListReferencedUsers', message
       );
       return listReferencedUsers.then(response => {
