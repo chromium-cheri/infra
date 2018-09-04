@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-loader.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script src="../tsmon-client.js"></script>
+<test-fixture id="basic">
+</test-fixture>
+<script>
+(function() {
+  'use strict';
+  const TSMonClient = window.chops.tsmon.TSMonClient;
+  const ValueType = window.chops.tsmon.ValueType;
+  const FieldType = window.chops.tsmon.FieldType;
+
+  let tsm;
+
+  setup(function() {
+    tsm = new TSMonClient();
+    tsm.debounce = false;
+    tsm._name = 'testname';
+    tsm._jobName = 'testJobName';
+    sinon.stub(window, 'fetch');
+  });
+
+  teardown(function() {
+    window.fetch.restore();
+  });
+
+  // TODO(seanmccullough): Test debounced versions.
+  suite('un-debounced', function() {
+    test('bool', function() {
+      let b = tsm.bool('frontend/bool_test', 'bool test');
+      let res = new window.Response('ok', {
+        status: 200,
+        headers: {
+          'Content-type': 'application/json',
+        },
+      });
+      window.fetch.returns(Promise.resolve(res));
+      let ts = 0;
+      tsm.now = () => ts;
+
+      b.set(true);
+      sinon.assert.calledWith(window.fetch, sinon.match(tsm._reportPath),
+          sinon.match({
+            body: JSON.stringify({
+                "metrics": [{
+                 "MetricInfo": {
+                    "Name": "frontend/bool_test",
+                    "Description": "bool test",
+                    "ValueType": ValueType.BOOL,
+                  },
+                  "Cells": [{
+                    "Value": true,
+                    "TimestampMs": 0,
+                  }],
+                }]
+            }),
+            credentials: 'same-origin',
+            method: 'POST',
+          }));
+
+      ts = 1;
+      b.set(false);
+      sinon.assert.calledWith(window.fetch, sinon.match(tsm._reportPath),
+          sinon.match({
+            body: JSON.stringify({
+                "metrics": [{
+                  "MetricInfo": {
+                    "Name": "frontend/bool_test",
+                    "Description": "bool test",
+                    "ValueType": ValueType.BOOL,
+                  },
+                  "Cells": [{
+                    "Value": false,
+                    "TimestampMs": 1,
+                  }],
+                }]
+            }),
+            credentials: 'same-origin',
+            method: 'POST',
+          }));
+
+      ts = 2;
+      b.set(true);
+      sinon.assert.calledWith(window.fetch, sinon.match(tsm._reportPath),
+          sinon.match({
+              body: JSON.stringify({
+                "metrics": [{
+                  "MetricInfo": {
+                    "Name": "frontend/bool_test",
+                    "Description": "bool test",
+                    "ValueType": ValueType.BOOL,
+                  },
+                  "Cells": [{
+                    "Value": true,
+                    "TimestampMs": 0,
+                  }],
+                }]
+              }),
+          credentials: 'same-origin',
+          method: 'POST',
+        }));
+    });
+  });
+})();
+</script>
