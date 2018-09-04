@@ -5,11 +5,14 @@
 package app
 
 import (
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"path"
+	"strings"
 
 	"cloud.google.com/go/storage"
 	pubsub "google.golang.org/api/pubsub/v1"
@@ -57,6 +60,13 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	bucketID := request.PubsubMessage.Attributes["bucketId"]
 	log.Debugf(ctx, "objectId: %v, bucketId: %v", filename, bucketID)
 
+	basename := path.Base(filename)
+	if !strings.HasPrefix(basename, "ninja_log") {
+		log.Debugf(ctx, "not ninjalog file: %v", filename)
+		fmt.Fprintln(w, "This is not ninjalog file!")
+		return
+	}
+
 	info, err := getFile(ctx, filename, bucketID)
 	if err != nil {
 		http.Error(w, "failed to get file", http.StatusInternalServerError)
@@ -98,7 +108,30 @@ func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.N
 		}
 	}()
 
-	info, err := ninjalog.Parse(filename, r)
+	unzip, err := gzip.NewReader(r)
+	if err != nil {
+		log.Warningf(ctx, "failed to unzip file: %v", err)
+
+		reader, err := client.Bucket(bucketID).Object(filename).NewReader(ctx)
+		if err != nil {
+			log.Errorf(ctx, "failed to get reader: %v", err)
+			return nil, err
+		}
+		defer func() {
+			if err := reader.Close(); err != nil {
+				log.Warningf(ctx, "failed to close client: %v", err)
+			}
+		}()
+
+		info, err := ninjalog.Parse(filename, reader)
+		if err != nil {
+			log.Errorf(ctx, "failed to parse ninjalog: %v", err)
+			return nil, err
+		}
+		return info, nil
+	}
+
+	info, err := ninjalog.Parse(filename, unzip)
 	if err != nil {
 		log.Errorf(ctx, "failed to parse ninjalog: %v", err)
 		return nil, err
