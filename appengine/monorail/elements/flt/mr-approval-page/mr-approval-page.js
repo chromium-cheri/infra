@@ -51,6 +51,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: String,
         observer: '_tokenChanged',
       },
+      tokenExpiresSec: Number,
       user: {
         type: String,
         observer: '_userChanged',
@@ -84,8 +85,9 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       projectName,
     };
 
-    const getConfig = window.prpcClient.call(
-      'monorail.Projects', 'GetConfig', message
+    const getConfig = window.__prpc.call(
+      'monorail.Projects', 'GetConfig', message, this.token,
+      this.tokenExpiresSec,
     );
 
     getConfig.then((resp) => {
@@ -113,9 +115,12 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       },
     };
 
-    actionCreator.fetchIssue(this.dispatch.bind(this), message);
-    actionCreator.fetchComments(this.dispatch.bind(this), message);
-    actionCreator.fetchIsStarred(this.dispatch.bind(this), message);
+    actionCreator.fetchIssue(
+        this.dispatch.bind(this), message, this.token, this.tokenExpiresSec);
+    actionCreator.fetchComments(
+        this.dispatch.bind(this), message, this.token, this.tokenExpiresSec);
+    actionCreator.fetchIsStarred(i
+        this.dispatch.bind(this), message, this.token, this.tokenExpiresSec);
   }
 
   _routeChanged(routeData, queryParams) {

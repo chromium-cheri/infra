@@ -44,6 +44,10 @@ class MrEditIssueDialog extends ReduxMixin(Polymer.Element) {
         type: String,
         statePath: 'token',
       },
+      tokenExpiresSec: {
+        type: Number,
+        statePath: 'tokenExpiresSec',
+      },
       _labelNames: {
         type: Array,
         computed: '_computeLabelNames(issue.labelRefs)',
@@ -181,7 +185,8 @@ class MrEditIssueDialog extends ReduxMixin(Polymer.Element) {
     }
 
     if (message.commentContent || message.delta) {
-      actionCreator.updateIssue(this.dispatch.bind(this), message);
+      actionCreator.updateIssue(
+          this.dispatch.bind(this), message, this.token, this.tokenExpiresSec);
     }
 
     this.cancel();
