@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "34d72721_0bc2fe98",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T22:03:36Z",
+      "side": 1,
+      "message": "yes, correct. Note that all acl checks are done in user.py, so we should add user.can_update_build or something. see user.py\n\ni meant that I will work on the piece that generates a token when creating a build and includes it in the task definition, not this part. This code is unsafe to deploy without security checks",
+      "parentUuid": "24495ba9_15f5e194",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58fbde30_4be7cec1",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 2
@@ -104,6 +122,30 @@
       "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203d5c8e_6f47a2c3",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T22:03:36Z",
+      "side": 1,
+      "message": "i don\u0027t feel strongly, just prefer as less code as possible, but this is ok",
+      "parentUuid": "b82c5da8_4aa62663",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
