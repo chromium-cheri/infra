@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9331c8_7ade8c71",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T22:19:07Z",
+      "side": 1,
+      "message": "could we use \u0027asc\u0027 and \u0027desc\u0027 or something more standard than next? also the field could be called order or sort_order rather than direction.",
+      "range": {
+        "startLine": 27,
+        "startChar": 49,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a391469_5fb35452",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T22:19:07Z",
+      "side": 1,
+      "message": "Why not make this configurable?\n Just check that it\u0027s smaller than some arbitrary maximum such as 10000.\n\nIf so, we could name this parameter \u0027n\u0027 or \u0027limit\u0027 to match what other projects do when paginating.",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f0f735_95bb84e4",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T22:19:07Z",
+      "side": 1,
+      "message": "It\u0027d be nice to show a page number as well, if it\u0027s not too complicated.",
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "501f1982_0cefaef7",
+        "filename": "appengine/findit/templates/flake/detection/list_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T22:19:07Z",
+      "side": 1,
+      "message": "This seems like pretty standard functionality. I wonder if there\u0027s a ready-made way to do this, at least we should make this a utility function that can be shared",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09768151_883b6a73",
+        "filename": "appengine/findit/templates/flake/detection/list_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T22:19:07Z",
+      "side": 1,
+      "message": "I think this semicolon is unnecessary.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
