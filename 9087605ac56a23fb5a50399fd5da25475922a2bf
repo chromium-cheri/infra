@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0fa9b2d0_99671c56",
+        "filename": "appengine/bugdroid/bugdroidapp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2018-09-05T18:10:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "34d6e02b_38a7ec5b",
+      "revId": "9087605ac56a23fb5a50399fd5da25475922a2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6822b6c_5aeadf1c",
         "filename": "appengine/bugdroid/bugdroidapp.py",
         "patchSetId": 2
