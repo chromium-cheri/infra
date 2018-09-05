@@ -136,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "71f466c4_ce9e0f80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-05T08:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ffe8b6_3031ad12",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29e35519_e65c7117",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 7
@@ -182,6 +200,24 @@
       "writtenOn": "2018-09-05T01:45:17Z",
       "side": 1,
       "message": "maybe, no need to fallback uncompressed case?\n(ninjalogFetch always gzip read)",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd203ce_29441404",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-05T08:40:43Z",
+      "side": 1,
+      "message": "Being uploaded by chromeOS, ninjalog is sent uncompressed, I heard.",
+      "parentUuid": "2cca0c7f_f2dbf864",
       "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
