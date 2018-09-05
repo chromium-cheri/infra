@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73ff2561_08e15060",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.infra_testing",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-05T00:01:56Z",
+      "side": 1,
+      "message": "It could but would add to the size of this CL .. I\u0027d also have to shuffle stuff around from the splits I\u0027ve already made to the ShiftStorer CLs.\n\nWith the ShiftStorers CLs all submitted the coverage will be back to where it started. If it\u0027s fine with you I\u0027ll keep the splits as is.",
+      "parentUuid": "f9dab3ef_e2d87c6b",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54767b6_e6d8b637",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c1040c_dba6d35f",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-05T00:01:56Z",
+      "side": 1,
+      "message": "Doh! Nice find Jeff!\n\nA return missing .",
+      "parentUuid": "c54767b6_e6d8b637",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c627d699_34082743",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-05T00:01:56Z",
+      "side": 1,
+      "message": "Changed the comment into a TODO. This is something that\u0027s supposed to be automatic in the datastore emulator. Don\u0027t know if this is due to using the gae/service/datastore instead of the standard appengine Datastore.\n\nSizes of the shifts list would be quite manageable. \n\nFrom the Project review it looks like 18 months would be how long we\u0027d like to store shifts. \n\nThe normal case would be 1 shift per week.\nA few rotations would have up to 3 shifts per week, and would be the worst case. \n\nSo \u003c 250 of mostly already sorted slices at worst case.",
+      "parentUuid": "360e68b0_389f7291",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "471d91ab_70a4f5e3",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer_test.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1a4b3f_1f130907",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-05T00:01:56Z",
+      "side": 1,
+      "message": "This statement catches expected failure from further testing so don\u0027t think a log statement would add much.",
+      "parentUuid": "471d91ab_70a4f5e3",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 10
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
