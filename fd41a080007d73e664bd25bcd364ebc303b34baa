@@ -51,6 +51,24 @@
       "revId": "fd41a080007d73e664bd25bcd364ebc303b34baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d662d006_be2c38c0",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-05T17:37:53Z",
+      "side": 1,
+      "message": "Will do this in a follow up CL.\nWhere can I get a list of acceptable values from?",
+      "parentUuid": "be8dbb77_b416e222",
+      "revId": "fd41a080007d73e664bd25bcd364ebc303b34baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
