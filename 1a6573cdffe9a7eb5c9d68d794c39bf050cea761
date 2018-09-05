@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e450577b_235e89ae",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-05T03:18:03Z",
+      "side": 1,
+      "message": "In pussubHandler, we don\u0027t see URL, so StripPrefix has no meaning here.\nhttps://golang.org/pkg/net/http/#StripPrefix\n\nCan I ask you to remove this too?",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "1a6573cdffe9a7eb5c9d68d794c39bf050cea761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
