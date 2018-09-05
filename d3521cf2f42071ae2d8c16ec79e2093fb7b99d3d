@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "24495ba9_15f5e194",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-05T20:23:12Z",
+      "side": 1,
+      "message": "(will address the req/steps validation in the next patchset)\n\nThe membership checking was the OAuth verification we were talking about (that is, get the identity from OAuth token and check membership in group), correct? If so, yes, we wanted to do that and you\u0027d said you\u0027d do that bit as I worked on this --- I\u0027m happy to get back to it, of course, if it turns out you actually want that in this CL! What would you prefer? (this CL/follow-up CL)",
+      "parentUuid": "c10dbb94_9696fe8d",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58fbde30_4be7cec1",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 2
@@ -53,6 +71,30 @@
       "writtenOn": "2018-09-05T19:53:26Z",
       "side": 1,
       "message": "why this var is needed? at the very least, its name is longer than req.build",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82c5da8_4aa62663",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-05T20:23:12Z",
+      "side": 1,
+      "message": "I find it clearer to communicate explicitly that this is the proto we\u0027re working with here, even if it takes a few more characters. Golang\u0027s proper type annotations are definitely nicer!\n\nbuild_pb is a bit close to build_pb2, which is why I didn\u0027t use that but am happy to use that instead, and proto is of course a module already --- what would you like?\n\nIf you feel strongly about simply req.build I can do that too.",
+      "parentUuid": "58fbde30_4be7cec1",
       "range": {
         "startLine": 253,
         "startChar": 4,
