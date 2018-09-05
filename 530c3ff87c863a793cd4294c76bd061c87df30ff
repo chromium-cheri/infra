@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "ac7c1351_5835fec6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T01:45:17Z",
+      "side": 1,
+      "message": "gzip ?",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c2feb7_221fd85c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T01:45:17Z",
+      "side": 1,
+      "message": "gzip compressed ?",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30ffe8b6_3031ad12",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +70,40 @@
       "writtenOn": "2018-09-05T01:37:31Z",
       "side": 1,
       "message": "also, skip reading non ninja log files?\nI prefer to separate changes if possible.",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e35519_e65c7117",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T01:45:17Z",
+      "side": 1,
+      "message": "better to check filename has \".gz\" extension?",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cca0c7f_f2dbf864",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T01:45:17Z",
+      "side": 1,
+      "message": "maybe, no need to fallback uncompressed case?\n(ninjalogFetch always gzip read)",
       "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
