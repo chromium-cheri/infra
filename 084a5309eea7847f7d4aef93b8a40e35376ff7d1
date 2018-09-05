@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fae437b_863ff392",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-05T21:12:09Z",
+      "side": 1,
+      "message": "I would just spell out both emails for each tpm rather than generate this dynamically.\n\nThe reason is that it\u0027s not a hard and fast rule that the usernames match. Also, some people may opt to only use their chromium.org account (e.g. if they choose a different alias for privacy reasons)",
+      "revId": "084a5309eea7847f7d4aef93b8a40e35376ff7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
