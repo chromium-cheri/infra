@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4034364_8fe92e66",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-05T17:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c151d1a_2fdc6afb",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "9c754123a24ae3218914b75e635fb9f3dfb46ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ef4c6d_2e1d0d65",
         "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "9c754123a24ae3218914b75e635fb9f3dfb46ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4dfc17_7cfb2e2e",
+        "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-05T17:55:21Z",
+      "side": 1,
+      "message": "I think it\u0027s just for code coverage, every function should have an explicit test case to exercise it. We should avoid indirect coverage if possible\n\ne.g.\n\ndef _a():\n  pass\n\ndef b():\n  _a():\n\ndef testB():\n  b() # Indirectly covers _a(), which should be avoided and tested explicitly if possible.",
+      "parentUuid": "a0ef4c6d_2e1d0d65",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "9c754123a24ae3218914b75e635fb9f3dfb46ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
