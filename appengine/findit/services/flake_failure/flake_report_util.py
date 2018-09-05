@@ -14,7 +14,7 @@ from services.flake_failure import flake_constants
 from waterfall import waterfall_config
 
 _BODY_TEMPLATE = textwrap.dedent("""
-  Findit has detected flake occurrences for the test {}
+  Sample failed build due to flakiness: {}
   Culprit ({} confidence): {}
   Analysis: {}
 
@@ -22,6 +22,8 @@ _BODY_TEMPLATE = textwrap.dedent("""
 
   If the culprit above is wrong, please file a bug using this link:
   {}""")
+
+_BUILD_LINK_TEMPLATE = 'https://ci.chromium.org/buildbot/{}/{}/{}'
 
 _WRONG_RESULT_LINK_TEMPLATE = (
     'https://bugs.chromium.org/p/chromium/issues/entry?'
@@ -90,8 +92,9 @@ class FlakeAnalysisIssueGenerator(
 
     analysis_link = GenerateAnalysisLink(self._analysis)
     wrong_result_link = GenerateWrongResultLink(self._analysis)
-    body = _BODY_TEMPLATE.format(self._analysis.test_name, culprit_confidence,
-                                 culprit_url, analysis_link, wrong_result_link)
+    build_link = GenerateBuildLink(self._analysis)
+    body = _BODY_TEMPLATE.format(build_link, culprit_confidence, culprit_url,
+                                 analysis_link, wrong_result_link)
     return body
 
   def GetComment(self):
@@ -227,6 +230,12 @@ def GenerateAnalysisLink(analysis):
   """Returns a link to Findit's result page of a MasterFlakeAnalysis."""
   return 'https://findit-for-me.appspot.com/waterfall/flake?key={}'.format(
       analysis.key.urlsafe())
+
+
+def GenerateBuildLink(analysis):
+  """Returns a link to a sample failed build due to test flakiness."""
+  return _BUILD_LINK_TEMPLATE.format(
+      analysis.master_name, analysis.builder_name, analysis.build_number)
 
 
 def GenerateBugComment(analysis):
