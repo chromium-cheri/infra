@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b19e32_e936fff9",
+        "filename": "appengine/bugdroid/bugdroidapp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-09-05T16:34:58Z",
+      "side": 1,
+      "message": "I think this\u0027ll throw a NotFoundError if the file doesn\u0027t exist first. Do you want to catch that and raise endpoints.NotFoundException() or let it propagate?",
+      "revId": "9087605ac56a23fb5a50399fd5da25475922a2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6822b6c_5aeadf1c",
+        "filename": "appengine/bugdroid/bugdroidapp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-09-05T16:34:58Z",
+      "side": 1,
+      "message": "Once bugdroid finally completes a successful upload via the new datafile_update() endpoint, won\u0027t this function then start failing in the same way? Isn\u0027t it returning all the data from every file in a single HTTP transaction?\n\nDo we want to deprecate this one in favor of datafile_get()?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "9087605ac56a23fb5a50399fd5da25475922a2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
