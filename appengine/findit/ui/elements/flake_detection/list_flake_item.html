@@ -1,0 +1,50 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/ui/elements/components/expandable-card.html">
+
+<dom-module id="list-flake-item">
+  <template>
+    <style>
+      .bug-link {
+        font-size: 0.65em;
+      }
+    </style>
+      <expandable-card>
+          <div slot="expandable-card-header" class="flake-title">
+            [[flake.normalized_step_name]].<a target="_blank" href="/flake/detection/show-flake?key=[[flake.flake_urlsafe_key]]"><b>[[flake.normalized_test_name]]</b></a>
+            <template is="dom-if" if="[[hasBug([[flake]])]]">
+                <span class="bug-link">(Bug: <a href="[[flake.flake_issue.issue_link]]">[[flake.flake_issue.issue_id]]</a>)</span>
+            </template>
+          </div>
+
+          <div slot="expandable-card-content">
+            <template is="dom-repeat" items="[[flake.occurrences]]" as="occurrence">
+                <li class="flake-occurrence-in-element">
+                    CQ false rejection flake occurrence on
+                    luci.[[occurrence.build_configuration.luci_project]].[[occurrence.build_configuration.luci_bucket]]/[[occurrence.build_configuration.luci_builder]]/
+                    <a target="_blank" href="http://ci.chromium.org/b/[[occurrence.build_id]]">[[occurrence.build_id]]</a>
+                </li>
+            </template>
+          </div>
+      </expandable-card>
+  </template>
+  <script>
+    (function () {
+      "use strict";
+
+      Polymer({
+        is: "list-flake-item",
+        properties: {
+          // One flake item on list_flakes dashboard.
+          flake: {
+            type: Object
+          },
+        },
+
+        hasBug: function(flake) {
+          return (flake.flake_issue != null &&
+          flake.flake_issue.issue_id != null);
+        }
+      });
+    })();
+  </script>
+</dom-module>
