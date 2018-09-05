@@ -16,6 +16,24 @@
       "revId": "a2f838cc912e891ccde23e145ab4989f921a7646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6c32c6_54bcfceb",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-05T19:11:57Z",
+      "side": 1,
+      "message": "I\u0027d like to keep the expiration time calculated on the server because that is the server\u0027s logic to manage and any changes should be made on the server side only.",
+      "parentUuid": "368edd1c_2b600293",
+      "revId": "a2f838cc912e891ccde23e145ab4989f921a7646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
