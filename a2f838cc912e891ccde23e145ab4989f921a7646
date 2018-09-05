@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368edd1c_2b600293",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-05T18:33:34Z",
+      "side": 1,
+      "message": "If we add the constant TOKEN_TIMEOUT_SEC from Python into our JS, we could base64 decode the token to get the creation time and calculate whether it\u0027s valid. That way we wouldn\u0027t need to pass the expiration time into every Polymer component that makes an ajax call. Not necessary for this CL but I think if that\u0027s possible, it\u0027d be cleaner.\n\nAnother potential route for simplicity: if we\u0027re already assuming __prpc is on window, could we pass the XSRF token to static/js/prpc.js (via a global like window.__xsrfToken).",
+      "revId": "a2f838cc912e891ccde23e145ab4989f921a7646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
