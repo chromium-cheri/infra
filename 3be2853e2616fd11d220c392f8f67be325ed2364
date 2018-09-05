@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1219c852_7c1abd4a",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-05T18:31:25Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t make much sense, what is Analyzer? Shouldn\u0027t this be \"Analyze detected flake occurrence by Flake Detection\"?",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "3be2853e2616fd11d220c392f8f67be325ed2364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f9e6bd_68dd6586",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-05T18:31:25Z",
+      "side": 1,
+      "message": "For these we would use\n\nArgs:\n  flake_occurrence (FlakeOccurrence): ...\n  bug_id (str): ...",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "3be2853e2616fd11d220c392f8f67be325ed2364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b263beb_d3e6b41b",
+        "filename": "appengine/findit/test/findit_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-05T18:31:25Z",
+      "side": 1,
+      "message": "nit: I think this belongs 1 line higher",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "3be2853e2616fd11d220c392f8f67be325ed2364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
