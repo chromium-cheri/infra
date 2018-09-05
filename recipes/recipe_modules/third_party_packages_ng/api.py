@@ -211,6 +211,8 @@ from .resolved_spec import ResolvedSpec, parse_name_version, tool_platform
 from .resolved_spec import platform_for_host
 from .exceptions import BadParse, DuplicatePackage, UnsupportedPackagePlatform
 
+from . import create
+
 
 class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
   def __init__(self, **kwargs):
@@ -304,6 +306,15 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
 
     return self._resolved_packages[key]
 
+  def _build_resolved_spec(self, spec, version):
+    """Builds the resolved spec. All dependencies for this spec must already be
+    built.
+
+    Returns CIPDSpec for the built package.
+    """
+    return create.build_resolved_spec(
+      self.m, spec, version, self._resolve_for, self._built_packages)
+
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
 
@@ -384,5 +395,7 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
       build_plan.append((resolved, unicode(version)))
     build_plan.sort()
 
-    # TODO(iannucci): Actually build stuff
-    return [], unsupported
+    ret = []
+    for spec, version in build_plan:
+      ret.append(self._build_resolved_spec(spec, version))
+    return ret, unsupported

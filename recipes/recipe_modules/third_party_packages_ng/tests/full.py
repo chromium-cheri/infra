@@ -163,6 +163,17 @@ def GenTests(api):
                       api.file.glob_paths([
                         pkg_repo_path % name for name, _ in pkgs]))
     )
+
+    if plat_name != 'win':
+      # posix_tool says it needs an archive unpacking.
+      name = '.'.join([
+        'building posix_tool',
+        'prep checkout',
+        'unpack_archive',
+        'find archive to unpack',
+      ])
+      test += api.step_data(name, api.file.glob_paths(['archive.tgz']))
+
     for pkg, spec in pkgs:
       test += api.step_data("load package specs.read '%s'" % pkg,
                             api.file.read_text(spec))
