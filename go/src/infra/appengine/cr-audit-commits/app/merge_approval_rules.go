@@ -18,10 +18,10 @@ const (
 	mergeApprovedLabel  = "Merge-Approved-%s"
 )
 
-var chromeTPMs = []string{"cmasso@chromium.org", "govind@chromium.org", "amineer@chromium.org", "abdulsyed@chromium.org",
-	"bhthompson@chromium.org", "josafat@chromium.org", "gkihumba@chromium.org", "kbleicher@chromium.org",
-	"mmoss@chromium.org", "benmason@chromium.org", "sheriffbot@chromium.org", "ketakid@chromium.org",
-	"cindyb@chromium.org", "geohsu@chromium.org", "shawnku@chromium.org", "kariahda@chromium.org"}
+var chromeTPMs = []string{"cmasso@%s", "govind@%s", "amineer@%s", "abdulsyed@%s",
+	"bhthompson@%s", "josafat@%s", "gkihumba@%s", "kbleicher@%s",
+	"mmoss@%s", "benmason@%s", "sheriffbot@%s", "ketakid@%s",
+	"cindyb@%s", "geohsu@%s", "shawnku@%s", "kariahda@%s"}
 
 // OnlyMergeApprovedChange is a RuleFunc that verifies that only approved changes are merged into a release branch.
 func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
@@ -37,7 +37,9 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 
 	// Exclude Chrome TPM changes
 	for _, tpm := range chromeTPMs {
-		if (rc.AuthorAccount == tpm) || (rc.CommitterAccount == tpm) {
+		cTpm := fmt.Sprintf(tpm, "chromium.org")
+		gTpm := fmt.Sprintf(tpm, "google.com")
+		if (rc.AuthorAccount == cTpm) || (rc.CommitterAccount == cTpm) || (rc.AuthorAccount == gTpm) || (rc.CommitterAccount == gTpm) {
 			result.RuleResultStatus = rulePassed
 			return result
 		}
@@ -79,7 +81,9 @@ func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantC
 					author := comment.Author.Name
 					// Check if the author of the merge approval is a TPM
 					for _, tpm := range chromeTPMs {
-						if author == tpm {
+						cTpm := fmt.Sprintf(tpm, "chromium.org")
+						gTpm := fmt.Sprintf(tpm, "google.com")
+						if (author == cTpm) || (author == gTpm) {
 							result.RuleResultStatus = rulePassed
 							return result
 						}
