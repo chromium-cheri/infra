@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cde1297c_e56eef74",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "why is this a separate function? i.e. why not inline it in update_build_async?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 21
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10dbb94_9696fe8d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "we need to validate req before continuing.\n\nin particular, we must ensure that req.update_mask specifies only steps. also we need to validate the steps themselves.\n\nalso we wanted to check membership of the current identity in a special group allowed to call UpdateBuild",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58fbde30_4be7cec1",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "why this var is needed? at the very least, its name is longer than req.build",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4846870_a1d115f0",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "an async function may not call another async function as sync. _try_update_build must be _try_update_build_async (with @ndb.tasklet), txn must use @ndb.translational_tasklet and this call must be \n\n  build \u003d yield service.get_async(build_proto.id)",
+      "range": {
+        "startLine": 256,
+        "startChar": 45,
+        "endLine": 256,
+        "endChar": 58
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf1220f_9a2ca372",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "this is equivalent to `build.key`, so i think build_key below can be just build.key",
+      "range": {
+        "startLine": 259,
+        "startChar": 16,
+        "endLine": 259,
+        "endChar": 52
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247e0069_2f49f6ab",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "this does not update build.updated_ts. I think this should be \n\n  yield ndb.put_async(build, build_steps)\n\n--\n\nalso note that this currently does not wait for the async op to return. it should, by doing yield",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1da88e_94421206",
+        "filename": "infra/libs/buildbucket/proto/rpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-05T19:53:26Z",
+      "side": 1,
+      "message": "let\u0027s exclude this file from this CL. It should be in a separate CL.\n\nto avoid regenerating it, you can run ./tools/run_tests.py instead of `make test`",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
