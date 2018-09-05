@@ -16,6 +16,41 @@
       "revId": "fd41a080007d73e664bd25bcd364ebc303b34baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b053d631_90f1446f",
+        "filename": "appengine/monorail/api/api_proto/features.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-05T17:27:44Z",
+      "side": 1,
+      "message": "I think I like the pattern of always defining a response message, even if it is empty.   We should change the other code.",
+      "parentUuid": "03106c15_2d79605c",
+      "revId": "fd41a080007d73e664bd25bcd364ebc303b34baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be8dbb77_b416e222",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-05T17:27:44Z",
+      "side": 1,
+      "message": "Now that I look at this code again, I realize that a client could stick tons of arbitrary strings into our database.  The old UI never had a way to get that data back out again, but the pRPC API eventually will.  So, it is a possible target for abuse.  And, a fuzzer would end up storing a lot of strings.\n\nFirst, we should check that cue_id is not already in new_dismissed_cues so that we do not accumulate duplicates.  The schema could even have a UNIQUE (user_id, cue) constraint.\n\nSecond, we are using varchar(40) instead of an enum in the DB because I wanted to be able to add a bunch of new cue cards without doing ALTER TABLE statements each time.  However, we could have a list of acceptable values as a constant here and check that cue_id is in the list.",
+      "revId": "fd41a080007d73e664bd25bcd364ebc303b34baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
