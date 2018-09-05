@@ -2,11 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import os
 import datetime
 
 from google.appengine.ext import ndb
 from google.protobuf import field_mask_pb2
 from google.protobuf import timestamp_pb2
+from google.protobuf import text_format
 from google.rpc import status_pb2
 
 from components import auth
@@ -32,6 +34,8 @@ import search
 import service
 
 future = test_util.future
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 class BaseTestCase(testing.AppengineTestCase):
@@ -271,30 +275,53 @@ class SearchTests(BaseTestCase):
 
 class UpdateBuildTests(BaseTestCase):
 
-  def _mk_update_req(self, build_id, token):
-    build = build_pb2.Build(
-        id=build_id,
-        status=common_pb2.STARTED,
-    )
+  def _mk_update_req(self, build, token):
     build_req = rpc_pb2.UpdateBuildRequest(build=build)
     ctx = prpc_context.ServicerContext()
     if token:
       metadata = ctx.invocation_metadata()
-      metadata.append((api.BUILD_TOKEN_HEADER.lower(), token))
+      metadata.append((api.BUILD_TOKEN_HEADER, token))
     return build_req, ctx
 
   @mock.patch('components.utils.time_time', autospec=True)
-  def test_valid(self, mock_time):
+  @mock.patch('service.get_async', autospec=True)
+  def test_valid(self, mock_get_async, mock_time):
     mock_time.side_effect = iter([1, 2, 3, 4])
+    mock_get_async.return_value = future(model.Build(
+        id=123,
+        status=model.BuildStatus.STARTED,
+        bucket='luci.foo.bucket',
+        created_by=auth.Identity('user', 'foo@google.com'),
+        parameters_actual=dict(),
+    ))
+
     build_id = 123
+    build = build_pb2.Build(id=build_id)
+    with open(os.path.join(THIS_DIR, '../../test/expected_steps.pb.txt')) as f:
+      text = protoutil.parse_multiline(f.read())
+      text_format.Merge(text, build)
+
     token = tokens.generate_build_token(build_id)
-    req, ctx = self._mk_update_req(build_id, token)
+    req, ctx = self._mk_update_req(build, token)
+    req.fields.CopyFrom(field_mask_pb2.FieldMask(paths=[
+        'id', 'status', 'builder', 'created_by', 'steps']))
+
     actual = self.call(self.api.UpdateBuild, req, ctx=ctx)
-    expected = build_pb2.Build(id=build_id, status=common_pb2.STARTED)
+    expected = build_pb2.Build(
+        id=123,
+        status=common_pb2.STARTED,
+        builder=build_pb2.BuilderID(bucket='luci.foo.bucket'),
+        created_by='user:foo@google.com',
+        steps=build.steps
+    )
     self.assertEqual(actual, expected)
 
   def test_missing_token(self):
-    req, ctx = self._mk_update_req(123, None)
+    build = build_pb2.Build(
+      id=123,
+      status=common_pb2.STARTED,
+    )
+    req, ctx = self._mk_update_req(build, None)
     self.call(
         self.api.UpdateBuild,
         req,
@@ -306,8 +333,14 @@ class UpdateBuildTests(BaseTestCase):
   @mock.patch('components.utils.time_time', autospec=True)
   def test_bad_token(self, mock_time):
     mock_time.side_effect = iter([1, 2, 3, 4])
+
+    build = build_pb2.Build(
+      id=123,
+      status=common_pb2.STARTED,
+    )
+
     token = tokens.generate_build_token(456)
-    req, ctx = self._mk_update_req(123, token)
+    req, ctx = self._mk_update_req(build, token)
     self.call(
         self.api.UpdateBuild,
         req,
@@ -320,15 +353,43 @@ class UpdateBuildTests(BaseTestCase):
     mock_time.side_effect = iter([
         2 * i * model.BUILD_TIMEOUT.total_seconds() for i in range(4)
     ])
+
     build_id = 123
+    build = build_pb2.Build(
+      id=build_id,
+      status=common_pb2.STARTED,
+    )
+
     token = tokens.generate_build_token(build_id)
-    req, ctx = self._mk_update_req(build_id, token)
+    req, ctx = self._mk_update_req(build, token)
     self.call(
         self.api.UpdateBuild,
         req,
         ctx=ctx,
         expected_code=prpc.StatusCode.UNAUTHENTICATED,
         expected_details='Bad token: expired'
+    )
+
+  @mock.patch('components.utils.time_time', autospec=True)
+  @mock.patch('service.get_async', autospec=True)
+  def test_invalid_id(self, mock_get_async, mock_time):
+    mock_time.side_effect = iter([1, 2, 3, 4])
+    mock_get_async.return_value = future(None)
+
+    build_id = 123
+    build = build_pb2.Build(
+      id=build_id,
+      status=common_pb2.STARTED,
+    )
+
+    token = tokens.generate_build_token(build_id)
+    req, ctx = self._mk_update_req(build, token)
+    self.call(
+        self.api.UpdateBuild,
+        req,
+        ctx=ctx,
+        expected_code=prpc.StatusCode.NOT_FOUND,
+        expected_details='Cannot update nonexisting build with id 123'
     )
 
 
