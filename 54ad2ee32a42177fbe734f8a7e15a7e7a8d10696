@@ -16,6 +16,24 @@
       "revId": "54ad2ee32a42177fbe734f8a7e15a7e7a8d10696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "064797a2_7ca4db4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-05T02:03:26Z",
+      "side": 1,
+      "message": "Please fix me if I understand wrong.\n\nAccording to https://cloud.google.com/appengine/docs/standard/, F2 allows us to use max 256MB memory.  You often see the program does not work due to the memory limit (I hope to see link to status page or something to explain memory limit prevents us to make the program work).  You would like to try to increase the memory (from 256MB to 512MB) to fix the issue.  You may increase the instance class to F4_1G if F4 is not sufficient.\nThe reason you chose F4 instead of B4 might be the service is expected to get continuous inputs and basic scaling might not match your needs. Also, you might not want to invest your time to find good scaling with manual scaling.\n\nAccording to https://cloud.google.com/appengine/pricing, F4 price is $0.20/hour, where F2 price is $0.10/hour.  However, you might think it worth doing.\n\nOr, do I misunderstand?",
+      "parentUuid": "6a199ab6_a4d18454",
+      "revId": "54ad2ee32a42177fbe734f8a7e15a7e7a8d10696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
