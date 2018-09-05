@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6242d2b0_58029fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-05T18:10:45Z",
+      "side": 1,
+      "message": "I have a few questions regarding the demo.\n\n1. All the bugs seem to be empty, is that WAI?\n\n2. I feel like there are too many flakes on the page, which will be a little bit overwhelming for developers, and it\u0027s unclear why some flakes are displayed, while others are not. So, WDYT of just displaying all flakes within the past week, and add a sentence to explain that these are the flakes within the past week?\n\n3. I think the expandable cards for flakes is a little bit complicate and confusing for developers to navigate, ideally, if I\u0027m a developer, I\u0027d expect this page to be cleaner and only show information related to the flaky test itself, such as a summary of number of false rejections it has caused, and leave information related to the occurrences to a another page. WDYT?",
+      "revId": "cd394f9feecb5ad5382920f9da7b860f4024fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
