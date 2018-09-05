@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce0e541_b752ed3f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-05T06:14:54Z",
+      "side": 1,
+      "message": "early exit, please.\nless indent imo beats 1 saved line.",
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1c39f9_58360401",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-05T06:14:54Z",
+      "side": 1,
+      "message": "I think this will be more readable as its own function\n\nspec \u003d resolve_create_spec(orig_spec)",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 58
+      },
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcdbc89_862913f5",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-05T06:14:54Z",
+      "side": 1,
+      "message": "is the TODO below just around the corner, or some day? If latter, consider deleting arg for now.",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef2c756_38abeb66",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-05T06:14:54Z",
+      "side": 1,
+      "message": "contingent",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ae6d4c_845e9743",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-05T06:14:54Z",
+      "side": 1,
+      "message": "dock",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
