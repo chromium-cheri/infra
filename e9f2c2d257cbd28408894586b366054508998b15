@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f73755d_8ced5b0c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T07:37:25Z",
+      "side": 1,
+      "message": "might want to use bufio reader?\ne.g.\n gzip.NewReader(bufio.NewReaderSize(reader, bufsize))",
+      "revId": "e9f2c2d257cbd28408894586b366054508998b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a11d477_702bcd6c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-05T07:37:25Z",
+      "side": 1,
+      "message": "ungzip",
+      "revId": "e9f2c2d257cbd28408894586b366054508998b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
