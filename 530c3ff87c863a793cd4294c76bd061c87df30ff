@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "f878d434_ba54c5c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-05T01:37:31Z",
+      "side": 1,
+      "message": "nit but gzip?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ffe8b6_3031ad12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-05T01:37:31Z",
+      "side": 1,
+      "message": "also, skip reading non ninja log files?\nI prefer to separate changes if possible.",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b220d4b_cb34022c",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 7
@@ -13,6 +53,30 @@
       "writtenOn": "2018-09-04T12:11:54Z",
       "side": 1,
       "message": "I feel ninjalog.Parse() is scattered.\nCould you merge ninjalog.Parse() paths?\n\ne.g.\n\nreader, err \u003d gzip.NewReader(r)\nif err !\u003d nil {\n    reader, err \u003d client.Bucket(bucketID).Object(filename).NewReader(ctx)\n    if err !\u003d nil {\n        log.Errorf(ctx, \"failed to get reader: %v\", err)\n        return nil, err\n    }\n}\ndefer func() {\n    if err :\u003d reader.Close(); err !\u003d nil {\n        log.Warningf(ctx, \"failed to close client: %v\", err)\n    }\n}()\n\ninfo, err :\u003d ninjalog.Parse(filename, reader)\nif err !\u003d nil {\n    log.Errorf(ctx, \"failed to parse ninjalog: %v\", err)\n    return nil, err\n}\nreturn info, nil",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 17
+      },
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40605e5_1bec8724",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-05T01:37:31Z",
+      "side": 1,
+      "message": "I guess you forget to mention \"var reader io.Reader\" before \"reader, err \u003d gzip.NewReader(r)\"?",
+      "parentUuid": "1b220d4b_cb34022c",
       "range": {
         "startLine": 111,
         "startChar": 0,
