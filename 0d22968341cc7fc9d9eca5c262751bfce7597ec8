@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "82979ed0_6c6eca03",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.infra_testing",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-05T19:42:11Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "73ff2561_08e15060",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54767b6_e6d8b637",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
         "patchSetId": 6
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8dcd4e7e_b8004f6b",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-05T19:42:11Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "c627d699_34082743",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "471d91ab_70a4f5e3",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer_test.go",
         "patchSetId": 6
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "This statement catches expected failure from further testing so don\u0027t think a log statement would add much.",
       "parentUuid": "471d91ab_70a4f5e3",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 10
+      },
+      "revId": "0d22968341cc7fc9d9eca5c262751bfce7597ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65da43cc_66fa6b3d",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-05T19:42:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd1a4b3f_1f130907",
       "range": {
         "startLine": 338,
         "startChar": 4,
