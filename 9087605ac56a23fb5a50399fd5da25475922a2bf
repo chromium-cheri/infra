@@ -99,6 +99,30 @@
       "revId": "9087605ac56a23fb5a50399fd5da25475922a2bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "525faefc_453e10ae",
+        "filename": "appengine/bugdroid/bugdroidapp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-09-05T18:16:40Z",
+      "side": 1,
+      "message": "Ah, good idea",
+      "parentUuid": "9350725b_afedf105",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "9087605ac56a23fb5a50399fd5da25475922a2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
