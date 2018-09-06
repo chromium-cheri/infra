@@ -1063,3 +1063,7 @@ class PermissionException(Error):
 
 class BannedUserException(Error):
   """The user has been banned from using our service."""
+
+
+class ActionNotAllowed(Error):
+  """The user is trying to do something we do not support."""
