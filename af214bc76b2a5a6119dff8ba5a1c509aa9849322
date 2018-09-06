@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4460e25_49e8c9ba",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T18:23:30Z",
+      "side": 1,
+      "message": "+1 to only support searching by original test name or normalized test name for now",
+      "parentUuid": "695a1918_aab1253f",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5ae09cd_e2d60e48",
         "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
         "patchSetId": 1
@@ -41,6 +65,52 @@
         "startChar": 4,
         "endLine": 34,
         "endChar": 13
+      },
+      "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadb813c_4394a1f2",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T18:23:30Z",
+      "side": 1,
+      "message": "double check: for query with ancestor, we need an explicit index like this?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a66064_c09617bf",
+        "filename": "appengine/findit/templates/flake/detection/list_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T18:23:30Z",
+      "side": 1,
+      "message": "list-flake-occurrences?",
+      "range": {
+        "startLine": 110,
+        "startChar": 48,
+        "endLine": 110,
+        "endChar": 59
       },
       "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
