@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c06fd8c_04539fd3",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-06T21:17:33Z",
+      "side": 1,
+      "message": "Hm this is a good question, technically the triggering build is a special case of a sampling build, but I think specifying that it was the triggering part feels more like a technical/implementation detail. @stgao do you have any input on the wording here?",
+      "parentUuid": "5dc172fc_c72aad9f",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5026d8b_fc7574d0",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c090db75_48291920",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-06T21:17:33Z",
+      "side": 1,
+      "message": "build id --\u003e build number is easy, but build number --\u003e build id is not so much AFAIK. We don\u0027t currently have easy access to the build id at this stage",
+      "parentUuid": "e5026d8b_fc7574d0",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
