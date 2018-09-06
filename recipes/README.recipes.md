@@ -198,10 +198,12 @@ projects are not affected.
 
 #### **class [SyncSubmodulesApi](/recipes/recipe_modules/sync_submodules/api.py#24)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [\_\_call\_\_](/recipes/recipe_modules/sync_submodules/api.py#25)(self, source, dest, source_ref='refs/heads/master', dest_ref='refs/heads/master', extra_submodules=None, deps_path_prefix=None, disable_path_prefix=False):**
+&mdash; **def [\_\_call\_\_](/recipes/recipe_modules/sync_submodules/api.py#25)(self, source, source_repo_checkout_name, dest, source_ref='refs/heads/master', dest_ref='refs/heads/master', extra_submodules=None, deps_path_prefix=None, disable_path_prefix=False):**
 
 Args:
   source: URL of the git repository to mirror.
+  source_repo_checkout_name: Name of the directory that the source repo
+      should be checked out into.
   dest: URL of the git repository to push to.
   source_ref: git ref in the source repository to checkout.
   dest_ref: git ref in the destination repository to push to.
@@ -684,4 +686,4 @@ Runs a step which adds a link to the current CL if there is one.
 [recipe_engine/recipe_modules/tempfile]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/66d9d8c66f10ca37dffa4b6d374c3d802a061b01/README.recipes.md#recipe_modules-tempfile
 [recipe_engine/recipe_modules/time]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/66d9d8c66f10ca37dffa4b6d374c3d802a061b01/README.recipes.md#recipe_modules-time
 [recipe_engine/recipe_modules/url]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/66d9d8c66f10ca37dffa4b6d374c3d802a061b01/README.recipes.md#recipe_modules-url
-[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/66d9d8c66f10ca37dffa4b6d374c3d802a061b01/recipe_engine/recipe_api.py#1006
+[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/66d9d8c66f10ca37dffa4b6d374c3d802a061b01/recipe_engine/recipe_api.py#1012
