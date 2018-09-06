@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e7f9e9_3b23b568",
+        "filename": "appengine/monorail/proto/api_pb2_v1.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-06T19:28:08Z",
+      "side": 1,
+      "message": "When should I name a message a \"Wrapper\"? When they don\u0027t include the object\u0027s Ids?",
+      "revId": "cee11a165d024eee43ec61cc0185e0b7e2c1b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
