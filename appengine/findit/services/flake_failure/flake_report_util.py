@@ -14,7 +14,7 @@ from services.flake_failure import flake_constants
 from waterfall import waterfall_config
 
 _BODY_TEMPLATE = textwrap.dedent("""
-  Findit has detected flake occurrences for the test {}
+  Sample failed build due to flakiness: {}
   Culprit ({} confidence): {}
   Analysis: {}
 
@@ -22,6 +22,8 @@ _BODY_TEMPLATE = textwrap.dedent("""
 
   If the culprit above is wrong, please file a bug using this link:
   {}""")
+
+_BUILD_LINK_TEMPLATE = 'https://ci.chromium.org/buildbot/{}/{}/{}'
 
 _WRONG_RESULT_LINK_TEMPLATE = (
     'https://bugs.chromium.org/p/chromium/issues/entry?'
@@ -33,8 +35,8 @@ _WRONG_RESULT_LINK_TEMPLATE = (
 
 # Comment for culprit template.
 _CULPRIT_COMMENT_TEMPLATE = textwrap.dedent("""
-Findit identified the culprit r%s with confidence %.1f%% in the config "%s / %s"
-based on the flakiness trend:
+Findit identified the culprit r%s with confidence %.1f%% for the example failed
+build %s based on the flakiness trend:
 
 https://findit-for-me.appspot.com/waterfall/flake?key=%s
 
@@ -44,8 +46,8 @@ If the culprit above is wrong, please file a bug using this link:
 Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N).""")
 
 _LOW_FLAKINESS_COMMENT_TEMPLATE = textwrap.dedent("""
-This flake is either a longstanding, has low flakiness, or not reproducible
-based on the flakiness trend in the config "%s / %s":
+This flake is either longstanding, has low flakiness, or is not reproducible for
+the example failed build %s based on the flakiness trend:
 
 https://findit-for-me.appspot.com/waterfall/flake?key=%s
 
@@ -90,8 +92,9 @@ class FlakeAnalysisIssueGenerator(
 
     analysis_link = GenerateAnalysisLink(self._analysis)
     wrong_result_link = GenerateWrongResultLink(self._analysis)
-    body = _BODY_TEMPLATE.format(self._analysis.test_name, culprit_confidence,
-                                 culprit_url, analysis_link, wrong_result_link)
+    build_link = GenerateBuildLink(self._analysis)
+    body = _BODY_TEMPLATE.format(build_link, culprit_confidence, culprit_url,
+                                 analysis_link, wrong_result_link)
     return body
 
   def GetComment(self):
@@ -106,13 +109,11 @@ class FlakeAnalysisIssueGenerator(
       wrong_result_link = GenerateWrongResultLink(self._analysis)
       return _CULPRIT_COMMENT_TEMPLATE % (
           culprit.commit_position, self._analysis.confidence_in_culprit * 100,
-          self._analysis.original_master_name,
-          self._analysis.original_builder_name, self._analysis.key.urlsafe(),
-          wrong_result_link)
+          GenerateBuildLink(
+              self._analysis), self._analysis.key.urlsafe(), wrong_result_link)
 
-    return _LOW_FLAKINESS_COMMENT_TEMPLATE % (
-        self._analysis.original_master_name,
-        self._analysis.original_builder_name, self._analysis.key.urlsafe())
+    return _LOW_FLAKINESS_COMMENT_TEMPLATE % (GenerateBuildLink(self._analysis),
+                                              self._analysis.key.urlsafe())
 
   def ShouldRestoreChromiumSheriffLabel(self):
     # Analysis results are not always immediately actionable, so don't restore
@@ -229,9 +230,18 @@ def GenerateAnalysisLink(analysis):
       analysis.key.urlsafe())
 
 
+def GenerateBuildLink(analysis):
+  """Returns a link to a sample failed build due to test flakiness."""
+  return _BUILD_LINK_TEMPLATE.format(
+      analysis.original_master_name or analysis.master_name,
+      analysis.original_builder_name or analysis.builder_name,
+      analysis.original_build_number or analysis.build_number)
+
+
 def GenerateBugComment(analysis):
   """Generates a comment to update a bug with based on the analysis' result."""
   assert not analysis.failed
+  build_link = GenerateBuildLink(analysis)
 
   if analysis.culprit_urlsafe_key is not None:
     culprit = ndb.Key(urlsafe=analysis.culprit_urlsafe_key).get()
@@ -240,12 +250,9 @@ def GenerateBugComment(analysis):
     wrong_result_link = GenerateWrongResultLink(analysis)
     return _CULPRIT_COMMENT_TEMPLATE % (
         culprit.commit_position, analysis.confidence_in_culprit * 100,
-        analysis.original_master_name, analysis.original_builder_name,
-        analysis.key.urlsafe(), wrong_result_link)
+        build_link, analysis.key.urlsafe(), wrong_result_link)
 
-  return _LOW_FLAKINESS_COMMENT_TEMPLATE % (analysis.original_master_name,
-                                            analysis.original_builder_name,
-                                            analysis.key.urlsafe())
+  return _LOW_FLAKINESS_COMMENT_TEMPLATE % (build_link, analysis.key.urlsafe())
 
 
 def GenerateWrongResultLink(analysis):

@@ -31,6 +31,17 @@ class FlakeReportUtilTest(WaterfallTestCase):
     self.assertIn(test_name,
                   flake_report_util.GenerateWrongResultLink(analysis))
 
+  def testGenerateBuildLink(self):
+    master_name = 'master_name'
+    builder_name = 'builder_name'
+    build_number = 321
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, 's', 't')
+    build_link = flake_report_util.GenerateBuildLink(analysis)
+    self.assertIn(master_name, build_link)
+    self.assertIn(builder_name, build_link)
+    self.assertIn(str(build_number), build_link)
+
   def testGetMinimumConfidenceToFileBugs(self):
     self.UpdateUnitTestConfigSettings('check_flake_settings',
                                       {'minimum_confidence_to_create_bug': 0.9})
