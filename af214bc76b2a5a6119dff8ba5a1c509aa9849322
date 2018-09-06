@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "695a1918_aab1253f",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:32:50Z",
+      "side": 1,
+      "message": "step_name is kind of tricky, let\u0027s not support searching by step_name for now.\n\nThough ctf shows it supports search by step_name, it\u0027s actually a totally different concept from the step_name here.\n\nctf doesn\u0027t even record the step_name/test_target of a detected flaky test, the step flake in ctf is actually a different type of flake from flaky tests, which tracks a failure when the whole step failed due to infra failures, or a single step has too many failed tests. For example, https://chromium-try-flakes.appspot.com/all_flake_occurrences?key\u003dahVzfmNocm9taXVtLXRyeS1mbGFrZXNyNQsSBUZsYWtlIipuZXR3b3JrX3NlcnZpY2VfYnJvd3Nlcl90ZXN0cyAod2l0aCBwYXRjaCkM,",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ae09cd_e2d60e48",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:32:50Z",
+      "side": 1,
+      "message": "One simple quick change to support searching by unnormalized test name is to normalize the user provided test_name before querying the database: https://cs.chromium.org/chromium/infra/appengine/findit/model/flake/flake.py?l\u003d127\n\nHowever, we can\u0027t do the same thing for step name because in order to get the test target of a step name, we\u0027d need master name, builder name, build number. So, we need to think more on how to deal with this.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "af214bc76b2a5a6119dff8ba5a1c509aa9849322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
