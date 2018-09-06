@@ -182,6 +182,17 @@ indexes:
   - name: time_happened
     direction: desc
 
+- kind: Flake
+  properties:
+  - name: normalized_test_name
+  - name: normalized_step_name
+
+- kind: Flake
+  properties:
+  - name: normalized_step_name
+  - name: normalized_test_name
+    direction: desc
+
 # For query on tree closures.
 - kind: TreeClosure
   properties:

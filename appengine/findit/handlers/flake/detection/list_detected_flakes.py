@@ -14,17 +14,31 @@ _DEFAULT_PAGE_SIZE = 100
 _OCCURRENCE_SIZE = 4
 
 
+def _GetFlakeFilterQuery(flake_query, step_name=None, test_name=None):
+  if step_name:
+    flake_query = flake_query.filter(Flake.normalized_step_name == step_name)
+  if test_name:
+    flake_query = flake_query.filter(Flake.normalized_test_name == test_name)
+
+  return flake_query
+
+
 class ListDetectedFlakes(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
+
+    # Currently step_name and test_name are both normalized only.
+    # TODO(crbug/881028): Search flakes by full step name or test name.
+    step_name = self.request.get('step_name').strip()
+    test_name = self.request.get('test_name').strip()
 
     flakes_data = []
 
     page_size = int(self.request.get(
         'n').strip()) if self.request.get('n') != '' else _DEFAULT_PAGE_SIZE
 
-    flake_query = Flake.query()
+    flake_query = _GetFlakeFilterQuery(Flake.query(), step_name, test_name)
     flakes, prev_cursor, cursor = dashboard_util.GetPagedResults(
         flake_query,
         order_property=Flake.normalized_test_name,
@@ -56,6 +70,8 @@ class ListDetectedFlakes(BaseHandler):
     data = {
         'flakes_data': flakes_data,
         'prev_cursor': prev_cursor,
-        'cursor': cursor
+        'cursor': cursor,
+        'step_name_filter': step_name,
+        'test_name_filter': test_name,
     }
     return {'template': 'flake/detection/list_flakes.html', 'data': data}

@@ -10,6 +10,10 @@
   <link rel="import" href="/ui/elements/flake_detection/list_flakes.html">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
   <style type="text/css">
+    table, tr, td {
+      border: 0px;
+    }
+
     .previous, .next {
       color: #0645AD;
       background: none;
@@ -31,8 +35,14 @@
     }
   </style>
   <script>
-
     // TODO(crbug/881143): share the functions with other templates.
+    function getParameters() {
+      parameters = {}
+      parameters['test_name'] = encodeURIComponent($('#test_name').val());
+      parameters['step_name'] = encodeURIComponent($('#step_name').val());
+      return parameters
+    }
+
     function createUrl(parameters) {
       var params = [];
       for(var key in parameters) {
@@ -49,7 +59,7 @@
     }
 
     function loadPage(obj) {
-      parameters = {};
+      parameters = getParameters();
       if (obj.attr('class') == 'previous') {
         parameters['cursor'] = '{{ prev_cursor }}';
         parameters['direction'] = 'previous';
@@ -63,10 +73,19 @@
       window.location.assign(newUrl);
     }
 
+    function requestFilteredResults(e) {
+      parameters = getParameters();
+      newUrl = createUrl(parameters);
+      window.location.assign(newUrl);
+      e.preventDefault();
+    };
+
     $(function() {
       $(document).on('click', '.previous, .next', function() {
         loadPage($(this));
       });
+
+      $('#filter_results').click(requestFilteredResults);
 
       if ('{{ cursor }}' == '') {
         $('.next').prop('disabled', true);
@@ -88,6 +107,24 @@
 </head>
 <body>
   <findit-app id="app" page-header="Detected Flaky Tests">
+    <form method="get" action="/flake/detection/list-flakes">
+      <table>
+        <tr>
+          <td style="text-align:right">Test:</td>
+          <td>
+            <input type="text" name="test_name" id="test_name" size="100" value="{{ test_name_filter }}" placeholder="test_name without parameters, like DesktopEngagementServiceTest.TestTimeoutDiscount"/>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:right">Step (Optional):</td>
+          <td>
+            <input type="text" name="step_name" id="step_name" size="100" value="{{ step_name_filter }}" placeholder="step name without suffix, like unit_tests"/>
+          </td>
+        </tr>
+      </table>
+      <input type="submit" value="Search" id="filter_results">
+      <br>
+    </form>
     <div>
       <button class="previous">Previous</button>
       <button class="next">Next</button>
