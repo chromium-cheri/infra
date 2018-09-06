@@ -1,0 +1,49 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/ui/elements/flake_detection/list_flake_item.html">
+
+
+<dom-module id="list-flakes">
+  <template>
+    <style>
+      list-flake-item {
+        display: table-row;
+      }
+      table {
+        border-collapse: collapse;
+        border: 1px solid gray;
+      }
+
+      table th {
+        padding: 5px;
+        border: 1px solid gray;
+      }
+    </style>
+
+    <table>
+      <tr>
+        <th>Step Name</th>
+        <th>Test Name</th>
+        <th>Total Occurrences</th>
+        <th>Bug</th>
+      </tr>
+        <template is="dom-repeat" items="[[flakes]]" as="flake">
+          <list-flake-item flake=[[flake]]></list-flake-item>
+        </template>
+    </table>
+  </template>
+  <script>
+    (function () {
+      "use strict";
+
+      Polymer({
+        is: "list-flakes",
+        properties: {
+          // Dashboard to list detected flakes.
+          flakes: {
+            type: Object
+          },
+        },
+      });
+    })();
+  </script>
+</dom-module>
