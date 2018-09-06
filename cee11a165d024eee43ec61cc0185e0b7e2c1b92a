@@ -16,6 +16,24 @@
       "revId": "cee11a165d024eee43ec61cc0185e0b7e2c1b92a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9dccbb_be8ed5ff",
+        "filename": "appengine/monorail/proto/api_pb2_v1.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-06T20:01:53Z",
+      "side": 1,
+      "message": "I don\u0027t know why sheyang used the word \"Wrapper\" on those objects.  Maybe it was supposed to be for larger objects.  FieldValue is just FieldValue, not FieldValueWrapper, so I think this could just be Approval.",
+      "parentUuid": "a8e7f9e9_3b23b568",
+      "revId": "cee11a165d024eee43ec61cc0185e0b7e2c1b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
