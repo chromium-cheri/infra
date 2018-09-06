@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59804e55_c8d53344",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T01:02:03Z",
+      "side": 1,
+      "message": "So the direction here means if it\u0027s requested to \u0027next\u0027 page or \u0027previous\u0027 page. Not just order.",
+      "parentUuid": "ad9331c8_7ade8c71",
+      "range": {
+        "startLine": 27,
+        "startChar": 49,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a391469_5fb35452",
         "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "38cfab1e_76aa5cd1",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T01:02:03Z",
+      "side": 1,
+      "message": "You mean make this another request parameter?",
+      "parentUuid": "6a391469_5fb35452",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3f0f735_95bb84e4",
         "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2018-09-05T22:19:07Z",
       "side": 1,
       "message": "It\u0027d be nice to show a page number as well, if it\u0027s not too complicated.",
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b427258e_d554f8c3",
+        "filename": "appengine/findit/handlers/flake/detection/list_detected_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T01:02:03Z",
+      "side": 1,
+      "message": "Good idea, I can explore it and maybe make a follow up change.",
+      "parentUuid": "c3f0f735_95bb84e4",
       "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -102,6 +168,54 @@
       "range": {
         "startLine": 48,
         "startChar": 4,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa90bee7_9d28b592",
+        "filename": "appengine/findit/templates/flake/detection/list_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T01:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09768151_883b6a73",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "82ade52b51c39c19f7352e3dc67ad14bd0223746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adc2d67b_09858743",
+        "filename": "appengine/findit/templates/flake/detection/list_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T01:02:03Z",
+      "side": 1,
+      "message": "SG. I added a TODO here.",
+      "parentUuid": "501f1982_0cefaef7",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
         "endLine": 48,
         "endChar": 6
       },
