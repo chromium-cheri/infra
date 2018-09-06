@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a67e3379_e2f39dc9",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-06T22:51:39Z",
+      "side": 1,
+      "message": "+1. Nit: \"precompute\" has a special and totally different meaning for the monitoring backend :-) Let\u0027s call it \"accumulate\".",
+      "parentUuid": "c7047422_99ae4b59",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eace6e84_9addf4de",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
         "patchSetId": 15
@@ -53,6 +77,24 @@
       "writtenOn": "2018-09-06T19:14:36Z",
       "side": 1,
       "message": "Question: for transmitting the metrics to the client, could we add a GET handler here for the client to fetch metrics from?\n\n  r.GET(\"/_/jstsmon\", basemw, tsp.RawHandler)",
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c246d5_3b80a625",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-06T22:51:39Z",
+      "side": 1,
+      "message": "Sure. You\u0027d probably need to implement a different handler though, e.g. tsp.GetMetricDefinitions.",
+      "parentUuid": "eace6e84_9addf4de",
       "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
