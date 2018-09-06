@@ -1,0 +1,71 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/ui/elements/components/expandable-card.html">
+
+<dom-module id="list-flake-item">
+  <template>
+    <style>
+      td {
+        padding: 5px;
+        border: 1px solid gray;
+      }
+
+      .truncated {
+          max-width: 600px;
+          display: inline-block;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+      .truncated .tooltiptext {
+          visibility: hidden;
+          max-width: 1200px;
+          background-color: #fee;
+          text-align: left;
+          padding: 1px 0;
+          border: 1px solid #fdd;
+          border-radius: 2px;
+          position: absolute;
+          z-index: 1;
+          opacity: 0.80;
+      }
+
+      .truncated:hover .tooltiptext {
+          visibility: visible;
+      }
+    </style>
+      <td>[[flake.normalized_step_name]]</td>
+      <td>
+          <div class="truncated">
+            <a target="_blank" href="/flake/detection/show-flake?key=[[flake.flake_urlsafe_key]]">[[flake.normalized_test_name]]</a>
+            <div class="tooltiptext">[[flake.normalized_test_name]]</div>
+          </div>
+      </td>
+        <td>[[flake.false_rejection_count]]</td>
+        <td>
+            <template is="dom-if" if="[[hasBug([[flake]])]]">
+                <a href="[[flake.flake_issue.issue_link]]">[[flake.flake_issue.issue_id]]</a>
+            </template>
+        </td>
+  </template>
+  <script>
+    (function () {
+      "use strict";
+
+      Polymer({
+        is: "list-flake-item",
+        properties: {
+          // One flake item on list_flakes dashboard.
+          flake: {
+            type: Object
+          },
+        },
+
+        hasBug: function(flake) {
+          return (flake.flake_issue != null &&
+          flake.flake_issue.issue_id != null);
+        }
+      });
+    })();
+  </script>
+</dom-module>
