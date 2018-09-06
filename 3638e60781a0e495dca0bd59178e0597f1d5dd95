@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "61d3d0a5_a16c1bf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:05:40Z",
+      "side": 1,
+      "message": "For record, as we discuss in person today, the UI pages are prioritized as below:\n1. P0 flake/detection/show-flake: to show the flake occurrences for a specific flaky test. We want the UI as intuitive and concise as possible, but currently there are too much redundant info. And we want to have group feature by builder.\n2. P1 flake/detection/list-flakes: to show a search box only by default, and upon search of a flaky test, redirect to the above page. After we have all the needed info for ranking, we show the ranked flaky tests with paging.\n\nWe could use chromium-try-flakes.appspot.com as the baseline to drive the UI development.\n\nYou may want to involve Chops FE team for review and get quick feedback.",
+      "range": {
+        "startLine": 9,
+        "startChar": 81,
+        "endLine": 9,
+        "endChar": 108
+      },
+      "revId": "3638e60781a0e495dca0bd59178e0597f1d5dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f71f25e_b4e2717f",
         "filename": "appengine/findit/ui/elements/flake_detection/list_flake_item.html",
         "patchSetId": 4
