@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "c0f66ca0_9cfd3765",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-06T23:14:03Z",
+      "side": 1,
+      "message": "I sympathize with your view as a code writer, but I disagree as a reader :)\n\nIf someone is really willing to refactor the method, surely they\u0027d read the TODO message at the top of the method.\nBut till refactoring happens, every call site of this func will need to a needless argument.\n\nOverall, the lack of _spec_pb argument seems lesser evil than needless argument at call sites. IMO, of course. Still, leaving this up to you.",
+      "parentUuid": "d1022d6f_efa746a7",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "6fb58595db7a8fc691d390b637c31126c044bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ef2c756_38abeb66",
         "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
         "patchSetId": 2
