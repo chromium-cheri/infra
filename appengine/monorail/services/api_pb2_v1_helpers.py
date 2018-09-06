@@ -152,6 +152,24 @@ def convert_issueref_pbs(issueref_pbs, mar, services):
     return None
 
 
+def convert_phases(phases):
+  """Convert an Issue's Monorail Phase PBs to API PhaseWrapper."""
+  wrappers = []
+  for idx, phase in enumerate(phases):
+    if not phase.name:
+      try:
+        logging.warning(
+            'Phase %d has no name, skipping conversion.' % phase.phase_id)
+      except TypeError:
+        logging.warning(
+            'Phase #%d (%s) has no name or id, skipping conversion.' % (
+                idx, phase))
+      continue
+    wrapper = api_pb2_v1.PhaseWrapper(phaseName=phase.name, rank=phase.rank)
+    wrappers.append(wrapper)
+  return wrappers
+
+
 def convert_issue(cls, issue, mar, services):
   """Convert Monorail Issue PB to API IssuesGetInsertResponse."""
 
