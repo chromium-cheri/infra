@@ -118,6 +118,30 @@
       "revId": "82a76279ae56bd186997913adeef706c5634fdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e739e39_7cd50c30",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-06T18:08:35Z",
+      "side": 1,
+      "message": "Thanks. Fixed in follow-up: https://crrev.com/c/1210849.",
+      "parentUuid": "f539259a_e03c7c4c",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "82a76279ae56bd186997913adeef706c5634fdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
