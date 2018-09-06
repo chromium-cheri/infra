@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa6652d8_51adfa1b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-06T22:04:51Z",
+      "side": 1,
+      "message": "I realize you are trying to save on slice copying, but I don\u0027t agree it\u0027s justified and may lead to bug due to a race later on:\n\n if sc.CreateTask waits for RPC to complete  (ie what it is today)\n    \u003d\u003e copying a slice of a few tags shouldn\u0027t have any effect on GAE\n      (and if it is, something else is more likely to be terribly wrong)\n else:\n    \u003d\u003e sc.CreateTask it returns future (maybe some day)\n    \u003d\u003e these futures will all operate on the same underlying slice.\n    \u003d\u003e so, either we get a racy bug OR sc.CreateTask would need to copy slice before returning anyway.\n    (see also https://play.golang.com/p/RWP03xva-fY)\n\n\nSo, I suggest less efficient but robust to future changes code and easier to understand:\n\na) s/tags/commonTags above the loop.\nb) inside the loop:\n   tags :\u003d append([]int{}, commonTags...)  // copy\n   if logUrl !\u003d \"\" {tags \u003d append(tags, logUrl)}",
+      "range": {
+        "startLine": 238,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "ba73c5edd7d2c39cd090bf9c4886a812a0e8a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
