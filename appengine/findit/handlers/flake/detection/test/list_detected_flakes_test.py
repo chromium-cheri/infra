@@ -4,8 +4,10 @@
 
 import datetime
 import json
+import mock
 import webapp2
 
+from gae_libs import dashboard_util
 from handlers.flake.detection import list_detected_flakes
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
@@ -22,7 +24,8 @@ class ListDetectedFlakesTest(WaterfallTestCase):
       ],
       debug=True)
 
-  def testListDetectedFlakes(self):
+  @mock.patch.object(dashboard_util, 'GetPagedResults')
+  def testListDetectedFlakes(self, mocked_fn):
     flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
     flake_issue.last_updated_time = datetime.datetime(2018, 1, 1)
     flake_issue.put()
@@ -69,6 +72,9 @@ class ListDetectedFlakesTest(WaterfallTestCase):
         normalized_test_name='another_test')
     flake2.put()
 
+    flakes = [flake, flake2]
+    mocked_fn.return_value = flakes, '', ''
+
     response = self.test_app.get(
         '/flake/detection/ui/list-flakes',
         params={
@@ -84,6 +90,10 @@ class ListDetectedFlakesTest(WaterfallTestCase):
     flake_dict['false_rejection_count'] = 1
 
     self.assertEqual(
-        json.dumps({
-            'flakes_data': [flake_dict]
-        }, default=str), response.body)
+        json.dumps(
+            {
+                'flakes_data': [flake_dict],
+                'prev_cursor': '',
+                'cursor': ''
+            },
+            default=str), response.body)
