@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dc172fc_c72aad9f",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T16:55:55Z",
+      "side": 1,
+      "message": "The build is not a sample build, it is the exact build that triggered this analysis, do you think if it\u0027s necessary to clarify this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5026d8b_fc7574d0",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T16:55:55Z",
+      "side": 1,
+      "message": "Do we have build id? If yes, it\u0027s better to use build if, otherwise this is fine.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
