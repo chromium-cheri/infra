@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4394752_f3c07c65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-06T21:20:42Z",
+      "side": 1,
+      "message": "why inside a loop? nothing here depends on `i` var.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "bea4dc991ffc76a8fa4ac53c3227bc0801e0db3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1852b62_9fcf5827",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-06T21:20:42Z",
+      "side": 1,
+      "message": "more canonical go:\n\nif s, known :\u003d logdogServers[cfg.Swarming.Host]; known{\n  return logdogAnnotationURL(s)\n}\nreturn \"\"",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "bea4dc991ffc76a8fa4ac53c3227bc0801e0db3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
