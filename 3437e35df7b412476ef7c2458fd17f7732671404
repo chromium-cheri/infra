@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b401d9_54ee663a",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-06T18:16:45Z",
+      "side": 1,
+      "message": "This might be more readable as\n\n  if len(dsMembers) \u003d\u003d 0 {",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "3437e35df7b412476ef7c2458fd17f7732671404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28143b4d_63127976",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-06T18:16:45Z",
+      "side": 1,
+      "message": "Is it okay if this returns and doesn\u0027t execute the last assertion?",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 16
+      },
+      "revId": "3437e35df7b412476ef7c2458fd17f7732671404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
