@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad51006_1173bde0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-06T04:28:13Z",
+      "side": 1,
+      "message": "I expect Error to be actionable.  What action can we take for close failure?",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "0fc352121878d4e5a92d2e669613a321fada3982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c21e06a_f66a8195",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-06T04:28:13Z",
+      "side": 1,
+      "message": "nit but: you can also do followings to omit breader.\ndefer func(reader io.Reader) {\n\tif err :\u003d reader.Close(); err !\u003d nil {\n\t\tlog.Errorf(ctx, \"failed to close client: %v\", err)\n\t}\n}(reader)",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "0fc352121878d4e5a92d2e669613a321fada3982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
