@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "277b700e_16173eef",
+        "filename": "infra/services/gsubtreed/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-06T06:35:49Z",
+      "side": 1,
+      "message": "1. this blob can be run using atexit[1].\n2. ideally, we\u0027d call atexit.register(\u003cthis code in a func\u003e) inside ts_mon library itself, perhaps inside `ts_mon.process_argparse_options` next to creation of flusher thread.\n\n\nhttps://docs.python.org/2/library/atexit.html",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "19432c3cc82c120b9eb92973e9630427c45fe5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
