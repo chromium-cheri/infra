@@ -152,6 +152,38 @@ def convert_issueref_pbs(issueref_pbs, mar, services):
     return None
 
 
+def convert_approvals(approval_values, mar, services, config, phases):
+  """Convert an Issue's Monorail ApprovalValue PBs to API ApprovalWrappers"""
+  fds_by_id = {fd.field_id: fd for fd in config.field_defs}
+  phases_by_id = {phase.phase_id: phase for phase in phases}
+  approvals = []
+  for av in approval_values:
+    approval_fd = fds_by_id.get(av.approval_id)
+    if approval_fd is None:
+      logging.warning(
+          'Approval (%d) does not exist' % av.approval_id)
+      continue
+    if approval_fd.field_type is not tracker_pb2.FieldTypes.APPROVAl_TYPE:
+      logging.warning(
+          'field %s has unexpected field_type: %s' % (
+              approval_fd.field_name, approval_fd.field_type.name))
+      continue
+    wrapper = api_pb2_v2.ApprovalWrapper()
+    wrapper.approvers = [convert_person(approver_id, mar.cnxn, services)
+                 for approver_id in approval_values.approvers]
+    wrapper.setter = convert_person(av.setter_id, mar.cnxn, services)
+    wrapper.status = api_pb2_v1.ApprovalStatus(av.status)
+    wrapper.setOn = datetime.datetime.fromtimestamp(av.set_on)
+    wrapper.approvalName = approval_fd.field_name
+    if av.phase_id:
+      try:
+        wrapper.phaseName = phases_by_id[av.phase_id].name
+      except KeyError:
+        logging.warning('phase %d not found in given phases list' % av.phase_id)
+    approvals.append(wrapper)
+  return approvals
+
+
 def convert_issue(cls, issue, mar, services):
   """Convert Monorail Issue PB to API IssuesGetInsertResponse."""
 

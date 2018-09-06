@@ -23,6 +23,7 @@ class ErrorMessage(messages.Message):
   message = messages.StringField(3, required=True)
 
 
+
 class Status(messages.Message):
   """Issue status."""
   status = messages.StringField(1, required=True)
@@ -162,6 +163,28 @@ class IssueCommentWrapper(messages.Message):
   updates = messages.MessageField(Update, 8)
   kind = messages.StringField(9)
   is_description = messages.BooleanField(10)
+
+
+class ApprovalStatus(messages.Enum):
+  """Allowed Approval Statuses."""
+  needsReview = 1
+  nA = 2
+  reviewRequested = 3
+  reviewStarted = 4
+  needInfo = 5
+  approved = 6
+  notApproved = 7
+  notSet = 8
+
+
+class ApprovalWrapper(messages.Message):
+  """Approval Value details"""
+  approvalName = messages.StringField(1)
+  approvers = messages.MessageField(AtomPerson, 2, repeated=True)
+  status = messages.MessageField(ApprovalStatus, 3)
+  setter = messages.MessageField(AtomPerson, 4)
+  setOn = messages.IntegerField(5)
+  phaseName = messages.StringField(6)
 
 
 class IssueWrapper(messages.Message):
