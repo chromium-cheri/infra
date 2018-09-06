@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2517abc_a431e164",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.infra_testing",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-06T18:23:17Z",
+      "side": 1,
+      "message": "🎉",
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "430551c0_ac8bac16",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-06T18:23:17Z",
+      "side": 1,
+      "message": "Nit: maybe s/has to/must/?",
+      "range": {
+        "startLine": 157,
+        "startChar": 62,
+        "endLine": 157,
+        "endChar": 68
+      },
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea107d2_8e733a52",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-06T18:23:17Z",
+      "side": 1,
+      "message": "Does this match the return value? datastore.Put returns (*Key, error) but the signature for this function returns just (error).\nhttps://cloud.google.com/appengine/docs/standard/go/datastore/reference#Put",
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
