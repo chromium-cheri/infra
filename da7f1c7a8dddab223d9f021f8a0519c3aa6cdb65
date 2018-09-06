@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cf362a2a_aadcfdf2",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "From a developer\u0027s perspective, what they want to know would be a link to an occurrence so that we could look into why the test failed. So it might not be useful to say triggering build.\n\nThe developer also requested to surface failure log on the bug, while another developer(sky@ IIRC) requested to surface that on the UI. We need to follow up on that as well.",
+      "parentUuid": "1c06fd8c_04539fd3",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5026d8b_fc7574d0",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 4
@@ -93,6 +117,122 @@
       "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883435ac_f746810e",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "build number to build id won\u0027t be hard if the builder is on Luci. Build metadata has buildbucket property within which there is the build id.\n\nHowever, it seems better save the build id info at the beginning of the request instead of pulling it at the end.\n\nWe\u0027d better start to use build id wherever possible.",
+      "parentUuid": "c090db75_48291920",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724493c0_354425af",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "Use buildbot.py instead and I will clean up later? Or create a new module services/build_url.py with the function you need?\n\nI haven\u0027t finished CL on that splitting https://chromium-review.googlesource.com/c/infra/infra/+/1173508/1/appengine/findit/services/build_url.py",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a97a7e8_72d5ae4d",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "no need for this, since the build has a link already?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23c4dcf_5b0ad2aa",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "same for this",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d866eeb_86918a19",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-06T21:55:30Z",
+      "side": 1,
+      "message": "no need to default to this. the original_* should be always set now.",
+      "range": {
+        "startLine": 236,
+        "startChar": 35,
+        "endLine": 236,
+        "endChar": 59
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
