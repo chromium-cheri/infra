@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8908ed92_dfd32a1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:16:07Z",
+      "side": 1,
+      "message": "It seems that this demo is obsolete, do you mind updating it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "3638e60781a0e495dca0bd59178e0597f1d5dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f71f25e_b4e2717f",
+        "filename": "appengine/findit/ui/elements/flake_detection/list_flake_item.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:16:07Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 71
+      },
+      "revId": "3638e60781a0e495dca0bd59178e0597f1d5dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04678232_3551c972",
+        "filename": "appengine/findit/ui/elements/flake_detection/list_flakes.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:16:07Z",
+      "side": 1,
+      "message": "Let\u0027s change this to target name, which is the \"normalized step name\". Step name only applies to occurrences now.",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "3638e60781a0e495dca0bd59178e0597f1d5dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "revId": "cd394f9feecb5ad5382920f9da7b860f4024fbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c68318f_3496cfb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-06T17:16:07Z",
+      "side": 1,
+      "message": "\u003e I agree we might need to think more about how to save false_rejection_count. \n\u003e \n\u003e Maybe we can save happened_time for all occurrence in the flake and calculate counts by condition?\n\nThis is an option, let\u0027s have a discussion on what\u0027s next once this version lands.",
+      "parentUuid": "1ef1bf8a_fc2bfefe",
+      "revId": "cd394f9feecb5ad5382920f9da7b860f4024fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
