@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54bfc78c_0513b6c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T00:35:19Z",
+      "side": 1,
+      "message": "\u003e I think we want a dashboard like this for the ranked flaky tests eventually.\n\u003e \n\u003e However, I think our current priority tasks should be:\n\u003e 1. Make the /show-flake page tiny and clean (the page showing all the flake occurrences of a specific test, its url will be linked in the filed flake bug)\n\nCould you elaborate what needs to be done to \u0027make the /show-flake page tiny and clean\u0027? I don\u0027t recall any discussion on that.\n\n\u003e 2. A landing page to show a search box to search a specific test.\n\nI have added search function in another CL.\n\u003e \n\u003e My two cents. Your call.",
+      "parentUuid": "59248c09_d7d78917",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 108
+      },
+      "revId": "1132ad91c1eff3a0fb175b8ceeb9dddb76452d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e13f5e18_bc72d507",
         "filename": "appengine/findit/frontend_main.py",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2018-09-05T20:57:38Z",
       "side": 1,
       "message": "Should these be uncommented?",
+      "revId": "1132ad91c1eff3a0fb175b8ceeb9dddb76452d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c92bb8_f1a2e113",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-06T00:35:19Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "e13f5e18_bc72d507",
       "revId": "1132ad91c1eff3a0fb175b8ceeb9dddb76452d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
