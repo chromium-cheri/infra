@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0110627_75e15510",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T01:47:59Z",
+      "side": 1,
+      "message": "This is some old muscle memory thing to never do \u003d\u003d with lengths around 0.\n\nMakes less sense in Go, even thought len returns an int it\u0027ll never return a negative value..\nFixed.",
+      "parentUuid": "e2b401d9_54ee663a",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "3437e35df7b412476ef7c2458fd17f7732671404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28143b4d_63127976",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore_test.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3437e35df7b412476ef7c2458fd17f7732671404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcc2c43_0d5e7e43",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T01:47:59Z",
+      "side": 1,
+      "message": "Yes , that\u0027s per design .. This is catching cases when AllMembers fail as expected `tst.fail \u0026\u0026 (err !\u003dnil) \u003d\u003d true` ..  Admittedly this random err !\u003d nil statement is not super elegant but I think it\u0027s better than making the previous statement messier. This is, i think,  a fairly common recipe inside of G3 ..",
+      "parentUuid": "28143b4d_63127976",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 16
+      },
+      "revId": "3437e35df7b412476ef7c2458fd17f7732671404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
