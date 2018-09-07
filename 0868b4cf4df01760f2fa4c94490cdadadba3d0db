@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10c11aa0_37e0e6af",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-07T09:58:05Z",
+      "side": 1,
+      "message": "Can I ask you to extract this value to Jobs ?\nI hope you support both [\"-j\", \"50\"] and [\"-j50\"] case.",
+      "range": {
+        "startLine": 254,
+        "startChar": 240,
+        "endLine": 254,
+        "endChar": 247
+      },
+      "revId": "0868b4cf4df01760f2fa4c94490cdadadba3d0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
