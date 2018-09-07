@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d6191516_47235e8b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T07:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249ef72f_402dddb4",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c06cdb25_dd7e78bb",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
         "patchSetId": 7
@@ -433,6 +457,24 @@
       "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "666cd0f7_66fabf0f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T07:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "498d30ad_896a1490",
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1161,6 +1203,24 @@
       "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf20795_43131f6e",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T07:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "397465dc_b8fd8174",
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
