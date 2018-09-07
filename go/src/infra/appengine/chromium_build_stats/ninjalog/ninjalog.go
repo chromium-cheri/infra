@@ -89,6 +89,9 @@ func (s ByWeightedTime) Less(i, j int) bool {
 
 // Metadata is data added by compile.py.
 type Metadata struct {
+	// BuildID is identifier of build used in buildbucket api v2 (go/buildbucket-api-v2)
+	BuildID int64 `json:"build_id"`
+
 	// Platform is platform of buildbot.
 	Platform string `json:"platform"`
 
@@ -107,11 +110,17 @@ type Metadata struct {
 	// Exit is exit status of ninja.
 	Exit int `json:"exit"`
 
+	// StepName is stepname to distinguish multiple compile steps in a build.
+	StepName string `json:"step_name"`
+
 	// Env is environment variables.
 	Env map[string]string `json:"env"`
 
 	// CompilerProxyInfo is a path name of associated compiler_proxy.INFO log.
 	CompilerProxyInfo string `json:"compiler_proxy_info"`
+
+	// Jobs is number of parallel process in a build.
+	Jobs int
 
 	// Raw is raw string for metadata.
 	Raw string
