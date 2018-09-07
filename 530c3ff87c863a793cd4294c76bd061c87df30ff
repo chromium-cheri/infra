@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "3bebc5c4_20b9ae3d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-07T06:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd203ce_29441404",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b220d4b_cb34022c",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 7
