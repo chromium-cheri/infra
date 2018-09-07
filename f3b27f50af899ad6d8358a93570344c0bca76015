@@ -16,6 +16,24 @@
       "revId": "f3b27f50af899ad6d8358a93570344c0bca76015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c15ee0_c4fc0319",
+        "filename": "appengine/monorail/services/api_pb2_v1_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-07T17:34:32Z",
+      "side": 1,
+      "message": "TypeError will be raised when phase.phase_id is None because %d is expecting an int.\nI think it\u0027s unlikely that this would happen but phase_id is not a required Phase field so this wouldn\u0027t hurt and it was easy to add.",
+      "parentUuid": "4937ac61_df6430f0",
+      "revId": "f3b27f50af899ad6d8358a93570344c0bca76015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
