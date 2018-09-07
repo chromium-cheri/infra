@@ -242,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "4d5e5248_a4fd2c5b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-07T06:24:05Z",
+      "side": 1,
+      "message": "Sorry for confusing you:\n\n- chromeos case, it\u0027s actually compressed\n- in some tool, it\u0027s automatically de-compressed when reading\n- in this case, it might not be\n\nI heard you\u0027re saying a file cannot be read as gzip, so I thought that might be happening.\nHowever, I think it\u0027s a bit strange. Probably the error case is another thing.\n\nSo, could you try to decompress anyway?",
+      "parentUuid": "3bebc5c4_20b9ae3d",
+      "revId": "530c3ff87c863a793cd4294c76bd061c87df30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b220d4b_cb34022c",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 7
