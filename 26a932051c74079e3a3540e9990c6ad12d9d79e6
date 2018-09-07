@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e817ce07_fcce3ce5",
+        "filename": "appengine/monorail/static/js/framework/framework-myprojects.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-07T23:32:08Z",
+      "side": 0,
+      "message": "I\u0027m assuming CS_env.token is always defined.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "26a932051c74079e3a3540e9990c6ad12d9d79e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
