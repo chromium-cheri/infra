@@ -45,6 +45,30 @@
       "revId": "0fc352121878d4e5a92d2e669613a321fada3982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b81c165d_ba105ad5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-07T04:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c21e06a_f66a8195",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "0fc352121878d4e5a92d2e669613a321fada3982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
