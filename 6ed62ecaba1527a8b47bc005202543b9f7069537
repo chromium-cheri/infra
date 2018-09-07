@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b9b9d02_d3895c4a",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-07T23:55:48Z",
+      "side": 1,
+      "message": "Could you add tests for non existing users and None projects?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f0abf8_780a8483",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-07T23:55:48Z",
+      "side": 1,
+      "message": "What about adding an IngestUserRef method to converters?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7ecba1_4ff7b6c4",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-07T23:55:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we fail when project is None?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a652a4_699cc461",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-07T23:55:48Z",
+      "side": 1,
+      "message": "I think you can use LookupVisibleMembers here. And maybe rename GetMemberships-\u003eLookupVisibleMembers too?\n\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/services/usergroup_svc.py?l\u003d309",
+      "range": {
+        "startLine": 975,
+        "startChar": 6,
+        "endLine": 975,
+        "endChar": 20
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
