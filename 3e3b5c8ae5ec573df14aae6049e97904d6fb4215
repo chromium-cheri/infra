@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b696810f_2524053c",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/datastore.infra_testing",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T00:29:53Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "e2517abc_a431e164",
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "430551c0_ac8bac16",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ad8e39e6_51af85e4",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T00:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430551c0_ac8bac16",
+      "range": {
+        "startLine": 157,
+        "startChar": 62,
+        "endLine": 157,
+        "endChar": 68
+      },
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ea107d2_8e733a52",
         "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1269b518_03541410",
+        "filename": "go/src/infra/appengine/rotang/pkg/datastore/shiftstorer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-07T00:29:53Z",
+      "side": 1,
+      "message": "This is due to appengine https://godoc.org/google.golang.org/appengine/datastore#Put and the gae wrapped version https://godoc.org/go.chromium.org/gae/service/datastore#Put being different.\n\nThis has been a bit of a headache for me while writing this code due to most of the documentation being on the \"normal\" appengine API .. The main reason for going with the GAE libraries is I found testing to be easier.",
+      "parentUuid": "1ea107d2_8e733a52",
+      "revId": "3e3b5c8ae5ec573df14aae6049e97904d6fb4215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
