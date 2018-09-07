@@ -163,6 +163,6 @@ class IssueTrackerAPI(object):
     """
     if project_id is None:
       project_id = self.project_name
-    request = self.client.issues().list(projectId=project_id, q=query)
+    request = self.client.issues().list(projectId=project_id, q=query, maxResults=500)
     feed = endpoints.retry_request(request)
     return [Issue(entry) for entry in feed.get('items', [])]
