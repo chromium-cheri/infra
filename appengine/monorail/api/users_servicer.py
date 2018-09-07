@@ -50,6 +50,22 @@ class UsersServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def GetMemberships(self, mc, request):
+    """Return the user groups for the given user visible to the requester."""
+    try:
+      user_id = converters.IngestUserRefs(
+          mc.cnxn, [request.user_ref], self.services.user)[0]
+    except IndexError:
+      raise exceptions.NoSuchUserException()
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      group_ids = we.GetMemberships(user_id)
+
+    with mc.profiler.Phase('converting to response objects'):
+      group_refs = converters.ConvertUserRefs(group_ids, [], users_by_id, False)
+      return users_pb2.GetMembershipsResponse(group_refs=group_refs)
+
+  @monorail_servicer.PRPCMethod
   def GetUserCommits(self, mc, request):
     """Return a user's commits in a response proto."""
     with work_env.WorkEnv(mc, self.services) as we:
