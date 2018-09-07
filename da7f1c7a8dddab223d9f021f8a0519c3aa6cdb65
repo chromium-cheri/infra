@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0a2d7dc3_0fad6dc1",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "Yes, I plan to follow up on that as well, but would like to keep it in a separate change. TODO created",
+      "parentUuid": "cf362a2a_aadcfdf2",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5026d8b_fc7574d0",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 4
@@ -167,6 +191,54 @@
     },
     {
       "key": {
+        "uuid": "dcc83714_c776d9bc",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "Added a TODO to capture build id.",
+      "parentUuid": "883435ac_f746810e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dbedd8f_7528d8c8",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724493c0_354425af",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a97a7e8_72d5ae4d",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 4
@@ -187,6 +259,30 @@
       "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc6dd5e_a01085d8",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "This template gets used when updating bugs, not creating them, so the link is still needed here.",
+      "parentUuid": "3a97a7e8_72d5ae4d",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "4c228ce6_7b9c6695",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "Like above, this one gets used when updating bugs reported by CTF/FD, not the ones that FA creates.",
+      "parentUuid": "c23c4dcf_5b0ad2aa",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d866eeb_86918a19",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 4
@@ -233,6 +353,30 @@
       "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3c9cc4_1f8f2dc5",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-07T18:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d866eeb_86918a19",
+      "range": {
+        "startLine": 236,
+        "startChar": 35,
+        "endLine": 236,
+        "endChar": 59
+      },
+      "revId": "da7f1c7a8dddab223d9f021f8a0519c3aa6cdb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
