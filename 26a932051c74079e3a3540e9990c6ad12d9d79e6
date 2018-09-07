@@ -22,6 +22,30 @@
       "revId": "26a932051c74079e3a3540e9990c6ad12d9d79e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ce7064_17a7112f",
+        "filename": "appengine/monorail/static/js/framework/framework-myprojects.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T23:44:14Z",
+      "side": 0,
+      "message": "I think that\u0027s a valid assumption, it\u0027s defined in templates/framework/master-header.ezt.\n\nIt\u0027s not defined on Polymer pages but I don\u0027t believe those pages would pull in this file. Also to avoid the chance of that happening, there\u0027s this bug:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4211",
+      "parentUuid": "e817ce07_fcce3ce5",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "26a932051c74079e3a3540e9990c6ad12d9d79e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
