@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1ea156d5_d5baf0ab",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_createrota.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Ah got it, I missed that.",
+      "parentUuid": "7b771c21_cfb6b094",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbd74302_31d3606a",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_createrota.go",
         "patchSetId": 7
@@ -207,6 +231,24 @@
       "side": 1,
       "message": "Took a few tries this one .. Still not fully sure what I\u0027m doing here .. :) PTAL.",
       "parentUuid": "82a3d22b_fe5e811e",
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae8ce8df_1bd5f278",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Looks good in the latest patch!",
+      "parentUuid": "bca9ed67_c461b46a",
       "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -478,6 +520,24 @@
     },
     {
       "key": {
+        "uuid": "df88f1ae_5e8e76e6",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Re: other discussion, doing it manually for now sgtm. In the future we can use LitElement[1], but consult with the Chops FE team to know what their best practices are for new projects.\n\n[1] https://github.com/Polymer/lit-element#minimal-example",
+      "parentUuid": "666cd0f7_66fabf0f",
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ce8d0e9_5d1ce8a0",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
         "patchSetId": 7
@@ -607,6 +667,30 @@
       "side": 1,
       "message": "Heh didnt\u0027 even know they existed .. JS is just plain strange.\n\nAny recommendation of a nice JS linter? ..",
       "parentUuid": "de93491c_5b526e45",
+      "range": {
+        "startLine": 68,
+        "startChar": 93,
+        "endLine": 68,
+        "endChar": 95
+      },
+      "revId": "0c8566aabc309cc958348d6fb78f6ddcff4d78c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18167eff_cdcf6802",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "\u003e JS is just plain strange.\n\n+1000\n\n\u003e Any recommendation of a nice JS linter? ..\n\nI believe Chops uses ESLint. Here\u0027s Monorail\u0027s ESlint config, you could copy that to this project:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/.eslintrc.json?q\u003deslintrc.json\u0026sq\u003dpackage:chromium\u0026dr",
+      "parentUuid": "5a210657_88e10daa",
       "range": {
         "startLine": 68,
         "startChar": 93,

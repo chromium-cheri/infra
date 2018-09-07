@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff46db28_76381656",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Nit: only one newline (JS style doesn\u0027t include the Python 2-newline rule)",
+      "revId": "8b0cc9f680e142c57cf14dfb7a7825c020e4c156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b275371_04d1fbf6",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 106,
+        "startChar": 43,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "8b0cc9f680e142c57cf14dfb7a7825c020e4c156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2fb503_98d48863",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "8b0cc9f680e142c57cf14dfb7a7825c020e4c156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72203101_995f7da5",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Nit: ; at EOL",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "8b0cc9f680e142c57cf14dfb7a7825c020e4c156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae049a6_f448a018",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/createrota.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-07T21:24:33Z",
+      "side": 1,
+      "message": "Nit: semicolon",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 10
+      },
+      "revId": "8b0cc9f680e142c57cf14dfb7a7825c020e4c156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
