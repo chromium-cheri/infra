@@ -91,6 +91,30 @@
       "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88d0e1c_31a32d25",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-08T00:12:51Z",
+      "side": 1,
+      "message": "If i use LookupVisibleMembers to replace the permission checking I do below line 980:\n\n-  I can\u0027t call it just once for all group_ids. because it will return all visible members for \n all the groups and we\u0027ll have no way of figuring out which of the groups auth.user_id was not allowed to see.\n\n-  I would have to call it once per group and check if request.user_ref is found in the returned visible_members.\n\nWhat I\u0027m doing now is O(n) while I think using lookupVisibleMemeberships would be O(n^2)",
+      "parentUuid": "85a652a4_699cc461",
+      "range": {
+        "startLine": 975,
+        "startChar": 6,
+        "endLine": 975,
+        "endChar": 20
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
