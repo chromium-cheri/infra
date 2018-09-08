@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e65f3fd4_c2eb2034",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-08T02:16:12Z",
+      "side": 1,
+      "message": "Done, thanks for being strict",
+      "parentUuid": "5b9b9d02_d3895c4a",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42f0abf8_780a8483",
         "filename": "appengine/monorail/api/users_servicer.py",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4613a55e_4ae15115",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-08T02:16:12Z",
+      "side": 1,
+      "message": "I agree but \nI want to do this in a separate CL.",
+      "parentUuid": "42f0abf8_780a8483",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c7ecba1_4ff7b6c4",
         "filename": "appengine/monorail/api/users_servicer.py",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-07T23:55:48Z",
       "side": 1,
       "message": "Shouldn\u0027t we fail when project is None?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a33951_c13d0019",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-08T02:16:12Z",
+      "side": 1,
+      "message": "I wanted to leave this method available for calling outside of a project.\nproject is only needed for RevealAllEmailToMembers and there are many pRPPC methods that are calling that with project\u003dNone. AFAIK, limiting this method to be part of a project seems not necessary?",
+      "parentUuid": "4c7ecba1_4ff7b6c4",
       "range": {
         "startLine": 64,
         "startChar": 6,
