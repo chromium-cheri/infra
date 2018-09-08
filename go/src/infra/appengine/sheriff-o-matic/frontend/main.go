@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"strings"
 
+	"infra/appengine/lib/jstsmon"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/handler"
 
@@ -22,6 +23,10 @@ import (
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon/distribution"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	tsmon_types "go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/portal"
@@ -226,6 +231,24 @@ func init() {
 	r.GET("/_cron/annotations/flush_old/", basemw, handler.FlushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, handler.RefreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, handler.PostClientMonHandler)
+
+	// TODO: Remove this because it is just for demonstration purposes.
+	tsp := jstsmon.NewTSMonJSProxy("js_frontend", // job_name field.
+		metric.NewBool("frontend/bool_test", "Bool test", nil),
+		metric.NewCounter("frontend/counter_test", "Counter test", nil, field.String("some_string")),
+		metric.NewCumulativeDistribution(
+			"frontend/cumulativedistribution_test", "Cumulative distribution test",
+			&tsmon_types.MetricMetadata{Units: tsmon_types.Bytes},
+			distribution.DefaultBucketer,
+		),
+		metric.NewFloat("frontend/float_test", "Float test", nil),
+		metric.NewFloatCounter("frontend/floatcounter_test", "Float counter test", nil, field.String("some_string"), field.Bool("some_bool"), field.Int("some_int")),
+		metric.NewInt("frontend/int_test", "Int counter test", nil),
+		metric.NewString("frontend/string_test", "String test", nil),
+		metric.NewCounter("unhandled_errors", "Counter test", nil),
+	)
+	r.GET("/_/jstsmon", basemw, tsp.GetMetricDefinitions)
+	r.POST("/_/jstsmon", basemw, tsp.RawHandler)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", standard.Base(), noopHandler)
