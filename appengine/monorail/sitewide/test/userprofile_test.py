@@ -155,6 +155,27 @@ class UserProfileTest(unittest.TestCase):
 
     self.mox.VerifyAll()
 
+  def testGatherPageData_RegularUserViewingStarredUsers(self):
+    """A user can see display names of other users that they starred."""
+    mr = MakeReqInfo(
+        self.regular_user, REGULAR_USER_ID, self.regular_user,
+        REGULAR_USER_ID, 'self@xyz.com')
+    self.servlet.services.user_star.SetStar(
+        'cnxn', OTHER_USER_ID, REGULAR_USER_ID, True)
+
+    framework_helpers.UserSettings.GatherUnifiedSettingsPageData(
+        111L, mr.viewed_user_auth.user_view,
+        mr.viewed_user_auth.user_pb).AndReturn({'unified': None})
+    self.mox.ReplayAll()
+
+    page_data = self.servlet.GatherPageData(mr)
+    starred_users = page_data['starred_users']
+    self.assertEquals(1, len(starred_users))
+    self.assertEquals('333@gmail.com', starred_users[0].email)
+    self.assertEquals('["3...@gmail.com"]', page_data['starred_users_json'])
+
+    self.mox.VerifyAll()
+
   def testGatherPageData_AdminViewingOtherUserAddress(self):
     """Site admins always see full email addresses of other users."""
     mr = MakeReqInfo(
