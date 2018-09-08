@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfc72f1f_ef5d2487",
+        "filename": "appengine/monorail/proto/api_pb2_v1.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-08T03:06:43Z",
+      "side": 1,
+      "message": "when is it camelCase and when is it with underscore for the field names here?\nis it underscore when it\u0027s \"message_types\"?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 17
+      },
+      "revId": "79e73f3cf08c38a0eec899e634df2dcc760dfcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
