@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f993547a_4ec39b0a",
+        "filename": "appengine/monorail/sitewide/test/userprofile_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-08T01:49:53Z",
+      "side": 1,
+      "message": "If it\u0027s easy to use mock here then I\u0027d advocate for that, otherwise lgtm",
+      "revId": "c546fd9603f7c0564f8ca7b1bf636c05ff16c003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
