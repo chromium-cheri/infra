@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "31b1d81c_96b45a6b",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-08T02:22:02Z",
+      "side": 1,
+      "message": "Sounds good, thanks",
+      "parentUuid": "8a688450_fabd8a0c",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c7ecba1_4ff7b6c4",
         "filename": "appengine/monorail/api/users_servicer.py",
         "patchSetId": 8
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "I wanted to leave this method available for calling outside of a project.\nproject is only needed for RevealAllEmailToMembers and there are many pRPPC methods that are calling that with project\u003dNone. AFAIK, limiting this method to be part of a project seems not necessary?",
       "parentUuid": "4c7ecba1_4ff7b6c4",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "6ed62ecaba1527a8b47bc005202543b9f7069537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a2d6f_71a8e2af",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-08T02:22:02Z",
+      "side": 1,
+      "message": "I see, yes.\nCan you add a comment saying that project is only needed for RevealAllEmailsToMembers?",
+      "parentUuid": "43a33951_c13d0019",
       "range": {
         "startLine": 64,
         "startChar": 6,
