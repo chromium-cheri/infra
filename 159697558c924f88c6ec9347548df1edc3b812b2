@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cc9e634_b072f731",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-10T22:21:54Z",
+      "side": 1,
+      "message": "LGTM. This change is safe based on the data in the past 2 weeks. It doesn\u0027t work for ios test steps, but that\u0027s a separate bug that the current query can\u0027t handle.\n\nNormalized name matches between buildbucket data and test-results data.\nhttps://bigquery.cloud.google.com/results/findit-for-me:US.bquijob_4204e090_165c585249c\n\nNo conflicts between different test steps in the same build.\nhttps://bigquery.cloud.google.com/results/findit-for-me:US.bquijob_1cd447c3_165c5883af6\n\nNo missing upload steps for failed \"with patch\" and failed \"without patch\".\nhttps://bigquery.cloud.google.com/results/findit-for-me:US.bquijob_724bf2cb_165c58b2117",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 323,
+        "endChar": 73
+      },
+      "revId": "159697558c924f88c6ec9347548df1edc3b812b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af22d695_1b9c6860",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-10T22:21:54Z",
+      "side": 1,
+      "message": "move it down be before #359?",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 353,
+        "endChar": 21
+      },
+      "revId": "159697558c924f88c6ec9347548df1edc3b812b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
