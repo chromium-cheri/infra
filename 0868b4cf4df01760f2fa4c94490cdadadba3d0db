@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e28da90_cc19e956",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-10T10:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e457a572_791324b8",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "0868b4cf4df01760f2fa4c94490cdadadba3d0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c11aa0_37e0e6af",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "0868b4cf4df01760f2fa4c94490cdadadba3d0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8b98e0_2a614467",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-10T10:07:00Z",
+      "side": 1,
+      "message": "Done. But, I don\u0027t like how to check \"-j\" in ninjalog code I wrote.",
+      "parentUuid": "10c11aa0_37e0e6af",
+      "range": {
+        "startLine": 254,
+        "startChar": 240,
+        "endLine": 254,
+        "endChar": 247
+      },
+      "revId": "0868b4cf4df01760f2fa4c94490cdadadba3d0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
