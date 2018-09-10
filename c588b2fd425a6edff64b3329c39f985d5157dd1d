@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "8efb9cb7_358bc537",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-10T21:59:50Z",
+      "side": 1,
+      "message": "Yes, all cumulative metrics should be .Set() for the purpose of forwarding. \"Add\"ing should now happen on the client.",
+      "parentUuid": "35516d5d_b2282e71",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eace6e84_9addf4de",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
         "patchSetId": 15
