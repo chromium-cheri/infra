@@ -485,6 +485,11 @@ class FeaturesServiceTest(unittest.TestCase):
         self.cnxn, 'hot1', 'hot 1', 'test hotlist', [567], [678])
     self.mox.VerifyAll()
 
+  def testCreateHotlist_InvalidName(self):
+    with self.assertRaises(features_svc.InvalidHotlistNameException):
+      self.features_service.CreateHotlist(self.cnxn, '***Invalid name***',
+          'Misnamed Hotlist', 'A Hotlist with an invalid name', [567], [678])
+
   def testCreateHotlist_NoOwner(self):
     with self.assertRaises(features_svc.UnownedHotlistException):
       self.features_service.CreateHotlist(self.cnxn, 'unowned-hotlist',
