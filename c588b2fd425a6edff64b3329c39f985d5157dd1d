@@ -98,6 +98,24 @@
       "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a33e128_1ee4cc67",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-10T19:48:18Z",
+      "side": 1,
+      "message": "please don\u0027t require a separate GET to define metrics in JS. Make tsp.RenderMetricDefinitions() or some such that generates JS declarations that can be included in initial page load. At any rate this should be implemented in a later CL. This one\u0027s too complex already.",
+      "parentUuid": "f4c246d5_3b80a625",
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
