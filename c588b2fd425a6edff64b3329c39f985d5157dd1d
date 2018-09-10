@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0533b555_2ab37cda",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-10T21:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374eb529_e718748e",
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7047422_99ae4b59",
         "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
         "patchSetId": 15
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "+1. Nit: \"precompute\" has a special and totally different meaning for the monitoring backend :-) Let\u0027s call it \"accumulate\".",
       "parentUuid": "c7047422_99ae4b59",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35516d5d_b2282e71",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-10T21:23:43Z",
+      "side": 1,
+      "message": "Got it, will refer to it as accumulate. Should the other two usages of .Add() turn into .Set()? \n(also added this question as code comments in latest patch)",
+      "parentUuid": "a67e3379_e2f39dc9",
       "range": {
         "startLine": 115,
         "startChar": 7,
@@ -116,6 +158,24 @@
       "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb73cc0_c6ca0d82",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-10T21:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c246d5_3b80a625",
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
