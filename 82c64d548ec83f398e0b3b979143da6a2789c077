@@ -33,6 +33,24 @@
       "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84c91e8_0da1f33c",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-10T17:05:50Z",
+      "side": 1,
+      "message": "Or pass use_email\u003dTrue to ConvertUserRefs",
+      "parentUuid": "a4ca2e44_1a711e11",
+      "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
