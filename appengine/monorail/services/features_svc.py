@@ -543,7 +543,8 @@ class FeaturesService(object):
         the same name.
       UnownedHotlistException: if owner_ids is empty.
     """
-    assert framework_bizobj.IsValidHotlistName(name)
+    if not framework_bizobj.IsValidHotlistName(name):
+      raise InvalidHotlistNameException()
     if self.LookupHotlistIDs(cnxn, [name], owner_ids):
       raise HotlistAlreadyExists()
 
@@ -981,4 +982,9 @@ class NoSuchHotlistException(Exception):
 
 class UnownedHotlistException(Exception):
   """Tried to create a hotlist with no owner."""
+  pass
+
+
+class InvalidHotlistNameException(Exception):
+  """Tried to create a hotlist with an invalid name."""
   pass
