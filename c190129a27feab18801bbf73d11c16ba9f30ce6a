@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99c10dc3_2e134b6d",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-10T18:26:10Z",
+      "side": 1,
+      "message": "Oops, removed",
+      "parentUuid": "6fd3e3a0_752bff9d",
+      "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b75231b8_854ae618",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2018-09-10T18:19:06Z",
       "side": 1,
       "message": "What if we take hidden flakes into consideration in the future?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 57
+      },
+      "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72387e97_233995cd",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-10T18:26:10Z",
+      "side": 1,
+      "message": "Hidden flakes will also be considered to be flake occurrences,  so they are covered.",
+      "parentUuid": "b75231b8_854ae618",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7d75af0a_e03e272a",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-10T18:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cad5e3_c4e3f70b",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3e361e1_52002e92",
         "filename": "appengine/findit/services/flake_detection/test/detect_cq_false_rejection_flakes_test.py",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8cc155_9f76d52f",
+        "filename": "appengine/findit/services/flake_detection/test/detect_cq_false_rejection_flakes_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-10T18:26:10Z",
+      "side": 1,
+      "message": "Added a check in testOneFlakeOccurrence above.",
+      "parentUuid": "c3e361e1_52002e92",
+      "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
