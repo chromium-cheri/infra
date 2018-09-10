@@ -158,6 +158,7 @@ class DetectCQFalseRejectionFlakesTest(WaterfallTestCase):
 
     all_flakes = Flake.query().fetch()
     self.assertEqual(1, len(all_flakes))
+    self.assertIsNotNone(all_flakes[0].last_occurred_time)
 
     all_flake_occurrences = CQFalseRejectionFlakeOccurrence.query().fetch()
     self.assertEqual(1, len(all_flake_occurrences))
