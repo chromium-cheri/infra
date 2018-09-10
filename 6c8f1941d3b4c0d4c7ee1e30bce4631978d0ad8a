@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55195996_80b0d306",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-10T12:05:57Z",
+      "side": 1,
+      "message": "i + 1 ?",
+      "range": {
+        "startLine": 494,
+        "startChar": 20,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "6c8f1941d3b4c0d4c7ee1e30bce4631978d0ad8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f151c6_a4b9a658",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-10T12:05:57Z",
+      "side": 1,
+      "message": "got !\u003d want[i] is sufficient here.\nreflect.DeepEqual can be used for struct.",
+      "range": {
+        "startLine": 586,
+        "startChar": 5,
+        "endLine": 586,
+        "endChar": 37
+      },
+      "revId": "6c8f1941d3b4c0d4c7ee1e30bce4631978d0ad8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
