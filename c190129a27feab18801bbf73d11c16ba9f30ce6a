@@ -163,6 +163,24 @@
       "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9108e6de_7e5ce118",
+        "filename": "appengine/findit/services/flake_detection/test/detect_cq_false_rejection_flakes_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-10T22:52:45Z",
+      "side": 1,
+      "message": "Sorry for the confusion, not sure if one already exists and I missed it. I meant a test:\n1. mock the current time.\n2. Detect a flake occurrence.\n3. verify that the last_updated_time is set correctly.\n4. mock the current time to be a few hours later.\n5. Detect another flake occurrence with happened_time earlier and later than the last_updated_time (two different test cases).\n6. verify that the last_updated_time is set correctly.",
+      "parentUuid": "7b8cc155_9f76d52f",
+      "revId": "c190129a27feab18801bbf73d11c16ba9f30ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
