@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca75d44_27dcb04f",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-10T16:43:34Z",
+      "side": 1,
+      "message": "nit: It would be better to move the expected value down to just before the assert statements.  In general, I think it is best to define variables close to where they are first needed.  So, unit tests are more clear when they have these parts in this order:\n+ Setting up any needed DB fakes and/or mocks\n+ Creating the request object\n+ Executing the request and getting back the actual response\n+ Creating any expected response value constants, if needed\n+ Asserts to compare expected and actual response details\n+ Asserts to verify expected side-effects on DB fakes and/or mocks",
+      "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ca2e44_1a711e11",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-10T16:43:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to work for all cases in which groups are used for approvals.  The set of approvers might include a user group that is not a member of any project, even though the members of that user group are part of a big user group that is part of a given project.   The email obscuring feature is really meant to protect the privacy of individual users rather than user groups.  So, let\u0027s say that if the requester is allowed to have a user group in the response, then they are allowed to see the full email address of that user group.   So, you could remove the project from the request and here you could just call RevealEmail() on each user group view in groups_by_id.",
+      "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
