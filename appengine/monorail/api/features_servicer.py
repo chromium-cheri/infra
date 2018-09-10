@@ -132,3 +132,19 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
 
     result = features_pb2.DismissCueResponse()
     return result
+
+  @monorail_servicer.PRPCMethod
+  def CreateHotlist(self, mc, request):
+    """Create a new hotlist."""
+    editor_ids = converters.IngestUserRefs(
+        mc.cnxn, request.editor_ids, self.services.user)
+    with work_env.WorkEnv(mc, self.services) as we:
+      hotlist = we.CreateHotlist(
+          request.name, request.summary, request.description, editor_ids,
+          request.is_private)
+
+    users_by_id = framework_views.MakeUserView(
+        mc.cnxn, self.services.user, [mc.auth.user_id])
+    result = features_pb2.CreateHotlistResponse(
+        hotlist_ref=converters.ConvertHotlistRef(hotlist, users_by_id))
+    return result

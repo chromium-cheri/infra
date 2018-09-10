@@ -805,8 +805,7 @@ def ConvertConfig(
 
 def ConvertHotlist(hotlist, users_by_id):
   """Convert a protoprc Hotlist into a protoc Hotlist."""
-  owner_ref = ConvertUserRef(
-      hotlist.owner_ids[0], None, users_by_id)
+  owner_ref = ConvertUserRef(hotlist.owner_ids[0], None, users_by_id)
   result = features_objects_pb2.Hotlist(
       owner_ref=owner_ref,
       name=hotlist.name,
@@ -827,6 +826,14 @@ def ConvertHotlistItem(hotlist_item, issues_by_id, users_by_id, related_refs,
       adder_ref=adder_ref,
       added_timestamp=hotlist_item.date_added,
       note=hotlist_item.note)
+  return result
+
+
+def ConvertHotlistRef(hotlist, users_by_id):
+  owner_ref = ConvertUserRef(hotlist.owner_ids[0], None, users_by_id)
+  result = common_pb2.HotlistRef(
+      owner_ref=owner_ref,
+      name=hotlist.name)
   return result
 
 
