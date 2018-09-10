@@ -13,6 +13,8 @@ import contextlib
 import re
 import threading
 
+from proto import common_pb2
+
 import buildtags
 import errors
 
@@ -162,6 +164,61 @@ def validate_schedule_build_request(req):
         _enter_err(
             'user_data', 'must be <= %d bytes', PUBSUB_USER_DATA_MAX_LENGTH
         )
+
+
+def validate_update_build_request(req):
+  """Validates rpc_pb2.UpdateBuildRequest."""
+  if not (req.HasField('build') and req.HasField('update_mask')):
+    _err('require both build with update and update_mask of fields to update')
+
+  with _enter('update_mask'):
+    if req.update_mask.paths != ['build.steps']:
+      _err('update only supports build.steps path currently')
+
+  step_names = []
+  _check_repeated(req.build, 'steps', validate_step())
+
+
+def validate_step():
+  """Validates a step within a build.
+
+  Wraps validator for step fields to confirm uniqueness of name across steps.
+  """
+
+  def validate_step_fields(step):
+    if step.name in validate_step.names:
+      _err('duplicate step name %s in build', step.name)
+    validate_step.names.append(step.name)
+
+    if step.status == common_pb2.STATUS_UNSPECIFIED:
+      _err('must have status that is not STATUS_UNSPECIFIED')
+
+    if ((step.status >= common_pb2.STARTED) ^ step.HasField('start_time')):
+      _err('step must have both or neither start_time and started status')
+
+    if (bool(step.status & common_pb2.ENDED_MASK) ^ step.HasField('end_time')):
+      _err('step must have both or neither end_time and terminal status')
+
+    if (step.HasField('end_time') and
+        step.start_time.ToDatetime() > step.end_time.ToDatetime()):
+      _err('start_time after end_time')
+
+    _check_repeated(step, 'logs', validate_log())
+
+  validate_step.names = []
+  return validate_step_fields
+
+
+def validate_log():
+  """Validates logs. That is, checks uniqueness of log names within step."""
+
+  def validate_log_name(log):
+    if log.name in validate_log.names:
+      _err('duplicate log name %s in step', log.name)
+    validate_log.names.append(log.name)
+
+  validate_log.names = []
+  return validate_log_name
 
 
 def validate_build_predicate(predicate):
