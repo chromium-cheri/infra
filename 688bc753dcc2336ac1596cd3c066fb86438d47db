@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecc7c094_ece77fd0",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-10T17:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca02259b_727cf59b",
+      "range": {
+        "startLine": 207,
+        "startChar": 32,
+        "endLine": 207,
+        "endChar": 41
+      },
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cb20ffc_2f7d1c2b",
         "filename": "go/src/infra/tools/kitchen/auth.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f3d757_bff2c2a5",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-10T17:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb20ffc_2f7d1c2b",
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "5551dcbb_47000b51",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-10T17:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62541e17_986f8716",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc55c295_2aec45f7",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-10T17:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3dbe040_b1e48f9d",
+      "range": {
+        "startLine": 317,
+        "startChar": 29,
+        "endLine": 317,
+        "endChar": 45
+      },
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "252ab086_280509e8",
         "filename": "go/src/infra/tools/kitchen/auth.go",
         "patchSetId": 1
@@ -99,6 +189,24 @@
       "writtenOn": "2018-08-24T19:44:53Z",
       "side": 1,
       "message": "we don\u0027t pass port number. How would a client guess it?",
+      "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b07044af_6abc3d19",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-10T17:04:51Z",
+      "side": 1,
+      "message": "Is the address enough? I\u0027m less familiar with auth flows...",
+      "parentUuid": "252ab086_280509e8",
       "revId": "688bc753dcc2336ac1596cd3c066fb86438d47db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
