@@ -45,6 +45,30 @@
       "revId": "159697558c924f88c6ec9347548df1edc3b812b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f5baa9_fa72795f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-10T22:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af22d695_1b9c6860",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 353,
+        "endChar": 21
+      },
+      "revId": "159697558c924f88c6ec9347548df1edc3b812b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
