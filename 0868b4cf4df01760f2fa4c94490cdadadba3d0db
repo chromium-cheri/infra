@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e457a572_791324b8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-10T02:27:21Z",
+      "side": 1,
+      "message": "Is Jobs passed via JSON?\nI cannot find the code using Jobs and test for Jobs.  I wonder how it would be used.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "0868b4cf4df01760f2fa4c94490cdadadba3d0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10c11aa0_37e0e6af",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 5
