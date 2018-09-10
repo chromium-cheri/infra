@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f1ac881_ae0de04c",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-10T20:26:44Z",
+      "side": 1,
+      "message": "check err\ni think this does not compile",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "079385e4ec601cd6a88ad56c8591f297d7ce4ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b861f19_eabcc8f0",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-10T20:26:44Z",
+      "side": 1,
+      "message": "do i understand correctly that it is the firebase tool will be fetching auth token?",
+      "range": {
+        "startLine": 188,
+        "startChar": 72,
+        "endLine": 188,
+        "endChar": 77
+      },
+      "revId": "079385e4ec601cd6a88ad56c8591f297d7ce4ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e614c63b_8d5b915d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-10T20:26:44Z",
+      "side": 1,
+      "message": "note that this defines the default for this flag, so we enable it by default.\nideally we start with false, enable it in few builders, and if that works ok, then we enable it more or just change default to true.\n\nbut what we have here might be good enough. We can ensure that tasks that use the canary version of kitchen (with this new stuff) continue to work and then roll prod",
+      "revId": "079385e4ec601cd6a88ad56c8591f297d7ce4ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
