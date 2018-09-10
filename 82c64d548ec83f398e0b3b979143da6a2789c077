@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d93fd425_858dd264",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-10T17:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca75d44_27dcb04f",
+      "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4ca2e44_1a711e11",
         "filename": "appengine/monorail/api/users_servicer.py",
         "patchSetId": 9
@@ -51,6 +69,24 @@
       "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c40a869_436ce939",
+        "filename": "appengine/monorail/api/users_servicer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-10T17:59:00Z",
+      "side": 1,
+      "message": "Done. \n - removed project_name from proto.\n - Using user_email\u003dTrue\n - removed _NoProject test case",
+      "parentUuid": "a4ca2e44_1a711e11",
+      "revId": "82c64d548ec83f398e0b3b979143da6a2789c077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
