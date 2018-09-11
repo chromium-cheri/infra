@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f2b4cd5_8b7e949b",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T22:20:05Z",
+      "side": 1,
+      "message": "before this, please also check that name is present, using _check_truth",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62ac70a_eec365cd",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T22:20:05Z",
+      "side": 1,
+      "message": "please check that step.status is in common_pb2.Status.values()",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982bb97d_a1ea3d31",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T22:20:05Z",
+      "side": 1,
+      "message": "same here, please that log name was set\n\nalso please require url and view_url. It is a single line of _check_truth call",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
