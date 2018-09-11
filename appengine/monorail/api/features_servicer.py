@@ -12,8 +12,11 @@ from api.api_proto import features_pb2
 from api.api_proto import features_prpc_pb2
 from businesslogic import work_env
 from features import features_bizobj
+from framework import exceptions
+from framework import framework_bizobj
 from framework import framework_views
 from framework import paginate
+from services import features_svc
 from tracker import tracker_bizobj
 
 
@@ -148,4 +151,14 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
           issue_ids, request.is_private)
 
     result = features_pb2.CreateHotlistResponse()
+
     return result
+  @monorail_servicer.PRPCMethod
+  def CheckHotlistName(self, mc, request):
+    if not framework_bizobj.IsValidHotlistName(request.name):
+      raise exceptions.InputException(
+          '%s is not a valid name for a Hotlist' % request.name)
+    if self.services.features.LookupHotlistIDs(
+        mc.cnxn, [request.name], [mc.auth.user_id]):
+      raise features_svc.HotlistAlreadyExists()
+    return features_pb2.CheckHotlistNameResponse()

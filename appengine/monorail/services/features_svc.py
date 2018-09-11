@@ -544,10 +544,11 @@ class FeaturesService(object):
       HotlistAlreadyExists: if any of the owners already own a hotlist with
         the same name.
       UnownedHotlistException: if owner_ids is empty.
+      InvalidHotlistNameException: the hotlist name is not valid.
     """
     if not framework_bizobj.IsValidHotlistName(name):
       raise exceptions.InputException(
-          'There is already a Hotlist with name %r', name)
+          '"%s" is not a valid name for a Hotlist' % name)
     if self.LookupHotlistIDs(cnxn, [name], owner_ids):
       raise HotlistAlreadyExists()
 

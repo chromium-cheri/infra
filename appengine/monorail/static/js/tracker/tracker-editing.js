@@ -1184,10 +1184,38 @@ function ShowUpdateHotlistDialog() {
   $('update-issues-hotlists').style.display = 'block';
 }
 
+function CheckNewHotlistName() {
+  const name = $('text_new_hotlist_name').value;
+  const checkNamePromise = window.prpcClient.call(
+      'monorail.Features', 'CheckHotlistName', {name});
+  return checkNamePromise.then(response => {
+    $('hotlistnamefeedback').textContent = '';
+    $('create-new-hotlist').disabled = false;
+    return name;
+  }).catch(error => {
+    $('hotlistnamefeedback').textContent = error.description;
+    $('create-new-hotlist').disabled = true;
+  });
+}
+
 function CreateNewHotlistWithIssues(onResponse, opt_SelectedIssueRefs) {
-  var selectedIssueRefs = opt_SelectedIssueRefs || GetSelectedIssues();
-  var data = {'issue_refs': selectedIssueRefs.join(',')}
-  CS_doPost('/hosting/updateHotlists.do', onResponse, data);
+  const selectedIssueRefs = (opt_SelectedIssueRefs || GetSelectedIssues());
+
+  CheckNewHotlistName().then(name => {
+    const message = {
+      name: name,
+      summary: 'Hotlist of bulk added issues',
+    };
+    const updateHotlistPromise = window.prpcClient.call(
+        'monorail.Features', 'CreateHotlist', message);
+    updateHotlistPromise.then(updateHotlistResponse => {
+      let data = {
+        'issue_refs': selectedIssueRefs.join(',')
+            '
+      }
+      CS_doPost('/hosting/updateHotlists.do', onResponse, data);
+    });
+  });
 }
 
 function UpdateIssuesInHotlists(onResponse, opt_SelectedIssueRefs) {
