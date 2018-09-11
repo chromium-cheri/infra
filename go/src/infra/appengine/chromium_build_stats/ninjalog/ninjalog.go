@@ -469,19 +469,21 @@ func ToProto(info *NinjaLog) ([]*npb.NinjaTask, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to get jobs: %v", err)
 	}
-	for _, s := range info.Steps {
+	steps := Dedup(info.Steps)
+	for _, s := range steps {
 		ninjalog := &npb.NinjaTask{
 			BuildId:  info.Metadata.BuildID,
 			StepName: info.Metadata.StepName,
 			Jobs:     jobs,
 			LogEntry: &npb.NinjaTask_LogEntry{
-				Outputs:       s.Outs,
+				Outputs:       append(s.Outs, s.Out),
 				CommandHash:   s.CmdHash,
 				StartDuration: ptypes.DurationProto(s.Start),
 				EndDuration:   ptypes.DurationProto(s.End),
 			},
 			WeightedDuration: ptypes.DurationProto(weightedTime[s.Out]),
 		}
+		sort.SliceStable(ninjalog.LogEntry.Outputs, func(i, j int) bool { return ninjalog.LogEntry.Outputs[i] < ninjalog.LogEntry.Outputs[j] })
 		ninjaTasks = append(ninjaTasks, ninjalog)
 	}
 	return ninjaTasks, nil
