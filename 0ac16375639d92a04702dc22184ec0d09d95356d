@@ -22,6 +22,30 @@
       "revId": "0ac16375639d92a04702dc22184ec0d09d95356d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9d1b02_3ec4ae56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-11T17:45:57Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "c660bcc5_a435c540",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "0ac16375639d92a04702dc22184ec0d09d95356d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
