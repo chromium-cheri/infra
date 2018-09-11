@@ -132,6 +132,30 @@
     },
     {
       "key": {
+        "uuid": "243f8fb8_846182c7",
+        "filename": "go/src/infra/appengine/lib/jstsmon/jstsmon.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-11T00:55:42Z",
+      "side": 1,
+      "message": "Thanks, will do so in the separate Python/Go proxy handler CLs.",
+      "parentUuid": "8efb9cb7_358bc537",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "c588b2fd425a6edff64b3329c39f985d5157dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eace6e84_9addf4de",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
         "patchSetId": 15
