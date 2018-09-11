@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dee3fd92_8f02d052",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T02:23:49Z",
+      "side": 1,
+      "message": "I could not find the code that needs this.\nYou set Jobs in NinjaTask structure, but you do not set Jobs in Metadata.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad17c676_43a6e59b",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 10
@@ -18,6 +41,46 @@
         "startChar": 19,
         "endLine": 494,
         "endChar": 20
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fb2b24_80a1df9d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T02:23:49Z",
+      "side": 1,
+      "message": "I suggest to return special value here if strJobs is empty to distinguish having invalid value in strJobs from not having -j.",
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fe5090_d95d806a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T02:23:49Z",
+      "side": 1,
+      "message": "Will you explain why you suppress the error?\nI suppose we do not expect to see err here except strJobs is empty.",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 502,
+        "endChar": 16
       },
       "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
