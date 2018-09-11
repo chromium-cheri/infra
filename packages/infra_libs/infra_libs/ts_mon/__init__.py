@@ -28,6 +28,8 @@ from infra_libs.ts_mon.common.interface import register_global_metrics
 from infra_libs.ts_mon.common.interface import register_global_metrics_callback
 from infra_libs.ts_mon.common.interface import reset_for_unittest
 
+from infra_libs.ts_mon.common.js_handler import TSMonJSHandler
+
 from infra_libs.ts_mon.common.metrics import BooleanField
 from infra_libs.ts_mon.common.metrics import IntegerField
 from infra_libs.ts_mon.common.metrics import StringField
