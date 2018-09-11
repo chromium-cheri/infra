@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83178c5d_66b98434",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-11T00:38:12Z",
+      "side": 1,
+      "message": "I like having specific exceptions, but this one might be too specific.  You could raise exceptions.InputException() instead.  If you keep this one here, make your new exception a subclass of InputException and change monorailservicer.py to check exceptions class using issubclass() instead of \u003d\u003d.",
+      "revId": "f704ce0946e45994c7f184351ad37af4fb6f77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
