@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0dc4cbc_6083c0c0",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "nit: _enter_err(\u0027build\u0027, \u0027required\u0027)\n\nsee L309\n\nor move this check into L178 block and just _err(\u0027required\u0027)",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ecdecc_d8e94bad",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "nit: validate_step, to be consistent with all other functions in this file",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 26
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d68be3_50bd229f",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "why? step_validator()() is already called within a steps[i] and _check_repeated enters log[j], see its impl",
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3bb653_d52e4902",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "i didn\u0027t notice dot here. Why is this a member of the function? I think this makes it thread-unsafe, i.e. this becomes a global var. I think this should be a just a local var, i.e. just \"step_names\" or \"names\". Also please define it before validate_step_fields so it is clean what state is shared",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bb8c4a_304f353b",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "nit: validate_log",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3732f5_9774fa49",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 222,
+        "startChar": 32,
+        "endLine": 222,
+        "endChar": 33
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc98e57_9f07030d",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T18:37:21Z",
+      "side": 1,
+      "message": "please use _enter_err here, so that error messages always start with a chain of field names leading to the field with an invalid value",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
