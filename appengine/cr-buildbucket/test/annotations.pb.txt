@@ -109,10 +109,16 @@ substep: <
         name: "child"
 
         substep: <
-          step: < name: "descendant0" >
+          step: <
+            name: "descendant0"
+            status: FAILURE
+          >
         >
         substep: <
-          step: < name: "descendant1" >
+          step: <
+            name: "descendant1"
+            status: INFRA_FAILURE
+          >
         >
       >
     >
