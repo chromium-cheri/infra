@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01cbdde6_894f7341",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T19:56:45Z",
+      "side": 1,
+      "message": "i like the direction. I think it is simpler.\nNow there is no point in separating step_validator and validate_step. Let\u0027s just add names parameter to validate_step and use a lambda expression in the callsite",
+      "revId": "6e6ff3ef7716292243920fbb96fe9d41003e64b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
