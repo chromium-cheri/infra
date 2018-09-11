@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "def5f430_3350a244",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-11T07:12:25Z",
+      "side": 1,
+      "message": "the argument name should be `cmdLine`. `C` should not be capital.",
+      "range": {
+        "startLine": 490,
+        "startChar": 13,
+        "endLine": 490,
+        "endChar": 20
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e7096f_7b473b93",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-11T07:12:25Z",
+      "side": 1,
+      "message": "Does this -1 have a special meaning?\nIn go, when err is not nil, usually a default value (here, 0) is returned except a special case.\n\nThe command line that does not have -j is valid, so I feel a bit weird about this code.\nIs this a real error? If not, `return 0, nil` or `return -1, nil`.\nIf so, `return 0, fmt.Errorf(...)`.",
+      "range": {
+        "startLine": 502,
+        "startChar": 9,
+        "endLine": 502,
+        "endChar": 11
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0d4cdab_03316a0e",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 16
