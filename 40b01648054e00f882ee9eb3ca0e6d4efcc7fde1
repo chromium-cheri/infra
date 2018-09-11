@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "55456173_048f28de",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T18:48:25Z",
+      "side": 1,
+      "message": "I\u0027d tried something like that, but because of the nesting, the inner closure doesn\u0027t have access to a local var of the outer closure. Making names a member of the outer closure allows it to be accessed by the inner closure.\n\nLet me think more about this.",
+      "parentUuid": "dc3bb653_d52e4902",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8bb8c4a_304f353b",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
