@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab705eb0_408c438c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T05:13:45Z",
+      "side": 1,
+      "message": "I think this is not used.  I suggest to remove this.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 9
+      },
+      "revId": "3b1188d7888f932d0214ef9662c4aee1bbeb9d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dba098e_03eb3fe2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T05:13:45Z",
+      "side": 1,
+      "message": "I suppose we do not expect parse error here.  If so, please log.Errorf at least.\nIf we can expect parse error, will you write down what case we would see parse error in the comment?",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 45
+      },
+      "revId": "3b1188d7888f932d0214ef9662c4aee1bbeb9d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
