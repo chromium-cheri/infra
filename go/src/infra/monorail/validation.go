@@ -36,9 +36,6 @@ func (i *Issue) Validate() error {
 	if i == nil {
 		return fmt.Errorf("is nil")
 	}
-	if i.ProjectId == "" {
-		return fmt.Errorf("no projectId")
-	}
 	if i.Status == "" {
 		return fmt.Errorf("no status")
 	}
@@ -91,6 +88,9 @@ func (i *InsertIssueRequest) Validate() error {
 	}
 	if i.Issue.Id != 0 {
 		return fmt.Errorf("issue: must not have id")
+	}
+	if i.Issue.ProjectId == "" {
+		return fmt.Errorf("issue: must have projectId")
 	}
 	return nil
 }
