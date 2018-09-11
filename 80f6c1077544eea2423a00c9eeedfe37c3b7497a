@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "049c2ae0_7977ae5b",
+        "filename": "go/src/infra/monorail/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T23:07:33Z",
+      "side": 1,
+      "message": "this wouldn\u0027t take care of the problem because we still require project id to be set twice, see L84.\nunless I misunderstand something",
+      "revId": "80f6c1077544eea2423a00c9eeedfe37c3b7497a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
