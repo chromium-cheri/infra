@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad17c676_43a6e59b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-11T02:17:23Z",
+      "side": 1,
+      "message": "this paren is redundant.",
+      "range": {
+        "startLine": 494,
+        "startChar": 19,
+        "endLine": 494,
+        "endChar": 20
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e8e72c_964bbdd0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-11T02:17:23Z",
+      "side": 1,
+      "message": "Can I ask you to use one array for input and output?\nhttps://github.com/golang/go/wiki/TableDrivenTests",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 25
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
