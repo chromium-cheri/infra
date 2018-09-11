@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a132c317_f89c1ee6",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0dc4cbc_6083c0c0",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04ecdecc_d8e94bad",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "004b7d05_956fede1",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ecdecc_d8e94bad",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 26
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2d68be3_50bd229f",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161e77ea_e908fedd",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d68be3_50bd229f",
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "8b0906fc_966a00af",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "How about this, where the name set allocation is very explicit[ly done once]? It\u0027s actually the first direction I tried (and I was surprised when it didn\u0027t work... not sure what changed).",
+      "parentUuid": "e6279d98_7d9f0c36",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8bb8c4a_304f353b",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
@@ -180,6 +270,30 @@
       "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d421473c_71f51ebe",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8bb8c4a_304f353b",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "955f0902_1795f1ed",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3732f5_9774fa49",
+      "range": {
+        "startLine": 222,
+        "startChar": 32,
+        "endLine": 222,
+        "endChar": 33
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dc98e57_9f07030d",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
@@ -226,6 +364,30 @@
       "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532a60d2_778f1319",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-11T19:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc98e57_9f07030d",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
