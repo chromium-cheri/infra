@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "081c09d8_65f58ede",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-09-11T23:35:10Z",
+      "side": 1,
+      "message": "I\u0027m always wary of \"magic\" numbers in code. Why 200? Someone could go back and dig up this review. But I\u0027d suggest adding a comment explaining the reason we\u0027re truncating name. Some future developer will thank you. And if they ever need to adjust the length for some reason they\u0027ll have a better idea of what to check after they do. And if there is a particular logic behind the choice of 200 great to know.",
+      "revId": "336f1615b1aa91f473e17ad5df3c422f9bc3c995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
