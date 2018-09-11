@@ -1,0 +1,347 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d660ebf7_a01038d5",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 412,
+        "startChar": 43,
+        "endLine": 412,
+        "endChar": 47
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68020445_0a0c3747",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "maps a pair to what? Did you mean maps a pkg to tag? Or maps a pair to a spec?",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618d50fb_cd71aa7f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "Not entirely true, it might exist only locally, but not on the server.  I don\u0027t think this API provides enough resolution to check server-side only.\nMaybe this is\n* Checking if the package exists, either locally or on the CIPD server",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313d37f3_dd78a295",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "Not implemented?",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb81eb7_d59d508f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "Not implemented?",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bba20ed_024bd17d",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "redundant.\n\"\"\"Returns True if the package is available locally or on the server.\"\"\"",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd642ae_f513f6c6",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "This is only displayed if found remotely, but not locally.  Is that the intention?",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a3613a_7123be41",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "This is for users right? Why pkg and not package?  I think using real words would be more clear.",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c99120_86052cf0",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "\"move\"?",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00dabb57_af878df0",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "nit: then",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21ec39f_b627b5e7",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "It also does this if it\u0027s cached locally, but not on the remote server, right?",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3917843_176e470b",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "nit: if version \u003d\u003d \u0027latest\u0027?",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2ae898_c7a2d62f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/source.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "docstring?  I assume this deals with getting the source of a third party package.",
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36310a4_66497540",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/source.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "does this prepare a folder so that you can do a checkout later? Or does it actually do the checkout? It\u0027s unclear in the docstring.\n\nI assume is the latter since _do_checkout() is called.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3e59f8_aeacc1f4",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/workdir.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "wrangle is a bit esoteric.  I didn\u0027t know what this was supposed to mean.  What about \"defines\" or \"exposes\"?",
+      "range": {
+        "startLine": 6,
+        "startChar": 13,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0efd09_a8d8ef59",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/workdir.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "[WORKDIR]? Or is this supposed to be a literal string?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0002244_5a10d763",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/workdir.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-11T20:55:23Z",
+      "side": 1,
+      "message": "\"location\", \"path\", or \"directory\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bcca3b6f216a0b9478616282d76f154b65fbb5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
