@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b8e9502_f894301e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-11T04:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee3fd92_8f02d052",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8536c8ef_c52b1638",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d07937_693044c4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-11T04:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8536c8ef_c52b1638",
+      "range": {
+        "startLine": 490,
+        "startChar": 13,
+        "endLine": 490,
+        "endChar": 20
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8b2d85b3_06e7bf2a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-11T04:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad17c676_43a6e59b",
+      "range": {
+        "startLine": 494,
+        "startChar": 19,
+        "endLine": 494,
+        "endChar": 20
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32fb2b24_80a1df9d",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 10
@@ -85,6 +157,24 @@
       "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81bda37_ce51f7f3",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-11T04:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fb2b24_80a1df9d",
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29078e35_bda86a4b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-11T04:13:04Z",
+      "side": 1,
+      "message": "I think this code gets the error when strJobs is empty.\nBut, checking if strJobs is empty in advance, I suppose so.",
+      "parentUuid": "37fe5090_d95d806a",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 502,
+        "endChar": 16
+      },
+      "revId": "3978e752d61d279217a25c646b54edbc8cd856af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
