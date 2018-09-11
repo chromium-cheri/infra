@@ -474,10 +474,29 @@ func TestWeightedTime(t *testing.T) {
 }
 
 func TestToProto(t *testing.T) {
+	outputTestCase := append([]Step{{
+		Start:   76 * time.Millisecond,
+		End:     187 * time.Millisecond,
+		Out:     "resources/inspector/devtools_api.js",
+		CmdHash: "75430546595be7c2",
+	},
+		{
+			Start:   78 * time.Millisecond,
+			End:     286 * time.Millisecond,
+			Out:     "gen/angle/commit_id_2.py",
+			CmdHash: "4ede38e2c1617d8c",
+		},
+		{
+			Start:   78 * time.Millisecond,
+			End:     286 * time.Millisecond,
+			Out:     "gen/angle/commit_id_3.py",
+			CmdHash: "4ede38e2c1617d8c",
+		}}, stepsTestCase...)
+
 	info := NinjaLog{
 		Filename: ".ninja_log",
 		Start:    1,
-		Steps:    stepsTestCase,
+		Steps:    outputTestCase,
 		Metadata: metadataTestCase,
 	}
 
@@ -500,6 +519,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"resources/inspector/devtools_api.js", "resources/inspector/devtools_extension_api.js"},
 				CommandHash:   "75430546595be7c2",
 				StartDuration: ptypes.DurationProto(76 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(187 * time.Millisecond),
@@ -511,6 +531,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"gen/angle/commit_id.py", "gen/angle/commit_id_2.py", "gen/angle/commit_id_3.py"},
 				CommandHash:   "4ede38e2c1617d8c",
 				StartDuration: ptypes.DurationProto(78 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(286 * time.Millisecond),
@@ -522,6 +543,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"gen/angle/copy_compiler_dll.bat"},
 				CommandHash:   "9fb635ad5d2c1109",
 				StartDuration: ptypes.DurationProto(79 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(287 * time.Millisecond),
@@ -533,6 +555,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"gen/autofill_regex_constants.cc"},
 				CommandHash:   "fa33c8d7ce1d8791",
 				StartDuration: ptypes.DurationProto(80 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(284 * time.Millisecond),
@@ -544,6 +567,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"PepperFlash/manifest.json"},
 				CommandHash:   "324f0a0b77c37ef",
 				StartDuration: ptypes.DurationProto(141 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(287 * time.Millisecond),
@@ -555,6 +579,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"PepperFlash/libpepflashplayer.so"},
 				CommandHash:   "1e2c2b7845a4d4fe",
 				StartDuration: ptypes.DurationProto(142 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(288 * time.Millisecond),
@@ -566,6 +591,7 @@ func TestToProto(t *testing.T) {
 			StepName: "compile",
 			Jobs:     50,
 			LogEntry: &npb.NinjaTask_LogEntry{
+				Outputs:       []string{"obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp"},
 				CommandHash:   "b211d373de72f455",
 				StartDuration: ptypes.DurationProto(287 * time.Millisecond),
 				EndDuration:   ptypes.DurationProto(290 * time.Millisecond),
@@ -580,23 +606,19 @@ func TestToProto(t *testing.T) {
 
 func TestGetJobs(t *testing.T) {
 	var getjobsTests = []struct {
-		in        []string
-		wantJobs  int64
-		wantError bool
+		in  []string
+		out int64
 	}{
-		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "-j50"}, 50, true},
-		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "-j", "100"}, 100, true},
-		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64-j/build/src/out/Release", "all", "200-j"}, 200, false},
-		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "50"}, 0, false},
-		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "-j"}, 0, false},
+		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "-j50"}, 50},
+		{[]string{"ninja", "-C", "/b/build/slave/Linux_x64/build/src/out/Release", "all", "-j", "100"}, 100},
 	}
 	for _, cmdline := range getjobsTests {
 		got, err := getJobs(cmdline.in)
-		if err != nil && cmdline.wantError {
+		if err != nil {
 			t.Errorf("getjobs()=%v; want=<nil>", err)
 		}
-		if got != cmdline.wantJobs && cmdline.wantError == true {
-			t.Errorf("getJobs(%v)=%v; want=%v", cmdline, got, cmdline.wantJobs)
+		if got != cmdline.out {
+			t.Errorf("getJobs(%v)=%v; want=%v", cmdline, got, cmdline.out)
 		}
 	}
 }
