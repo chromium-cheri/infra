@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "673890a2_6acb399a",
+        "filename": "crdx/chopsui/test/tsmon-client_test.html",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-11T22:04:41Z",
+      "side": 1,
+      "message": "I don\u0027t know if WCT supports this but I think you could drop the need for an IIFE and for \u0027use strict\u0027 if you use \u003cscript type\u003d\"module\"\u003e.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5ee42d_84534867",
+        "filename": "crdx/chopsui/test/tsmon-client_test.html",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-11T22:04:41Z",
+      "side": 1,
+      "message": "nit: single vs. double quote should be consistent (not sure which is Chops style)",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4094e89a_be5928f0",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 18
