@@ -22,6 +22,30 @@
       "revId": "60a139dc0cd735f09a30ba9f3d5263d25ffbc50f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ea8937_ae88a510",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-11T18:40:19Z",
+      "side": 1,
+      "message": "I didn\u0027t have a strong preference, I\u0027m OK with both original_step_name and step_ui_name, stgao@ prefers step_ui_name, which one do you prefer?",
+      "parentUuid": "e9c1960a_29b23589",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "60a139dc0cd735f09a30ba9f3d5263d25ffbc50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
