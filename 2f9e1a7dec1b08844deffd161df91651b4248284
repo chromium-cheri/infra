@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4094e89a_be5928f0",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-11T20:02:00Z",
+      "side": 1,
+      "message": "Is this simply accumulating individual measurements in a list?\n\nts_mon model is to either replace the existing value (`set()`) for a given vector of fields, or add the value to the existing value (`add()`). So, you\u0027d keep a map of { \u003cfield values\u003e \u003d\u003e value }, and a timestamp for the beginning of counting for cumulative metrics (which only updates once in its lifetime). The non-cumulative values IIRC don\u0027t require any timestamp, since their timestamp can be set by the monitoring backend when it receives the metric. (Though, this may need to be verified.)\n\nThis way, regardless of how often a metric is set or added to within each minite, there is only one cell per each metric + field-vector. This is also the value the backend will be setting the metric server-side, and is especially important for cumulative metrics.",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 41
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a6d419_a93f81c1",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-11T20:02:00Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that keep resetting the timer and never flush if a metric is repeatedly updated several times per minute?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 50
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c46173_416c1e60",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-11T20:02:00Z",
+      "side": 1,
+      "message": "Missing non-cumulative distribution?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 26
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d78a8f4_587f8448",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-11T20:02:00Z",
+      "side": 1,
+      "message": "It looks identical to TSSetter\u0027s set() - shouldn\u0027t it be different?",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 40
+      },
+      "revId": "2f9e1a7dec1b08844deffd161df91651b4248284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
