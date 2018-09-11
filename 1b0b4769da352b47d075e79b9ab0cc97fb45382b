@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd8dd44_2141104c",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-11T12:53:19Z",
+      "side": 0,
+      "message": "The input file was opened, even if analyzeFile decided to ignore it based on the file name. This is why the check was extracted from analyzeFile and moved back here.",
+      "revId": "1b0b4769da352b47d075e79b9ab0cc97fb45382b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b715411_ac060e4a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-11T12:53:19Z",
+      "side": 0,
+      "message": "This meant that no file handle was closed until this function (main!) returned, as defer is bound to the function closure.",
+      "revId": "1b0b4769da352b47d075e79b9ab0cc97fb45382b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
