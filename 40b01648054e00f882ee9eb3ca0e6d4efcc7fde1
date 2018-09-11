@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "e6279d98_7d9f0c36",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-11T19:04:00Z",
+      "side": 1,
+      "message": "i think if you just move the var to before the inner function, it will work",
+      "parentUuid": "c2f2b86c_920a208f",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "40b01648054e00f882ee9eb3ca0e6d4efcc7fde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8bb8c4a_304f353b",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 3
