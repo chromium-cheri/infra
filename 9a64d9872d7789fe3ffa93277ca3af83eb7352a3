@@ -39,6 +39,23 @@
       "revId": "9a64d9872d7789fe3ffa93277ca3af83eb7352a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2e5597_c548f859",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-11T06:28:07Z",
+      "side": 1,
+      "message": "I think we must want to test the case that `Outputs` has multiple elements.",
+      "revId": "9a64d9872d7789fe3ffa93277ca3af83eb7352a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
