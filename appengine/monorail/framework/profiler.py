@@ -122,7 +122,7 @@ class _Phase(object):
   def __init__(self, name, color, parent):
     """Initialize a (sub)phase with the given name and current system clock."""
     self.start = time.time()
-    self.name = name
+    self.name = name[:200]
     self.color = color
     self.subphases = []
     self.elapsed_seconds = None
