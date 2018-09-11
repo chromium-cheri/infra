@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f97964e_dbb7047c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-11T22:04:23Z",
+      "side": 1,
+      "message": "In general, looks great! Thanks!\n\nI have the following small suggestions:\n1. Do we want to change \u0027Test Target\u0027 -\u003e \u0027Step Name\u0027? As suggested in your doc.\n2. Should we clarify that the time are in UTC?",
+      "revId": "ed849b531140f4a1f8a018761617e264aae1b233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f46daa_7078c690",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-11T22:04:23Z",
+      "side": 1,
+      "message": "Here is an example with original step names:\nhttps://17548-c756bb6-tainted-chanli-dot-findit-for-me-staging.appspot.com/flake/detection/show-flake?key\u003dahdzfmZpbmRpdC1mb3ItbWUtc3RhZ2luZ3JkCxIFRmxha2UiWWNocm9taXVtQGJyb3dzZXJfdGVzdHNAUGFnZUxvYWRNZXRyaWNzQnJvd3NlclRlc3QuVXNlQ291bnRlclVrbU1peGVkQ29udGVudEZlYXR1cmVzTG9nZ2VkDA",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 106
+      },
+      "revId": "ed849b531140f4a1f8a018761617e264aae1b233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
