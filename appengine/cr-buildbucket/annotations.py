@@ -33,7 +33,8 @@ class StepParser(object):
   def parse_step(self, ann_step):
     """Converts an annotation_pb2.Step to a step_pb2.Step.
 
-    Ignores substeps.
+    Uses substeps to determine status of the parent step, but does not parse
+    them otherwise.
     """
     ret = step_pb2.Step(
         name=ann_step.name,
@@ -97,6 +98,26 @@ class StepParser(object):
     return ret
 
   def _parse_status(self, ann_step):
+    # Handle composite steps and derive their status from substeps.
+    status_precendence = [
+        common_pb2.STARTED, common_pb2.INFRA_FAILURE, common_pb2.FAILURE,
+        common_pb2.SUCCESS
+    ]
+    composite_status = None
+    for substep in ann_step.substep:
+      if substep.HasField('step'):  # pragma: no branch
+        substep_status = self._parse_status(substep.step)
+        if substep_status not in status_precendence:  # pragma: no cover
+          continue
+        if not composite_status:
+          composite_status = substep_status
+          continue
+        if (status_precendence.index(substep_status) <
+            status_precendence.index(composite_status)):
+          composite_status = substep_status
+    if composite_status:
+      return composite_status
+
     if ann_step.status == annotations_pb2.RUNNING:
       return common_pb2.STARTED
 
