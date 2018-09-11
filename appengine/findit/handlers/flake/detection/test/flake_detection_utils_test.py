@@ -3,8 +3,10 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import mock
 
 from handlers.flake.detection import flake_detection_utils
+from libs import time_util
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
 from model.flake.detection.flake_occurrence import (
@@ -14,7 +16,8 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 
 class FlakeDetectionUtilsTest(WaterfallTestCase):
 
-  def testGetFlakeInformation(self):
+  @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2018, 1, 3))
+  def testGetFlakeInformation(self, _):
     flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
     flake_issue.last_updated_time_by_flake_detection = datetime(2018, 1, 1)
     flake_issue.put()
@@ -74,19 +77,23 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                            'issues/detail?id=900')
         },
         'occurrences': [{
-            'build_id': '123',
-            'step_name': step_name,
-            'test_name': test_name,
-            'build_configuration': {
-                'luci_project': 'chromium',
-                'luci_bucket': 'try',
-                'luci_builder': 'luci builder',
-                'legacy_master_name': 'buildbot master',
-                'legacy_build_number': 999
-            },
-            'time_happened': datetime(2018, 1, 1),
-            'time_detected': datetime(2018, 1, 1),
-            'gerrit_cl_id': gerrit_cl_id
+            'group_by_field':
+                'chromium.try/luci builder',
+            'occurrences': [{
+                'build_id': '123',
+                'step_name': step_name,
+                'test_name': test_name,
+                'build_configuration': {
+                    'luci_project': 'chromium',
+                    'luci_bucket': 'try',
+                    'luci_builder': 'luci builder',
+                    'legacy_master_name': 'buildbot master',
+                    'legacy_build_number': 999
+                },
+                'time_happened': datetime(2018, 1, 1),
+                'time_detected': datetime(2018, 1, 1),
+                'gerrit_cl_id': gerrit_cl_id
+            }]
         }],
     }
 
@@ -106,7 +113,8 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
 
     self.assertIsNone(flake_detection_utils.GetFlakeInformation(flake, 2))
 
-  def testGetFlakeInformationNoIssue(self):
+  @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2018, 1, 3))
+  def testGetFlakeInformationNoIssue(self, _):
 
     luci_project = 'chromium'
     step_name = 'step'
@@ -151,19 +159,23 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         'flake_issue_key':
             None,
         'occurrences': [{
-            'build_id': '123',
-            'step_name': step_name,
-            'test_name': test_name,
-            'build_configuration': {
-                'luci_project': 'chromium',
-                'luci_bucket': 'try',
-                'luci_builder': 'luci builder',
-                'legacy_master_name': 'buildbot master',
-                'legacy_build_number': 999
-            },
-            'time_happened': datetime(2018, 1, 1),
-            'time_detected': datetime(2018, 1, 1),
-            'gerrit_cl_id': gerrit_cl_id
+            'group_by_field':
+                'chromium.try/luci builder',
+            'occurrences': [{
+                'build_id': '123',
+                'step_name': step_name,
+                'test_name': test_name,
+                'build_configuration': {
+                    'luci_project': 'chromium',
+                    'luci_bucket': 'try',
+                    'luci_builder': 'luci builder',
+                    'legacy_master_name': 'buildbot master',
+                    'legacy_build_number': 999
+                },
+                'time_happened': datetime(2018, 1, 1),
+                'time_detected': datetime(2018, 1, 1),
+                'gerrit_cl_id': gerrit_cl_id
+            }]
         }],
     }
 
