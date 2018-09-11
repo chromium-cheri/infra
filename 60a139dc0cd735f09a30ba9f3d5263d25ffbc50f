@@ -46,6 +46,30 @@
       "revId": "60a139dc0cd735f09a30ba9f3d5263d25ffbc50f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094173d7_71b92347",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-11T18:51:02Z",
+      "side": 1,
+      "message": "Will this be backwards compatible? You may need a script to update the old models that have step_name or legacy data may break",
+      "parentUuid": "b5ea8937_ae88a510",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "60a139dc0cd735f09a30ba9f3d5263d25ffbc50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
