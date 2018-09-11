@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e55d2371_a4fdab00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-11T21:51:38Z",
+      "side": 1,
+      "message": "nvm, added to CL description.",
+      "parentUuid": "4df7bb71_1cc9d8eb",
+      "revId": "1d290fff96d3f7c82b7e099402aea64572e84973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6bb88f2_5b80398d",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 4
