@@ -89,6 +89,9 @@ func (s ByWeightedTime) Less(i, j int) bool {
 
 // Metadata is data added by compile.py.
 type Metadata struct {
+	// BuildID is identifier of build used in buildbucket api v2 (go/buildbucket-api-v2)
+	BuildID int64 `json:"build_id"`
+
 	// Platform is platform of buildbot.
 	Platform string `json:"platform"`
 
@@ -106,6 +109,9 @@ type Metadata struct {
 
 	// Exit is exit status of ninja.
 	Exit int `json:"exit"`
+
+	// StepName is stepname to distinguish multiple compile steps in a build.
+	StepName string `json:"step_name"`
 
 	// Env is environment variables.
 	Env map[string]string `json:"env"`
@@ -456,11 +462,18 @@ func StatsByType(steps []Step, weighted map[string]time.Duration, typeOf func(St
 }
 
 // ToProto converts ninjalog to structs of protocol buffer.
-func ToProto(info *NinjaLog) []*npb.NinjaTask {
+func ToProto(info *NinjaLog) ([]*npb.NinjaTask, error) {
 	var ninjaTasks []*npb.NinjaTask
 	weightedTime := WeightedTime(info.Steps)
+	jobs, err := getJobs(info.Metadata.Cmdline)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get jobs: %v", err)
+	}
 	for _, s := range info.Steps {
 		ninjalog := &npb.NinjaTask{
+			BuildId:  info.Metadata.BuildID,
+			StepName: info.Metadata.StepName,
+			Jobs:     jobs,
 			LogEntry: &npb.NinjaTask_LogEntry{
 				Outputs:       s.Outs,
 				CommandHash:   s.CmdHash,
@@ -471,5 +484,26 @@ func ToProto(info *NinjaLog) []*npb.NinjaTask {
 		}
 		ninjaTasks = append(ninjaTasks, ninjalog)
 	}
-	return ninjaTasks
+	return ninjaTasks, nil
+}
+
+func getJobs(CmdLine []string) (int64, error) {
+	var strJobs string
+	for i, c := range CmdLine {
+		if strings.HasPrefix(c, "-j") {
+			if c == "-j" && i+1 < len(CmdLine) {
+				strJobs = CmdLine[i+1]
+			} else {
+				strJobs = strings.TrimLeft(c, "-j")
+			}
+		}
+	}
+	if strJobs == "" {
+		return -1, fmt.Errorf("cannot find jobs: %v", CmdLine)
+	}
+	jobs, err := strconv.ParseInt(strJobs, 10, 64)
+	if err != nil {
+		return -1, fmt.Errorf("failed to parse int: %v", err)
+	}
+	return jobs, nil
 }
