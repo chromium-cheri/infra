@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e88f032d_1dd6d4da",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-11T05:58:37Z",
+      "side": 1,
+      "message": "will you also add following tests:\na. cmd line without -j.\nb. cmd line with -j \u003cnot number\u003e, and confirm it returns error.",
+      "revId": "3887e9ed9bc56913edd572e271b092f264204fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
