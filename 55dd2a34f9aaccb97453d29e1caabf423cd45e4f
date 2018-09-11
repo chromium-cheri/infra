@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d4cdab_03316a0e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-11T07:00:32Z",
+      "side": 1,
+      "message": "false ?",
+      "range": {
+        "startLine": 588,
+        "startChar": 97,
+        "endLine": 588,
+        "endChar": 101
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b19956_1e2fcee4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-11T07:00:32Z",
+      "side": 1,
+      "message": "Not specifying -j is valid, I expect 0 in this case.",
+      "range": {
+        "startLine": 591,
+        "startChar": 91,
+        "endLine": 591,
+        "endChar": 93
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e913eaa_7bddf23f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-11T07:00:32Z",
+      "side": 1,
+      "message": "remove ?",
+      "range": {
+        "startLine": 596,
+        "startChar": 36,
+        "endLine": 596,
+        "endChar": 44
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
