@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -91,6 +92,12 @@ func (fs dependencyFS) Open(name string) (f http.File, err error) {
 	return f, err
 }
 
+// FindFilesRequest is sent from the client in order to find files matching glob
+// patterns.
+type FindFilesRequest struct {
+	Patterns []string `json:"patterns"`
+}
+
 func main() {
 	flag.Var(&depDirsFlags, "dep", "dependency directories")
 	flag.Parse()
@@ -112,6 +119,32 @@ func main() {
 
 	http.HandleFunc("/wct-monkeypatch.js", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(monkeypatchJS))
+	})
+
+	http.HandleFunc("/find_files", func(w http.ResponseWriter, r *http.Request) {
+		req := &FindFilesRequest{}
+		if err := json.NewDecoder(r.Body).Decode(req); err != nil {
+			logging.Infof(ctx, "error decoding result: %v", err)
+			return
+		}
+		var allMatches []string
+		for i := 0; i < len(req.Patterns); i++ {
+			var patternParts []string
+			patternParts = append(patternParts, *baseDir)
+			patternParts = append(patternParts, req.Patterns[i])
+			pattern := strings.Join(patternParts, "/")
+			matches, err := filepath.Glob(pattern)
+			if err != nil {
+				logging.Errorf(ctx, "error finding %v: %v", req.Patterns[i], err)
+				continue
+			}
+			logging.Infof(ctx, "pattern %v found %v matches", req.Patterns[i], len(matches))
+			for j := 0; j < len(matches); j++ {
+				relPath := matches[j][len(*baseDir):]
+				allMatches = append(allMatches, relPath)
+			}
+		}
+		json.NewEncoder(w).Encode(allMatches)
 	})
 
 	http.HandleFunc("/result", func(w http.ResponseWriter, r *http.Request) {
