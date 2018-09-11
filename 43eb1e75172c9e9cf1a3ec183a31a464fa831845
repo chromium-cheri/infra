@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "346090fb_e434dea6",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-11T20:12:57Z",
+      "side": 1,
+      "message": "So \u0027text_new_hotlist_name\u0027 will be added in the next CL?\nif this CL gets merged now, will things break?\n\nCould the CheckNewHotlistName() call that happens in CreateNewHotlistWithIssues be moved to the next CL?",
+      "range": {
+        "startLine": 1188,
+        "startChar": 2,
+        "endLine": 1188,
+        "endChar": 48
+      },
+      "revId": "43eb1e75172c9e9cf1a3ec183a31a464fa831845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
