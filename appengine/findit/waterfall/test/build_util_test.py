@@ -7,6 +7,8 @@ import json
 import logging
 import mock
 
+from buildbucket_proto.build_pb2 import Build
+from buildbucket_proto.step_pb2 import Step
 from common.waterfall import buildbucket_client
 from common.waterfall import failure_type
 from infra_api_clients import logdog_util
@@ -457,3 +459,81 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual('logdog://host/project/path',
                      build_util._GetLogLocationForBuild(json.dumps(data_json)))
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build', return_value=None)
+  def testGetBuildStepsFromBuildIdNoBuild(self, _):
+    build_id = '12345'
+    self.assertIsNone(build_util.GetBuildStepsFromBuildId(build_id))
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testGetBuildStepsFromBuildId(self, mocked_get_v2_build):
+    build_id = '8936709824055681104'
+    name = 'name'
+    mocked_build = Build()
+    step = mocked_build.steps.add()
+    step.name = name
+    mocked_get_v2_build.return_value = mocked_build
+
+    steps = build_util.GetBuildStepsFromBuildId(build_id)
+    self.assertEqual(1, len(steps))
+    self.assertEqual(name, steps[0].name)
+
+  def testGetStepFromBuildStepsByNameNotFound(self):
+    step = Step()
+    step.name = 'different_name'
+    self.assertIsNone(build_util.GetStepFromBuildStepsByName([step], 'name'))
+
+  def testGetStepFromBuildStepsByNameFound(self):
+    name = 'name'
+    step = Step()
+    step.name = name
+    self.assertEqual(step, build_util.GetStepFromBuildStepsByName([step], name))
+
+  def testGetLogFromStepByName(self):
+    name = 'name'
+    step = Step()
+    log = step.logs.add()
+    log.name = name
+
+    self.assertEqual(name, build_util.GetLogFromStepByName(step, name).name)
+    self.assertIsNone(build_util.GetLogFromStepByName(step, 'wrong_name'))
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testGetViewUrlOfTest(self, mocked_get_v2_build):
+    build_id = '8936709824055681104'
+    step_name = 'browser_tests'
+    test_name = 'NetworkContext/ConfigurationDataPacBrowserTest.DataPac/1'
+    url = 'url'
+    mocked_build = Build()
+    step = mocked_build.steps.add()
+    step.name = step_name
+    log = step.logs.add()
+    log.name = test_name
+    log.view_url = url
+    mocked_get_v2_build.return_value = mocked_build
+
+    self.assertEqual(
+        url, build_util.GetViewUrlOfTest(build_id, step_name, test_name))
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testGetViewUrlOfTestFallbackToStdout(self, mocked_get_v2_build):
+    build_id = '8936709824055681104'
+    step_name = 'browser_tests'
+    test_name = 'NetworkContext/ConfigurationDataPacBrowserTest.DataPac/1'
+    another_test_name = 'some_other_test'
+    url = 'url'
+    stdout_url = 'stdout_url'
+    mocked_build = Build()
+    build_step = mocked_build.steps.add()
+    build_step.name = step_name
+    log = build_step.logs.add()
+    log.name = test_name
+    log.view_url = url
+    stdout_log = build_step.logs.add()
+    stdout_log.name = 'stdout'
+    stdout_log.view_url = stdout_url
+    mocked_get_v2_build.return_value = mocked_build
+
+    self.assertEqual(
+        stdout_url,
+        build_util.GetViewUrlOfTest(build_id, step_name, another_test_name))
