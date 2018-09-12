@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22e6e4c_b2ff096b",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T23:10:49Z",
+      "side": 1,
+      "message": "Let\u0027s try as it is. Hope that there are not too many entities. Otherwise, this will either cause Out of Memory or timeout in ndb operations.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "ea56fc74dbea22e9576c0e166f1f38c9e53e0deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
