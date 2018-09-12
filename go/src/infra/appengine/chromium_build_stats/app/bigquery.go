@@ -36,7 +36,11 @@ func SendToBigquery(ctx context.Context, info *ninjalog.NinjaLog) error {
 	}()
 
 	up := bq.NewUploader(ctx, client, bqDataset, bqResultTable)
-	ninjaTasks := ninjalog.ToProto(info)
+	ninjaTasks, err := ninjalog.ToProto(info)
+	if err != nil {
+		log.Errorf(ctx, "failed to convert ninjatasks to proto: %v", err)
+		return err
+	}
 	m := make([]proto.Message, len(ninjaTasks))
 	for i, t := range ninjaTasks {
 		m[i] = t
