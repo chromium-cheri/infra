@@ -158,6 +158,24 @@
       "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cffe0ade_af38b681",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-12T01:54:25Z",
+      "side": 1,
+      "message": "It does seem like having duplicate urls would be unexpected, but that certainly doesn\u0027t need to be addressed in this CL. Thanks!",
+      "parentUuid": "e7b4c397_f6398be7",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
