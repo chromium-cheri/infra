@@ -12,6 +12,8 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -112,6 +114,24 @@ func main() {
 
 	http.HandleFunc("/wct-monkeypatch.js", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(monkeypatchJS))
+	})
+
+	testRE := regexp.MustCompile("[-_]test\\.(js|html)")
+	http.HandleFunc("/find_tests", func(w http.ResponseWriter, r *http.Request) {
+		var tests []string
+		err = filepath.Walk(*baseDir, func(path string, info os.FileInfo, err error) error {
+			if err != nil {
+				return err
+			}
+			if testRE.MatchString(info.Name()) {
+				tests = append(tests, path[len(*baseDir):])
+			}
+			return nil
+		})
+		if err != nil {
+			logging.Errorf(ctx, "Error walking %v: %v", *baseDir, err)
+		}
+		json.NewEncoder(w).Encode(tests)
 	})
 
 	http.HandleFunc("/result", func(w http.ResponseWriter, r *http.Request) {
