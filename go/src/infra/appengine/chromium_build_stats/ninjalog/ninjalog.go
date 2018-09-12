@@ -14,8 +14,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/golang/protobuf/ptypes"
-
 	npb "infra/appengine/chromium_build_stats/ninjaproto"
 )
 
@@ -462,12 +460,12 @@ func ToProto(info *NinjaLog) []*npb.NinjaTask {
 	for _, s := range info.Steps {
 		ninjalog := &npb.NinjaTask{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				Outputs:       s.Outs,
-				CommandHash:   s.CmdHash,
-				StartDuration: ptypes.DurationProto(s.Start),
-				EndDuration:   ptypes.DurationProto(s.End),
+				Outputs:          s.Outs,
+				CommandHash:      s.CmdHash,
+				StartDurationSec: s.Start.Seconds(),
+				EndDurationSec:   s.End.Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(weightedTime[s.Out]),
+			WeightedDurationSec: weightedTime[s.Out].Seconds(),
 		}
 		ninjaTasks = append(ninjaTasks, ninjalog)
 	}
