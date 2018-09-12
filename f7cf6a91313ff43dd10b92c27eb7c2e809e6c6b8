@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2df847a_b2685446",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-12T01:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f2b4cd5_8b7e949b",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d62ac70a_eec365cd",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fd1ddc_a5b3f1ae",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-12T01:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62ac70a_eec365cd",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "there is url\nhttps://chromium.googlesource.com/infra/infra/+/e085a53160fb4e60b7e77af5082b85d99a6dea86/infra/libs/buildbucket/proto/step_pb2.py#73\n\ni think your checkout is stale\n\n--\n\nas of now, the protocol doesn\u0027t require url or view_url to be unique, so i think this code shouldn\u0027t either",
       "parentUuid": "94b0fa23_afb6d44e",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a2c496_7115efa7",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-12T01:31:00Z",
+      "side": 1,
+      "message": "Indeed --- thanks, fixed. I\u0027ll rebase at the end to avoid unrelated diffs getting tangled in.\n\nOK. Out of curiosity, in what cases would we expect to have non-unique [view] urls?",
+      "parentUuid": "3508b0cc_3448d87c",
       "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
