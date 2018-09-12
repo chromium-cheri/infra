@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "10e925d6_8dffb6be",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T23:02:55Z",
+      "side": 1,
+      "message": "I was suggesting using something like an enum, but it\u0027s not a big deal, I think it\u0027s fine for this CL. Let\u0027s refactor later.",
+      "parentUuid": "6c500890_c07ddd15",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc223e53_9335298c",
         "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
         "patchSetId": 3
