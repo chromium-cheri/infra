@@ -29,3 +29,7 @@ cron:
   schedule: every 1 hours
   retry_parameters:
     job_retry_limit: 0
+
+- description: Counts false rejection occurrences and impacted CLs in a week.
+  url: /flake/detection/cron/update-flake-counts
+  schedule: every 1 hours
