@@ -140,6 +140,24 @@
       "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b4c397_f6398be7",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T01:43:57Z",
+      "side": 1,
+      "message": "i am not aware of such cases.\ni am not aware of problems this may cause either (a non-unique step name would cause a problem because step name is a step identifier)\n\ni think this code must match the spec in the proto. If you think we should add this requirement, please edit the proto",
+      "parentUuid": "96a2c496_7115efa7",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

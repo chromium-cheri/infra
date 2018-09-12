@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5edc0c39_ccc03e11",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T01:43:57Z",
+      "side": 1,
+      "message": "this error message will be delivered to users. They don\u0027t know what is common_pb.\n\nmaybe say \"valid status\" or use proto-level identity (\"buildbucket.v2.Status\")",
+      "range": {
+        "startLine": 198,
+        "startChar": 20,
+        "endLine": 198,
+        "endChar": 30
+      },
+      "revId": "131b5a96228204e63c1075c2b37fb02f0bda4a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
