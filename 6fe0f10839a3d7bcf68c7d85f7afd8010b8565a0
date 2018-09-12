@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c655c34e_7250ab33",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T19:20:12Z",
+      "side": 1,
+      "message": "inline it?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 59
+      },
+      "revId": "6fe0f10839a3d7bcf68c7d85f7afd8010b8565a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3f1eaf_beea14c3",
+        "filename": "appengine/findit/ui/elements/flake_detection/grouped-occurrences.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T19:20:12Z",
+      "side": 1,
+      "message": "Should how many occurrences after the builder name like below?\n\n\"linux-chromeos-rel (10 occurrences)\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "6fe0f10839a3d7bcf68c7d85f7afd8010b8565a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
