@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7412d5e2_19ece64f",
+        "filename": "recipes/recipes/third_party_packages_ng.expected/basic.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-12T18:32:19Z",
+      "side": 1,
+      "message": "not good, but i don\u0027t know why this happens.",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 89
+      },
+      "revId": "2b876b6c4d12a4772617b02ad9b00a3587eacd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089d3fc7_04f1a86a",
+        "filename": "recipes/recipes/third_party_packages_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-12T18:32:19Z",
+      "side": 1,
+      "message": "afaiu there is no other file or dir inside \u0027cache/builder\u0027, so extra dir is not necessary.",
+      "range": {
+        "startLine": 56,
+        "startChar": 50,
+        "endLine": 56,
+        "endChar": 67
+      },
+      "revId": "2b876b6c4d12a4772617b02ad9b00a3587eacd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0061d974_92c7eec5",
+        "filename": "recipes/recipes/third_party_packages_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-12T18:32:19Z",
+      "side": 1,
+      "message": "i still think this is no-op flag on LUCI stack (or maybe even on buildbot) :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "2b876b6c4d12a4772617b02ad9b00a3587eacd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
