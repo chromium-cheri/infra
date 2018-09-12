@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/golang/protobuf/ptypes"
 	"github.com/google/go-cmp/cmp"
 
 	npb "infra/appengine/chromium_build_stats/ninjaproto"
@@ -492,59 +491,59 @@ func TestToProto(t *testing.T) {
 	want := []*npb.NinjaTask{
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "75430546595be7c2",
-				StartDuration: ptypes.DurationProto(76 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(187 * time.Millisecond),
+				CommandHash:      "75430546595be7c2",
+				StartDurationSec: (76 * time.Millisecond).Seconds(),
+				EndDurationSec:   (187 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["resources/inspector/devtools_extension_api.js"]),
+			WeightedDurationSec: (wantWeightedTime["resources/inspector/devtools_extension_api.js"].Seconds()),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "4ede38e2c1617d8c",
-				StartDuration: ptypes.DurationProto(78 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(286 * time.Millisecond),
+				CommandHash:      "4ede38e2c1617d8c",
+				StartDurationSec: (78 * time.Millisecond).Seconds(),
+				EndDurationSec:   (286 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["gen/angle/commit_id.py"]),
+			WeightedDurationSec: (wantWeightedTime["gen/angle/commit_id.py"]).Seconds(),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "9fb635ad5d2c1109",
-				StartDuration: ptypes.DurationProto(79 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(287 * time.Millisecond),
+				CommandHash:      "9fb635ad5d2c1109",
+				StartDurationSec: (79 * time.Millisecond).Seconds(),
+				EndDurationSec:   (287 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["gen/angle/copy_compiler_dll.bat"]),
+			WeightedDurationSec: (wantWeightedTime["gen/angle/copy_compiler_dll.bat"]).Seconds(),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "fa33c8d7ce1d8791",
-				StartDuration: ptypes.DurationProto(80 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(284 * time.Millisecond),
+				CommandHash:      "fa33c8d7ce1d8791",
+				StartDurationSec: (80 * time.Millisecond).Seconds(),
+				EndDurationSec:   (284 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["gen/autofill_regex_constants.cc"]),
+			WeightedDurationSec: (wantWeightedTime["gen/autofill_regex_constants.cc"]).Seconds(),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "324f0a0b77c37ef",
-				StartDuration: ptypes.DurationProto(141 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(287 * time.Millisecond),
+				CommandHash:      "324f0a0b77c37ef",
+				StartDurationSec: (141 * time.Millisecond).Seconds(),
+				EndDurationSec:   (287 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["PepperFlash/manifest.json"]),
+			WeightedDurationSec: (wantWeightedTime["PepperFlash/manifest.json"]).Seconds(),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "1e2c2b7845a4d4fe",
-				StartDuration: ptypes.DurationProto(142 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(288 * time.Millisecond),
+				CommandHash:      "1e2c2b7845a4d4fe",
+				StartDurationSec: (142 * time.Millisecond).Seconds(),
+				EndDurationSec:   (288 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["PepperFlash/libpepflashplayer.so"]),
+			WeightedDurationSec: (wantWeightedTime["PepperFlash/libpepflashplayer.so"]).Seconds(),
 		},
 		{
 			LogEntry: &npb.NinjaTask_LogEntry{
-				CommandHash:   "b211d373de72f455",
-				StartDuration: ptypes.DurationProto(287 * time.Millisecond),
-				EndDuration:   ptypes.DurationProto(290 * time.Millisecond),
+				CommandHash:      "b211d373de72f455",
+				StartDurationSec: (287 * time.Millisecond).Seconds(),
+				EndDurationSec:   (290 * time.Millisecond).Seconds(),
 			},
-			WeightedDuration: ptypes.DurationProto(wantWeightedTime["obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp"]),
+			WeightedDurationSec: (wantWeightedTime["obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp"]).Seconds(),
 		},
 	}
 	if diff := cmp.Diff(want, got, cmp.Comparer(proto.Equal)); diff != "" {
