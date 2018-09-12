@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import datetime
+import json
 import logging
 
 import webapp2
@@ -79,3 +80,50 @@ class SendHandler(webapp2.RequestHandler):
 app = webapp2.WSGIApplication([
     (r'/internal/cron/ts_mon/send', SendHandler),
 ], debug=True)
+
+
+class TSMonJSHandler(webapp2.RequestHandler):
+
+  """Use this class by subclassing it and overriding self.metrics with
+  metrics from ts_mon.common.metrics."""
+
+  # key: metric.name, value: metric
+  metrics = {}
+
+  # TODO(CL): Write unit tests
+  def get(self):
+    """Returns a JSON response of all the metrics."""
+    self.response.headers['Content-Type'] = 'application/json'
+    json.dump([
+      {
+        name: metric.name,
+      }
+      for _, metric in metrics.iteritems()
+    ], self.response)
+
+  # TODO(CL): Write unit tests
+  def post(self):
+    """POST expects a JSON body that's a dict of key: metric.name and
+    value: the value to which to set the metric.
+    {
+      metric_name: value
+    }
+
+    [Important!] The user of this library is responsible for validating XSRF
+    tokens.
+    """
+    # TODO(CL): how do we let users define their own XSRF handling?
+
+    body = json.loads(self.request.body)
+    # TODO(CL): Maybe xsrf handling here
+
+    for name, value in body.metrics.iteritems():
+      if name not in self.metrics:
+        self.response.set_status(400)
+        self.response.write('Metric "%s" is not defined.' % name)
+
+      metric.set(value)
+
+    self.response.write('Wrote some metrics')
+    # TODO(CL): Verify this is the correct metric to call
+    interface.flush()
