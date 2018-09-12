@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bdfdb44d_deaf46b6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-12T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57aefba_52cf6ac0",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c631a735_219ef161",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 5
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "965faaf2_7887be38",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-12T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f9a5748_e0e38c79",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef85389c_f5f92f6d",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 5
@@ -101,6 +137,24 @@
       "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1428bf57_79a73be4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-12T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaefe399_a6c45a9c",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
