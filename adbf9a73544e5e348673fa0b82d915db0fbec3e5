@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e75f788_6e09533b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-12T07:53:07Z",
+      "side": 1,
+      "message": "this is false ?\n\nninja allows not to have -j option and, 200-j can be valid build taret",
+      "range": {
+        "startLine": 589,
+        "startChar": 99,
+        "endLine": 589,
+        "endChar": 103
+      },
+      "revId": "adbf9a73544e5e348673fa0b82d915db0fbec3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c173a7fd_8de05db9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-12T07:53:07Z",
+      "side": 1,
+      "message": "this is false ?\n\nninja allows not to have -j option.",
+      "range": {
+        "startLine": 590,
+        "startChar": 94,
+        "endLine": 590,
+        "endChar": 98
+      },
+      "revId": "adbf9a73544e5e348673fa0b82d915db0fbec3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
