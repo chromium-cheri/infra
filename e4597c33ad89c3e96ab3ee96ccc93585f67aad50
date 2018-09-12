@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e03ba2cf_48e62fbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "One question to consider is: where the grouping should happen? Server side or Client side?\n\nThis will make it quite different in implementation.",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2a4d29_05676255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "You may clean this up before landing the CL, since those links will become invalid later.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 276
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff04d98_8f8b8902",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "_GetGroupKeyByBuilder or something more descriptive about the functionality?",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e543fa49_674e18b6",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "This seems not needed: since the UI page is for a specific project, it is the same value.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76af9ad_aad1a21d",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "one flake occurrence.",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1532caab_b95fc271",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "This could be cleaner.\n\nl \u003d [{\u0027k1\u0027: \u0027id\u0027, \u0027values\u0027: [{\u0027a\u0027: 3}, {\u0027a\u0027: 1}]}]\nl.sort(key\u003dlambda e: e[\u0027values\u0027][0][\u0027a\u0027], reverse\u003dTrue)",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b340cc7_34bba071",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "ByBuilder",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7bb828_6b804e0a",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "Seems no UTC in value on UI?",
+      "range": {
+        "startLine": 18,
+        "startChar": 88,
+        "endLine": 18,
+        "endChar": 117
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e004e08_8193eff2",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T06:30:30Z",
+      "side": 1,
+      "message": "If it is the last one in the scrollable, the tooltip is not visible.",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
