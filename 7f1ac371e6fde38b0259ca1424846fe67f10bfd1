@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a57aefba_52cf6ac0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T03:47:32Z",
+      "side": 1,
+      "message": "don\u0027t reuse tag number, nor change the type of field.\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/index.md?cl\u003dhead#dont-re-use-a-tag-number",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c631a735_219ef161",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 5
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "9f9a5748_e0e38c79",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T03:47:32Z",
+      "side": 1,
+      "message": "don\u0027t reuse tag number, nor change type of field.",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef85389c_f5f92f6d",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 5
@@ -47,6 +81,23 @@
       "writtenOn": "2018-09-12T02:39:29Z",
       "side": 1,
       "message": "ditto",
+      "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaefe399_a6c45a9c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T03:47:32Z",
+      "side": 1,
+      "message": "don\u0027t reuse tag number, nor change type of field.",
       "revId": "7f1ac371e6fde38b0259ca1424846fe67f10bfd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
