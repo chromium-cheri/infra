@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "578784be_c7b1eacf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-12T01:48:47Z",
+      "side": 1,
+      "message": "Actually, we can use duration to query for BigQuery table.\nBut duration makes query longer due to it has seconds and nanoseconds field.\n\ne.g. taking tasks took more than one seconds \nSELECT * FROM \u003ctable\u003e \nWHERE \n(log_entry.end_duration.seconds  + log_entry.start_duration.nanoseconds / 1000000000) - (log_entry.start_duration.seconds + log_entry.start_duration.nanoseconds / 1000000000) \u003e 1\n\nWe can write above query like below if we use float.\n\nSELECT * FROM \u003ctable\u003e \nWHERE \nlog_entry.end_duration_sec - log_entry.start_duration_sec \u003e 1\n\n\nCan I ask you to add this explanation in description?",
+      "revId": "6bf36c6dfcff58b39c123842ad179e4c774a808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
