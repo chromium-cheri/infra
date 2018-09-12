@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a010ac7f_3f12bdf0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T08:32:08Z",
+      "side": 1,
+      "message": "might need to regenerate pb.go?",
+      "revId": "a8921b1dc55512fa6f587a810bdcb251538a9036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba2cd42_0d5ad11e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T08:32:08Z",
+      "side": 1,
+      "message": "reserved 3, 4;\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/index.md?cl\u003dhead#do-reserve-tag-numbers-for-deleted-fields",
+      "revId": "a8921b1dc55512fa6f587a810bdcb251538a9036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725f0174_d1137c48",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-12T08:32:08Z",
+      "side": 1,
+      "message": "reserved 5;",
+      "revId": "a8921b1dc55512fa6f587a810bdcb251538a9036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
