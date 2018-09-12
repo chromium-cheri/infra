@@ -30,8 +30,8 @@ var (
 		PublishTime: "2017-02-28T19:39:28.104Z",
 		Data:        "eyJidWlsZCI6eyJpZCI6IjEyMzQifSwidXNlcmRhdGEiOiJDSUNBZ0lDQTZOMEtFZ2RoWW1ObFpHWm5HaGhJWld4c2IxOVZZblZ1ZEhVeE5DNHdORjk0T0RZdE5qUT0ifQ==",
 	}
-	buildID = 1234 // matches the above pubsub message
-	runID = 6042091272536064 // matches the above pubsub messages
+	buildID = 1234               // matches the above pubsub message
+	runID   = "6042091272536064" // matches the above pubsub messages
 )
 
 func TestDecodePubsubMessage(t *testing.T) {
@@ -49,7 +49,7 @@ func TestHandlePubSubMessage(t *testing.T) {
 		ctx := triciumtest.Context()
 		Convey("Enqueues collect task", func() {
 			So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.DriverQueue]), ShouldEqual, 0)
-			received := &ReceivedPubSubMessage{ID: fmt.Sprintf("%s:%d", taskID, runID)}
+			received := &ReceivedPubSubMessage{ID: fmt.Sprintf("%s:%s", taskID, runID)}
 			So(ds.Get(ctx, received), ShouldEqual, ds.ErrNoSuchEntity)
 			err := handlePubSubMessage(ctx, msg)
 			So(err, ShouldBeNil)
@@ -58,7 +58,7 @@ func TestHandlePubSubMessage(t *testing.T) {
 		})
 		Convey("Enqueues buildbucket collect task", func() {
 			So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.DriverQueue]), ShouldEqual, 0)
-			received := &ReceivedPubSubMessage{ID: fmt.Sprintf("%d:%d", buildID, runID)}
+			received := &ReceivedPubSubMessage{ID: fmt.Sprintf("%d:%s", buildID, runID)}
 			So(ds.Get(ctx, received), ShouldEqual, ds.ErrNoSuchEntity)
 			err := handlePubSubMessage(ctx, msg_bb)
 			So(err, ShouldBeNil)
