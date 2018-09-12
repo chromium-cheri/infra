@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c4564dd_0efae6cb",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca37c76_f86348a4",
+      "range": {
+        "startLine": 33,
+        "startChar": 66,
+        "endLine": 33,
+        "endChar": 76
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0659f8a_36190c63",
         "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "74c69adf68a055d8380186e229f398f13dc93258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74bd4274_87d79109",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0659f8a_36190c63",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b55c3b2f_09b6d5b4",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44481cae_d718a373",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b8ffaca_bc715801",
         "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "74c69adf68a055d8380186e229f398f13dc93258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f066f9f6_291bc080",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "1b8ffaca_bc715801",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6637daa5_5eb64dc3",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "b76e25b5_7b796b13",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b308f0_30fb3a7b",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "3fb0b00e_dfff7cd4",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "This function should handle both before and after now, based on of days is negative or positive.\n\nAdded explanation in docstring.",
+      "parentUuid": "15b308f0_30fb3a7b",
+      "range": {
+        "startLine": 137,
+        "startChar": 23,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2a98fee_29f37c54",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 2
@@ -154,6 +298,24 @@
       "revId": "74c69adf68a055d8380186e229f398f13dc93258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd12831_de0f4e8a",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T21:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a98fee_29f37c54",
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
