@@ -143,6 +143,30 @@
       "revId": "2b876b6c4d12a4772617b02ad9b00a3587eacd9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197f70e7_85a84b88",
+        "filename": "recipes/recipes/third_party_packages_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-12T20:30:31Z",
+      "side": 1,
+      "message": "i meant cache doesn\u0027t actually work as intended. Extra commands are run, but for some unknown to me reason local fetch op runs very slowly and seems to copy all objects to new location, as if it was work with truly remote remote.",
+      "parentUuid": "0fae327b_a63ab04a",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "2b876b6c4d12a4772617b02ad9b00a3587eacd9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
