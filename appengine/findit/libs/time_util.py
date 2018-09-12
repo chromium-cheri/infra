@@ -133,6 +133,15 @@ def GetStartEndDates(start, end, default_start=None, default_end=None):
   return (DatetimeFromString(start), DatetimeFromString(end))
 
 
+def GetDateDaysFromNow(days):
+  """Get the date days from Now.
+
+  if days > 0, gets the date days after now, otherwise gets the date days before
+  now.
+  """
+  return GetUTCNow() + timedelta(days=days)
+
+
 class TimeZoneInfo(object):
   """Gets time zone info from string like: +0800.
 
