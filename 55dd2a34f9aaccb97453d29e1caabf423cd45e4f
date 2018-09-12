@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3bbf23e5_ed9e241c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-12T03:32:19Z",
+      "side": 1,
+      "message": "I think if wantError is, \ntrue \u003d\u003e  the test should output error. (we want error)\nfalse \u003d\u003e the test should not output error. (we don\u0027t want error)",
+      "parentUuid": "66f4f638_e33cf6e7",
+      "range": {
+        "startLine": 588,
+        "startChar": 97,
+        "endLine": 588,
+        "endChar": 101
+      },
+      "revId": "55dd2a34f9aaccb97453d29e1caabf423cd45e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b19956_1e2fcee4",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 16
