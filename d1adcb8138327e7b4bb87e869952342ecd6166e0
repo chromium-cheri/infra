@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca072ef_b59eef89",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T18:52:56Z",
+      "side": 1,
+      "message": "please add canceled",
+      "revId": "d1adcb8138327e7b4bb87e869952342ecd6166e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e444124f_7ec187aa",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T18:52:56Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be simpler to parse substeps first and then pass them here so that this function is complete?\nthis will enforce building the tree bottom-to-top",
+      "revId": "d1adcb8138327e7b4bb87e869952342ecd6166e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82182d70_8ea07e95",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T18:52:56Z",
+      "side": 1,
+      "message": "nit: maybe just \"direct substeps\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 60,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "revId": "d1adcb8138327e7b4bb87e869952342ecd6166e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4a1570_6c5d09c3",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T18:52:56Z",
+      "side": 1,
+      "message": "i don\u0027t understand this\nalso, why does it need to be changed? we don\u0027t change the return value",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "d1adcb8138327e7b4bb87e869952342ecd6166e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
