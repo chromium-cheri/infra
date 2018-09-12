@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a03846ff_1080565f",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T22:26:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1afa7119_e2dd2a0c",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "059266c4_be878b66",
         "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
         "patchSetId": 3
@@ -41,6 +65,98 @@
         "startChar": 50,
         "endLine": 40,
         "endChar": 60
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88367b2_5d23c94e",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T22:26:38Z",
+      "side": 1,
+      "message": "What is the use case of this index? Are we planning to support sorting by this field?",
+      "range": {
+        "startLine": 58,
+        "startChar": 63,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0c0c91_500739d4",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T22:26:38Z",
+      "side": 1,
+      "message": "false_rejection_count_last_week -\u003e false_rejection_count? As this should be a general function.",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a832495_5f4a2672",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T22:26:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba941d6_ba412a46",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-12T22:26:38Z",
+      "side": 1,
+      "message": "This is a little bit confusing because this argument indicates that this is a general function, however, \u0027weekly\u0027 is hard coded in the implementation. It might be better to just use fixed start_date to avoid confusions.",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 39
       },
       "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
