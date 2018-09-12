@@ -16,6 +16,24 @@
       "revId": "045907240fdd07196b679ad343c92640ecd2ed53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60bdb84_5673b0d1",
+        "filename": "appengine/monorail/static/jsm/client-logger.jsm",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-12T23:07:41Z",
+      "side": 1,
+      "message": "Yes true, since all the users of this library currently call it via window.ClientLogger the line at the bottom suffices for now. But true this class should be exported if it starts becoming imported as a JS module by other JS modules.",
+      "parentUuid": "e5ab16f3_abff9885",
+      "revId": "045907240fdd07196b679ad343c92640ecd2ed53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
