@@ -8,6 +8,10 @@ const (
 let end = function() {
   let passes = WCT._reporter.stats.passes;
   let failures = WCT._reporter.stats.failures;
+  if ((passes + failures) === 0) {
+    // Wait for test suites to load.
+    return;
+  }
   fetch('/done', {
       method: 'POST',
       body: JSON.stringify({
@@ -51,5 +55,19 @@ if (window.location.search.includes('wct=go')) {
     WCT._reporter.on('end', end);
   });
 }
+
+window.findTests = async () => {
+  const response = await fetch('/find_tests', {method: 'POST'});
+  return await response.json();
+};
+
+window.runTests = filenames => {
+  WCT.loadSuites(filenames);
+
+  // WCT doesn't support running tests outside of the DOMContentLoaded event, so
+  // we need to manually dispatch that event after loading suites in order to
+  // run them.
+  document.dispatchEvent(new CustomEvent('DOMContentLoaded'));
+};
 `
 )
