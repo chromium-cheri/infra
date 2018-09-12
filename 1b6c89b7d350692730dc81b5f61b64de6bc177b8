@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f32877e_791a4248",
+        "filename": "third_party_packages/sqlite/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-12T23:44:57Z",
+      "side": 1,
+      "message": "i\u0027m ashamed to admit that I did\u0027t know `nproc`.",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "1b6c89b7d350692730dc81b5f61b64de6bc177b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
