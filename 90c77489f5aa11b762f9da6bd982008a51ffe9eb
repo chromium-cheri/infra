@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66428ef8_9060b86b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:07:26Z",
+      "side": 1,
+      "message": "This seems not great.\n\nCould we retrieve the log from Swarming/Isolated instead so that everything is uniformed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "90c77489f5aa11b762f9da6bd982008a51ffe9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d755b82_a28535ce",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:07:26Z",
+      "side": 1,
+      "message": "have you talked to logdog folk on this one? This seems not a reliable approach.",
+      "range": {
+        "startLine": 299,
+        "startChar": 7,
+        "endLine": 299,
+        "endChar": 46
+      },
+      "revId": "90c77489f5aa11b762f9da6bd982008a51ffe9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccebdff_cb1c194d",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:07:26Z",
+      "side": 1,
+      "message": "Could you add someone from logdog to review the code?",
+      "range": {
+        "startLine": 326,
+        "startChar": 18,
+        "endLine": 326,
+        "endChar": 25
+      },
+      "revId": "90c77489f5aa11b762f9da6bd982008a51ffe9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
