@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1afa7119_e2dd2a0c",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:00:54Z",
+      "side": 1,
+      "message": "Should it be a negative value here instead?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059266c4_be878b66",
+        "filename": "appengine/findit/handlers/flake/detection/update_flake_counts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:00:54Z",
+      "side": 1,
+      "message": "Might be better to move into the function UpdateFlakeCounts itself.",
+      "range": {
+        "startLine": 40,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc223e53_9335298c",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:00:54Z",
+      "side": 1,
+      "message": "Could this be handled by _GetFlakeCounts instead for encapsulation?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "3a29bb6079186091d282f3660ef0dd060ee92e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

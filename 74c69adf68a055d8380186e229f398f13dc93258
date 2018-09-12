@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "e824e3d6_31b7bb07",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-12T22:00:54Z",
+      "side": 1,
+      "message": "is there a use case we need a timestamp after NOW?",
+      "parentUuid": "3fb0b00e_dfff7cd4",
+      "range": {
+        "startLine": 137,
+        "startChar": 23,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "74c69adf68a055d8380186e229f398f13dc93258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a98fee_29f37c54",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 2
