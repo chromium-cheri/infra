@@ -2,8 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from HTMLParser import HTMLParser
 import json
 import logging
+import urllib
+
+from google.protobuf.field_mask_pb2 import FieldMask
 
 from common import constants
 from common.findit_http_client import FinditHttpClient
@@ -270,3 +274,61 @@ def IteratePreviousBuildsFrom(master_name, builder_name, build_number,
       # 404 means we hit a gap. Otherwise there is something wrong.
       raise Exception('Failed to download build data for build %s/%s/%d' %
                       (master_name, builder_name, n))
+
+
+def GetBuildStepsFromBuildId(build_id):
+  """Gets a list of build steps given a build_id."""
+  build = buildbucket_client.GetV2Build(
+      build_id, fields=FieldMask(paths=['steps']))
+  if build:
+    return build.steps
+  return None
+
+
+def GetStepFromBuildStepsByName(build_steps, step_name):
+  """Gets a particular Step with name matching step_name."""
+  for step in build_steps:
+    if step.name == step_name:
+      return step
+  return None
+
+
+def GetLogFromStepByName(step, name):
+  """Gets the Log of a Step with matching name."""
+  for log in step.logs:
+    if HTMLParser().unescape(log.name) == name:
+      return log
+  return None
+
+
+def GetViewUrlOfTest(build_id, step_name, test_name):
+  """Gets the url of a test, falling back to stdout if not found.
+
+  Args:
+    build_id (str): The id of the build to query.
+    step_name (str): The name of the step the test resides on.
+    test_name (str): The name of the test to get the url to.
+
+  Returns:
+    url (str): The url containing the stdout of the test. Falls back to the
+        step's stdout if not found.
+  """
+  build_steps = GetBuildStepsFromBuildId(build_id)
+  if not build_steps:
+    return None
+
+  build_step = GetStepFromBuildStepsByName(build_steps, step_name)
+  if not build_step:
+    return None
+
+  test_log = GetLogFromStepByName(build_step, test_name)
+  if test_log:
+    return urllib.unquote(test_log.view_url)
+  else:
+    # The test may not be found on the step if there are too many failed tests.
+    # Fallback to the url of the step's stdout which contains everything.
+    stdout_step_log = GetLogFromStepByName(build_step, 'stdout')
+    if stdout_step_log:
+      return urllib.unquote(stdout_step_log.view_url)
+
+  return None
