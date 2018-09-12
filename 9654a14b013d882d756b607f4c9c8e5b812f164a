@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c605900e_0c40f047",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-12T21:11:50Z",
+      "side": 1,
+      "message": "this is more idiomatic:\n\n  runID  int64 \u003d 6042091272536064",
+      "revId": "9654a14b013d882d756b607f4c9c8e5b812f164a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
