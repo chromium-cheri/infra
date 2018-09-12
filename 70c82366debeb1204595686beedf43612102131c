@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31b4e07f_2a3f31d3",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-12T02:42:26Z",
+      "side": 1,
+      "message": "(In the real case, this won\u0027t happen, but if there are multiple -j, we adopt the later one, right?)",
+      "revId": "70c82366debeb1204595686beedf43612102131c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
