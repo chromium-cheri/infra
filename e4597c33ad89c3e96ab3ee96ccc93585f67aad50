@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "240f73da_e6a52881",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "After offline discussion, we will do grouping at server side for now. Later if we need to support more flexible grouping/sorting, we may need to re-consider this question.",
+      "parentUuid": "e03ba2cf_48e62fbc",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e2a4d29_05676255",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05d00ae_40947b42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e2a4d29_05676255",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 276
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1eadece3_4d537c90",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff04d98_8f8b8902",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e543fa49_674e18b6",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf630118_72f96b8f",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "As discussed offline, both project and bucket will be removed since they will be the same at current state.",
+      "parentUuid": "e543fa49_674e18b6",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cde27f6f_67a675c0",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76af9ad_aad1a21d",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1532caab_b95fc271",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22e4444_b21b9990",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1532caab_b95fc271",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "02d33737_73d22b28",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b340cc7_34bba071",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d7bb828_6b804e0a",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 9
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "691ded42_a2ff67e1",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7bb828_6b804e0a",
+      "range": {
+        "startLine": 18,
+        "startChar": 88,
+        "endLine": 18,
+        "endChar": 117
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e004e08_8193eff2",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 9
@@ -197,6 +389,30 @@
       "writtenOn": "2018-09-12T06:30:30Z",
       "side": 1,
       "message": "If it is the last one in the scrollable, the tooltip is not visible.",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "e4597c33ad89c3e96ab3ee96ccc93585f67aad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434aea4f_6f79cb79",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-12T18:58:56Z",
+      "side": 1,
+      "message": "I changed the position to left. Is it any better?",
+      "parentUuid": "7e004e08_8193eff2",
       "range": {
         "startLine": 22,
         "startChar": 40,
