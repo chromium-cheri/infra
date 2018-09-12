@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd696913_97e0b3fa",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-12T23:24:52Z",
+      "side": 1,
+      "message": "Nit: Double space before \u0027when\u0027.\n\nIt took me a while to guess why (mr.sort_spec or \u0027rank\u0027) is wrong and this is better.  Is it because setting mr.sort_spec sets context URL parameters for links that the user clicks or something?  It would be good to have a comment to explain why mr.sort_spec needs to be modified.",
+      "revId": "360e1959b7b9b678325fad91b94f4e707d223a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
