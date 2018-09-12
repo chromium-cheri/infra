@@ -18,6 +18,13 @@ import logdog
 # The character used to separate parent-child steps.
 STEP_SEP = '|'
 
+STATUS_PRECEDENCE = {
+    common_pb2.INFRA_FAILURE: 1,
+    common_pb2.FAILURE: 2,
+    common_pb2.SUCCESS: 3,
+    common_pb2.STATUS_UNSPECIFIED: 4,
+}
+
 
 class StepParser(object):
   """Converts annotation_pb2.Step to step_pb2.Step.
@@ -33,12 +40,10 @@ class StepParser(object):
   def parse_step(self, ann_step):
     """Converts an annotation_pb2.Step to a step_pb2.Step.
 
-    Ignores substeps.
+    Uses substeps to determine status of the parent step, but does not parse
+    them otherwise.
     """
-    ret = step_pb2.Step(
-        name=ann_step.name,
-        status=self._parse_status(ann_step),
-    )
+    ret = step_pb2.Step(name=ann_step.name)
     if ann_step.HasField('started'):
       ret.start_time.CopyFrom(ann_step.started)
     if ann_step.HasField('ended'):
@@ -78,8 +83,13 @@ class StepParser(object):
     )
     return ret
 
-  def parse_substeps(self, ann_substeps, name_prefix=''):
+  def parse_substeps(self, ann_substeps, name_prefix='', ret_children=None):
     """Parses a list of annotation substeps to a list of v2 steps.
+
+    Args:
+     ann_substeps: List of annotations_pb2.Step entries.
+     name_prefix: Prefix to be added to parsed step names.
+     ret_children: List, which will be populated with parsed direct children.
 
     Returned list includes substeps, recursively.
     """
@@ -89,14 +99,33 @@ class StepParser(object):
         v2_step = self.parse_step(substep.step)
         v2_step.name = name_prefix + v2_step.name
         ret.append(v2_step)
+        if ret_children is not None:
+          ret_children.append(v2_step)
+
+        # Process substeps, collect direct children and update step status.
+        substep_children = []
         ret.extend(
             self.parse_substeps(
-                substep.step.substep, name_prefix=v2_step.name + STEP_SEP
+                substep.step.substep,
+                name_prefix=v2_step.name + STEP_SEP,
+                ret_children=substep_children
             )
         )
+        v2_step.status = self._parse_status(substep.step, substep_children)
     return ret
 
-  def _parse_status(self, ann_step):
+  def _parse_status(self, ann_step, bb_substeps):
+    # Handle composite steps and derive their status from substeps.
+    if (ann_step.status in (annotations_pb2.SUCCESS, annotations_pb2.FAILURE)
+        and len(bb_substeps) > 0):
+      composite_status = common_pb2.STATUS_UNSPECIFIED
+      for bb_substep in bb_substeps:
+        if (bb_substep.status in STATUS_PRECEDENCE and  # pragma: no branch
+            STATUS_PRECEDENCE[bb_substep.status] <
+            STATUS_PRECEDENCE[composite_status]):
+          composite_status = bb_substep.status
+      return composite_status
+
     if ann_step.status == annotations_pb2.RUNNING:
       return common_pb2.STARTED
 
