@@ -68,6 +68,24 @@
       "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3508b0cc_3448d87c",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-12T01:15:04Z",
+      "side": 1,
+      "message": "there is url\nhttps://chromium.googlesource.com/infra/infra/+/e085a53160fb4e60b7e77af5082b85d99a6dea86/infra/libs/buildbucket/proto/step_pb2.py#73\n\ni think your checkout is stale\n\n--\n\nas of now, the protocol doesn\u0027t require url or view_url to be unique, so i think this code shouldn\u0027t either",
+      "parentUuid": "94b0fa23_afb6d44e",
+      "revId": "f7cf6a91313ff43dd10b92c27eb7c2e809e6c6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
