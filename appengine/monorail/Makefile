@@ -95,10 +95,10 @@ clean_deps:
 	rm -rf bower_components
 
 wct: deps
-	xvfb-run go run ../../go/src/infra/tools/wct/wct.go  ../../go/src/infra/tools/wct/monkeypatch.go -base=. -prefix=elements/test/ -chrome=google-chrome
+	xvfb-run go run ../../go/src/infra/tools/wct/wct.go  ../../go/src/infra/tools/wct/monkeypatch.go -base=. -chrome=google-chrome
 
 wct_debug: deps
-	go run ../../go/src/infra/tools/wct/wct.go ../../go/src/infra/tools/wct/monkeypatch.go -base=. -prefix=elements/test/ -chrome=google-chrome -persist
+	go run ../../go/src/infra/tools/wct/wct.go ../../go/src/infra/tools/wct/monkeypatch.go -base=. -chrome=google-chrome -persist
 
 pylint:
 	pylint -f parseable *py {$(PY_DIRS)}{/,/test/}*py
