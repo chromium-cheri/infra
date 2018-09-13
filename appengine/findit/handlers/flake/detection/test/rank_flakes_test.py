@@ -4,8 +4,10 @@
 
 import datetime
 import json
+import mock
 import webapp2
 
+from gae_libs import dashboard_util
 from handlers.flake.detection import rank_flakes
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
@@ -68,6 +70,11 @@ class RankFlakesTest(WaterfallTestCase):
     flake3_dict['flake_urlsafe_key'] = flake3.key.urlsafe()
 
     self.assertEqual(
-        json.dumps({
-            'flakes_data': [flake3_dict, flake1_dict]
-        }, default=str), response.body)
+        json.dumps(
+            {
+                'flakes_data': [flake3_dict, flake1_dict],
+                'prev_cursor': '',
+                'cursor': '',
+                'n': ''
+            },
+            default=str), response.body)
