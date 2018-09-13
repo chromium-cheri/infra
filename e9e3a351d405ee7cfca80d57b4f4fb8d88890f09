@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aee60612_770d4638",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-13T01:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52e5d99_ce207597",
+      "revId": "e9e3a351d405ee7cfca80d57b4f4fb8d88890f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da2dd239_68528ebf",
         "filename": "recipes/recipe_modules/third_party_packages_ng/tests/full.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "e9e3a351d405ee7cfca80d57b4f4fb8d88890f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fa076e_dedf3ee6",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/tests/full.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-13T01:07:14Z",
+      "side": 1,
+      "message": "There are NO extra expectations from this, which is the point :) (the big block of expectations that showed up on this CL was due to the shared-cache bugfix)",
+      "parentUuid": "da2dd239_68528ebf",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "e9e3a351d405ee7cfca80d57b4f4fb8d88890f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
