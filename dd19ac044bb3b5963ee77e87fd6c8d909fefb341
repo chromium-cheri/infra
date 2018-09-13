@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8c5490e_51739e0c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-13T08:27:52Z",
+      "side": 1,
+      "message": "A bit hard to understand to me. How about like this?\n\n```\nWe don\u0027t use \"google.protobuf.Duration\" here in order to make it a bit easier to write a query.\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 96
+      },
+      "revId": "dd19ac044bb3b5963ee77e87fd6c8d909fefb341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
