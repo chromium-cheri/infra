@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b07ccdab_08abbb1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-13T19:00:24Z",
+      "side": 1,
+      "message": "We need to make sure that it is used as the value for the customized label when filing bug. I think existing bug search will be tricky with this change. Are these two taken care of already? I might miss the code change.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "a487f71bfef254a0d821579a40cb94bbe4c4eac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f73e10_57ccc43a",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-13T19:00:24Z",
+      "side": 1,
+      "message": "no return like others",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "a487f71bfef254a0d821579a40cb94bbe4c4eac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
