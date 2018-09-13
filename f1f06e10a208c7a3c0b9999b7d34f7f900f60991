@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24b5ee9d_cddb9cb6",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-13T18:50:01Z",
+      "side": 1,
+      "message": "Currently flake ananlysis results are under /waterfall, will they be changed to be under flake/? If so, we may need to differentiate them.",
+      "parentUuid": "c382fc7c_60e15d92",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "150d7cff_9d7db233",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-13T18:10:53Z",
       "side": 1,
       "message": "+liaoyuke is this the correct value?\n\nIt might be better to make it a parameter with default to chromium.",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136fe13d_8bd3b460",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-13T18:50:01Z",
+      "side": 1,
+      "message": "It is correct: https://chrome-internal.googlesource.com/infradata/config/+/master/configs/luci-config/projects.cfg",
+      "parentUuid": "150d7cff_9d7db233",
       "range": {
         "startLine": 21,
         "startChar": 30,
