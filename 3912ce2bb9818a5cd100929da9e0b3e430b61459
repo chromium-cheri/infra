@@ -45,6 +45,30 @@
       "revId": "3912ce2bb9818a5cd100929da9e0b3e430b61459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a262c9e_e6db3aa9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-13T08:23:53Z",
+      "side": 1,
+      "message": "If cmdLine ends with \"-j\", this code can be reached?",
+      "parentUuid": "2b49fef6_2d6f3a88",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 514,
+        "endChar": 2
+      },
+      "revId": "3912ce2bb9818a5cd100929da9e0b3e430b61459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
