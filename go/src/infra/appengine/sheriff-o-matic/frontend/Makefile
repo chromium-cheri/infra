@@ -23,7 +23,7 @@ clean:
 	rm elements/som-app/som-app.vulcanized.html
 
 wct: deps
-	xvfb-run go run ../../../tools/wct/wct.go ../../../tools/wct/monkeypatch.go -base=. -chrome=google-chrome
+	xvfb-run go run ../../../tools/wct/wct.go ../../../tools/wct/loader.go -base=. -chrome=google-chrome
 
 wct_debug: deps
-	go run ../../../tools/wct/wct.go ../../../tools/wct/monkeypatch.go -base=. -chrome=google-chrome -persist
+	go run ../../../tools/wct/wct.go ../../../tools/wct/loader.go -base=. -chrome=google-chrome -persist
