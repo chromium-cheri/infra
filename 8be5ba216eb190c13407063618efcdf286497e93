@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96c157dc_91b46052",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-13T18:21:00Z",
+      "side": 1,
+      "message": "inline it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "8be5ba216eb190c13407063618efcdf286497e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923bbcae_2db54e59",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-13T18:21:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this one is needed and it is also too expensive for its goal.\n\nIt is really rare for different binary to have the same test names.\nIf this happens, it would only be a few binaries within the same project.\n\nI\u0027d just go with in memory sorting instead.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 19
+      },
+      "revId": "8be5ba216eb190c13407063618efcdf286497e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
