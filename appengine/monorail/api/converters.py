@@ -632,11 +632,14 @@ def IngestHotlistRef(cnxn, user_service, features_service, hotlist_ref):
     features_service.GetHotlist(cnxn, hotlist_ref.hotlist_id)
     return hotlist_ref.hotlist_id
 
-  name = hotlist_ref.name
+  name = hotlist_ref.name.lower()
   owner_id = IngestUserRef(cnxn, hotlist_ref.owner, user_service)
   hotlists = features_service.LookupHotlistIDs(cnxn, [name], [owner_id])
   if (name, owner_id) not in hotlists:
-    raise features_svc.NoSuchHotlistException()
+    import pprint
+    logging.error("%s\n%s", (name, owner_id), pprint.pformat(hotlists))
+    raise features_svc.NoSuchHotlistException(
+        'There is no hotlist with name %s' % name)
   return hotlists[(name, owner_id)]
 
 

@@ -112,11 +112,14 @@ runOnLoad(function() {
       _showID('addissuesspec');
     }
   }
-  $('save-issues-hotlists').addEventListener('click', function () {
-    UpdateIssuesInHotlists(onAddIssuesResponse);
+  window.updateHotlistsDialog = new window.__tkr_editing.UpdateHotlistsDialog();
+  $('save-issues-hotlists').addEventListener('click', function() {
+    updateHotlistsDialog.UpdateIssuesInHotlists(
+        onAddIssuesResponse, onAddIssuesFailure);
   });
-  $('create-new-hotlist').addEventListener('click', function () {
-    CreateNewHotlistWithIssues(onAddIssuesResponse);
+  $('create-new-hotlist').addEventListener('click', function() {
+    updateHotlistsDialog.CreateNewHotlistWithIssues(
+        onAddIssuesResponse, onAddIssuesFailure);
   });
 });
 </script>
