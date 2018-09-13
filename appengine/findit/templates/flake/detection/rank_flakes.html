@@ -10,6 +10,10 @@
   <link rel="import" href="/ui/elements/flake_detection/rank_flakes.html">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
   <style type="text/css">
+    table, tr, td {
+      border: 0px;
+    }
+
     .previous, .next {
       color: #0645AD;
       background: none;
@@ -31,8 +35,13 @@
     }
   </style>
   <script>
-
     // TODO(crbug/881143): share the functions with other templates.
+    function getParameters() {
+      parameters = {}
+      parameters['test_name'] = encodeURIComponent($('#test_name').val());
+      return parameters
+    }
+
     function createUrl(parameters) {
       var params = [];
       for(var key in parameters) {
@@ -53,7 +62,7 @@
     }
 
     function loadPage(obj) {
-      parameters = {};
+      parameters = getParameters();
       if (obj.attr('class') == 'previous') {
         parameters['cursor'] = '{{ prev_cursor }}';
         parameters['direction'] = 'previous';
@@ -67,10 +76,22 @@
       window.location.assign(newUrl);
     }
 
+    function requestFilteredResults(e) {
+      var key = e.which;
+      if (key == 13) {
+          parameters = getParameters();
+          newUrl = createUrl(parameters);
+          window.location.assign(newUrl);
+          e.preventDefault();
+      }
+    };
+
     $(function() {
       $(document).on('click', '.previous, .next', function() {
         loadPage($(this));
       });
+
+      $('#test_name').keypress(requestFilteredResults);
 
       if ('{{ cursor }}' == '') {
         $('.next').prop('disabled', true);
@@ -92,6 +113,10 @@
 </head>
 <body>
   <findit-app id="app" page-header="Detected Flaky Tests">
+    <div>
+        <input type="text" name="test_name" id="test_name" size="100" placeholder="try searching for test name" value="{{ test_name_filter }}"/>
+    </div>
+    <br>
     <div>
       <button class="previous">Previous</button>
       <button class="next">Next</button>

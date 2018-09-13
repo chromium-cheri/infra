@@ -17,13 +17,17 @@ class RankFlakes(BaseHandler):
 
   def HandleGet(self):
 
-    flakes_data = []
+    test_name = self.request.get('test_name').strip()
 
     page_size = int(self.request.get('n').strip()) if self.request.get(
         'n', '') != '' else _DEFAULT_PAGE_SIZE
 
-    flake_query = Flake.query().filter(
-        Flake.false_rejection_count_last_week > 0)
+    flake_query = Flake.query(Flake.false_rejection_count_last_week > 0)
+    if test_name:
+      normalized_test_name = Flake.NormalizeTestName(test_name)
+      flake_query = flake_query.filter(
+          Flake.normalized_test_name == normalized_test_name)
+
     flakes, prev_cursor, cursor = dashboard_util.GetPagedResults(
         flake_query,
         order_property=Flake.false_rejection_count_last_week,
@@ -31,6 +35,13 @@ class RankFlakes(BaseHandler):
         direction=self.request.get('direction').strip(),
         page_size=page_size)
 
+    if len(flakes) == 1:
+      # Only one flake is retrieved, redirects to the flake's page.
+      flake = flakes[0]
+      return self.CreateRedirect(
+          '/flake/detection/show-flake?key=%s' % flake.key.urlsafe())
+
+    flakes_data = []
     for flake in flakes:
       flake_dict = flake.to_dict()
 
@@ -47,6 +58,7 @@ class RankFlakes(BaseHandler):
         'flakes_data': flakes_data,
         'prev_cursor': prev_cursor,
         'cursor': cursor,
-        'n': page_size if page_size != _DEFAULT_PAGE_SIZE else ''
+        'n': page_size if page_size != _DEFAULT_PAGE_SIZE else '',
+        'test_name_filter': test_name
     }
     return {'template': 'flake/detection/rank_flakes.html', 'data': data}
