@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b2d0b6c_7955e448",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-13T23:48:03Z",
+      "side": 1,
+      "message": "Need to update this docstring to mention fields",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a532ccef_8668ec27",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-13T23:48:03Z",
+      "side": 1,
+      "message": "Need to remove this",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 44
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112eed59_0ff72bb1",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-13T23:48:03Z",
+      "side": 1,
+      "message": "Unsure whether to contain metrics in a list or a dict. Most of this CL keeps them in a dict since they\u0027re (I assume) unique by name. If that sounds good I\u0027ll change this to return a dict too.",
+      "range": {
+        "startLine": 128,
+        "startChar": 37,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
