@@ -22,15 +22,16 @@ def RunSteps(api):
 
   chopsui_test_path = api.path['checkout'].join(
       'crdx', 'chopsui')
-  api.wct.run(chopsui_test_path, 'test/', 'ChOpsUI WCT Tests')
+  api.wct.run(chopsui_test_path, '^test\\/.*test\\.html$', 'ChOpsUI WCT Tests')
 
   monorail_test_path = api.path['checkout'].join(
       'appengine', 'monorail')
-  api.wct.run(monorail_test_path, 'elements/test', 'Monorail WCT Tests')
+  api.wct.run(monorail_test_path, '^elements\\/.*test\\.html$',
+      'Monorail WCT Tests')
 
   som_test_path = api.path['checkout'].join(
       'go', 'src', 'infra', 'appengine', 'sheriff-o-matic', 'frontend')
-  api.wct.run(som_test_path, 'test/', 'SoM WCT Tests')
+  api.wct.run(som_test_path, '^test\\/.*-test\\.html$', 'SoM WCT Tests')
 
 
 def GenTests(api):
