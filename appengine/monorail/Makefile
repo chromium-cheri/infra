@@ -94,11 +94,15 @@ clean_vulcanized:
 clean_deps:
 	rm -rf bower_components
 
+WCT_DIR = ../../go/src/infra/tools/wct
+WCT_GO = $(WCT_DIR)/wct.go $(WCT_DIR)/loader.go
+TESTS = ^elements\\/.*test\\.html$
+
 wct: deps
-	xvfb-run go run ../../go/src/infra/tools/wct/wct.go  ../../go/src/infra/tools/wct/monkeypatch.go -base=. -prefix=elements/test/ -chrome=google-chrome
+	xvfb-run go run $(WCT_GO) -chrome=google-chrome -tests=$(TESTS)
 
 wct_debug: deps
-	go run ../../go/src/infra/tools/wct/wct.go ../../go/src/infra/tools/wct/monkeypatch.go -base=. -prefix=elements/test/ -chrome=google-chrome -persist
+	go run $(WCT_GO) -chrome=google-chrome -persist -tests=$(TESTS)
 
 pylint:
 	pylint -f parseable *py {$(PY_DIRS)}{/,/test/}*py

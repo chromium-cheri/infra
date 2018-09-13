@@ -26,7 +26,8 @@ class WCTApi(recipe_api.RecipeApi):
     }
     self.m.cipd.ensure(cipd_root, packages)
 
-  def run(self, root, prefix='test/', step_name='Run WCT tests'):
+  def run(self, root, tests_pattern='[-_]test\\.(js|html)$',
+      step_name='Run WCT tests'):
     if not self.m.platform.is_linux:
       raise recipe_api.StepFailure('WCT only runs on Linux.')
 
@@ -55,4 +56,4 @@ class WCTApi(recipe_api.RecipeApi):
       self.m.step('Install bower packages', ['bower', 'install'])
     with self.m.context(env=env, cwd=root):
       self.m.step(step_name, ['xvfb-run', '-a', wct_bin, '--base', root,
-          '--chrome', chrome_bin, '--prefix', prefix])
+          '--chrome', chrome_bin, '--tests', tests_pattern])
