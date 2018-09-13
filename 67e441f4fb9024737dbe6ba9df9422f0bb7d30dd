@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bce7be2e_a4e8940f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-13T23:08:37Z",
+      "side": 1,
+      "message": "Is OSX going to be \"mac\" or \"darwin\" here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "67e441f4fb9024737dbe6ba9df9422f0bb7d30dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33fda94_d7e0a1d9",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-13T23:08:37Z",
+      "side": 1,
+      "message": "\u003e \"targetting\" is a possible misspelling of \"targeting\".\n\nPlease Fix",
+      "parentUuid": "93764c3a_667b9657",
+      "range": {
+        "startLine": 93,
+        "startChar": 40,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "67e441f4fb9024737dbe6ba9df9422f0bb7d30dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493e1c99_76eaa63f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-13T23:08:37Z",
+      "side": 1,
+      "message": "\u003e \"packges\" is a possible misspelling of \"packages\".\n\nPlease Fix",
+      "parentUuid": "9f146802_d4d3aa58",
+      "range": {
+        "startLine": 135,
+        "startChar": 50,
+        "endLine": 135,
+        "endChar": 57
+      },
+      "revId": "67e441f4fb9024737dbe6ba9df9422f0bb7d30dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb22530b_03253049",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-13T23:08:37Z",
+      "side": 1,
+      "message": "\u003e \"permissable\" is a possible misspelling of \"permissible\".\n\nPlease Fix",
+      "parentUuid": "a20469f8_a31ebc93",
+      "range": {
+        "startLine": 175,
+        "startChar": 15,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "67e441f4fb9024737dbe6ba9df9422f0bb7d30dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd86ec6_a323eecb",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-13T23:08:37Z",
+      "side": 1,
+      "message": "\u003e \"packges\" is a possible misspelling of \"packages\".\n\nPlease Fix",
+      "parentUuid": "242c125b_aaae173b",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "67e441f4fb9024737dbe6ba9df9422f0bb7d30dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
