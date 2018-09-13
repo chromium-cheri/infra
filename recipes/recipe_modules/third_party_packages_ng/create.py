@@ -17,7 +17,7 @@ from . import verify
 from .workdir import Workdir
 
 
-def build_resolved_spec(api, spec_lookup, cache, spec, version):
+def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version):
   """Builds a resolved spec at a specific version, then uploads it.
 
   Args:
@@ -28,6 +28,8 @@ def build_resolved_spec(api, spec_lookup, cache, spec, version):
     * cache (dict) - A map of (package_name, version, platform) -> CIPDSpec.
       The `build_resolved_spec` function fully manages the content of this
       dictionary.
+    * force_build (bool) - If True, don't consult CIPD server to see if the
+      package is already built.
     * spec (ResolvedSpec) - The resolved spec to build.
     * version (str) - The symver (or 'latest') version of the package to build.
 
@@ -64,11 +66,11 @@ def build_resolved_spec(api, spec_lookup, cache, spec, version):
 
       cipd_spec = spec.cipd_spec(version)
       # See if the specific version is uploaded
-      if not cipd_spec.check():
+      if force_build or not cipd_spec.check():
         # Otherwise, build it
         _build_impl(api, cipd_spec, is_latest, spec_lookup,
                     (lambda spec, version: build_resolved_spec(
-                      api, spec_lookup, cache, spec, version)),
+                      api, spec_lookup, cache, force_build, spec, version)),
                     spec, version)
 
       return set_cache(cipd_spec)
