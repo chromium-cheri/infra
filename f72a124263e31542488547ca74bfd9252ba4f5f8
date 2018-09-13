@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b69f7e67_772ac916",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce30bd34_1a6275ad",
+      "range": {
+        "startLine": 615,
+        "startChar": 16,
+        "endLine": 615,
+        "endChar": 34
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "234195c5_ef183cf5",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86ca8a6_08b0dc3e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234195c5_ef183cf5",
+      "range": {
+        "startLine": 619,
+        "startChar": 18,
+        "endLine": 619,
+        "endChar": 35
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e3822d31_7a46af5a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf32501d_8d44bf60",
+      "range": {
+        "startLine": 623,
+        "startChar": 16,
+        "endLine": 623,
+        "endChar": 33
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6de5bd3_1f2245c0",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 26
@@ -91,6 +163,30 @@
       "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6748476_9f3f36a7",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6de5bd3_1f2245c0",
+      "range": {
+        "startLine": 627,
+        "startChar": 16,
+        "endLine": 627,
+        "endChar": 33
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ef9f9263_30cb41d9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c3da42_f21f5b74",
+      "range": {
+        "startLine": 631,
+        "startChar": 3,
+        "endLine": 631,
+        "endChar": 16
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55e209d4_cd7e495f",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 26
@@ -137,6 +257,30 @@
       "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f484dcd_938366b2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e209d4_cd7e495f",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 635,
+        "endChar": 16
+      },
+      "revId": "f72a124263e31542488547ca74bfd9252ba4f5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
