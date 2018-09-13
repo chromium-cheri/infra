@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b47d0212_535681cd",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-13T04:27:44Z",
+      "side": 1,
+      "message": "Make strJobs have \"0\" in L500 and remove this else statement ?",
+      "range": {
+        "startLine": 511,
+        "startChar": 3,
+        "endLine": 511,
+        "endChar": 16
+      },
+      "revId": "f27e7e878a07794b390ec3457bafd909841ea89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4715cb27_830dbe2f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-13T04:27:44Z",
+      "side": 1,
+      "message": "nit: Can I ask you to format this like below ?\n{\n  in: []string{...},\n  wantJobs: ..., or wantError: true,\n}",
+      "revId": "f27e7e878a07794b390ec3457bafd909841ea89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
