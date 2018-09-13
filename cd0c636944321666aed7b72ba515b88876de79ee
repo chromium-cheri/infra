@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2e5e3e2_22a85a1f",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d1e487_30a7ade9",
+      "range": {
+        "startLine": 22,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "cd0c636944321666aed7b72ba515b88876de79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78a7e347_6570f125",
         "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "cd0c636944321666aed7b72ba515b88876de79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde6f9eb_88ee7542",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a7e347_6570f125",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "cd0c636944321666aed7b72ba515b88876de79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
