@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import datetime
+import json
 import unittest
 
 import gae_ts_mon
@@ -15,6 +16,7 @@ from infra_libs.ts_mon import config
 from infra_libs.ts_mon import handlers
 from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import interface
+from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import targets
 
 
@@ -96,3 +98,137 @@ class HandlersTest(test_case.TestCase):
 
     self.assertEqual(response.status_int, 200)
     callback_mock.assert_called_once_with()
+
+class TSMonJSHandlerTest(test_case.TestCase):
+  def setUp(self):
+    super(TSMonJSHandlerTest, self).setUp()
+
+    config.reset_for_unittest()
+    target = targets.TaskTarget(
+        'test_service', 'test_job', 'test_region', 'test_host')
+    self.mock_state = interface.State(target=target)
+    mock.patch('infra_libs.ts_mon.common.interface.state',
+        new=self.mock_state).start()
+
+  def tearDown(self):
+    mock.patch.stopall()
+    config.reset_for_unittest()
+    super(TSMonJSHandlerTest, self).tearDown()
+
+  def test_get_metrics_empty(self):
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+    ts_mon_handler.metrics = {}
+
+    ts_mon_handler.get()
+
+    self.assertEqual(response.status_int, 200)
+    self.assertEqual(response.body, '[]')
+
+  def test_get_metrics_normal(self):
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+    ts_mon_handler.metrics = {
+      'frontend/cumulative_test': metrics.GaugeMetric(
+          'frontend/cumulative_test', 'Cumulative metric test',
+          field_spec=[metrics.StringField('client_id')]),
+      'frontend/boolean_test': metrics.BooleanMetric(
+          'frontend/boolean_test', 'Boolean metric test',
+          field_spec=[metrics.StringField('client_id')]),
+    }
+
+    ts_mon_handler.get()
+
+    self.assertEqual(response.status_int, 200)
+    self.assertEqual(response.body, json.dumps([
+      {'units': None, 'start_time': None, 'name': 'frontend/cumulative_test'},
+      {'units': None, 'start_time': None, 'name': 'frontend/boolean_test'},
+    ]))
+
+  def test_post_metrics_invalid_json(self):
+    """Test case when JSON request body is invalid."""
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    request.body = 'rutabaga'
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+
+    ts_mon_handler.post()
+
+    self.assertEqual(response.status_int, 400)
+
+  def test_post_metrics_invalid_xsrf(self):
+    """Test case when XSRF token is invalid."""
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    request.body = '{}'
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+    ts_mon_handler.xsrf_is_valid = mock.Mock(
+        return_value=False)
+
+    ts_mon_handler.post()
+
+    self.assertEqual(response.status_int, 403)
+    ts_mon_handler.xsrf_is_valid.assert_called_once_with({})
+
+  def test_post_metrics_undefined(self):
+    """Test case when a metric name isn't registered."""
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    request.body = json.dumps({
+      'metrics': {
+        'frontend/boolean_metric': True,
+      },
+    })
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+    ts_mon_handler.xsrf_is_valid = mock.Mock(
+        return_value=True)
+
+    ts_mon_handler.post()
+
+    self.assertEqual(response.status_int, 400)
+
+  @mock.patch('infra_libs.ts_mon.common.interface.flush')
+  def test_post_metrics_normal(self, mockFlush):
+    """Test normal POST case."""
+    request = webapp2.Request.blank('/_/ts_mon_js')
+    request.body = json.dumps({
+      'metrics': {
+        'frontend/boolean_test': {
+          'value': True,
+          'fields': {
+            'client_id': '789',
+          },
+        },
+        'frontend/cumulative_test': {
+          'value': 321,
+          'fields': {
+            'client_id': '789',
+          },
+        },
+      },
+    })
+    response = webapp2.Response()
+    ts_mon_handler = handlers.TSMonJSHandler(
+        request=request, response=response)
+    ts_mon_handler.metrics = {
+      'frontend/cumulative_test': metrics.GaugeMetric(
+          'frontend/cumulative_test', 'Cumulative metric test',
+          field_spec=[metrics.StringField('client_id')]),
+      'frontend/boolean_test': metrics.BooleanMetric(
+          'frontend/boolean_test', 'Boolean metric test',
+          field_spec=[metrics.StringField('client_id')]),
+    }
+    ts_mon_handler.xsrf_is_valid = mock.Mock(
+        return_value=True)
+
+    ts_mon_handler.post()
+
+    self.assertEqual(response.status_int, 201)
+    mockFlush.assert_called_once_with()

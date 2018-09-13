@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import datetime
+import json
 import logging
 
 import webapp2
@@ -79,3 +80,75 @@ class SendHandler(webapp2.RequestHandler):
 app = webapp2.WSGIApplication([
     (r'/internal/cron/ts_mon/send', SendHandler),
 ], debug=True)
+
+
+class TSMonJSHandler(webapp2.RequestHandler):
+  """Proxy handler for ts_mon metrics collected in JavaScript.
+
+  Use this class by subclassing it and overriding self.metrics with
+  metrics from ts_mon.common.metrics and implementing self.xsrf_is_valid.
+  """
+
+  # key: metric.name, value: metric
+  metrics = {}
+
+  def get(self):
+    """Returns a JSON response of all the metrics."""
+    self.response.headers['Content-Type'] = 'application/json'
+    json.dump([{
+      'name': metric.name,
+      'start_time': metric.start_time,
+      'units': metric.units,
+    } for metric in self.metrics.itervalues()], self.response)
+
+  def post(self):
+    """POST expects a JSON body that includes a dict of key: metric.name and
+    value: the value to which to set the metric.
+    {
+      metric_name: value
+    }
+
+    Important!
+    The user of this library is responsible for validating XSRF tokens via
+    implementing the method self.xsrf_is_valid.
+    """
+
+    try:
+      body = json.loads(self.request.body)
+    except ValueError:
+      self.response.set_status(400)
+      self.response.write('Invalid JSON.')
+      return
+
+    if not self.xsrf_is_valid(body):
+      self.response.set_status(403)
+      self.response.write('XSRF token invalid.')
+      return
+
+    if not isinstance(body, dict):
+      self.response.set_status(400)
+      self.response.write('Body must be a dictionary.')
+      return
+
+    for name, measurement in body['metrics'].iteritems():
+      metric = self.metrics.get(name, None)
+      if not metric:
+        self.response.set_status(400)
+        self.response.write('Metric "%s" is not defined.' % name)
+        return
+
+      metric.set(measurement.get('value'), fields=measurement.get('fields'))
+
+    self.response.write('Wrote some metrics')
+
+    # TODO(CL-feedback): Verify this is the correct method to call
+    interface.flush()
+    self.response.set_status(201)
+
+  def xsrf_is_valid(self, _body):
+    """Takes a request body and returns whether the included XSRF token
+    is valid.
+
+    This method must be implemented by a subclass.
+    """
+    raise NotImplementedError('xsrf_is_valid must be implemented in a subclass.')
