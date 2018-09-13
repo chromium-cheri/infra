@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "affaf84c_ff5b3806",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-13T19:07:40Z",
+      "side": 1,
+      "message": "+lijeffrey\n\nWe should do that. For those two, how about below?\n/waterfall/list-flakes --\u003e /flakes/analyses?project\u003dchromium  # The page to list all flake analyses\n/waterfall/flake?key\u003dblabla --\u003e /flake/analysis?key\u003dblabla  # The page to a specific flake analysis result",
+      "parentUuid": "24b5ee9d_cddb9cb6",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "150d7cff_9d7db233",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 9
