@@ -373,6 +373,29 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building bottom_dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_PACKAGE_REPO[infra]/run.py",
       "infra.tools.dockerbuild",
       "run",
@@ -382,7 +405,7 @@
       "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0",
       "--env-prefix",
       "PATH",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin",
       "--env",
       "_3PP_PLATFORM",
       "linux-amd64",
@@ -406,7 +429,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin"
       ]
     },
     "name": "building bottom_dep.run installation.do install",
@@ -1355,6 +1378,30 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.installing tools.building tool.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_PACKAGE_REPO[infra]/run.py",
       "infra.tools.dockerbuild",
       "run",
@@ -1364,7 +1411,7 @@
       "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1",
       "--env-prefix",
       "PATH",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin",
       "--env",
       "_3PP_PATCH_VERSION",
       "chops.1",
@@ -1393,7 +1440,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "name": "building pkg.fetch sources.installing tools.building tool.run installation.do install",
@@ -1799,6 +1846,29 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.installing deps.building dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_PACKAGE_REPO[infra]/run.py",
       "infra.tools.dockerbuild",
       "run",
@@ -1808,7 +1878,7 @@
       "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0",
       "--env-prefix",
       "PATH",
-      "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0/tools_prefix",
+      "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0/tools_prefix/bin",
       "--env",
       "_3PP_PLATFORM",
       "linux-amd64",
@@ -1832,7 +1902,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/linux-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "name": "building pkg.fetch sources.installing deps.building dep.run installation.do install",
@@ -2062,6 +2132,29 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_PACKAGE_REPO[infra]/run.py",
       "infra.tools.dockerbuild",
       "run",
@@ -2071,7 +2164,7 @@
       "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0",
       "--env-prefix",
       "PATH",
-      "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0/tools_prefix",
+      "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0/tools_prefix/bin",
       "--env",
       "_3PP_PLATFORM",
       "linux-amd64",
@@ -2095,7 +2188,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/linux-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "name": "building pkg.run installation.do install",
@@ -2507,6 +2600,29 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "posix_tool",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.2.0"
+    },
+    "infra_step": true,
+    "name": "building posix_tool.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_PACKAGE_REPO[infra]/run.py",
       "infra.tools.dockerbuild",
       "run",
@@ -2516,7 +2632,7 @@
       "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0",
       "--env-prefix",
       "PATH",
-      "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0/tools_prefix",
+      "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0/tools_prefix/bin",
       "--env",
       "_3PP_PLATFORM",
       "linux-amd64",
@@ -2540,7 +2656,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/linux-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "name": "building posix_tool.run installation.do install",

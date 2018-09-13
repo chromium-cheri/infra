@@ -371,6 +371,29 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building bottom_dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
@@ -388,7 +411,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -427,7 +450,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -451,7 +474,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -475,7 +498,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix/bin"
       ]
     },
     "name": "building bottom_dep.run installation.install.sh [START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/out [START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/deps_prefix",
@@ -497,7 +520,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix"
+        "[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -1445,6 +1468,30 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.installing tools.building tool.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
@@ -1463,7 +1510,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -1503,7 +1550,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -1528,7 +1575,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -1553,7 +1600,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "name": "building pkg.fetch sources.installing tools.building tool.run installation.install-mac.sh [START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/out [START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/deps_prefix",
@@ -1576,7 +1623,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix"
+        "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -1981,6 +2028,29 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.installing deps.building dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
@@ -1998,7 +2068,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2037,7 +2107,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2061,7 +2131,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2085,7 +2155,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "name": "building pkg.fetch sources.installing deps.building dep.run installation.install.sh [START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/out [START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/deps_prefix",
@@ -2107,7 +2177,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2336,6 +2406,29 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
@@ -2353,7 +2446,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2392,7 +2485,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2416,7 +2509,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2440,7 +2533,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "name": "building pkg.run installation.install.sh [START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/out [START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/deps_prefix",
@@ -2462,7 +2555,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix"
+        "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2873,6 +2966,29 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/out"
+    ],
+    "env": {
+      "_3PP_PACKAGE_NAME": "posix_tool",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.2.0"
+    },
+    "infra_step": true,
+    "name": "building posix_tool.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
@@ -2890,7 +3006,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2929,7 +3045,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2953,7 +3069,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,
@@ -2977,7 +3093,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "name": "building posix_tool.run installation.install.sh [START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/out [START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/deps_prefix",
@@ -2999,7 +3115,7 @@
     },
     "env_prefixes": {
       "PATH": [
-        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix"
+        "[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/tools_prefix/bin"
       ]
     },
     "infra_step": true,

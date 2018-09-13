@@ -279,8 +279,8 @@ via depot_tools).
 
 Target os and architecture uses the CIPD "${os}-${arch}" (a.k.a. "${platform}")
 nomenclature, which is currently defined in terms of Go's GOOS and GOARCH
-runtime variables. This is somewhat arbitrary, but has worked well so far for
-us.
+runtime variables (with the unfortunate exception that CIPD uses 'mac' instead
+of 'darwin'). This is somewhat arbitrary, but has worked well so far for us.
 
 #### Package Definitions
 
@@ -349,6 +349,19 @@ The creation process is broken up into 4 different stages:
   * Build
   * Package
   * Verify
+
+##### Envvars
+
+All scripts described below are invoked with the following environment variables
+set:
+  * $_3PP_PACKAGE_NAME - the name of the package currently building
+  * $_3PP_PATCH_VERSION - the `patch_version` set for the version we're building
+    (if any patch version was set).
+  * $_3PP_PLATFORM - the platform we're targetting
+  * $_3PP_VERSION - the version we're building, e.g. 1.2.3
+
+Additionally, on cross-compile environments, the $CROSS_TRIPLE environment
+variable is set to a GCC cross compile target triplet of cpu-vendor-os.
 
 ##### Source
 
@@ -498,9 +511,9 @@ upload.
 As an example of the package definition layout in action, take a look at the
 [third_party_packages](/third_party_packages) folder in this infra.git repo.
 
-#### **class [ThirdPartyPackagesNGApi](/recipes/recipe_modules/third_party_packages_ng/api.py#306)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [ThirdPartyPackagesNGApi](/recipes/recipe_modules/third_party_packages_ng/api.py#319)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/third_party_packages_ng/api.py#451)(self, packages=(), platform='', force_build=False):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/third_party_packages_ng/api.py#464)(self, packages=(), platform='', force_build=False):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -516,9 +529,9 @@ Args:
 Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
 and their tagged versions, as well as a list of unsupported packages.
 
-&mdash; **def [initialize](/recipes/recipe_modules/third_party_packages_ng/api.py#319)(self):**
+&mdash; **def [initialize](/recipes/recipe_modules/third_party_packages_ng/api.py#332)(self):**
 
-&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/third_party_packages_ng/api.py#401)(self, path):**
+&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/third_party_packages_ng/api.py#414)(self, path):**
 
 Loads all package definitions from the given path.
 
