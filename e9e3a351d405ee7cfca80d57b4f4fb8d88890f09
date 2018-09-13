@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52e5d99_ce207597",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-13T00:33:16Z",
+      "side": 1,
+      "message": "nit: moving all the args to next line would make lambda a lot easier to read (like L83-L84 before)",
+      "revId": "e9e3a351d405ee7cfca80d57b4f4fb8d88890f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2dd239_68528ebf",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/tests/full.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-13T00:33:16Z",
+      "side": 1,
+      "message": "it does, but verifying this with expectation files for each package is hard. Maybe just do it for 1 package?",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "e9e3a351d405ee7cfca80d57b4f4fb8d88890f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
