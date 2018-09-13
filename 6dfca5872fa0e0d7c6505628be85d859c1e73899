@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4182947e_606bbf85",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-13T20:04:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work for a label that is for an enum field with a name that also has a \u0027-\u0027 in it.",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 38
+      },
+      "revId": "6dfca5872fa0e0d7c6505628be85d859c1e73899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
