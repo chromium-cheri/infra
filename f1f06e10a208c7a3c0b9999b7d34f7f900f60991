@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "010fa691_b547dc65",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:43:55Z",
+      "side": 1,
+      "message": "+1. As long as we can differentiate detection and analysis.\n\nI haven\u0027t made any change yet, waiting for the schema to be finalized.",
+      "parentUuid": "24b5ee9d_cddb9cb6",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "150d7cff_9d7db233",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 9
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "ce0119f3_eb86ea07",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136fe13d_8bd3b460",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b52b7c45_270f127a",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 9
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "96a69841_8c545785",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52b7c45_270f127a",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a913b99_a55b89e3",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 9
@@ -163,6 +235,30 @@
       "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3180c43_777f4077",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-13T21:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a913b99_a55b89e3",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 106
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
