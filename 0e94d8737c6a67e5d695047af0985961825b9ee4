@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0adf580_4bdaccc3",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-13T00:19:29Z",
+      "side": 1,
+      "message": "CC\u0027d addresses that don\u0027t match any known users become zeros for user_id without raising an error.  That works well for presubmit.  We might want to add a strict mode for editing later, but that can be a separate CL.",
+      "parentUuid": "38bd6f63_e9e28dd4",
+      "range": {
+        "startLine": 491,
+        "startChar": 15,
+        "endLine": 491,
+        "endChar": 29
+      },
+      "revId": "0e94d8737c6a67e5d695047af0985961825b9ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5d1ce95_cf6af294",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-12T23:55:42Z",
       "side": 1,
       "message": "Shouldn\u0027t this be True?\nCan you add tests for this, please?",
+      "range": {
+        "startLine": 371,
+        "startChar": 33,
+        "endLine": 371,
+        "endChar": 38
+      },
+      "revId": "0e94d8737c6a67e5d695047af0985961825b9ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d57a1ed_c04fcae5",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-13T00:19:29Z",
+      "side": 1,
+      "message": "Whoops.  I was reproducing the problem again before finalizing the solution and I forgot to change it back.\n\nTest added.",
+      "parentUuid": "d5d1ce95_cf6af294",
       "range": {
         "startLine": 371,
         "startChar": 33,
