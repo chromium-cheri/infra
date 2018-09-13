@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4132b02c_5853c389",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-13T02:37:29Z",
+      "side": 1,
+      "message": "better to include strJobs in error",
+      "revId": "d45b10aa6062d0b4e700b97fea9477f4d459d22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
