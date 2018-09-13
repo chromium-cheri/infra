@@ -3,13 +3,9 @@
 # that can be found in the LICENSE file.
 
 from recipe_engine import recipe_api
-import os
 
 class WCTApi(recipe_api.RecipeApi):
   """WCTApi provides support for running Web Component Tests"""
-
-  def __init__(self, *args, **kwargs):
-    super(WCTApi, self).__init__(*args, **kwargs)
 
   def install(self):
     cipd_root = self.m.path['start_dir'].join('packages')
@@ -26,7 +22,8 @@ class WCTApi(recipe_api.RecipeApi):
     }
     self.m.cipd.ensure(cipd_root, packages)
 
-  def run(self, root, prefix='test/', step_name='Run WCT tests'):
+  def run(self, root, tests_pattern='[-_]test\\.(js|html)$',
+      step_name='Run WCT tests'):
     if not self.m.platform.is_linux:
       raise recipe_api.StepFailure('WCT only runs on Linux.')
 
@@ -55,4 +52,4 @@ class WCTApi(recipe_api.RecipeApi):
       self.m.step('Install bower packages', ['bower', 'install'])
     with self.m.context(env=env, cwd=root):
       self.m.step(step_name, ['xvfb-run', '-a', wct_bin, '--base', root,
-          '--chrome', chrome_bin, '--prefix', prefix])
+          '--chrome', chrome_bin, '--tests', tests_pattern])
