@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a15015d3_29407baf",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-13T16:49:42Z",
+      "side": 1,
+      "message": "please add a link:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/c7ef2b0/buildbucket/proto/step.proto#62",
+      "revId": "5d0555b78eaf57052992493c81d71c4db5e5bdfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
