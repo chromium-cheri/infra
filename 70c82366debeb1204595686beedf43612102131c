@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0f0df65_bcee3dbd",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-13T01:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c88470e_991dc064",
+      "revId": "70c82366debeb1204595686beedf43612102131c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31b4e07f_2a3f31d3",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 18
