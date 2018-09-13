@@ -212,6 +212,7 @@ from .resolved_spec import platform_for_host
 from .exceptions import BadParse, DuplicatePackage, UnsupportedPackagePlatform
 
 from . import create
+from . import cipd_spec
 
 
 def _flatten_spec_pb_for_platform(orig_spec, platform):
@@ -278,6 +279,12 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
     self._resolved_packages = {}
     # map of (name, version, platform) -> CIPDSpec
     self._built_packages = {}
+    # Used by CIPDSpec; must be defined here so that it doesn't persist
+    # accidentally between recipe tests.
+    self._cipd_spec_pool = None
+
+  def initialize(self):
+    self._cipd_spec_pool = cipd_spec.CIPDSpecPool(self.m)
 
   BadParse = BadParse
   DuplicatePackage = DuplicatePackage
@@ -338,7 +345,8 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
           tool_name, tool_platform(self.m, platform, spec)))
 
     ret = ResolvedSpec(
-      self.m, pkgname, platform, base_path, spec, deps, unpinned_tools)
+      self.m, self._cipd_spec_pool,
+      pkgname, platform, base_path, spec, deps, unpinned_tools)
     self._resolved_packages[key] = ret
     return ret
 
@@ -349,7 +357,7 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
     Returns CIPDSpec for the built package.
     """
     return create.build_resolved_spec(
-      self.m, spec, version, self._resolve_for, self._built_packages)
+      self.m, self._resolve_for, self._built_packages, spec, version)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
