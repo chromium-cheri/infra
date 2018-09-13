@@ -189,6 +189,12 @@ indexes:
 
 - kind: Flake
   properties:
+  - name: normalized_test_name
+  - name: false_rejection_count_last_week
+    direction: desc
+
+- kind: Flake
+  properties:
   - name: luci_project
   - name: false_rejection_count_last_week
     direction: desc
