@@ -205,7 +205,16 @@ func createWorker(s *tricium.Selection, sc *tricium.ServiceConfig, f *tricium.Fu
 			}
 		}
 		for _, c := range s.Configs {
-			properties[c.Name] = c.Value
+			if c.ValueJ != "" {
+				var value interface{}
+				err := json.Unmarshal([]byte(c.ValueJ), &value)
+				if err != nil {
+					return nil, errors.Annotate(err, "failed to unmarshal config_j").Err()
+				}
+				properties[c.Name] = value
+			} else {
+				properties[c.Name] = c.Value
+			}
 		}
 		properties["ref"] = gitRef
 		properties["repository"] = gitURL

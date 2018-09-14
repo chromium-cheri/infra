@@ -164,4 +164,7 @@ message Config {
 
   // Value of the configuration.
   string value = 2;
+
+  // JSON value of the configuration.
+  string value_j = 3;
 }
