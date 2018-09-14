@@ -183,13 +183,20 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 	if err := scanner.Err(); err != nil {
 		return nil, fmt.Errorf("error at %d: %v", lineno, err)
 	}
-	if !scanner.Scan() {
-		if err := scanner.Err(); err != nil {
-			return nil, fmt.Errorf("error at %d: %v", lineno, err)
+
+	_, eofFlag, err := b.ReadLine()
+	if eofFlag {
+		for eofFlag {
+			_, eofFlag, err = b.ReadLine()
+			if err != nil {
+				return nil, fmt.Errorf("error at %d: %v", lineno, err)
+			}
 		}
-		// missing metadata?
-		return nlog, nil
 	}
+	if err != nil {
+		return nil, fmt.Errorf("error at %d: %v", lineno, err)
+	}
+
 	lineno++
 	nlog.Metadata.Raw = scanner.Text()
 	if err := parseMetadata([]byte(nlog.Metadata.Raw), &nlog.Metadata); err != nil {
