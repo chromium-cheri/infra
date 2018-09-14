@@ -311,8 +311,8 @@ func TestCreateWorker(t *testing.T) {
 			Platform: platform,
 			Configs: []*tricium.Config{
 				{
-					Name:  config,
-					Value: configValue,
+					Name:      config,
+					ValueType: &tricium.Config_Value{configValue},
 				},
 			},
 		}
@@ -485,6 +485,65 @@ func TestCreateWorker(t *testing.T) {
 				"enable":     "all",
 				"ref":        "refs/1234/2",
 				"repository": "https://chromium-review.googlesource.com/infra",
+			}
+			So(actualProperties, ShouldResemble, expectedProperties)
+		})
+
+		Convey("Correctly creates recipe-based worker with JSON properties", func() {
+			configJSON := "json"
+			configValueJSON := "[\"one\",\"two\"]"
+			s := &tricium.Selection{
+				Function: analyzer,
+				Platform: platform,
+				Configs: []*tricium.Config{
+					{
+						Name:      configJSON,
+						ValueType: &tricium.Config_ValueJ{configValueJSON},
+					},
+				},
+			}
+			f := &tricium.Function{
+				Name:       analyzer,
+				Needs:      tricium.Data_FILES,
+				Provides:   tricium.Data_RESULTS,
+				ConfigDefs: []*tricium.ConfigDef{{Name: configJSON}},
+				Impls: []*tricium.Impl{
+					{
+						ProvidesForPlatform: platform,
+						RuntimePlatform:     platform,
+						CipdPackages: []*tricium.CipdPackage{
+							{
+								PackageName: "package",
+								Path:        "path/to/folder",
+								Version:     "git-revision:abcdefg",
+							},
+						},
+						Impl: &tricium.Impl_Recipe{
+							Recipe: &tricium.Recipe{
+								CipdPackage: "path/to/cipd/package",
+								CipdVersion: "version",
+								Name:        "recipe",
+							},
+						},
+						Deadline: deadline,
+					},
+				},
+			}
+			w, err := createWorker(s, sc, f, gitRef, gitURL)
+			So(err, ShouldBeNil)
+			wi := w.Impl.(*admin.Worker_Recipe)
+			if wi == nil {
+				fail("Incorrect worker type")
+			}
+			var actualProperties map[string]interface{}
+			err = json.Unmarshal([]byte(wi.Recipe.Properties), &actualProperties)
+			if err != nil {
+				fail("Unable to marshal properties")
+			}
+			expectedProperties := map[string]interface{}{
+				"ref":        "refs/1234/2",
+				"repository": "https://chromium-review.googlesource.com/infra",
+				"json":       []interface{}{"one", "two"},
 			}
 			So(actualProperties, ShouldResemble, expectedProperties)
 		})
