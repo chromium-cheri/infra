@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba0e3d8f_1dfccbd6",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-14T21:03:16Z",
+      "side": 1,
+      "message": "Why would a client use this?",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b2d0b6c_7955e448",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2018-09-13T23:48:03Z",
       "side": 1,
       "message": "Need to update this docstring to mention fields",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e012832e_3e89eb90",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-14T21:03:16Z",
+      "side": 1,
+      "message": "Do the fields contain enough info to filter on user?  I\u0027m just thinking that some hacker could try to fuzz this interface with extreme values.",
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
