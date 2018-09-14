@@ -10,8 +10,8 @@ _PRE_TEST_PREFIX = 'PRE_'
 
 # Regular expressions to identify parameterized gtests. Note that instantiation
 # names can be empty. For example: ColorSpaceTest.testNullTransform/1.
-_VALUE_PARAMETEREZED_GTESTS_REGEX = re.compile(r'(.+/)?(.+\..+)/\d+')
-_TYPE_PARAMETERIZED_GTESTS_REGEX = re.compile(r'(.+/)?(.+)/\d+\.(.+)')
+_VALUE_PARAMETEREZED_GTESTS_REGEX = re.compile(r'^(.+/)?(.+\..+)/[\d+\*]$')
+_TYPE_PARAMETERIZED_GTESTS_REGEX = re.compile(r'^(.+/)?(.+)/[\d+\*]\.(.+)$')
 
 # Regular expression for a webkit_layout_test name.
 _LAYOUT_TEST_NAME_PATTERN = re.compile(r'^(([^/]+/)+[^/]+\.[a-zA-Z]+).*$')
@@ -93,6 +93,10 @@ def RemoveAllPrefixesFromGTestName(test):
   test_name = test[test_name_start + 1:]
   while test_name.startswith(_PRE_TEST_PREFIX):
     test_name = test_name[len(_PRE_TEST_PREFIX):]
+
+  if test_name.startswith('*'):
+    test_name = test_name[1:]
+
   base_test = '%s.%s' % (test_suite, test_name)
   return base_test
 
