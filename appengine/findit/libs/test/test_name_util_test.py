@@ -22,6 +22,13 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('abc_test.test1',
                      test_name_util.RemoveAllPrefixesFromGTestName(test))
 
+  def testRemoveAllPrefixesFromWildcardGTestName(self):
+    test = 'abc_test.PRE_PRE_test1'
+    self.assertEqual(
+        'abc_test.test1',
+        test_name_util.RemoveAllPrefixesFromGTestName(
+            test_name_util.ReplaceAllPrefixesFromGtestNameWithMask(test)))
+
   def testReplaceAllPrefixesFromGTestNameWithMask(self):
     test = 'abc_test.PRE_PRE_test1'
     self.assertEqual(
@@ -32,6 +39,14 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     test_name = 'A/ColorSpaceTest.testNullTransform/1'
     self.assertEqual('ColorSpaceTest.testNullTransform',
                      test_name_util.RemoveParametersFromGTestName(test_name))
+
+  def testRemoveValueParametersFromGTestNameWildcard(self):
+    test_name = 'A/ColorSpaceTest.testNullTransform/1'
+    test_label_name = test_name_util.ReplaceParametersFromGtestNameWithMask(
+        test_name)
+    self.assertEqual(
+        'ColorSpaceTest.testNullTransform',
+        test_name_util.RemoveParametersFromGTestName(test_label_name))
 
   def testReplaceValueParametersFromGTestNameWithMask(self):
     test_name = 'A/ColorSpaceTest.testNullTransform/1'
@@ -66,6 +81,13 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('FixedCommandTest.InvalidCommand',
                      test_name_util.RemoveParametersFromGTestName(test_name))
 
+  def testRemoveTypeParametersWithoutInstantiationNameWildcard(self):
+    test_name = 'FixedCommandTest/4.InvalidCommand'
+    self.assertEqual(
+        'FixedCommandTest.InvalidCommand',
+        test_name_util.RemoveParametersFromGTestName(
+            test_name_util.ReplaceParametersFromGtestNameWithMask(test_name)))
+
   def testReplaceTypeParametersWithMaskWithoutInstantiationName(self):
     test_name = 'FixedCommandTest/4.InvalidCommand'
     self.assertEqual(
@@ -77,6 +99,14 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         'external/wpt/editing/run/inserttext.html',
         test_name_util.RemoveSuffixFromWebkitLayoutTestName(test_name))
+
+  def testNormalizeWebkitLayoutTestsWildcard(self):
+    test_name = 'external/wpt/editing/run/inserttext.html?2001-last'
+    self.assertEqual(
+        'external/wpt/editing/run/inserttext.html',
+        test_name_util.RemoveSuffixFromWebkitLayoutTestName(
+            test_name_util.ReplaceSuffixFromWebkitLayoutTestNameWithMask(
+                test_name)))
 
   def testReplaceQueriesFromWebkitLayoutTestsWithMask(self):
     test_name = 'external/wpt/editing/run/inserttext.html?2001-last'
