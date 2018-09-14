@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3eda140_ee84afa7",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-14T15:55:32Z",
+      "side": 1,
+      "message": "It seems that this method looks very similar to def GetComment. Please draft a follow-up CL to clean this up.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 22
+      },
+      "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8710413_df7020b6",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-14T15:55:32Z",
+      "side": 1,
+      "message": "Please add docstring.",
+      "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
