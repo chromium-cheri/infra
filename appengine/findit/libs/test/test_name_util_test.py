@@ -33,6 +33,11 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('ColorSpaceTest.testNullTransform',
                      test_name_util.RemoveParametersFromGTestName(test_name))
 
+  def testRemoveMaskedValueParametersFromGTestNames(self):
+    test_name = '*/ColorSpaceTest.testNullTransform/*'
+    self.assertEqual('ColorSpaceTest.testNullTransform',
+                     test_name_util.RemoveParametersFromGTestName(test_name))
+
   def testReplaceValueParametersFromGTestNameWithMask(self):
     test_name = 'A/ColorSpaceTest.testNullTransform/1'
     self.assertEqual(
@@ -41,6 +46,11 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
 
   def testRemoveValueParametersWithoutInstantiationName(self):
     test_name = 'ColorSpaceTest.testNullTransform/1'
+    self.assertEqual('ColorSpaceTest.testNullTransform',
+                     test_name_util.RemoveParametersFromGTestName(test_name))
+
+  def testRemoveMaskedValueParametersWithoutInstantiationName(self):
+    test_name = 'ColorSpaceTest.testNullTransform/*'
     self.assertEqual('ColorSpaceTest.testNullTransform',
                      test_name_util.RemoveParametersFromGTestName(test_name))
 
@@ -55,6 +65,11 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('FixedCommandTest.InvalidCommand',
                      test_name_util.RemoveParametersFromGTestName(test_name))
 
+  def testRemoveMaskedTypeParametersFromGTestName(self):
+    test_name = '*/FixedCommandTest/*.InvalidCommand'
+    self.assertEqual('FixedCommandTest.InvalidCommand',
+                     test_name_util.RemoveParametersFromGTestName(test_name))
+
   def testReplaceTypeParametersFromGTestNameWithMask(self):
     test_name = '1/FixedCommandTest/4.InvalidCommand'
     self.assertEqual(
@@ -66,6 +81,11 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('FixedCommandTest.InvalidCommand',
                      test_name_util.RemoveParametersFromGTestName(test_name))
 
+  def testRemoveMaskedTypeParametersWithoutInstantiationName(self):
+    test_name = 'FixedCommandTest/*.InvalidCommand'
+    self.assertEqual('FixedCommandTest.InvalidCommand',
+                     test_name_util.RemoveParametersFromGTestName(test_name))
+
   def testReplaceTypeParametersWithMaskWithoutInstantiationName(self):
     test_name = 'FixedCommandTest/4.InvalidCommand'
     self.assertEqual(
@@ -74,6 +94,12 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
 
   def testRemoveQueriesFromWebkitLayoutTests(self):
     test_name = 'external/wpt/editing/run/inserttext.html?2001-last'
+    self.assertEqual(
+        'external/wpt/editing/run/inserttext.html',
+        test_name_util.RemoveSuffixFromWebkitLayoutTestName(test_name))
+
+  def testRemoveMaskedQueriesFromWebkitLayoutTests(self):
+    test_name = 'external/wpt/editing/run/inserttext.html?*'
     self.assertEqual(
         'external/wpt/editing/run/inserttext.html',
         test_name_util.RemoveSuffixFromWebkitLayoutTestName(test_name))
