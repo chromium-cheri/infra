@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e99d100_bc5d1bd4",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-14T18:21:11Z",
+      "side": 1,
+      "message": "This will need DEPS roll CL (e.g. https://chromium.googlesource.com/infra/infra/+/be78880d552658827af6e28f1e6dd607308f0040) to pick up firebase change from luci-go. \n\nI\u0027ll be rolling it later today for unrelated reasons, so you can wait for that.",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "35a4e378f05240cc15ab58fbafe2a164a6a29d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e6b2ef5_7ba7b065",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-14T18:21:11Z",
+      "side": 1,
+      "message": "\"\u0026\u0026 !ac.anonymous\"\n\n(just like below for DevShell)\n\nOtherwise I believe tasks with $kitchen[firebase_auth] set to true, but without service_account configured will fail to start (TokenSource will return an error).",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "35a4e378f05240cc15ab58fbafe2a164a6a29d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b30c25_4a733496",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-14T18:21:11Z",
+      "side": 1,
+      "message": "\u0026\u0026 !ac.anonymous\n\n(Ideally for anonymous mode we should find a way to prevent firebase tools from picking up default credentials from ~/..., just like we do for .boto below, but this is not a strong requirement, since we have no bots with stale firebase credentials anyway).",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 25
+      },
+      "revId": "35a4e378f05240cc15ab58fbafe2a164a6a29d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
