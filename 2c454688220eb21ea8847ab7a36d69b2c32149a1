@@ -91,6 +91,23 @@
       "revId": "2c454688220eb21ea8847ab7a36d69b2c32149a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b589e7_d374269d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-09-14T07:49:10Z",
+      "side": 1,
+      "message": "need this comment?",
+      "revId": "2c454688220eb21ea8847ab7a36d69b2c32149a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
