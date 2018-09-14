@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2beee3b6_fbf4e203",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea135a7_c9f8619b",
+        "filename": "appengine/monorail/static/js/tracker/tracker-update-issues-hotlists.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Can you wrap this file in an IIFE so all the functions don\u0027t get assigned to window?",
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de141772_ad0a03cf",
+        "filename": "appengine/monorail/static/js/tracker/tracker-update-issues-hotlists.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddee818_a8249779",
+        "filename": "appengine/monorail/static/js/tracker/tracker-update-issues-hotlists.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "This is misspelled",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5ed4e3_b8e2c778",
+        "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "I think these names are too general to assign to window. Can they be more specific, e.g.:\n\n  window.onAddIssuesFailure \u003d onAddIssuesFailure",
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb53c1c8_594c8ac4",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Nit: consistent single/double quote usage, I think Monorail uses single quotes in JS",
+      "range": {
+        "startLine": 340,
+        "startChar": 39,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "586af8a6_abb0d288",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d64b1ac_135215d7",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Same here re: generality",
+      "range": {
+        "startLine": 347,
+        "startChar": 9,
+        "endLine": 347,
+        "endChar": 18
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f416ddc3_5382d2e0",
+        "filename": "appengine/monorail/templates/tracker/update-issues-hotlists-dialog.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-14T22:33:29Z",
+      "side": 1,
+      "message": "Now that these are set to null initially do they even need to be set here? Or could they be local variables in the JS file?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "71a11c1d450f0bea2ece9e9d6d5926f5e8cac827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
