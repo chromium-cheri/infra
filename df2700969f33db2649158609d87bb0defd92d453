@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022a5369_63cc3e42",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-14T19:24:48Z",
+      "side": 1,
+      "message": "value_j",
+      "range": {
+        "startLine": 215,
+        "startChar": 59,
+        "endLine": 215,
+        "endChar": 67
+      },
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfeeb0c_d7fff1e6",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-14T19:24:48Z",
+      "side": 1,
+      "message": "This should be more \"please specify one of value or value_j\" ? Same at line 239.",
+      "range": {
+        "startLine": 219,
+        "startChar": 31,
+        "endLine": 219,
+        "endChar": 56
+      },
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0b7f1d_67925d7a",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-14T19:24:48Z",
+      "side": 1,
+      "message": "Why not the json encoded form?",
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
