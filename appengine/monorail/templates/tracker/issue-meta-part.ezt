@@ -335,17 +335,16 @@ runOnLoad(function() {
       event.preventDefault();
     });
   }
-  window.issueRef = "[issue.project_name]:[issue.local_id]";
   [if-any logged_in_user]
-  $("add-issue-to-hotlist").addEventListener("click", function(event) {
+  window.issueRef = {
+    project_name: "[issue.project_name]",
+    local_id: "[issue.local_id]",
+  }
+  $('add-issue-to-hotlist').addEventListener('click', function() {
     ShowUpdateHotlistDialog();
   });
-  $('save-issues-hotlists').addEventListener('click', function () {
-    UpdateIssuesInHotlists(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"]);
-  });
-  $('create-new-hotlist').addEventListener('click', function () {
-    CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
-  });
+  window.onResponse = onResponseUpdateUI;
+  window.onFailure = onAddIssuesFailure;
   [end]
 
 });
