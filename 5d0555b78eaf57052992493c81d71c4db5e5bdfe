@@ -16,6 +16,24 @@
       "revId": "5d0555b78eaf57052992493c81d71c4db5e5bdfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b57021_1e64e98b",
+        "filename": "appengine/cr-buildbucket/annotations.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-14T08:33:42Z",
+      "side": 1,
+      "message": "Addressed in https://crrev.com/c/1226633.",
+      "parentUuid": "a15015d3_29407baf",
+      "revId": "5d0555b78eaf57052992493c81d71c4db5e5bdfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
