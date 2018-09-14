@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8c362e0_b1c3f6e6",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-14T23:09:13Z",
+      "side": 1,
+      "message": "maybe tell pylint to shut up?",
+      "parentUuid": "ee80e2b8_6ceddf5a",
+      "revId": "5bd89e092b7cc1195bf4fe1ca8beeb4e7972fecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
