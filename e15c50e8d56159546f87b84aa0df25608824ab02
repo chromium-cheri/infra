@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51b5c5a9_60d169b6",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-14T23:40:34Z",
+      "side": 1,
+      "message": "I was thinking fix this header as well, but it looks the table rows will be a little off with the scroll bar. Just removed this change for now.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "e15c50e8d56159546f87b84aa0df25608824ab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
