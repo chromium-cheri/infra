@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3d4af8f_b436a953",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-14T21:38:50Z",
+      "side": 1,
+      "message": "agree.",
+      "range": {
+        "startLine": 515,
+        "startChar": 6,
+        "endLine": 516,
+        "endChar": 65
+      },
+      "revId": "ae6707975784b38f5d99f9d2d05a71f179d2a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf12dc2_db56f186",
+        "filename": "appengine/cr-buildbucket/test/search_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-14T21:38:50Z",
+      "side": 1,
+      "message": "quote confusing bucket name",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "ae6707975784b38f5d99f9d2d05a71f179d2a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
