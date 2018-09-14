@@ -34,11 +34,6 @@ class DetectCQFalseRejectionFlakes(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
   def HandleGet(self):
-    # Only triggers flake detections on staging for experimental and debugging
-    # purposes.
-    if not IsStaging():
-      return {'return_code': 200}
-
     detect_cq_false_rejection_flakes.QueryAndStoreFlakes()
     flake_tuples_to_report = flake_report_util.GetFlakesWithEnoughOccurrences()
     flake_report_util.ReportFlakesToMonorail(flake_tuples_to_report)
