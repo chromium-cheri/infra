@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b117f04_b9711857",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-14T20:01:53Z",
+      "side": 1,
+      "message": "This would not be enough. Removing this just makes firebase auth fallback to looking at the default config file (or something). FIREBASE_TOKEN_URL is never actually supposed to be set under normal circumstances. As far as I understood from the code, it is used primarily for tests (and we are abusing it...).\n\nPlease just remove this line to avoid misleading readers.",
+      "range": {
+        "startLine": 318,
+        "startChar": 38,
+        "endLine": 318,
+        "endChar": 77
+      },
+      "revId": "a6174f05f7178c6e78e5e6072ef46f25b5457c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
