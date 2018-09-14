@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a44bf22a_1e64f920",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-14T00:32:39Z",
+      "side": 1,
+      "message": "You could land the CL as is. We could have a quick CL tomorrow to change the url schema.",
+      "parentUuid": "010fa691_b547dc65",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "f1f06e10a208c7a3c0b9999b7d34f7f900f60991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "150d7cff_9d7db233",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 9
