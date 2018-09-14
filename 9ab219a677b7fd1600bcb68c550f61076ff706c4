@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6300161b_586de7ca",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-14T00:11:39Z",
+      "side": 1,
+      "message": "Even though wildcard is displayed, but we cannot use it to search. We\u0027ll need another function to normalize wildcards.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 142
+      },
+      "revId": "9ab219a677b7fd1600bcb68c550f61076ff706c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
