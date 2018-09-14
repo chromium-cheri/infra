@@ -8,6 +8,7 @@ package rotang
 import (
 	"time"
 
+	"go.chromium.org/gae/service/mail"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 )
@@ -53,7 +54,8 @@ type ShiftConfig struct {
 	Shifts []Shift
 	// ShiftMembers specifides number of members per shift.
 	ShiftMembers int
-	Generator    string
+	// Generator used to schedule new shifts.
+	Generator string
 }
 
 // Shift represents a shift in a 24h rotation.
@@ -64,7 +66,7 @@ type Shift struct {
 	Duration time.Duration
 }
 
-// ShiftEntry represents one shift.
+// ShiftEntry represents one scheduled shift.
 type ShiftEntry struct {
 	// Name of the Shift this entry belongs to.
 	Name string
@@ -101,7 +103,6 @@ type Member struct {
 	TZ          time.Location
 	OOO         []OOO
 	Preferences []Preference
-	ShiftName   string
 }
 
 // OOO contains one Out-of-Office event.
@@ -178,4 +179,18 @@ type ShiftStorer interface {
 type RotaGenerator interface {
 	Name() string
 	Generate(sc *Configuration, start time.Time, previous []ShiftEntry, members []Member, shiftsToSchedule int) ([]ShiftEntry, error)
+}
+
+// MailSender is used to send E-mails.
+type MailSender interface {
+	Send(context.Context, *mail.Message) error
+}
+
+// MailInfo contains the information usable by the Email subject/body templates.
+type MailInfo struct {
+	RotaName    string
+	ShiftConfig ShiftConfig
+	ShiftEntry  ShiftEntry
+	Member      Member
+	MemberURL   string
 }
