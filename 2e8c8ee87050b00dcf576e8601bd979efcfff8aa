@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fdf459b6_a27d731e",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-14T22:11:49Z",
+      "side": 1,
+      "message": "This is possible, but expected to be a statistical anomaly. For example even the most flaky test (50% passing) to fail 10/10 then pass 10/10 is 9.53674316e-7, and in all cases we run 10+. On the flip side a test with low flakiness (99% passing or 1% passing) to fail 10/10 then pass 10/10 (or vice versa) is \u003c\u003c 1e-20. If something is wrong with the bot causing either run to be \"all failing\" we\u0027d actually see 0 iterations and a null pass rate, and those results are discarded.\n\nTheoretically however (as I learned earlier today), there are some other edge cases that can lead to this aside from statistics, such as a bot being misconfigured, causing a test to fail consistently then for the subsequent swarming task being assigned to a correctly-configured bot and passing successfully all runs.\n\nThis still is expected to be rare (never observed in flake analysis), but in case it does surface, 884375 to track.",
+      "parentUuid": "0f5433be_2f7b97ef",
+      "range": {
+        "startLine": 124,
+        "startChar": 31,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3eda140_ee84afa7",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1434dbd2_c67cda58",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-14T22:11:49Z",
+      "side": 1,
+      "message": "Tracked in crbug.com/883992",
+      "parentUuid": "b3eda140_ee84afa7",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 22
+      },
+      "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8710413_df7020b6",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c45a55_158fe0aa",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-14T22:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8710413_df7020b6",
+      "revId": "2e8c8ee87050b00dcf576e8601bd979efcfff8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
