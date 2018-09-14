@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab55468c_9f7642e0",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-14T19:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022a5369_63cc3e42",
+      "range": {
+        "startLine": 215,
+        "startChar": 59,
+        "endLine": 215,
+        "endChar": 67
+      },
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdfeeb0c_d7fff1e6",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c36055c5_3a9b7d4a",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-14T19:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfeeb0c_d7fff1e6",
+      "range": {
+        "startLine": 219,
+        "startChar": 31,
+        "endLine": 219,
+        "endChar": 56
+      },
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0b7f1d_67925d7a",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "df2700969f33db2649158609d87bb0defd92d453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d29f2f_91691cc6",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-14T19:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0b7f1d_67925d7a",
+      "revId": "df2700969f33db2649158609d87bb0defd92d453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
