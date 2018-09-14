@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1bb6db4_0932c0ef",
+        "filename": "appengine/monorail/static/js/tracker/tracker-update-issues-hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-14T21:35:53Z",
+      "side": 1,
+      "message": "I can move this back to tracker-editing.js\nI moved it out to make it easier to work on it.",
+      "revId": "610bff852b360753c56cc44109b14c198a96b066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
