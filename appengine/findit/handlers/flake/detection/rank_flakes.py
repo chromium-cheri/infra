@@ -31,7 +31,7 @@ class RankFlakes(BaseHandler):
         'luci_project').strip() or _DEFAULT_LUCI_PROJECT
     test_name = self.request.get('test_name').strip()
     page_size = int(self.request.get('n').strip()) if self.request.get(
-      'n') else _DEFAULT_PAGE_SIZE
+        'n') else _DEFAULT_PAGE_SIZE
 
     if test_name:
       # No paging if search for a test name.
@@ -50,7 +50,9 @@ class RankFlakes(BaseHandler):
           Flake.false_rejection_count_last_week > 0)
       flakes, prev_cursor, cursor = dashboard_util.GetPagedResults(
           flake_query,
-          order_property=Flake.false_rejection_count_last_week,
+          order_properties=[
+              Flake.false_rejection_count_last_week, Flake.last_occurred_time
+          ],
           cursor=self.request.get('cursor'),
           direction=self.request.get('direction').strip(),
           page_size=page_size)
