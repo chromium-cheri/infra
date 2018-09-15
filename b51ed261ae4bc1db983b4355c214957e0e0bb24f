@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "195d582f_d7abb5dd",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-15T00:26:08Z",
+      "side": 1,
+      "message": "Add comment for the purpose of this indexing",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "b51ed261ae4bc1db983b4355c214957e0e0bb24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7da78b_9b768fe3",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-15T00:26:08Z",
+      "side": 1,
+      "message": "Remove per offline discussion",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 19
+      },
+      "revId": "b51ed261ae4bc1db983b4355c214957e0e0bb24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ad2178_96cbb98b",
+        "filename": "appengine/findit/templates/flake/detection/show_flake.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-15T00:26:08Z",
+      "side": 1,
+      "message": "Flaky Test",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "b51ed261ae4bc1db983b4355c214957e0e0bb24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
