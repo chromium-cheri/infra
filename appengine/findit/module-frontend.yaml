@@ -55,6 +55,10 @@ handlers:
   script: frontend_main.flake_detection_frontend_web_application
   secure: always
 
+- url: /rank-flakes
+  script: frontend_main.flake_detection_frontend_web_application
+  secure: always
+
 - url: /waterfall/.*
   script: frontend_main.waterfall_frontend_web_application
   secure: always

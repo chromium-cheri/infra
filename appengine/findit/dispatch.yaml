@@ -11,6 +11,9 @@ dispatch:
   - url: "*/flake/detection/*"
     module: frontend
 
+  - url: "*/rank-flakes"
+    module: frontend
+
   - url: "*/waterfall/cron/*"
     module: waterfall-backend
 
