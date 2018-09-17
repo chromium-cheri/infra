@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45492f39_9399e019",
+        "filename": "appengine/monorail/static/js/tracker/tracker-update-issues-hotlists.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-17T16:28:06Z",
+      "side": 1,
+      "message": "This comment could be more clear if it was something like:\n// Here we have the list of all hotlists owned by the user.  We filter out the\n// hotlists that already contain issueRef in the next paragraph of code.",
+      "revId": "67d4048ec9efe4bc9de7a22cb7a588bf7e2c0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
