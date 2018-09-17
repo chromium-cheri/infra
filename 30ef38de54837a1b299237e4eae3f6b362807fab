@@ -70,6 +70,30 @@
       "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976e7c67_538afd8c",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_deleterota.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-17T23:30:17Z",
+      "side": 1,
+      "message": "Hey Vadim. \n\nThis looks great, I\u0027ll have a look through the examples+docs, might drop you a message if I get stuck somewhere.",
+      "parentUuid": "a30b05a0_0003891d",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
