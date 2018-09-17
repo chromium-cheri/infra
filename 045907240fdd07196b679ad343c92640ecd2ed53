@@ -34,6 +34,24 @@
       "revId": "045907240fdd07196b679ad343c92640ecd2ed53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3eebec8_ad7bd002",
+        "filename": "appengine/monorail/static/jsm/client-logger.jsm",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-17T17:55:51Z",
+      "side": 1,
+      "message": "Done (added `export`)",
+      "parentUuid": "c60bdb84_5673b0d1",
+      "revId": "045907240fdd07196b679ad343c92640ecd2ed53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
