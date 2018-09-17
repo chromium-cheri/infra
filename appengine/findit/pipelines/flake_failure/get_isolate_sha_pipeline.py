@@ -229,6 +229,7 @@ class GetIsolateShaForCommitPositionPipeline(GeneratorPipeline):
         revision=parameters.revision,
         flake_cache_name=cache_name,
         dimensions=parameters.dimensions,
+        isolate_target_name=target_name,
         urlsafe_try_job_key=try_job.key.urlsafe())
 
     with pipeline.InOrder():
