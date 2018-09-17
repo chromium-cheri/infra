@@ -46,6 +46,30 @@
       "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30b05a0_0003891d",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_deleterota.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-17T19:35:18Z",
+      "side": 1,
+      "message": "Gave a misleading example :) \n\nHere\u0027s a better one: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/appengine/ui/common.go?sq\u003dpackage:chromium\u0026dr\u003dC\u0026g\u003d0\u0026l\u003d38\n\nThe important part is auth.Authenticate(server.UsersAPIAuthMethod{}) middleware. It installs a check based on GAE Users API. The check populates the context with information about the current user (which may be anonymous). See also prepareTemplates in the same file for example of some other auth-related functions.",
+      "parentUuid": "8399c845_a56e89b0",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
