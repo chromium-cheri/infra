@@ -45,6 +45,54 @@
       "revId": "d70913c10c32843af4667faa3d3072a2b65df285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3849dcc_2e4a0f6b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_email.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-17T23:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd1a952_459ae2e0",
+      "range": {
+        "startLine": 44,
+        "startChar": 76,
+        "endLine": 44,
+        "endChar": 78
+      },
+      "revId": "d70913c10c32843af4667faa3d3072a2b65df285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45c2dfb9_ef659635",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_email.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-17T23:21:54Z",
+      "side": 1,
+      "message": "Hopefully only one mail will be sent per shift.\n\nAs you already guessed this job will run as one of those AppeEngine cron look-a-like. This will be setup to run once per day .. Reason for that part not being in this CL is that I\u0027m adding an \"enabled\" flag to the configuration in an upcoming CL. This to not start sending mails to people not on this service yet.\n\nThe thinking behind this only one mail being sent per shift is as follows. \n\nFor a mail to be sent: \n- Add the number of days before sending a mail configuration to the `at` time.\n- Remove the hour , minute , second , ns from the provied `at` time. \n - In it\u0027s place put the StartTime of the tested shift. \n   - If they match , send a mail.\n - For split shifts add in the duration of a shift to find the next shift. \n\nSo with the cron job only running once per day hopefully it\u0027ll only match the start time of a specific shift once. \n\nI\u0027ll add in some tests to confirm if my thinking is working or not in a later CL.",
+      "parentUuid": "4a008294_fd04f846",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d70913c10c32843af4667faa3d3072a2b65df285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
