@@ -11,6 +11,18 @@ from model.flake.flake_issue import FlakeIssue
 from services import ci_failure
 
 
+def _GetTestSuiteName(normalized_test_name):
+  """TODO
+
+  Currently, only gtests are supported.
+  """
+  test_name_split = normalized_test_name.split('.')
+  if len(test_name_split) == 2:
+    return test_name_split[0]
+
+  return None
+
+
 class Flake(ndb.Model):
   """Parent flake model which different flake occurrences are grouped under."""
 
@@ -49,6 +61,11 @@ class Flake(ndb.Model):
   # intention is to clarify that this name may refer to a group of tests instead
   # of always a spcific one.
   test_label_name = ndb.StringProperty(required=True)
+
+  # TODO, Add comments and tests.
+  # It has different meanings for different type of tests.
+  test_suite_name = ndb.ComputedProperty(
+      lambda self: _GetTestSuiteName(self.normalized_test_name))
 
   # The FlakeIssue entity that this flake is associated with.
   flake_issue_key = ndb.KeyProperty(FlakeIssue)
