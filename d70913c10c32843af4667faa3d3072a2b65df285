@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbd1a952_459ae2e0",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_email.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-17T21:10:17Z",
+      "side": 1,
+      "message": "Nit: at is a somewhat confusing variable name, I think. Could we rename this to something like now or t (if it\u0027s meant to be a more general time)?",
+      "range": {
+        "startLine": 44,
+        "startChar": 76,
+        "endLine": 44,
+        "endChar": 78
+      },
+      "revId": "d70913c10c32843af4667faa3d3072a2b65df285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a008294_fd04f846",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_email.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-17T21:10:17Z",
+      "side": 1,
+      "message": "Is it possible that an email could be sent multiple times in a day/hour/however long we want to wait between emails if this job is run more than once in that time period? That may not be a big concern but wondering if we should consider adding some sort of last email sent timestamp/check.",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d70913c10c32843af4667faa3d3072a2b65df285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
