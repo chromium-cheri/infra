@@ -22,6 +22,30 @@
       "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8399c845_a56e89b0",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_deleterota.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-17T19:31:26Z",
+      "side": 1,
+      "message": "An advantage of using chrome-infra-auth is ability to reference (selected) mdb and google groups, as well as already existing \"owners\" groups (e.g. https://chrome-infra-auth.appspot.com/auth/groups/project-v8-admins) as owners.\n\nIntegrating with chrome-infra-auth is relatively simple, but will require switching to https://godoc.org/go.chromium.org/luci/server/auth for auth needs (instead of directly hitting GAE Users API). There are plenty of examples in the code search. Here\u0027s one: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/appengine/frontend/main.go?q\u003dauth.Authenticate\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d46\n\nOnce auth middleware is installed and the app is configured, https://godoc.org/go.chromium.org/luci/server/auth#CurrentIdentity can be used to get the current user, and https://godoc.org/go.chromium.org/luci/server/auth#IsMember can be used to check it belongs to a group.\n\nFeel free to IM/email me or (luci-eng@) with questions, if any. The docs are.. not good.\n\nI also proposed at one point to use chrome-infra-auth groups as a source of truth for who belongs to a rotation, so when a person joins a team, they are added only to one place (chrome-infra-auth group or mdb group), instead of N places. But that\u0027s a bigger change that requires consideration (perhaps thinking that team group \u003d\u003d rotation group is naive).",
+      "parentUuid": "129b75c5_23db106e",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
