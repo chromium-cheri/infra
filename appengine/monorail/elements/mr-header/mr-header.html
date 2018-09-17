@@ -19,14 +19,14 @@
     </style>
     <chops-header app-title="Monorail" logo-src="/static/images/monorail.ico">
       <span slot="subheader"><slot name="subheader"></slot></span>
-      <template is="dom-if" if="[[user]]">
+      <template is="dom-if" if="[[email]]">
         <mr-account-dropdown
           email="[[email]]"
           login-url="[[loginUrl]]"
           logout-url="[[logoutUrl]]">
         </mr-account-dropdown>
       </template>
-      <a href$="[[loginUrl]]" hidden$="[[user]]">Sign in</a>
+      <a href$="[[loginUrl]]" hidden$="[[email]]">Sign in</a>
     </chops-header>
   </template>
   <script src="./mr-header.js"></script>
