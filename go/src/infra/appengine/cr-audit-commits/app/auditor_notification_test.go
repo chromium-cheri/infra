@@ -109,7 +109,7 @@ func TestNotifier(t *testing.T) {
 				rc := &RelevantCommit{
 					RepoStateKey:     rsk,
 					CommitHash:       "badc0de",
-					Status:           auditCompletedWithViolation,
+					Status:           auditCompletedWithActionRequired,
 					Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad", ""}},
 					CommitterAccount: "committer@test.com",
 					AuthorAccount:    "author@test.com",
@@ -131,6 +131,35 @@ func TestNotifier(t *testing.T) {
 				m := mail.GetTestable(ctx)
 				So(m.SentMessages(), ShouldBeEmpty)
 
+			})
+			Convey("Notification required audits - comment only", func() {
+				rsk := ds.KeyForObj(ctx, repoState)
+				testClients.monorail = mockMonorailClient{
+					ic: &monorail.InsertCommentResponse{},
+				}
+				rc := &RelevantCommit{
+					RepoStateKey:     rsk,
+					CommitHash:       "badc0de",
+					Status:           auditCompletedWithActionRequired,
+					Result:           []RuleResult{{"DummyRule", notificationRequired, "This commit requires a notification", ""}},
+					CommitterAccount: "committer@test.com",
+					AuthorAccount:    "author@test.com",
+					CommitMessage:    "This commit requires a notification.",
+				}
+				err := ds.Put(ctx, rc)
+				So(err, ShouldBeNil)
+
+				err = notifyAboutViolations(ctx, cfg, repoState, testClients)
+				So(err, ShouldBeNil)
+				rc = &RelevantCommit{
+					RepoStateKey: rsk,
+					CommitHash:   "badc0de",
+				}
+				err = ds.Get(ctx, rc)
+				So(err, ShouldBeNil)
+				So(rc.NotifiedAll, ShouldBeTrue)
+				m := mail.GetTestable(ctx)
+				So(m.SentMessages(), ShouldBeEmpty)
 			})
 			Convey("Exceeded retries", func() {
 				rsk := ds.KeyForObj(ctx, repoState)
@@ -194,7 +223,7 @@ func TestNotifier(t *testing.T) {
 			rc := &RelevantCommit{
 				RepoStateKey:     rsk,
 				CommitHash:       "badc0de",
-				Status:           auditCompletedWithViolation,
+				Status:           auditCompletedWithActionRequired,
 				Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad", ""}},
 				CommitterAccount: "committer@test.com",
 				AuthorAccount:    "author@test.com",
