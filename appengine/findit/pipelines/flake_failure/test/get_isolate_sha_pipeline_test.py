@@ -120,14 +120,6 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
                 'f5dc74a384d48f1a0929dc056cadae2a0019f8b5',
             'previously_cached_revision':
                 '17b7ff2ff8e107b0e9cebcd9d6894072acc98639',
-            'result': {
-                'f5dc74a384d48f1a0929dc056cadae2a0019f8b5': {
-                    'interactive_ui_tests': {
-                        'status': 'skipped',
-                        'valid': True
-                    }
-                }
-            },
             'isolated_tests': {
                 'interactive_ui_tests':
                     'ddd3e494ed97366f99453e5a8321b77449f26a58'
@@ -278,7 +270,7 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
     mocked_cache.return_value = cache_name
     mocked_dimensions.return_value = dimensions
     expected_isolated_tests = IsolatedTests()
-    expected_isolated_tests[test_name] = expected_sha
+    expected_isolated_tests[target_name] = expected_sha
 
     build = BuildInfo(master_name, builder_name, build_number)
     build.commit_position = containing_build_commit_position
@@ -296,6 +288,7 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
         analysis_urlsafe_key=analysis.key.urlsafe(),
         revision=requested_revision,
         flake_cache_name=cache_name,
+        isolate_target_name=target_name,
         dimensions=ListOfBasestring.FromSerializable(dimensions),
         urlsafe_try_job_key=try_job.key.urlsafe())
 
@@ -308,7 +301,6 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
         upper_bound_build_number=analysis.build_number)
 
     expected_try_job_report = FlakeTryJobReport(
-        result={},
         isolated_tests=expected_isolated_tests,
         last_checked_out_revision=None,
         previously_cached_revision=None,
