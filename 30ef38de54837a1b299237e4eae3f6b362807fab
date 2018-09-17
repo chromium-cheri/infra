@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "129b75c5_23db106e",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_deleterota.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-17T19:17:06Z",
+      "side": 1,
+      "message": "We chould consider using https://chrome-infra-auth.appspot.com to manage ownership rather than direct email comparisons. +vadimsh who knows more about chrome-infra-auth than me.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
