@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf639e7_14f0e7d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-17T23:39:35Z",
+      "side": 1,
+      "message": "Can you add the context for this change to the CL message?\n\nAlso: what is the context for this CL? Are null bytes not accepted by MySQL?",
+      "revId": "555b19624783e6429babb6043b0495ad0c89a2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be80e12_fef88084",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-17T23:39:35Z",
+      "side": 1,
+      "message": "Performance-wise this looks like it introduces an O(n) hit for every DB operation, though n is probably usually pretty small. I\u0027ll keep an eye out on perf metrics to see if this creates a noticeable difference.",
+      "revId": "555b19624783e6429babb6043b0495ad0c89a2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
