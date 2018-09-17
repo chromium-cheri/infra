@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ad4ae09_48b4dd61",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "I\u0027d split the monorail change into a separate CL. (I\u0027m guessing, this was just for illustration purposes for now?)",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f528e700_e48e5c4b",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "These metrics must be registered as \"global metrics\". It\u0027s probably better to make this an instance member, and provide a method to register a metric with this class. The registration method will also set the metric as \"global\"; this way the user won\u0027t forget it.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba0e3d8f_1dfccbd6",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -13,6 +53,47 @@
       "writtenOn": "2018-09-14T21:03:16Z",
       "side": 1,
       "message": "Why would a client use this?",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec79412c_1ebcc9a6",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "Is this a method to populate metric definitions in the client?\nIf so, you may also want to transmit the metric type and the expected fields, so the JS client has a chance to validate the use of the metric locally. Without it, you\u0027ll only notice an incorrect use of a metric (e.g. wrong fields) when it hits the server, which makes debugging harder.\n\nOTOH, this may be a deterrence for attackers, since they\u0027d have to guess the metric type and fields, rather than simply requesting them here.",
+      "parentUuid": "ba0e3d8f_1dfccbd6",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2f1a83_3b7bde76",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "This needs to be set to the current time, and then correctly picked up by ts_mon when flushing (I\u0027m not entirely sure it\u0027ll work correctly as it is).\n\nThe purpose of start_time is to keep track of when a cumulative metric started to accumulate. Normally, it is set to the initialization time of a client, and never changes until the client dies. So far, metric creation and its accumulation always happened in the same process, on the same client, so by default we set the start_time the first time a metric is flushed (I think: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metric_store.py?l\u003d113\u0026rcl\u003db03c95b6f07d15db5786f1c9fe553717ee954f45 suggests the value is not actually cached! Maybe it\u0027s a bug?). This is not exactly right, but close enough.\n\nHowever, this no longer works for forwarding. Here, we need the start time to be kept in the JS client, and the server to set it to whatever the client says. The current code, instead, will set start_time to either None, or whatever this instance happens to have as a start time. The latter will cause the same stream from JS client to be sent with various start_time\u0027s going back and forth in time (since they\u0027ll be forwarded by different instances), and it\u0027ll confuse the monitoring backend and result in rejecting most metrics. A value of None will cause start time to be reset every minute, which will cause dramatic overcounting for cumulative metrics.\n\nInstead, we should initialize each JS client with its start_time at the init time, hence the above suggestion (use the current time).\n\nHowever, it appears setting the start_time for a metric is not supported in ts_mon - it\u0027s currently a read-only property: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metrics.py?l\u003d156\u0026rcl\u003db03c95b6f07d15db5786f1c9fe553717ee954f45 . So this needs to be fixed.",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 37
+      },
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "8782d996_8692751c",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "In addition to that, both metric name and the set of field names should be validated before setting the metric. They must come from the same set of metrics + fields sent to the client.",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e012832e_3e89eb90",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -47,6 +151,47 @@
       "writtenOn": "2018-09-14T21:03:16Z",
       "side": 1,
       "message": "Do the fields contain enough info to filter on user?  I\u0027m just thinking that some hacker could try to fuzz this interface with extreme values.",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661cdf06_9aadf6d8",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "Fields are user supplied, so they don\u0027t necessarily identify an attacker. It is indeed possible to abuse the API even without credentials, but the attacker at least needs to respect the XSRF token and provide a valid metric name and correct metric field keys. The damage, therefore, will be limited to the exposed metric names.",
+      "parentUuid": "e012832e_3e89eb90",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993c1b38_e75a94ca",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "This won\u0027t work for distribution metrics; they first need to be converted into an instance of Distribution class: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/distribution.py?l\u003d124\u0026rcl\u003d3dea7259bd855bbbef2a02f45503c7a76965064d\n\nAdditionally, CumulativeDistribution currently prohibits setting the metric: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metrics.py?l\u003d514\u0026rcl\u003d3dea7259bd855bbbef2a02f45503c7a76965064d\nThis needs to be relaxed. However, this constraint served us well, so maybe we should restrict it by default, and provide a special method in _DistributionMetricBase to lift it, e.g. enableCumulativeSet(), with the appropriate warnings in its doc string to use it sparingly.",
+      "range": {
+        "startLine": 140,
+        "startChar": 17,
+        "endLine": 140,
+        "endChar": 41
+      },
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +221,29 @@
     },
     {
       "key": {
+        "uuid": "2bf835c6_7c360183",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "No need to flush the metrics. In fact, this may harm other metrics the instance may have accumulated. Just setting the metric is enough; the instance will flush it automatically on its own schedule.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "112eed59_0ff72bb1",
         "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
         "patchSetId": 5
@@ -87,6 +255,30 @@
       "writtenOn": "2018-09-13T23:48:03Z",
       "side": 1,
       "message": "Unsure whether to contain metrics in a list or a dict. Most of this CL keeps them in a dict since they\u0027re (I assume) unique by name. If that sounds good I\u0027ll change this to return a dict too.",
+      "range": {
+        "startLine": 128,
+        "startChar": 37,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190c508a_fd30bb8a",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-17T23:45:32Z",
+      "side": 1,
+      "message": "Metric names should be unique, so a dict is fine.",
+      "parentUuid": "112eed59_0ff72bb1",
       "range": {
         "startLine": 128,
         "startChar": 37,
