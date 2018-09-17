@@ -66,8 +66,10 @@ func init() {
 	r.GET("/upload", tmw, h.HandleUpload)
 	r.GET("/list", tmw, h.HandleList)
 	r.GET("/createrota", tmw, h.HandleCreateRota)
+	r.GET("/managerota", tmw, h.HandleManageRota)
 
 	r.POST("/createrota", tmw, h.HandleCreateRota)
+	r.POST("/deleterota", tmw, h.HandleDeleteRota)
 	r.POST("/upload", tmw, h.HandleUpload)
 
 	http.DefaultServeMux.Handle("/", r)

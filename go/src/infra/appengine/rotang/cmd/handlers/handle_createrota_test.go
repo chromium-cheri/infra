@@ -388,6 +388,7 @@ func TestGETHandlerCreateRota(t *testing.T) {
 				if err := h.memberStore(ctx).CreateMember(ctx, &m); err != nil {
 					t.Fatalf("%s: CreateMember(ctx, _) failed: %v", tst.name, err)
 				}
+				defer h.memberStore(ctx).DeleteMember(ctx, m.Email)
 			}
 			tst.ctx.Context = templates.Use(tst.ctx.Context, &templates.Bundle{
 				Loader: templates.FileSystemLoader(templatesLocation),
