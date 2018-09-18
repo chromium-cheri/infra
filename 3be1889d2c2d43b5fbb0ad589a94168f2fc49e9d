@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "8e517a91_43850a94",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "I thought we decided to declare the metrics on the server and push their definitions to the client? (though that push can be done through dynamic .js generation - is that what you mean?)",
+      "parentUuid": "3d3e4396_ecd7b9d6",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e2f1a83_3b7bde76",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5

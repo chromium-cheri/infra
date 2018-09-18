@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f61f4d53_b5b4c03f",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "I\u0027d also call dangerously_enable_cumulative_set() for all cumulative metrics here.\nNote: while currently only CumulativeDistributionMetric needs it, I\u0027d actually make it available for all cumulative metrics, since IMHO it\u0027s generally an error to set any cumulative metric directly.",
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3153b15_665854f3",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "I\u0027d use 400 (or some other appropriate 4xx variant). It\u0027s not a server error when the client is not allowed to use any metrics, but tries to send them anyway.",
+      "range": {
+        "startLine": 126,
+        "startChar": 31,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a7b9de_ec9bc177",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "Please don\u0027t use internal classes; they are not part of the supported API and may change without notice. It\u0027s better to check against both CumulativeDistributionMetric and NonCumulativeDistributionMetric, even if it\u0027s more verbose.",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54caff82_9a6fe0a9",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "This should be checked for all cumulative metrics - use metric.is_cumulative().",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 68
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48da83f6_fc625bf5",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "This is an empty distribution - it needs populating from the original value of `value`.\nThe instance members of Distribution can be assigned directly (they are part of the API), and I\u0027m assuming are passed as JSON dict into `value`.",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 67
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25c8826_779f8c1a",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "start_time is required for all cumulative metrics; use metric.is_cumulative() to check for that.",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 65
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215ed605_c780a347",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "Debugging leftovers?",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 17
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd2b3f9_997e9c1e",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed here; register_metrics() should set it.",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 57
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4e2fd5_f288209e",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "Core ts_mon is actually an independently installed package (even though it\u0027s in the same repo), and changes to it here won\u0027t be reflected in gae_ts_mon in the same CL.\n\nI\u0027d suggest making these changes in a separate CL, land it, then roll the infra_libs dependency in https://cs.chromium.org/chromium/infra/bootstrap/deps.pyl?l\u003d200\u0026rcl\u003d24b812ba1f08d789c46045a3e294b9a74fe7cf14\n\nThis was done so that infra_libs could be used in more than one repo, hence the extra hassle.",
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26605eab_a821fdb8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T18:44:14Z",
+      "side": 1,
+      "message": "nit: while currently only CumulativeDistributionMetric needs it, I\u0027d actually make it available for all cumulative metrics, since IMHO it\u0027s generally an error to set any cumulative metric directly.\nTo avoid extra burden for this project, we can keep it as no-op for other cumulative metrics for now.",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 39
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
