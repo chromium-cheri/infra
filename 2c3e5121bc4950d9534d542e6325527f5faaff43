@@ -401,6 +401,24 @@
     },
     {
       "key": {
+        "uuid": "39880beb_208f76f9",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T20:50:23Z",
+      "side": 1,
+      "message": "Done:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1231888\n\nShould I also bump the version and modify deps.pyl? How does rolling the dependency work?",
+      "parentUuid": "b915d185_2de26c40",
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26605eab_a821fdb8",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 7
