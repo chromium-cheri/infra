@@ -94,6 +94,30 @@
       "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884e4013_78c06180",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_deleterota.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-18T01:26:44Z",
+      "side": 1,
+      "message": "Ok had a go at it. \n\nAdded a TODO to change the owners to being groups instead , this due to it taking a bit more effort to get in there.",
+      "parentUuid": "976e7c67_538afd8c",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "30ef38de54837a1b299237e4eae3f6b362807fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
