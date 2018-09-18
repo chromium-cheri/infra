@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b5cebc_26004b40",
+        "filename": "appengine/findit/ui/elements/components/expandable-card.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-09-18T03:51:39Z",
+      "side": 1,
+      "message": "Seems like it works without anything here, the width should be inferred from the width of the \u003cpaper-icon-button\u003e?",
+      "revId": "999b6fd7a6b3fa4a757250cfde9708257140da87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
