@@ -141,6 +141,30 @@
       "revId": "23a810642a4065f852f49ef7b601de905de03ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a27e35_1ee0dc8c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T23:03:09Z",
+      "side": 1,
+      "message": "If we could add partition by attempt_start_usec, it would be even faster I believe.",
+      "parentUuid": "b4949d5e_25bc8ff1",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "23a810642a4065f852f49ef7b601de905de03ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
