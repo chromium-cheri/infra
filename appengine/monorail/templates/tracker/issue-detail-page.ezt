@@ -24,7 +24,7 @@
 <tbody class="collapse"> [# collapse/expand controls undelete-able comments]
  <tr>
   <td class="vt" style="width:12em; padding:0" rowspan="2" id="issuemeta">
-   <div id="meta-float">
+   <div id="meta-float" style="z-index: 1">
 
    <div class="h3 issuemetaheader">
      [define user_can_star]false[end]
