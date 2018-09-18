@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22efc7f3_4a09a692",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T18:59:55Z",
+      "side": 1,
+      "message": "This method is getting a little bit confusing, how about create a separate _GetFlakesByTestSuiteName?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "521abb19_4249c915",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 2
@@ -64,6 +87,29 @@
         "startChar": 25,
         "endLine": 51,
         "endChar": 51
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c91361_327812a8",
+        "filename": "appengine/findit/handlers/flake/detection/test/rank_flakes_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T18:59:55Z",
+      "side": 1,
+      "message": "Why is luci_project the only one associated with self? Seems to be inconsistent with normaized_step_name and normalized_test_name.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 9
       },
       "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
