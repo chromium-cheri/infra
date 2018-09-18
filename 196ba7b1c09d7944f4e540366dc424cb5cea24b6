@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b4af45b9_58a97d35",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T21:57:21Z",
+      "side": 1,
+      "message": "IIUC, If split, it will look like\ndef _SearchByTestname(test_name, luci_project):  # One line function\n  return Flake.query(Flake.normalized_test_name \u003d\u003d Flake.NormalizeTestName(\n      test_name)).filter(Flake.luci_project \u003d\u003d luci_project).fetch()\n\ndef _SearchByTestSuite(test_name, luci_project): # One line function\n  return Flake.query(Flake.test_suite_name \u003d\u003d test_name).filter(\n        Flake.luci_project \u003d\u003d luci_project).fetch()\n\ndef _FilterAndSort(flakes):\n  flakes \u003d [f for f in flakes if f.false_rejection_count_last_week \u003e 0]\n  flakes.sort(\n      key\u003dlambda flake: flake.false_rejection_count_last_week, reverse\u003dTrue)\n\ndef HandleGet(self):\n  ...\n  if test_filter:\n    flakes \u003d _SearchByTestname(test_name, luci_project)\n    if not flakes:\n      flakes \u003d _SearchByTestSuite(test_name, luci_project)\n    _FilterAndSort(flake)\n\nI don\u0027t really understand how this\u0027ll be better. What\u0027s the point to have 2 one line functions?",
+      "parentUuid": "32f23e20_6db6f96f",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5013f7a2_01227301",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2018-09-18T21:31:18Z",
       "side": 1,
       "message": "len(flakes) \u003e 0",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a32741_d58e8410",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T21:57:21Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "5013f7a2_01227301",
       "range": {
         "startLine": 25,
         "startChar": 24,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2e26892b_de7ea989",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T21:57:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afc56843_10635dd0",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e13624d_6321f662",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 3
@@ -115,6 +187,30 @@
       "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7cc4a23_07719d9b",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T21:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e13624d_6321f662",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
