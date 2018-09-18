@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7ad6f4_de89167c",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T00:25:36Z",
+      "side": 1,
+      "message": "Instead of adding \"/w\" which is not obvious as \"last 7 days\", how about changing the header from \"Ranked Flaky Tests\" to \"Ranked Flaky Tests (last 7 days)\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "05f17ac73c2f72cb0c6e6d408a771a41ff0194ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68e53ff3_e5266ec0",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T00:25:36Z",
+      "side": 0,
+      "message": "Do we need to remove that from the handler side?",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "619ed3746c5fde4ea569d6d69f4f7c871b145f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
