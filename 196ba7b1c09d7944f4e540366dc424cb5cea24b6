@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "217f5548_f4518ca8",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T22:21:01Z",
+      "side": 1,
+      "message": "It does improve readability from my perspective because the function names are now more explanatory and intuitive, and I think |test_suite_search| can be removed now. But I don\u0027t insist, I\u0027m fine with either way, your call.",
+      "parentUuid": "b4af45b9_58a97d35",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5013f7a2_01227301",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 3
