@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "037998ef_34af036e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T17:42:51Z",
+      "side": 1,
+      "message": "We need composite index for the query on the UI project/suite.",
+      "parentUuid": "ee2b5c4d_c24bbe1b",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "6db61f844df55f952d683155bea5fcd57fe1725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d89085c8_9606887f",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 3
