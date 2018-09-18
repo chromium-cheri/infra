@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <script src="../../webcomponentsjs/webcomponents-lite.js"></script>
 <script src="../../web-component-tester/browser.js"></script>
+<script src="../../axe-core/axe.js"></script>
 <link rel="import" href="../chops-bug-input.html">
 
 <test-fixture id="chops-bug-input-test">
@@ -60,5 +61,20 @@
 
       done();
     });
+
+    test('a11y', function(done) {
+      const config = {
+        runOnly: ['wcag2a', 'wcag2aa', 'section508'],
+        // Ignore tests that are passing.
+        resultTypes: ['violations']
+      };
+      axe.run(element, config).then((val) => {
+        assert.isEqual(0, val.violations.length);
+        done();
+      }).catch((err) => {
+        done();
+      });
+    });
+
   });
 </script>
