@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "539803b0_21386ed2",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T22:37:35Z",
+      "side": 1,
+      "message": "You always need all three: sum, count and buckets. The first two are used to compute the mean, and the buckets are used for the heat map and approximating quantiles.",
+      "parentUuid": "e1e51b0b_94e0ef1a",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 67
+      },
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e25c8826_779f8c1a",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 7
@@ -416,6 +440,24 @@
       "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57742889_b8f0fd0f",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T22:37:35Z",
+      "side": 1,
+      "message": "Reviewed, thanks! Yes, let\u0027s bump the version, but not the deps.pyl file yet. I\u0027ll respond on that CL.",
+      "parentUuid": "39880beb_208f76f9",
+      "revId": "2c3e5121bc4950d9534d542e6325527f5faaff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
