@@ -16,6 +16,24 @@
       "revId": "999b6fd7a6b3fa4a757250cfde9708257140da87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d296ac_0b612fae",
+        "filename": "appengine/findit/ui/elements/components/expandable-card.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T17:14:44Z",
+      "side": 1,
+      "message": "IIUC, I added \u0027display: inline-block;\u0027 to header-button to make it fit its content. If that\u0027s not what you meant, lmk.",
+      "parentUuid": "37b5cebc_26004b40",
+      "revId": "999b6fd7a6b3fa4a757250cfde9708257140da87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
