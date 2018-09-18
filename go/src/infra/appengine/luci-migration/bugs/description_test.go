@@ -103,6 +103,7 @@ Migration app will close this bug when the builder is entirely migrated from Bui
 						"Master-tryserver.chromium.linux",
 						"Restrict-View-Google",
 						"OS-LINUX",
+					ProjectId: "chromium",
 					},
 				},
 			})

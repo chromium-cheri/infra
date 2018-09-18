@@ -103,6 +103,7 @@ func CreateBuilderBug(c context.Context, client ClientFactory, builder *storage.
 				"Pri-3",
 				"Master-" + excludeInvalid(builder.ID.Master),
 				"Restrict-View-Google",
+			ProjectId: builder.IssueID.Project,
 			},
 		},
 	}
