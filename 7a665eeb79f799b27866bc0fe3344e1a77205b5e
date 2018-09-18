@@ -22,6 +22,30 @@
       "revId": "7a665eeb79f799b27866bc0fe3344e1a77205b5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6381d401_f38b7024",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-18T00:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2be439_853622ad",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 15
+      },
+      "revId": "7a665eeb79f799b27866bc0fe3344e1a77205b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
