@@ -22,6 +22,121 @@
       "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14a1d7d3_be535bda",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T18:55:44Z",
+      "side": 1,
+      "message": "The naming seems confusing to me.",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d47d540_e6990c96",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T18:55:44Z",
+      "side": 1,
+      "message": "Do we really need to handle this specially?",
+      "range": {
+        "startLine": 51,
+        "startChar": 25,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb97626_cbc4e534",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T18:55:44Z",
+      "side": 1,
+      "message": "This is confusing, since it could be both full test name and suite name.\nHow about \u0027filter\u0027? The handler needs updating too.",
+      "range": {
+        "startLine": 109,
+        "startChar": 31,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b2a935_2451418f",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T18:55:44Z",
+      "side": 1,
+      "message": "if too dense/long on UI, this could be removed.",
+      "range": {
+        "startLine": 109,
+        "startChar": 110,
+        "endLine": 109,
+        "endChar": 115
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a01b06_ab416ff5",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T18:55:44Z",
+      "side": 1,
+      "message": "Try searching by full test name (...) or just suite name (..)",
+      "range": {
+        "startLine": 109,
+        "startChar": 95,
+        "endLine": 109,
+        "endChar": 98
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
