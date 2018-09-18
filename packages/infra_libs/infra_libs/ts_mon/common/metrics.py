@@ -33,6 +33,7 @@ class Field(object):
     self.name = name
 
   def __eq__(self, other):
+    # pylint: disable=unidiomatic-typecheck
     return (type(self) == type(other) and
             self.__dict__ == other.__dict__)
 
@@ -141,6 +142,7 @@ class Metric(object):
     interface.register(self)
 
   def __eq__(self, other):
+    # pylint: disable=unidiomatic-typecheck
     return (type(self) == type(other)
             and self.__dict__ == other.__dict__)
 
@@ -155,6 +157,10 @@ class Metric(object):
   @property
   def start_time(self):
     return self._start_time
+
+  def dangerously_set_start_time(self, start_time):
+    """Allows setting start time, however is almost surely not recommended."""
+    self._start_time = start_time
 
   @property
   def units(self):
@@ -386,6 +392,10 @@ class CounterMetric(NumericMetric):
   def is_cumulative(self):
     return True
 
+  def dangerously_enable_cumulative_set(self):
+    """Currently a no-op. Only used by CumulativeDistributionMetric."""
+    pass
+
 
 class GaugeMetric(NumericMetric):
   """A metric whose value type is an integer."""
@@ -428,6 +438,10 @@ class CumulativeMetric(NumericMetric):
   def is_cumulative(self):
     return True
 
+  def dangerously_enable_cumulative_set(self):
+    """Currently a no-op. Only used by CumulativeDistributionMetric."""
+    pass
+
 
 class FloatMetric(NumericMetric):
   """A metric whose value type is a float."""
@@ -463,6 +477,7 @@ class _DistributionMetricBase(Metric):
       bucketer = distribution.GeometricBucketer()
 
     self._is_cumulative = is_cumulative
+    self._enable_cumulative_set = False
     self.bucketer = bucketer
     super(_DistributionMetricBase, self).__init__(
         name, description, field_spec, units=units)
@@ -510,8 +525,7 @@ class _DistributionMetricBase(Metric):
     Args:
       value: A infra_libs.ts_mon.Distribution.
     """
-
-    if self._is_cumulative:
+    if self._is_cumulative and not self._enable_cumulative_set:
       raise TypeError(
           'Cannot set() a cumulative DistributionMetric (use add() instead)')
 
@@ -533,6 +547,17 @@ class CumulativeDistributionMetric(_DistributionMetricBase):
         is_cumulative=True,
         bucketer=bucketer,
         units=units)
+
+  def dangerously_enable_cumulative_set(self):
+    """Enables using set() with cumulative distributions.
+
+    [Warning!] You should almost certainly not use this method!
+
+    The only appropriate use case for this functionality is if the cumulative
+    distribution is calculated elsewhere and needs to be proxied through this
+    library.
+    """
+    self._enable_cumulative_set = True
 
 
 class NonCumulativeDistributionMetric(_DistributionMetricBase):
