@@ -14,11 +14,20 @@ _DEFAULT_LUCI_PROJECT = 'chromium'
 
 def _GetFlakesByTestName(test_name, luci_project):
   """Gets flakes by test name, then sorts them by occurrences."""
+  test_suite_search = False
   flakes = Flake.query(Flake.normalized_test_name == Flake.NormalizeTestName(
       test_name)).filter(Flake.luci_project == luci_project).fetch()
+
+  if not flakes:
+    # It's possible that the test_name is actually test suite.
+    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
+        Flake.luci_project == luci_project).fetch()
+    test_suite_search = True
+
+  flakes = [f for f in flakes if f.false_rejection_count_last_week > 0]
   flakes.sort(
       key=lambda flake: flake.false_rejection_count_last_week, reverse=True)
-  return flakes
+  return flakes, test_suite_search
 
 
 class RankFlakes(BaseHandler):
@@ -35,12 +44,12 @@ class RankFlakes(BaseHandler):
 
     if test_name:
       # No paging if search for a test name.
-      flakes = _GetFlakesByTestName(test_name, luci_project)
+      flakes, test_suite_search = _GetFlakesByTestName(test_name, luci_project)
       prev_cursor = ''
       cursor = ''
 
-      if len(flakes) == 1:
-        # Only one flake is retrieved, redirects to the flake's page.
+      if len(flakes) == 1 and not test_suite_search:
+        # Only one flake is retrieved for a test, redirects to the flake's page.
         flake = flakes[0]
         return self.CreateRedirect(
             '/flake/occurrences?key=%s' % flake.key.urlsafe())
