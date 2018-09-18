@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import datetime
+import json
 import logging
 
 import webapp2
@@ -10,7 +11,9 @@ import webapp2
 from google.appengine.ext import ndb
 
 from infra_libs.ts_mon import shared
+from infra_libs.ts_mon.common import distribution
 from infra_libs.ts_mon.common import interface
+from infra_libs.ts_mon.common import metrics
 
 
 def find_gaps(num_iter):
@@ -79,3 +82,114 @@ class SendHandler(webapp2.RequestHandler):
 app = webapp2.WSGIApplication([
     (r'/internal/cron/ts_mon/send', SendHandler),
 ], debug=True)
+
+
+class TSMonJSHandler(webapp2.RequestHandler):
+  """Proxy handler for ts_mon metrics collected in JavaScript.
+
+  To use this class:
+  1. Subclass it and override self.xsrf_is_valid
+  2. Call self.register_metrics to register global metrics.
+  """
+
+  def __init__(self, request=None, response=None):
+    super(TSMonJSHandler, self).__init__(request, response)
+    self._metrics = None
+
+  def register_metrics(self, metrics_list):
+    """Registers ts_mon metrics, required for use.
+
+    Args:
+      metrics_list: a list of definitions, from ts_mon.metrics.
+    """
+    interface.register_global_metrics(metrics_list)
+    self._metrics = self_metrics or {}
+    for metric in metrics_list
+      if metric.is_cumulative():
+        metric.dangerously_enable_cumulative_set()
+      self._metrics[metric.name] = metric
+
+  def post(self):
+    """POST expects a JSON body that includes a dict of key: metric.name and
+    value: the value to which to set the metric.
+    {
+      metric_name: {
+        'value': value,
+        'fields': {
+          'your_defined_field': field_value,
+        },
+        'start_time': start_time_for_cumulative_metrics,
+      },
+    }
+
+    Important!
+    The user of this library is responsible for validating XSRF tokens via
+    implementing the method self.xsrf_is_valid.
+    """
+    if not self._metrics:
+      self.response.set_status(400)
+      self.response.write('No metrics have been registered.')
+      return
+
+    try:
+      body = json.loads(self.request.body)
+    except ValueError:
+      self.response.set_status(400)
+      self.response.write('Invalid JSON.')
+      return
+
+    if not self.xsrf_is_valid(body):
+      self.response.set_status(403)
+      self.response.write('XSRF token invalid.')
+      return
+
+    if not isinstance(body, dict):
+      self.response.set_status(400)
+      self.response.write('Body must be a dictionary.')
+      return
+
+    for name, measurement in body['metrics'].iteritems():
+      metric = self._metrics.get(name, None)
+      fields = measurement.get('fields', {})
+      value = measurement.get('value')
+      if not metric:
+        self.response.set_status(400)
+        self.response.write('Metric "%s" is not defined.' % name)
+        return
+
+      if set(fields.keys()) != set(fs.name for fs in metric.field_spec):
+        self.response.set_status(400)
+        self.response.write('Supplied fields do not match metric "%s".' % name)
+        return
+
+      if metric.is_cumulative() and not measurement.get('start_time')):
+        self.response.set_status(400)
+        self.response.write('Cumulative Distributions must have start_time.')
+        return
+
+      # Convert distribution metric values into Distribution classes.
+      if (isinstance(metric, metrics.CumulativeDistributionMetric)
+          or isinstance(metric, metrics.NonCumulativeDistributionMetric)):
+        if not type(value) is dict:
+          self.response.set_status(400)
+          self.response.write('Distribution metric values must be a dict.')
+          return
+        dist_value = distribution.Distribution(bucketer=metric.bucketer)
+        dist_value.sum = value.get('sum', 0)
+        dist_value.count = value.get('count', 0)
+        metric.set(dist_value, fields=fields)
+      else:
+        metric.set(value, fields=fields)
+
+      if metric.is_cumulative():
+        metric.dangerously_set_start_time(measurement.get('start_time'))
+
+    self.response.set_status(201)
+
+  def xsrf_is_valid(self, _body):
+    """Takes a request body and returns whether the included XSRF token
+    is valid.
+
+    This method must be implemented by a subclass.
+    """
+    raise NotImplementedError('xsrf_is_valid must be implemented in a subclass.')
