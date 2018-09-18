@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "482f848c_27c86a88",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done, PTAL to see if done correctly",
+      "parentUuid": "f528e700_e48e5c4b",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0e3d8f_1dfccbd6",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -77,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3d3e4396_ecd7b9d6",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "\u003e OTOH, this may be a deterrence for attackers, since they\u0027d have to guess the metric type and fields, rather than simply requesting them here.\n\nI think since the metrics will be declared in JavaScript the metric type and fields for all the metrics in use will be as public as they would otherwise be if they were available in a GET handler. But also since they\u0027ll be defined in JavaScript and tested before releasing, exposing them via a GET handler seems redundant. I\u0027ll remove this handler.",
+      "parentUuid": "ec79412c_1ebcc9a6",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e2f1a83_3b7bde76",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -100,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ba4d36e1_4410289c",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done, PTAL",
+      "parentUuid": "7e2f1a83_3b7bde76",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b2d0b6c_7955e448",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -114,6 +180,24 @@
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31d0a62_2eb7fe53",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2d0b6c_7955e448",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +221,30 @@
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141ed19f_0f12ed75",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "This if statement validates metric name, added a validation for metric field.",
+      "parentUuid": "8782d996_8692751c",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +306,48 @@
     },
     {
       "key": {
+        "uuid": "757ee13e_c058bec4",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done, PTAL",
+      "parentUuid": "993c1b38_e75a94ca",
+      "range": {
+        "startLine": 140,
+        "startChar": 17,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07ce437d_fb43df78",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "We could provide another method, similar to xsrf_is_valid, that gives us the chance to check if a user_id is in the body and if that user_id is banned. This wouldn\u0027t prevent abuse from logged-out users though.",
+      "parentUuid": "661cdf06_9aadf6d8",
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a532ccef_8668ec27",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -221,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "1cdeaa1b_4a2c104c",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a532ccef_8668ec27",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 44
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf835c6_7c360183",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
@@ -241,6 +415,30 @@
       "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63ad62f_7b7a67a5",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-18T03:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf835c6_7c360183",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "3be1889d2c2d43b5fbb0ad589a94168f2fc49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
