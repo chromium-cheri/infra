@@ -117,6 +117,30 @@
       "revId": "d8bd64e3397fea0194b49e47fd93117d0b9fec3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70e5c5a_5ddaffbf",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T18:54:52Z",
+      "side": 1,
+      "message": "It is indeed used by the indexing service.",
+      "parentUuid": "3cb50207_da570e32",
+      "range": {
+        "startLine": 254,
+        "startChar": 6,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "revId": "d8bd64e3397fea0194b49e47fd93117d0b9fec3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
