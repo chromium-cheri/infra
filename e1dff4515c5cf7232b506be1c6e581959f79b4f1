@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "521abb19_4249c915",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-18T18:45:48Z",
+      "side": 1,
+      "message": "Turns out no composited index needed for equality filters.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 68
+      },
+      "revId": "e1dff4515c5cf7232b506be1c6e581959f79b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
