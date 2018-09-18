@@ -85,7 +85,6 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 
 // getFile fetches GCS upload file.
 func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.NinjaLog, error) {
-	// Creates a client.
 	client, err := storage.NewClient(ctx)
 	if err != nil {
 		log.Errorf(ctx, "failed to create client: %v", err)
@@ -98,7 +97,6 @@ func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.N
 	}()
 
 	var reader io.ReadCloser
-	// Creates a Bucket instance.
 	reader, err = client.Bucket(bucketID).Object(filename).ReadCompressed(true).NewReader(ctx)
 	if err != nil {
 		log.Errorf(ctx, "failed to get reader: %v", err)
