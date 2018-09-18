@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "92e55211_db832cf4",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "881dd36a_c9249e5d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e35bf48e_645fbd0e",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -151,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "62a3416b_5b4e7ca2",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "No, no good reason. Will fix this in upcoming patch.",
+      "parentUuid": "e35bf48e_645fbd0e",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2752877a_39eacc81",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -162,6 +204,24 @@
       "writtenOn": "2018-08-23T00:41:47Z",
       "side": 1,
       "message": "It feels unintuitive for additional_args to be a format string that takes the repeats_per_task as its only argument. Would it be inconvenient to put the repeats directly into the args string?",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9389e2_731c4d4e",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "The reason why I populate this field at runtime is because some math may need to be done to distribute the total iterations desired over several tasks.",
+      "parentUuid": "2752877a_39eacc81",
       "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -214,6 +274,54 @@
     },
     {
       "key": {
+        "uuid": "558d4a56_5d63cdb5",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "The old approach used try:/finally: to ensure that the partial progress is saved. But I have changed the code to compose an experiment_id tag and use that as you recommend.",
+      "parentUuid": "31b83e92_8d4b065b",
+      "range": {
+        "startLine": 35,
+        "startChar": 63,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2d00ca_d94dce6c",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "I thought it was more convenient to have them in the same place for ease of interpreting the results.",
+      "parentUuid": "9fd2a2c8_c8b6b94e",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee52b786_a1c1271e",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -225,6 +333,30 @@
       "writtenOn": "2018-08-22T22:36:29Z",
       "side": 1,
       "message": "If we want to do larger experiment, we might want to get this automatically from our ndb instead. For example, we retrieve a list of flake analyses with some criteria, and for each flake analysis we could get all the needed info from its record (dimensions, parameters, etc).\n\nThis is needed when we start a larger experiment.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed75a630_9fe43bae",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "We now generate the experiments automatically from low flake instances. This list is meant to validate input, simply asserting that all these fields are defined.",
+      "parentUuid": "ee52b786_a1c1271e",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -260,6 +392,30 @@
     },
     {
       "key": {
+        "uuid": "c9d7a26d_1d942197",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "The error is not there anymore. I will change to remote api in a follow up.",
+      "parentUuid": "13b9f244_2cc9a86f",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7435db0f_9582c9a2",
         "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
         "patchSetId": 6
@@ -274,6 +430,24 @@
       "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d9faa6_8f395e47",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7435db0f_9582c9a2",
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -297,6 +471,30 @@
       "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4740a7_b2ed6ea9",
+        "filename": "appengine/findit/util_scripts/experiments/trigger_tasks.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-18T00:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc7aa21_e7b98573",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "ff635b658b1cb107bb18c3bafd6dca2714d9d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
