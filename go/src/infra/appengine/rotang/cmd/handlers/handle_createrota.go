@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/gae/service/user"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 	"google.golang.org/grpc/codes"
@@ -162,7 +163,7 @@ func (h *State) HandleCreateRota(ctx *router.Context) {
 		return
 	}
 
-	usr := user.Current(ctx.Context)
+	usr := auth.CurrentUser(ctx.Context)
 	if usr == nil {
 		http.Error(ctx.Writer, "Login required", http.StatusForbidden)
 		return
