@@ -189,6 +189,30 @@
       "revId": "23a810642a4065f852f49ef7b601de905de03ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b77ad1da_54039db6",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T23:16:56Z",
+      "side": 1,
+      "message": "I think we could keep as is for now, since this subquery just takes a few seconds to complete, compared to 10 minutes of the cron job :)\n\nHowever, once you design a new table for this, I\u0027d suggest adding the partition.",
+      "parentUuid": "a824d1bd_6364dafc",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "23a810642a4065f852f49ef7b601de905de03ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
