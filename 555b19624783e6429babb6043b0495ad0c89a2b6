@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2930c5a_f3978dfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-18T00:43:22Z",
+      "side": 1,
+      "message": "For context, see the internal issue linked in the description.  But in general, nothing good can come of having null bytes.",
+      "parentUuid": "9bf639e7_14f0e7d4",
+      "revId": "555b19624783e6429babb6043b0495ad0c89a2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4be80e12_fef88084",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 1
