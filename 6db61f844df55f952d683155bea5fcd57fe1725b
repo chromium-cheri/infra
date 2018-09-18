@@ -46,6 +46,30 @@
       "revId": "6db61f844df55f952d683155bea5fcd57fe1725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee2b5c4d_c24bbe1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T17:41:37Z",
+      "side": 1,
+      "message": "Actually, fields are indexed by default.",
+      "parentUuid": "8d3f2581_3ffbd000",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "6db61f844df55f952d683155bea5fcd57fe1725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
