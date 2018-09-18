@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef99841_6dda5dd0",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T22:18:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this to the common Metric class. This way, all the other metrics can later enforce it by updating Metric._set() method.\nAnd it\u0027ll also help with test coverage :-)",
+      "range": {
+        "startLine": 551,
+        "startChar": 6,
+        "endLine": 551,
+        "endChar": 39
+      },
+      "revId": "93db626262c86052820a23e836d163a7e3aab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
