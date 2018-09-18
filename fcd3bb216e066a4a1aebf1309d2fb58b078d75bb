@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2314abc_c52ba518",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-18T22:43:55Z",
+      "side": 1,
+      "message": "self.register_metrics() ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "fcd3bb216e066a4a1aebf1309d2fb58b078d75bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
