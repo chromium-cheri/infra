@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5585e9c8_842c8321",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T21:38:50Z",
+      "side": 1,
+      "message": "returning test_suite_search seems a little bit hacky, I think splitting the function can help avoid that.",
+      "parentUuid": "32f23e20_6db6f96f",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5013f7a2_01227301",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 3
@@ -64,6 +88,29 @@
         "startChar": 36,
         "endLine": 41,
         "endChar": 47
+      },
+      "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e13624d_6321f662",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-18T21:38:50Z",
+      "side": 1,
+      "message": "Comments need to be updated to reflect test_suite_search.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 80
       },
       "revId": "196ba7b1c09d7944f4e540366dc424cb5cea24b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
