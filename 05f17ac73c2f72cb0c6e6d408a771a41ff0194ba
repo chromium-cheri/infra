@@ -46,6 +46,30 @@
       "revId": "05f17ac73c2f72cb0c6e6d408a771a41ff0194ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e61c4634_0b22bdb3",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T00:42:56Z",
+      "side": 1,
+      "message": "CL description not updated",
+      "parentUuid": "4643919b_6f984f6a",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "05f17ac73c2f72cb0c6e6d408a771a41ff0194ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
