@@ -70,6 +70,29 @@
       "revId": "6db61f844df55f952d683155bea5fcd57fe1725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d89085c8_9606887f",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-18T17:41:59Z",
+      "side": 1,
+      "message": "It seems better to mention the assumption: all gtests are in suite.test format, while other tests are not.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "6db61f844df55f952d683155bea5fcd57fe1725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
