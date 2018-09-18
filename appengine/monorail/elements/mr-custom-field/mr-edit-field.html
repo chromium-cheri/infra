@@ -1,0 +1,20 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../shared/mr-helpers.html">
+
+<dom-module id="mr-edit-field">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+      input {
+        @apply --mr-custom-field-styles;
+      }
+    </style>
+    <input id="editInput" value$="[[_initialValue]]" />
+  </template>
+  <script src="./mr-edit-field.js"></script>
+<dom-module>

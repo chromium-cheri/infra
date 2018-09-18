@@ -1,0 +1,75 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../shared/field-types.html">
+
+<link rel="import" href="./mr-edit-field.html">
+<link rel="import" href="./mr-date-field.html">
+<link rel="import" href="./mr-enum-field.html">
+<link rel="import" href="./mr-int-field.html">
+<link rel="import" href="./mr-str-field.html">
+<link rel="import" href="./mr-user-field.html">
+<link rel="import" href="./mr-url-field.html">
+
+<dom-module id="mr-custom-field">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+    </style>
+    <template is="dom-if" if="[[_fieldIsDate(type)]]">
+      <mr-date-field
+        id="dateField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-date-field>
+    </template>
+    <template is="dom-if" if="[[_fieldIsEnum(type)]]">
+      <mr-enum-field
+        id="enumField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+        options="[[options]]"
+      ></mr-enum-field>
+    </template>
+    <template is="dom-if" if="[[_fieldIsInt(type)]]">
+      <mr-int-field
+        id="intField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-int-field>
+    </template>
+    <template is="dom-if" if="[[_fieldIsStr(type)]]">
+      <mr-str-field
+        id="strField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-str-field>
+    </template>
+    <template is="dom-if" if="[[_fieldIsUser(type)]]">
+      <mr-user-field
+        id="userField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-user-field>
+    </template>
+    <template is="dom-if" if="[[_fieldIsUrl(type)]]">
+      <mr-url-field
+        id="urlField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-url-field>
+    </template>
+
+    <template is="dom-if" if="[[_fieldIsOther(type)]]">
+      <mr-edit-field
+        id="urlField"
+        multi="[[multi]]"
+        initialValues="[[initialValues]]"
+      ></mr-edit-field>
+    </template>
+  </template>
+  <script src="./mr-custom-field.js"></script>
+<dom-module>

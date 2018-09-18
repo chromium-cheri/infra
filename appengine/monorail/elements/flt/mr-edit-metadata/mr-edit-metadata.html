@@ -1,14 +1,14 @@
 <link rel="import" href="../../../bower_components/polymer/polymer.html">
 <link rel="import" href="../../redux/redux-mixin.html">
 <link rel="import" href="../../redux/selectors.html">
-<link rel="import" href="./mr-edit-field.html">
+<link rel="import" href="../../mr-custom-field/mr-custom-field.html">
 
 <dom-module id="mr-edit-metadata">
   <template>
     <style>
       :host {
         display: block;
-        --mr-edit-field-styles: {
+        --mr-custom-field-styles: {
           box-sizing: border-box;
           width: 100%;
           padding: 0.25em 4px;
@@ -16,7 +16,7 @@
       }
       select,
       input {
-        @apply --mr-edit-field-styles;
+        @apply --mr-custom-field-styles;
       }
       label {
         font-weight: bold;
@@ -96,37 +96,37 @@
 
         <template is="dom-if" if="[[!isApproval]]">
           <label for="ownerInput" on-click="_clickLabelForCustomInput">Owner:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="ownerInput"
             type="USER_TYPE"
             initial-values="[[_wrapList(ownerName)]]"
-          ></mr-edit-field>
+          ></mr-custom-field>
 
           <label for="ccInput" on-click="_clickLabelForCustomInput">CC:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="ccInput"
             type="USER_TYPE"
             initial-values="[[_mapUserRefsToNames(cc)]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
 
           <label for="componentsInput" on-click="_clickLabelForCustomInput">Components:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="componentsInput"
             type="STR_TYPE"
             initial-values="[[_mapComponentRefsToNames(components)]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
         </template>
 
         <template is="dom-if" if="[[_and(isApprover, isApproval)]]">
           <label for="approversInput" on-click="_clickLabelForCustomInput">Approvers:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="approversInput"
             type="USER_TYPE"
             initial-values="[[_mapUserRefsToNames(approvers)]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
         </template>
 
         <template is="dom-repeat" items="[[fieldDefs]]" as="field">
@@ -138,38 +138,37 @@
           >
             [[field.fieldRef.fieldName]]:
           </label>
-          <mr-edit-field
+          <mr-custom-field
             hidden$="[[_fieldIsHidden(showNicheFields, field.isNiche)]]"
             id$="[[_idForField(field.fieldRef.fieldName)]]"
-            name="[[field.fieldRef.fieldName]]"
             type="[[field.fieldRef.type]]"
             options="[[_optionsForField(projectConfig.labelDefs, field.fieldRef.fieldName)]]"
             initial-values="[[_valuesForField(_fieldValueMap, field.fieldRef.fieldName)]]"
             multi="[[field.isMultivalued]]"
-          ></mr-edit-field>
+          ></mr-custom-field>
         </template>
 
         <template is="dom-if" if="[[!isApproval]]">
           <label for="blockedOnInput" on-click="_clickLabelForCustomInput">Blocked on:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="blockedOnInput"
             initial-values="[[_mapBlockerRefsToIdStrings(blockedOn, projectName)]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
 
           <label for="blockingInput" on-click="_clickLabelForCustomInput">Blocking:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="blockingInput"
             initial-values="[[_mapBlockerRefsToIdStrings(blocking, projectName)]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
 
           <label for="labelsInput" on-click="_clickLabelForCustomInput">Labels:</label>
-          <mr-edit-field
+          <mr-custom-field
             id="labelsInput"
             initial-values="[[labelNames]]"
             multi
-          ></mr-edit-field>
+          ></mr-custom-field>
         </template>
 
         <span></span>

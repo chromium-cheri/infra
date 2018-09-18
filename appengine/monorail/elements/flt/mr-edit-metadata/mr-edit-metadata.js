@@ -100,9 +100,8 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
         Polymer.dom(this.root).querySelector('#approversInput').reset();
       }
     } else {
-      Polymer.dom(this.root).querySelectorAll('mr-edit-field').forEach((el) => {
-        el.reset();
-      });
+      Polymer.dom(this.root).querySelectorAll(
+        'mr-custom-field').forEach((el) => el.reset());
     }
   }
 

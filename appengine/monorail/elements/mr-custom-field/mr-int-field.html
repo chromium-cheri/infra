@@ -1,0 +1,20 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../shared/mr-helpers.html">
+
+<dom-module id="mr-int-field">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+    </style>
+    <template is="dom-if" if="[[multi]]">
+    </template>
+    <input hidden$="[[multi]]">
+    </input>
+  </template>
+  <script src="./mr-int-field.js"></script>
+<dom-module>

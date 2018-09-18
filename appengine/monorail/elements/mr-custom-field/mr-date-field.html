@@ -1,0 +1,21 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../shared/mr-helpers.html">
+<link rel="import" href="./mr-edit-field.html">
+
+<dom-module id="mr-date-field">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+    </style>
+    <template is="dom-if" if="[[multi]]">
+    </template>
+    <input hidden$="[[multi]]">
+    </input>
+  </template>
+  <script src="./mr-date-field.js"></script>
+<dom-module>
