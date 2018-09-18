@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "855fa710_8779064e",
+        "filename": "appengine/monorail/templates/framework/user-bar.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-18T17:55:33Z",
+      "side": 0,
+      "message": "If you\u0027re deleting this element, you could delete static/js/framework/framework-accountmenu.js and the \u003cscript\u003e tags that load it.",
+      "revId": "9d7d52432c7ce4373162b75eb1c84f7b1c3f8e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

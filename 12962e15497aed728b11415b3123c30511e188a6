@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fe5eac9_5439cefc",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-18T17:55:33Z",
+      "side": 1,
+      "message": "Just curious, why are we using the hidden$\u003d... pattern here as opposed to dom-if?",
+      "revId": "12962e15497aed728b11415b3123c30511e188a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
