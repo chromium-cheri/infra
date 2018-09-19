@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd392a8_384bff09",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-19T06:33:33Z",
+      "side": 1,
+      "message": "(optional) I feel it would be better to log objectId also. However, if you\u0027re OK, I don\u0027t object.",
+      "revId": "bb677360585f23062415abcfdde503d9aeb1d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
