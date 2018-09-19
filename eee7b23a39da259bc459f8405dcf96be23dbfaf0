@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9971b13e_0307eb88",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-19T20:44:02Z",
+      "side": 1,
+      "message": "This line is only half shown on the UI without scrolling https://screenshot.googleplex.com/xps3DdP9X4P.png",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 228
+      },
+      "revId": "eee7b23a39da259bc459f8405dcf96be23dbfaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
