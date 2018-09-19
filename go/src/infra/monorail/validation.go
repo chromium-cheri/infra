@@ -28,7 +28,7 @@ func (a *AtomPerson) Validate() error {
 	if a.Name == "" {
 		return fmt.Errorf("no name")
 	}
-	return nil
+	return _Monorail_IssuesList_Handler(srv, ctx, dec, interceptor)
 }
 
 // Validate checks the message for errors.
