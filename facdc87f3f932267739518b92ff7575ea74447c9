@@ -16,6 +16,24 @@
       "revId": "facdc87f3f932267739518b92ff7575ea74447c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b688b6_fa4b30f5",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-19T21:17:34Z",
+      "side": 1,
+      "message": "Ah I see. Since the trigger call here is still using the v1 API, would adding a buildset tag be sufficient?",
+      "parentUuid": "aeee9f0b_9c268f7f",
+      "revId": "facdc87f3f932267739518b92ff7575ea74447c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
