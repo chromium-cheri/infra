@@ -11,9 +11,11 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"math/rand"
 	"net/http"
 	"path"
 	"strings"
+	"time"
 
 	"cloud.google.com/go/storage"
 	pubsub "google.golang.org/api/pubsub/v1"
@@ -29,10 +31,15 @@ type Req struct {
 }
 
 func init() {
+	rand.Seed(time.Now().UnixNano())
 	http.Handle("/_ah/push-handlers/pubsub", http.HandlerFunc(pubsubHandler))
 }
 
 func pubsubHandler(w http.ResponseWriter, req *http.Request) {
+	if rand.Intn(10) != 0 {
+		fmt.Fprintln(w, "OK")
+		return
+	}
 	ctx := appengine.NewContext(req)
 	body, err := ioutil.ReadAll(req.Body)
 	if err != nil {
