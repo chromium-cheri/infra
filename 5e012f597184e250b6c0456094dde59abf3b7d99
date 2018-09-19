@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76874a7_a3f377d1",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "It would be better if this could be integrated with the call to ListStatuses that is done for autocomplete.  As is, this causes two identical pRPC calls.  You could leave a TODO for that.",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbabf90_2a8777b4",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "Let\u0027s also take this opportunity to stop offering an empty status in this part of the UI.   It should include a \u0027---\u0027 option only if the current selected value \u003d\u003d\u003d \u0027\u0027, otherwise don\u0027t even include it.   When it is include it, let\u0027s explain it as \u0027--- (clear status)\u0027.",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b62509_9899fe15",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "Some existing issues already have oddball status values, and they could still be set to oddball values in the future via the API or inbound email.  Also, over time, the configuration of the project will change and some previously used status values could be phased out even though there are still issues with that status.   E.g., I see issues with status Moved, Unknown, and Unassigned in /p/chromium.  So, if the selected value is not any of the well-known open or closed statuses, there should still be an option to keep that value (and it should be in the open group).",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6afd6e_166a45af",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "The fact that there is no initial value here is probably the cause of problem (3).  TKR_currentFormValues() is called to make a snapshot of all form field values, and that happens before the value of this \u003cselect\u003e is set.  Then later when it is set, it does not match the empty value, which makes TKR_isDirty() return true.",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844f4260_9e91580c",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "This \u003cth class\u003d\"vt\"\u003e\u003cth\u003e looks like the cause of problem (1).  I wonder why this problem was not previously visible?",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da26100_b3c1a4a3",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T22:58:04Z",
+      "side": 1,
+      "message": "We sill need the _acof(event) call.  I think that is the cause of problem (2).",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
