@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "338150ed_99a55e6f",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T23:00:28Z",
+      "side": 1,
+      "message": "Whoops, actually, it should be \"--- (empty status)\" to be a noun rather than a verb.",
+      "parentUuid": "acbabf90_2a8777b4",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88b62509_9899fe15",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 8
