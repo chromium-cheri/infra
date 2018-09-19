@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8b33a6_f746ab40",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:50:28Z",
+      "side": 1,
+      "message": "Fix Predator code too.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc8df96_9ab88020",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:50:28Z",
+      "side": 1,
+      "message": "Use the one from dashboard_util instead?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f54997_834070ca",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:50:28Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26361ba5_2ffabe96",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:50:28Z",
+      "side": 1,
+      "message": "Add comment to explain that these are for forward paging",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 18
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eba0ceb_8d5e78eb",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:50:28Z",
+      "side": 1,
+      "message": "Add comment to explain that these are for reverse/backward paging",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 18
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
