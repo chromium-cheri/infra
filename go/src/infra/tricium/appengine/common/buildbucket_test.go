@@ -27,27 +27,34 @@ func TestParametersJSON(t *testing.T) {
 			CipdVersion: "live",
 			Properties:  "{\"enable\":\"all\"}",
 		}}
-		gerrit := map[string]string{
-			"gerrit_project":   "infra",
-			"gerrit_change":    "ChangeId",
-			"gerrit_cl_number": "1234",
-			"gerrit_patch_set": "2",
+		patch := PatchDetails{
+			GitilesHost:    "https://chromium.googlesource.com",
+			GitilesProject: "infra",
+			GerritHost:     "https://chromium-review.googlesource.com",
+			GerritProject:  "infra",
+			GerritChange:   "12345~2~chromium",
+			GerritCl:       "12345",
+			GerritPatch:    "2",
 		}
-		actual_bytes, err := swarmingParametersJSON(w, recipe, gerrit)
+		actual_bytes, err := swarmingParametersJSON(w, recipe, patch)
 		So(err, ShouldBeNil)
 		actual := make(map[string]interface{})
 		err = json.Unmarshal([]byte(actual_bytes), &actual)
 		So(err, ShouldBeNil)
 		expected := map[string]interface{}{
 			"builder_name": "tricium",
+			"gerrit_change": map[string]interface{}{
+				"change":   float64(12345),
+				"host":     "https://chromium-review.googlesource.com",
+				"patchset": float64(2),
+				"project":  "infra",
+			},
+			"gitiles_commit": map[string]interface{}{
+				"host":    "https://chromium.googlesource.com",
+				"project": "infra",
+			},
 			"properties": map[string]interface{}{
 				"enable": "all",
-				"gerrit_props": map[string]interface{}{
-					"gerrit_project":   "infra",
-					"gerrit_change":    "ChangeId",
-					"gerrit_cl_number": "1234",
-					"gerrit_patch_set": "2",
-				},
 			},
 			"swarming": map[string]interface{}{
 				"override_builder_cfg": map[string]interface{}{

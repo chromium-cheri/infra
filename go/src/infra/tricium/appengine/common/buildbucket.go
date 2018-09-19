@@ -7,6 +7,7 @@ package common
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 
 	"go.chromium.org/luci/buildbucket/proto"
 	bbapi "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
@@ -49,7 +50,7 @@ func (s buildbucketServer) Trigger(c context.Context, params *TriggerParameters)
 		return nil, errors.Annotate(err, "buildbucket client function must be a recipe").Err()
 	}
 
-	parametersJSON, err := swarmingParametersJSON(params.Worker, recipe, params.GerritProps)
+	parametersJSON, err := swarmingParametersJSON(params.Worker, recipe, params.Patch)
 	if err != nil {
 		return nil, err
 	}
@@ -116,8 +117,8 @@ func (s buildbucketServer) Collect(c context.Context, params *CollectParameters)
 	return result, nil
 }
 
-func swarmingParametersJSON(worker *admin.Worker, recipe *admin.Worker_Recipe, gerritProps map[string]string) (string, error) {
-	// Prepare swarming overrides.
+func swarmingParametersJSON(worker *admin.Worker, recipe *admin.Worker_Recipe, patch PatchDetails) (string, error) {
+	// Set up properties.
 	properties := make(map[string]interface{})
 	if recipe.Recipe.Properties != "" {
 		err := json.Unmarshal([]byte(recipe.Recipe.Properties), &properties)
@@ -125,10 +126,35 @@ func swarmingParametersJSON(worker *admin.Worker, recipe *admin.Worker_Recipe, g
 			return "", errors.Annotate(err, "failed to unmarshal").Err()
 		}
 	}
-	properties["gerrit_props"] = gerritProps
+
+	cl, err := strconv.ParseInt(patch.GerritCl, 10, 0)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to parse CL").Err()
+	}
+	p, err := strconv.ParseInt(patch.GerritPatch, 10, 0)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to parse patchset").Err()
+	}
+
+	// Set up GerritChange properties.
+	gerritChange := buildbucketpb.GerritChange{
+		Host:     patch.GerritHost,
+		Project:  patch.GerritProject,
+		Change:   cl,
+		Patchset: p,
+	}
+
+	// Set up Gitiles properties.
+	gitilesCommit := buildbucketpb.GitilesCommit{
+		Host:    patch.GitilesHost,
+		Project: patch.GitilesProject,
+	}
+
 	parameters := map[string]interface{}{
-		"builder_name": "tricium",
-		"properties":   properties,
+		"builder_name":   "tricium",
+		"properties":     properties,
+		"gerrit_change":  gerritChange,
+		"gitiles_commit": gitilesCommit,
 		"swarming": map[string]interface{}{
 			"override_builder_cfg": map[string]interface{}{
 				"dimensions": worker.Dimensions,
