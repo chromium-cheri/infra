@@ -16,6 +16,47 @@
       "revId": "24e037cad16668781a7b181ef3558ac4b9e39c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7063ef_a6ee12f8",
+        "filename": "third_party_packages/automake/0001-relocatable.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-19T23:25:23Z",
+      "side": 1,
+      "message": "yeah, it turns out there\u0027s a bug in the automake patch (noted below). Noted in CL description.",
+      "parentUuid": "b6b6d900_f159814a",
+      "revId": "24e037cad16668781a7b181ef3558ac4b9e39c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a11085b9_a249bb3b",
+        "filename": "third_party_packages/automake/0001-relocatable.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-19T23:25:23Z",
+      "side": 1,
+      "message": "quote type matters :) (`$DATADIR` was getting used as a literal)",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "24e037cad16668781a7b181ef3558ac4b9e39c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
