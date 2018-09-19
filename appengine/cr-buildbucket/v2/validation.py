@@ -9,6 +9,7 @@ being validated per thread. It is used to construct a path to an invalid field
 value.
 """
 
+import collections
 import contextlib
 import re
 import threading
@@ -181,6 +182,8 @@ def validate_update_build_request(req):
         req.build, 'steps', lambda step: validate_step(step, step_names)
     )
 
+    validate_steps_tree(req.build)
+
 
 def validate_step(step, names):
   """Validates a step within a build; checks uniqueness against names param.
@@ -194,8 +197,14 @@ def validate_step(step, names):
       step.status == common_pb2.STATUS_UNSPECIFIED):
     _err('must have buildbucket.v2.Status that is not STATUS_UNSPECIFIED')
 
-  if (step.status >= common_pb2.STARTED) ^ step.HasField('start_time'):
-    _err('must have both or neither start_time and an at least started status')
+  if step.status in [common_pb2.STARTED, common_pb2.SUCCESS, common_pb2.FAILURE
+                    ] and not step.HasField('start_time'):
+    _enter_err('start_time', 'required')
+  elif step.status < common_pb2.STARTED and step.HasField('start_time'):
+    _enter_err(
+        'start_time', 'invalid for status %s',
+        common_pb2.Status.Name(step.status)
+    )
 
   if bool(step.status & common_pb2.ENDED_MASK) ^ step.HasField('end_time'):
     _err('must have both or neither end_time and a terminal status')
@@ -206,6 +215,155 @@ def validate_step(step, names):
 
   log_names = set()
   _check_repeated(step, 'logs', lambda log: validate_log(log, log_names))
+
+
+class StepNode(object):
+  """Stores step_pb2.Step along with children nodes mapping name->StepNode.
+
+  Example:
+  Given steps with names:
+    a
+    a|b
+    a|b|c
+    a|b|d
+    a|e
+  the corresponding StepNodes look roughly (mod actual step content) like:
+    a: StepNode("a", children={
+        "b": StepNode("b", children={
+            "c": StepNode("a|b|c", children={}),
+            "d": StepNode("a|b|d", children={})}),
+        "e": StepNode("a|e", children={}),
+    })
+  """
+
+  def __init__(self, step):
+    self.step = step
+    self.children = collections.OrderedDict()
+
+  @property
+  def children_list(self):
+    return self.children.values()
+
+  def __str__(self):  # pragma: no cover
+    return 'Step("%s", %s, children: %s)' % (
+        self.step.name, common_pb2.Status.Name(self.step.status),
+        str({tok: str(self.children[tok]) for tok in self.children})
+    )
+
+
+class BuildNode(object):
+  """Stores build_pb2.Build with steps as StepNodes."""
+
+  def __init__(self, build):
+    self.build = build
+    self.step_nodes = collections.OrderedDict()
+
+  @property
+  def steps_list(self):
+    return self.step_nodes.values()
+
+  def __str__(self):  # pragma: no cover
+    return str({tok: str(self.step_nodes[tok]) for tok in self.step_nodes})
+
+
+def validate_steps_tree(build):
+  """Validates build's step statuses by generating and checking each subtree."""
+  build_node = BuildNode(build)
+
+  # Generate StepNode tree for each step in build.
+  for step in build.steps:
+    name_path = step.name.split('|')
+    depth = len(name_path)
+
+    # Check if we're a top-level parent. (name_path must have at least one token
+    # due to earlier truish check of names.) If we are, define the node, else
+    # that node should already have been defined.
+    if depth == 1:
+      build_node.step_nodes[name_path[0]] = StepNode(step)
+      continue
+
+    if name_path[0] not in build_node.step_nodes:
+      _err('missing all steps up to %s', step.name)
+
+    # Walk the path formed by the tokens in step.name. Each intermediate node
+    # should already have been defined.
+    step_node = build_node.step_nodes[name_path[0]]
+    for tok in name_path[1:-1]:
+      if tok not in step_node.children:
+        _err(
+            'missing intermediate steps between %s and %s', step_node.step.name,
+            step.name
+        )
+
+      step_node = step_node.children[tok]
+
+    # At the end of the path, define the node.
+    step_node.children[name_path[-1]] = StepNode(step)
+
+  _check_repeated(build_node, 'steps_list', validate_steps_subtree)
+
+
+def _check_status_consistency(parent, child):
+  """Returns whether the given statuses are consistent."""
+  statuses = [
+      common_pb2.SUCCESS,  # best
+      common_pb2.FAILURE,
+      common_pb2.INFRA_FAILURE,
+      common_pb2.CANCELED,  # worst
+  ]
+  p, c = parent.status, child.status
+
+  if p == common_pb2.SCHEDULED:
+    _enter_err('status', 'inconsistent with having children')
+
+  if not bool(c & common_pb2.ENDED_MASK) and p != common_pb2.STARTED:
+    _enter_err(
+        'status', 'must be STARTED with non-terminal child %s (%s)', child.name,
+        common_pb2.Status.Name(c)
+    )
+
+  if p in statuses and c in statuses and statuses.index(p) < statuses.index(c):
+    _enter_err(
+        'status', '%s "better" than child step %s\'s status %s',
+        common_pb2.Status.Name(p), child.name, common_pb2.Status.Name(c)
+    )
+
+
+def _check_timing_consistency(parent, child):
+  """Returns whether the relative start and end times are consistent."""
+
+  child_start = child.start_time.ToDatetime(
+  ) if child.HasField('start_time') else None
+  child_end = child.end_time.ToDatetime(
+  ) if child.HasField('end_time') else None
+
+  if parent.HasField('start_time'):
+    parent_start = parent.start_time.ToDatetime()
+    with _enter('start_time'):
+      if child_start and parent_start > child_start:
+        _err('cannot follow child %s\'s start time', child.name)
+      if child_end and parent_start > child_end:
+        _err('cannot follow child %s\'s end time', child.name)
+
+  if parent.HasField('end_time'):
+    parent_end = parent.end_time.ToDatetime()
+    with _enter('end_time'):
+      if child_start and parent_end < child_start:
+        _err('cannot precede child %s\'s start time', child.name)
+      if child_end and parent_end < child_end:
+        _err('cannot precede child %s\'s end time', child.name)
+
+
+def validate_steps_subtree(step_node):
+  """Validates relative fields of parent and child nodes in the step tree."""
+  step = step_node.step
+  for child_node in step_node.children_list:
+    child = child_node.step
+    _check_status_consistency(step, child)
+    _check_timing_consistency(step, child)
+
+  if step_node.children_list:
+    _check_repeated(step_node, 'children_list', validate_steps_subtree)
 
 
 def validate_log(log, names):
