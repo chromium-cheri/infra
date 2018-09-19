@@ -46,6 +46,75 @@
       "revId": "3dffd2a22e5996c8aa7057b12e79e9793015cd5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c143aeb0_cfedb1dc",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:31:54Z",
+      "side": 1,
+      "message": "collapsed?",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "3dffd2a22e5996c8aa7057b12e79e9793015cd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d3418a3_8634f034",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:31:54Z",
+      "side": 1,
+      "message": "Use polymer instead \u003cdom is\u003d\"if\"\u003e",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "3dffd2a22e5996c8aa7057b12e79e9793015cd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf07f73_401311b4",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:31:54Z",
+      "side": 1,
+      "message": "collapsed?",
+      "range": {
+        "startLine": 99,
+        "startChar": 34,
+        "endLine": 99,
+        "endChar": 42
+      },
+      "revId": "3dffd2a22e5996c8aa7057b12e79e9793015cd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
