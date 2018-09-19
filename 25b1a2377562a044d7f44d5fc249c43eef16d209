@@ -16,6 +16,41 @@
       "revId": "25b1a2377562a044d7f44d5fc249c43eef16d209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719f4054_784cb9ce",
+        "filename": "appengine/monorail/.testcoveragerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T23:19:39Z",
+      "side": 1,
+      "message": "Yep, that sounds like a good plan.  You could leave a # TODO() comment here saying to remove this when we get close to 100% coverage throughout both product and test code.  It might be a long time.",
+      "parentUuid": "6d4f30cb_d665e2b8",
+      "revId": "25b1a2377562a044d7f44d5fc249c43eef16d209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f04732_41ae3717",
+        "filename": "appengine/monorail/sitewide/test/usercommits_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-19T23:19:39Z",
+      "side": 1,
+      "message": "I think this test was previously able to pass because it lacks a call to self.mox.VerifyAll().  In fact, it looks like several test methods lack that call.  When using mox, that call should always be at the end of each test method.",
+      "revId": "25b1a2377562a044d7f44d5fc249c43eef16d209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
