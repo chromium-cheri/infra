@@ -22,6 +22,30 @@
       "revId": "6ce0e33c73fc01e30f119212ed2f08476787eadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b99e3a_556f087c",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T22:20:37Z",
+      "side": 1,
+      "message": "oops, sorry, you do need api.file.ensure_directory on this whole dir.",
+      "parentUuid": "42ab2f05_2a17cf26",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "6ce0e33c73fc01e30f119212ed2f08476787eadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
