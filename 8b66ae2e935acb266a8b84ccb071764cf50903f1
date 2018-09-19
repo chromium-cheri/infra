@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f4af97_17583502",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T22:03:10Z",
+      "side": 1,
+      "message": "well, or vpython in the PATH. On LUCI bots, it\u0027s the latter.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "8b66ae2e935acb266a8b84ccb071764cf50903f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aed5225_5e1732eb",
+        "filename": "build/packages/flatten_buildbucket_cfg.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T22:03:10Z",
+      "side": 1,
+      "message": "Oh, I like this trick -- but eager to learn what iannucci@ thinks.",
+      "revId": "8b66ae2e935acb266a8b84ccb071764cf50903f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
