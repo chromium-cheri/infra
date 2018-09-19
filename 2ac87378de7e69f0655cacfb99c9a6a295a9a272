@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2364b0db_ba38aadd",
+        "filename": "third_party_packages/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-19T22:43:17Z",
+      "side": 1,
+      "message": "Is this correct?",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "2ac87378de7e69f0655cacfb99c9a6a295a9a272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be54d0f_ced81fe3",
+        "filename": "third_party_packages/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-19T22:43:17Z",
+      "side": 1,
+      "message": "Why not use native patching ability?",
+      "revId": "2ac87378de7e69f0655cacfb99c9a6a295a9a272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b67cf15_e8742aff",
+        "filename": "third_party_packages/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-19T22:43:17Z",
+      "side": 1,
+      "message": "\u003e \"bulid\" is a possible misspelling of \"build\".\n\nPlease Fix",
+      "parentUuid": "5d5be57d_4106f3be",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "2ac87378de7e69f0655cacfb99c9a6a295a9a272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
