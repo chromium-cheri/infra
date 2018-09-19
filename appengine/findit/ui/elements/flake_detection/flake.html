@@ -1,4 +1,5 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-button/paper-button.html">
 <link rel="import" href="/ui/elements/flake_detection/grouped-occurrences.html">
 
 
@@ -22,6 +23,11 @@
         background-color: #4285F4;
         color: #FFF;
       }
+
+      #btn_toggle {
+        float: right;
+        color: #4285F4;
+      }
     </style>
     <table>
         <tr>
@@ -39,6 +45,7 @@
         </template>
     </table>
     <br>
+    <paper-button noink id="btn_toggle" on-tap="toggleShowMore">COLLAPSE ALL</paper-button><br>
     <table width="100%">
       <tr>
         <th width="15%">Occurred at</th>
@@ -46,10 +53,11 @@
         <th width="55%">Original Test Name</th>
       </tr>
     </table>
-    <template is="dom-repeat" items="{{flake_json.occurrences}}">
-      <grouped-occurrences
+    <template id="occurrences" is="dom-repeat" items="{{flake_json.occurrences}}">
+      <grouped-occurrences class="group"
           group_by_field = {{item.group_by_field}}
-          grouped_occurrences={{item.occurrences}}>
+          grouped_occurrences={{item.occurrences}}
+          show-more=[[showMore]]>
       </grouped-occurrences>
     </template>
   </template>
@@ -64,12 +72,34 @@
           flake_json: {
             type: Object
           },
+          showMore: {
+            type: Boolean,
+            value: true
+          }
         },
 
         hasBug: function(flake) {
           return (flake.flake_issue != null &&
           flake.flake_issue.issue_id != null);
+        },
+
+        // Event handlers.
+        toggleShowMore: function (e) {
+          this.showMore = !this.showMore;
+
+          // Change btn_toggle text
+          if (!this.showMore) {
+            this.$.btn_toggle.textContent = 'EXPAND ALL';
+          } else {
+            this.$.btn_toggle.textContent = 'COLLAPSE ALL';
+          }
+
+          // Expand/collapse grouped occurrences
+          for (i=0; i<len(this.$.occurrences); i++) {
+            this.$.occurrences.set(i+'.showMore', this.showMore);
+          }
         }
+
       });
     })();
   </script>
