@@ -20,6 +20,7 @@ To build a new package for all platforms:
 DEPS = [
   'conda',
   'depot_tools/cipd',
+  'recipe_engine/buildbucket',
   'recipe_engine/file',
   'recipe_engine/path',
   'recipe_engine/platform',
@@ -58,8 +59,8 @@ def RunSteps(api):
       tags = {
         'buildbot_build': '%s/%s/%s' % (
             api.properties['mastername'],
-            api.properties['buildername'],
-            api.properties['buildnumber']),
+            api.buildbucket.build.builder.builder,
+            api.buildbucket.build.number),
         'conda': CONDA_VERSION.replace('.', '-'),
       }
       api.cipd.register(
