@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b6d863_c0130647",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-19T08:25:12Z",
+      "side": 1,
+      "message": "Will you write down ptype.Timestamp is supported in BigQuery?\n\nIn https://chromium-review.googlesource.com/c/infra/infra/+/1218246, you mentioned that it is difficult to search data with Duration and you decided to use float instead.  I was not sure why you chose Timestamp here until I listened Timestamp type is handled as timestmap in BQ.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "aa819e8972fdea8ff490ad2feb7c26b93d8d8e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
