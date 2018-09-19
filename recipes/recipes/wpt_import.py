@@ -25,6 +25,7 @@ DEPS = [
   'recipe_engine/path',
   'recipe_engine/properties',
   'recipe_engine/python',
+  'recipe_engine/runtime',
   'recipe_engine/step',
 ]
 
@@ -73,22 +74,41 @@ def RunSteps(api):
   with new_branch('update_wpt'):
     script = blink_dir.join('tools', 'wpt_import.py')
     args = [
-      '--auto-update',
-      '--auto-file-bugs',
-      '--auth-refresh-token-json',
-      '/creds/refresh_tokens/blink-w3c-test-autoroller',
       '--credentials-json',
       '/creds/json/wpt-import.json',
-      '--monorail-auth-json',
-      '/creds/service_accounts/service-account-wpt-monorail-api.json',
     ]
+    if api.runtime.is_experimental:
+      # LUCI
+      # TODO(robertma): Remove this when the migration is completed.
+      args.append('--verbose')
+    else:
+      # BuildBot
+      args += [
+        # TODO(robertma): Move these to LUCI once we flip the switch.
+        '--auto-update',
+        '--auto-file-bugs',
+        # The following are only needed on BuildBot:
+        '--auth-refresh-token-json',
+        '/creds/refresh_tokens/blink-w3c-test-autoroller',
+        '--monorail-auth-json',
+        '/creds/service_accounts/service-account-wpt-monorail-api.json',
+      ]
+
     try:
-      with create_dummy_home() as temp_home:
-        with api.context(cwd=blink_dir,
-                         # Override GCE creds detection of git-cl.
-                         env={'SKIP_GCE_AUTH_FOR_GIT': '1', 'HOME': temp_home}):
+      if api.runtime.is_experimental:
+        # LUCI
+        with api.context(cwd=blink_dir):
           api.python('Import changes from WPT to Chromium', script, args,
                      venv=True)
+      else:
+        # BuildBot
+        with create_dummy_home() as temp_home:
+          with api.context(cwd=blink_dir,
+                           # Override GCE creds detection of git-cl.
+                           env={'SKIP_GCE_AUTH_FOR_GIT': '1',
+                                'HOME': temp_home}):
+            api.python('Import changes from WPT to Chromium', script, args,
+                       venv=True)
     finally:
       git_cl_issue_link(api)
 
@@ -125,6 +145,17 @@ def GenTests(api):
           mastername='chromium.infra.cron',
           buildername='wpt-importer',
           slavename='fake-slave') +
+      api.step_data(
+          'git cl issue',
+          api.json.output({'issue': None, 'issue_url': None})))
+
+  yield (
+      api.test('wpt-import-without-issue_experimental') +
+      api.properties(
+          mastername='chromium.infra.cron',
+          buildername='wpt-importer',
+          slavename='fake-slave') +
+      api.runtime(is_luci=True, is_experimental=True) +
       api.step_data(
           'git cl issue',
           api.json.output({'issue': None, 'issue_url': None})))
