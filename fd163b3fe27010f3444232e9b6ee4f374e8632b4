@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf92d89_1509bfe2",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "doesn\u0027t explain that it is required by status",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff80cac_37cf2d28",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "please make it a global var. currently this allocates memory each time it runs",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3c2815_a3e95f11",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "%r because step name can have spaces, quotes, etc\nsame below",
+      "range": {
+        "startLine": 321,
+        "startChar": 59,
+        "endLine": 321,
+        "endChar": 61
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a48676_f5603d4a",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "is \"better\"",
+      "range": {
+        "startLine": 327,
+        "startChar": 23,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e568da_f9c97c14",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "looks like this is all the code the benefits from building the tree above. Then, I think, the same thing cam be achieved by far less complexity. Essentially we only need to know parent of a step, if it exists.\n\nwe could just iterate over steps, build a name-\u003e step mapping, and for each step lookup its parent (it must be already be there). so no need for BuildNode, StepNode, etc. Then these two calls could be a part of validate_step and validate_step could be called from the loop. Same name-\u003estep mapping could be used to check uniquness and enforce (parent precedes child) rule.\n\nalso note that _check_repeated calls are incorrect: they use indexes that users wouldn\u0027t understand",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 42
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f203092_9f6b0fe9",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T23:36:05Z",
+      "side": 1,
+      "message": "this should be a in a separate CL. Please send it to Andrii and Vadim",
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
