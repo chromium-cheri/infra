@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36ade13_1174c8e8",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-19T18:58:24Z",
+      "side": 1,
+      "message": "Could you also bump the version? E.g. to 1.4.1, since it\u0027s a minor change.",
+      "range": {
+        "startLine": 201,
+        "startChar": 16,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "89a02f2ea45665427f400c400f2a4fa1a9dd813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
