@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b73e239_f8e1ba39",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:12:16Z",
+      "side": 1,
+      "message": "ordering? Your call.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702a7114_95af07fc",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:12:16Z",
+      "side": 1,
+      "message": "need updating too.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e353c643_7cad516e",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T23:12:16Z",
+      "side": 1,
+      "message": "add comment to explain why reverse the ordering.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
