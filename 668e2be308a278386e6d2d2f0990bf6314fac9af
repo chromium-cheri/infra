@@ -22,6 +22,30 @@
       "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b67624_cc128a5a",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-19T16:56:19Z",
+      "side": 1,
+      "message": "I\u0027m not so sure how we can link this on the UI directly. But I think we also need to update https://sites.google.com/corp/chromium.org/cat/findit to add a page for Flake Detection.",
+      "parentUuid": "71fa8efb_36b1809f",
+      "range": {
+        "startLine": 46,
+        "startChar": 100,
+        "endLine": 46,
+        "endChar": 111
+      },
+      "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
