@@ -11,9 +11,11 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"math/rand"
 	"net/http"
 	"path"
 	"strings"
+	"time"
 
 	"cloud.google.com/go/storage"
 	pubsub "google.golang.org/api/pubsub/v1"
@@ -29,11 +31,17 @@ type Req struct {
 }
 
 func init() {
+	rand.Seed(time.Now().UnixNano())
 	http.Handle("/_ah/push-handlers/pubsub", http.HandlerFunc(pubsubHandler))
 }
 
 func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
+	if rand.Intn(10) != 0 {
+		fmt.Fprintln(w, "OK")
+		log.Debugf(ctx, "request is skipped.")
+		return
+	}
 	body, err := ioutil.ReadAll(req.Body)
 	if err != nil {
 		http.Error(w, "failed to read body request", http.StatusBadRequest)
