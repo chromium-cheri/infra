@@ -34,6 +34,24 @@
       "revId": "facdc87f3f932267739518b92ff7575ea74447c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5524ab_9a6f15fb",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-19T21:27:30Z",
+      "side": 1,
+      "message": "Context is that Josh is migrating the Fuchsia recipes to use this, and the Tricium recipes are the only blocker left.",
+      "parentUuid": "59b688b6_fa4b30f5",
+      "revId": "facdc87f3f932267739518b92ff7575ea74447c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
