@@ -78,8 +78,7 @@
 
       [if-any page_perms.EditIssue page_perms.EditIssueStatus]
        <tr><th><label for="statusedit">Status:</label></th><td class="inplace" colspan="2">
-            <input type="text" id="statusedit" style="width:16em" autocomplete="off"
-                   name="status" value="[initial_status]">
+            <select id="statusedit" name="status"></select>
             <span id="merge_area" style="margin-left:1em;">
                Merge into issue:
                <input type="text" id="merge_into" name="merge_into" style="width: 5em"
@@ -339,12 +338,7 @@ runOnLoad(function() {
     });
   }
   if ($("statusedit")) {
-    $("statusedit").addEventListener("focus", function(event) {
-      _acof(event);
-    });
-    $("statusedit").addEventListener("keyup", function(event) {
-      return _confirmNovelStatus($("statusedit"));
-    });
+    _loadStatusSelect("[projectname]", "statusedit", "[initial_status]");
   }
 
   var _idsToAddDefaultListeners = [[]
