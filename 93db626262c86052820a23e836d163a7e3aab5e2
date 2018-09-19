@@ -22,6 +22,30 @@
       "revId": "93db626262c86052820a23e836d163a7e3aab5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6159abc7_301ee724",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-19T00:07:06Z",
+      "side": 1,
+      "message": "Do you mean also moving the implementation? (i.e. self_enable_cumulative_set?) - I assume yes.",
+      "parentUuid": "bef99841_6dda5dd0",
+      "range": {
+        "startLine": 551,
+        "startChar": 6,
+        "endLine": 551,
+        "endChar": 39
+      },
+      "revId": "93db626262c86052820a23e836d163a7e3aab5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
