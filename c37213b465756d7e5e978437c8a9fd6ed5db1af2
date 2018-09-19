@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddeb7df8_f6651c0b",
+        "filename": "build/packages/flatten_buildbucket_cfg.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-19T23:12:46Z",
+      "side": 1,
+      "message": "nit: let\u0027s make it infra/tools/flatten_buildbucket_cfg\n\ninfra/* is kind of too top level",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "c37213b465756d7e5e978437c8a9fd6ed5db1af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
