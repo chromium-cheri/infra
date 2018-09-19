@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "349554aa_0ee68414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-19T04:14:59Z",
+      "side": 1,
+      "message": "nit but I suggest something like \"samples 10% of requests\" or so.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "6b26163d8ed819781e5dc684291966290669a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "615e0cee_b1c35179",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +36,29 @@
       "writtenOn": "2018-09-19T04:08:08Z",
       "side": 1,
       "message": "Could you write down:\n- How many requests comes?\n- What percent do we keep?",
+      "revId": "6b26163d8ed819781e5dc684291966290669a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f507b9_c680228f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-19T04:14:59Z",
+      "side": 1,
+      "message": "maybe sampling?",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 33
+      },
       "revId": "6b26163d8ed819781e5dc684291966290669a4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "5c27e396_d978741c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-19T04:14:59Z",
+      "side": 1,
+      "message": "Just curious but do we have any estimations for this?",
+      "parentUuid": "cee5bd2c_ad837b0e",
+      "revId": "6b26163d8ed819781e5dc684291966290669a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53bba1aa_88b6ccc2",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 2
@@ -47,6 +111,24 @@
       "writtenOn": "2018-09-19T04:04:01Z",
       "side": 1,
       "message": "Better to call rand.Seed in init.",
+      "revId": "6b26163d8ed819781e5dc684291966290669a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5027b71_44349c74",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-09-19T04:14:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "53bba1aa_88b6ccc2",
       "revId": "6b26163d8ed819781e5dc684291966290669a4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
