@@ -14,6 +14,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/ptypes"
+
 	npb "infra/appengine/chromium_build_stats/ninjaproto"
 )
 
@@ -470,6 +472,9 @@ func StatsByType(steps []Step, weighted map[string]time.Duration, typeOf func(St
 	return stats
 }
 
+// TimeStampNow is ptypes function name
+var timeStampNow = ptypes.TimestampNow
+
 // ToProto converts ninjalog to structs of protocol buffer.
 func ToProto(info *NinjaLog) []*npb.NinjaTask {
 	var ninjaTasks []*npb.NinjaTask
@@ -487,6 +492,7 @@ func ToProto(info *NinjaLog) []*npb.NinjaTask {
 				EndDurationSec:   s.End.Seconds(),
 			},
 			WeightedDurationSec: weightedTime[s.Out].Seconds(),
+			CreatedAt:           timeStampNow(),
 		}
 		sort.Strings(ninjalog.LogEntry.Outputs)
 		ninjaTasks = append(ninjaTasks, ninjalog)
