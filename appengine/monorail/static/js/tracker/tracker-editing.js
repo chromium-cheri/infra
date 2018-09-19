@@ -1566,6 +1566,49 @@ function onUpdateNoteResponse(event) {
 
 
 /**
+ * Load the status select element with possible project statuses.
+ */
+function TKR_loadStatusSelect(projectName, selectId, selected) {
+  const projectRequestMessage = {
+    project_name: projectName};
+  const statusesPromise = window.prpcClient.call(
+      'monorail.Projects', 'ListStatuses', projectRequestMessage);
+  statusesPromise.then(statusesResponse => {
+    const jsonData = TKR_convertStatuses(statusesResponse);
+    let statusSelect = document.getElementById(selectId);
+    if (jsonData.open.length > 0) {
+      let openGroup = createStatusGroup('Open', jsonData.open, selected);
+      // Add a no-value option.
+      let clearOption = document.createElement('option');
+      clearOption.value = '';
+      clearOption.textContent = '---';
+      clearOption.setAttribute('aria-label', 'empty status')
+      clearOption.selected = (selected === '') ? true : false;
+      openGroup.appendChild(clearOption);
+
+      statusSelect.appendChild(openGroup);
+    }
+    if (jsonData.closed.length > 0) {
+      statusSelect.appendChild(createStatusGroup("Closed", jsonData.closed, selected));
+    }
+  })
+}
+
+function createStatusGroup(groupName, options, selected) {
+  let groupElement = document.createElement('optgroup')
+  groupElement.label = groupName;
+  options.forEach(option => {
+    let opt = document.createElement('option');
+    opt.value = option.name;
+    opt.selected = (selected === option.name) ? true : false;
+    opt.textContent = option.doc ? `${option.name} = ${option.doc}` : option.name;
+    groupElement.appendChild(opt);
+  })
+  return groupElement;
+}
+
+
+/**
  * Generate DOM for a filter rules preview section.
  */
 function renderFilterRulesSection(section_id, heading, value_why_list) {
