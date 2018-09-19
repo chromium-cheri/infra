@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f48c79fb_00ae2afc",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-19T17:26:38Z",
+      "side": 1,
+      "message": "extra nit: \\n after gitHome, since gitHome and docker vars are logically in different groups",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "b8821c411a81c950d1bde68858498dc1489e9511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99962381_83e0ff02",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-19T17:26:38Z",
+      "side": 1,
+      "message": "need also to delete ac.dockerConfig and ac.dockerTmpDir dirs",
+      "range": {
+        "startLine": 267,
+        "startChar": 23,
+        "endLine": 267,
+        "endChar": 28
+      },
+      "revId": "b8821c411a81c950d1bde68858498dc1489e9511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5eca341_f125410c",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-19T17:26:38Z",
+      "side": 1,
+      "message": "nit: add docker here too",
+      "range": {
+        "startLine": 380,
+        "startChar": 24,
+        "endLine": 380,
+        "endChar": 83
+      },
+      "revId": "b8821c411a81c950d1bde68858498dc1489e9511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
