@@ -15,6 +15,8 @@ DATE_FORMAT = '%Y-%m-%d'
 PAGE_SIZE = 100
 _PREVIOUS = 'previous'
 _NEXT = 'next'
+_ASC = 'asc'
+_DESC = 'desc'
 
 
 def GetStartAndEndDates(start_date=None, end_date=None):
@@ -64,14 +66,22 @@ def GetPagedResults(query,
   cursor = Cursor(urlsafe=cursor) if cursor else None
 
   if direction.lower() == _PREVIOUS:
-    for order_property in order_properties:
-      query = query.order(order_property)
+    for order_property, order in order_properties:
+      if order == _DESC:
+        query = query.order(order_property)
+      if order == _ASC:
+        query = query.order(-order_property)
     entities, next_cursor, more = query.fetch_page(
         page_size, start_cursor=cursor.reversed())
     entities.reverse()
   else:
-    for order_property in order_properties:
-      query = query.order(-order_property)
+    # for order_property in order_properties:
+    #   query = query.order(-order_property)
+    for order_property, order in order_properties:
+      if order == _DESC:
+        query = query.order(-order_property)
+      if order == _ASC:
+        query = query.order(order_property)
     entities, next_cursor, more = query.fetch_page(
         page_size, start_cursor=cursor)
 

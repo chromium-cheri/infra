@@ -196,6 +196,10 @@ indexes:
     direction: asc
   - name: last_occurred_time
     direction: asc
+  - name: normalized_step_name
+    direction: desc
+  - name: test_label_name
+    direction: desc
 
 - kind: Flake
   properties:
@@ -204,6 +208,10 @@ indexes:
     direction: desc
   - name: last_occurred_time
     direction: desc
+  - name: normalized_step_name
+    direction: asc
+  - name: test_label_name
+    direction: asc
 
 - kind: Flake
   properties:
@@ -212,6 +220,10 @@ indexes:
     direction: asc
   - name: last_occurred_time
     direction: asc
+  - name: normalized_step_name
+    direction: desc
+  - name: test_label_name
+    direction: desc
 
 - kind: Flake
   properties:
@@ -220,6 +232,10 @@ indexes:
     direction: desc
   - name: last_occurred_time
     direction: desc
+  - name: normalized_step_name
+    direction: asc
+  - name: test_label_name
+    direction: asc
 
 # For query on tree closures.
 - kind: TreeClosure

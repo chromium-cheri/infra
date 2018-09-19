@@ -10,6 +10,8 @@ from model.flake.flake_issue import FlakeIssue
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
+_ASC = 'asc'
+_DESC = 'desc'
 
 
 def _GetFlakesByTestFilter(test_name, luci_project):
@@ -63,8 +65,17 @@ class RankFlakes(BaseHandler):
           Flake.false_rejection_count_last_week > 0)
       flakes, prev_cursor, cursor = dashboard_util.GetPagedResults(
           flake_query,
+          # order_properties=[
+          #   Flake.false_rejection_count_last_week, Flake.last_occurred_time
+          # ],
+          # asc_order_properties=[
+          #   Flake.normalized_step_name, Flake.test_label_name
+          # ],
           order_properties=[
-              Flake.false_rejection_count_last_week, Flake.last_occurred_time
+            (Flake.false_rejection_count_last_week, _DESC),
+            (Flake.last_occurred_time, _DESC),
+            (Flake.normalized_step_name, _ASC),
+            (Flake.test_label_name, _ASC),
           ],
           cursor=self.request.get('cursor'),
           direction=self.request.get('direction').strip(),
