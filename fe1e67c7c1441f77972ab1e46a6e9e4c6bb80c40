@@ -140,6 +140,29 @@
       "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6487df3a_23f1069e",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-19T22:51:25Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as \u0027\\w\u0027? Same behind.",
+      "range": {
+        "startLine": 15,
+        "startChar": 39,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
