@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2f1a15a7_d331c29a",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T22:51:26Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cc8df96_9ab88020",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 1
@@ -62,6 +85,29 @@
       "range": {
         "startLine": 68,
         "startChar": 10,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "c91abd44c3d7647b1e06f38e423610c21994ea95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c511dd1_a4e89ece",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T22:51:26Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
         "endLine": 73,
         "endChar": 14
       },
