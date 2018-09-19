@@ -1558,6 +1558,43 @@ function onUpdateNoteResponse(event) {
 
 
 /**
+ * Load the status select element with possible project statuses.
+ */
+function TKR_loadStatusSelect(projectName, selectId, selected) {
+  selected = selected || "";
+  const projectRequestMessage = {
+    project_name: projectName};
+  const statusesPromise = window.prpcClient.call(
+      'monorail.Projects', 'ListStatuses', projectRequestMessage);
+  statusesPromise.then(statusesResponse => {
+    const jsonData = TKR_convertStatuses(statusesResponse);
+    let statusSelect = document.getElementById(selectId);
+    if (jsonData.open.length > 0) {
+      statusSelect.appendChild(createStatusGroup("Open", jsonData.open, selected));
+    }
+    if (jsonData.closed.length > 0) {
+      statusSelect.appendChild(createStatusGroup("Closed", jsonData.closed, selected));
+    }
+  })
+}
+
+function createStatusGroup(groupName, options, selected) {
+  let groupElement = document.createElement('optgroup')
+  groupElement.label = groupName;
+  options.forEach(option => {
+    let opt = document.createElement('option');
+    opt.value = option.name;
+    if (selected === option.name) {
+      opt.selected = true;
+    }
+    opt.textContent = `${option.name} = ${option.doc}`;
+    groupElement.appendChild(opt);
+  })
+  return groupElement;
+}
+
+
+/**
  * Generate DOM for a filter rules preview section.
  */
 function renderFilterRulesSection(section_id, heading, value_why_list) {

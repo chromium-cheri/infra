@@ -51,8 +51,7 @@
 
    <tr><th width="10%">Status:</th><td colspan="2">
         [include "issue-bulk-operator-part.ezt" "statusenter" ""]
-        <input id="statusenter" autocomplete="off" style="width: 12em"
-               name="status" value="[initial_status]">
+	<select id="statusenter" name="status"></select>
         <span id="merge_area" style="margin-left:2em;">
                Merge into issue:
                <input type="text" id="merge_into" name="merge_into" style="width: 5em"
@@ -377,12 +376,9 @@ function _ignoreWidgetIfOpIsClear(selectEl, inputID) {
 $("bulk_form").addEventListener("submit", bulkOnSubmit);
 
 if ($("statusenter")) {
-  $("statusenter").addEventListener("focus", function(event) {
-    _acof(event);
-  });
+  _loadStatusSelect("[projectname]", "statusenter", "[initial_status]");
   $("statusenter").addEventListener("keyup", function(event) {
     _checkAutoClear(event.target, "op_statusenter");
-    return _confirmNovelStatus(event.target);
   });
 }
 if ($("ownerenter")) {
