@@ -163,6 +163,30 @@
       "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd75978_89827e2b",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:52:06Z",
+      "side": 1,
+      "message": "ash, nvm, I missed the first part [a-zA-Z_]",
+      "parentUuid": "924445bf_88478c67",
+      "range": {
+        "startLine": 15,
+        "startChar": 50,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
