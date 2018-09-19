@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b62318_651a962f",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-19T22:18:14Z",
+      "side": 1,
+      "message": "/ might not be the single separator.\n\nI\u0027d suggest using regex matching to enforce this. Since the suite name and test name are C++ identifier, it\u0027s better to use a whitelist charset.",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "32a6841e152bde7cd1b2a0273aee289584042cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
