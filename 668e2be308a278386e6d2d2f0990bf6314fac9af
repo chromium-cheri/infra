@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71fa8efb_36b1809f",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T16:48:17Z",
+      "side": 1,
+      "message": "Users would wonder what constitutes an occurrence, I think we should also link to the documentation somewhere on the UI: https://chromium.googlesource.com/infra/infra/+/master/appengine/findit/docs/flake_detector.md#term-definitions, where do you suggest is the best place?",
+      "range": {
+        "startLine": 46,
+        "startChar": 100,
+        "endLine": 46,
+        "endChar": 111
+      },
+      "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
