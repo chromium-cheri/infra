@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "e169dd55_87468505",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-19T07:50:09Z",
+      "side": 1,
+      "message": "Can I ask you to revive original timestampNow when return from test?\n\n```\noriginalTimestampNow :\u003d timestampNow\ndefer func() {\n  timestampNow \u003d originalTimestampNow\n}()\ntimestampNow \u003d ...\n```",
+      "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "949d5ae0_89cbeeac",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 6
