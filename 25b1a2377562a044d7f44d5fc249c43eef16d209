@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4f30cb_d665e2b8",
+        "filename": "appengine/monorail/.testcoveragerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-19T22:41:26Z",
+      "side": 1,
+      "message": "I made this so one can more easily see what is missing for test files. \nThough it has to be manually run, so it won\u0027t stop regressions getting through.\nIt would be nice if we could get to 100% coverage for all source files (probably through liberal use of # pragma: no cover) so we can just include everything in the main coverage file.\n\nWDYT?",
+      "revId": "25b1a2377562a044d7f44d5fc249c43eef16d209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
