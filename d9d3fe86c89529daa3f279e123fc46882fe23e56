@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d268342_0ff38dce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T23:12:37Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e \u0027api.buildbucket.build.builder.builder\u0027.count(\u0027build\u0027)\nOut[19]: 4\n\nI think that\u0027s too long :( can we expose as top-level api.buildbucket.buildername?",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "d9d3fe86c89529daa3f279e123fc46882fe23e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
