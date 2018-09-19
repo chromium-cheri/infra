@@ -46,6 +46,53 @@
       "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbe5116_3504881f",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T17:26:16Z",
+      "side": 1,
+      "message": "I think this is not explanatory enough, should we provide more details? Something like:\n\"Number of a flake\u0027s occurrences, and each occurrence corresponds to a test failure that caused some CL to be incorrectly rejected.\" WDYT?",
+      "range": {
+        "startLine": 46,
+        "startChar": 80,
+        "endLine": 46,
+        "endChar": 111
+      },
+      "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d668c42_e1f8be5b",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T17:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1b67624_cc128a5a",
+      "range": {
+        "startLine": 46,
+        "startChar": 100,
+        "endLine": 46,
+        "endChar": 111
+      },
+      "revId": "668e2be308a278386e6d2d2f0990bf6314fac9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
