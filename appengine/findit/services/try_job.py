@@ -305,11 +305,12 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
   # configure the recipe, 'mastername' may still be used by some code paths and
   # bucket is the logical successor to mastername.
   properties['mastername'] = tryserver_mastername
+  import pdb; pdb.set_trace()
 
   try_job = buildbucket_client.TryJob(
       tryserver_mastername, tryserver_buildername, properties, [],
-      additional_parameters, cache_name, dimensions,
-      CreatePubSubCallback(runner_id))
+      additional_parameters, cache_name, dimensions)
+      #CreatePubSubCallback(runner_id))
   swarmbot_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
   error, build = buildbucket_client.TriggerTryJobs([try_job])[0]
 

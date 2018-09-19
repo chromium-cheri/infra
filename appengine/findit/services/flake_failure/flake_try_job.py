@@ -337,12 +337,12 @@ def ScheduleFlakeTryJob(parameters, runner_id):
   if error:
     raise exceptions.RetryException(error.message, error.reason)
 
-  try_job = UpdateTryJob(master_name, builder_name, step_name, test_name,
-                         parameters.revision, build_id)
+  #try_job = UpdateTryJob(master_name, builder_name, step_name, test_name,
+  #                       parameters.revision, build_id)
 
   # Create a corresponding FlakeTryJobData entity to capture as much metadata as
   # early as possible.
-  CreateTryJobData(build_id, try_job.key, parameters.analysis_urlsafe_key,
-                   runner_id)
+  #CreateTryJobData(build_id, try_job.key, parameters.analysis_urlsafe_key,
+  #                 runner_id)
 
   return build_id
