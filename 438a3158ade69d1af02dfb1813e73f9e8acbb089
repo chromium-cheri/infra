@@ -67,6 +67,29 @@
       "revId": "438a3158ade69d1af02dfb1813e73f9e8acbb089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2674ca_1b224eb4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-09-19T06:34:07Z",
+      "side": 1,
+      "message": "Can I ask you to use created_at for this field name?",
+      "range": {
+        "startLine": 50,
+        "startChar": 28,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "438a3158ade69d1af02dfb1813e73f9e8acbb089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
