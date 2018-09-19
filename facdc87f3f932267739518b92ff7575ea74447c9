@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeee9f0b_9c268f7f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-19T20:55:14Z",
+      "side": 1,
+      "message": "this is noop. There is nothing interpreting these parameters.\n\nin v1 api, gitiles commit and gerrit change are specified via \"buildset\" tags\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/cr-buildbucket/doc/index.md#buildset-tag\n\nalternatively, wait for v2 api which will accept the protos that you define above",
+      "revId": "facdc87f3f932267739518b92ff7575ea74447c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
