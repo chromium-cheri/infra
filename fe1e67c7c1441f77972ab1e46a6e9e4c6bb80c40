@@ -187,6 +187,30 @@
       "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc782dcf_bf58c7b3",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-19T22:56:08Z",
+      "side": 1,
+      "message": "Yes, I used [a-zA-Z0-9] to highlight the difference from [a-zA-Z], but maybe it\u0027s obvious, changed back to \\w.",
+      "parentUuid": "6487df3a_23f1069e",
+      "range": {
+        "startLine": 15,
+        "startChar": 39,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "fe1e67c7c1441f77972ab1e46a6e9e4c6bb80c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
