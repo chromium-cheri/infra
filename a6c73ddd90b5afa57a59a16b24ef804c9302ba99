@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc08ae8a_b5ad9284",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-19T03:55:05Z",
+      "side": 1,
+      "message": "This may be nondeterministic: https://stackoverflow.com/questions/42491226/is-json-stringify-deterministic-in-v8\nIn Python, we explicitly sort by fields first, and then use the result (a list of tuples) as a key.",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7325879e_e3f46fdf",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-19T03:55:05Z",
+      "side": 1,
+      "message": "This won\u0027t work for distributions. A distribution (of both kinds) stores its value as a more complex object - see https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/distribution.py?l\u003d124\u0026rcl\u003d504d7766c993310cf1b4e7972fc6a764e4491d1b\n\nAdding a value for it would mean finding the right bucket to increment, adding it to the sum, and incrementing the counter (of points added). For non-cumulative distribution, the best practice is to build a separate \"Distribution\" object and setting it as a value to the metric (so the value change is atomic - you wouldn\u0027t want to send a partial distribution). Basically, you\u0027d want to reimplement the logic for distributions from one of the existing ts_mon clients.\n\nThe backend (in https://crrev.com/c/1217470) is going to expect the distribution\u0027s value to be an object with the appropriate fields: https://chromium.googlesource.com/infra/infra/+/refs/changes/70/1217470/11/appengine_module/gae_ts_mon/handlers.py#173",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 0
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa2739f_b36d14dd",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-19T03:55:05Z",
+      "side": 1,
+      "message": "The logic still doesn\u0027t seem quite what I\u0027d expect.\nThe desired behavior is to keep sending the metrics every 60s, regardless of whether they were updated or not. If intermediate (unchanging) points are missing, the graph can only interpolate between two points far apart, rather than showing a constant line with a jump. This is losing precision and possibly important information (e.g. exactly when some event happened).",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
