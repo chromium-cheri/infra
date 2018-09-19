@@ -79,7 +79,9 @@
 
       <tr [if-any page_perms.EditIssue page_perms.EditIssueStatus][else]style="display:none;"[end]><th width="10%"><label for="statusenter">Status:</label></th>
        <td class="inplace">
-        <input type="text" id="statusenter" autocomplete="off" style="width:16em"
+       <select id="statusenter" name="status">
+       </label>
+        <input type="text" id="statusente" autocomplete="off" style="width:16em"
                name="status" value="[initial_status]" aria-autocomplete="list" role="combobox">
        </td>
       </tr>
@@ -293,12 +295,7 @@ runOnLoad(function() {
     });
   }
   if ($("statusenter")) {
-    $("statusenter").addEventListener("focus", function(event) {
-      _acof(event);
-    });
-    $("statusenter").addEventListener("keyup", function(event) {
-      return _confirmNovelStatus(event.target);
-    });
+    _loadStatusSelect('[projectname]')
   }
 
   if ($("submit_btn")) {
