@@ -121,6 +121,29 @@
       "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b46ffb39_7ad46346",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-19T08:00:00Z",
+      "side": 1,
+      "message": "What is this `query`? I couldn\u0027t catch.\n\n\nHow about rephrasing like this:\n```\ncreated_at indicates the timestamp when the NinjaTask is uploaded to BigQuery.\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
