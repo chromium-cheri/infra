@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ff59bfb_12db52aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-19T07:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c52a4bf_0b256cea",
+      "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96d3bb3a_baa44443",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8075e1_428975d8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-19T07:55:14Z",
+      "side": 1,
+      "message": "I see. Renames function.",
+      "parentUuid": "96d3bb3a_baa44443",
+      "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -67,6 +103,24 @@
       "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082fff17_0752879a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1298873
+      },
+      "writtenOn": "2018-09-19T07:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949d5ae0_89cbeeac",
+      "revId": "88d22d44e79e4b5a39df44eead1b1a77e983aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
