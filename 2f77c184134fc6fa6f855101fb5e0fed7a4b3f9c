@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f782a11_8f3697e7",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T03:20:25Z",
+      "side": 1,
+      "message": "please use recipe_engine/cipd",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "2f77c184134fc6fa6f855101fb5e0fed7a4b3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82836d0_13652dcb",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T03:20:25Z",
+      "side": 1,
+      "message": "[\u0027cache\u0027].join(\u0027builder\u0027, ...\nwould be better.",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "2f77c184134fc6fa6f855101fb5e0fed7a4b3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6638d55_23b0b59a",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T03:20:25Z",
+      "side": 1,
+      "message": "tbh, i\u0027d have expected cipd recipe module to do this, but oh well.",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "2f77c184134fc6fa6f855101fb5e0fed7a4b3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1feecdb3_9786be80",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-19T03:20:25Z",
+      "side": 1,
+      "message": "for debugging this is fine, but do you really want to run this in prod?\nconsider defining PROPERTY, defaulting to \u0027stable\u0027 and in cr-buildbucket-dev.cfg overriding it to \u0027latest\u0027.",
+      "range": {
+        "startLine": 16,
+        "startChar": 68,
+        "endLine": 16,
+        "endChar": 74
+      },
+      "revId": "2f77c184134fc6fa6f855101fb5e0fed7a4b3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
