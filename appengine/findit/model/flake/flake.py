@@ -24,7 +24,7 @@ def _GetTestSuiteName(normalized_test_name):
     The test suite name if it's gtest, otherwise None.
   """
   test_name_split = normalized_test_name.split('.')
-  if len(test_name_split) == 2:
+  if len(test_name_split) == 2 and '/' not in test_name_split[0]:
     return test_name_split[0]
 
   return None
