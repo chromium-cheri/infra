@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "380323c0_d9c69c55",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-20T17:56:27Z",
+      "side": 1,
+      "message": "Awesome! Here\u0027s a more general tutorial on Web Components (lit-element adds some quality of life improvements to them), which I think might be a good starting point to guide you through your learning: https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements \n\nPlease feel free to ask lots of questions and also feel free to schedule time with me over VC if you need any help!",
+      "parentUuid": "ccb5575e_b7a2a47b",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87f1a00e_4c6aed20",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
         "patchSetId": 7
