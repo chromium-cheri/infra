@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6c7a3d1_46c5643a",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T19:30:57Z",
+      "side": 1,
+      "message": "This hash is wrong, it needs to be 0655bac8c4634b473040cfd80edd9e43f0997499\n\nhttps://chromium.googlesource.com/infra/infra/packages/infra_libs/+/0655bac8c4634b473040cfd80edd9e43f0997499",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "743ff6ecca1543559eedbcb764936c04e6f06e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
