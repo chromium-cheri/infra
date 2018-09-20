@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9e61849_315f33f4",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-20T00:05:51Z",
+      "side": 1,
+      "message": "I\u0027ll keep them as is.",
+      "parentUuid": "5b73e239_f8e1ba39",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702a7114_95af07fc",
         "filename": "appengine/findit/gae_libs/dashboard_util.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6def2e85_894f0a0f",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-20T00:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702a7114_95af07fc",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e353c643_7cad516e",
         "filename": "appengine/findit/gae_libs/dashboard_util.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d98d94a_700bdf0f",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-20T00:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e353c643_7cad516e",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "ed9c37d58dfdfb22e4c4cc4a1bd268ffb3763147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
