@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c89a34d_a309c5fa",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-20T23:18:13Z",
+      "side": 1,
+      "message": "Update the comments? Looks like the time is for step_metadata instead of just canonical step name.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "50a662175205e6fc1bca76ba7ceb494d79400c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368ce6b5_d0f40493",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-20T23:18:13Z",
+      "side": 1,
+      "message": "What is try_job_id? Do you mean build id?",
+      "range": {
+        "startLine": 337,
+        "startChar": 27,
+        "endLine": 337,
+        "endChar": 37
+      },
+      "revId": "50a662175205e6fc1bca76ba7ceb494d79400c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bc7e07_54eb88fe",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-20T23:18:13Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 15
+      },
+      "revId": "50a662175205e6fc1bca76ba7ceb494d79400c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d90a64_e81e91c4",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-20T23:18:13Z",
+      "side": 1,
+      "message": "please fix.",
+      "parentUuid": "393fc7bc_67d2d360",
+      "range": {
+        "startLine": 383,
+        "startChar": 13,
+        "endLine": 383,
+        "endChar": 21
+      },
+      "revId": "50a662175205e6fc1bca76ba7ceb494d79400c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
