@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1893ca0_292848da",
+        "filename": "go/src/infra/tools/wct/wct.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-20T17:18:41Z",
+      "side": 1,
+      "message": "It\u0027s safer here to use https://golang.org/pkg/html/template/ and something like\n{{ range .Suites }} ... {{ . }} ... {{ end }}\nin the html template file instead of the placeholder string.",
+      "revId": "af743af6b4a4550210352ed6058c832b333e955c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
