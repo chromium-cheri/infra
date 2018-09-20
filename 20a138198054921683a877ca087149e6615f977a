@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b9fad89_75946c00",
+        "filename": "appengine_module/gae_ts_mon/__init__.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T22:16:17Z",
+      "side": 1,
+      "message": "Please move it up together with the other infra_libs import.",
+      "parentUuid": "ada1f36c_57a88cf0",
+      "revId": "20a138198054921683a877ca087149e6615f977a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e25ac2e_3eb253e6",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T22:16:17Z",
+      "side": 1,
+      "message": "nit: I\u0027d use body.get(\u0027metrics\u0027, {}), to avoid unnecessary 500s. Or add another check above for \u0027metrics\u0027 in body.",
+      "range": {
+        "startLine": 151,
+        "startChar": 29,
+        "endLine": 151,
+        "endChar": 44
+      },
+      "revId": "20a138198054921683a877ca087149e6615f977a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9196d8_b7c0ae3f",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T22:16:17Z",
+      "side": 1,
+      "message": "nit (really minor - feel free to ignore): ideally, we\u0027d also validate that the start_time is not in the future, and not in some ridiculous past (e.g. not more than a month ago). This would reduce the potential surface of attack, at least for fuzzers, and help us keep good metrics in case of a client bug.",
+      "range": {
+        "startLine": 165,
+        "startChar": 40,
+        "endLine": 165,
+        "endChar": 69
+      },
+      "revId": "20a138198054921683a877ca087149e6615f977a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26781b3_10a44099",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T22:16:17Z",
+      "side": 1,
+      "message": "Please add dist_value.buckets.update(value.get(\u0027buckets\u0027, {})).\nIt\u0027s update() instead of assignment because this way the client only needs to transmit just the buckets with values.",
+      "revId": "20a138198054921683a877ca087149e6615f977a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e36b0ee_cd97e9e7",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T22:16:17Z",
+      "side": 1,
+      "message": "This also needs to send some bucket values (a dict {\u003cbucket number\u003e: \u003ccount\u003e}).",
+      "revId": "20a138198054921683a877ca087149e6615f977a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
