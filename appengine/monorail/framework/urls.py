@@ -88,9 +88,6 @@ HOTLIST_DETAIL = '/details'
 HOTLIST_RERANK_JSON = '/rerank'
 HOTLIST_NEW_NOTES_JSON = '/updatenote'
 
-# URL of JSON feed for the "My hotlists" menu
-USER_HOTLISTS_JSON = '/hosting/hotlists'
-
 # URLs of issue tracker project pages
 ISSUE_APPROVAL = '/issues/approval'
 ISSUE_LIST = '/issues/list'
