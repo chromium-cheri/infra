@@ -94,6 +94,30 @@
       "revId": "89a02f2ea45665427f400c400f2a4fa1a9dd813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d8d0ff5_b5e4661c",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-20T17:58:11Z",
+      "side": 1,
+      "message": "Does that mean bumped in a separate CL? Not a problem!",
+      "parentUuid": "d12e234f_cc4ba96d",
+      "range": {
+        "startLine": 201,
+        "startChar": 16,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "89a02f2ea45665427f400c400f2a4fa1a9dd813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
