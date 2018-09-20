@@ -35,7 +35,7 @@ const (
 	failedBuildPrefix = "Sample Failed Build:"
 	failedStepPrefix  = "Sample Failed Step:"
 	flakyTestPrefix   = "Sample Flaky Test:"
-	bugIDRegex        = "^(?i)Bug(:|=)(.*)"
+	bugIDRegex        = "^(?i)Bug(:|=|: chromium:)(.*)"
 )
 
 type gerritClientInterface interface {
@@ -100,7 +100,9 @@ func bugIDFromCommitMessage(m string) (string, error) {
 		matches := re.FindAllStringSubmatch(line, -1)
 		if len(matches) != 0 {
 			for _, m := range matches {
-				return strings.Replace(string(m[2]), " ", "", -1), nil
+				crbug := m[2]
+				crbug = strings.Replace(crbug, "chromium:", "", -1)
+				return strings.Replace(crbug, " ", "", -1), nil
 			}
 		}
 	}
