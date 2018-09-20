@@ -19,7 +19,6 @@ class MrMetadata extends ReduxMixin(Polymer.Element) {
       cc: Array,
       components: Array,
       fieldDefs: Array,
-      fieldValues: Array,
       fieldGroups: {
         type: Array,
         // TODO(zhangtiff): Remove this hardcoded data once backend custom

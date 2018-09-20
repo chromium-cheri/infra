@@ -18,17 +18,43 @@ const APPROVED_PHASE_MILESTONE_MAP = {
  * This is the component for a single phase.
  *
  */
-class MrPhase extends Polymer.Element {
+class MrPhase extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-phase';
   }
 
   static get properties() {
     return {
+      projectName: {
+        type: String,
+        statePath: 'projectName',
+      },
+      issueId: {
+        type: Number,
+        statePath: 'issueId',
+      },
       phaseName: String,
-      status: String,
-      target: Number,
+      // Posible values: Target, Approved, Launched
+      // TODO(zhangtiff): Compute this dynamically based on some attribute of
+      // the phase.
+      status: {
+        type: String,
+        value: 'Target',
+      },
+      target: {
+        type: Number,
+        computed: '_computeTarget(fieldValueMap)',
+      },
       approvals: Array,
+      fieldDefs: {
+        type: Array,
+        statePath: selectors.fieldDefsForPhases,
+      },
+      fieldValueMap: {
+        type: Object,
+        statePath: selectors.issueFieldValueMap,
+        value: () => {},
+      },
       _nextDate: {
         type: Date,
         computed: `_computeNextDate(phaseName, status, _milestoneData.mstones)`,
@@ -37,8 +63,59 @@ class MrPhase extends Polymer.Element {
         type: String,
         computed: '_computeDateDescriptor(status)',
       },
+      _setPhaseFields: {
+        type: Array,
+        computed: '_computeSetPhaseFields(fieldDefs, fieldValueMap)',
+      },
       _milestoneData: Object,
     };
+  }
+
+  edit() {
+    this.$.metadataForm.reset();
+    this.$.editPhase.open();
+  }
+
+  cancel() {
+    this.$.editPhase.close();
+  }
+
+  save() {
+    const data = this.$.metadataForm.getDelta();
+    let message = {
+      issueRef: {
+        projectName: this.projectName,
+        localId: this.issueId,
+      },
+    };
+    let delta = {};
+
+    const fieldValuesAdded = data.fieldValuesAdded || [];
+    const fieldValuesRemoved = data.fieldValuesRemoved || [];
+
+    if (fieldValuesAdded.length) {
+      delta['fieldValsAdd'] = data.fieldValuesAdded.map(
+        (fv) => Object.assign({phaseRef: {phaseName: this.phaseName}}, fv));
+    }
+
+    if (fieldValuesRemoved.length) {
+      delta['fieldValsRemove'] = data.fieldValuesRemoved.map(
+        (fv) => Object.assign({phaseRef: {phaseName: this.phaseName}}, fv));
+    }
+
+    if (data.comment) {
+      message['commentContent'] = data.comment;
+    }
+
+    if (Object.keys(delta).length > 0) {
+      message.delta = delta;
+    }
+
+    if (message.commentContent || message.delta) {
+      actionCreator.updateIssue(this.dispatch.bind(this), message);
+    }
+
+    this.cancel();
   }
 
   _computeNextDate(phaseName, status, data) {
@@ -60,6 +137,24 @@ class MrPhase extends Polymer.Element {
       return 'Launched on ';
     }
     return 'Due by ';
+  }
+
+  _computeSetPhaseFields(fieldDefs, fieldValueMap) {
+    return fieldDefs.filter((fd) => fieldValueMap.has(fd.fieldRef.fieldName));
+  }
+
+  _computeTarget(fieldValueMap) {
+    const targets = this._valuesForField(fieldValueMap, 'Target');
+    return targets.length ? targets[0] : undefined;
+  }
+
+  _isLastItem(l, i) {
+    return i >= l - 1;
+  }
+
+  _valuesForField(fieldValueMap, name) {
+    if (!fieldValueMap) return [];
+    return fieldValueMap.get(name) || [];
   }
 }
 customElements.define(MrPhase.is, MrPhase);
