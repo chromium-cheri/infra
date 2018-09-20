@@ -70,6 +70,30 @@
       "revId": "89a02f2ea45665427f400c400f2a4fa1a9dd813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d12e234f_cc4ba96d",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T17:51:24Z",
+      "side": 1,
+      "message": "err.. The version first needs to be bumped in packages/infra_libs, and the git hash would need to change. Then I\u0027d be able to roll the wheel (otherwise it won\u0027t install, since the version wouldn\u0027t match). Sorry for the hassle...",
+      "parentUuid": "04b27a6f_b5c65cf8",
+      "range": {
+        "startLine": 201,
+        "startChar": 16,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "89a02f2ea45665427f400c400f2a4fa1a9dd813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
