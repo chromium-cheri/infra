@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e954d4d_de1df251",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "a76874a7_a3f377d1",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acbabf90_2a8777b4",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 8
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "09db68c4_26a2cd7c",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "338150ed_99a55e6f",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88b62509_9899fe15",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 8
@@ -68,6 +104,24 @@
       "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d298160_da97a619",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b62509_9899fe15",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "713bfffa_b36fe197",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6afd6e_166a45af",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "844f4260_9e91580c",
         "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
         "patchSetId": 8
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "0e013cd4_b72d5f85",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "844f4260_9e91580c",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4da26100_b3c1a4a3",
         "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
         "patchSetId": 8
@@ -119,6 +209,24 @@
       "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223853ac_f6dd9e50",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-20T01:49:40Z",
+      "side": 1,
+      "message": "Done, but it needed to be _acrob() instead",
+      "parentUuid": "4da26100_b3c1a4a3",
+      "revId": "5e012f597184e250b6c0456094dde59abf3b7d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
