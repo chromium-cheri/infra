@@ -77,21 +77,23 @@
           <label for="summaryInput">Summary:</label>
           <input id="summaryInput" value$="[[summary]]" />
         </template>
-        <label for="statusInput">Status:</label>
+        <template is="dom-if" if="[[statuses.length]]">
+          <label for="statusInput">Status:</label>
 
-        <select id="statusInput">
-          <template is="dom-repeat" items="[[statuses]]">
-            <option
-              value$="[[item.status]]"
-              selected$="[[_computeIsSelected(status, item.status)]]"
-            >
-              [[item.status]]
-              <template is="dom-if" if="[[item.docstring]]">
-                - [[item.docstring]]
-              </template>
-            </option>
-          </template>
-        </select>
+          <select id="statusInput">
+            <template is="dom-repeat" items="[[statuses]]">
+              <option
+                value$="[[item.status]]"
+                selected$="[[_computeIsSelected(status, item.status)]]"
+              >
+                [[item.status]]
+                <template is="dom-if" if="[[item.docstring]]">
+                  - [[item.docstring]]
+                </template>
+              </option>
+            </template>
+          </select>
+        </template>
 
 
         <template is="dom-if" if="[[!isApproval]]">
