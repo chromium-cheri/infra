@@ -9,6 +9,7 @@ being validated per thread. It is used to construct a path to an invalid field
 value.
 """
 
+import collections
 import contextlib
 import re
 import threading
@@ -51,6 +52,14 @@ RESERVED_PROPERTY_PATHS = [
 
     # Populated from Build.input.experimental.
     ['$recipe_engine/runtime', 'is_experimental'],
+]
+
+# Step statuses, listed from best to worst and if applicable. See common.proto.
+TERMINAL_STATUSES = [
+    common_pb2.SUCCESS,  # best
+    common_pb2.FAILURE,
+    common_pb2.INFRA_FAILURE,
+    common_pb2.CANCELED,  # worst
 ]
 
 ################################################################################
@@ -176,26 +185,34 @@ def validate_update_build_request(req):
       _err('update only supports build.steps path currently')
 
   with _enter('build'):
-    step_names = set()
+    steps = collections.OrderedDict()
     _check_repeated(
-        req.build, 'steps', lambda step: validate_step(step, step_names)
+        req.build, 'steps', lambda step: steps_validator(step, steps)
     )
 
 
-def validate_step(step, names):
-  """Validates a step within a build; checks uniqueness against names param.
-  """
+def step_validator(step, steps):
+  """Validates internal consistency of a step and uniqueness of name."""
+
   _check_truth(step, 'name')
-  if step.name in names:
+  if step.name in steps:
     _enter_err('name', 'duplicate: %r', step.name)
-  names.add(step.name)
 
   if (step.status not in common_pb2.Status.values() or
       step.status == common_pb2.STATUS_UNSPECIFIED):
     _err('must have buildbucket.v2.Status that is not STATUS_UNSPECIFIED')
 
-  if (step.status >= common_pb2.STARTED) ^ step.HasField('start_time'):
-    _err('must have both or neither start_time and an at least started status')
+  if step.status in [common_pb2.STARTED, common_pb2.SUCCESS, common_pb2.FAILURE
+                    ] and not step.HasField('start_time'):
+    _enter_err(
+        'start_time', 'required by status %s',
+        common_pb2.Status.Name(step.status)
+    )
+  elif step.status < common_pb2.STARTED and step.HasField('start_time'):
+    _enter_err(
+        'start_time', 'invalid for status %s',
+        common_pb2.Status.Name(step.status)
+    )
 
   if bool(step.status & common_pb2.ENDED_MASK) ^ step.HasField('end_time'):
     _err('must have both or neither end_time and a terminal status')
@@ -206,6 +223,77 @@ def validate_step(step, names):
 
   log_names = set()
   _check_repeated(step, 'logs', lambda log: validate_log(log, log_names))
+
+
+def steps_validator(step, steps):
+  """Validates build's steps."""
+
+  # First validate the step for name uniqueness and other internal consistency.
+  step_validator(step, steps)
+
+  # Save the step as (potentially) valid before checking inter-step consistency.
+  steps[step.name] = step
+  name_path = step.name.split('|')
+  if len(name_path) == 1:
+    # If we're a top-level parent, we're done. (name_path must have at least one
+    # token due to earlier truish check of names in step_validator.)
+    return
+
+  parent_name = '|'.join(name_path[:-1])
+  if parent_name not in steps:
+    _err('missing parent to %r', step.name)
+  parent = steps[parent_name]
+
+  # Validate inter-step consistency.
+  status_consistency_validator(step, parent)
+  timing_consistency_validator(step, parent)
+
+
+def status_consistency_validator(child, parent):
+  """Returns whether the given statuses are consistent."""
+  c, p = child.status, parent.status
+  c_name, p_name = common_pb2.Status.Name(c), common_pb2.Status.Name(p)
+
+  if p == common_pb2.SCHEDULED:
+    _enter_err('status', 'parent %r must be at least STARTED', parent.name)
+
+  if not bool(c & common_pb2.ENDED_MASK) and p != common_pb2.STARTED:
+    _enter_err(
+        'status', 'non-terminal (%s) %r must have STARTED parent %r (%s)',
+        c_name, child.name, parent.name, p_name
+    )
+
+  if (p in TERMINAL_STATUSES and c in TERMINAL_STATUSES and
+      TERMINAL_STATUSES.index(p) < TERMINAL_STATUSES.index(c)):
+    _enter_err(
+        'status', '%r\'s status %s is worse than parent %r\'s status %s',
+        child.name, c_name, parent.name, p_name
+    )
+
+
+def timing_consistency_validator(child, parent):
+  """Returns whether the relative start and end times are consistent."""
+
+  parent_start = parent.start_time.ToDatetime(
+  ) if parent.HasField('start_time') else None
+  parent_end = parent.end_time.ToDatetime(
+  ) if parent.HasField('end_time') else None
+
+  if child.HasField('start_time'):
+    child_start = child.start_time.ToDatetime()
+    with _enter('start_time'):
+      if parent_start and parent_start > child_start:
+        _err('cannot precede parent %r\'s start time', parent.name)
+      if parent_end and parent_end < child_start:
+        _err('cannot follow parent %r\'s end time', parent.name)
+
+  if child.HasField('end_time'):
+    child_end = child.end_time.ToDatetime()
+    with _enter('end_time'):
+      if parent_start and parent_start > child_end:
+        _err('cannot precede parent %r\'s start time', parent.name)
+      if parent_end and parent_end < child_end:
+        _err('cannot follow parent %r\'s end time', parent.name)
 
 
 def validate_log(log, names):
