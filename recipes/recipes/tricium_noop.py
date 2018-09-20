@@ -25,7 +25,8 @@ def RunSteps(api):
 
 def GenTests(api):
 
-  yield (api.test('default') + api.properties(
+  yield (
+      api.test('default') + api.properties(
       repository='https://chromium.googlesource.com/infra/infra',
       ref='ref/changes/99/123499/5',
       files=[
