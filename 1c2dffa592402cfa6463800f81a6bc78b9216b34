@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "66b27cae_68637453",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-20T23:09:41Z",
+      "side": 1,
+      "message": "Thx. I\u0027m sure I\u0027ll have a lot of questions in a bit , just need to wrap my head around this WebComponents thing first.",
+      "parentUuid": "380323c0_d9c69c55",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87f1a00e_4c6aed20",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
         "patchSetId": 7
