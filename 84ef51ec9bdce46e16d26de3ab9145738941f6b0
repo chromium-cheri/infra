@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb52e4c_d0c21182",
+        "filename": "appengine/monorail/static/js/framework/framework-myhotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-20T00:33:57Z",
+      "side": 1,
+      "message": "Can this be done in parallel?\n\n  const responses \u003d await Promise.all([\n    window.prpcClient.call(\n      \u0027monorail.Features\u0027, \u0027ListHotlistsByUser\u0027, ownedHotlistsMessage),\n    window.prpcClient.call(\n      \u0027monorail.Features\u0027, \u0027ListStarredHotlists\u0027, {}),\n    window.prpcClient.call(\n      \u0027monorail.Features\u0027, \u0027ListStarredHotlists\u0027, {}),\n  ]);\n  const ownedHotlists \u003d responses[0];\n  const starredHotlists \u003d responses[1];\n  const visitedHotlists \u003d responses[2];",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 54
+      },
+      "revId": "84ef51ec9bdce46e16d26de3ab9145738941f6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
