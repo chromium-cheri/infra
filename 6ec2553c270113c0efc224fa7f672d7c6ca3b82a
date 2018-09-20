@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4da108b4_35b16542",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-20T00:39:54Z",
+      "side": 1,
+      "message": "format style: please check code in FE\u0027s SOM or other service.\nmay want the other style \"i \u003d 0; i \u003c len(...); i ++)\" and \"i + \u0027.collapsed\u0027\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 62
+      },
+      "revId": "6ec2553c270113c0efc224fa7f672d7c6ca3b82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ec0803_6dc942a3",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-20T00:39:54Z",
+      "side": 1,
+      "message": "You may test whether deleting this would work not or.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 62
+      },
+      "revId": "6ec2553c270113c0efc224fa7f672d7c6ca3b82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
