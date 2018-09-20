@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc8f5c8a_bb724901",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "\"better\" is defined in step.proto\nlet\u0027s point a reader to the concrete place\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/dffd1081b775979aa1c5a8046d9a65adead1cee8/buildbucket/proto/step.proto#75",
+      "range": {
+        "startLine": 57,
+        "startChar": 65,
+        "endLine": 57,
+        "endChar": 78
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28a6b3a_575a4c47",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "i think just unordered {} will suffice. then we don\u0027t need to import collections",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89abb9a_5bb25f87",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "nit: earlier we used \"validator\" for functions that return a function that does the validation. That was consistent with other functions in this file. Now this one and new functions below do the validation (do not return a func), yet called *_validator. This is inconsistent with other functions in this file. I think previous name was fine.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5741df_4fdb9d56",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "nit: maybe save to a separate var, so yapf does not make this code ugly.\nalso consider a tuple. it is more efficient",
+      "range": {
+        "startLine": 205,
+        "startChar": 20,
+        "endLine": 206,
+        "endChar": 21
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ed6599_fba191cb",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "these rules are same for build proto\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1225411/9/buildbucket/proto/build.proto\n\nlet\u0027s extract to a separate function that can be used for both step and build.\n\nthen i think this function becomes small enough to be inlined. Then we don\u0027t have two functions with names differing by just one letter",
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8360f2cf_bd009636",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "please save it to a const, see https://chromium.googlesource.com/infra/infra/+/075ef4c922428e410247a293c75f508015ad397f/appengine/cr-buildbucket/annotations.py#19",
+      "range": {
+        "startLine": 236,
+        "startChar": 30,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccde6ec_b50e4849",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "this error message would be confusing if the parent step exists, but after this one",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff4bf8d_f25e8ee9",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "nit: this function returns None. same below",
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

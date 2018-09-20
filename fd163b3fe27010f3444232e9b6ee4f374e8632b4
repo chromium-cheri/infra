@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "91e787a4_ebc3fe5c",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "its ok",
+      "parentUuid": "95c888e4_9350a42b",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d3c2815_a3e95f11",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 5
@@ -248,6 +272,30 @@
       "writtenOn": "2018-09-20T20:07:30Z",
       "side": 1,
       "message": "Did we want this to be something like log_validator, again?",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 16
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b5b110_910d9701",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-20T21:00:38Z",
+      "side": 1,
+      "message": "why?",
+      "parentUuid": "55b40413_dacae350",
       "range": {
         "startLine": 369,
         "startChar": 4,
