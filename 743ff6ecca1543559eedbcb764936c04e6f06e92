@@ -46,6 +46,30 @@
       "revId": "743ff6ecca1543559eedbcb764936c04e6f06e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbd2ff1b_067b06e8",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-20T19:35:19Z",
+      "side": 1,
+      "message": "Yes, the hash has to be from the gsubtreed\u0027ed repo, since that\u0027s where deps.pyl points to. Thanks for updating!",
+      "parentUuid": "43fd40a7_b7c30ff1",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 52
+      },
+      "revId": "743ff6ecca1543559eedbcb764936c04e6f06e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
