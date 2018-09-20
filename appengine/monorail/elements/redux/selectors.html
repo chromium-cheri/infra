@@ -70,6 +70,13 @@
         });
       }
     );
+    const fieldDefsForPhases = createSelector(
+      fieldDefs,
+      (fieldDefs) => {
+        if (!fieldDefs) return [];
+        return fieldDefs.filter(f => f.isPhaseField);
+      }
+    );
     const fieldDefsByApprovalName = createSelector(
       fieldDefs,
       (fieldDefs) => {
@@ -95,6 +102,7 @@
       issueType,
       issueFieldValueMap,
       fieldDefsForIssue,
+      fieldDefsForPhases,
       fieldDefsByApprovalName,
     });
 

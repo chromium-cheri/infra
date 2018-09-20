@@ -34,10 +34,6 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
         type: Array,
         value: () => [],
       },
-      fieldValues: {
-        type: Array,
-        value: () => [],
-      },
       status: String,
       statuses: {
         type: Array,
@@ -110,9 +106,11 @@ class MrEditMetadata extends ReduxMixin(Polymer.Element) {
     const result = {};
     const root = Polymer.dom(this.root);
 
-    const newStatus = this.$.statusInput.value;
-    if (newStatus !== this.status) {
-      result['status'] = newStatus;
+    if (this.$.statusInput) {
+      const newStatus = this.$.statusInput.value;
+      if (newStatus !== this.status) {
+        result['status'] = newStatus;
+      }
     }
 
     const commentContent = this.$.commentText.value;
