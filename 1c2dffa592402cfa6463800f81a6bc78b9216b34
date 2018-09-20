@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ce6964d_2bc6548a",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_rota.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-20T10:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344549c4_e67957b8",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40be139e_3bbe3a05",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-19T22:46:18Z",
       "side": 1,
       "message": "I know this was mentioned before in another CL, but I do think we should consider using web components here since there\u0027s a good amount of dom appending happening, and I think using web components can help make the code simpler/scale better. Here\u0027s some useful references:\n\n- https://github.com/Polymer/pwa-starter-kit - If you want to integrate with something more batteries included (though this is pretty geared towards making single page apps, and I\u0027m not sure if you want to move this service in that direction) \n- https://github.com/Polymer/lit-element - a library on top of web components that adds things like better templating.",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb5575e_b7a2a47b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-20T10:02:42Z",
+      "side": 1,
+      "message": "All sounds good to me , I\u0027ll see if I can wrap my head around those litElements when I\u0027m back tomorrow.",
+      "parentUuid": "40be139e_3bbe3a05",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -68,6 +116,30 @@
       "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a261f70_387bae86",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-20T10:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f1a00e_4c6aed20",
+      "range": {
+        "startLine": 218,
+        "startChar": 10,
+        "endLine": 218,
+        "endChar": 201
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
