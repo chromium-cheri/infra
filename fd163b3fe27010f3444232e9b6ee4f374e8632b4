@@ -274,6 +274,24 @@
       "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d902fc_02bed0c2",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f203092_9f6b0fe9",
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
