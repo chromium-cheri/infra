@@ -93,6 +93,30 @@
       "revId": "6ec2553c270113c0efc224fa7f672d7c6ca3b82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fecc06b_32991c7b",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-20T00:58:52Z",
+      "side": 1,
+      "message": "This is how Polymer works IIUC. If a dom depends on a changed property, the dom will be re-rendered.\n\nDave could confirm on this.",
+      "parentUuid": "20bd23b8_04cae6ad",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 62
+      },
+      "revId": "6ec2553c270113c0efc224fa7f672d7c6ca3b82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
