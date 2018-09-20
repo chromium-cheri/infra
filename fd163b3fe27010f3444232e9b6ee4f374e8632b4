@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8f05233_dd3b761f",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf92d89_1509bfe2",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ff80cac_37cf2d28",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-19T23:36:05Z",
       "side": 1,
       "message": "please make it a global var. currently this allocates memory each time it runs",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c888e4_9350a42b",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "Done, lmk if you prefer another name.",
+      "parentUuid": "8ff80cac_37cf2d28",
       "range": {
         "startLine": 308,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "48746308_8275db10",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3c2815_a3e95f11",
+      "range": {
+        "startLine": 321,
+        "startChar": 59,
+        "endLine": 321,
+        "endChar": 61
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2a48676_f5603d4a",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2ec5f713_99c59b1b",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a48676_f5603d4a",
+      "range": {
+        "startLine": 327,
+        "startChar": 23,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e568da_f9c97c14",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 5
@@ -110,6 +206,53 @@
         "startChar": 3,
         "endLine": 363,
         "endChar": 42
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07248d83_ce84ec4e",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "OK. I\u0027d done it this way to match having errors from the perspective of the parent, but I can shuffle things around (to have them from the perspective of the child). While I was at it I moved the internal step validation and name uniqueness check into that one pass so we don\u0027t have to do two.",
+      "parentUuid": "98e568da_f9c97c14",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 42
+      },
+      "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b40413_dacae350",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-20T20:07:30Z",
+      "side": 1,
+      "message": "Did we want this to be something like log_validator, again?",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 16
       },
       "revId": "fd163b3fe27010f3444232e9b6ee4f374e8632b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
