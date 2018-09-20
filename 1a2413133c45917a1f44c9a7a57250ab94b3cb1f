@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c69fc84_a08ce1ca",
+        "filename": "appengine/chromium_try_flakes/templates/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-20T17:43:55Z",
+      "side": 1,
+      "message": "nit: no need for \u0027,\u0027",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "1a2413133c45917a1f44c9a7a57250ab94b3cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea396d61_876cc061",
+        "filename": "appengine/chromium_try_flakes/templates/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-20T17:43:55Z",
+      "side": 1,
+      "message": "nit: since --\u003e as of",
+      "range": {
+        "startLine": 21,
+        "startChar": 147,
+        "endLine": 21,
+        "endChar": 152
+      },
+      "revId": "1a2413133c45917a1f44c9a7a57250ab94b3cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
