@@ -207,7 +207,7 @@ class MonorailServicer(object):
         project = self.services.project.GetProjectByName(
             cnxn, request.project_name)
         if not project:
-          raise exceptions.NoSuchProjectException()
+          return None
         return project
     else:
       return None
