@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1ad39c_59914c06",
+        "filename": "appengine/monorail/templates/tracker/issue-can-widget.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-20T17:46:43Z",
+      "side": 1,
+      "message": "You kept the existing [end] on this line, but also added an [end] on line 64, which causes an EZT error when the page is loaded.",
+      "revId": "a445d40e97d1c74c76b6d8fed7447753cebb8487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
