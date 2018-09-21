@@ -109,7 +109,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.GetIssue, mc, request)
 
@@ -173,7 +172,6 @@ class IssuesServicerTest(unittest.TestCase):
         )
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(
         self.issues_svcr.ListReferencedIssues, mc, request)
@@ -200,14 +198,12 @@ class IssuesServicerTest(unittest.TestCase):
 
     # Anon user can never update.
     mc = monorailcontext.MonorailContext(self.services, cnxn=self.cnxn)
-    mc.LookupLoggedInUserPerms(self.project)
     with self.assertRaises(permissions.PermissionException):
       self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
     # Signed in user cannot view this issue.
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='approver3@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     self.issue_1.labels = ['Restrict-View-CoreTeam']
     with self.assertRaises(permissions.PermissionException):
       self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
@@ -229,7 +225,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.comment_content = 'test comment'
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
@@ -262,7 +257,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.comment_content = 'test comment'
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
@@ -285,7 +279,6 @@ class IssuesServicerTest(unittest.TestCase):
           issues_pb2.AttachmentUpload(filename='a.txt', content='aaaaa')])
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
@@ -310,7 +303,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.is_description = True
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
@@ -330,7 +322,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.UpdateIssue, mc, request)
 
@@ -356,7 +347,6 @@ class IssuesServicerTest(unittest.TestCase):
 
     # Anon user cannot star an issue.
     mc = monorailcontext.MonorailContext(self.services, cnxn=self.cnxn)
-    mc.LookupLoggedInUserPerms(self.project)
     with self.assertRaises(permissions.PermissionException):
       self.CallWrapped(self.issues_svcr.StarIssue, mc, request)
 
@@ -364,7 +354,6 @@ class IssuesServicerTest(unittest.TestCase):
     self.issue_1.labels = ['Restrict-View-CoreTeam']
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='approver3@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     with self.assertRaises(permissions.PermissionException):
       self.CallWrapped(self.issues_svcr.StarIssue, mc, request)
 
@@ -379,7 +368,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.starred = True
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='approver3@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     # First, star it.
     response = self.CallWrapped(self.issues_svcr.StarIssue, mc, request)
@@ -396,7 +384,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.project_name = 'proj'
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(self.services, cnxn=self.cnxn)
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.IsIssueStarred, mc, request)
     self.assertFalse(response.is_starred)
@@ -408,7 +395,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='approver3@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     self.issue_1.labels = ['Restrict-View-CoreTeam']
 
     with self.assertRaises(permissions.PermissionException):
@@ -421,7 +407,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='approver3@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     # It is not initially starred by this user.
     response = self.CallWrapped(self.issues_svcr.IsIssueStarred, mc, request)
@@ -445,7 +430,6 @@ class IssuesServicerTest(unittest.TestCase):
     request.issue_ref.local_id = 1
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.ListComments, mc, request)
 
@@ -479,7 +463,6 @@ class IssuesServicerTest(unittest.TestCase):
     self.services.config.StoreConfig(self.cnxn, config)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
 
     response = self.CallWrapped(self.issues_svcr.ListActivities, mc, request)
     actual_0 = response.comments[0]
@@ -832,7 +815,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -853,7 +835,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     actual = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -875,7 +856,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -899,7 +879,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -923,7 +902,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -952,7 +930,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -978,7 +955,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -1005,7 +981,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(
@@ -1032,7 +1007,6 @@ class IssuesServicerTest(unittest.TestCase):
         issue_ref=issue_ref, issue_delta=issue_delta)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(self.issues_svcr.PresubmitIssue, mc, request)
 
     self.assertEqual(

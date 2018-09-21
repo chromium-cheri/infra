@@ -106,6 +106,9 @@ class FakeMonorailApiRequest(object):
   def CleanUp(self):
     self.cnxn = None
 
+  def LookupLoggedInUserPerms(self, _project):
+    pass
+
   @property
   def project_id(self):
     return self.project.project_id if self.project else None
