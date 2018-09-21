@@ -92,14 +92,22 @@ class Flake(ndb.Model):
   # Number of distinct impacted CLs in the past week.
   impacted_cl_count_last_week = ndb.IntegerProperty(default=0, indexed=True)
 
+  # A string like 'Blink>NFC' based on the tags of the OWNERS file applicable to
+  # the test location.
+  component = ndb.StringProperty(indexed=True)
+
   @staticmethod
   def GetId(luci_project, normalized_step_name, normalized_test_name):
     return '%s@%s@%s' % (luci_project, normalized_step_name,
                          normalized_test_name)
 
   @classmethod
-  def Create(cls, luci_project, normalized_step_name, normalized_test_name,
-             test_label_name):
+  def Create(cls,
+             luci_project,
+             normalized_step_name,
+             normalized_test_name,
+             test_label_name,
+             component=None):
     """Creates a Flake entity for a flaky test."""
     flake_id = cls.GetId(
         luci_project=luci_project,
@@ -111,6 +119,7 @@ class Flake(ndb.Model):
         normalized_step_name=normalized_step_name,
         normalized_test_name=normalized_test_name,
         test_label_name=test_label_name,
+        component=component,
         id=flake_id)
 
   # TODO(crbug.com/873256): Switch to use base_test_target and refactor this out
