@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d48f6c0_12581311",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-21T22:56:34Z",
+      "side": 1,
+      "message": "You may maybe put some form of this explanation here: https://chrome-internal.googlesource.com/infradata/config/+/master/configs/luci-token-server/service_accounts.cfg#56\n\nUltimately this is tied to the rotation period of the cloud-managed GAE signing keys.",
+      "range": {
+        "startLine": 243,
+        "startChar": 64,
+        "endLine": 243,
+        "endChar": 76
+      },
+      "revId": "e3ea181516e47bc1d0560d330d849f56dbf77e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
