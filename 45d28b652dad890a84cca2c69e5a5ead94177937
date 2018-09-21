@@ -39,6 +39,29 @@
       "revId": "45d28b652dad890a84cca2c69e5a5ead94177937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7382a1b_84c2f7aa",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/tests/full.expected/integration_test_linux-amd64.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-21T21:37:30Z",
+      "side": 1,
+      "message": "is this intentional? Doesn\u0027t seem so useful, tbh.",
+      "range": {
+        "startLine": 496,
+        "startChar": 57,
+        "endLine": 496,
+        "endChar": 168
+      },
+      "revId": "45d28b652dad890a84cca2c69e5a5ead94177937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
