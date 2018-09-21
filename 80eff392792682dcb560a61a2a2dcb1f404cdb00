@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3f0b1e9b_1f7dcb19",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T22:26:19Z",
+      "side": 1,
+      "message": "We use this for one step as well as two steps; without a list comprehension we\u0027d need a check whether there is a second step, which probably comes out to at least the same amount.",
+      "parentUuid": "83d3896c_4d80c67c",
+      "range": {
+        "startLine": 396,
+        "startChar": 18,
+        "endLine": 396,
+        "endChar": 40
+      },
+      "revId": "80eff392792682dcb560a61a2a2dcb1f404cdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8180085d_623ee26c",
         "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
         "patchSetId": 11
