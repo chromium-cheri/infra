@@ -16,6 +16,7 @@
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/already_uploaded/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/bottom_dep/3pp.pb@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/deep_dep/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/dep/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/fetch_and_package/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/pkg/3pp.pb@@@",
@@ -59,6 +60,23 @@
     ],
     "infra_step": true,
     "name": "load package specs.read 'bottom_dep'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/builder/package_repo/[CACHE]/builder/package_repo/deep_dep/3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "infra_step": true,
+    "name": "load package specs.read 'deep_dep'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -182,6 +200,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "already_uploaded",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
@@ -235,6 +254,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
@@ -266,6 +286,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -282,6 +303,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -307,6 +329,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -332,6 +355,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -367,6 +391,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -383,6 +408,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -408,6 +434,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -440,14 +467,17 @@
       "_3PP_TOOL_PLATFORM",
       "linux-amd64",
       "--env",
-      "GOARCH",
-      "armv6l",
+      "GOOS",
+      "linux",
       "--env",
       "_3PP_VERSION",
       "1.0",
       "--env",
-      "GOOS",
-      "linux",
+      "GOARCH",
+      "armv6l",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
       "--env",
       "_3PP_PLATFORM",
       "linux-armv6l",
@@ -464,6 +494,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -475,7 +506,7 @@
         "[START_DIR]/3pp/wd/bottom_dep/linux-armv6l/1.0/tools_prefix/bin"
       ]
     },
-    "name": "building bottom_dep.run installation.do install",
+    "name": "building bottom_dep.run installation.install.sh [START_DIR]/3pp/wd/bottom_dep/linux-armv6l/1.0/out [START_DIR]/3pp/wd/bottom_dep/linux-armv6l/1.0/deps_prefix",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -496,6 +527,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -528,6 +560,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -553,6 +586,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -569,6 +603,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -594,6 +629,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "bottom_dep",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -613,6 +649,2274 @@
   },
   {
     "cmd": [],
+    "name": "building deep_dep"
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "prefix/deps/deep_dep/linux-armv6l",
+      "-version",
+      "version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64"
+    },
+    "name": "building deep_dep.cipd describe prefix/deps/deep_dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "step returned non-zero exit code: 1",
+      "@@@STEP_TEXT@tag 'version:1.0.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/deep_dep/linux-armv6l/1.0.0"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building deep_dep.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building deep_dep.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/deep_dep/linux-armv6l/1.0.0/checkout"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building deep_dep.fetch sources.mkdir -p [workdir]/checkout/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/deep_dep/linux-armv6l/1.0.0/checkout",
+      "-ensure-file",
+      "source/deep_dep version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building deep_dep.fetch sources.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.0.0---\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"source/deep_dep\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/deep_dep/linux-armv6l\", \"root\": \"[START_DIR]/3pp/wd/deep_dep/linux-armv6l/1.0.0/checkout\"}",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_2",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building deep_dep.build prefix/deps/deep_dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/deep_dep/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building deep_dep.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_2",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building deep_dep.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building deep_dep.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "deep_dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building deep_dep.do upload.register prefix/deps/deep_dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/deep_dep/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building dep"
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "prefix/deps/dep/linux-armv6l",
+      "-version",
+      "version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64"
+    },
+    "name": "building dep.cipd describe prefix/deps/dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "step returned non-zero exit code: 1",
+      "@@@STEP_TEXT@tag 'version:1.0.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing tools",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "ls-remote",
+      "-t",
+      "https://go.repo/tool"
+    ],
+    "cwd": "None",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.git ls-remote",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "@@@STEP_TEXT@resolved version: 1.4.1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "prefix/build_tools/tool/linux-amd64",
+      "-version",
+      "version:1.4.1.chops.1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.cipd describe prefix/build_tools/tool/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "step returned non-zero exit code: 1",
+      "@@@STEP_TEXT@tag 'version:1.4.1.chops.1' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-fetch",
+      "prefix/build_tools/tool/linux-amd64",
+      "-version",
+      "version:0.9.0.chops.1",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_3",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-fetch prefix/build_tools/tool/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@",
+      "@@@STEP_TEXT@prefix/build_tools/tool/linux-amd64 resolved-instance_id-of-version:0.9.0.ch@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:0.9.0.ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.ensure cipd package cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_3",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.move fetched cipd package to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch",
+      "-root",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:0.9.0.ch\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "prefix/deps/bottom_dep/linux-amd64",
+      "-version",
+      "version:1.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.cipd describe prefix/deps/bottom_dep/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@",
+      "step returned non-zero exit code: 1",
+      "@@@STEP_TEXT@tag 'version:1.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.mkdir -p [workdir]/checkout/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout",
+      "-ensure-file",
+      "source/bottom_dep version:1.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.0-----\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"source/bottom_dep\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout/.3pp"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.copy package definition",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "manylinux-x64",
+      "--workdir",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "1.0",
+      "--env",
+      "GOARCH",
+      "amd64",
+      "--env",
+      "_3PP_PATCH_VERSION",
+      "chops.1",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "bottom_dep",
+      "--",
+      "bash",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout/.3pp/bottom_dep/install.sh",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out",
+      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/deps_prefix"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix",
+        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin"
+      ]
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation.install.sh [START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out [START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/deps_prefix",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/bottom_dep/linux-amd64\", \"root\": \"[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out\"}",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_4",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.build prefix/deps/bottom_dep/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_4",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@7@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "version:1.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "bottom_dep",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.do upload.register prefix/deps/bottom_dep/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@8@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@6@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.mkdir -p [workdir]/checkout/src/go.repo/tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::git]/resources/git_setup.py",
+      "--path",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+      "--url",
+      "https://go.repo/tool"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.git setup",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "retry",
+      "fetch",
+      "origin",
+      "refs/tags/v1-4-1",
+      "--progress"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "PATH": "RECIPE_PACKAGE_REPO[depot_tools]:<PATH>",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.git fetch",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-f",
+      "FETCH_HEAD"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.git checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.read revision",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_TEXT@<br/>checked out 'deadbeef'<br/>@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "clean",
+      "-f",
+      "-d",
+      "-x"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.git clean",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "sync"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.submodule sync",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.submodule update",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "glob",
+      "[CACHE]/builder/package_repo/tool/patches",
+      "*"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.find patches in patches",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_LOG_END@glob@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "-C",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+      "am"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.git -C",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.copy package definition",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.run installation",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "manylinux-x64",
+      "--workdir",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "1.4.1",
+      "--env",
+      "GOARCH",
+      "amd64",
+      "--env",
+      "_3PP_PATCH_VERSION",
+      "chops.1",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "tool",
+      "--",
+      "bash",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp/tool/install.sh",
+      "intel",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/deps_prefix"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
+        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin"
+      ]
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.run installation.install.sh intel [START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out [START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/deps_prefix",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}, {\"version_file\": \".versions/tool.cipd_version\"}], \"install_mode\": \"copy\", \"package\": \"prefix/build_tools/tool/linux-amd64\", \"root\": \"[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out\"}",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_5",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.build prefix/build_tools/tool/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_5",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.run test",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/verify"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.run test.mkdir [verify]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/verify/cipd.pkg"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.run test.cp cipd.pkg [verify]/cipd.pkg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/bin_tools"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.installing tools.building tool.run test.mkdir [bin_tools]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/bin_tools",
+      "-ensure-file",
+      "infra/tools/cipd/linux-amd64 latest",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.run test.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/cipd/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "manylinux-x64",
+      "--workdir",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/bin_tools",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "1.4.1",
+      "--env",
+      "GOARCH",
+      "amd64",
+      "--env",
+      "_3PP_PATCH_VERSION",
+      "chops.1",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "tool",
+      "--",
+      "python",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp/tool/test.py",
+      "linux",
+      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/verify/cipd.pkg"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/verify",
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/bin_tools"
+      ]
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.run test.test.py linux [START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/verify/cipd.pkg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "version:1.4.1.chops.1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building dep.fetch sources.installing tools.building tool.do upload.register prefix/build_tools/tool/linux-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing deps",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.mkdir -p [workdir]/checkout/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout",
+      "-ensure-file",
+      "source/dep version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.fetch sources.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.0.0---\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"source/dep\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout/.3pp"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.fetch sources.copy package definition",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.run installation",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "linux-armv6",
+      "--workdir",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix/bin",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "1.0.0",
+      "--env",
+      "GOARCH",
+      "armv6l",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-armv6l",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "dep",
+      "--",
+      "bash",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout/.3pp/dep/install.sh",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out",
+      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/deps_prefix"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout",
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix/bin"
+      ]
+    },
+    "name": "building dep.run installation.install.sh [START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out [START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/deps_prefix",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/dep/linux-armv6l\", \"root\": \"[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out\"}",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_6",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.build prefix/deps/dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_6",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "infra_step": true,
+    "name": "building dep.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "version:1.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.0.0"
+    },
+    "name": "building dep.do upload.register prefix/deps/dep/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
     "name": "building fetch_and_package"
   },
   {
@@ -625,6 +2929,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
@@ -649,6 +2954,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
@@ -680,6 +2986,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -696,6 +3003,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -721,6 +3029,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -743,6 +3052,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -760,7 +3070,7 @@
       "-pkg-def",
       "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"tools/fetch_and_package\", \"root\": \"[START_DIR]/3pp/wd/fetch_and_package/linux-armv6l/2.0.0/checkout\"}",
       "-out",
-      "[TMP_BASE]/tmp_tmp_2",
+      "[TMP_BASE]/tmp_tmp_7",
       "-hash-algo",
       "sha256",
       "-json-output",
@@ -769,6 +3079,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -801,6 +3112,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -820,12 +3132,13 @@
       "--json-output",
       "/path/to/tmp/json",
       "move",
-      "[TMP_BASE]/tmp_tmp_2",
+      "[TMP_BASE]/tmp_tmp_7",
       "[CACHE]/3pp_cipd/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -842,6 +3155,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -867,6 +3181,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -879,2218 +3194,6 @@
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"tools/fetch_and_package\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "name": "building pkg"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/builder/package_repo/pkg/fetch.py",
-      "latest"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64"
-    },
-    "name": "building pkg.fetch.py latest",
-    "stdout": "/path/to/tmp/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@resolved version: 2.0.0@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "describe",
-      "prefix/tools/pkg/linux-armv6l",
-      "-version",
-      "version:2.0.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64"
-    },
-    "name": "building pkg.cipd describe prefix/tools/pkg/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
-      "step returned non-zero exit code: 1",
-      "@@@STEP_TEXT@tag 'version:2.0.0' not found@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.mkdir -p [workdir]",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing tools",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@3@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "ls-remote",
-      "-t",
-      "https://go.repo/tool"
-    ],
-    "cwd": "None",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.git ls-remote",
-    "stdout": "/path/to/tmp/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "@@@STEP_TEXT@resolved version: 1.4.1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "describe",
-      "prefix/build_tools/tool/linux-amd64",
-      "-version",
-      "version:1.4.1.chops.1",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.cipd describe prefix/build_tools/tool/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "step returned non-zero exit code: 1",
-      "@@@STEP_TEXT@tag 'version:1.4.1.chops.1' not found@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.mkdir -p [workdir]",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing tools",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-fetch",
-      "prefix/build_tools/tool/linux-amd64",
-      "-version",
-      "version:0.9.0.chops.1",
-      "-out",
-      "[TMP_BASE]/tmp_tmp_3",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-fetch prefix/build_tools/tool/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@",
-      "@@@STEP_TEXT@prefix/build_tools/tool/linux-amd64 resolved-instance_id-of-version:0.9.0.ch@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:0.9.0.ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing tools.ensure cipd package cache exists",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "move",
-      "[TMP_BASE]/tmp_tmp_3",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing tools.move fetched cipd package to cache",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-deploy ",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch",
-      "-root",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/resolved-instance_id-of-version:0.9.0.ch",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:0.9.0.ch\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "describe",
-      "prefix/deps/bottom_dep/linux-amd64",
-      "-version",
-      "version:1.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.cipd describe prefix/deps/bottom_dep/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@",
-      "step returned non-zero exit code: 1",
-      "@@@STEP_TEXT@tag 'version:1.0' not found@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.mkdir -p [workdir]",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.mkdir -p [workdir]/checkout/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "ensure",
-      "-root",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout",
-      "-ensure-file",
-      "source/bottom_dep version:1.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.ensure_installed",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@      {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.0-----\", @@@",
-      "@@@STEP_LOG_LINE@json.output@        \"package\": \"source/bottom_dep\"@@@",
-      "@@@STEP_LOG_LINE@json.output@      }@@@",
-      "@@@STEP_LOG_LINE@json.output@    ]@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copytree",
-      "[CACHE]/builder/package_repo",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout/.3pp"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.fetch sources.copy package definition",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation.make output dir",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_PACKAGE_REPO[infra]/run.py",
-      "infra.tools.dockerbuild",
-      "run",
-      "--platform",
-      "manylinux-x64",
-      "--workdir",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin",
-      "--env",
-      "_3PP_TOOL_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "GOARCH",
-      "amd64",
-      "--env",
-      "_3PP_VERSION",
-      "1.0",
-      "--env",
-      "GOOS",
-      "linux",
-      "--env",
-      "_3PP_PATCH_VERSION",
-      "chops.1",
-      "--env",
-      "_3PP_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "_3PP_PACKAGE_NAME",
-      "bottom_dep",
-      "--",
-      "bash",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout/.3pp/bottom_dep/install.sh",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out",
-      "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/deps_prefix"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/checkout",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix",
-        "[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/tools_prefix/bin"
-      ]
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.run installation.do install",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-build",
-      "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/bottom_dep/linux-amd64\", \"root\": \"[START_DIR]/3pp/wd/bottom_dep/linux-amd64/1.0/out\"}",
-      "-out",
-      "[TMP_BASE]/tmp_tmp_4",
-      "-hash-algo",
-      "sha256",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.build prefix/deps/bottom_dep/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/linux-amd64\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.ensure cipd pkg cache exists",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "move",
-      "[TMP_BASE]/tmp_tmp_4",
-      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.mv built cipd pkg to cache",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.do upload",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@7@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-register",
-      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
-      "-ref",
-      "latest",
-      "-tag",
-      "version:1.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "bottom_dep",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.building bottom_dep.do upload.register prefix/deps/bottom_dep/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@8@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/linux-amd64\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-deploy ",
-      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
-      "-root",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/deps_prefix",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/bottom_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.mkdir -p [workdir]/checkout/src/go.repo/tool",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[depot_tools::git]/resources/git_setup.py",
-      "--path",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-      "--url",
-      "https://go.repo/tool"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.git setup",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "retry",
-      "fetch",
-      "origin",
-      "refs/tags/v1-4-1",
-      "--progress"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "PATH": "RECIPE_PACKAGE_REPO[depot_tools]:<PATH>",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.git fetch",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "checkout",
-      "-f",
-      "FETCH_HEAD"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.git checkout",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "rev-parse",
-      "HEAD"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.read revision",
-    "stdout": "/path/to/tmp/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@",
-      "@@@STEP_TEXT@<br/>checked out 'deadbeef'<br/>@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "clean",
-      "-f",
-      "-d",
-      "-x"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.git clean",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "submodule",
-      "sync"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.submodule sync",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "submodule",
-      "update",
-      "--init",
-      "--recursive"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.submodule update",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "glob",
-      "[CACHE]/builder/package_repo/tool/patches",
-      "*"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.find patches in patches",
-    "stdout": "/path/to/tmp/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@",
-      "@@@STEP_LOG_END@glob@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "-C",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-      "am"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/src/go.repo/tool",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.git -C",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copytree",
-      "[CACHE]/builder/package_repo",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.fetch sources.copy package definition",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.run installation",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.run installation.make output dir",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_PACKAGE_REPO[infra]/run.py",
-      "infra.tools.dockerbuild",
-      "run",
-      "--platform",
-      "manylinux-x64",
-      "--workdir",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin",
-      "--env",
-      "_3PP_TOOL_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "GOARCH",
-      "amd64",
-      "--env",
-      "_3PP_VERSION",
-      "1.4.1",
-      "--env",
-      "GOOS",
-      "linux",
-      "--env",
-      "_3PP_PATCH_VERSION",
-      "chops.1",
-      "--env",
-      "_3PP_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "_3PP_PACKAGE_NAME",
-      "tool",
-      "--",
-      "bash",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp/tool/install.sh",
-      "intel",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/deps_prefix"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout",
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix",
-        "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/tools_prefix/bin"
-      ]
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.run installation.do install",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-build",
-      "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}, {\"version_file\": \".versions/tool.cipd_version\"}], \"install_mode\": \"copy\", \"package\": \"prefix/build_tools/tool/linux-amd64\", \"root\": \"[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/out\"}",
-      "-out",
-      "[TMP_BASE]/tmp_tmp_5",
-      "-hash-algo",
-      "sha256",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.build prefix/build_tools/tool/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.ensure cipd pkg cache exists",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "move",
-      "[TMP_BASE]/tmp_tmp_5",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing tools.building tool.mv built cipd pkg to cache",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.run test",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[START_DIR]/3pp/wd/tool/linux-amd64/1.4.1/checkout/.3pp/tool/test.py",
-      "linux",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.run test.test.py linux [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.do upload",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-register",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-      "-ref",
-      "latest",
-      "-tag",
-      "version:1.4.1.chops.1",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "tool",
-      "_3PP_PATCH_VERSION": "chops.1",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.4.1"
-    },
-    "name": "building pkg.fetch sources.installing tools.building tool.do upload.register prefix/build_tools/tool/linux-amd64",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/linux-amd64\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-deploy ",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-      "-root",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@3@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "describe",
-      "prefix/deps/dep/linux-armv6l",
-      "-version",
-      "version:1.0.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.cipd describe prefix/deps/dep/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "step returned non-zero exit code: 1",
-      "@@@STEP_TEXT@tag 'version:1.0.0' not found@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.mkdir -p [workdir]",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources.installing tools",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-deploy ",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-      "-root",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@6@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources.mkdir -p [workdir]/checkout/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "ensure",
-      "-root",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout",
-      "-ensure-file",
-      "source/dep version:1.0.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources.ensure_installed",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@      {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.0.0---\", @@@",
-      "@@@STEP_LOG_LINE@json.output@        \"package\": \"source/dep\"@@@",
-      "@@@STEP_LOG_LINE@json.output@      }@@@",
-      "@@@STEP_LOG_LINE@json.output@    ]@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copytree",
-      "[CACHE]/builder/package_repo",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout/.3pp"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.fetch sources.copy package definition",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.run installation",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.run installation.make output dir",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_PACKAGE_REPO[infra]/run.py",
-      "infra.tools.dockerbuild",
-      "run",
-      "--platform",
-      "linux-armv6",
-      "--workdir",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix/bin",
-      "--env",
-      "_3PP_TOOL_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "GOARCH",
-      "armv6l",
-      "--env",
-      "_3PP_VERSION",
-      "1.0.0",
-      "--env",
-      "GOOS",
-      "linux",
-      "--env",
-      "_3PP_PLATFORM",
-      "linux-armv6l",
-      "--env",
-      "_3PP_PACKAGE_NAME",
-      "dep",
-      "--",
-      "bash",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout/.3pp/dep/install.sh",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out",
-      "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/deps_prefix"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/checkout",
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix",
-        "[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/tools_prefix/bin"
-      ]
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.run installation.do install",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-build",
-      "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/dep/linux-armv6l\", \"root\": \"[START_DIR]/3pp/wd/dep/linux-armv6l/1.0.0/out\"}",
-      "-out",
-      "[TMP_BASE]/tmp_tmp_6",
-      "-hash-algo",
-      "sha256",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.build prefix/deps/dep/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/linux-armv6l\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.ensure cipd pkg cache exists",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "move",
-      "[TMP_BASE]/tmp_tmp_6",
-      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.installing deps.building dep.mv built cipd pkg to cache",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.do upload",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-register",
-      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
-      "-ref",
-      "latest",
-      "-tag",
-      "version:1.0.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.building dep.do upload.register prefix/deps/dep/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/linux-armv6l\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-deploy ",
-      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
-      "-root",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.mkdir -p [workdir]/checkout/",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/builder/package_repo/pkg/fetch.py",
-      "checkout",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copytree",
-      "[CACHE]/builder/package_repo",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout/.3pp"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.fetch sources.copy package definition",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.run installation",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.run installation.make output dir",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_PACKAGE_REPO[infra]/run.py",
-      "infra.tools.dockerbuild",
-      "run",
-      "--platform",
-      "linux-armv6",
-      "--workdir",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
-      "--env-prefix",
-      "PATH",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix/bin",
-      "--env",
-      "_3PP_TOOL_PLATFORM",
-      "linux-amd64",
-      "--env",
-      "GOARCH",
-      "armv6l",
-      "--env",
-      "_3PP_VERSION",
-      "2.0.0",
-      "--env",
-      "GOOS",
-      "linux",
-      "--env",
-      "_3PP_PLATFORM",
-      "linux-armv6l",
-      "--env",
-      "_3PP_PACKAGE_NAME",
-      "pkg",
-      "--",
-      "bash",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout/.3pp/pkg/install.sh",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out",
-      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout",
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
-        "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix/bin"
-      ]
-    },
-    "name": "building pkg.run installation.do install",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-build",
-      "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/tools/pkg/linux-armv6l\", \"root\": \"[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out\"}",
-      "-out",
-      "[TMP_BASE]/tmp_tmp_7",
-      "-hash-algo",
-      "sha256",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.build prefix/tools/pkg/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/linux-armv6l\"@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "ensure-directory",
-      "--mode",
-      "0777",
-      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.ensure cipd pkg cache exists",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "move",
-      "[TMP_BASE]/tmp_tmp_7",
-      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l/40-chars-fake-of-the-package-instance_id"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "infra_step": true,
-    "name": "building pkg.mv built cipd pkg to cache",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.do upload",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "cipd",
-      "pkg-register",
-      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l/40-chars-fake-of-the-package-instance_id",
-      "-ref",
-      "latest",
-      "-tag",
-      "version:2.0.0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "env": {
-      "GOARCH": "armv6l",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "pkg",
-      "_3PP_PLATFORM": "linux-armv6l",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "2.0.0"
-    },
-    "name": "building pkg.do upload.register prefix/tools/pkg/linux-armv6l",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/linux-armv6l\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3113,6 +3216,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
@@ -3144,6 +3248,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3160,6 +3265,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3185,6 +3291,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3210,6 +3317,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3236,6 +3344,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3260,6 +3369,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3289,6 +3399,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3313,6 +3424,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3337,6 +3449,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3368,6 +3481,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3393,6 +3507,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3409,6 +3524,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3434,6 +3550,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3466,14 +3583,17 @@
       "_3PP_TOOL_PLATFORM",
       "linux-amd64",
       "--env",
-      "GOARCH",
-      "armv6l",
+      "GOOS",
+      "linux",
       "--env",
       "_3PP_VERSION",
       "1.2.0",
       "--env",
-      "GOOS",
-      "linux",
+      "GOARCH",
+      "armv6l",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
       "--env",
       "_3PP_PLATFORM",
       "linux-armv6l",
@@ -3490,6 +3610,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3501,7 +3622,7 @@
         "[START_DIR]/3pp/wd/posix_tool/linux-armv6l/1.2.0/tools_prefix/bin"
       ]
     },
-    "name": "building posix_tool.run installation.do install",
+    "name": "building posix_tool.run installation.install.sh [START_DIR]/3pp/wd/posix_tool/linux-armv6l/1.2.0/out [START_DIR]/3pp/wd/posix_tool/linux-armv6l/1.2.0/deps_prefix",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -3522,6 +3643,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3554,6 +3676,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3579,6 +3702,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3595,6 +3719,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3620,6 +3745,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "posix_tool",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
@@ -3654,6 +3780,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3686,6 +3813,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3703,6 +3831,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3719,6 +3848,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3743,6 +3873,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3766,6 +3897,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3790,6 +3922,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3823,6 +3956,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3848,6 +3982,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3872,6 +4007,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "PATH": "RECIPE_PACKAGE_REPO[depot_tools]:<PATH>",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
@@ -3896,6 +4032,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3918,6 +4055,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3944,6 +4082,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3966,6 +4105,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -3990,6 +4130,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4016,6 +4157,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4041,6 +4183,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4067,6 +4210,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4084,6 +4228,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4110,6 +4255,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4139,6 +4285,9 @@
       "--env-prefix",
       "PATH",
       "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/tools_prefix/bin",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
       "--env",
       "_3PP_TOOL_PLATFORM",
       "linux-amd64",
@@ -4171,6 +4320,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4183,7 +4333,7 @@
         "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/tools_prefix/bin"
       ]
     },
-    "name": "building tool.run installation.do install",
+    "name": "building tool.run installation.install.sh arm [START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/out [START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/deps_prefix",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -4204,6 +4354,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4237,6 +4388,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4263,6 +4415,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4280,6 +4433,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4295,20 +4449,183 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/checkout/.3pp/tool/test.py",
-      "linux",
-      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-armv6l/40-chars-fake-of-the-package-instance_id"
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/verify"
     ],
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building tool.run test.test.py linux [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+    "infra_step": true,
+    "name": "building tool.run test.mkdir [verify]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/verify/cipd.pkg"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building tool.run test.cp cipd.pkg [verify]/cipd.pkg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/bin_tools"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "infra_step": true,
+    "name": "building tool.run test.mkdir [bin_tools]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/bin_tools",
+      "-ensure-file",
+      "infra/tools/cipd/linux-amd64 latest",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "name": "building tool.run test.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/cipd/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "linux-armv6",
+      "--workdir",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/bin_tools",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "1.4.1",
+      "--env",
+      "GOARCH",
+      "armv6l",
+      "--env",
+      "_3PP_PATCH_VERSION",
+      "chops.1",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-armv6l",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "tool",
+      "--",
+      "python",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/checkout/.3pp/tool/test.py",
+      "linux",
+      "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/verify/cipd.pkg"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/verify",
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.4.1"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/bin_tools"
+      ]
+    },
+    "name": "building tool.run test.test.py linux [START_DIR]/3pp/wd/tool/linux-armv6l/1.4.1/verify/cipd.pkg",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -4318,6 +4635,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4342,6 +4660,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4375,6 +4694,7 @@
     "env": {
       "GOARCH": "armv6l",
       "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "tool",
       "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-armv6l",
@@ -4386,6 +4706,549 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_TEXT@resolved version: 1.4.1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building pkg"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/builder/package_repo/pkg/fetch.py",
+      "latest"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64"
+    },
+    "name": "building pkg.fetch.py latest",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@resolved version: 2.0.0@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "prefix/tools/pkg/linux-armv6l",
+      "-version",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64"
+    },
+    "name": "building pkg.cipd describe prefix/tools/pkg/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "step returned non-zero exit code: 1",
+      "@@@STEP_TEXT@tag 'version:2.0.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.installing tools",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.installing deps",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/deep_dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/dep/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.mkdir -p [workdir]/checkout/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/builder/package_repo/pkg/fetch.py",
+      "checkout",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout/.3pp"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.fetch sources.copy package definition",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.run installation",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[infra]/run.py",
+      "infra.tools.dockerbuild",
+      "run",
+      "--platform",
+      "linux-armv6",
+      "--workdir",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
+      "--env-prefix",
+      "PATH",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix/bin",
+      "--env",
+      "_3PP_TOOL_PLATFORM",
+      "linux-amd64",
+      "--env",
+      "GOOS",
+      "linux",
+      "--env",
+      "_3PP_VERSION",
+      "2.0.0",
+      "--env",
+      "GOARCH",
+      "armv6l",
+      "--env",
+      "MACOSX_DEPLOYMENT_TARGET",
+      "10.10",
+      "--env",
+      "_3PP_PLATFORM",
+      "linux-armv6l",
+      "--env",
+      "_3PP_PACKAGE_NAME",
+      "pkg",
+      "--",
+      "bash",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout/.3pp/pkg/install.sh",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out",
+      "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/checkout",
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "name": "building pkg.run installation.install.sh [START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out [START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/deps_prefix",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/tools/pkg/linux-armv6l\", \"root\": \"[START_DIR]/3pp/wd/pkg/linux-armv6l/2.0.0/out\"}",
+      "-out",
+      "[TMP_BASE]/tmp_tmp_11",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.build prefix/tools/pkg/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[TMP_BASE]/tmp_tmp_11",
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building pkg.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/linux-armv6l/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "GOARCH": "armv6l",
+      "GOOS": "linux",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "pkg",
+      "_3PP_PLATFORM": "linux-armv6l",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building pkg.do upload.register prefix/tools/pkg/linux-armv6l",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/linux-armv6l\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
     ]
   },
   {
