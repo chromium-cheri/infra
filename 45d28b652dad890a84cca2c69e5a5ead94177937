@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1ce3c8_5da49c74",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/run_script.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-21T17:17:36Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "45d28b652dad890a84cca2c69e5a5ead94177937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22d6386_47a60bc1",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/run_script.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-21T17:17:36Z",
+      "side": 1,
+      "message": "sdk or sdk_ctx would be more clear",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "45d28b652dad890a84cca2c69e5a5ead94177937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
