@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6781fee8_4dad3e27",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-21T15:45:42Z",
+      "side": 1,
+      "message": "LookupLoggedInUserPerms() should be called in the API method handler.  If the permissionset is computed here, it could be computed multiple times, which is wasteful.  Also, recomputing the permissionset could cause the permissionset to change during the request, e.g., if a user is viewing issue project-zero:1, but that has a reference to issue monorail:2, the user\u0027s permissions suddenly become the permissions that they should have in /p/monorail even though the request handler is still doing more work under /p/project-zero.",
+      "revId": "19641c4ffee7dec3a1a092451a5ebf2262155c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81999225_6fd629ea",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-21T15:45:42Z",
+      "side": 1,
+      "message": "This is already done in monorail_servicer if the servicer subclass does not implement GetRequestProject() or the request protobuf does not specify a field named project_name.  For the CheckProjectName() API method, you do have project_name in CheckProjectNameRequest.",
+      "revId": "19641c4ffee7dec3a1a092451a5ebf2262155c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f815b2b0_b136e3de",
+        "filename": "appengine/monorail/framework/monorailcontext.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-21T15:45:42Z",
+      "side": 1,
+      "message": "I think we can avoid this by calling LookupLoggedInUserPerms() in the API method rather than in work_env.",
+      "revId": "19641c4ffee7dec3a1a092451a5ebf2262155c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
