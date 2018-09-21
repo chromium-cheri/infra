@@ -47,6 +47,7 @@ class MonorailContext(object):
         self.cnxn, requester, services, autocreate=True)
     self.perms = perms  # Usually None until LookupLoggedInUserPerms() called.
     self.profiler = profiler.Profiler()
+    self.may_set_perms = perms is None
 
     # TODO(jrobbins): make self.errors not be UI-centric.
     self.warnings = []
@@ -54,9 +55,10 @@ class MonorailContext(object):
 
   def LookupLoggedInUserPerms(self, project):
     """Look up perms for user making a request in project (can be None)."""
-    with self.profiler.Phase('looking up signed in user permissions'):
-      self.perms = permissions.GetPermissions(
-          self.auth.user_pb, self.auth.effective_ids, project)
+    if self.may_set_perms:
+      with self.profiler.Phase('looking up signed in user permissions'):
+        self.perms = permissions.GetPermissions(
+            self.auth.user_pb, self.auth.effective_ids, project)
 
   def CleanUp(self):
     """Close the DB cnxn and any other clean up."""

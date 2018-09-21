@@ -197,7 +197,6 @@ class ProjectsServicerTest(unittest.TestCase):
     request = projects_pb2.GetVisibleMembersRequest(project_name='proj')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester=requester)
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.GetVisibleMembers, mc, request)
     self.assertEqual(
@@ -491,7 +490,6 @@ class ProjectsServicerTest(unittest.TestCase):
         project_name='proj', include_user_choices=True)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.ListFields, mc, request)
 
@@ -522,7 +520,6 @@ class ProjectsServicerTest(unittest.TestCase):
          project_name='proj', include_user_choices=True)
      mc = monorailcontext.MonorailContext(
          self.services, cnxn=self.cnxn, requester='owner@example.com')
-     mc.LookupLoggedInUserPerms(self.project)
      response = self.CallWrapped(
          self.projects_svcr.ListFields, mc, request)
 
@@ -662,7 +659,6 @@ class ProjectsServicerTest(unittest.TestCase):
         project_name='proj', starred=starred)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester=requester)
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.StarProject, mc, request)
     return response.star_count
@@ -727,7 +723,6 @@ class ProjectsServicerTest(unittest.TestCase):
     request = projects_pb2.GetUserProjectsRequest()
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='user_222@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.GetUserProjects, mc, request)
 
@@ -744,7 +739,6 @@ class ProjectsServicerTest(unittest.TestCase):
     request = projects_pb2.CheckProjectNameRequest(project_name='Foo')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='admin@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.CheckProjectName, mc, request)
 
@@ -755,7 +749,6 @@ class ProjectsServicerTest(unittest.TestCase):
     request = projects_pb2.CheckProjectNameRequest(project_name='Foo')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     with self.assertRaises(permissions.PermissionException):
       self.CallWrapped(self.projects_svcr.CheckProjectName, mc, request)
 
@@ -764,7 +757,6 @@ class ProjectsServicerTest(unittest.TestCase):
     request = projects_pb2.CheckProjectNameRequest(project_name='proj')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='admin@example.com')
-    mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
         self.projects_svcr.CheckProjectName, mc, request)
 

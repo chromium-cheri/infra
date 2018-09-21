@@ -175,6 +175,7 @@ class MonorailRequest(monorailrequest.MonorailRequest):
         self.auth.effective_ids = {user_info['user_id']}
 
     self.perms = perms or permissions.ADMIN_PERMISSIONSET
+    self.may_set_perms = False
     self.profiler = profiler.Profiler()
     self.project = project
     self.hotlist = hotlist

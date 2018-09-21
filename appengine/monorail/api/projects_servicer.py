@@ -81,6 +81,9 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
   def GetVisibleMembers(self, mc, request):
     """Return the members of the project that the user can see."""
     project = self._GetProject(mc, request)
+    # Needed because of GetVisibleMembers.
+    # Maybe GetVisibleMembers should belong in work_env?
+    mc.LookupLoggedInUserPerms(project)
 
     users_by_id = tracker_helpers.GetVisibleMembers(mc, project, self.services)
 
@@ -175,6 +178,9 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
   def ListFields(self, mc, request):
     """List all fields for the specified project."""
     project = self._GetProject(mc, request)
+    # Needed because of GetVisibleMembers.
+    # Maybe GetVisibleMembers should belong in work_env?
+    mc.LookupLoggedInUserPerms(project)
 
     with work_env.WorkEnv(mc, self.services) as we:
       config = we.GetProjectConfig(project.project_id)
