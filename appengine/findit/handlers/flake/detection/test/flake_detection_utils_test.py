@@ -28,11 +28,13 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     normalized_step_name = 'normalized_step_name'
     normalized_test_name = 'normalized_test_name'
     test_label_name = 'test_label'
+    component = 'Mock>Component'
     flake = Flake.Create(
         luci_project=luci_project,
         normalized_step_name=normalized_step_name,
         normalized_test_name=normalized_test_name,
-        test_label_name=test_label_name)
+        test_label_name=test_label_name,
+        component=component)
 
     flake.flake_issue_key = flake_issue.key
     flake.put()
@@ -118,6 +120,8 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             'issue_link': ('https://monorail-prod.appspot.com/p/chromium/'
                            'issues/detail?id=900')
         },
+        'component':
+            'Mock>Component',
         'occurrences': [{
             'group_by_field':
                 'luci builder 2',
@@ -245,6 +249,8 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             0,
         'impacted_cl_count_last_week':
             0,
+        'component':
+            None,
         'occurrences': [{
             'group_by_field':
                 'luci builder',
