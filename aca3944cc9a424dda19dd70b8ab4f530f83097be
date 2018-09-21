@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3b71b0c_271a9176",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-21T03:41:41Z",
+      "side": 1,
+      "message": "can this be set iff we are actually on mac platform?",
+      "revId": "aca3944cc9a424dda19dd70b8ab4f530f83097be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82fb609b_10b303c3",
         "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2018-09-21T00:56:33Z",
       "side": 1,
       "message": "note: this is a bit of a change. Previously this was either unspecified (so, whatever the latest version the compiler supports is) or was set in the package (e.g. git had this set to 10.6). I think 10.10 should be safe, as that\u0027s the oldest machine we have in the fleet now.\n\nThis needs to be set for all packages or it will cause linker warnings/errors when linking in static libs that were targeting a newer version (e.g. if it was left unset).",
+      "revId": "aca3944cc9a424dda19dd70b8ab4f530f83097be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4023b9_bc94ee92",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-21T03:41:41Z",
+      "side": 1,
+      "message": "makes sense. I think the last sentence above should be copied to .proto doc.",
+      "parentUuid": "82fb609b_10b303c3",
       "revId": "aca3944cc9a424dda19dd70b8ab4f530f83097be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
