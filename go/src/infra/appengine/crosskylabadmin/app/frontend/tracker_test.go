@@ -18,12 +18,14 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"golang.org/x/net/context"
 
 	"infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
+	"infra/appengine/crosskylabadmin/app/clients/mock"
 	"infra/appengine/crosskylabadmin/app/config"
 )
 
@@ -37,7 +39,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			pool:    config.Get(c).Swarming.BotPool,
 			taskIDs: map[*clients.SwarmingCreateTaskArgs]string{},
 		}
-		tracker := TrackerServerImpl{
+		trackerOld := TrackerServerImpl{
 			clients.SwarmingFactory{
 				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
 					return fakeSwarming, nil
@@ -45,8 +47,21 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			},
 		}
 
+		mc := gomock.NewController(t)
+		defer mc.Finish()
+		mockSwarming := mock.NewMockSwarmingClient(mc)
+		tracker := TrackerServerImpl{
+			clients.SwarmingFactory{
+				SwarmingClientHook: func(context.Context, string) (clients.SwarmingClient, error) {
+					return mockSwarming, nil
+				},
+			},
+		}
+
 		Convey("with no swarming duts available", func() {
-			fakeSwarming.setAvailableDutIDs([]string{})
+			mockSwarming.EXPECT().ListAliveBotsInPool(
+				gomock.Any(), gomock.Any(), gomock.Any(),
+			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{}, nil)
 
 			Convey("refresh without filter refreshes no duts", func() {
 				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{})
@@ -96,9 +111,15 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 
 		Convey("with a single dut available", func() {
 			fakeSwarming.setAvailableDutIDs([]string{"dut_1"})
+			mockSwarming.EXPECT().ListAliveBotsInPool(
+				gomock.Any(), gomock.Any(), gomock.Any(),
+			).AnyTimes().Return(
+				[]*swarming.SwarmingRpcsBotInfo{aliveBot("dut_1")},
+				nil,
+			)
 
 			Convey("refresh filtering to available dut refreshes that dut", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{
 					Selectors: makeBotSelectorForDuts([]string{"dut_1"}),
 				})
 
@@ -108,7 +129,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			})
 
 			Convey("refresh filtering to unknown dut refreshes no duts", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{
 					Selectors: makeBotSelectorForDuts([]string{"dut_2"}),
 				})
 				So(err, ShouldBeNil)
@@ -116,13 +137,13 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			})
 
 			Convey("refresh without filter refreshes that dut", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{})
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{})
 				So(err, ShouldBeNil)
 				So(refreshed.DutIds, ShouldHaveLength, 1)
 				So(refreshed.DutIds, ShouldContain, "dut_1")
 
 				Convey("then summarize without filter summarizes that dut", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{})
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{})
 					So(err, ShouldBeNil)
 
 					duts := extractSummarizedDutIDs(summarized)
@@ -131,7 +152,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 				})
 
 				Convey("then summarize with empty filter summarizes not duts", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{
 						Selectors: []*fleet.BotSelector{{}},
 					})
 					So(err, ShouldBeNil)
@@ -139,7 +160,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 				})
 
 				Convey("then summarize filtering to available dut summarizes that dut", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{
 						Selectors: makeBotSelectorForDuts([]string{"dut_1"}),
 					})
 					So(err, ShouldBeNil)
@@ -150,7 +171,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 				})
 
 				Convey("then summarize filtering to unknown dut summarizes no duts", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{
 						Selectors: makeBotSelectorForDuts([]string{"dut_2"}),
 					})
 					So(err, ShouldBeNil)
@@ -162,14 +183,14 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			fakeSwarming.setAvailableDutIDs([]string{"dut_1", "dut_2"})
 
 			Convey("refresh without filter refreshes both duts", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{})
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{})
 				So(err, ShouldBeNil)
 				So(refreshed.DutIds, ShouldHaveLength, 2)
 				So(refreshed.DutIds, ShouldContain, "dut_1")
 				So(refreshed.DutIds, ShouldContain, "dut_2")
 
 				Convey("then summarize without filter summarizes both duts", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{})
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{})
 					So(err, ShouldBeNil)
 
 					duts := extractSummarizedDutIDs(summarized)
@@ -180,7 +201,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			})
 
 			Convey("refresh with 2 filters matching existing duts refreshes both duts", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{
 					Selectors: makeBotSelectorForDuts([]string{"dut_1", "dut_2"}),
 				})
 				So(err, ShouldBeNil)
@@ -189,7 +210,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 				So(refreshed.DutIds, ShouldContain, "dut_2")
 
 				Convey("then summarize filtering one available dut and one unknown dut refreshes one dut", func() {
-					summarized, err := tracker.SummarizeBots(c, &fleet.SummarizeBotsRequest{
+					summarized, err := trackerOld.SummarizeBots(c, &fleet.SummarizeBotsRequest{
 						Selectors: makeBotSelectorForDuts([]string{"dut_1", "dut_non_existent"}),
 					})
 					So(err, ShouldBeNil)
@@ -210,7 +231,7 @@ func TestRefreshAndSummarizeBots(t *testing.T) {
 			}
 			fakeSwarming.setAvailableDutIDs(dutNames)
 			Convey("refresh selecting all the DUTs refreshes all duts", func() {
-				refreshed, err := tracker.RefreshBots(c, &fleet.RefreshBotsRequest{
+				refreshed, err := trackerOld.RefreshBots(c, &fleet.RefreshBotsRequest{
 					Selectors: makeBotSelectorForDuts(dutNames),
 				})
 				So(err, ShouldBeNil)
@@ -362,4 +383,8 @@ func extractSummarizedDutIDs(resp *fleet.SummarizeBotsResponse) []string {
 		duts = append(duts, bot.DutId)
 	}
 	return duts
+}
+
+func aliveBot(id string) *swarming.SwarmingRpcsBotInfo {
+	return &swarming.SwarmingRpcsBotInfo{BotId: id, IsDead: false, Deleted: false}
 }
