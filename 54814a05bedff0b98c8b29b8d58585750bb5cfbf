@@ -46,6 +46,30 @@
       "revId": "54814a05bedff0b98c8b29b8d58585750bb5cfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f683bb08_78c41ed1",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-21T18:31:18Z",
+      "side": 1,
+      "message": "Re wylieb@: vh(and vw) means percentage of the viewport, while 100% means percentage of the height of anything.\n\nRe stgao@: I basically sum up the height of other component on the page that we want to show them always. so that we will have a shorter table in a smaller screen while other content will be shown always.",
+      "parentUuid": "8d01f57f_6cd36933",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 40
+      },
+      "revId": "54814a05bedff0b98c8b29b8d58585750bb5cfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
