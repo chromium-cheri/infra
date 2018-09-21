@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "376e6b8f_8b74a4e0",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-21T17:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af305b98_5bb5b0ea",
+      "revId": "8cd072f32f24ce9c4f5f363b9e141ccf7a525f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c86e3c6_c589adb4",
         "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "ok then. The function name, swarmingTags, is confusing. It conveys that the tags are for swarming, but actually they are used for buildbucket too\n\n--\n\nplease note that this info does not include gerrit project name. If recipes do not use \"api.buildbucket.build.input.gerrit_changes[0].project\", then it is fine",
       "parentUuid": "cb7b6192_8cdcf820",
+      "revId": "8cd072f32f24ce9c4f5f363b9e141ccf7a525f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6a5d702_5ce410cd",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-09-21T17:17:40Z",
+      "side": 1,
+      "message": "Chatted with Josh and we can make it work without that field for the time being.\n\nre:function name -- yeah that was there before the buildbucket call, I can rename it",
+      "parentUuid": "21f174e3_192663c4",
       "revId": "8cd072f32f24ce9c4f5f363b9e141ccf7a525f52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
