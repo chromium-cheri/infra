@@ -364,6 +364,8 @@ set:
   * $_3PP_VERSION - the version we're building, e.g. 1.2.3
   * $GOOS - The golang OS name we're targeting
   * $GOARCH - The golang architecture we're targeting
+  * $MACOSX_DEPLOYMENT_TARGET - Set to 10.10, for your semi-up-to-date OS X
+    building needs.
 
 Additionally, on cross-compile environments, the $CROSS_TRIPLE environment
 variable is set to a GCC cross compile target triplet of cpu-vendor-os.
@@ -456,10 +458,10 @@ using a 'script' source).
 After the package is built it can be optionally tested. The recipe will run your
 test script in an empty directory with the path to the
 packaged-but-not-yet-uploaded cipd package file and it can do whatever testing
-it needs to it (exiting non-zero if something is wrong). You can use
-the `cipd pkg-deploy` command to deploy it (or whatever cipd commands you like,
-though I wouldn't recommend uploading it to CIPD, as the 3pp recipe will do that
-after the test exits 0).
+it needs to it (exiting non-zero if something is wrong). You can use the `cipd
+pkg-deploy` command to deploy it (or whatever cipd commands you like, though
+I wouldn't recommend uploading it to CIPD, as the 3pp recipe will do that after
+the test exits 0).
 
 ##### Upload
 
@@ -525,9 +527,9 @@ upload.
 As an example of the package definition layout in action, take a look at the
 [third_party_packages](/third_party_packages) folder in this infra.git repo.
 
-#### **class [ThirdPartyPackagesNGApi](/recipes/recipe_modules/third_party_packages_ng/api.py#332)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [ThirdPartyPackagesNGApi](/recipes/recipe_modules/third_party_packages_ng/api.py#334)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/third_party_packages_ng/api.py#477)(self, packages=(), platform='', force_build=False):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/third_party_packages_ng/api.py#479)(self, packages=(), platform='', force_build=False):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -543,9 +545,9 @@ Args:
 Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
 and their tagged versions, as well as a list of unsupported packages.
 
-&mdash; **def [initialize](/recipes/recipe_modules/third_party_packages_ng/api.py#345)(self):**
+&mdash; **def [initialize](/recipes/recipe_modules/third_party_packages_ng/api.py#347)(self):**
 
-&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/third_party_packages_ng/api.py#427)(self, path):**
+&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/third_party_packages_ng/api.py#429)(self, path):**
 
 Loads all package definitions from the given path.
 
