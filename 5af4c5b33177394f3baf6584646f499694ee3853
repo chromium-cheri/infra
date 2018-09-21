@@ -46,6 +46,30 @@
       "revId": "5af4c5b33177394f3baf6584646f499694ee3853",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab25d53d_e6fd9986",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-21T17:56:44Z",
+      "side": 1,
+      "message": "[\\d\\*]+ could match \"1**23*\" too\n\nBut not a big deal",
+      "parentUuid": "8ac868af_5d204623",
+      "range": {
+        "startLine": 13,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 72
+      },
+      "revId": "5af4c5b33177394f3baf6584646f499694ee3853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
