@@ -93,6 +93,7 @@ class WorkEnv(object):
 
   def _AssertPermInProject(self, perm, project):
     """Make sure the user may use perm in the given project."""
+    self.mc.LookupLoggedInUserPerms(project)
     permitted = self.mc.perms.CanUsePerm(
         perm, self.mc.auth.effective_ids, project, [])
     if not permitted:
@@ -102,6 +103,7 @@ class WorkEnv(object):
   def _UserCanViewIssue(self, issue, allow_viewing_deleted=False):
     """Test if the user may view the issue."""
     project = self.GetProject(issue.project_id)
+    self.mc.LookupLoggedInUserPerms(project)
     config = self.GetProjectConfig(issue.project_id)
     granted_perms = tracker_bizobj.GetGrantedPerms(
         issue, self.mc.auth.effective_ids, config)
@@ -223,6 +225,7 @@ class WorkEnv(object):
     Raises:
       PermissionException: The user is not allowed to create a project.
     """
+    self.mc.LookupLoggedInUserPerms(None)
     # We check that the user can create a project so we don't leak information
     # about project names.
     if not permissions.CanCreateProject(self.mc.perms):
