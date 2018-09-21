@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7490e6c5_8cd5bec4",
+        "filename": "appengine/monorail/static/js/framework/framework-display.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-21T20:48:59Z",
+      "side": 1,
+      "message": "Whoops.  Gone.",
+      "parentUuid": "687eb3f7_6d0021f5",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "f1e34a0b514b1e3fed55f98181cce51687cfa0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3db3be3_ecc52ce4",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-21T19:57:42Z",
       "side": 1,
       "message": "Misc question: Why is this inline rather than in the stylesheet?",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "f1e34a0b514b1e3fed55f98181cce51687cfa0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e93a866_22ee4f8a",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-21T20:48:59Z",
+      "side": 1,
+      "message": "Just left over from quick experimentation.  Moved.",
+      "parentUuid": "c3db3be3_ecc52ce4",
       "range": {
         "startLine": 29,
         "startChar": 34,
