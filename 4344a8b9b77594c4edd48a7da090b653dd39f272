@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e8c8697_32066e69",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "Optional: most_recent_flakiness?",
+      "range": {
+        "startLine": 596,
+        "startChar": 14,
+        "endLine": 596,
+        "endChar": 30
+      },
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9c5e67_50519797",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "This test has too much information, and it is a little hard to follow the critical part, I think it should focus more on the new logic added in this CL. It seems that fields such as original_master_name is unrelated, maybe just leave the value as None?",
+      "range": {
+        "startLine": 628,
+        "startChar": 4,
+        "endLine": 628,
+        "endChar": 47
+      },
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b385fa5e_e0c81db9",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "Where is the logic that guarantees that the data points are sorted in reverse order?",
+      "range": {
+        "startLine": 642,
+        "startChar": 12,
+        "endLine": 642,
+        "endChar": 46
+      },
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d7bce2_acbd8766",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "Same question here.",
+      "range": {
+        "startLine": 645,
+        "startChar": 12,
+        "endLine": 645,
+        "endChar": 23
+      },
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b92d89_103c4267",
+        "filename": "appengine/findit/model/flake/analysis/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "Please test the scenario when there are multiple data points.",
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb4d692_d438ad87",
+        "filename": "appengine/findit/model/flake/analysis/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-21T21:04:30Z",
+      "side": 1,
+      "message": "Is it possible that data_points is empty while flakiness_verification_data_points is not?",
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
