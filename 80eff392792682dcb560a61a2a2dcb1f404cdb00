@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "523ce92f_463d6c1b",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "maybe \"status_name\" so it is more concrete",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "80eff392792682dcb560a61a2a2dcb1f404cdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d3896c_4d80c67c",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "i think you meant to use the new shortcut from above\n\nalso i suspect just two invocations of the func without list comprehension will be less code",
+      "range": {
+        "startLine": 396,
+        "startChar": 18,
+        "endLine": 396,
+        "endChar": 40
+      },
+      "revId": "80eff392792682dcb560a61a2a2dcb1f404cdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8180085d_623ee26c",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "this is very nice",
+      "revId": "80eff392792682dcb560a61a2a2dcb1f404cdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e82eb235_2c4bcb96",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "ok, sounds like a bug in parameterized",
+      "parentUuid": "efbe2a09_0a6c61ec",
+      "range": {
+        "startLine": 396,
+        "startChar": 62,
+        "endLine": 396,
+        "endChar": 96
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9fd3458_87c1c5ec",
         "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
         "patchSetId": 10
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c028254e_55a96dad",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa380e0_c6e4fa5a",
+      "range": {
+        "startLine": 447,
+        "startChar": 3,
+        "endLine": 447,
+        "endChar": 4
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "137967ee_8bd27695",
         "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
         "patchSetId": 10
@@ -115,6 +163,30 @@
       "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b671882d_d58cc8e8",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T22:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137967ee_8bd27695",
+      "range": {
+        "startLine": 521,
+        "startChar": 39,
+        "endLine": 521,
+        "endChar": 48
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
