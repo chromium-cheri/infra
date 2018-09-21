@@ -637,6 +637,17 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
       return self.data_points[0].GetSwarmingTaskId()
     return None
 
+  def GetLatestDataPoint(self):
+    """Gets the analysis' data point with the highest commit position."""
+    if self.flakiness_verification_data_points:
+      return self.flakiness_verification_data_points[-1]
+
+    if self.data_points:
+      return self.data_points[0]
+
+    # No data points.
+    return None
+
   # The original build/step/test in which a flake actually occurred.
   # A CQ trybot step has to be mapped to a Waterfall buildbot step.
   # A gtest suite.PRE_PRE_test has to be normalized to suite.test.
