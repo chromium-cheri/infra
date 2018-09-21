@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c46d46_c4faf012",
+        "filename": "appengine/monorail/static/js/framework/project-name-check.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-21T20:43:50Z",
+      "side": 1,
+      "message": "I think the global `$` should be available here, so you can do\n\n  $(\u0027projectnamefeedback\u0027).textContent \u003d response.error;",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "b82f5ac8f71a9867288e086679dcbf2f88c7c6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b2b959_4ffe244f",
+        "filename": "appengine/monorail/static/js/framework/project-name-check.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-21T20:43:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this only be applied if response.error exists? (in the if statement below?)",
+      "revId": "b82f5ac8f71a9867288e086679dcbf2f88c7c6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
