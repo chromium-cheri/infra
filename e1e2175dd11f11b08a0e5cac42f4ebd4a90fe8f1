@@ -20,6 +20,24 @@
     },
     {
       "key": {
+        "uuid": "b1d91ecd_39fbe4c3",
+        "filename": "appengine_module/gae_ts_mon/__init__.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-21T20:56:26Z",
+      "side": 1,
+      "message": "Sergey raised this in the last patchset[1]... but putting this import with the other infra_libs.ts_mon.handlers import statement seems to be the most natural? And more importantly I assume all infra_libs.ts_mon imports must happen after whatever\u0027s happening in lines 25-29 of this file, which means pylint will always complain about this line wherever it\u0027s placed below that.\n\n[1] https://chromium-review.googlesource.com/c/infra/infra/+/1217470/15/appengine_module/gae_ts_mon/__init__.py#42",
+      "parentUuid": "02f161b8_09e452f5",
+      "revId": "e1e2175dd11f11b08a0e5cac42f4ebd4a90fe8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "105ef4a5_fc27b366",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 16
@@ -34,6 +52,24 @@
       "revId": "e1e2175dd11f11b08a0e5cac42f4ebd4a90fe8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97b365d_b90606e2",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-21T20:56:26Z",
+      "side": 1,
+      "message": "Good question, I\u0027m pretty sure it should be on class instantiation (and that\u0027s how it\u0027s implemented). I\u0027ll clarify this doc line.",
+      "parentUuid": "105ef4a5_fc27b366",
+      "revId": "e1e2175dd11f11b08a0e5cac42f4ebd4a90fe8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
