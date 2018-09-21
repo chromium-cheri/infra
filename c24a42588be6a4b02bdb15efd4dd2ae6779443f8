@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf020ac9_43856055",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "make it `@staticmethod` ?",
+      "range": {
+        "startLine": 396,
+        "startChar": 62,
+        "endLine": 396,
+        "endChar": 96
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9fd3458_87c1c5ec",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be simpler to pass just int statuses in params and here call Status.Name(params.args[0])?",
+      "range": {
+        "startLine": 401,
+        "startChar": 8,
+        "endLine": 401,
+        "endChar": 24
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa380e0_c6e4fa5a",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "we are currently pass two parameters (name and status) instead of only status only to make the test case name nice. Name is not actually used in the test and we have to have # pylint: disable\u003dunused-argument\n\na cleaner solution would be to pass testcase_func_name here which converts status int to status name. I think testcase_func_name exists exactly for cases like this. Then we wouldn\u0027t need param_* variables, extra param in tests and the pylint comments.\n\nnot a big deal though",
+      "range": {
+        "startLine": 447,
+        "startChar": 3,
+        "endLine": 447,
+        "endChar": 4
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137967ee_8bd27695",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "related to comment @L401: if we use just statuses instead of param_*, then this would be just `parent`",
+      "range": {
+        "startLine": 521,
+        "startChar": 39,
+        "endLine": 521,
+        "endChar": 48
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea631f7_92288488",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "yapf does that? is it better if you add a comma after _testcase_func_name?",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 544,
+        "endChar": 24
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44111bed_eaebed5f",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "nit: START_TIME_REQUIRED_STATUSES",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a582cca2_3c144705",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "nit: use tuple too for consistency with the tuple above?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55eeed19_b212b022",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "nit: validate_step\n\nbecause it (still) validates only one step\n\napplies to the docstring too",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea8fdbd_26b3cc2d",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "nit: validate_status_consistency",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 32
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b605bd_e8f8ae50",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T19:30:07Z",
+      "side": 1,
+      "message": "nit: validate_timing_consistency",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "c24a42588be6a4b02bdb15efd4dd2ae6779443f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
