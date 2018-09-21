@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8156605_434b087c",
+        "filename": "third_party_packages/git/3pp.pb",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-21T17:36:44Z",
+      "side": 1,
+      "message": "Where dis?",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "c6859bd23fc5449857bbe9fc95397ad467c3a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c5c2362_a9f0bde1",
+        "filename": "third_party_packages/git/build_win.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-21T17:36:44Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a tool or dep?",
+      "revId": "c6859bd23fc5449857bbe9fc95397ad467c3a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
