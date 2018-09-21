@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d4541a4_2c1ccdd4",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8f5c8a_bb724901",
+      "range": {
+        "startLine": 57,
+        "startChar": 65,
+        "endLine": 57,
+        "endChar": 78
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e28a6b3a_575a4c47",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76847b4_1701b224",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28a6b3a_575a4c47",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4535dddc_0ac71c49",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Ah, OK, thanks.\n\nI had been under the impression the key part of validate_* was that it took a message.",
+      "parentUuid": "d89abb9a_5bb25f87",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da5741df_4fdb9d56",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "33911b1e_5c1069cf",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5741df_4fdb9d56",
+      "range": {
+        "startLine": 205,
+        "startChar": 20,
+        "endLine": 206,
+        "endChar": 21
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ed6599_fba191cb",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 7
@@ -108,6 +204,24 @@
       "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc86856_b94b8643",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "As discussed in chat, we won\u0027t validate the build with these checks since we won\u0027t accept start_time/end_time from clients anyway, but will still pulling out the status/timing consistency checks to another function.",
+      "parentUuid": "c8ed6599_fba191cb",
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "3c35712d_0cad25b2",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8360f2cf_bd009636",
+      "range": {
+        "startLine": 236,
+        "startChar": 30,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ccde6ec_b50e4849",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 7
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "1d3ac239_6943f5ec",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccde6ec_b50e4849",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ff4bf8d_f25e8ee9",
         "filename": "appengine/cr-buildbucket/v2/validation.py",
         "patchSetId": 7
@@ -171,6 +333,24 @@
       "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cac2e1_6fdfa3a6",
+        "filename": "appengine/cr-buildbucket/v2/validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-21T18:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff4bf8d_f25e8ee9",
+      "revId": "d688c9b660bb2d6ae09139a7edfdfb719efa45cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
