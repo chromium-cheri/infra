@@ -83,6 +83,24 @@
       "revId": "c6859bd23fc5449857bbe9fc95397ad467c3a125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc52df5_a4f9a0c7",
+        "filename": "third_party_packages/git/build_win.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-21T23:42:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e05a8d5e_18bdb0bd",
+      "revId": "c6859bd23fc5449857bbe9fc95397ad467c3a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
