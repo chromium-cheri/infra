@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c86e3c6_c589adb4",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-21T16:23:22Z",
+      "side": 1,
+      "message": "is this function used for buildbucket? swarming will ignore this tag. buildbucket won\u0027t",
+      "revId": "8cd072f32f24ce9c4f5f363b9e141ccf7a525f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
