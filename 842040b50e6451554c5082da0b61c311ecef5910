@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8178ca78_e5c7c3f6",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-21T22:02:12Z",
+      "side": 1,
+      "message": "I assume test_name and file should be 1:1 match? If so maybe we can use test_name as key so that we can get exactly one entity, like WfAnalysis?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a191fa0_2674bc98",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-21T22:02:12Z",
+      "side": 1,
+      "message": "Noted that for webkit_layout_tests the test_location is heuristically generated. So for many tests, the location may actually not exist.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b987d2_44499f0a",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-21T22:02:12Z",
+      "side": 1,
+      "message": "I have a question for webkit_layout_test. For example, the file path for a test could be \u0027third_party/WebKit/LayoutTests/http/tests/ManualTests/fouc/import-style-fouc.html\u0027 and if remove directory, the dir would be \u0027third_party/WebKit/LayoutTests/http/tests/ManualTests/fouc\u0027 Can we find the component using this dir?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
