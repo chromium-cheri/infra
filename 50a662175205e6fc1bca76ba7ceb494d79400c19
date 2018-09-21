@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "601a402a_a42f17b7",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-09-21T00:32:18Z",
+      "side": 1,
+      "message": "nit: add assert message",
+      "range": {
+        "startLine": 372,
+        "startChar": 1,
+        "endLine": 372,
+        "endChar": 18
+      },
+      "revId": "50a662175205e6fc1bca76ba7ceb494d79400c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28d90a64_e81e91c4",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 1
