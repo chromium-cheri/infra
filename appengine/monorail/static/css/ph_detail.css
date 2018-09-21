@@ -162,6 +162,14 @@ td.issueheader { background: #e5ecf9; }
     padding: 0 5px;
 }
 
+.issuemetaheader a.material-icons {
+    padding: 0 5px;
+    text-decoration: none;
+    color: grey;
+    position: absolute;
+    top: calc(50% - 12px);
+}
+
 #issuemeta {
     background: #eef8ee;
     border-right: 3px solid #fff;

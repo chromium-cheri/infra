@@ -26,7 +26,7 @@
   <td class="vt" style="width:12em; padding:0" rowspan="2" id="issuemeta">
    <div id="meta-float">
 
-   <div class="h3 issuemetaheader">
+   <div class="h3 issuemetaheader" style="position:relative">
      [define user_can_star]false[end]
      [if-any page_perms.SetStar]
       [if-any read_only][else]
@@ -38,7 +38,10 @@
        </a>
       [end]
      [end]
-     <h1 class="not_styled_as_heading"><a href="detail?id=[issue.local_id]">Issue [issue.local_id]</a></h1>
+     <h1 class="not_styled_as_heading">
+       <a href="detail?id=[issue.local_id]">Issue [issue.local_id]</a>
+       <a href="detail?id=[issue.local_id]" class="material-icons" title="direct link">link</a>
+     </h1>
 
    </div> [# end issuemetaheader]
 
