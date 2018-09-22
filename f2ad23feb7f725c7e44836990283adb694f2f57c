@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b4ba96_79dca590",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/leaker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-09-22T02:41:58Z",
+      "side": 1,
+      "message": "The error message you get here is\n\ncontroller.go:150: Unexpected call to *frontend.MockLeaker.NeverCall([]) at /work/repos/chrome_infra_public/infra/go/src/infra/appengine/crosskylabadmin/app/frontend/mock_leaker.go:49 because: there are no expected calls of the method \"NeverCall\" for that receiver\n\nthis doesn\u0027t say where the unexpected call occurred.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "f2ad23feb7f725c7e44836990283adb694f2f57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
