@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "5f45b633_69a0e120",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-22T02:45:31Z",
+      "side": 1,
+      "message": "Sure, that sounds goo to me. I think it\u0027d be a good amount of work to make this change.",
+      "parentUuid": "f13e6122_b5b7ad94",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87f1a00e_4c6aed20",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
         "patchSetId": 7
