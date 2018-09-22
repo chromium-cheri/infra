@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39a617e8_6e67b8cb",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-22T06:41:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t put luci/buildbot comments behind is_experimental, since they become incorrect the moment you click the \"luci is prod\" checkbox.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921acafc_72a3ecb1",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-22T06:41:17Z",
+      "side": 1,
+      "message": "should be is_luci instead I think.  otherwise once you click the \"luci is prod\" checkbox, the luci builder will start trying to use the buildbot code below, which isn\u0027t what you want.",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abd5b39_0dd8a4ed",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-22T06:41:17Z",
+      "side": 1,
+      "message": "I\u0027d invert this, so that the tests do one thats luci and not experimental, and the other one is buildbot and experimental.  that way the diff when you remove the buildbot parts is smaller.",
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
