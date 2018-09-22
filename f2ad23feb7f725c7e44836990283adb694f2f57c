@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a291405_63616495",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/leaker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-22T03:51:30Z",
+      "side": 1,
+      "message": "you are correct, but you are using convey incorrectly. The right approach is to stick all shared setup into top-level Convey block:\n\nfunc TestLeakder(..){\n  t.Parallel()\n  Convey(\"top\", t, func(){\n    setup()\n    Convey(\"inner1\", func(){\n      test1 \n    })\n    Convey(\"inner2\", func(){\n      test2\n    })\n  })\n}\n\nthis effectively results in goconvey executing this:\n{\n setup()\n test1()\n}\n{\nsetup()\ntest2()\n}",
+      "parentUuid": "3450a08f_11db5261",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "f2ad23feb7f725c7e44836990283adb694f2f57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6b4ba96_79dca590",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/leaker_test.go",
         "patchSetId": 2
