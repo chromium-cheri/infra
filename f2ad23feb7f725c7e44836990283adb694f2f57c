@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3450a08f_11db5261",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/leaker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-09-22T03:05:05Z",
+      "side": 1,
+      "message": "This fails because the expectation from line 16 is still active.\ngoconvey calls TestLeaker exactly once, it then walks the Convey() tree, executing your test stories. But this means that any captured mutable objects must be Reset() between Convey() blocks explicitly. This is easy to get wrong, difficult to read linearly in the test source, and with mocks would defeat the purpose of shared setup (since resetting a mock would reset all expectations set even in the outer Convey() blocks)",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "f2ad23feb7f725c7e44836990283adb694f2f57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6b4ba96_79dca590",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/leaker_test.go",
         "patchSetId": 2
