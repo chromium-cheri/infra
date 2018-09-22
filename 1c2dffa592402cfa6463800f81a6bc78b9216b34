@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "f13e6122_b5b7ad94",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-09-22T00:32:46Z",
+      "side": 1,
+      "message": "Spent a day on this and got some elements done and also learned a lot about webelement , lit-html and lit-element. \n\nDid run into the problem as mentioned in chat with the input elements from the shadow doms not being readable by the outer form. \n\nFrom the looks of it it\u0027ll be a pretty substantial change to get this form to use elements .. \nWould you be fine with a TODO in this one for now to come back to later when the core things are working?",
+      "parentUuid": "66b27cae_68637453",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "1c2dffa592402cfa6463800f81a6bc78b9216b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87f1a00e_4c6aed20",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/templates/pages/modifyrota.html",
         "patchSetId": 7
