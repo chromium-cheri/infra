@@ -9,6 +9,7 @@ import (
 
 	"go.chromium.org/gae/service/mail"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -34,15 +35,14 @@ func (h *State) JobEmail(ctx *router.Context) {
 	}
 	for _, cfg := range configs {
 		if err := h.notifyEmail(ctx.Context, cfg, now); err != nil {
-			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
-			return
+			logging.Warningf(ctx.Context, "notifyEmail(ctx, _,%v) for rota: %q failed: %v", now, cfg.Config.Name, err)
 		}
 	}
 }
 
 // notifyEmail figures out if a notification should be sent for the specified shift.
 func (h *State) notifyEmail(ctx context.Context, cfg *rotang.Configuration, t time.Time) error {
-	if cfg.Config.Email.DaysBeforeNotify == 0 {
+	if cfg.Config.Email.DaysBeforeNotify == 0 || !cfg.Config.Enabled {
 		return nil
 	}
 	t = t.UTC().Add(time.Duration(cfg.Config.Email.DaysBeforeNotify) * 24 * time.Hour)

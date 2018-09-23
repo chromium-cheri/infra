@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"go.chromium.org/gae/service/mail"
+	"go.chromium.org/luci/server/router"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 )
@@ -29,15 +30,16 @@ type Configuration struct {
 
 // Config contains the rota configuration.
 type Config struct {
-	Name           string
-	Description    string
-	Calendar       string
-	TokenID        string
-	Owners         []string // TODO(olakar): Change from email to groups.
-	Email          Email
-	DaysToSchedule int
-	Shifts         ShiftConfig
-	Expiration     int
+	Name             string
+	Description      string
+	Calendar         string
+	TokenID          string
+	Owners           []string // TODO(olakar): Change from email to groups.
+	Email            Email
+	ShiftsToSchedule int
+	Shifts           ShiftConfig
+	Expiration       int
+	Enabled          bool
 }
 
 // ShiftConfig holds the Shift configuration.
@@ -146,6 +148,12 @@ type ConfigStorer interface {
 	DeleteRotaMember(ctx context.Context, rota, email string) error
 	// MemberOf returns the rotations the specified email is a member of.
 	MemberOf(ctx context.Context, email string) ([]string, error)
+	// EnableRota enables jobs to consider rotation.
+	EnableRota(ctx context.Context, rota string) error
+	// DisableRota disables jobs for rotation.
+	DisableRota(ctx context.Context, rota string) error
+	// RotaEnabled returns the Enabled state of a rota.
+	RotaEnabled(ctx context.Context, rota string) (bool, error)
 }
 
 // MemberStorer defines the member store interface.
@@ -184,6 +192,15 @@ type RotaGenerator interface {
 // MailSender is used to send E-mails.
 type MailSender interface {
 	Send(context.Context, *mail.Message) error
+}
+
+// Calender is used to handle the shared rota calendars.
+type Calender interface {
+	CreateEvent(ctx *router.Context, cfg *Configuration, shifts []ShiftEntry) error
+	Event(ctx *router.Context, cfg *Configuration, shift *ShiftEntry) (*ShiftEntry, error)
+	Events(ctx *router.Context, cfg *Configuration, from, to time.Time) ([]ShiftEntry, error)
+	UpdateEvent(ctx *router.Context, cfg *Configuration, updated *ShiftEntry) error
+	DeleteEvent(ctx *router.Context, cfg *Configuration, shift *ShiftEntry) error
 }
 
 // MailInfo contains the information usable by the Email subject/body templates.
