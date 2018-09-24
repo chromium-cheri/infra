@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88690108_5d698510",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-24T21:31:49Z",
+      "side": 1,
+      "message": "I was testing this locally (using the JS in the commit message) and found that instantiating this class twice with the same name errors out. This looks to be by design:\nhttps://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/interface.py?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d178\n\nMoving this metric class to be instantiated out of the constructor and therefore only once per app instance seems to fix the problem. Can you verify that this is the (a) correct way to do things?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "6e63b5b4594148e224ae1fc60c0bb870f7561beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
