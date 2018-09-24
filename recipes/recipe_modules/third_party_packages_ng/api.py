@@ -281,7 +281,7 @@ from . import create
 from . import cipd_spec
 
 
-def _flatten_spec_pb_for_platform(orig_spec, platform):
+def _flatten_spec_pb_for_platform(orig_spec, pkgname, platform):
   """Transforms a copy of `orig_spec` so that it contains exactly one 'create'
   message.
 
@@ -306,7 +306,9 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
   applied_any = False
   for create_msg in spec.create:
     plat_re = "^(%s)$" % (create_msg.platform_re or '.*')
+    print 'SCANNING %s: %r -> %r...' % (pkgname, plat_re, platform),
     if re.match(plat_re, platform):
+      print 'OK'
       if create_msg.unsupported:
         return
 
@@ -321,6 +323,8 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
           resolved_create[k] = v
 
       applied_any = True
+    else:
+      print 'NO'
   if not applied_any:
     return
 
@@ -383,7 +387,7 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
 
     base_path, orig_spec = self._loaded_specs[pkgname]
 
-    spec = _flatten_spec_pb_for_platform(orig_spec, platform)
+    spec = _flatten_spec_pb_for_platform(orig_spec, pkgname, platform)
     if not spec:
       raise UnsupportedPackagePlatform(
         "%s not supported for %s" % (pkgname, platform))
