@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23d8e887_1f2fb648",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-09-24T17:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a617e8_6e67b8cb",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "921acafc_72a3ecb1",
         "filename": "recipes/recipes/wpt_import.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "52c5a043_446b7b73",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-09-24T17:37:25Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t know `is_luci`.",
+      "parentUuid": "921acafc_72a3ecb1",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2abd5b39_0dd8a4ed",
         "filename": "recipes/recipes/wpt_import.py",
         "patchSetId": 4
@@ -59,6 +107,24 @@
       "writtenOn": "2018-09-22T06:41:17Z",
       "side": 1,
       "message": "I\u0027d invert this, so that the tests do one thats luci and not experimental, and the other one is buildbot and experimental.  that way the diff when you remove the buildbot parts is smaller.",
+      "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4232d5cc_f2e39e9f",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-09-24T17:37:25Z",
+      "side": 1,
+      "message": "Not sure if I fully understand this, PTAL the latest patchset.",
+      "parentUuid": "2abd5b39_0dd8a4ed",
       "revId": "9c0bfeab48dbc9223cf5f6cfbfe1c7001d722ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
