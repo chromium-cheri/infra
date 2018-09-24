@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1fc121_6da597ed",
+        "filename": "appengine/monorail/framework/test/ts_mon_js_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-24T19:50:46Z",
+      "side": 1,
+      "message": "nit: normally, I\u0027d use a hard-coded time in tests. It may not matter right now, but if later you need to test start_time, this would set a bad precedent or lead to flakes.",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "400964b419b942d178bd304aacc69e19134dfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -93,6 +93,30 @@
       "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea0a990_d366aa17",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-24T19:50:46Z",
+      "side": 1,
+      "message": "Scenario: suppose the same client (same client_id) updates the issue multiple times a minute with varying latencies. It\u0027d only report the latest latency, losing all the previous ones. With CumulativeDistribution, it\u0027ll accumulate data for all the events.\nAlso, aggregation and other processing for distributions is much easier done on the backend than for single-value float metrics.",
+      "parentUuid": "03888bcf_20490714",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
