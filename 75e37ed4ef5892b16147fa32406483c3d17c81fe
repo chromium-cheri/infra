@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef037c35_1bb13437",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-24T17:26:53Z",
+      "side": 1,
+      "message": "Isn\u0027t it gae_ts_mon?\nDoes this file has tests? If not, please add them - even a smoke test is worth it for Python.",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0abc15_3e31a92f",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-24T17:26:53Z",
+      "side": 1,
+      "message": "This metric would be better served by CumulativeDistributionMetric, since you\u0027re measuring independent values for a bunch of unrelated events.\nA FloatMetric is better suited for a single value that changes continuously over time (e.g. RAM usage).",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
