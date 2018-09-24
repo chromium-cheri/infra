@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d0afc15_5792c8f2",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-24T18:35:44Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t it gae_ts_mon?\n\nFixed. How did this work before.....\n\nAdded a happy-path test. Edge cases should be covered by gae_ts_mon unit tests.",
+      "parentUuid": "ef037c35_1bb13437",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a0abc15_3e31a92f",
         "filename": "appengine/monorail/framework/ts_mon_js.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03888bcf_20490714",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-24T18:35:44Z",
+      "side": 1,
+      "message": "My idea was that many different FloatMetrics with different client_ids would be aggregated/accumulated by Monarch. But it sounds like that\u0027s not how it works. Changed to CumulativeDistributionMetric.",
+      "parentUuid": "3a0abc15_3e31a92f",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "75e37ed4ef5892b16147fa32406483c3d17c81fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
