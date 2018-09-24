@@ -22,6 +22,30 @@
       "revId": "6e63b5b4594148e224ae1fc60c0bb870f7561beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4cb807_23f2137c",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-24T22:48:26Z",
+      "side": 1,
+      "message": "LGTM. ts_mon indeed expects a metric to be declared exactly once; I didn\u0027t realize your class may be instantiated multiple times in a lifetime of an instance.",
+      "parentUuid": "88690108_5d698510",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "6e63b5b4594148e224ae1fc60c0bb870f7561beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
