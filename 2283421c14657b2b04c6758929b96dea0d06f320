@@ -22,6 +22,30 @@
       "revId": "2283421c14657b2b04c6758929b96dea0d06f320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044b84df_201fac18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-24T18:40:39Z",
+      "side": 1,
+      "message": "Oh, the bug says to filter out flakes with less than 3 CLs, that means we\u0027ll show flakes with more than 2 CLs, right?\n\nLet me know if we should show flakes with more than 3 CLs only.",
+      "parentUuid": "0f66c224_86158fa8",
+      "range": {
+        "startLine": 9,
+        "startChar": 96,
+        "endLine": 9,
+        "endChar": 101
+      },
+      "revId": "2283421c14657b2b04c6758929b96dea0d06f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
