@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab6d6a8_d74fca9a",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-24T18:30:01Z",
+      "side": 1,
+      "message": "The patches need to be in `git format-patch` format.  For example, running\n```git format-patch origin/master..HEAD```\nWill produce the required patch files.",
+      "revId": "e39b99d479b51760b9d85cf1039faa4faad85414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
