@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e738ec_ff4feb80",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-24T17:52:42Z",
+      "side": 1,
+      "message": "How about \"^(?i) *bug[:\u003d ]*(chromium[:\u003d ]*)(.*) *\" ?\n\nSince this field is handwritten, we want to be as flexible as possible. I wonder what bugdroid uses to match this. Maybe add a comment pointing to the bit of code in bugdroid that does this.",
+      "revId": "c90ded75cac435aaba471eaa46ec3b0e6800e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3f0d3b_ddd5044b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-24T17:52:42Z",
+      "side": 1,
+      "message": "Why is this replacement necessary if the regex above includes \"chromium:\" ?",
+      "revId": "c90ded75cac435aaba471eaa46ec3b0e6800e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
