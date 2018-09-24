@@ -22,6 +22,30 @@
       "revId": "400964b419b942d178bd304aacc69e19134dfc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ee5a59_ccf37d0a",
+        "filename": "appengine/monorail/framework/test/ts_mon_js_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-24T21:00:37Z",
+      "side": 1,
+      "message": "sgtm, this will require mocking time.time which is probably more standard for unit tests anyway.\n\nI also used time.time in the gae_ts_mon handler unit tests. I\u0027ll send a separate CL to swap it out there.",
+      "parentUuid": "1b1fc121_6da597ed",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "400964b419b942d178bd304aacc69e19134dfc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -69,6 +69,30 @@
       "revId": "fcd3bb216e066a4a1aebf1309d2fb58b078d75bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a44aaf4_136d1e77",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-24T21:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843d3de4_d47f4ac0",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "fcd3bb216e066a4a1aebf1309d2fb58b078d75bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
