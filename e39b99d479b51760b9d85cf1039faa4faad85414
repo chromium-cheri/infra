@@ -16,6 +16,24 @@
       "revId": "e39b99d479b51760b9d85cf1039faa4faad85414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2887beda_84d04c2a",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-24T22:14:42Z",
+      "side": 1,
+      "message": "They actually don\u0027t though. They just need to be unified diff of some sort. I\u0027ll leave the supported patch formats to the documentation of `git apply` (which can, and has, expanded its patch format support a couple times)",
+      "parentUuid": "dab6d6a8_d74fca9a",
+      "revId": "e39b99d479b51760b9d85cf1039faa4faad85414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
