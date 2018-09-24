@@ -2,7 +2,6 @@
 <html>
 <head>
   <script type="text/javascript">
-    // TODO(olakar): Replace the the DOM messing JS with lit-elements.
     const timeZones = [
       {name: "America/Los_Angeles", description: "Mountain View"},
       {name: "America/New_York", description: "New York"},
@@ -164,72 +163,15 @@
     <legend>Rotation configuration</legend>
     <table class="table">
       <tbody>
-        <tr>
-          <td>
-            Rotation Name:
-          </td>
-          <td>
-            <input type="text" id="Name" name="Name" value="{{with .Rota}}{{.Config.Name}}" required readonly><small><i> can't be modified</i></small>{{else}}" required>{{end}}
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Description:
-          </td>
-          <td>
-            <input type="text" id="Description" name="Description" value="{{with .Rota}}{{.Config.Description}}{{end}}" required>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Calendar:
-          </td>
-          <td>
-            <input type="text" id="Calendar" name="Calendar" value="{{with .Rota}}{{.Config.Calendar}}{{end}}">
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Owners:</td><td><input type="text" id="Owners" name="Owners" value="{{with .Rota}}{{$.Owners}}{{else}}{{.User.Email}}{{end}}" required><small><i> comma separated</i></small>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Expiration:</td><td><input type="number" id="Expiration" name="Expiration" value="{{with .Rota}}{{.Config.Expiration}}{{else}}4{{end}}" required><small><i> Number of shifts remaining before generating new shifts</i></small>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Shifts To Schedule:
-          </td>
-          <td>
-            <input type="number" id="ShiftsToSchedule" name="ShiftsToSchedule" value="{{with .Rota}}{{.Config.ShiftsToSchedule}}{{else}}8{{end}}" required>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Subject Template:
-          </td><
-          <td>
-            <textarea id="EmailSubjectTemplate" class="text" cols="40" rows ="2" name="EmailSubjectTemplate" required>{{with .Rota}}{{.Config.Email.Subject}}{{end}}</textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Body Template:
-          </td>
-          <td>
-            <textarea id="EmailBodyTemplate" class="text" cols="40" rows ="10" name="EmailBodyTemplate" required>{{with .Rota}}{{.Config.Email.Body}}{{end}}</textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Days Before Notify:
-          </td>
-          <td>
-            <input id="EmailNotify" type="number"  name="EmailNotify" required value="{{with .Rota}}{{.Config.Email.DaysBeforeNotify}}{{else}}7{{end}}">
-          </td>
-        </tr>
+        <tr><td>Rotation Name:</td><td><input type="text" id="Name" name="Name" value="{{with .Rota}}{{.Config.Name}}" required readonly><small><i> can't be modified</i></small>{{else}}" required>{{end}}</td></tr>
+        <tr><td>Description:</td><td><input type="text" id="Description" name="Description" value="{{with .Rota}}{{.Config.Description}}{{end}}" required></td></tr>
+        <tr><td>Calendar:</td><td><input type="text" id="Calendar" name="Calendar" value="{{with .Rota}}{{.Config.Calendar}}{{end}}"></td></tr>
+        <tr><td>Owners:</td><td><input type="text" id="Owners" name="Owners" value="{{with .Rota}}{{$.Owners}}{{else}}{{.User.Email}}{{end}}" required><small><i> comma separated</i></small></td></tr>
+        <tr><td>Expiration:</td><td><input type="number" id="Expiration" name="Expiration" value="{{with .Rota}}{{.Config.Expiration}}{{else}}4{{end}}" required><small><i> Number of shifts remaining before generating new shifts</i></small></td></tr>
+        <tr><td>Shifts To Schedule:</td><td><input type="number" id="ShiftsToSchedule" name="ShiftsToSchedule" value="{{with .Rota}}{{.Config.ShiftsToSchedule}}{{else}}8{{end}}" required></td></tr>
+        <tr><td>Email Subject Template:</td><td><textarea id="EmailSubjectTemplate" class="text" cols="40" rows ="2" name="EmailSubjectTemplate" required>{{with .Rota}}{{.Config.Email.Subject}}{{end}}</textarea></td></tr>
+        <tr><td>Email Body Template:</td><td><textarea id="EmailBodyTemplate" class="text" cols="40" rows ="10" name="EmailBodyTemplate" required>{{with .Rota}}{{.Config.Email.Body}}{{end}}</textarea></td></tr>
+        <tr><td>Email Days Before Notify:</td><td><input id="EmailNotify" type="number"  name="EmailNotify" required value="{{with .Rota}}{{.Config.Email.DaysBeforeNotify}}{{else}}7{{end}}"></td></tr>
       </tbody>
     </table>
     </fieldset>
@@ -273,37 +215,10 @@
       <legend>Shift configuration</legend>
       <table class="table">
         <tbody>
-          <tr>
-            <td>
-              StartTime:
-            </td>
-            <td>
-              <input type="time"  name="shiftStart" value='{{with .Rota}}{{.Config.Shifts.StartTime.Format "03:04"}}{{else}}00:00{{end}}' required><small><i> MTV time</i></small>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Length:
-            </td>
-            <td>
-              <input type="number" name="shiftLength" value="{{with  .Rota}}{{.Config.Shifts.Length}}{{else}}5{{end}}" required><small><i> Shift lenght in days</i></small>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Skip:
-            </td>
-            <td>
-              <input type="number" name="shiftSkip" value="{{with .Rota}}{{.Config.Shifts.Skip}}{{else}}2{{end}}" required><small><i> Days to skip between shifts</i></small>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              ShiftMembers:
-            </td>
-            <td>
-              <input type="number" name="shiftMembers" value="{{with .Rota}}{{.Config.Shifts.ShiftMembers}}{{else}}2{{end}}" required><small><i> nr of members to schedule</i></small>
-            </td>
+          <tr><td>StartTime:</td><td><input type="time"  name="shiftStart" value='{{with .Rota}}{{.Config.Shifts.StartTime.Format "03:04"}}{{else}}00:00{{end}}' required><small><i> MTV time</i></small></td></tr>
+          <tr><td>Length:</td><td><input type="number" name="shiftLength" value="{{with  .Rota}}{{.Config.Shifts.Length}}{{else}}5{{end}}" required><small><i> Shift lenght in days</i></small></td></tr>
+          <tr><td>Skip:</td><td><input type="number" name="shiftSkip" value="{{with .Rota}}{{.Config.Shifts.Skip}}{{else}}2{{end}}" required><small><i> Days to skip between shifts</i></small></td></tr>
+          <tr><td>ShiftMembers:</td><td><input type="number" name="shiftMembers" value="{{with .Rota}}{{.Config.Shifts.ShiftMembers}}{{else}}2{{end}}" required><small><i> nr of members to schedule</i></small></td></tr>
           <tr><td>Generator:</td>
             <td>
               <select name="generator">
