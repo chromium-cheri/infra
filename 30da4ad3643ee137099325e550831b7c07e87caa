@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e05a15cc_d4496d8f",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-24T19:18:03Z",
+      "side": 1,
+      "message": "\u003e Either all return statements in a function should return an expression, or none of them should..\n\u003e To disable, add: # pylint: disable\u003dinconsistent-return-statements\n\nPlease Fix",
+      "parentUuid": "86327462_045334ae",
+      "revId": "30da4ad3643ee137099325e550831b7c07e87caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5579aa94_e62dca6a",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-24T19:18:03Z",
+      "side": 1,
+      "message": "isn\u0027t this for pure debug?",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 68
+      },
+      "revId": "30da4ad3643ee137099325e550831b7c07e87caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
