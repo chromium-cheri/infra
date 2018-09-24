@@ -46,6 +46,53 @@
       "revId": "2283421c14657b2b04c6758929b96dea0d06f320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c869111_cb491cbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-24T20:23:39Z",
+      "side": 1,
+      "message": "This is correct, I think stgao@ missed the \"more than\" part.",
+      "parentUuid": "044b84df_201fac18",
+      "range": {
+        "startLine": 9,
+        "startChar": 96,
+        "endLine": 9,
+        "endChar": 101
+      },
+      "revId": "2283421c14657b2b04c6758929b96dea0d06f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06c11122_849e62a1",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-24T20:23:39Z",
+      "side": 1,
+      "message": "Let\u0027s create a consistent, and use \u003e\u003d so that it will be consistent with https://cs.chromium.org/chromium/infra/appengine/findit/services/flake_detection/flake_report_util.py?q\u003dflake_report_util\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d32, and do you think if it makes sense to move _MIN_REQUIRED_FALSELY_REJECTED_CLS_24H to a common place and reuse it?",
+      "range": {
+        "startLine": 60,
+        "startChar": 73,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "2283421c14657b2b04c6758929b96dea0d06f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
