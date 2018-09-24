@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "550f7055_1f7e9e40",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-24T20:28:35Z",
+      "side": 1,
+      "message": "I see, it\u0027s safer to sort anyway if it\u0027s not too expensive, because once the lookback algorithm changes, the assumption may become invalid.",
+      "parentUuid": "ed01f552_695fe207",
+      "range": {
+        "startLine": 645,
+        "startChar": 12,
+        "endLine": 645,
+        "endChar": 23
+      },
+      "revId": "4344a8b9b77594c4edd48a7da090b653dd39f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1b92d89_103c4267",
         "filename": "appengine/findit/model/flake/analysis/test/master_flake_analysis_test.py",
         "patchSetId": 2
