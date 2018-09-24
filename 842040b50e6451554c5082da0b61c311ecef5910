@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "04f96c1e_a86d5804",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-24T06:35:08Z",
+      "side": 1,
+      "message": "Let\u0027s have a offline in-person discussion on whether this model is necessary.\n+liaoyuke",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8178ca78_e5c7c3f6",
         "filename": "appengine/findit/model/test_location.py",
         "patchSetId": 2
