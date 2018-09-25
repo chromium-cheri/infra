@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "f00e7053_78aa5e6f",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T23:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7863e8b_c98822cc",
+      "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a222f76_84bfa189",
         "filename": "recipes/recipes/snapshot.py",
         "patchSetId": 2
@@ -22,6 +40,48 @@
       "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a43bc2c_fcb32731",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T23:15:53Z",
+      "side": 1,
+      "message": "No, but I usually keep consts close to where they\u0027ll be used. Moved to top level, though they don\u0027t need to be exported.",
+      "parentUuid": "3a222f76_84bfa189",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "684b3fde_1c4def03",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T23:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6ec7b44_e43b6b24",
+      "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

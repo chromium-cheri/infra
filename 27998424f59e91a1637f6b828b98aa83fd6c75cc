@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "78cb7f60_fd884258",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T23:15:53Z",
+      "side": 1,
+      "message": "Then I probably need \"no cover\" again so I might as well go back to ValueError.",
+      "parentUuid": "e193376d_cbd172fd",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2907da46_f582c2d8",
         "filename": "recipes/recipes/snapshot.py",
         "patchSetId": 1
@@ -70,6 +88,24 @@
       "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e204fba_00164623",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T23:15:53Z",
+      "side": 1,
+      "message": "Done. I think Tricium will still produce the warning because server is used in the lambda, but I did not add a pylint exception because our pylintrc doesn\u0027t produce the warning, and like you said, the lambda isn\u0027t returned or anything it\u0027s called right away.",
+      "parentUuid": "0bdd6780_ce2e598a",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
