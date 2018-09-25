@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c49cfdc5_53ac3265",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T22:12:35Z",
+      "side": 0,
+      "message": "This wasn\u0027t being used, and CIPD packages go in the CIPD cache anyways. I\u0027d rather this recipe not have any caches of its own.",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "47c376b4cca3ba32b138fef32e8d1efc9654dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
