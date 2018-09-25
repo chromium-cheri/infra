@@ -1,5 +1,8 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="/bower_components/paper-tooltip/paper-tooltip.html">
+<link rel="import" href="/bower_components/paper-button/paper-button.html">
+<link rel="import" href="/bower_components/paper-icon-button/paper-icon-button.html">
 
 
 <dom-module id="rank-flakes">
@@ -34,18 +37,58 @@
       }
 
       .table-scroll {
-        max-height: calc(100vh - 270px);
+        max-height: calc(100vh - 280px);
         overflow-y: auto;
       }
+
+      .hidden {
+        display: none;
+      }
+
+      #test_filter {
+        margin-bottom: 10px;
+        padding: 5px;
+      }
+
+      #previous, #next {
+        padding: 5px;
+        margin-bottom: 5px;
+      }
     </style>
+    <form is="iron-form" method="get" action="/ranked-flakes" id="parameters_form">
+      <input type="text" name="luci_project" id="luci_project" class="hidden" value="{{luci_project}}" disabled$="[[_isValueEmpty(luci_project)]]">
+      <input type="text" name="n" id="n" class="hidden" value="{{n}}" disabled$="[[_isValueEmpty(n)]]">
+      <input type="text" name="cursor" id="cursor" class="hidden" disabled=true>
+      <input type="text" name="direction" id="direction" class="hidden" disabled=true">
+      <input type="text" name="order_by" id="order_by" class="hidden" value="{{order_by}}" disabled$="[[_isValueEmpty(order_by)]]">
+      <input type="text" name="test_filter" id="test_filter" size="100"
+             placeholder="Try searching by test name (E.g. CrElementsInputTest.All) or just suite name (E.g. CrElementsInputTest)."
+             value="{{test_filter}}"
+             onkeypress="[[requestFilteredResults]]"/>
+    </form>
+    <br>
+    <div class="paging">
+      <paper-button noink id="previous" on-tap="submitFormWithCursor" disabled$="[[_isValueEmpty(prev_cursor)]]">Previous</paper-button>
+      <paper-button noink id="next" on-tap="submitFormWithCursor" disabled$="[[_isValueEmpty(cursor)]]">Next</paper-button>
+    </div>
     <div class="table-scroll">
       <table width="90%">
         <tr>
           <th width="55%">Test Name</th>
-          <th width="10%"># Occurrences
+          <th width="10%">
+            <paper-button noink id="order_by_occurrences" on-tap="_changeOrder"># Occurrences
+              <template is="dom-if" if="[[_orderedByOccurrences(order_by)]]">
+                <paper-icon-button icon="arrow-downward"></paper-icon-button>
+              </template>
+            </paper-button>
           <paper-tooltip position="top" offset="0" fit-to-visible-bounds="true">Number of a flake's occurrences that caused CLs to be incorrectly rejected.</paper-tooltip>
           </th>
-          <th width="15%"># Impacted CLs
+          <th width="15%">
+            <paper-button noink id="order_by_cls" on-tap="_changeOrder"># Impacted CLs
+              <template is="dom-if" if="[[!_orderedByOccurrences(order_by)]]">
+                <paper-icon-button icon="arrow-downward"></paper-icon-button>
+              </template>
+            </paper-button>
           <paper-tooltip position="top" offset="0" fit-to-visible-bounds="true">Number of distinct CLs that are impacted by a flake.</paper-tooltip>
           </th>
           <th width="10%">Bug</th>
@@ -79,12 +122,94 @@
           flakes: {
             type: Array
           },
+
+          prev_cursor: {
+            type: String,
+            value: ''
+          },
+
+          cursor: {
+            type: String,
+            value: ''
+          },
+
+          n: {
+            type: String,
+            value: ''
+          },
+
+          luci_project: {
+            type: String,
+            value: ''
+          },
+
+          test_filter: {
+            type: String,
+            value: ''
+          },
+
+          order_by: {
+            type: String,
+            value: ''
+          }
         },
 
         hasBug: function(flake) {
           return (flake.flake_issue != null &&
           flake.flake_issue.issue_id != null);
+        },
+
+        _orderedByOccurrences: function(order_by) {
+          return order_by == 'occurrences';
+        },
+
+        _isValueEmpty: function(field) {
+          return field == '';
+        },
+
+        // Event handlers.
+        _submit: function(){
+          if (this.test_filter == '') {
+            this.$.test_filter.disabled = true;
+          }
+          this.$.parameters_form.submit();
+        },
+
+        _changeOrder: function(e) {
+          if (e.srcElement.id == 'order_by_occurrences') {
+                    this.order_by = 'occurrences';
+          } else {
+                    this.order_by = '';
+          }
+
+          this._submit();
+        },
+
+        submitFormWithCursor: function(e){
+          if (e.srcElement.id == 'previous') {
+            this.$.cursor.disabled = false;
+            this.$.cursor.value = this.prev_cursor;
+            this.$.direction.disabled = false;
+            this.$.direction.value = 'previous';
+          } else if (e.srcElement.id == 'next') {
+            this.$.cursor.disabled = false;
+            this.$.cursor.value = this.cursor;
+            this.$.direction.disabled = false;
+            this.$.direction.value ='next';
+          } else {
+            return;
+          }
+
+          this._submit();
+        },
+
+        requestFilteredResults: function(e){
+          var key = e.which;
+          if (key == 13) {
+            this.form.submit();
+          }
         }
+
       });
     })();
   </script>
