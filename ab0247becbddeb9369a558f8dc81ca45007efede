@@ -16,6 +16,24 @@
       "revId": "ab0247becbddeb9369a558f8dc81ca45007efede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9c3cf1_a1723eb6",
+        "filename": "infra/libs/buildbucket/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-25T18:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2fe293_18604aac",
+      "revId": "ab0247becbddeb9369a558f8dc81ca45007efede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
