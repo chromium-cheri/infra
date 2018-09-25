@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e397def5_154952c9",
+        "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-25T16:23:03Z",
+      "side": 1,
+      "message": "This would be more clear if the parameter was named label_def.  So it would be label_def \u003d\u003e label_def.label.toLowerCase()...  Also, in two more places below.",
+      "revId": "927a92facd1082617980f5409b632fa506762ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5379b7_572e449a",
+        "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-25T16:23:03Z",
+      "side": 1,
+      "message": "There needs to be another step here where you strip off the label prefix.  If the user is defining a field named \"OS\" then the values will be stored in the DB as labels like \"OS-Linux\" but they should be presented in this textarea as just \"Linux\".",
+      "revId": "927a92facd1082617980f5409b632fa506762ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
