@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b9016a9_4391bcb9",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-25T01:21:04Z",
+      "side": 1,
+      "message": "How does one get that nondeterminism to manifest? Doesn\u0027t seem to happen here AFAICT: https://jsfiddle.net/uy9vpcm5/8/",
+      "parentUuid": "cc08ae8a_b5ad9284",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7325879e_e3f46fdf",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "959dec51_d8c6ddb0",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-25T01:21:04Z",
+      "side": 1,
+      "message": "Done - though I\u0027m not sure about the exact format that the \"buckets\" field is supposed to take.  This patch sends an array like [[key, val], [key, val], ...]",
+      "parentUuid": "7325879e_e3f46fdf",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 0
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afa2739f_b36d14dd",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-19T03:55:05Z",
       "side": 1,
       "message": "The logic still doesn\u0027t seem quite what I\u0027d expect.\nThe desired behavior is to keep sending the metrics every 60s, regardless of whether they were updated or not. If intermediate (unchanging) points are missing, the graph can only interpolate between two points far apart, rather than showing a constant line with a jump. This is losing precision and possibly important information (e.g. exactly when some event happened).",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac247e9_29b2402c",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-25T01:21:04Z",
+      "side": 1,
+      "message": "*think* I\u0027ve got it much closer to this, but to clarify: every 60s, send *every* metric, even if they\u0027re the default values in cases where no code has called .add or .set on them?",
+      "parentUuid": "afa2739f_b36d14dd",
       "range": {
         "startLine": 217,
         "startChar": 4,
