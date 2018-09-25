@@ -14,7 +14,7 @@
       margin: 0;
       height: 100%;
       overflow: hidden;
-    }
+    }}
 
     table, tr, td {
       border: 0px;
@@ -54,77 +54,21 @@
   </style>
   <script>
 
-    function submitForm() {
-      // Removes the empty parameters from the url.
-      $('form').find(":input").filter(function(){ return !this.value; }).attr("disabled", "disabled");
-      $('form').submit();
-    }
-
-    function submitFormWithCursor(obj) {
-      if (obj.attr('class') == 'previous') {
-        $('#cursor').val('{{ prev_cursor }}');
-        $('#direction').val('previous');
-      } else if (obj.attr('class') == 'next') {
-        $('#cursor').val('{{ cursor }}');
-        $('#direction').val('next');
-      } else {
-        return;
-      }
-
-      $('#test_filter').val('');
-      submitForm();
-    }
-
-    function requestFilteredResults(e) {
-      var key = e.which;
-      if (key == 13) {
-        submitForm();
-      }
-    };
-
     $(function() {
-      $('form').find( ":input" ).prop( "disabled", false );
-
-      $(document).on('click', '.previous, .next', function() {
-        submitFormWithCursor($(this));
-      });
-
-      $('#test_filter').keypress(requestFilteredResults);
-
-      if ('{{ cursor }}' == '') {
-        $('.next').prop('disabled', true);
-        $('.next').addClass('disabled');
-      } else {
-        $('.next').prop('disabled', false);
-      }
-
-      if ('{{ prev_cursor }}' == '') {
-        $('.previous').prop('disabled', true);
-        $('.previous').addClass('disabled');
-      } else {
-        $('.previous').prop('disabled', false);
-      }
-
       document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
     });
   </script>
 </head>
 <body>
   <findit-app id="app" page-header="Ranked Flaky Tests (last 7 days)">
-    <form method="get" action="/ranked-flakes">
-      <input type="text" name="luci_project" id="luci_project" class="hidden" value="{{luci_project}}">
-      <input type="text" name="n" id="n" class="hidden" value="{{n}}">
-      <input type="text" name="cursor" id="cursor" class="hidden">
-      <input type="text" name="direction" id="direction" class="hidden">
-      <input type="text" name="order_by" id="order_by" class="hidden" value="{{order_by}}">
-      <input type="text" name="test_filter" id="test_filter" size="100" placeholder="Try searching by test name (E.g. CrElementsInputTest.All) or just suite name (E.g. CrElementsInputTest)." value="{{ test_filter }}"/>
-    </form>
-    <br>
-    <div class="paging">
-      <button class="previous">Previous</button>
-      <button class="next">Next</button>
-    </div>
-    <rank-flakes flakes='{{flakes_data | tojson}}'></rank-flakes>
+    <rank-flakes
+        flakes='{{flakes_data | tojson}}'
+        prev_cursor='{{prev_cursor}}'
+        cursor='{{cursor}}'
+        n='{{n}}'
+        luci_project='{{luci_project}}'
+        test_filter='{{test_filter}}'
+        order_by='{{order_by}}'></rank-flakes>
     <div id="footer">
       * For more information on how flaky tests and flake occurrences are defined and detected, please refer to <a href='https://chromium.googlesource.com/infra/infra/+/master/appengine/findit/docs/flake_detector.md'>documentation</a>.
     </div>
