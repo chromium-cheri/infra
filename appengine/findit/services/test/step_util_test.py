@@ -230,6 +230,13 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
   def testIsStepSupportedByFinditObjectNone(self):
     self.assertFalse(step_util.IsStepSupportedByFindit(None, 'step', 'm'))
 
+  @mock.patch.object(
+      waterfall_config, 'StepIsSupportedForMaster', return_value=False)
+  def testStepNotSupportedByFindit(self, _):
+    self.assertFalse(
+        step_util.IsStepSupportedByFindit(
+            WebkitLayoutTestResults(None), 'step', 'm'))
+
   def testIsStepSupportedByFinditOtherIsolatedScriptTest(self):
     self.assertFalse(
         step_util.IsStepSupportedByFindit(
