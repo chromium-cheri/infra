@@ -770,10 +770,12 @@ class ConfigService(object):
 
   def GetProjectConfigs(self, cnxn, project_ids, use_cache=True):
     """Get several project issue config objects."""
+    logging.error('project_ids %s', project_ids)
     config_dict, missed_ids = self.config_2lc.GetAll(
-        cnxn, project_ids, use_cache=use_cache)
+        cnxn, project_ids, use_cache=use_cache and False)
     if missed_ids:
       raise exceptions.NoSuchProjectException()
+    logging.error('config: %s', config_dict)
     return config_dict
 
   def GetProjectConfig(self, cnxn, project_id, use_cache=True):
@@ -791,7 +793,7 @@ class ConfigService(object):
       default configuration.
     """
     config_dict = self.GetProjectConfigs(
-        cnxn, [project_id], use_cache=use_cache)
+        cnxn, [project_id], use_cache=use_cache and False)
     return config_dict[project_id]
 
   def StoreConfig(self, cnxn, config):
