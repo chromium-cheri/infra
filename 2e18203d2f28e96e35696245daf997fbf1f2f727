@@ -67,6 +67,30 @@
     },
     {
       "key": {
+        "uuid": "a60b4a4a_6c1a9a06",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T23:46:23Z",
+      "side": 1,
+      "message": "yeah, I like \"const\" and \"immutable\" keywords, too, but no languages we use in infra support them :(",
+      "parentUuid": "1a43bc2c_fcb32731",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "684b3fde_1c4def03",
         "filename": "recipes/recipes/snapshot.py",
         "patchSetId": 2
