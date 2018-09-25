@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2907da46_f582c2d8",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T22:14:22Z",
+      "side": 1,
+      "message": "I tested this with multiple SERVERS and I don\u0027t see the closure problem that cell-var-from-loop would suggest. It uses the right step_test_data each time. At any rate, our pylintrc doesn\u0027t produce this warning.",
+      "parentUuid": "4d9133ba_2c31b1b0",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
