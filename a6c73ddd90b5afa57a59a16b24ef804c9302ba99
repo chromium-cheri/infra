@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "32b0fb2e_c8afe338",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-25T23:26:15Z",
+      "side": 1,
+      "message": "Try this:\n\nlet obj1 \u003d {a: 1, b:\u0027foo\u0027, c:[1,2,3], d:{bar:\u0027baz\u0027, \u0027zippy\u0027:1, \u0027pinhead\u0027: \u0027pong\u0027}};\nlet obj2 \u003d {b:\u0027foo\u0027, a:1, c:[1,2,3], d:{bar:\u0027baz\u0027, \u0027zippy\u0027:1, \u0027pinhead\u0027: \u0027pong\u0027}};\n\nIt\u0027ll actually print two different strings. I\u0027d suggest doing the same as in Python: convert an object into a list of pairs [[key, value], ...] sorted by the key, and use it as a cell key.",
+      "parentUuid": "0b9016a9_4391bcb9",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7325879e_e3f46fdf",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Done - though I\u0027m not sure about the exact format that the \"buckets\" field is supposed to take.  This patch sends an array like [[key, val], [key, val], ...]",
       "parentUuid": "7325879e_e3f46fdf",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 0
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41f7caa5_45d37f80",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-25T23:26:15Z",
+      "side": 1,
+      "message": "I think this is correct, if a key is the index of a non-empty bucket.",
+      "parentUuid": "959dec51_d8c6ddb0",
       "range": {
         "startLine": 179,
         "startChar": 1,
@@ -140,6 +188,30 @@
       "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48507ea1_c2cba37d",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-25T23:26:15Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. Thanks!",
+      "parentUuid": "0ac247e9_29b2402c",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
