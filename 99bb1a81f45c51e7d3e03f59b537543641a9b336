@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1890e963_c2eea6fe",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-09-25T18:56:02Z",
+      "side": 0,
+      "message": "Calling analyzeFile isn\u0027t the right way to test this behavior, it should be tested by calling a higher-level function, which may be easier if this is refactored... meanwhile, it\u0027s not good practice to have checked-in commented-out code, I think.",
+      "revId": "99bb1a81f45c51e7d3e03f59b537543641a9b336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
