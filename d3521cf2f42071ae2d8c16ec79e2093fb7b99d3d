@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95b250ed_b94b0e9a",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-25T22:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde1297c_e56eef74",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 21
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c10dbb94_9696fe8d",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 2
@@ -214,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "4d3f875a_cb6d087d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-25T22:05:48Z",
+      "side": 1,
+      "message": "Is the new patchset like how you mean?",
+      "parentUuid": "d4846870_a1d115f0",
+      "range": {
+        "startLine": 256,
+        "startChar": 45,
+        "endLine": 256,
+        "endChar": 58
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcf1220f_9a2ca372",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 2
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "d78f1bae_112a0fcd",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-25T22:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf1220f_9a2ca372",
+      "range": {
+        "startLine": 259,
+        "startChar": 16,
+        "endLine": 259,
+        "endChar": 52
+      },
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "247e0069_2f49f6ab",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 2
@@ -248,6 +320,24 @@
       "writtenOn": "2018-09-05T19:53:26Z",
       "side": 1,
       "message": "this does not update build.updated_ts. I think this should be \n\n  yield ndb.put_async(build, build_steps)\n\n--\n\nalso note that this currently does not wait for the async op to return. it should, by doing yield",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a10999_02753dda",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-25T22:05:48Z",
+      "side": 1,
+      "message": "Is the new patchset like how you mean?",
+      "parentUuid": "247e0069_2f49f6ab",
       "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -268,6 +358,24 @@
       "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cffc46_6ed444fb",
+        "filename": "infra/libs/buildbucket/proto/rpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-25T22:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1da88e_94421206",
+      "revId": "d3521cf2f42071ae2d8c16ec79e2093fb7b99d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
