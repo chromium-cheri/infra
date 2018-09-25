@@ -12,9 +12,12 @@ import (
 	"infra/appengine/rotang"
 	"infra/appengine/rotang/cmd/handlers"
 	"infra/appengine/rotang/pkg/algo"
+	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
 
 	"golang.org/x/net/context"
+	"golang.org/x/oauth2"
+	"golang.org/x/oauth2/google"
 
 	"go.chromium.org/gae/service/mail"
 	"go.chromium.org/luci/appengine/gaeauth/server"
@@ -22,16 +25,32 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+
+	gcal "google.golang.org/api/calendar/v3"
 )
 
 const (
-	selfURL = "scratch.syd.corp.google.com:8080"
+	selfURL       = "rota-ng-staging.googleplex.com"
+	sheriffConfig = "token/sheriff_secret.json"
+	sheriffToken  = "token/sheriff_token.json"
 )
 
 type appengineMailer struct{}
 
 func (a *appengineMailer) Send(ctx context.Context, msg *mail.Message) error {
 	return mail.Send(ctx, msg)
+}
+
+func legacyCred(cfg *oauth2.Config, token *oauth2.Token) func(context.Context) (*http.Client, error) {
+	return func(ctx context.Context) (*http.Client, error) {
+		return cfg.Client(ctx, token), nil
+	}
+}
+
+func serviceDefaultCred() func(context.Context) (*http.Client, error) {
+	return func(ctx context.Context) (*http.Client, error) {
+		return google.DefaultClient(ctx, gcal.CalendarScope)
+	}
 }
 
 func setupStoreHandlers(o *handlers.Options, sf func(context.Context) *datastore.Store) {
@@ -52,8 +71,24 @@ func init() {
 	middleware := standard.Base()
 
 	tmw := middleware.Extend(templates.WithTemplates(&templates.Bundle{
-		Loader: templates.FileSystemLoader("../handlers/templates"),
+		Loader: templates.FileSystemLoader("templates"),
 	}), auth.Authenticate(server.UsersAPIAuthMethod{}))
+
+	/*
+		b, err := ioutil.ReadFile(sheriffConfig)
+		if err != nil {
+			log.Fatal(err)
+		}
+			config, err := google.ConfigFromJSON(b, gcal.CalendarScope)
+			if err != nil {
+				log.Fatal(err)
+			}
+
+			t, err := ioutil.ReadFile(sheriffToken)
+			if err != nil {
+				log.Fatal(err)
+			}
+	*/
 
 	// Sort out the generators.
 	gs := algo.New()
@@ -62,7 +97,12 @@ func init() {
 	gs.Register(algo.NewRandomGen())
 
 	opts := handlers.Options{
-		URL:        selfURL,
+		URL:      selfURL,
+		Calendar: calendar.New(serviceDefaultCred()),
+		//Calendar: calendar.New(legacyCred(config, &oauth2.Token{
+		//	RefreshToken: string(t),
+		//	TokenType:    "Bearer",
+		//})),
 		Generators: gs,
 		MailSender: &appengineMailer{},
 	}
@@ -78,6 +118,9 @@ func init() {
 	r.GET("/createrota", tmw, h.HandleCreateRota)
 	r.GET("/managerota", tmw, h.HandleManageRota)
 	r.GET("/modifyrota", tmw, h.HandleUpdateRota)
+	r.GET("/importshifts", tmw, h.HandleShiftImport)
+	r.GET("/jobevt", tmw, h.JobHandleEvents)
+	r.GET("/jobexperiment", tmw, h.JobHandleStaging)
 
 	r.POST("/modifyrota", tmw, h.HandleUpdateRota)
 	r.POST("/createrota", tmw, h.HandleCreateRota)
