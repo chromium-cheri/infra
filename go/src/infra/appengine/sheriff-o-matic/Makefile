@@ -21,7 +21,7 @@ format:
 
 test: build
 	cd som && go test ... --cover
-	cd frontend && make test
+	cd frontend && make wct_debug
 
 relnotes:
 	go run ../../tools/relnotes/relnotes.go -app sheriff-o-matic . ../../monitoring/analyzer ../../monitoring/client ../../monitoring/messages
