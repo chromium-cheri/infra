@@ -45,6 +45,11 @@
       "--without-fuchsia"
     ],
     "cwd": "[START_DIR]/build_dir/chromium-71.0.3551.0",
+    "env_suffixes": {
+      "PATH": [
+        "RECIPE_PACKAGE_REPO[depot_tools]"
+      ]
+    },
     "name": "Build clang."
   },
   {

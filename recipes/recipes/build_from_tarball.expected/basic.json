@@ -44,6 +44,11 @@
       "--skip-checkout"
     ],
     "cwd": "[START_DIR]/build_dir/chromium-69.0.3491.0",
+    "env_suffixes": {
+      "PATH": [
+        "RECIPE_PACKAGE_REPO[depot_tools]"
+      ]
+    },
     "name": "Build clang."
   },
   {
