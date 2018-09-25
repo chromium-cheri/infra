@@ -22,6 +22,30 @@
       "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eea5ddb_0795215b",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-25T23:15:36Z",
+      "side": 1,
+      "message": "Agreed, and I in fact advocated for that back in the day when gae_ts_mon was written, but we never quite fixed it. At this point, I believe, nothing should use \"ts_mon\" to mean \"gae_ts_mon\", so that monkey patching should be OK to remove. But in practice, you never know...",
+      "parentUuid": "f4bdeec2_b6a24efb",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
