@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 DEPS = [
+    'depot_tools/depot_tools',
     'depot_tools/gsutil',
     'recipe_engine/context',
     'recipe_engine/file',
@@ -26,7 +27,8 @@ def RunSteps(api):
              ['tar', '-xJf', str(tar_file), '-C',
               str(build_dir)])
     src_dir = build_dir.join('chromium-' + version)
-    with api.context(cwd=src_dir):
+    with api.context(cwd=src_dir, env_suffixes={
+          'PATH': [api.path.dirname(api.depot_tools.ninja_path)]}):
       llvm_bin_dir = src_dir.join('third_party', 'llvm-build',
                                   'Release+Asserts', 'bin')
       gn_bootstrap_env = {
@@ -77,10 +79,10 @@ def RunSteps(api):
                            '--skip-checkout']
       if [int(x) for x in version.split('.')] >= [71, 0, 3551, 0]:
         clang_update_args.append('--without-fuchsia')
-      api.python(
-          'Build clang.',
-          api.path.join(src_dir, 'tools', 'clang', 'scripts', 'update.py'),
-          clang_update_args)
+        api.python(
+            'Build clang.',
+            api.path.join(src_dir, 'tools', 'clang', 'scripts', 'update.py'),
+            clang_update_args)
 
       gn_bootstrap_args = ['--gn-gen-args=%s' % ' '.join(gn_args)]
       if [int(x) for x in version.split('.')] >= [69, 0, 3491, 0]:
