@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "060a426c_66231494",
+        "filename": "recipes/recipes/build_from_tarball.expected/basic.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T20:52:10Z",
+      "side": 0,
+      "message": "oops, that\u0027s a bug with indentation. Fixed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "43a716d039f47b4213703029c2d160761fdd7f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
