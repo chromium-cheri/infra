@@ -22,6 +22,30 @@
       "revId": "2bb79e7ea3b00b725ca44a695489975f6ad7da0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb09f18_8404823e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-09-25T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226a9e59_48891aec",
+      "range": {
+        "startLine": 101,
+        "startChar": 38,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "2bb79e7ea3b00b725ca44a695489975f6ad7da0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
