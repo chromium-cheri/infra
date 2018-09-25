@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "77b72ba7_7465be87",
+        "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-25T16:57:52Z",
+      "side": 1,
+      "message": "Nit: trailing comma",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "927a92facd1082617980f5409b632fa506762ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e397def5_154952c9",
         "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
         "patchSetId": 2
@@ -30,6 +53,29 @@
       "writtenOn": "2018-09-25T16:23:03Z",
       "side": 1,
       "message": "There needs to be another step here where you strip off the label prefix.  If the user is defining a field named \"OS\" then the values will be stored in the DB as labels like \"OS-Linux\" but they should be presented in this textarea as just \"Linux\".",
+      "revId": "927a92facd1082617980f5409b632fa506762ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ab5553_a9a6a3bd",
+        "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-25T16:57:52Z",
+      "side": 1,
+      "message": "Optional style thing - you could pass all the numbers to Math.max at once:\n\n  const maxLength \u003d Math.max.apply(null, maskedLabels.map(l \u003d\u003e l.length));",
+      "range": {
+        "startLine": 52,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 78
+      },
       "revId": "927a92facd1082617980f5409b632fa506762ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
