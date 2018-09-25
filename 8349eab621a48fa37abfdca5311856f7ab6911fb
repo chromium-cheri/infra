@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27b32ca_142e7928",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-09-25T11:19:54Z",
+      "side": 1,
+      "message": "(nit) present tense is preferred in git commit subject\n\nFixed -\u003e Fix.\n\nThis time, I fix the description and run CQ+2.",
+      "revId": "8349eab621a48fa37abfdca5311856f7ab6911fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
