@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec4768e3_c259557f",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "by default is_group_member checks current identity, so you can omit this line and second param of is_group_member",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660967af_b0fbbf38",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "both L249 and L251 perform access check, but request validation is between them. I think the two access checks should be back to back. Let\u0027s do access check first, so we don\u0027t waste time validating a request from a user who doesn\u0027t have permissions anyway",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c8310f_ffdb0c75",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "not_found accepts (fmt, *fmt_args), so there should be comma instead of %",
+      "range": {
+        "startLine": 262,
+        "startChar": 66,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094f8ad6_c7a6b43b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "we forgot to validate the size of steps: https://chromium.googlesource.com/infra/infra/+/b3905d5ec3cb71fd91ed4fbf97e1e7671cb9090f/appengine/cr-buildbucket/model.py#289\n\nit should be a part of validate_update_build_request\n\nit\u0027s fine to do it in a separate CL, since this is not used yet",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa65cca3_1b4ae2bc",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "this currently assumes that update_mask specifies only steps. Let\u0027s actually check that and return invalid_argument if update_mask is unexpected",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 35
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b70751f_90fac1a2",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "v2.build_to_v2, it is used in L122\n\nno need to import v2_builds",
+      "range": {
+        "startLine": 275,
+        "startChar": 21,
+        "endLine": 275,
+        "endChar": 42
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d11f30_6af7dbfe",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "does the following work?\n\n  req.update_mask.paths[:] \u003d [\u0027build.steps\u0027]\n\nsame below\n\n--\n\nstepping back, why not pass it _mk_update_req? we do it often below",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 77
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5fda94_0dc29f7b",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "this is incorrect. The project here should be \"foo\" and bucket should be \"bucket\".\n\nhowever, this seems to be a scope creep, i.e. it is not this test\u0027s job to do this check. Maybe just omit builder in request fields",
+      "range": {
+        "startLine": 319,
+        "startChar": 36,
+        "endLine": 319,
+        "endChar": 60
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba53b1fc_fa70fc7a",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "make format",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 6
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6375c7d_39be21e1",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "just\n\n  mock_time.side_effect \u003d [1, 2, 3, 4]\n\ndoesn\u0027t work?\n\nsame below",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93decfa5_641d7310",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T23:27:13Z",
+      "side": 1,
+      "message": "nit: trailing comma\nsame below",
+      "range": {
+        "startLine": 395,
+        "startChar": 45,
+        "endLine": 395,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
