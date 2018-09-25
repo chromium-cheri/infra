@@ -22,6 +22,30 @@
       "revId": "80e0e11b69b4b8a8a638f2a9e2621b6cde91df6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e648b798_6a9ee77d",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-25T19:18:49Z",
+      "side": 1,
+      "message": "Yes, the caller will do the put operation.",
+      "parentUuid": "4356c4ae_d58ef386",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "80e0e11b69b4b8a8a638f2a9e2621b6cde91df6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
