@@ -10,20 +10,27 @@ tracker_bizobj.py.
 """
 
 import collections
+import json
 import logging
 import re
 import time
 
 import settings
+import cloudstorage
+from googleapiclient import discovery
+from oauth2client.client import GoogleCredentials
 
 from features import features_constants
 from features import filterrules_helpers
+from features import generate_dataset
 from framework import exceptions
 from framework import framework_bizobj
+from framework import framework_helpers
 from framework import sql
 from proto import features_pb2
 from services import caches
 from services import config_svc
+from services import ml_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 
@@ -171,6 +178,102 @@ class FeaturesService(object):
     self.hotlist_user_to_ids = caches.RamCache(cache_manager, 'hotlist')
 
     self.config_service = config_service
+
+    self.top_words = {}
+    self.components_by_index = {}
+    self.ml_engine = ml_helpers.setup_ml_engine()
+    self.model_name = 'projects/%s/models/%s' % (
+        settings.classifier_project_id, settings.component_model_name)
+    self._InitializeComponentPrediction()
+
+  ### Component prediction
+
+  def _InitializeComponentPrediction(self):
+    """Initialize the data needed for component prediction.
+
+    Get the list of top words from GCS to be used as features for component
+    prediction, as well as the mapping from indexes in the ML prediction to
+    component IDs.
+    """
+    # Gets the timestamp number from the folder containing the model's trainer
+    # in order to get the correct files for mappings and features.
+    request = self.ml_engine.projects().models().get(name=self.model_name)
+    response = request.execute()
+
+    version = re.search(r'v_(\d+)', response['defaultVersion']['name']).group(1)
+    trainer_name = 'component_trainer_%s' % version
+
+    # TODO(carapew): Use memcache to get top words rather than storing as a
+    # variable.
+    credentials = GoogleCredentials.get_application_default()
+    storage = discovery.build('storage', 'v1', credentials=credentials)
+    request = storage.objects().get_media(
+        bucket=settings.component_ml_bucket,
+        object=trainer_name + '/topwords.txt')
+    response = request.execute()
+
+    # This turns the top words list into a dictionary for faster feature
+    # generation.
+    self.top_words = {word: idx for idx, word in enumerate(response.split())}
+    logging.info('Length of top words list: %s', len(self.top_words))
+
+    # TODO(carapew): Memcache the index mapping file.
+    mapping_path = '/%s/%s/component_index.json' % (
+        settings.component_ml_bucket, trainer_name)
+    logging.info('Mapping path full name: %r', mapping_path)
+
+    with cloudstorage.open(mapping_path, 'r') as index_mapping_file:
+      logging.info('Index component mapping opened')
+      self.components_by_index = json.load(index_mapping_file)
+
+  @framework_helpers.retry(3)
+  def _GetComponentPrediction(self, instance):
+    """Predict the component from the default model based on the provided text.
+
+    Args:
+      instance: The dict object returned from ml_helpers.GenerateFeaturesRaw
+        containing the features generated from the provided text.
+
+    Returns:
+      The index of the component with the highest score. ML engine's predict
+      api returns a dict of the format
+      {'predictions': [{'classes': ['0', '1', ...], 'scores': [.00234, ...]}]}
+      where each class has a score at the same index. Classes are sequential,
+      so the index of the highest score also happens to be the component's
+      index.
+    """
+    body = {'instances': [{'inputs': instance['word_features']}]}
+    request = self.ml_engine.projects().predict(name=self.model_name, body=body)
+    response = request.execute()
+
+    logging.info('ML Engine API response: %r' % response)
+    scores = response['predictions'][0]['scores']
+
+    return scores.index(max(scores))
+
+  def PredictComponent(self, raw_text):
+    """Get the component ID predicted for the given text.
+
+    Args:
+      raw_text: The raw text for which we want to predict a component.
+
+    Returns:
+      The component ID predicted for the provided component, or None if no
+      component was predicted.
+    """
+    clean_text = generate_dataset.CleanText(raw_text)
+    instance = ml_helpers.GenerateFeaturesRaw(
+        [clean_text], settings.component_features, self.top_words)
+
+    # Get the component id with the highest prediction score. Component ids are
+    # stored in GCS as strings, but represented in the app as longs.
+    best_score_index = self._GetComponentPrediction(instance)
+    component_id = self.components_by_index.get(str(best_score_index))
+    if component_id:
+      component_id = long(component_id)
+
+    return component_id
+
 
   ### QuickEdit command history
 
