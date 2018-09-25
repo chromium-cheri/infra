@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87904afc_5abd620c",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-25T20:53:43Z",
+      "side": 1,
+      "message": "nit: this is hard to read... I think the following is clearer:\nsum([list(n) for n in to_delete.itervalues()], [])",
+      "range": {
+        "startLine": 356,
+        "startChar": 20,
+        "endLine": 356,
+        "endChar": 72
+      },
+      "revId": "6a1fce8d93b3ee068a5f554819fe1498fedd9f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
