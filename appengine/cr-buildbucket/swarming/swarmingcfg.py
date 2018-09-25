@@ -46,16 +46,18 @@ def _validate_service_account(service_account, ctx):
 def read_dimensions(builder_cfg):  # pragma: no cover
   """Read the dimensions for a builder config.
 
-  dimensions is returned as sorted list of (k, v) pairs.
   This different from flatten_swarmingcfg.parse_dimensions in that this:
   * Factors in the auto_builder_dimensions field.
   * Removes empty value fields.
+
+  Returns:
+    dimensions is returned as dict {expiration_secs: list of (key, value)}.
   """
   dimensions = flatten_swarmingcfg.parse_dimensions(builder_cfg.dimensions)
   if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
-      'builder' not in dimensions):
-    dimensions['builder'] = builder_cfg.name
-  return [(k, v) for k, v in sorted(dimensions.iteritems()) if v]
+      'builder' not in dimensions[0]):
+    dimensions[0]['builder'] = builder_cfg.name
+  return dimensions
 
 
 def _validate_tag(tag, ctx):
@@ -74,8 +76,8 @@ def _validate_dimensions(field_name, dimensions, ctx):
   known_keys = set()
   for i, dim in enumerate(dimensions):
     with ctx.prefix('%s #%d: ', field_name, i + 1):
-      components = dim.split(':', 1)
-      if len(components) != 2:
+      components = dim.split(':', 2)
+      if not 2 <= len(components) <= 3:
         ctx.error('does not have ":"')
         continue
       key, _ = components
