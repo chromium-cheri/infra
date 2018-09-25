@@ -536,6 +536,9 @@ function TKR_currentFormValues() {
     // text into them. Also ignore search box contents.
     if (inputs[i].value && !inputs[i].hasAttribute('ignore-dirty') &&
         inputs[i].name != 'token') {
+      window.console.log(inputs[i]);
+      window.console.log(inputs[i].value);
+      window.console.log("lkjlkjkljkljklkljkl");
       values.push(inputs[i].value);
     }
   }
