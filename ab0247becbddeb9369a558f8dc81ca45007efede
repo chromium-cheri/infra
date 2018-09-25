@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e2fe293_18604aac",
+        "filename": "infra/libs/buildbucket/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-25T17:54:13Z",
+      "side": 1,
+      "message": "nit: most probably a reader would be interested in the public API of this file, so maybe private code should go after the public one",
+      "revId": "ab0247becbddeb9369a558f8dc81ca45007efede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
