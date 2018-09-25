@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cea0ce0e_080319bc",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-25T02:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f41e63_d5b96397",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8178ca78_e5c7c3f6",
         "filename": "appengine/findit/model/test_location.py",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "842040b50e6451554c5082da0b61c311ecef5910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c197c83_fcf896b6",
+        "filename": "appengine/findit/model/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-25T02:16:20Z",
+      "side": 1,
+      "message": "Entity no longer needed.",
+      "parentUuid": "8178ca78_e5c7c3f6",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "c252691d_c754ce81",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-25T02:16:20Z",
+      "side": 1,
+      "message": "I have changed the code to find the largest prefix of the path that matches something in the mapping. PTAL",
+      "parentUuid": "9a191fa0_2674bc98",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b987d2_44499f0a",
         "filename": "appengine/findit/services/flake_reporting/test_location.py",
         "patchSetId": 2
@@ -115,6 +187,30 @@
       "revId": "842040b50e6451554c5082da0b61c311ecef5910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba18c99_058e7dc8",
+        "filename": "appengine/findit/services/flake_reporting/test_location.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-09-25T02:16:20Z",
+      "side": 1,
+      "message": "Yes: https://storage.cloud.google.com/chromium-owners/component_map_subdirs.json \n\nCtrl-F for \u0027fouc\u0027 shows: \n    \"third_party/WebKit/LayoutTests/http/tests/ManualTests/fouc\": \"Blink\",",
+      "parentUuid": "77b987d2_44499f0a",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "842040b50e6451554c5082da0b61c311ecef5910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
