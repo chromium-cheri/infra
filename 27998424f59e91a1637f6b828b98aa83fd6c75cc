@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a7c088c1_dcb6c999",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-09-25T22:25:57Z",
+      "side": 1,
+      "message": "Local presubmit didn\u0027t catch that this was uncovered so I forgot about it. Anyways, rather than adding no cover and rather than covering it, I just removed it. I want the recipe to crash in this case (achieved by returning None since set(None) fails) because it\u0027s very unexpected Swarming output.",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2907da46_f582c2d8",
         "filename": "recipes/recipes/snapshot.py",
         "patchSetId": 1
