@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a222f76_84bfa189",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T22:44:44Z",
+      "side": 1,
+      "message": "why not top level const? Or do you intend to pass these as args to recipe eventually?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "2e18203d2f28e96e35696245daf997fbf1f2f727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

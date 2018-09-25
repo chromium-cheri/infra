@@ -22,6 +22,30 @@
       "revId": "47c376b4cca3ba32b138fef32e8d1efc9654dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d9ab34_55f9f536",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T22:44:44Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "c49cfdc5_53ac3265",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "47c376b4cca3ba32b138fef32e8d1efc9654dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

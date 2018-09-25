@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e193376d_cbd172fd",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T22:44:44Z",
+      "side": 1,
+      "message": "ACK, but please return None explicitly.",
+      "parentUuid": "a7c088c1_dcb6c999",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2907da46_f582c2d8",
         "filename": "recipes/recipes/snapshot.py",
         "patchSetId": 1
@@ -34,6 +52,24 @@
       "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bdd6780_ce2e598a",
+        "filename": "recipes/recipes/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-09-25T22:44:44Z",
+      "side": 1,
+      "message": "so, the problem doesn\u0027t manifest itself because this lambda is called before next iteration of the loop.\n\nStill, IMO, replacing second step_test_data with test_data.get(server, {}) would be easier to read and won\u0027t any closure issues whatsoever.",
+      "parentUuid": "2907da46_f582c2d8",
+      "revId": "27998424f59e91a1637f6b828b98aa83fd6c75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
