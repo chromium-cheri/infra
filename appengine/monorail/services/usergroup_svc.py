@@ -76,6 +76,37 @@ class MembershipTwoLevelCache(caches.AbstractTwoLevelCache):
     return retrieved_dict
 
 
+class ComputedUsergroupRamCache(caches.ValueCentricRamCache):
+  """Class to manage RAM cache of computed usergroups."""
+
+  def __init__(self, cache_manager, usergroup_service):
+    super(ComputedUsergroupRamCache, self).__init__(
+        cache_manager, 'usergroup')
+    self.usergroup_service = usergroup_service
+
+  def _DeserializeComputedMemberships(self, memberships_rows):
+    """Reserialize the DB results into a {user_id: [group_id]}."""
+    result_dict = {}
+    for group_email, group_id in memberships_rows:
+      result_dict[group_email] = [group_id]
+
+    return result_dict
+
+  def FetchItems(self, cnxn, keys):
+    """On RAM miss, hit the database to find user groups."""
+    rows = self.usergroup_service.usergroupsettings_tbl.Select(
+        cnxn, cols=['email', 'group_id'],
+        left_joins=[('User ON UserGroupSettings.group_id = User.user_id', [])],
+        external_group_type='computed', email=keys)
+    retrieved_dict = self._DeserializeComputedMemberships(rows)
+
+    # Make sure that every requested group is in the result, and gets cached.
+    retrieved_dict.update(
+        (group_email, []) for group_email in keys
+        if group_email not in retrieved_dict)
+    return retrieved_dict
+
+
 class UserGroupService(object):
   """The persistence layer for user group data."""
 
@@ -96,6 +127,8 @@ class UserGroupService(object):
     # Like a dictionary {user_id: {group_id}}
     self.memberships_2lc = MembershipTwoLevelCache(
         cache_manager, self, self.group_dag)
+    # Like a dictionary {'everyone@DOMAIN': [group_id] or []}
+    self.computed_cache = ComputedUsergroupRamCache(cache_manager, self)
 
   ### Group creation
 
@@ -166,6 +199,30 @@ class UserGroupService(object):
     return group_ids
 
   ### User memberships in groups
+
+  def LookupComputedMemberships(self, cnxn, domain, use_cache=True):
+    """Lookup the computed group memberships of a list of users.
+
+    Args:
+      cnxn: connection to SQL database.
+      domain: string with domain part of user's email address.
+      use_cache: set to False to ignore cached values.
+
+    Returns:
+      A list [group_id] of computed user groups that match the user.
+      For now, the length of this list will always be zero or one.
+    """
+    # TODO(jrobbins): Add a 'usergroup' invalidation kind so that
+    # we could allow computed_cache to grow larger without slowing
+    # down the distributed invalidation step after any user change.
+    if domain not in settings.priviledged_user_domains:
+      return []
+
+    group_email = 'everyone@%s' % domain
+    computed_dict, missed_ids = self.computed_cache.GetAll(
+        cnxn, [group_email], use_cache=use_cache)
+    assert not missed_ids
+    return computed_dict[group_email]
 
   def LookupAllMemberships(self, cnxn, user_ids, use_cache=True):
     """Lookup all the group memberships of a list of users.
@@ -418,6 +475,7 @@ class UserGroupService(object):
       rows = [(group_id, p_id) for p_id in group_settings.friend_projects]
       self.usergroupprojects_tbl.InsertRows(
         cnxn, ['group_id', 'project_id'], rows)
+    self.computed_cache.InvalidateAll(cnxn)
 
   def GetAllGroupFriendProjects(self, cnxn, group_ids):
     """Get {group_id: [project_ids]} for the specified user groups."""
