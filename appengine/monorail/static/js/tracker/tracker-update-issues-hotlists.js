@@ -248,6 +248,9 @@
       cb.classList.add('checkRangeSelect');
       cb.setAttribute('id', 'cb_hotlist_' + hotlist);
       cb.setAttribute('type', 'checkbox');
+      // Hotlist changes are automatic and should be ignored by
+      // TKR_currentFormValues() and TKR_isDirty()
+      cb.setAttribute('ignore-dirty', true);
       cbCell.appendChild(cb);
 
       const nameCell = document.createElement('td');
