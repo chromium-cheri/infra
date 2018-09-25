@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4bdeec2_b6a24efb",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-25T19:36:56Z",
+      "side": 1,
+      "message": "Importing the http_metrics class directly here is what fixed the flaky test failures.\n\nThe tests were failing flakily because running `import gae_ts_mon` invokes:\nhttps://cs.chromium.org/chromium/infra/appengine_module/gae_ts_mon/__init__.py?q\u003dgae_ts_mon/__\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d29\nwhich overrides sys.modules[\u0027infra_libs.ts_mon\u0027]. Previously gae_ts_mon was not imported in any unit tests (it was only imported in monorailapp.py). But since framework/test/ts_mon_js_test.py now imports framework.ts_mon_js, which imports gae_ts_mon, the `ts_mon` in this file no longer pointed to the infra_libs ts_mon but to gae_ts_mon, in which ts_mon.common doesn\u0027t exist, breaking this test on line 165 which refers to ts_mon.common directly.\n\nBy importing http_metrics directly here, we bypass this problem because the module infra_libs.ts_mon.common is not monkey-patched by gae_ts_mon. It\u0027s a workaround with no real downside, however it\u0027s still a workaround. I think long-term gae_ts_mon shouldn\u0027t be monkey-patching/swizzling the infra_libs modules.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
