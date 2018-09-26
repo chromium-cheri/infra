@@ -76,6 +76,24 @@
     },
     {
       "key": {
+        "uuid": "c1dec84f_bbef9278",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T00:04:14Z",
+      "side": 1,
+      "message": "OK, I\u0027ll do that in a follow-up CL. We\u0027re just looking at [msg].ByteSize(), right?",
+      "parentUuid": "094f8ad6_c7a6b43b",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa65cca3_1b4ae2bc",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -87,6 +105,30 @@
       "writtenOn": "2018-09-25T23:27:13Z",
       "side": 1,
       "message": "this currently assumes that update_mask specifies only steps. Let\u0027s actually check that and return invalid_argument if update_mask is unexpected",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 35
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9378b75_527288ff",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T00:04:14Z",
+      "side": 1,
+      "message": "Do you mean something in addition to https://chromium.googlesource.com/infra/infra/+/6ed219fb4ac4790e51032b25fa3be51aa8859f61/appengine/cr-buildbucket/v2/validation.py#195?",
+      "parentUuid": "fa65cca3_1b4ae2bc",
       "range": {
         "startLine": 270,
         "startChar": 1,
