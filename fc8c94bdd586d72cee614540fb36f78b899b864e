@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3721056c_0bb5199c",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4768e3_c259557f",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "660967af_b0fbbf38",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57dfbcaa_dee47664",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660967af_b0fbbf38",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05e738e_02163091",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c8310f_ffdb0c75",
+      "range": {
+        "startLine": 262,
+        "startChar": 66,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "e59a8408_c80c8261",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9378b75_527288ff",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 35
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b70751f_90fac1a2",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -161,6 +245,30 @@
       "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740da87b_9587f91d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b70751f_90fac1a2",
+      "range": {
+        "startLine": 275,
+        "startChar": 21,
+        "endLine": 275,
+        "endChar": 42
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "8bf7fea9_b52964f9",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "1) Nice, thanks!\n\n2) I think originally this test checked for cases where the update_mask wasn\u0027t just build.steps. As it turns out we test that in validate_test.py anyway now :)",
+      "parentUuid": "76d11f30_6af7dbfe",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 77
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5fda94_0dc29f7b",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
@@ -207,6 +339,30 @@
       "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809dc120_5da9e655",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5fda94_0dc29f7b",
+      "range": {
+        "startLine": 319,
+        "startChar": 36,
+        "endLine": 319,
+        "endChar": 60
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "6d3bfe04_8f4a6193",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba53b1fc_fa70fc7a",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 6
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6375c7d_39be21e1",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
@@ -256,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "12bf768a_9f6c2be9",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Nope, \"list object is not an iterator\", from _mock_call :(",
+      "parentUuid": "b6375c7d_39be21e1",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93decfa5_641d7310",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
@@ -276,6 +480,30 @@
       "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9dda4a_5c687d2b",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T17:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93decfa5_641d7310",
+      "range": {
+        "startLine": 395,
+        "startChar": 45,
+        "endLine": 395,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
