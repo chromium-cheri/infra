@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bbd99db8_02441ce8",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T18:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8a66ec_e0787366",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 17
+      },
+      "revId": "660e98bca0a9dcb8e774f286a1205c4f3a8e85bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e14fff2_e5ad16e6",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 2
@@ -175,6 +199,24 @@
       "revId": "660e98bca0a9dcb8e774f286a1205c4f3a8e85bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb38618_d076dfce",
+        "filename": "infra/libs/buildbucket/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T18:11:35Z",
+      "side": 1,
+      "message": "ok. it seems you will have to rewrite code that assumes this choice of key, though",
+      "parentUuid": "aa1b01ed_b5c93cc1",
+      "revId": "660e98bca0a9dcb8e774f286a1205c4f3a8e85bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
