@@ -1,6 +1,7 @@
 package datastore
 
 import (
+	"fmt"
 	"infra/appengine/rotang"
 	"sort"
 	"time"
@@ -270,6 +271,7 @@ func (s *Store) Shift(ctx context.Context, rota string, start time.Time) (*rotan
 	if err := datastore.Get(ctx, &entry); err != nil {
 		return nil, err
 	}
+	fmt.Println("Entry:", entry)
 	return &rotang.ShiftEntry{
 		Name:      entry.Name,
 		StartTime: entry.StartTime,
