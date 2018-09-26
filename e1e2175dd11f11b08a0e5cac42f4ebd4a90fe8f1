@@ -38,6 +38,24 @@
     },
     {
       "key": {
+        "uuid": "b6c61a4a_c44c88d0",
+        "filename": "appengine_module/gae_ts_mon/__init__.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-26T18:33:11Z",
+      "side": 1,
+      "message": "Resolving - kept with import of the same type",
+      "parentUuid": "b1d91ecd_39fbe4c3",
+      "revId": "e1e2175dd11f11b08a0e5cac42f4ebd4a90fe8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "105ef4a5_fc27b366",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 16
