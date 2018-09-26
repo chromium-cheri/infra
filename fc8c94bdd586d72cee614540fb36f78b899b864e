@@ -544,6 +544,30 @@
     },
     {
       "key": {
+        "uuid": "fe3348f6_24e7ca4c",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T18:49:52Z",
+      "side": 1,
+      "message": "i don\u0027t see anything about iterators in https://cs.chromium.org/chromium/infra/luci/appengine/components/components/utils.py?l\u003d321\u0026rcl\u003dd5c6af36e67e9af08e6264fad6d339c0f8ca140e\nit just expects to be addable to a number",
+      "parentUuid": "5fba77f6_a0518a71",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93decfa5_641d7310",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
