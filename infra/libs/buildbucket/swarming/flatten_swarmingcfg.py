@@ -35,7 +35,10 @@ def read_properties(recipe):
 
 
 def parse_dimensions(strings):
-  """Parses dimension strings to a dict {expiration_sec: dict{key:value}}."""
+  """Parses dimension strings to a dict {expiration_sec: dict{key:value}}.
+
+  Repeated dimension keys are not supported.
+  """
   out = {}
   for s in strings:
     key, value = s.split(':', 1)
@@ -67,22 +70,39 @@ def format_dimensions(dictionary):
 
 
 def merge_builder(b1, b2):
-  """Merges Builder message b2 into b1. Expects messages to be valid."""
+  """Merges Builder message b2 into b1. Expects messages to be valid.
+
+  Repeated dimension keys are not supported.
+  """
   assert not b2.mixins, 'do not merge unflattened builders'
 
-  dims = parse_dimensions(b1.dimensions)
-  for expiration_secs, kv in parse_dimensions(b2.dimensions).iteritems():
-    d = dims.setdefault(expiration_secs, {})
-    # TODO(maruel): keys in b2 may override expiration from b1.
+  # Handle merging dimensions.
+  dims1 = parse_dimensions(b1.dimensions)
+  dims2 = parse_dimensions(b2.dimensions)
+  keys1 = {}
+  for expiration_secs, kv in dims1.iteritems():
+    for k in kv:
+      keys1[k] = expiration_secs
+  for expiration_secs, kv in dims2.iteritems():
+    d = dims1.setdefault(expiration_secs, {})
     for k, v in kv.iteritems():
+      if k in keys1:
+        # Find and remove it first.
+        del dims1[keys1[k]][k]
       d[k] = v
+  # Trim empty dicts. This can happen when b2 overrides a key in b1 with a
+  # different expiration value.
+  for expiration_secs, kv in dims1.iteritems():
+    if not kv:
+      del dims1[expiration_secs]
+
   recipe = None
   if b1.HasField('recipe') or b2.HasField('recipe'):  # pragma: no branch
     recipe = copy.deepcopy(b1.recipe)
     _merge_recipe(recipe, b2.recipe)
 
   b1.MergeFrom(b2)
-  b1.dimensions[:] = format_dimensions(dims)
+  b1.dimensions[:] = format_dimensions(dims1)
   b1.swarming_tags[:] = sorted(set(b1.swarming_tags))
 
   caches = [t[1] for t in sorted({c.name: c for c in b1.caches}.iteritems())]
