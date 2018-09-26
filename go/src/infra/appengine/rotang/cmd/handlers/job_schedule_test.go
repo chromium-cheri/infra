@@ -146,6 +146,7 @@ func TestScheduleShifts(t *testing.T) {
 	tests := []struct {
 		name       string
 		fail       bool
+		changeID   bool
 		ctx        *router.Context
 		cfg        *rotang.Configuration
 		time       time.Time
@@ -764,7 +765,7 @@ func TestScheduleShifts(t *testing.T) {
 			}
 			defer h.shiftStore(ctx).DeleteAllShifts(ctx, tst.cfg.Config.Name)
 
-			fake.Set(nil, false, 0)
+			fake.Set(nil, false, tst.changeID, 0)
 			err := h.scheduleShifts(tst.ctx, tst.cfg, midnight)
 			if got, want := (err != nil), tst.fail; got != want {
 				t.Fatalf("%s: scheduleShifts(ctx, _, %v) = %t want: %t, err: %v", tst.name, midnight, got, want, err)
