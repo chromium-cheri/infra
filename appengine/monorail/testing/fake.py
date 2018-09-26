@@ -273,6 +273,9 @@ class UserGroupService(object):
       self.RemoveMembers(cnxn, g_id, citizen_ids)
       self.group_settings.pop(g_id, None)
 
+  def LookupComputedMemberships(self, cnxn, domain, use_cache=True):
+    return []
+
   def LookupMembers(self, _cnxn, group_id_list):
     members_dict = {}
     owners_dict = {}
