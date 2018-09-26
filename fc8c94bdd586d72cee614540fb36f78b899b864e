@@ -568,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "3dff5ac5_ece61ed1",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T19:11:15Z",
+      "side": 1,
+      "message": "Yes, I found that surprising too. That example was from changing test_invalid_id; the full stacktrace when changing the iter([1, 2, 3, 4]) in test_valid to a simple list is:\n\nTraceback (most recent call last):\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/expect_tests/pipeline.py\", line 399, in process_test\n    subresult \u003d subtest.run()\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/expect_tests/type_definitions.py\", line 253, in run\n    return self.func_call(context\u003dcontext)\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/expect_tests/type_definitions.py\", line 168, in __call__\n    return f.func(*f.args, **f.kwargs)\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/expect_tests/unittest_helper.py\", line 40, in _RunTestCaseSingle\n    return Result(test_method())\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/mock.py\", line 1220, in patched\n    return func(*args, **keywargs)\n  File \"/usr/local/google/code/chromium/infra/infra/appengine/cr-buildbucket/v2/test/api_test.py\", line 313, in test_valid\n    token \u003d tokens.generate_build_token(build_id)\n  File \"/usr/local/google/code/chromium/infra/infra/appengine/cr-buildbucket/v2/tokens.py\", line 18, in generate_build_token\n    return BuildToken.generate(str(build_id))\n  File \"/usr/local/google/code/chromium/infra/infra/appengine/cr-buildbucket/components/auth/tokens.py\", line 98, in generate\n    embedded[\u0027_i\u0027] \u003d str(int(utils.time_time() * 1000))\n  File \"\u003cstring\u003e\", line 3, in time_time\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/mock.py\", line 974, in __call__\n    return _mock_self._mock_call(*args, **kwargs)\n  File \"/usr/local/google/code/chromium/infra/infra/ENV/local/lib/python2.7/site-packages/mock.py\", line 1032, in _mock_call\n    result \u003d next(effect)\nTypeError: list object is not an iterator\n\nwhich again points more to how _mock_call is functioning.",
+      "parentUuid": "fe3348f6_24e7ca4c",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93decfa5_641d7310",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
