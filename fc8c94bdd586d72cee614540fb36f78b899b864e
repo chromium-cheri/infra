@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "1690a74c_0069fcbf",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T17:44:49Z",
+      "side": 1,
+      "message": "why list? msg.ByteSize()",
+      "parentUuid": "c1dec84f_bbef9278",
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa65cca3_1b4ae2bc",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -448,6 +466,30 @@
       "side": 1,
       "message": "Nope, \"list object is not an iterator\", from _mock_call :(",
       "parentUuid": "b6375c7d_39be21e1",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dc3c295_862e878b",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T17:44:49Z",
+      "side": 1,
+      "message": "i wonder how does\nhttps://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/test/api_test.py?type\u003dcs\u0026q\u003dside_effect+%3D+f:buildbucket\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d646\nwork",
+      "parentUuid": "12bf768a_9f6c2be9",
       "range": {
         "startLine": 382,
         "startChar": 28,
