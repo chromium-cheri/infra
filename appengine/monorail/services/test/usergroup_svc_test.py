@@ -113,6 +113,33 @@ class UserGroupServiceTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertEqual(group_ids, actual_group_ids)
 
+  def testLookupUserGroupID_Found(self):
+    self.services.usergroup.usergroupsettings_tbl.Select(
+        self.cnxn, cols=['email', 'group_id'],
+        left_joins=[('User ON UserGroupSettings.group_id = User.user_id', [])],
+        email='group@example.com',
+        where=[('group_id IS NOT NULL', [])]).AndReturn(
+          [('group@example.com', 888L)])
+    self.mox.ReplayAll()
+    self.assertEqual(
+        888L,
+        self.services.usergroup.LookupUserGroupID(
+            self.cnxn, 'group@example.com'))
+    self.mox.VerifyAll()
+
+  def testLookupUserGroupID_NotFound(self):
+    self.services.usergroup.usergroupsettings_tbl.Select(
+        self.cnxn, cols=['email', 'group_id'],
+        left_joins=[('User ON UserGroupSettings.group_id = User.user_id', [])],
+        email='user@example.com',
+        where=[('group_id IS NOT NULL', [])]).AndReturn([])
+    self.mox.ReplayAll()
+    self.assertEqual(
+        None,
+        self.services.usergroup.LookupUserGroupID(
+            self.cnxn, 'user@example.com'))
+    self.mox.VerifyAll()
+
   def SetUpLookupAllMemberships(self, user_ids, mock_membership_rows):
     self.usergroup_service.usergroup_tbl.Select(
         self.cnxn, cols=['user_id', 'group_id'], distinct=True,
