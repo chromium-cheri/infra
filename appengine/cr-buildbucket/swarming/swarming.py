@@ -317,6 +317,7 @@ def _buildbucket_property(build):
           # This is a bit different from Buildbot-Buildbucket integration.
           # In practice, however, only "buildset" tag is read from this list.
           'tags': build.initial_tags,
+          # TODO(maruel): Is this needed? 'dimensions': build.dimensions or [],
       },
   }
 
@@ -678,6 +679,17 @@ def _setup_props(build, builder_cfg, extra_cipd_packages, task_properties):
     task_properties['dimensions'] = [
         {'key': k, 'value': v} for k, v in sorted(kv.iteritems())
     ]
+
+  # Override dimensions with build specific Swarming dimensions.
+  dims = flatten_swarmingcfg.parse_dimensions(build.dimensions or [])
+  for expiration_secs, kv in sorted(dims.iteritems()):
+    assert expiration_secs == 0, (
+        'Non-zero expiration_secs(%r) is not yet supported' % expiration_secs
+    )
+    task_properties['dimensions'].extend(
+        {'key': k, 'value': v} for k, v in sorted(kv.iteritems())
+    )
+    task_properties['dimensions'].sort()
 
   out = _add_named_caches(builder_cfg, task_properties)
 

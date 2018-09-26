@@ -39,6 +39,7 @@ _BuildRequestBase = collections.namedtuple(
         'retry_of',
         'canary_preference',
         'experimental',
+        'dimensions',
         'gitiles_commit',
     ]
 )
@@ -59,6 +60,7 @@ class BuildRequest(_BuildRequestBase):
       retry_of=None,
       canary_preference=model.CanaryPreference.AUTO,
       experimental=None,
+      dimensions=None,
       gitiles_commit=None,
   ):
     """Creates an BuildRequest. Does not perform validation.
@@ -80,13 +82,14 @@ class BuildRequest(_BuildRequestBase):
       canary_preference (model.CanaryPreference): specifies whether canary of
         the build infrastructure should be used.
       experimental (bool): whether this build is experimental.
+      dimensions (list(unicode)): extraneous Swarming dimensions to use.
       gitiles_commit (common_pb2.GitilesCommit): value of
         build_pb2.Build.input.gitiles_commit.
     """
     self = super(BuildRequest, cls).__new__(
         cls, project, bucket, tags, parameters, lease_expiration_date,
         client_operation_id, pubsub_callback, retry_of, canary_preference,
-        experimental, gitiles_commit
+        experimental, dimensions, gitiles_commit
     )
     return self
 
@@ -122,13 +125,18 @@ class BuildRequest(_BuildRequestBase):
           'gitiles_commit is not a common_pb2.GitilesCommit'
       )
 
+    dims = self.dimensions or []
+    for _d in dims:
+      # TODO(maruel): Validate.
+      pass
+
     # Normalize.
     normalized_tags = sorted(set(self.tags or []))
     return BuildRequest(
         self.project, self.bucket, normalized_tags, self.parameters,
         self.lease_expiration_date, self.client_operation_id,
         self.pubsub_callback, self.retry_of, self.canary_preference,
-        self.experimental, self.gitiles_commit
+        self.experimental, dims, self.gitiles_commit
     )
 
   def _client_op_memcache_key(self, identity=None):
@@ -157,6 +165,7 @@ class BuildRequest(_BuildRequestBase):
         retry_of=self.retry_of,
         canary_preference=self.canary_preference,
         experimental=self.experimental,
+        dimensions=self.dimensions,
         input_gitiles_commit=self.gitiles_commit,
     )
     if self.lease_expiration_date is not None:

@@ -166,6 +166,8 @@ class Build(ndb.Model):
   # If True, the build won't affect monitoring and won't be surfaced in
   # search results unless explicitly requested.
   experimental = ndb.BooleanProperty()
+  # Extraneous Swarming dimensions to use.
+  dimensions = ndb.StringProperty(repeated=True)
   # Stores build_pb2.Build.input.gitiles_commit.
   input_gitiles_commit = datastore_utils.ProtobufProperty(
       common_pb2.GitilesCommit
@@ -249,6 +251,7 @@ class Build(ndb.Model):
     )
 
     self.experimental = bool(self.experimental)
+    self.dimensions = self.dimensions or []
     self.initial_tags = sorted(set(self.initial_tags))
     self.tags = sorted(set(self.tags))
 

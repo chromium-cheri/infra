@@ -324,6 +324,7 @@ class SwarmingTest(BaseTest):
             model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
         },
         tags=['builder:linux_chromium_rel_ng'],
+        dimensions=[u'builddim:specific'],
     )
 
     task_def = swarming.prepare_task_def_async(build).get_result()
@@ -344,6 +345,7 @@ class SwarmingTest(BaseTest):
     # But the dimensions are different. 'caches' is injected.
     self.assertEqual(
         task_def['task_slices'][0]['properties']['dimensions'], [
+            {'key': u'builddim', 'value': u'specific'},
             {'key': u'cores', 'value': u'8'},
             {'key': u'os', 'value': u'Ubuntu'},
             {'key': u'pool', 'value': u'Chrome'},
@@ -355,6 +357,7 @@ class SwarmingTest(BaseTest):
 
     self.assertEqual(
         task_def['task_slices'][1]['properties']['dimensions'], [
+            {'key': u'builddim', 'value': u'specific'},
             {'key': u'cores', 'value': u'8'},
             {'key': u'os', 'value': u'Ubuntu'},
             {'key': u'pool', 'value': u'Chrome'},
@@ -367,6 +370,7 @@ class SwarmingTest(BaseTest):
     # The cold fallback.
     self.assertEqual(
         task_def['task_slices'][2]['properties']['dimensions'], [
+            {'key': u'builddim', 'value': u'specific'},
             {'key': u'cores', 'value': u'8'},
             {'key': u'os', 'value': u'Ubuntu'},
             {'key': u'pool', 'value': u'Chrome'},

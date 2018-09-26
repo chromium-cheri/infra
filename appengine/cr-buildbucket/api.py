@@ -83,6 +83,8 @@ class PutRequestMessage(messages.Message):
   pubsub_callback = messages.MessageField(PubSubCallbackMessage, 6)
   canary_preference = messages.EnumField(model.CanaryPreference, 7)
   experimental = messages.BooleanField(8)
+  # Extraneous Swarming dimensions for this specific task.
+  dimension = messages.StringField(9, repeated=True)
 
 
 class BuildResponseMessage(messages.Message):
@@ -123,6 +125,7 @@ def put_request_messages_to_build_requests(requests):
               r.canary_preference or model.CanaryPreference.AUTO
           ),
           experimental=r.experimental,
+          dimensions=r.dimension,
       ) for r in requests
   ]
 

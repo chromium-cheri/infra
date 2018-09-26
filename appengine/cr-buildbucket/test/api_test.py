@@ -61,6 +61,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
         parameters={
             'buildername': 'linux_rel',
         },
+        dimensions=[],
     )
     self.test_bucket = config.Bucket(
         id='chromium',
@@ -132,6 +133,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
                 user_data='hello',
                 auth_token='secret',
             ),
+            dimensions=[],
         )
     )
     self.assertEqual(resp['build']['id'], str(self.test_build.key.id()))
@@ -163,6 +165,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
             project=self.test_bucket.project_id,
             lease_expiration_date=self.future_date,
             tags=[],
+            dimensions=[],
         )
     )
     self.assertEqual(
@@ -265,18 +268,21 @@ class EndpointsApiTest(testing.EndpointsTestCase):
             project=self.test_bucket.project_id,
             tags=self.test_build.tags,
             client_operation_id='0',
+            dimensions=[],
         ),
         creation.BuildRequest(
             bucket=build2.bucket,
             project=self.test_bucket.project_id,
             tags=[],
             client_operation_id='1',
+            dimensions=[],
         ),
         creation.BuildRequest(
             bucket='bad name',
             project=None,
             tags=[],
             client_operation_id='2',
+            dimensions=[],
         ),
     ])
 

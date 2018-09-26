@@ -354,6 +354,14 @@ class CreationTest(testing.AppengineTestCase):
     )
     self.assertTrue('builder:linux_rel' in build.tags)
 
+  def test_add_swarming_dimensions(self):
+    build = self.add(
+        bucket='chromium',
+        parameters={model.BUILDER_PARAMETER: 'foo'},
+        dimensions=['role:barnacle'],
+    )
+    self.assertEqual(build.dimensions, ['role:barnacle'])
+
   def test_add_builder_tag(self):
     build = self.add(
         bucket='chromium',
