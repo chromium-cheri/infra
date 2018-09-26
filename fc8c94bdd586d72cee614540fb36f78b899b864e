@@ -592,6 +592,30 @@
     },
     {
       "key": {
+        "uuid": "fa33c628_b9e62d54",
+        "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T19:31:02Z",
+      "side": 1,
+      "message": "see _try_iter in that file.\nlooks like I need to update tests to do what you do here",
+      "parentUuid": "3dff5ac5_ece61ed1",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 46
+      },
+      "revId": "fc8c94bdd586d72cee614540fb36f78b899b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93decfa5_641d7310",
         "filename": "appengine/cr-buildbucket/v2/test/api_test.py",
         "patchSetId": 4
