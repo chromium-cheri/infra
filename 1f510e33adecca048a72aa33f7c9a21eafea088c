@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2dcada2_79003da0",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-26T21:08:43Z",
+      "side": 1,
+      "message": "this is a global variable. This test changes it for all other tests.\n\nplease at least restore it in the end, using self.mock()\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/c4a7356a469b3b6267965d7bcc318cf35cdd3b62/testing_support/auto_stub.py#19",
+      "revId": "1f510e33adecca048a72aa33f7c9a21eafea088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
