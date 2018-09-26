@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "734f1efc_2d47cfda",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-26T04:00:53Z",
+      "side": 1,
+      "message": "Small nit: I didn\u0027t think of this until this revision, but since this script is open source, we should be conscious about publishing internal corp URLs to the repo. Practically, I don\u0027t think it\u0027s that big of a deal since there are a lot of these around in public Chromium land already ( https://cs.chromium.org/search/?q\u003dgoogleplex.com\u0026sq\u003dpackage:chromium\u0026type\u003dcs ), and eventually I think this should be a *.appspot.com domain.",
+      "revId": "da86ce3971a3bfc6f95e5df932691488d2e686bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "894fdecd_a8b5ec18",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.infra_testing",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-26T04:00:53Z",
+      "side": 1,
+      "message": ":D",
+      "revId": "da86ce3971a3bfc6f95e5df932691488d2e686bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
