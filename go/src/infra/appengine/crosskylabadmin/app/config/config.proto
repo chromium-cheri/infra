@@ -54,6 +54,9 @@ message Tasker {
     // BackgroundTaskExpirationSecs is the expiration time (in seconds) for
     // background tasks created by tasker.
     int64 background_task_expiration_secs = 2;
+
+    // LogDogHost is the LogDog host to use for logging from the created tasks.
+    string log_dog_host = 3;
 }
 
 // Cron contains the configuration data specific to cron jobs on this app.
