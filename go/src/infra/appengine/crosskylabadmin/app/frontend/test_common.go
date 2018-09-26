@@ -44,6 +44,7 @@ func testingContext() context.Context {
 		Tasker: &config.Tasker{
 			BackgroundTaskExecutionTimeoutSecs: 3600,
 			BackgroundTaskExpirationSecs:       300,
+			LogDogHost:                         "fake-logdog.appspot.com",
 		},
 		Cron: &config.Cron{
 			FleetAdminTaskPriority:     33,
