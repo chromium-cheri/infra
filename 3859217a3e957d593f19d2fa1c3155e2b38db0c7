@@ -70,6 +70,30 @@
       "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05fe9d8b_813602db",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-26T19:53:08Z",
+      "side": 1,
+      "message": "Thanks! Let\u0027s move this discussion to https://crbug.com/609565 .",
+      "parentUuid": "a6f1843e_5db540ad",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
