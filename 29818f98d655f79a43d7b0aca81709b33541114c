@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9fb454f_4dfbc850",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-26T18:56:35Z",
+      "side": 1,
+      "message": "nit: for tests, it\u0027s often useful to pass in time_fn\u003dtime.time, so it can be easily replaced with a mocked time function without actually monkey-patching time.time() [it may affect how tests are run, or other unrelated parts of code]. The downside is that this may require some plumbing of time_fn. Another option is to have self.time_fn, since post() probably shouldn\u0027t have extra args.",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 21
+      },
+      "revId": "29818f98d655f79a43d7b0aca81709b33541114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfbc40b8_440d8698",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-26T18:56:35Z",
+      "side": 1,
+      "message": "This corresponds to 12/31/2022, 1:36:00 PM, which will is a \"time bomb\" test failure in a few years :-) It\u0027s best to mock the actual time.time() - see comment in handlers.py [without monkey-patching].",
+      "range": {
+        "startLine": 236,
+        "startChar": 24,
+        "endLine": 236,
+        "endChar": 35
+      },
+      "revId": "29818f98d655f79a43d7b0aca81709b33541114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7a71b8_6ae15185",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-26T18:56:35Z",
+      "side": 1,
+      "message": "Similarly here (though past is safer).",
+      "range": {
+        "startLine": 259,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 34
+      },
+      "revId": "29818f98d655f79a43d7b0aca81709b33541114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
