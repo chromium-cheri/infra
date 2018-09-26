@@ -46,6 +46,30 @@
       "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f1843e_5db540ad",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-26T18:39:22Z",
+      "side": 1,
+      "message": "Got it, I can try removing the monkeypatching and running all infra tests to see if it breaks anything. Monitoring code may not be unit tested as thoroughly though so things may break only after being deployed. It sounds like it\u0027s still worth a try. I\u0027ll try that and report back here.",
+      "parentUuid": "8eea5ddb_0795215b",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "3859217a3e957d593f19d2fa1c3155e2b38db0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
