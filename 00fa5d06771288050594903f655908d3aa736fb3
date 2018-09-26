@@ -22,6 +22,30 @@
       "revId": "00fa5d06771288050594903f655908d3aa736fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73acc34c_d86c4df6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-09-26T18:42:36Z",
+      "side": 1,
+      "message": "Made this change because it seems make test no longer exists in the frontend folder. Perhaps the better solution is to re-add a test alias to the frontend folder?",
+      "parentUuid": "8245a30d_cdd4e46b",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "00fa5d06771288050594903f655908d3aa736fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
