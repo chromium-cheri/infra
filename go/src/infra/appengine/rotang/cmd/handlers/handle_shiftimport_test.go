@@ -23,24 +23,6 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-type fakeCal struct {
-	ret  []rotang.ShiftEntry
-	fail bool
-	rotang.Calenderer
-}
-
-func (f *fakeCal) Events(_ *router.Context, _ *rotang.Configuration, _, _ time.Time) ([]rotang.ShiftEntry, error) {
-	if f.fail {
-		return nil, status.Errorf(codes.Internal, "fake is failing as requested")
-	}
-	return f.ret, nil
-}
-
-func (f *fakeCal) Set(ret []rotang.ShiftEntry, fail bool) {
-	f.ret = ret
-	f.fail = fail
-}
-
 func TestHandleShiftImport(t *testing.T) {
 	ctx := newTestContext()
 	ctxCancel, cancel := context.WithCancel(ctx)
@@ -492,7 +474,7 @@ func TestHandleShiftImport(t *testing.T) {
 			tst.ctx.Request = httptest.NewRequest("GET", "/importshifts", nil)
 			tst.ctx.Request.Form = tst.values
 
-			fake.Set(tst.shifts, tst.calFail)
+			fake.Set(tst.shifts, tst.calFail, false, 0)
 			h.HandleShiftImport(tst.ctx)
 			defer h.shiftStore(ctx).DeleteAllShifts(ctx, tst.rotaName)
 
