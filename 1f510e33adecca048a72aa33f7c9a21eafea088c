@@ -16,6 +16,24 @@
       "revId": "1f510e33adecca048a72aa33f7c9a21eafea088c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78bd16e2_e8d28a52",
+        "filename": "appengine/cr-buildbucket/v2/test/validation_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-09-26T21:20:26Z",
+      "side": 1,
+      "message": "Could you clarify why it\u0027s a global variable? The class is mocked in the test function wrapper, and if it were changed for all other tests, I would expect other tests (especially test_valid) to fail, perhaps flakily, but they have succeeded consistently, so I\u0027d be surprised if this is needed.",
+      "parentUuid": "b2dcada2_79003da0",
+      "revId": "1f510e33adecca048a72aa33f7c9a21eafea088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
