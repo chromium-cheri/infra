@@ -2,6 +2,270 @@
   "comments": [
     {
       "key": {
+        "uuid": "db9ac54a_9750e638",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "I feel like \u0027weekly\u0027 should be an implementation detail, maybe change the file/class name to something more general?",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48192bcd_2009fab3",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 28,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ec9036_5343ce7b",
+        "filename": "appengine/findit/handlers/flake/reporting/weekly.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Remove the empty line?",
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759d4861_05fcd8e6",
+        "filename": "appengine/findit/handlers/flake/reporting/weekly.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Given that \u0027week\u0027 is used everywhere else, it might be better to use \u0027weeks\u003d1\u0027 to be consistent.",
+      "range": {
+        "startLine": 19,
+        "startChar": 65,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62113489_eb997655",
+        "filename": "appengine/findit/handlers/flake/reporting/weekly.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Optional: most_recent_report_date?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3718b7_3f20d6dc",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "ISOWeek?",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecbd7d24_730dd237",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Do you mind switching the orders or \u0027week\u0027 and \u0027year\u0027 here and everywhere else? On Python\u0027s official documentation: https://docs.python.org/2/library/datetime.html, years always come before weeks, so I think it would easier to ready if we use the same rule.",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af264073_c40c7234",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Please add a docstring for this file to explain what are these classes, and most importantly, what are their *relationships*.",
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfd736c_fd8c88ef",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "This class name implicitly indicates that it \u0027is\u0027 a base class of ComponentFlakinessReport, but it\u0027s not, so maybe change it to: TotalFlakinessReport or something alike?",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d399a3c_bbe2830c",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "It\u0027s unclear how this field is going to be used? Mind adding a comment to explain?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e81d722_8d2a6a19",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Please add comments to clarify that these correspond to ISO format.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3d6b33_7577b57e",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-27T16:53:57Z",
+      "side": 1,
+      "message": "Which type of occurrence does this refer to? I\u0027m currently working on adding more types of flakes such as hidden flakes, will this model be extensible enough to add new types of occurrences as well?\n\nAnd I saw that each class has a |occurrence_count| and |cl_count|, so it might be better to create a structured class to store these information.\n\nI think these two points worth a off-line discussion.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "9a7057654a37af02211b73e336d1a5fa9ea93f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7c167cf_78b63c72",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 5
