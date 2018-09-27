@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "409efd6b_6c1d0474",
+        "filename": "crdx/chopsui/test/tsmon-client_test.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-27T23:43:31Z",
+      "side": 1,
+      "message": "good eye! \n\nI have some fixes to make (to tests and code) after reading this: https://github.com/chaijs/deep-eql/issues/4 \n\nSMDH",
+      "parentUuid": "d0e90c75_e9984cd8",
+      "range": {
+        "startLine": 176,
+        "startChar": 62,
+        "endLine": 176,
+        "endChar": 64
+      },
+      "revId": "98afbf8962998a71e0937ee29553a971b2163218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6c55232_0925f521",
         "filename": "crdx/chopsui/test/tsmon-client_test.html",
         "patchSetId": 20
