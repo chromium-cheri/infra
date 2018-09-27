@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "dcb9f029_58b8022b",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-27T17:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbf4295_af06dc50",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "98afbf8962998a71e0937ee29553a971b2163218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f928bbc4_7fc7adcd",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 20
@@ -85,6 +109,30 @@
       "revId": "98afbf8962998a71e0937ee29553a971b2163218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6937973e_e131213f",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-27T17:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f928bbc4_7fc7adcd",
+      "range": {
+        "startLine": 190,
+        "startChar": 63,
+        "endLine": 190,
+        "endChar": 73
+      },
+      "revId": "98afbf8962998a71e0937ee29553a971b2163218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
