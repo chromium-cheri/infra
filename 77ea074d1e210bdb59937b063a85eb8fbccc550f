@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "290c3d3f_6f598bce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-09-27T22:55:48Z",
+      "side": 1,
+      "message": "nit: since we\u0027ll always be uploading to staging first, it shouldn\u0027t be that much easier to upload to prod vs staging.\n\nEither up for staging and up-prod for prod or up-staging and up-prod\n\nIf it\u0027s copied from elsewhere though then we should stick with the same target naming scheme.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "77ea074d1e210bdb59937b063a85eb8fbccc550f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
