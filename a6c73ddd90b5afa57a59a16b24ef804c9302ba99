@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "88bed904_d373a6c1",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-27T18:16:49Z",
+      "side": 1,
+      "message": "The `fields` are passed through from wherever a metric is updated. You\u0027d have to be super-careful in your code to always declare fields in exactly the same order for every update. And even then, you\u0027re relying on an implicit V8 property that objects serialize deterministically (which other JS engines might not honor). I don\u0027t think it\u0027s excessive complexity, and will likely save lots of debugging later.",
+      "parentUuid": "8df802f7_9827d2c3",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7325879e_e3f46fdf",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
