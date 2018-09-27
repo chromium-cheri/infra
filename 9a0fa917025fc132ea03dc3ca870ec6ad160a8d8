@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6ab6b6_72689e6b",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-27T18:37:40Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 656,
+        "startChar": 19,
+        "endLine": 656,
+        "endChar": 20
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186c860e_ecaed8a5",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-27T18:37:40Z",
+      "side": 1,
+      "message": "nit: this name was confusing while I was trying to understand the algo because I was thinking \"what is prev here\", especially given that this var is not reassigned, i.e. it is not prev wrt loop iteration. It is rather an accumulator.",
+      "range": {
+        "startLine": 681,
+        "startChar": 4,
+        "endLine": 681,
+        "endChar": 8
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e187def_2c1d8307",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-27T18:37:40Z",
+      "side": 1,
+      "message": "in the loop @L682, we have 2 formats for the same thing: {k:[v]} and [{\u0027key\u0027: k, \u0027value\u0027:v}], and 2 blocks of conversion code. Can we have one format? the latter. Then L688-689 would be just \n\n  props[u\u0027dimensions\u0027].extend(prev)",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 686,
+        "endChar": 45
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250e31df_a7cb3ebe",
+        "filename": "infra/libs/buildbucket/swarming/flatten_swarmingcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-27T18:37:40Z",
+      "side": 1,
+      "message": "i still think all this is an unnecessary complexity inflicted by the choice of dict key. FWIU the sole motivation for using expiration sec as a key is one client of parse_dimensions func that likes dims to be sorted/grouped by exp sec, while all the other clients, like this func, suffer. The true identifier of a dimension is its key, not expiration. If someone needs to key by exp sec, then can do so downstream without making others to suffer.\n\nif dim key remained the dict key, then prev impl (which was literally a single LOC) would continue to work:\n\n  dims.update(parse_dimensions(b2.dimensions))\n\nnow this code grew 16x\n\ni think the format should be {dim_key: (dim_value, exp_sec)}, that\u0027s a tuple there\n\n---\n\n_setup_swarming_props does not even benefit much from dict key being exp sec because it has to transform that format to a different anyway.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
