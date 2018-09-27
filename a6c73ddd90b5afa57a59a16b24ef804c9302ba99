@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "b469fe1a_126d931a",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-27T18:46:45Z",
+      "side": 1,
+      "message": "Oh, I see. Then I\u0027d argue it should be a map. In Python we always had it as a dict, and it was more convenient and readable than a list. In Go tsmon we went with positional arguments, and later considered that a design mistake (with many fields, it\u0027s easy to mix up the order and not notice; it\u0027s also a greater cognitive load for readability to remember which field is at what position). This is especially error prone in an untyped language like JS.",
+      "parentUuid": "63729b06_8d2b8ff9",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7325879e_e3f46fdf",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
