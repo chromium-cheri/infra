@@ -14,9 +14,9 @@ import sys
 import gae_ts_mon
 
 # Additional infra_libs configuration for event_mon.
-import infra_libs.ts_mon.httplib2_utils
+import infra_libs.httplib2_utils
 sys.modules['infra_libs'].InstrumentedHttp = (
-    infra_libs.ts_mon.httplib2_utils.InstrumentedHttp)
+    infra_libs.httplib2_utils.InstrumentedHttp)
 sys.modules['infra_libs'].event_mon = sys.modules[__package__]
 sys.modules['infra_libs.event_mon'] = sys.modules[__package__]
 

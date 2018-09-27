@@ -10,16 +10,21 @@ import time
 import unittest
 
 import endpoints
-import gae_ts_mon
 import mock
 import webapp2
 
 from test_support import test_case
 
-from infra_libs.ts_mon import config
-from infra_libs.ts_mon import shared
+import gae_ts_mon
+
+from gae_ts_mon import config
+from gae_ts_mon import shared
+
+from infra_libs import ts_mon
+
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
+from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import monitors
 from infra_libs.ts_mon.common import targets
 from protorpc import message_types
@@ -108,8 +113,8 @@ class InitializeTest(test_case.TestCase):
     self.assertEqual(1, http_metrics.server_response_status.get(fields))
 
   def test_reset_cumulative_metrics(self):
-    gauge = gae_ts_mon.GaugeMetric('gauge', 'foo', None)
-    counter = gae_ts_mon.CounterMetric('counter', 'foo', None)
+    gauge = ts_mon.GaugeMetric('gauge', 'foo', None)
+    counter = ts_mon.CounterMetric('counter', 'foo', None)
     gauge.set(5)
     counter.increment()
     self.assertEqual(5, gauge.get())
@@ -174,7 +179,7 @@ class InitializeTest(test_case.TestCase):
     entity = shared.get_instance_entity()
     entity.task_num = 2
     # Global metrics must be erased after flush.
-    test_global_metric = gae_ts_mon.GaugeMetric('test', 'foo', None)
+    test_global_metric = ts_mon.GaugeMetric('test', 'foo', None)
     test_global_metric.set(42)
     interface.register_global_metrics([test_global_metric])
     self.assertEqual(42, test_global_metric.get())

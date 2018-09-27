@@ -4,11 +4,9 @@
 
 import unittest
 
-import gae_ts_mon
+from gae_ts_mon import shared
 
 from test_support import test_case
-
-from infra_libs.ts_mon import shared
 
 
 class SharedTest(test_case.TestCase):
