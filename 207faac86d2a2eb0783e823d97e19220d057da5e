@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "757462cb_f052961d",
+        "filename": "appengine/monorail/framework/test/authdata_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-27T16:46:14Z",
+      "side": 1,
+      "message": "Is there a way to test this without using private API methods?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46e5278_fdaa3036",
+        "filename": "appengine/monorail/services/test/usergroup_svc_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-27T16:46:14Z",
+      "side": 1,
+      "message": "If it\u0027s not much work could these use the new mock module?",
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ea9f3c_408aeabd",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-27T16:46:14Z",
+      "side": 1,
+      "message": "Tiniest nit in the history of nits: I think it should be \"Look up\"",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e080daf1_481ce852",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-27T16:46:14Z",
+      "side": 1,
+      "message": "Is this intentional or for debugging?",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
