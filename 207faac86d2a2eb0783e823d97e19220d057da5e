@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8344ff81_a15c9e13",
+        "filename": "appengine/monorail/framework/test/authdata_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-27T17:13:37Z",
+      "side": 1,
+      "message": "I\u0027ll try to fulfill the TODO above and redo this whole test file in a follow-up CL.",
+      "parentUuid": "757462cb_f052961d",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d46e5278_fdaa3036",
         "filename": "appengine/monorail/services/test/usergroup_svc_test.py",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478655d1_0c7316be",
+        "filename": "appengine/monorail/services/test/usergroup_svc_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-27T17:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46e5278_fdaa3036",
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d092a416_1217733f",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-27T17:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8ea9f3c_408aeabd",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e080daf1_481ce852",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 4
@@ -76,6 +142,30 @@
       "writtenOn": "2018-09-27T16:46:14Z",
       "side": 1,
       "message": "Is this intentional or for debugging?",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "207faac86d2a2eb0783e823d97e19220d057da5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69021d53_a80e73cf",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-09-27T17:13:37Z",
+      "side": 1,
+      "message": "Gone.",
+      "parentUuid": "e080daf1_481ce852",
       "range": {
         "startLine": 279,
         "startChar": 4,
