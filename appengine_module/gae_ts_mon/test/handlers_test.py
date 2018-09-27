@@ -6,15 +6,15 @@ import datetime
 import json
 import unittest
 
-import gae_ts_mon
 import mock
 import webapp2
 
 from test_support import test_case
 
-from infra_libs.ts_mon import config
-from infra_libs.ts_mon import handlers
-from infra_libs.ts_mon import shared
+from gae_ts_mon import config
+from gae_ts_mon import handlers
+from gae_ts_mon import shared
+
 from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import targets
