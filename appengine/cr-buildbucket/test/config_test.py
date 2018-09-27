@@ -125,6 +125,7 @@ def errmsg(text):
 
 
 class ConfigTest(testing.AppengineTestCase):
+  maxDiff = None
 
   def test_get_bucket(self):
     config.Bucket(
@@ -394,28 +395,19 @@ class ConfigTest(testing.AppengineTestCase):
     config.cron_update_buckets()
 
     actual = config.Bucket.query().fetch()
+    actual = [b for b in actual if not b.project_id]
     actual = sorted(actual, key=lambda b: b.key)
     expected = [
         config.Bucket(
-            id='luci.chromium.try',
+            id='chromium:luci.chromium.try',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='chromium',
             revision='deadbeef',
             config_content=LUCI_CHROMIUM_TRY_CONFIG_TEXT,
             config_content_binary=text_to_binary(LUCI_CHROMIUM_TRY_CONFIG_TEXT),
         ),
         config.Bucket(
-            id='luci.dart.try',
+            id='chromium:master.tryserver.chromium.linux',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='dart',
-            revision='deadbeef',
-            config_content=LUCI_DART_TRY_CONFIG_TEXT,
-            config_content_binary=text_to_binary(LUCI_DART_TRY_CONFIG_TEXT),
-        ),
-        config.Bucket(
-            id='master.tryserver.chromium.linux',
-            entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='chromium',
             revision='deadbeef',
             config_content=MASTER_TRYSERVER_CHROMIUM_LINUX_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -423,9 +415,8 @@ class ConfigTest(testing.AppengineTestCase):
             ),
         ),
         config.Bucket(
-            id='master.tryserver.chromium.win',
+            id='chromium:master.tryserver.chromium.win',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='chromium',
             revision='deadbeef',
             config_content=MASTER_TRYSERVER_CHROMIUM_WIN_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -433,9 +424,15 @@ class ConfigTest(testing.AppengineTestCase):
             ),
         ),
         config.Bucket(
-            id='master.tryserver.test',
+            id='dart:luci.dart.try',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='test',
+            revision='deadbeef',
+            config_content=LUCI_DART_TRY_CONFIG_TEXT,
+            config_content_binary=text_to_binary(LUCI_DART_TRY_CONFIG_TEXT),
+        ),
+        config.Bucket(
+            id='test:master.tryserver.test',
+            entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
             revision='babe',
             config_content=MASTER_TRYSERVER_TEST_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -443,9 +440,8 @@ class ConfigTest(testing.AppengineTestCase):
             ),
         ),
         config.Bucket(
-            id='master.tryserver.v8',
+            id='v8:master.tryserver.v8',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='v8',
             revision='sha1:cfc761d7a953a72ddea8f3d4c9a28e69777ca22c',
             config_content=MASTER_TRYSERVER_V8_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -488,14 +484,6 @@ class ConfigTest(testing.AppengineTestCase):
     v8_buildbucket_cfg = parse_cfg(
         '''
       buckets {
-        name: "master.tryserver.chromium.linux"
-        acls {
-          role: WRITER
-          group: "v8-team"
-        }
-      }
-
-      buckets {
         name: "master.tryserver.v8"
         acls {
           role: WRITER
@@ -510,8 +498,7 @@ class ConfigTest(testing.AppengineTestCase):
     }
 
     config.Bucket(
-        id='master.tryserver.chromium.linux',
-        project_id='chromium',
+        id='chromium:master.tryserver.chromium.linux',
         revision='deadbeef',
         config_content=MASTER_TRYSERVER_CHROMIUM_LINUX_CONFIG_TEXT,
         config_content_binary=text_to_binary(
@@ -521,9 +508,8 @@ class ConfigTest(testing.AppengineTestCase):
 
     # Will not be updated.
     config.Bucket(
-        id='master.tryserver.v8',
+        id='v8:master.tryserver.v8',
         entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-        project_id='v8',
         revision='deadbeef',
         config_content=MASTER_TRYSERVER_V8_CONFIG_TEXT,
         config_content_binary=text_to_binary(MASTER_TRYSERVER_V8_CONFIG_TEXT),
@@ -531,9 +517,8 @@ class ConfigTest(testing.AppengineTestCase):
 
     # Will be deleted.
     config.Bucket(
-        id='master.tryserver.chromium.win',
+        id='chromium:master.tryserver.chromium.win',
         entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-        project_id='chromium',
         revision='deadbeef',
         config_content=MASTER_TRYSERVER_CHROMIUM_WIN_CONFIG_TEXT,
         config_content_binary=text_to_binary(
@@ -544,12 +529,12 @@ class ConfigTest(testing.AppengineTestCase):
     config.cron_update_buckets()
 
     actual = config.Bucket.query().fetch()
+    actual = [b for b in actual if not b.project_id]
     actual = sorted(actual, key=lambda b: b.key.id())
     expected = [
         config.Bucket(
-            id='master.tryserver.chromium.linux',
+            id='chromium:master.tryserver.chromium.linux',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='chromium',
             revision='new!',
             config_content=MASTER_TRYSERVER_CHROMIUM_LINUX_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -557,9 +542,8 @@ class ConfigTest(testing.AppengineTestCase):
             ),
         ),
         config.Bucket(
-            id='master.tryserver.chromium.mac',
+            id='chromium:master.tryserver.chromium.mac',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='chromium',
             revision='new!',
             config_content=MASTER_TRYSERVER_CHROMIUM_MAC_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -567,9 +551,8 @@ class ConfigTest(testing.AppengineTestCase):
             ),
         ),
         config.Bucket(
-            id='master.tryserver.v8',
+            id='v8:master.tryserver.v8',
             entity_schema_version=config.CURRENT_BUCKET_SCHEMA_VERSION,
-            project_id='v8',
             revision='deadbeef',
             config_content=MASTER_TRYSERVER_V8_CONFIG_TEXT,
             config_content_binary=text_to_binary(
@@ -582,8 +565,7 @@ class ConfigTest(testing.AppengineTestCase):
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets_with_broken_configs(self, get_project_configs):
     bucket = config.Bucket(
-        id='master.tryserver.chromium.linux',
-        project_id='chromium',
+        id='chromium:master.tryserver.chromium.linux',
         revision='deadbeef',
         config_content=MASTER_TRYSERVER_CHROMIUM_LINUX_CONFIG_TEXT,
         config_content_binary=text_to_binary(
@@ -811,3 +793,13 @@ class ConfigTest(testing.AppengineTestCase):
 
     cfg.swarming.hostname = 'exists.now'
     self.assertTrue(config.is_swarming_config(cfg))
+
+  def test_format_bucket_id(self):
+    actual = config.format_bucket_id('a-b', 'c.d')
+    expected = 'a-b:c.d'
+    self.assertEqual(expected, actual)
+
+  def test_parse_bucket_id(self):
+    actual = config.parse_bucket_id('a-b:c.d')
+    expected = ('a-b', 'c.d')
+    self.assertEqual(expected, actual)

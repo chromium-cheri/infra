@@ -152,29 +152,20 @@ def validate_settings_cfg(cfg, ctx):  # pragma: no cover
 
 
 class Bucket(ndb.Model):
-  """Stores project a bucket belongs to, and its ACLs.
-
-  For historical reasons, some bucket names must match Chromium Buildbot master
-  names, therefore they may not contain project id. Consequently, it is
-  impossible to retrieve a project id from bucket name without an additional
-  {bucket_name -> project_id} map. This entity kind is used to store the mapping
-  and a copy of a bucket config retrieved from luci-config.
-
-  By storing this mapping, we reserve bucket names for projects. If project X
-  is trying to use a bucket name already being used by project Y, the
-  config of projct X is considered invalid.
+  """Stores bucket configurations.
 
   Bucket entities are updated in cron_update_buckets() from project configs.
 
   Entity key:
-    Root entity. Id is bucket name.
+    Root entity. ID is "<project_id>:<bucket_name>" or deprecated
+    "<bucket_name>".
   """
   # Version of entity schema. If not current, cron_update_buckets will update
   # the entity forcefully.
   entity_schema_version = ndb.IntegerProperty()
   # Project id in luci-config.
-  # TODO(crbug.com/851036): move project_id to the entity key.
-  project_id = ndb.StringProperty(required=True)
+  # TODO(crbug.com/851036): remove project_id.
+  project_id = ndb.StringProperty()
   # Bucket revision matches its config revision.
   revision = ndb.StringProperty(required=True)
   # Bucket configuration (Bucket message in project_config.proto),
@@ -217,10 +208,11 @@ def get_buckets_async(names=None):
 
   ret = []
   for b in buckets:
-    ret.append((
-        b.project_id,
-        parse_binary_bucket_config(b.config_content_binary) if b else None,
-    ))
+    if b.project_id:  # pragma: no branch
+      ret.append((
+          b.project_id,
+          parse_binary_bucket_config(b.config_content_binary) if b else None,
+      ))
   raise ndb.Return(ret)
 
 
@@ -257,6 +249,17 @@ def _normalize_acls(acls):
       del acls[i]
 
 
+def format_bucket_id(project_id, bucket_name):
+  """Returns bucket id."""
+  return '%s:%s' % (project_id, bucket_name)
+
+
+def parse_bucket_id(bucket_id):
+  """Returns (project_id, bucket_name) tuple."""
+  assert ':' in bucket_id
+  return tuple(bucket_id.split(':', 1))
+
+
 def cron_update_buckets():
   """Synchronizes Bucket entities with configs fetched from luci-config.
 
@@ -275,7 +278,8 @@ def cron_update_buckets():
   for bucket in Bucket.query().fetch():
     # TODO(crbug.com/851036): use key only query when bucket id includes
     # project id
-    to_delete[bucket.project_id].add(bucket.key.id())
+    project_id = bucket.project_id or parse_bucket_id(bucket.key.id())[0]
+    to_delete[project_id].add(bucket.key.id())
 
   for project_id, (revision, project_cfg, _) in config_map.iteritems():
     if project_cfg is None:
@@ -292,12 +296,13 @@ def cron_update_buckets():
     builder_mixins_by_name = {m.name: m for m in project_cfg.builder_mixins}
 
     for bucket_cfg in project_cfg.buckets:
+      bucket_id = format_bucket_id(project_id, bucket_cfg.name)
+      to_delete[project_id].discard(bucket_id)
       to_delete[project_id].discard(bucket_cfg.name)
-      bucket = Bucket.get_by_id(bucket_cfg.name)
+      bucket = Bucket.get_by_id(bucket_id)
       if (bucket and
           bucket.entity_schema_version == CURRENT_BUCKET_SCHEMA_VERSION and
-          bucket.project_id == project_id and bucket.revision == revision and
-          bucket.config_content_binary):
+          bucket.revision == revision):
         continue
 
       # Inline ACL sets.
@@ -308,8 +313,7 @@ def cron_update_buckets():
               'referenced acl_set not found.\n'
               'Bucket: %r\n'
               'ACL set name: %r\n'
-              'Project id: %r\n'
-              'Config revision: %r', bucket_cfg.name, name, project_id, revision
+              'Config revision: %r', bucket_id, name, revision
           )
           continue
         bucket_cfg.acls.extend(acl_set.acls)
@@ -329,15 +333,15 @@ def cron_update_buckets():
               b, defaults, builder_mixins_by_name
           )
 
-      @ndb.transactional
+      @ndb.transactional(xg=True)  # TODO(crbug.com/851036): remove xg
       def update_bucket():
-        bucket = Bucket.get_by_id(bucket_cfg.name)
+        bucket = Bucket.get_by_id(bucket_id)
         if (bucket and
             bucket.entity_schema_version == CURRENT_BUCKET_SCHEMA_VERSION and
-            bucket.project_id == project_id and bucket.revision == revision and
-            bucket.config_content_binary):  # pragma: no coverage
+            bucket.revision == revision):  # pragma: no coverage
           return
 
+        # TODO(crbug.com/851036): remove bucket with old id format.
         Bucket(
             id=bucket_cfg.name,
             entity_schema_version=CURRENT_BUCKET_SCHEMA_VERSION,
@@ -346,9 +350,16 @@ def cron_update_buckets():
             config_content=protobuf.text_format.MessageToString(bucket_cfg),
             config_content_binary=bucket_cfg.SerializeToString(),
         ).put()
-        logging.info(
-            'Updated bucket %s to revision %s', bucket_cfg.name, revision
-        )
+
+        Bucket(
+            id=bucket_id,
+            entity_schema_version=CURRENT_BUCKET_SCHEMA_VERSION,
+            revision=revision,
+            config_content=protobuf.text_format.MessageToString(bucket_cfg),
+            config_content_binary=bucket_cfg.SerializeToString(),
+        ).put()
+
+        logging.info('Updated bucket %s to revision %s', bucket_id, revision)
 
       update_bucket()
 
