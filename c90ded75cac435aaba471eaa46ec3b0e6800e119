@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01f97e47_7bab608d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-09-27T19:23:00Z",
+      "side": 1,
+      "message": "Your regex imposes \"chromium\". If we have Bug:881615, then it fails. \n\nI have adjusted it though and tested it very well. It now works well.",
+      "parentUuid": "52e738ec_ff4feb80",
+      "revId": "c90ded75cac435aaba471eaa46ec3b0e6800e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b3f0d3b_ddd5044b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c90ded75cac435aaba471eaa46ec3b0e6800e119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd22d106_1bfd11a9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-09-27T19:23:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b3f0d3b_ddd5044b",
+      "revId": "c90ded75cac435aaba471eaa46ec3b0e6800e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
