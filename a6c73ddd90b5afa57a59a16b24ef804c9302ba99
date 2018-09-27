@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "63729b06_8d2b8ff9",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-27T18:29:29Z",
+      "side": 1,
+      "message": "Ok, there\u0027s some misunderstanding here (side-effect of splitting the original CL up into client and server CLs (or not using some separate schema definition for these messages, but that\u0027s a different can of worms)): This code assumes the \"fields\" property is an *array of field values*, not a map of {field_name: field_value}. It doesn\u0027t send field names at all. It assumes the server will know which values to assign to which fields by their array position. \n\nSo I don\u0027t believe this JSON serialization issue applies as you describe to this code as of this patch, but I\u0027ll try to talk to jeff in person about this today so we can sort out if it should.",
+      "parentUuid": "88bed904_d373a6c1",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "a6c73ddd90b5afa57a59a16b24ef804c9302ba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7325879e_e3f46fdf",
         "filename": "crdx/chopsui/tsmon-client.js",
         "patchSetId": 19
