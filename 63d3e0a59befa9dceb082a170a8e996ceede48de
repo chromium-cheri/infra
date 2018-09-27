@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0d665cd_f8dc1de6",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-27T21:00:04Z",
+      "side": 1,
+      "message": "it still can be useful for queries (\"get all buckets of a project\").",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 46
+      },
+      "revId": "63d3e0a59befa9dceb082a170a8e996ceede48de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b120d65_19573434",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-27T21:00:04Z",
+      "side": 1,
+      "message": "nit: please comment that it purposefully skips v2 buckets",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 19
+      },
+      "revId": "63d3e0a59befa9dceb082a170a8e996ceede48de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
