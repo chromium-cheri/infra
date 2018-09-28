@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e125f66_83cd1885",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T21:30:45Z",
+      "side": 1,
+      "message": "As discussed today. I\u0027ll use the same model for cq false rejection flakes and retry with patch flakes, and after it lands, this field will be the sum of those two, I\u0027m not sure if this is what we want, is it better to refer it to cq_false_rejection_count for now? chanli@, what do you think?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "2bb4607f3f6ae829764a79840d027f15540667db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
