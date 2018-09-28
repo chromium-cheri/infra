@@ -201,6 +201,21 @@ class Project(ndb.Model):
   """
 
 
+BucketIDBase = collections.namedtuple(
+    'BucketIDBase', ['project_id', 'bucket_name']
+)
+
+
+class BucketID(BucketIDBase):
+  """A tuple (project_id, bucket_name)."""
+
+  def make_key(self):
+    return ndb.Key(Project, self.project_id, Bucket, self.bucket_name)
+
+  def __str__(self):  # pragma: no cover
+    return '%s/%s' % self
+
+
 class Bucket(ndb.Model):
   """Stores bucket configurations.
 
@@ -227,9 +242,9 @@ class Bucket(ndb.Model):
   def _pre_put_hook(self):
     assert self.config.name == self.key.id()
 
-  @staticmethod
-  def make_key(project_id, bucket_name):
-    return ndb.Key(Project, project_id, Bucket, bucket_name)
+  @property
+  def project_id(self):
+    return self.key.parent().id()
 
 
 def short_bucket_name(bucket_name):
@@ -281,15 +296,22 @@ def get_buckets_async(names=None):
 
 @ndb.non_transactional
 @ndb.tasklet
-def get_bucket_async(name):
-  """Returns a (project, project_config_pb2.Bucket) tuple."""
-  bucket = yield LegacyBucket.get_by_id_async(name)
+def get_bucket_async(bucket_id):
+  """Returns a (project_id, project_config_pb2.Bucket) tuple."""
+  if not isinstance(bucket_id, BucketID):  # pragma: no cover
+    # Legacy mode. TODO(crbug.com/851036): remove.
+    bucket = yield LegacyBucket.get_by_id_async(bucket_id)
+    if bucket is None:
+      raise ndb.Return(None, None)
+    raise ndb.Return(
+        bucket.project_id,
+        parse_binary_bucket_config(bucket.config_content_binary)
+    )
+
+  bucket = yield bucket_id.make_key().get_async()
   if bucket is None:
     raise ndb.Return(None, None)
-  raise ndb.Return(
-      bucket.project_id,
-      parse_binary_bucket_config(bucket.config_content_binary)
-  )
+  raise ndb.Return(bucket.project_id, bucket.config)
 
 
 @ndb.non_transactional
@@ -325,7 +347,7 @@ def put_bucket(project_id, revision, bucket_cfg):
   short_bucket_cfg = copy.deepcopy(bucket_cfg)
   short_bucket_cfg.name = short_bucket_name(short_bucket_cfg.name)
   bucket = Bucket(
-      key=Bucket.make_key(project_id, short_bucket_cfg.name),
+      key=BucketID(project_id, short_bucket_cfg.name).make_key(),
       entity_schema_version=CURRENT_BUCKET_SCHEMA_VERSION,
       revision=revision,
       config=short_bucket_cfg,
@@ -369,8 +391,8 @@ def cron_update_buckets():
     builder_mixins_by_name = {m.name: m for m in project_cfg.builder_mixins}
 
     for bucket_cfg in project_cfg.buckets:
-      short_name = short_bucket_name(bucket_cfg.name)
-      bucket_key = Bucket.make_key(project_id, short_name)
+      bucket_id = BucketID(project_id, short_bucket_name(bucket_cfg.name))
+      bucket_key = bucket_id.make_key()
       to_delete[project_id].discard(ndb.Key(LegacyBucket, bucket_cfg.name))
       to_delete[project_id].discard(bucket_key)
       bucket = bucket_key.get()
