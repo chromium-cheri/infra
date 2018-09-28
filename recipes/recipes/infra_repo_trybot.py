@@ -6,6 +6,7 @@ DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'depot_tools/git',
+  'depot_tools/osx_sdk',
   'infra_checkout',
   'infra_system',
   'recipe_engine/buildbucket',
@@ -68,10 +69,14 @@ def RunSteps(api):
 
     # Ensure go is bootstrapped as a separate step.
     co.ensure_go_env()
-    # Note: go/env.py knows how to expand 'python' into sys.executable.
-    co.go_env_step(
-        'python', str(co.path.join(patch_root, 'go', 'test.py')),
-        name='go tests')
+
+    # Some third_party go packages on OSX rely on cgo and thus a configured
+    # clang toolchain.
+    with api.osx_sdk('mac'):
+      # Note: go/env.py knows how to expand 'python' into sys.executable.
+      co.go_env_step(
+          'python', str(co.path.join(patch_root, 'go', 'test.py')),
+          name='go tests')
 
     # Do slow *.cipd packaging tests only when touching build/* or DEPS. This
     # will build all registered packages (without uploading them), and run
@@ -117,6 +122,16 @@ def GenTests(api):
     api.test('only_go') +
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
+        buildername='infra_tester',
+        gerrit_project='infra/infra') +
+    diff('go/src/infra/stuff.go')
+  )
+
+  yield (
+    api.test('only_go_osx') +
+    api.platform('linux', 64) +
+    api.properties.tryserver(
+        mastername='tryserver.chromium.mac',
         buildername='infra_tester',
         gerrit_project='infra/infra') +
     diff('go/src/infra/stuff.go')
