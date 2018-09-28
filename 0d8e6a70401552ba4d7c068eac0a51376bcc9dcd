@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5553ceb_0d1602ee",
+        "filename": "appengine/monorail/static/js/trackcopy.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-28T23:19:07Z",
+      "side": 1,
+      "message": "Optionally this could live as a JS module in static/jsm/ and be loaded with \u003cscript type\u003d\"module\". Benefits would be that the labelForElement wouldn\u0027t get assigned to window. Everything else should work as normal I believe.",
+      "revId": "0d8e6a70401552ba4d7c068eac0a51376bcc9dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
