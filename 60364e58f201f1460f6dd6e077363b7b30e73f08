@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1a5e56_32d47fa2",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-09-28T21:11:45Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to grok https://cs.chromium.org/chromium/infra/infra/tools/dockerbuild/resources/start.sh for the last 15 minutes, and I only understand it vaguely.\n\niiuc, --env-prefix foo bar --env-prefix foo baz --env-prefix jam blue ends up as\nDOCKERBUILD_PREPEND_foo\u003dbase64(bar:baz)\nDOCKERBUILD_PREPEND_jam\u003dbase64(blue)\n\nIs that the intention?",
+      "revId": "60364e58f201f1460f6dd6e077363b7b30e73f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
