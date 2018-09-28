@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dde4f388_e3aca97f",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-28T18:14:35Z",
+      "side": 1,
+      "message": "I\u0027m not 100% how tags in protos work. But I\u0027ve read stuff like you shouldn\u0027t re-use tag numbers or you should reserve tag numbers for deleted fields because this may mess up mapping with existing field values created in previous app versions. (go/protodosdonts)\n\nwhich makes me think that we shouldn\u0027t insert and shift tags for new fields, and it would be safer to always make new field tags the next available tag?",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "3ce225480c22215c081b871e1d47617708c07807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
