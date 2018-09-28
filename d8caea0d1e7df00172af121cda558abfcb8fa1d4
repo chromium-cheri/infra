@@ -1,0 +1,200 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13e48a2_7f3871bc",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "I assume report is more than just components? So, maybe just call it |generate-flakiness-report|?",
+      "range": {
+        "startLine": 50,
+        "startChar": 28,
+        "endLine": 50,
+        "endChar": 53
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3389ae_508ee95c",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Should this be generate-component-report?",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9887cb4d_cfd090e2",
+        "filename": "appengine/findit/handlers/flake/reporting/generate_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "\u003e Unused import datetime.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "7c14466e_1d9367cc",
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d0b91e_df02d5ec",
+        "filename": "appengine/findit/handlers/flake/reporting/generate_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Why is there a *?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd3a4ee_c61e52b1",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Please add comments for this public method.",
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73455c66_7216de34",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Great explanation! Thanks for adding this!",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "307d35a2_ebf27ed4",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "After adding more types of occurrences, another caveat of displaying by occurrence_count is that we may incorrectly highlight the less important ones. For example, say we have both cq false reject occurrences and hidden flakes, and there are two flakes: flake1 and flake2:\n\nflake1: cq false rejection count 100, hidden occurrence count 100.\nflake2: cq false rejection count 1, hidden occurrence count 8000.\n\nIf we simply aggregating the occurrence count, flake2 would seem much worse than flake1, however, flake1 is actually worse because the impact of cq false rejection occurrence is much larger.\n\nchanli@ is working on designing an algorithm to determine the impact of a flake given different kinds of occurrences, you may want to get involved, as I think it\u0027s also related to the flake reporting work here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ca04f75_c231087e",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Looks like all the models are assuming all the flakes are from CQ, any plans to include flakes from waterfall as well? And if so, how will the model be extended to accommodate that?",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cd973f_cc28b94a",
+        "filename": "appengine/findit/services/flake_reporting/test/component_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-09-28T16:28:40Z",
+      "side": 1,
+      "message": "Can we also test the scenario when a flake\u0027s component is missing or \u0027Unknown\u0027?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "d8caea0d1e7df00172af121cda558abfcb8fa1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
