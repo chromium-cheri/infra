@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4df26c9_9b5035b8",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-09-28T01:41:18Z",
+      "side": 1,
+      "message": "Perhaps, `shared` needs to be imported in __init__.py?",
+      "parentUuid": "0f10fb9a_ccea413f",
+      "revId": "bfc17f9f8f76b08a07a65fd48c9642ba42e4e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
