@@ -16,6 +16,24 @@
       "revId": "60364e58f201f1460f6dd6e077363b7b30e73f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1d2fd4_26bfab22",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-28T21:13:48Z",
+      "side": 1,
+      "message": "Yes; there\u0027s a bug in docker (or one of the other layers here) where we cannot pass envvars into the container if they have spaces in them. Base64 encoding (and decoding in the container) was actually easiest :(",
+      "parentUuid": "6d1a5e56_32d47fa2",
+      "revId": "60364e58f201f1460f6dd6e077363b7b30e73f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
