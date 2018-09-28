@@ -259,7 +259,8 @@ def short_bucket_name(bucket_name):
   return bucket_name
 
 
-def parse_binary_bucket_config(cfg_bytes):
+# TODO(crbug.com/851036): remove.
+def parse_binary_bucket_config(cfg_bytes):  # pragma: no cover
   cfg = project_config_pb2.Bucket()
   cfg.MergeFromString(cfg_bytes)
   return cfg
@@ -272,31 +273,39 @@ def is_swarming_config(cfg):
 
 @ndb.non_transactional
 @ndb.tasklet
-def get_buckets_async(names=None):
+def get_buckets_async(bucket_ids=None, legacy_mode=True):
   """Returns a list of configured buckets.
 
-  If names is None, returns all buckets.
-  Otherwise returns only specified buckets, in the same order as names.
-  If a bucket doesn't exist, the corresponding element of the returned list
-  will be None.
+  If bucket_ids is None, returns all buckets.
+  Otherwise returns only specified buckets, in the same order as bucket_ids.
+  Assumes all specified buckets exist.
 
   Returns:
     List of (project_id, project_config_pb2.Bucket) tuples.
   """
-  if names is None:
-    buckets = yield LegacyBucket.query().fetch_async()
-  else:
-    buckets = yield ndb.get_multi_async([
-        ndb.Key(LegacyBucket, n) for n in names
-    ])
+  if legacy_mode:  # pragma: no cover
+    # Legacy mode. TODO(crbug.com/851036): remove.
+    if bucket_ids is None:
+      buckets = yield LegacyBucket.query().fetch_async()
+    else:
+      assert all(isinstance(bid, basestring) for bid in bucket_ids)
+      buckets = yield ndb.get_multi_async([
+          ndb.Key(LegacyBucket, bid) for bid in bucket_ids
+      ])
+    ret = []
+    for b in buckets:
+      ret.append((
+          b.project_id,
+          parse_binary_bucket_config(b.config_content_binary),
+      ))
+    raise ndb.Return(ret)
 
-  ret = []
-  for b in buckets:
-    ret.append((
-        b.project_id,
-        parse_binary_bucket_config(b.config_content_binary) if b else None,
-    ))
-  raise ndb.Return(ret)
+  if bucket_ids is not None:
+    assert all(isinstance(bid, BucketID) for bid in bucket_ids)
+    buckets = yield ndb.get_multi_async([bid.make_key() for bid in bucket_ids])
+  else:
+    buckets = yield Bucket.query().fetch_async()
+  raise ndb.Return([(b.project_id, b.config) for b in buckets])
 
 
 @ndb.non_transactional
