@@ -12,8 +12,6 @@ from model.flake.flake_issue import FlakeIssue
 from model.flake.detection.flake_occurrence import (
     CQFalseRejectionFlakeOccurrence)
 
-_DAYS_IN_A_WEEK = 7
-
 
 def _GetOccurrenceInformation(occurrence):
   """Gets information of one occurrence in a dict.
@@ -130,10 +128,8 @@ def GetFlakeInformation(flake, max_occurrence_count, with_occurrences=True):
     its Flake entity, its flake issue information and information of all its
     flake occurrences.
   """
-  start_time = time_util.GetUTCNow() - timedelta(days=_DAYS_IN_A_WEEK)
   occurrences = CQFalseRejectionFlakeOccurrence.query(
-      ancestor=flake.key).filter(
-          CQFalseRejectionFlakeOccurrence.time_happened >= start_time).order(
+      ancestor=flake.key).order(
               -CQFalseRejectionFlakeOccurrence.time_happened).fetch(
                   max_occurrence_count)
 
