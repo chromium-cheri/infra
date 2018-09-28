@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c702a0e2_d3620bde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:31:53Z",
+      "side": 1,
+      "message": "CTF seems to show the last X occurrences by default and has a link to show all. Should we follow that instead?\n\nhttp://chromium-try-flakes.appspot.com/all_flake_occurrences?key\u003dahVzfmNocm9taXVtLXRyeS1mbGFrZXNyJgsSBUZsYWtlIhtNYXRlcmlhbEhpc3RvcnlMaXN0VGVzdC5BbGwM",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 80
+      },
+      "revId": "0b555506ef773caec6b144ac4ea730cb386d8bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
