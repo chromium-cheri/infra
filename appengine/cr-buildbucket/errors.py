@@ -6,6 +6,7 @@ import datetime
 import re
 
 from components import utils
+from components.config import validation
 
 BUCKET_NAME_REGEX = re.compile(r'^[0-9a-z_\.\-/]{1,100}$')
 MAX_LEASE_DURATION = datetime.timedelta(hours=2)
@@ -67,6 +68,12 @@ def validate_bucket_name(bucket, project_id=None):
         'Bucket name "%s" does not match regular expression %s' %
         (bucket, BUCKET_NAME_REGEX.pattern)
     )
+
+
+def validate_project_id(project_id):
+  """Raises InvalidInputError if project_id is invalid."""
+  if not validation.is_valid_project_id(project_id):
+    raise InvalidInputError('invalid project_id %r' % project_id)
 
 
 def validate_lease_expiration_date(expiration_date):

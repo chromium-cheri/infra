@@ -215,6 +215,11 @@ class BucketID(BucketIDBase):
   def __str__(self):  # pragma: no cover
     return '%s/%s' % self
 
+  def validate(self):  # pragma: no cover
+    """Raises InvalidInputError if bucket id is invalid."""
+    errors.validate_project_id(self.project_id)
+    errors.validate_bucket_name(self.bucket_name)
+
 
 class Bucket(ndb.Model):
   """Stores bucket configurations.
