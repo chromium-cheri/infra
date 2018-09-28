@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c100c238_515d429a",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:26:49Z",
+      "side": 1,
+      "message": "CANONICAL_NAME",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "b628af51b27c047d2ce342641d9714199bdc5c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7932bd6a_96d7acf8",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:26:49Z",
+      "side": 1,
+      "message": "a step in a specific build ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "b628af51b27c047d2ce342641d9714199bdc5c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4611b4fa_7d170a2c",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:26:49Z",
+      "side": 1,
+      "message": "for a step in a specific build",
+      "range": {
+        "startLine": 358,
+        "startChar": 33,
+        "endLine": 358,
+        "endChar": 47
+      },
+      "revId": "b628af51b27c047d2ce342641d9714199bdc5c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3936b0a_4207a2e5",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:26:49Z",
+      "side": 1,
+      "message": "is this still correct?",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 0
+      },
+      "revId": "b628af51b27c047d2ce342641d9714199bdc5c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656d9dd8_754de8f9",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-09-28T23:26:49Z",
+      "side": 1,
+      "message": "bug: this is a dict, not a list of string",
+      "range": {
+        "startLine": 373,
+        "startChar": 56,
+        "endLine": 373,
+        "endChar": 62
+      },
+      "revId": "b628af51b27c047d2ce342641d9714199bdc5c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
