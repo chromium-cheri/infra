@@ -232,6 +232,10 @@ class Bucket(ndb.Model):
   def make_key(project_id, bucket_name):
     return ndb.Key(Project, project_id, Bucket, bucket_name)
 
+  @property
+  def project_id(self):
+    return self.key.parent().id()
+
 
 def format_bucket_id(project_id, bucket_name):
   """Returns a bucket ID."""
@@ -243,6 +247,11 @@ def parse_bucket_id(bucket_id):
   parts = bucket_id.split(BUCKET_ID_SEP, 1)
   assert len(parts) == 2
   return tuple(parts)
+
+
+def is_legacy_bucket(bucket):
+  """Returns True if bucket is in the legacy format."""
+  return BUCKET_ID_SEP not in bucket
 
 
 def short_bucket_name(bucket_name):
@@ -294,15 +303,21 @@ def get_buckets_async(names=None):
 
 @ndb.non_transactional
 @ndb.tasklet
-def get_bucket_async(name):
-  """Returns a (project, project_config_pb2.Bucket) tuple."""
-  bucket = yield LegacyBucket.get_by_id_async(name)
+def get_bucket_async(bucket_id):
+  """Returns a (project_id, project_config_pb2.Bucket) tuple."""
+  if is_legacy_bucket(bucket_id):  # pragma: no cover
+    bucket = yield LegacyBucket.get_by_id_async(bucket_id)
+    if bucket is None:
+      raise ndb.Return(None, None)
+    raise ndb.Return(
+        bucket.project_id,
+        parse_binary_bucket_config(bucket.config_content_binary)
+    )
+
+  bucket = yield Bucket.make_key(*parse_bucket_id(bucket_id)).get_async()
   if bucket is None:
     raise ndb.Return(None, None)
-  raise ndb.Return(
-      bucket.project_id,
-      parse_binary_bucket_config(bucket.config_content_binary)
-  )
+  raise ndb.Return(bucket.project_id, bucket.config)
 
 
 @ndb.non_transactional
