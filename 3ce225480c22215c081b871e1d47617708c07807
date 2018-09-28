@@ -22,6 +22,30 @@
       "revId": "3ce225480c22215c081b871e1d47617708c07807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ca9357_db828633",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-09-28T20:14:26Z",
+      "side": 1,
+      "message": "Right, it probably is not a good idea to shift tag numbers like this.",
+      "parentUuid": "dde4f388_e3aca97f",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "3ce225480c22215c081b871e1d47617708c07807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
