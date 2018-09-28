@@ -108,19 +108,20 @@ message Issue {
   repeated LabelRef label_refs = 7;
   repeated ComponentRef component_refs = 8;
   repeated IssueRef blocked_on_issue_refs = 9;
-  repeated IssueRef blocking_issue_refs = 10;
-  IssueRef merged_into_issue_ref = 11;
-  repeated FieldValue field_values = 12;
-  bool is_deleted = 13;
-  UserRef reporter_ref = 14;
-  fixed32 opened_timestamp = 15;
-  fixed32 closed_timestamp = 16;
-  fixed32 modified_timestamp = 17;
-  uint32 star_count = 18;
-  bool is_spam = 19;
-  uint32 attachment_count = 20;
-  repeated Approval approval_values = 21;
-  repeated PhaseDef phases = 22;
+  repeated IssueRef dangling_blocked_on_refs = 10;
+  repeated IssueRef blocking_issue_refs = 11;
+  IssueRef merged_into_issue_ref = 12;
+  repeated FieldValue field_values = 13;
+  bool is_deleted = 14;
+  UserRef reporter_ref = 15;
+  fixed32 opened_timestamp = 16;
+  fixed32 closed_timestamp = 17;
+  fixed32 modified_timestamp = 18;
+  uint32 star_count = 19;
+  bool is_spam = 20;
+  uint32 attachment_count = 21;
+  repeated Approval approval_values = 22;
+  repeated PhaseDef phases = 23;
 }
 
 // Next available tag: 4

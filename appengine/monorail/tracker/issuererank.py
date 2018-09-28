@@ -47,6 +47,8 @@ class IssueRerank(jsonfeed.JsonFeed):
       logging.info('Parent issue not found: %d', mr.parent_id)
       raise exceptions.InputException('Parent issue not found.')
 
+    if mr.target_id:
+      assert False
     open_related, closed_related = (
         tracker_helpers.GetAllowedOpenAndClosedRelatedIssues(
           self.services, mr, parent))
