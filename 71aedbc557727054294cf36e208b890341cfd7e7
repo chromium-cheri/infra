@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3dac3f4_700c64a5",
+        "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-28T21:57:28Z",
+      "side": 1,
+      "message": "I think we should move away from using EZT in our JS. To make it easier to transition away can this be defined at the top of the function as something like:\n\n  // TODO(bug): Remove EZT logic from JS.\n  const EDIT_ISSUE_PERM \u003d [if-any page_perms.EditIssue]true[else]false[end];",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "71aedbc557727054294cf36e208b890341cfd7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9d714f_bc8e13a5",
+        "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-28T21:57:28Z",
+      "side": 1,
+      "message": "Here too",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "71aedbc557727054294cf36e208b890341cfd7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ed37e8_fcdfaeb1",
+        "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-28T21:57:28Z",
+      "side": 1,
+      "message": "This pattern is repeated a few times above, can it be abstracted into a function?",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "71aedbc557727054294cf36e208b890341cfd7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db36c61a_092ddbd5",
+        "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-09-28T21:57:28Z",
+      "side": 1,
+      "message": "Same comment re: EZT as above, can this be defined above as like:\n\n  const projectName \u003d \u0027[issue.project_name]\u0027;\n\nJust so all the EZT-related behavior is at the top of the function and there\u0027s nothing hiding below that relies on EZT.",
+      "range": {
+        "startLine": 162,
+        "startChar": 29,
+        "endLine": 162,
+        "endChar": 49
+      },
+      "revId": "71aedbc557727054294cf36e208b890341cfd7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
