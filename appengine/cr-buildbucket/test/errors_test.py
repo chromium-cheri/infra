@@ -4,6 +4,8 @@
 
 import datetime
 
+from parameterized import parameterized
+
 from components import utils
 
 from testing_utils import testing
@@ -29,6 +31,20 @@ class ErrorsTest(testing.AppengineTestCase):
   def test_default_message(self):
     ex = errors.BuildIsCompletedError()
     self.assertEqual(ex.message, 'Build is complete and cannot be changed.')
+
+
+class ValidateProjectIDTest(testing.AppengineTestCase):
+
+  def test_valid(self):
+    errors.validate_project_id('chromium')
+
+  @parameterized.expand([
+      ('a/b',),
+      ('a:b',),
+  ])
+  def test_invalid(self, project_id):
+    with self.assertRaises(errors.InvalidInputError):
+      errors.validate_project_id(project_id)
 
 
 class ValidateLeaseExpirationDateTest(testing.AppengineTestCase):
