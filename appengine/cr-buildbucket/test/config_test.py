@@ -186,7 +186,7 @@ class ConfigTest(testing.AppengineTestCase):
     config.put_bucket(
         'chromium', 'deadbeef', MASTER_TRYSERVER_CHROMIUM_WIN_CONFIG
     )
-    actual = config.get_buckets_async().get_result()
+    actual = config.legacy_get_buckets_async().get_result()
     expected = [
         (
             'chromium',
@@ -228,8 +228,9 @@ class ConfigTest(testing.AppengineTestCase):
     config.put_bucket(
         'chromium', 'deadbeef', MASTER_TRYSERVER_CHROMIUM_WIN_CONFIG
     )
-    actual = config.get_buckets_async(['master.tryserver.chromium.linux']
-                                     ).get_result()
+    actual = config.legacy_get_buckets_async([
+        'master.tryserver.chromium.linux'
+    ]).get_result()
     expected = [
         (
             'chromium',

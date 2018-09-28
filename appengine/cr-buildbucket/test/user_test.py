@@ -61,7 +61,7 @@ class UserTest(testing.AppengineTestCase):
     )
     all_buckets = [('p1', bucket_a), ('p2', bucket_b), ('p3', bucket_c)]
     self.patch(
-        'config.get_buckets_async',
+        'config.legacy_get_buckets_async',
         autospec=True,
         return_value=future(all_buckets)
     )
@@ -96,7 +96,7 @@ class UserTest(testing.AppengineTestCase):
   def test_get_accessible_buckets_async(self, is_group_member):
     is_group_member.side_effect = lambda g, _=None: g in ('xxx', 'yyy')
 
-    config.get_buckets_async.return_value = future([
+    config.legacy_get_buckets_async.return_value = future([
         (
             'p1',
             Bucket(
@@ -154,7 +154,7 @@ class UserTest(testing.AppengineTestCase):
   def test_get_accessible_buckets_async_admin(self, is_admin):
     is_admin.return_value = True
 
-    config.get_buckets_async.return_value = future([
+    config.legacy_get_buckets_async.return_value = future([
         (
             'p1',
             Bucket(

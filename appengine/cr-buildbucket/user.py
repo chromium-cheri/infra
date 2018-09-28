@@ -226,7 +226,7 @@ def get_accessible_buckets_async():
     logging.info('Computing a list of available buckets for %s' % identity)
     group_buckets_map = collections.defaultdict(set)
     available_buckets = set()
-    all_buckets = yield config.get_buckets_async()
+    all_buckets = yield config.legacy_get_buckets_async()
     for pid, bucket in all_buckets:
       for rule in bucket.acls:
         if rule.identity == identity:

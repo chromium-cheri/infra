@@ -252,7 +252,7 @@ def is_swarming_config(cfg):
 
 @ndb.non_transactional
 @ndb.tasklet
-def get_buckets_async(names=None):
+def legacy_get_buckets_async(names=None):
   """Returns a list of configured buckets.
 
   If names is None, returns all buckets.
