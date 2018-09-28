@@ -90,6 +90,11 @@ func (c *cmdEditCl) Run(a subcommands.Application, args []string, env subcommand
 		return 1
 	}
 
+	// Need gerritcodereview scope to load gerrit issues.
+	authOpts.Scopes = append(
+		authOpts.Scopes,
+		"https://www.googleapis.com/auth/gerritcodereview")
+
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	authClient, err := authenticator.Client()
 	if err != nil {
