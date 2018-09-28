@@ -204,7 +204,7 @@ def can_async(bucket, action):
   raise ndb.Return(role is not None and role >= ACTION_TO_MIN_ROLE[action])
 
 
-def get_accessible_buckets_async():
+def get_accessible_buckets_async(legacy_mode=True):
   """Returns buckets accessible to the current identity.
 
   A bucket is accessible if the requester has ACCESS_BUCKET permission.
@@ -213,7 +213,7 @@ def get_accessible_buckets_async():
 
   Returns:
     A future of
-      a set of (project_id, bucket name) tuples
+      a set of config.BucketID(project_id, bucket name) tuples
       or None if all buckets are available.
   """
 
@@ -223,7 +223,7 @@ def get_accessible_buckets_async():
       raise ndb.Return(None)
 
     identity = auth.get_current_identity().to_bytes()
-    cache_key = 'accessible_buckets/%s' % identity
+    cache_key = 'accessible_buckets/%s/%s' % (legacy_mode, identity)
     ctx = ndb.get_context()
     available_buckets = yield ctx.memcache_get(cache_key)
     if available_buckets is not None:
@@ -231,11 +231,11 @@ def get_accessible_buckets_async():
     logging.info('Computing a list of available buckets for %s' % identity)
     group_buckets_map = collections.defaultdict(set)
     available_buckets = set()
-    all_buckets = yield config.get_buckets_async()
+    all_buckets = yield config.get_buckets_async(legacy_mode=legacy_mode)
     for pid, bucket in all_buckets:
       for rule in bucket.acls:
         if rule.identity == identity:
-          available_buckets.add((pid, bucket.name))
+          available_buckets.add(config.BucketID(pid, bucket.name))
         if rule.group:
           group_buckets_map[rule.group].add((pid, bucket.name))
     for group, buckets in group_buckets_map.iteritems():

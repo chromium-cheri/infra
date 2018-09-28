@@ -142,9 +142,9 @@ class UserTest(testing.AppengineTestCase):
     user.get_accessible_buckets_async()
     availble_buckets = user.get_accessible_buckets_async().get_result()
     expected = {
-        ('p1', 'available_bucket1'),
-        ('p2', 'available_bucket2'),
-        ('p3', 'available_bucket3'),
+        config.BucketID('p1', 'available_bucket1'),
+        config.BucketID('p2', 'available_bucket2'),
+        config.BucketID('p3', 'available_bucket3'),
     }
     self.assertEqual(availble_buckets, expected)
 
