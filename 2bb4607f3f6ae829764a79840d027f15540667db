@@ -22,6 +22,30 @@
       "revId": "2bb4607f3f6ae829764a79840d027f15540667db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754a3b45_75963530",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-09-28T22:08:01Z",
+      "side": 1,
+      "message": "I agree to have separate counts. We can easily add them up or display them different depends on user needs.",
+      "parentUuid": "0e125f66_83cd1885",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "2bb4607f3f6ae829764a79840d027f15540667db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
