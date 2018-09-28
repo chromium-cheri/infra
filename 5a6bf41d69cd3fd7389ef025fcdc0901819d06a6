@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d5afd7_9c7fc4c0",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-28T17:08:59Z",
+      "side": 1,
+      "message": "read_dimensions never returns None",
+      "range": {
+        "startLine": 717,
+        "startChar": 56,
+        "endLine": 717,
+        "endChar": 62
+      },
+      "revId": "5a6bf41d69cd3fd7389ef025fcdc0901819d06a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fab951_6704e51c",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-28T17:08:59Z",
+      "side": 1,
+      "message": "the only user of this format does not benefit from it. It has to convert this format again, to a different one. I think the L685-686 would be simpler if this was\n\n  out.setdefault(expirations_secs, []).append({\u0027key\u0027: key, \u0027value\u0027: value})\n\nsee continuation of this comment in L686 of patchset 7",
+      "revId": "5a6bf41d69cd3fd7389ef025fcdc0901819d06a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

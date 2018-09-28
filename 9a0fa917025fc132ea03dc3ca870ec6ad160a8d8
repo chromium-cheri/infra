@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b9958dad_25e2f732",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-28T17:08:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8ca087_681d89dd",
+      "range": {
+        "startLine": 681,
+        "startChar": 4,
+        "endLine": 681,
+        "endChar": 8
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e187def_2c1d8307",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 7
@@ -107,6 +131,30 @@
       "writtenOn": "2018-09-27T18:37:40Z",
       "side": 1,
       "message": "in the loop @L682, we have 2 formats for the same thing: {k:[v]} and [{\u0027key\u0027: k, \u0027value\u0027:v}], and 2 blocks of conversion code. Can we have one format? the latter. Then L688-689 would be just \n\n  props[u\u0027dimensions\u0027].extend(prev)",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 686,
+        "endChar": 45
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1d9022_47b88a23",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-28T17:08:59Z",
+      "side": 1,
+      "message": "this comment still applies. This could be simpler:\n\n    extra_dims \u003d []\n    for i, (_expiration_secs, kv) in enumerate(sorted(dims.iteritems(),\n                                                      reverse\u003dTrue)):\n      # Now mutate each TaskProperties to have the desired dimensions.\n      extra_dims.extend(kv)\n      props \u003d task[u\u0027task_slices\u0027][-2 - i][u\u0027properties\u0027]\n      props[u\u0027dimensions\u0027].extend(extra_dims)\n      props[u\u0027dimensions\u0027].sort(key\u003dlambda x: (x[u\u0027key\u0027], x[u\u0027value\u0027]))\n\nsee also L726 in patchset 8",
+      "parentUuid": "5e187def_2c1d8307",
       "range": {
         "startLine": 686,
         "startChar": 8,
