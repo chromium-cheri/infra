@@ -139,12 +139,12 @@ class UserTest(testing.AppengineTestCase):
     ])
 
     # call twice for per-request caching of futures.
-    user.get_accessible_buckets_async()
+    user.get_accessible_buckets_async(legacy_mode=False)
     availble_buckets = user.get_accessible_buckets_async().get_result()
     expected = {
-        ('p1', 'available_bucket1'),
-        ('p2', 'available_bucket2'),
-        ('p3', 'available_bucket3'),
+        config.BucketID('p1', 'available_bucket1'),
+        config.BucketID('p2', 'available_bucket2'),
+        config.BucketID('p3', 'available_bucket3'),
     }
     self.assertEqual(availble_buckets, expected)
 
