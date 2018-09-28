@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "d98d28d8_7eed37a1",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-28T20:40:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1d9022_47b88a23",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 686,
+        "endChar": 45
+      },
+      "revId": "9a0fa917025fc132ea03dc3ca870ec6ad160a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "250e31df_a7cb3ebe",
         "filename": "infra/libs/buildbucket/swarming/flatten_swarmingcfg.py",
         "patchSetId": 7
