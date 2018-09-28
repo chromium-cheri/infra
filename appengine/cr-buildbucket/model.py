@@ -15,6 +15,7 @@ from protorpc import messages
 from proto import build_pb2
 from proto import common_pb2
 import buildtags
+import config
 
 BEGINING_OF_THE_WORLD = datetime.datetime(2010, 1, 1, 0, 0, 0, 0)
 BUILD_TIMEOUT = datetime.timedelta(days=2)
@@ -25,6 +26,8 @@ BUILDER_EXPIRATION_DURATION = datetime.timedelta(weeks=4)
 
 # Key in Build.parameters that specifies the builder name.
 BUILDER_PARAMETER = 'builder_name'
+
+BUCKET_ID_SEP = '/'
 
 
 class BuildStatus(messages.Enum):
@@ -139,9 +142,31 @@ class Build(ndb.Model):
 
   create_time = ndb.DateTimeProperty(auto_now_add=True)
   created_by = auth.IdentityProperty()
-  # a generic way to distinguish builds.
+  # DEPRECATED, use bucket_id. a generic way to distinguish builds.
   # Different buckets have different permissions.
-  bucket = ndb.StringProperty(required=True)
+  bucket = ndb.StringProperty()
+  # A container of builds, defines a security domain.
+  # Format: "<project_id>/<bucket_name>".
+  # TODO(nodir): make it non-computed.
+  bucket_id = ndb.ComputedProperty(
+      lambda self: self.make_bucket_id(self.project, self.bucket)
+  )
+
+  @property
+  def project_id(self):
+    """Returns project id of the build."""
+    return (self.bucket_id or '').split(BUCKET_ID_SEP, 1)[0] or self.project
+
+  @property
+  def bucket_name(self):
+    """Returns bucket name of the build.
+
+    This is different from .bucket because .bucket uses legacy "luci.x.y"
+    format.
+    """
+    return ((self.bucket_id or '').split(BUCKET_ID_SEP, 1)[-1] or
+            config.short_bucket_name(self.bucket))
+
   # property containing the ID of the LUCI project to which this build
   # belongs. Required for new builds, but older builds may not have it.
   project = ndb.StringProperty()
@@ -222,6 +247,8 @@ class Build(ndb.Model):
   def _pre_put_hook(self):
     """Checks Build invariants before putting."""
     super(Build, self)._pre_put_hook()
+    assert self.bucket
+    assert self.bucket_id
     is_started = self.status == BuildStatus.STARTED
     is_completed = self.status == BuildStatus.COMPLETED
     is_canceled = self.result == BuildResult.CANCELED
@@ -270,6 +297,11 @@ class Build(ndb.Model):
     self.lease_key = None
     self.lease_expiration_date = None
     self.leasee = None
+
+  @staticmethod
+  def make_bucket_id(project_id, bucket_name):
+    """Generates a value for model.Build.bucket_id."""
+    return '%s/%s' % (project_id, config.short_bucket_name(bucket_name))
 
 
 class BuildDetailEntity(ndb.Model):

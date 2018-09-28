@@ -63,3 +63,9 @@ class BuildTest(testing.AppengineTestCase):
     )
     with self.assertRaises(AssertionError):
       build_steps.put()
+
+  def test_bucket_id(self):
+    build = model.Build(project='chromium', bucket='luci.chromium.try')
+    self.assertEqual(build.bucket_id, 'chromium/try')
+    self.assertEqual(build.project_id, 'chromium')
+    self.assertEqual(build.bucket_name, 'try')
