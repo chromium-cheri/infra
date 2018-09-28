@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1661ee_865d8102",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-09-28T22:38:58Z",
+      "side": 1,
+      "message": "add at least one repeated tuple here to test the \"Make sure ref_tuples are unique\" part.",
+      "range": {
+        "startLine": 687,
+        "startChar": 4,
+        "endLine": 687,
+        "endChar": 14
+      },
+      "revId": "07a7077f9804d1ce7c88bf1acbf9849b65da38d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
