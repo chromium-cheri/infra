@@ -16,6 +16,24 @@
       "revId": "0765573e9950c40aa78475116ba6b96a6b0e90e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be18ff1_6497c0d6",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-28T22:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5ff1e5_881490e8",
+      "revId": "0765573e9950c40aa78475116ba6b96a6b0e90e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
