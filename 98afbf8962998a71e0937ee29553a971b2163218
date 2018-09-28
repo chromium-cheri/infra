@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f10a6005_a7808c5b",
+        "filename": "crdx/chopsui/test/tsmon-client_test.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-09-28T00:01:47Z",
+      "side": 1,
+      "message": "actually it was just a wrong expected value! :)\n\nadded a helper for map equality because JavaScript.",
+      "parentUuid": "409efd6b_6c1d0474",
+      "range": {
+        "startLine": 176,
+        "startChar": 62,
+        "endLine": 176,
+        "endChar": 64
+      },
+      "revId": "98afbf8962998a71e0937ee29553a971b2163218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6c55232_0925f521",
         "filename": "crdx/chopsui/test/tsmon-client_test.html",
         "patchSetId": 20
