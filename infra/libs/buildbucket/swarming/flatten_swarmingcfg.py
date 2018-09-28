@@ -75,6 +75,7 @@ def merge_builder(b1, b2):
   """
   assert not b2.mixins, 'do not merge unflattened builders'
 
+  # Handle merging dimensions.
   dims = parse_dimensions(b1.dimensions)
   dims.update(parse_dimensions(b2.dimensions))
   recipe = None
