@@ -748,3 +748,12 @@ class ConfigTest(testing.AppengineTestCase):
 
     cfg.swarming.hostname = 'exists.now'
     self.assertTrue(config.is_swarming_config(cfg))
+
+  def test_format_bucket_id(self):
+    self.assertEqual(config.format_bucket_id('chromium', 'try'), 'chromium/try')
+
+  def test_parse_bucket_id(self):
+    self.assertEqual(
+        config.parse_bucket_id('chromium/try'),
+        ('chromium', 'try'),
+    )

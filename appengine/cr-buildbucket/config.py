@@ -33,6 +33,7 @@ import errors
 
 CURRENT_BUCKET_SCHEMA_VERSION = 4
 ACL_SET_NAME_RE = re.compile('^[a-z0-9_]+$')
+BUCKET_ID_SEP = '/'
 
 
 @utils.cache
@@ -230,6 +231,18 @@ class Bucket(ndb.Model):
   @staticmethod
   def make_key(project_id, bucket_name):
     return ndb.Key(Project, project_id, Bucket, bucket_name)
+
+
+def format_bucket_id(project_id, bucket_name):
+  """Returns a bucket ID."""
+  return '%s%s%s' % (project_id, BUCKET_ID_SEP, bucket_name)
+
+
+def parse_bucket_id(bucket_id):
+  """Returns (project_id, bucket_name) tuple."""
+  parts = bucket_id.split(BUCKET_ID_SEP, 1)
+  assert len(parts) == 2
+  return tuple(parts)
 
 
 def short_bucket_name(bucket_name):
