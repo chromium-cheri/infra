@@ -16,7 +16,7 @@ imports:
   subpackages:
   - propagation
 - name: github.com/andygrunwald/go-gerrit
-  version: 197fe0d2e796b3d985b9cd91be8afd4415692f39
+  version: 30ce279197661497040ec81c4b64539562eb2d4b
   repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
 - name: github.com/aryann/difflib
   version: e206f873d14a916d3d26c40ab667bca123f365a3
