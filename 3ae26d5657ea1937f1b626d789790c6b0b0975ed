@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47c605a8_083f09a8",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:18:34Z",
+      "side": 1,
+      "message": "Add a note that it doesn\u0027t actually exist in the datastore.",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 30
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cc1613_3e5a8088",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:18:34Z",
+      "side": 1,
+      "message": "nit: give an example. Existence of \u0027short_bucket_name\u0027 below suggests there are different flavors of bucket_name. Is it \"short\" or \"long\"?\n\nMaybe rename short_bucket_name to something else (e.g. \"bucket_name_from_legacy\" or something).",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 42
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f8aba9_d305474a",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:18:34Z",
+      "side": 1,
+      "message": "please comment what\u0027s going on here (on examples, e.g. \"luci.chromium.try\" \u003d\u003e \"try\") and why.",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
