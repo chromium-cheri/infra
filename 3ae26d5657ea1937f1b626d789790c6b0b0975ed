@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b22044b_a517f89f",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T00:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c605a8_083f09a8",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 30
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5cc1613_3e5a8088",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0519a005_417fee78",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T00:53:34Z",
+      "side": 1,
+      "message": "expanded the comment. I don\u0027t want to call it short or long because this will be the primary format and I plan to delete \"long\" names.",
+      "parentUuid": "f5cc1613_3e5a8088",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 42
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83f8aba9_d305474a",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c311742_e8277bb6",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T00:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f8aba9_d305474a",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "3ae26d5657ea1937f1b626d789790c6b0b0975ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
