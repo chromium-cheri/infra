@@ -10,6 +10,7 @@ from components import utils
 from testing_utils import testing
 
 import api_common
+import config
 import model
 
 
@@ -75,3 +76,14 @@ class ApiCommonTests(testing.AppengineTestCase):
         'service_account': 'robot@example.com',
     }
     self.assertEqual(expected, api_common.build_to_dict(self.test_build))
+
+  def test_format_luci_bucket(self):
+    bid = config.BucketID('chromium', 'try')
+    self.assertEqual(api_common.format_luci_bucket(bid), 'luci.chromium.try')
+
+  def test_parse_luci_bucket(self):
+    bid = config.BucketID('chromium', 'try')
+    self.assertEqual(api_common.parse_luci_bucket('luci.chromium.try'), bid)
+    self.assertEqual(
+        api_common.parse_luci_bucket('master.x'), config.BucketID(None, None)
+    )
