@@ -196,8 +196,6 @@ class LegacyBucket(ndb.Model):
 class Project(ndb.Model):
   """Parent entity for Bucket.
 
-  Does not exist in the datastore.
-
   Entity key:
     Root entity. ID is project id.
   """
@@ -217,10 +215,6 @@ class Bucket(ndb.Model):
     return 'BucketV2'
 
   # Bucket name not prefixed by project id.
-  # For example "try" or "master.x".
-  #
-  # If a bucket in a config file has "luci.<project_id>." prefix, the
-  # prefix is stripped, e.g. "try", not "luci.chromium.try".
   bucket_name = ndb.ComputedProperty(lambda self: self.key.id())
   # Version of entity schema. If not current, cron_update_buckets will update
   # the entity forcefully.
@@ -328,9 +322,6 @@ def put_bucket(project_id, revision, bucket_cfg):
       config_content_binary=bucket_cfg.SerializeToString(),
   )
 
-  # New Bucket format uses short bucket names, e.g. "try" instead of
-  # "luci.chromium.try".
-  # Use short name in both entity key and config contents.
   short_bucket_cfg = copy.deepcopy(bucket_cfg)
   short_bucket_cfg.name = short_bucket_name(short_bucket_cfg.name)
   bucket = Bucket(
