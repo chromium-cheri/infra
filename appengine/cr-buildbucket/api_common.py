@@ -8,7 +8,35 @@ from protorpc import messages
 
 from components import utils
 
+import config
 import model
+
+
+def format_luci_bucket(project_id, bucket_name):
+  """Returns V1 luci bucket name, e.g. "luci.chromium.try"."""
+  return 'luci.%s.%s' % (project_id, bucket_name)
+
+
+def parse_luci_bucket(bucket):
+  """Converts V1 LUCI bucket to (project_id, bucket_name) tuple.
+
+  Returns (None, None) if bucket is not a LUCI bucket.
+  """
+  parts = bucket.split('.', 2)
+  if len(parts) == 3 and parts[0] == 'luci':
+    return parts[1], parts[2]
+  return None, None
+
+
+def parse_luci_bucket_id(bucket):
+  """Converts V1 LUCI bucket to a bucket ID string.
+
+  Returns '' if bucket is not a LUCI bucket.
+  """
+  project_id, bucket_name = parse_luci_bucket(bucket)
+  if project_id:
+    return config.format_bucket_id(project_id, bucket_name)
+  return ''
 
 
 class BuildMessage(messages.Message):
