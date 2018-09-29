@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40429668_2bd385cb",
+        "filename": "go/deps.lock",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:52:27Z",
+      "side": 1,
+      "message": "This will not work. Please make a separate CL that updates deps.yaml.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "1ca77535904386b380b9b4dcbe2d2b9641052a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d548276_471455d6",
+        "filename": "go/src/infra/tools/led/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:52:27Z",
+      "side": 1,
+      "message": "It is already in the default list of scopes.\n\nJust do\n\nauthDefaults.Scopes \u003d []string{\n ...\n}\n\ninstead for clarity",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "1ca77535904386b380b9b4dcbe2d2b9641052a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
