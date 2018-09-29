@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c88fe0_42767347",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-29T00:02:33Z",
+      "side": 1,
+      "message": "I\u0027d recommend 500/s, there\u0027s no reason to use a lower value.",
+      "revId": "30bb756990d1c5d544d05a1f6edbfb93bf72947b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
