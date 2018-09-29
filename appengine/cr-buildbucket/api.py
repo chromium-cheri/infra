@@ -6,7 +6,6 @@ import functools
 import json
 import logging
 
-from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 from protorpc import messages
 from protorpc import message_types
@@ -98,6 +97,24 @@ class BucketMessage(messages.Message):
   config_file_url = messages.StringField(4)
   config_file_rev = messages.StringField(5)
   error = messages.MessageField(ErrorMessage, 10)
+
+
+def format_luci_bucket(bucket_id):
+  """Returns V1 luci bucket name, e.g. "luci.chromium.try"."""
+  assert bucket_id.project_id
+  assert bucket_id.bucket_name
+  return 'luci.%s.%s' % (bucket_id.project_id, bucket_id.bucket_name)
+
+
+def parse_luci_bucket(bucket):
+  """Converts V1 LUCI bucket to config.BucketID.
+
+  Returns (None, None) if bucket is not a LUCI bucket.
+  """
+  parts = bucket.split('.', 2)
+  if len(parts) == 3 and parts[0] == 'luci':
+    return config.BucketID(parts[1], parts[2])
+  return config.BucketID(None, None)
 
 
 def put_request_message_to_build_request(request):

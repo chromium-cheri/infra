@@ -301,7 +301,7 @@ def get_buckets_async(bucket_ids=None, legacy_mode=True):
     raise ndb.Return(ret)
 
   if bucket_ids is not None:
-    assert all(isinstance(bid, BucketID) for bid in bucket_ids)
+    assert all(isinstance(bid, BucketID) for bid in bucket_ids), bucket_ids
     buckets = yield ndb.get_multi_async([bid.make_key() for bid in bucket_ids])
   else:
     buckets = yield Bucket.query().fetch_async()
