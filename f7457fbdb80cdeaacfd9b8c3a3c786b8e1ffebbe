@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c000bf5_5ee56a29",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-09-29T00:06:48Z",
+      "side": 1,
+      "message": "go vet generally complains about error starting with upper case.",
+      "revId": "f7457fbdb80cdeaacfd9b8c3a3c786b8e1ffebbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
