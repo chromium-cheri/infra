@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdca4ea0_f1efce51",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:24:47Z",
+      "side": 1,
+      "message": "is it really helpful? It just forces reader to lookup what it means...",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b508a03a_53a7dc50",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:24:47Z",
+      "side": 1,
+      "message": "this will be something weird for existing builds? \"chromium/luci.chromium.try\"? I expect for v2 builds it is supposed to be just \"chromium/try\"?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 11
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da3929d_58507de9",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-09-29T00:24:47Z",
+      "side": 1,
+      "message": "see, you forgot about BUCKET_ID_SEP already :)",
+      "range": {
+        "startLine": 288,
+        "startChar": 14,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
