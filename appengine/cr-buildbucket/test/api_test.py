@@ -760,3 +760,16 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     auth.bootstrap_group(auth.ADMIN_GROUP, [auth.Anonymous])
     self.call_api('backfill_tag_index', {}, status=400)
     self.call_api('backfill_tag_index', {'tag_key': 'a:b'}, status=400)
+
+  ####### LUCI BUCKETS #########################################################
+
+  def test_format_luci_bucket(self):
+    bid = config.BucketID('chromium', 'try')
+    self.assertEqual(api.format_luci_bucket(bid), 'luci.chromium.try')
+
+  def test_parse_luci_bucket(self):
+    bid = config.BucketID('chromium', 'try')
+    self.assertEqual(api.parse_luci_bucket('luci.chromium.try'), bid)
+    self.assertEqual(
+        api.parse_luci_bucket('master.x'), config.BucketID(None, None)
+    )
