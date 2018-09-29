@@ -195,11 +195,15 @@ def get_role_async(bucket_id):
 
 
 @ndb.tasklet
-def can_async(bucket, action):
-  errors.validate_bucket_name(bucket)
+def can_async(bucket_id, action):
+  if isinstance(bucket_id, config.BucketID):
+    bucket_id.validate()
+  else:  # pragma: no cover
+    # Legacy mode. TODO(crbug.com/851036): remove.
+    errors.validate_bucket_name(bucket_id)
   assert isinstance(action, Action)
 
-  role = yield get_role_async(bucket)
+  role = yield get_role_async(bucket_id)
   raise ndb.Return(role is not None and role >= ACTION_TO_MIN_ROLE[action])
 
 
