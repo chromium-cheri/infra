@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70cbc840_9073d3a8",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T02:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdca4ea0_f1efce51",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b508a03a_53a7dc50",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-29T00:24:47Z",
       "side": 1,
       "message": "this will be something weird for existing builds? \"chromium/luci.chromium.try\"? I expect for v2 builds it is supposed to be just \"chromium/try\"?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 11
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc879f2_0cbcc9a3",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T02:01:42Z",
+      "side": 1,
+      "message": "it will chromium/try, see what make_bucket_id does. I\u0027ve expanded comment",
+      "parentUuid": "b508a03a_53a7dc50",
       "range": {
         "startLine": 151,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55645b33_b17bdbc7",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-09-29T02:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da3929d_58507de9",
+      "range": {
+        "startLine": 288,
+        "startChar": 14,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "revId": "b02bf2ea9c54e617da4c856bc4e40b21d739fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
