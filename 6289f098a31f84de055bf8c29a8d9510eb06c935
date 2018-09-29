@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00363b49_a157be05",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-29T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d55ee7_382a6d52",
+      "revId": "6289f098a31f84de055bf8c29a8d9510eb06c935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cadb4a_e229d6f0",
         "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "6289f098a31f84de055bf8c29a8d9510eb06c935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d2f12f_7a941db5",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-09-29T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cadb4a_e229d6f0",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "6289f098a31f84de055bf8c29a8d9510eb06c935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
