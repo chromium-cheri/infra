@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2716a0c7_4d3df4b1",
+        "filename": "third_party_packages/cpython/3pp.pb",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-10-01T20:40:45Z",
+      "side": 1,
+      "message": "I\u0027d probably note here or in a README (since these are the main entry points for a reader) what the major difference between this python and vanilla python.\nWhat I can grok is that OpenSSL is statically compiled in, we support custom cert dbs, and system sites are ignored (?).  Anything else significant?",
+      "revId": "0cde568f801f74d6f6632635a03990e9732387b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140327aa_4be99fd3",
+        "filename": "third_party_packages/cpython/3pp.pb",
+        "patchSetId": 26
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-10-01T20:40:45Z",
+      "side": 1,
+      "message": "what dis for? (I don\u0027t see it invoked)",
+      "revId": "0cde568f801f74d6f6632635a03990e9732387b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605aba1f_474e109e",
+        "filename": "third_party_packages/cpython/install.sh",
+        "patchSetId": 26
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-10-01T20:40:45Z",
+      "side": 1,
+      "message": "thx for the detailed comments",
+      "revId": "0cde568f801f74d6f6632635a03990e9732387b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74e6ef32_a361f1c4",
+        "filename": "third_party_packages/cpython/python_test.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-10-01T20:40:45Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "0cde568f801f74d6f6632635a03990e9732387b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
