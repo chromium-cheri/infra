@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41329b3_642c155c",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-01T23:08:48Z",
+      "side": 1,
+      "message": "is it \"try\" or \"chromium/try\" or \"luci.chromium.try\"? There are too many flavors of bucket names :(\n\nConsider copying doc from bucket_name here and refer to it from bucket_name.",
+      "range": {
+        "startLine": 212,
+        "startChar": 29,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "d3e4ccc3966ca4d46fce6e766b8c3bfd8f98e7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
