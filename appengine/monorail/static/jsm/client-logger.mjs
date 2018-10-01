@@ -2,7 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// tsmon-client.js currently exports to window.chops.tsmon.
+// It's symlinked and served as a module from /static/jsm so it can be imported
+// here. It's imported here so we don't need to worry about whether it's
+// already available on window or not.
+import '/static/jsm/tsmon-client.js';
+const TSMonClient = window.chops.tsmon.TSMonClient;
+
 /*
+ClientLogger is a JavaScript library for tracking events with Google Analytics
+and ts_mon.
 
 Example usage (tracking time to create a new issue, including time spent
 by the user editing stuff):
@@ -38,10 +47,35 @@ This would record the following metrics:
   }
 */
 
+class MonorailTSMonClient extends TSMonClient {
+
+  // TODO(CL): Handle non-loggedInUserEmail case.
+  fetch(rawMetricValues) {
+    return fetch(this._reportPath, {
+      method: "POST",
+      credentials: "same-origin",
+      body: JSON.stringify({
+        user_email: window.CS_env.loggedInUserEmail,
+        metrics: rawMetricValues,
+        xsrf_token: window.CS_env.token,
+      }),
+    });
+  }
+}
+
 export class ClientLogger {
   constructor(category) {
     this.category = category;
-    const startedEvtsStr = sessionStorage[`ClientLogger.${category}.started`];
+
+    this.ts_mon = new MonorailTSMonClient();
+
+    // TODO(CL): Declare Monorail metrics
+    this.floatTest = this.ts_mon.float('frontend/float_test');
+    console.log('metric', this.floatTest)
+    this.floatTest.set(1.0);
+
+    const categoryKey = `ClientLogger.${category}.started`;
+    const startedEvtsStr = sessionStorage[categoryKey];
     if (startedEvtsStr) {
       this.startedEvents = JSON.parse(startedEvtsStr);
     } else {
@@ -181,6 +215,8 @@ export class ClientLogger {
           'timingValue': elapsed
         });
       }
+
+      // TODO(CL): Submit ts_mon timing
 
       delete this.startedEvents[eventName];
     }
