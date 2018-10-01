@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d66d2af8_e8d9954f",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-01T22:02:51Z",
+      "side": 1,
+      "message": "Please add docstring.\nAlso, is there a reference of the format expected for the response? i.e. where does props[\u0027commit\u0027] come from?",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4aa450_78a58265",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-01T22:02:51Z",
+      "side": 1,
+      "message": "Maybe create your own exception?\nIf this is ever catched, \u0027catch Exception\u0027 would be too general.",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 21
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8050c08b_ea0031c8",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-01T22:02:51Z",
+      "side": 1,
+      "message": "Please add docstring.",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 14
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
