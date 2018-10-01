@@ -45,6 +45,30 @@
       "revId": "f4f404806e10ca5b96480b7f02c1e55b5699172b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffb1458_f38ee9e1",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-01T17:57:32Z",
+      "side": 1,
+      "message": "+1 the default key generation is good enough for this case",
+      "parentUuid": "90c5d3b2_accd5ffb",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 56
+      },
+      "revId": "f4f404806e10ca5b96480b7f02c1e55b5699172b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
