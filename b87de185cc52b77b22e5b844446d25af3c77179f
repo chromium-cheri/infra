@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0c09f56_d5b5dc3a",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-10-01T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15cd92ac_721a5b68",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 641,
+        "endChar": 17
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b8029c4_76230de4",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "647a97d2_3c51c950",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-10-01T22:51:25Z",
+      "side": 1,
+      "message": "Done\n\nWell, test-wise we mock out the entire generate_build_token function, and with respect to generating the token, stringifying a function /is/ supported, just generally not helpful :) Thanks!",
+      "parentUuid": "6b8029c4_76230de4",
+      "range": {
+        "startLine": 643,
+        "startChar": 58,
+        "endLine": 643,
+        "endChar": 60
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b12b1f15_010dd6b1",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c31c10_7191c6a2",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-10-01T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12b1f15_010dd6b1",
+      "range": {
+        "startLine": 645,
+        "startChar": 41,
+        "endLine": 645,
+        "endChar": 51
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
