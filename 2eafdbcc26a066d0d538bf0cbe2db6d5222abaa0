@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75fb4f12_fc9bf7c0",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-01T16:46:39Z",
+      "side": 1,
+      "message": "Small style nit: Would it be possible to add some margin or padding below this form so that it\u0027s not next to the submit button?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "2eafdbcc26a066d0d538bf0cbe2db6d5222abaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
