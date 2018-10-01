@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df8b32d_27b57e4d",
+        "filename": "crdx/chopsui/chops-copy-to-clipboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-01T21:50:21Z",
+      "side": 1,
+      "message": "Nit: add trailing commas (,)",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "9774501892f9be7c6fb0b0e8378ab42a9f2a5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da66493_220c6133",
+        "filename": "crdx/chopsui/chops-copy-to-clipboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-01T21:50:21Z",
+      "side": 1,
+      "message": "Nit: less tabs?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 4
+      },
+      "revId": "9774501892f9be7c6fb0b0e8378ab42a9f2a5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
