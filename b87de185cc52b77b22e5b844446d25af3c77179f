@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15cd92ac_721a5b68",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-01T22:43:59Z",
+      "side": 1,
+      "message": "if build.key:\n\nid is a func",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 641,
+        "endChar": 17
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8029c4_76230de4",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-01T22:43:59Z",
+      "side": 1,
+      "message": "id()\n\nit is interesting that it works with a func",
+      "range": {
+        "startLine": 643,
+        "startChar": 58,
+        "endLine": 643,
+        "endChar": 60
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12b1f15_010dd6b1",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-01T22:43:59Z",
+      "side": 1,
+      "message": "i think we should just set them. They shouldn\u0027t be set before this this line executes",
+      "range": {
+        "startLine": 645,
+        "startChar": 41,
+        "endLine": 645,
+        "endChar": 51
+      },
+      "revId": "b87de185cc52b77b22e5b844446d25af3c77179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
