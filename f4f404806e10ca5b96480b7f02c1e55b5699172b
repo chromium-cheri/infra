@@ -69,6 +69,54 @@
       "revId": "f4f404806e10ca5b96480b7f02c1e55b5699172b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c2639a_ca4649e9",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-01T18:24:06Z",
+      "side": 1,
+      "message": "Used the default key generator",
+      "parentUuid": "0b9c5365_14e660f2",
+      "range": {
+        "startLine": 371,
+        "startChar": 31,
+        "endLine": 371,
+        "endChar": 55
+      },
+      "revId": "f4f404806e10ca5b96480b7f02c1e55b5699172b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671cb674_c6320b02",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-01T18:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ffb1458_f38ee9e1",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 56
+      },
+      "revId": "f4f404806e10ca5b96480b7f02c1e55b5699172b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
