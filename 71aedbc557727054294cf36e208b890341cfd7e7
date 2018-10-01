@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b5dab171_ed81f57f",
+        "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-01T20:48:20Z",
+      "side": 1,
+      "message": "The way you implemented it lgtm!",
+      "parentUuid": "b18bce5d_05ba5c6f",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "71aedbc557727054294cf36e208b890341cfd7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b9d714f_bc8e13a5",
         "filename": "appengine/monorail/templates/tracker/issue-rank-table.ezt",
         "patchSetId": 2
