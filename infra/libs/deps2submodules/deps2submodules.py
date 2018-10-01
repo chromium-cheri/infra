@@ -15,9 +15,12 @@ tree, and it doesn't care what its current directory is.
 """
 
 import collections
+import json
 import logging
 import os
 import re
+
+import requests
 
 from infra.libs.deps2submodules.deps_utils import EvalDepsContent, ExtractUrl
 from infra.libs.deps2submodules.gitlinks import Gitlinks
@@ -25,6 +28,9 @@ from infra.libs.git2 import CalledProcessError
 
 # TODO: move to git2/data and import here
 SHA1_RE = re.compile(r'[0-9a-fA-F]{40}')
+ABBREV_SHA1_RE = re.compile(r'[0-9a-fA-F]{4,39}')
+
+JSON_PREFIX = ")]}'\n"
 
 SubmodData = collections.namedtuple('SubmodData', 'url,revision')
 
@@ -157,6 +163,21 @@ class Deps2Submodules(object):
       submodules[path] = SubmodData(url=url, revision=sha1)
     return submodules
 
+  def _TryAbbreviatedSha1(self, url, revision):
+    if not ABBREV_SHA1_RE.match(revision):
+      return None
+    target = '%s/+/%s?format=JSON' % (url, revision)
+    r = requests.get(target)
+    if r.status_code != requests.codes.ok:
+      raise Exception('status code %d from request to %s' %
+                      (r.status_code, url))
+    text = r.text
+    if not text.startswith(JSON_PREFIX):
+      raise Exception('response to %s does not start with JSON prefix' % (url,))
+    text = text[len(JSON_PREFIX):]
+    props = json.loads(text)
+    return props['commit']
+
   def _Resolve(self, url, revision):
     ORIGIN = 'origin/'
     if revision.startswith(ORIGIN):
@@ -171,6 +192,8 @@ class Deps2Submodules(object):
       sha1 = self._known_refs[key]
     else:
       sha1 = self._resolver.Resolve(url, revision)
+      if not sha1:
+        sha1 = self._TryAbbreviatedSha1(url, revision)
       self._known_refs[key] = sha1
     if sha1:
       return sha1
