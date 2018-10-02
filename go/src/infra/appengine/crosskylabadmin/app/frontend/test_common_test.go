@@ -24,81 +24,81 @@ import (
 
 func TestBotContainsDims(t *testing.T) {
 	cases := []struct {
-		Description string
 		Bot         *swarming.SwarmingRpcsBotInfo
 		Dims        strpair.Map
 		Contains    bool
+		Description string
 	}{
 		{
-			Description: "single dimension matches",
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "a", Value: []string{"b"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"b"}},
-			Contains: true,
+			Dims:        strpair.Map{"a": []string{"b"}},
+			Contains:    true,
+			Description: "single dimension matches",
 		},
 		{
+			Bot: &swarming.SwarmingRpcsBotInfo{
+				Dimensions: []*swarming.SwarmingRpcsStringListPair{
+					{Key: "a", Value: []string{"b", "c"}},
+				},
+			},
+			Dims:        strpair.Map{"a": []string{"b"}},
+			Contains:    true,
 			Description: "requested values subset of available values",
+		},
+		{
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "a", Value: []string{"b", "c"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"b"}},
-			Contains: true,
-		},
-		{
+			Dims:        strpair.Map{"a": []string{"b", "c"}},
+			Contains:    true,
 			Description: "all values match",
-			Bot: &swarming.SwarmingRpcsBotInfo{
-				Dimensions: []*swarming.SwarmingRpcsStringListPair{
-					{Key: "a", Value: []string{"b", "c"}},
-				},
-			},
-			Dims:     strpair.Map{"a": []string{"b", "c"}},
-			Contains: true,
 		},
 		{
-			Description: "requested key subset of available keys and value matches",
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "a", Value: []string{"b"}},
 					{Key: "j", Value: []string{"l"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"b"}},
-			Contains: true,
+			Dims:        strpair.Map{"a": []string{"b"}},
+			Contains:    true,
+			Description: "requested key subset of available keys and value matches",
 		},
 		{
-			Description: "keys do not match",
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "j", Value: []string{"b"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"b"}},
-			Contains: false,
+			Dims:        strpair.Map{"a": []string{"b"}},
+			Contains:    false,
+			Description: "keys do not match",
 		},
 		{
-			Description: "values do not match",
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "a", Value: []string{"b"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"c"}},
-			Contains: false,
+			Dims:        strpair.Map{"a": []string{"c"}},
+			Contains:    false,
+			Description: "values do not match",
 		},
 		{
-			Description: "some values do not match",
 			Bot: &swarming.SwarmingRpcsBotInfo{
 				Dimensions: []*swarming.SwarmingRpcsStringListPair{
 					{Key: "a", Value: []string{"b", "d"}},
 				},
 			},
-			Dims:     strpair.Map{"a": []string{"b", "c"}},
-			Contains: false,
+			Dims:        strpair.Map{"a": []string{"b", "c"}},
+			Contains:    false,
+			Description: "some values do not match",
 		},
 	}
 	for _, tt := range cases {
