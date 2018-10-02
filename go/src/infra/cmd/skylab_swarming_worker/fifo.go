@@ -6,11 +6,10 @@ package main
 
 import (
 	"io"
+	"log"
 	"os"
 
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/skylab_swarming_worker/internal/log"
 )
 
 // openFIFO opens a FIFO and returns a reader for it.  The write end
