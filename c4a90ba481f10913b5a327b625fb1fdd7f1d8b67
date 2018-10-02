@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3baf80_abf4cb83",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-02T23:44:38Z",
+      "side": 1,
+      "message": "ordering\nhow about using keyword args here instead?\n\nSame for other places.",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "c4a90ba481f10913b5a327b625fb1fdd7f1d8b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
