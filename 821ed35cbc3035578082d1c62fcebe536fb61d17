@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "715d80b1_d39686d9",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T18:17:40Z",
+      "side": 1,
+      "message": "Yes, they\u0027re being set in a DOM node, so the case of the attribute name is not preserved.",
+      "parentUuid": "22f8f6d7_ebb17db6",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c341c21_310811f2",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f686c497_9f5715f1",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T18:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c341c21_310811f2",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "01f1ee2b_0934ae2f",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T18:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df83cff5_1462d168",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f76c611c_afd90d1d",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 2
@@ -115,6 +187,30 @@
       "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bf7a54_352e537a",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T18:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76c611c_afd90d1d",
+      "range": {
+        "startLine": 1553,
+        "startChar": 14,
+        "endLine": 1553,
+        "endChar": 24
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +282,30 @@
       "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e584fb_550548e3",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T18:17:40Z",
+      "side": 1,
+      "message": "OK. I\u0027ll get rid of the try-catch for now.",
+      "parentUuid": "2e44a3be_4de8066b",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
