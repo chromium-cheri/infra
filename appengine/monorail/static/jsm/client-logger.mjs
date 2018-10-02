@@ -70,7 +70,16 @@ export class ClientLogger {
     this.ts_mon = new MonorailTSMonClient();
 
     // TODO(jeffcarp): Populate this with ts_mon metrics.
-    this.metrics = {};
+    this.metrics = {
+      issueCreateLatency: {
+        category: 'issues',
+        eventName: 'new-issue',
+        metric: this.ts_mon.cumulativeDistribution(
+          'monorail/frontend/issue_create_latency',
+          'Latency between issue entry form submit and issue detail page load.',
+          null, [TSMonClient.stringField('client_id')]),
+      },
+    };
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
@@ -219,10 +228,12 @@ export class ClientLogger {
         });
       }
 
+      // TODO(CL): Should this be an auto-generated UUID?
+      const clientID = '12345';
+      const fields = new Map([['client_id', clientID,]]);
       for (let metric of Object.values(this.metrics)) {
-        if (this.category === metric.category
-            && eventName === metric.eventName) {
-          metric.metric.add(elapsed);
+        if (this.category === metric.category && eventName === metric.eventName) {
+          metric.metric.add(elapsed, fields);
         }
       }
 

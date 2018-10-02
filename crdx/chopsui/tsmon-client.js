@@ -4,7 +4,7 @@
 
 (function(window) {
   "use strict";
-  const FLUSH_THRESHOLD_MS = 60 * 1000;
+  const FLUSH_THRESHOLD_MS = 10 * 1000;
 
   // ValueType enum:
   const ValueType = Object.freeze({
@@ -78,7 +78,7 @@
       this._flushTimer = setTimeout(() => {
         this._onFlush();
       }, this._flushIntervalMs);
-      this._initTimeMs = new Date().getTime();
+      this._initTimeMs = new Date().getTime() / 1e3;
     }
 
     _onFlush() {
@@ -159,6 +159,10 @@
       this.fetchImpl(rawMetricValues)
         .then(resp => {
           window.console.log("ts_mon response", resp);
+          return resp.text();
+        })
+        .then(text => {
+          console.log('response text:', text);
         })
         .catch(error => {
           window.console.error("Failed to report ts_mon metrics.", error);
@@ -210,7 +214,8 @@
       const expectedFieldLen = metric.info.Fields
         ? metric.info.Fields.length
         : 0;
-      const gotFieldLen = fields ? fields.length : 0;
+      const gotFieldLen = fields ? fields.size : 0;
+      console.log('FIELDS', fields)
       if (expectedFieldLen != gotFieldLen) {
         throw `field count ${
           metric.name
