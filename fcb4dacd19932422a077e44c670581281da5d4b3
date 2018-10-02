@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "507cd90b_3478b556",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-02T17:42:15Z",
+      "side": 1,
+      "message": "This description is out of date.  You are now moving it to component_helpers.py.",
+      "revId": "fcb4dacd19932422a077e44c670581281da5d4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5e915b_e2dc66ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-02T17:42:15Z",
+      "side": 1,
+      "message": "You should have an issue to track this task, and make it block issue 4291.",
+      "revId": "fcb4dacd19932422a077e44c670581281da5d4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
