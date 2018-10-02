@@ -65,12 +65,11 @@ class AnalyzeTestFailurePipeline(GeneratorPipeline):
 
     if heuristic_aborted and analysis.failure_info:
       # Records that heuristic analysis ends in error.
-      master_name, builder_name, build_number = (
+      master_name, builder_name, _ = (
           pipeline_input.build_key.GetParts())
-      for step_name in (analysis.failure_info.get('failed_steps') or {}):
-        test_failure_analysis.RecordTestFailureAnalysisStateChange(
-            master_name, builder_name, build_number, step_name, analysis.status,
-            analysis_approach_type.HEURISTIC)
+      test_failure_analysis.RecordTestFailureAnalysisStateChange(
+          master_name, builder_name, analysis.status,
+          analysis_approach_type.HEURISTIC)
     monitoring.aborted_pipelines.increment({'type': 'test'})
 
     if not run_try_job:
