@@ -2,7 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// tsmon-client.js exports its classes onto window.chops.tsmon.
+// The file is symlinked from /static/jsm so it can be served as a module and
+// imported here. It's imported here so we don't need to worry about whether
+// it's already available on window or not.
+import '/static/jsm/tsmon-client.js';
+const TSMonClient = window.chops.tsmon.TSMonClient;
+
 /*
+ClientLogger is a JavaScript library for tracking events with Google Analytics
+and ts_mon.
 
 Example usage (tracking time to create a new issue, including time spent
 by the user editing stuff):
@@ -38,10 +47,41 @@ This would record the following metrics:
   }
 */
 
+class MonorailTSMonClient extends TSMonClient {
+  // Overriding fetch to pass Monorail-specific information, like XSRF token.
+  fetch(rawMetricValues) {
+    return fetch('/_/jstsmon.do', {
+      method: 'POST',
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        user_email: window.CS_env.loggedInUserEmail,
+        metrics: rawMetricValues,
+        token: window.CS_env.token,
+      }),
+    });
+  }
+}
+
+// TODO(CL): it'd be nice to have one singleton instance of the clientlogger to
+// hold all ts_mon metrics so we don't make multiple requests every iteration
 export class ClientLogger {
   constructor(category) {
     this.category = category;
-    const startedEvtsStr = sessionStorage[`ClientLogger.${category}.started`];
+    this.ts_mon = new MonorailTSMonClient();
+
+    this.metrics = {
+      issueCreateLatency: {
+        category: 'issues',
+        eventName: 'new-issue',
+        metric: this.ts_mon.cumulativeDistribution(
+          'monorail/frontend/issue_create_latency',
+          'Latency between issue entry form submit and issue detail page load.',
+          []),
+      },
+    };
+
+    const categoryKey = `ClientLogger.${category}.started`;
+    const startedEvtsStr = sessionStorage[categoryKey];
     if (startedEvtsStr) {
       this.startedEvents = JSON.parse(startedEvtsStr);
     } else {
@@ -185,6 +225,13 @@ export class ClientLogger {
           'timingLabel': label,
           'timingValue': elapsed
         });
+      }
+
+      for (let metric of Object.values(this.metrics)) {
+        if (this.category === metric.category
+            && eventName === metric.eventName) {
+          metric.metric.add(elapsed);
+        }
       }
 
       delete this.startedEvents[eventName];
