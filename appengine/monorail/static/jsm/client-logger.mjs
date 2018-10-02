@@ -70,7 +70,16 @@ export class ClientLogger {
     this.ts_mon = new MonorailTSMonClient();
 
     // TODO(jeffcarp): Populate this with ts_mon metrics.
-    this.metrics = {};
+    this.metrics = {
+      issueCreateLatency: {
+        category: 'issues',
+        eventName: 'new-issue',
+        metric: this.ts_mon.cumulativeDistribution(
+          'monorail/frontend/issue_create_latency',
+          'Latency between issue entry form submit and issue detail page load.',
+          []),
+      },
+    };
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
