@@ -92,8 +92,8 @@ class AnalyzeCompileFailurePipeline(GeneratorPipeline):
         pipeline_input.build_key.GetParts())
 
     build_failure_analysis.ResetAnalysisForANewAnalysis(
-        master_name, builder_name, build_number, self.pipeline_status_path,
-        appengine_util.GetCurrentVersion())
+        master_name, builder_name, build_number, pipeline_input.build_completed,
+        self.pipeline_status_path, appengine_util.GetCurrentVersion())
 
     # TODO(crbug/869684): Use a gauge metric to track intermittent statuses.
 
