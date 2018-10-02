@@ -88,11 +88,14 @@ def _GetRawLogsFromGetEndpoint(host, data, http_client, retry_delay=5):
       error_message = 'cannot get json log.'
       break
     else:
-      logs = json.loads(response_json).get('logs')
-      if not logs or not isinstance(logs, list):
-        error_message = 'Wrong format - %s' % response_json
-      else:
-        return logs
+      try:
+        logs = json.loads(response_json).get('logs')
+        if not logs or not isinstance(logs, list):
+          error_message = 'Wrong format - %s' % response_json
+        else:
+          return logs
+      except ValueError as e:
+        error_message = 'Failed to load json - %s' % e.message
     tries += 1
     time.sleep(tries * retry_delay)
 
