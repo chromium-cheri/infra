@@ -46,6 +46,30 @@
       "revId": "2eafdbcc26a066d0d538bf0cbe2db6d5222abaa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1567641_be88397f",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-02T21:27:56Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "34ed4145_5856b240",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "2eafdbcc26a066d0d538bf0cbe2db6d5222abaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
