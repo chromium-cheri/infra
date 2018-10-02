@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52fb416d_01d63e34",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-10-02T17:37:24Z",
+      "side": 1,
+      "message": "Do we plan on using _nextMilestone somewhere else?\nIf not, can _nextMilestones be removed and have milestoneData be fetched based on changes in _target/_approved/_launchedMilestone directly?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "0a7f996279c1305349e422474ca1ac1df18cc363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
