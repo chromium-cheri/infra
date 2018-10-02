@@ -652,7 +652,8 @@ def GetHeuristicSuspectedCLs(master_name, builder_name, build_number):
 
 
 def ResetAnalysisForANewAnalysis(master_name, builder_name, build_number,
-                                 pipeline_status_path, current_version):
+                                 build_completed, pipeline_status_path,
+                                 current_version):
   """Resets the WfAnalysis object to start a new analysis."""
   analysis = WfAnalysis.Get(master_name, builder_name, build_number)
   analysis.Reset(
@@ -661,7 +662,8 @@ def ResetAnalysisForANewAnalysis(master_name, builder_name, build_number,
       analysis_result_status=None,
       start_time=time_util.GetUTCNow(),
       end_time=None,
-      version=current_version)
+      version=current_version,
+      build_completed=build_completed)
 
 
 def UpdateAbortedAnalysis(parameters):
