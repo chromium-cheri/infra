@@ -25,6 +25,76 @@
     },
     {
       "key": {
+        "uuid": "22f8f6d7_ebb17db6",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T03:07:35Z",
+      "side": 1,
+      "message": "If they\u0027re being set on a DOM node (I don\u0027t have the full context here), then I think setAttribute doesn\u0027t preserve the case of the attribute name:\n\na.setAttribute(\u0027projectname\u0027, \u0027stuff\u0027)\n\u003cdiv projectname\u003d\"stuff\"\na.setAttribute(\u0027projectName\u0027, \u0027stuff\u0027)\n\u003cdiv projectname\u003d\"stuff\"",
+      "parentUuid": "cd836d5c_467a7935",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c341c21_310811f2",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T03:07:35Z",
+      "side": 1,
+      "message": "Nit: trailing comma",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df83cff5_1462d168",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T03:07:35Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f76c611c_afd90d1d",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 2
@@ -83,6 +153,30 @@
       "side": 1,
       "message": "In the code for the Chops pRPC client ( https://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js?l\u003d183 ), there\u0027s also a ProtocolError. I think that might be something else to catch though I can\u0027t think of anything else. Jeff might know more, maybe.",
       "parentUuid": "2659cdd6_90a8b0ea",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e44a3be_4de8066b",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T03:07:35Z",
+      "side": 1,
+      "message": "PrpcClient.call throws TypeError, ProtocolError, and GrpcError. Documented (not super visibly) in the code here:\nhttps://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js?l\u003d80-83\n\nDo we want to hide GrpcErrors? Whatever we decide seems like it should be Monorail-wide logic (doesn\u0027t have to be implemented in this CL). At first glance I feel like all errors should be allowed to bubble up so that the clientmon \"unhandled JS error\" metric gets recorded.",
+      "parentUuid": "1b0e3d7d_f06f01f5",
       "range": {
         "startLine": 1562,
         "startChar": 7,
