@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc4738f_a4a251bf",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-02T23:26:23Z",
+      "side": 1,
+      "message": "nit: add a small comment explaining the scenario observed needing this change",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "432d5e40be2305c9cd82fe229aa8feebc324602d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
