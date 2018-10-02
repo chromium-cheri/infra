@@ -1,12 +1,13 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-"""This module is the base class for test results."""
+"""This module is the base class for test results parsers."""
 
 
 class BaseTestResults(object):
 
   def __init__(self, test_results_json, partial_result=False):
+    # Pre-processed test results in json format.
     self.test_results_json = test_results_json
     # If the test result is for a single shard of a multi-shards task.
     self.partial_result = partial_result
@@ -20,15 +21,33 @@ class BaseTestResults(object):
     raise NotImplementedError()
 
   def GetFailedTestsInformation(self):
-    """Parses the json data to get all the reliable failures' information."""
+    """Gets all the consistent failures' information.
+
+    Goes through the json, gets all the tests that failed all the runs,
+    returns information about those tests.
+
+    Returns:
+      failed_test_log(dict): failure logs for each consistent test failure.
+      reliable_failed_tests(dict): Normalized test names for each consistent
+        test failure. This is to handle a special case for gtest.
+    """
     raise NotImplementedError()
 
   def IsTestResultUseful(self):
-    """Checks if the log contains useful information."""
+    """Checks if the log contains useful information.
+
+    Checks if all required information is in the test result and if each piece
+    of information is in the expected format.
+    """
     raise NotImplementedError()
 
   def GetTestLocation(self, test_name):
-    """Gets test location for a specific test."""
+    """Gets test location for a specific test.
+
+    Returns:
+      (dict, str): A dict containing test location info (file path and
+         line number) and error string if any.
+    """
     raise NotImplementedError()
 
   def GetClassifiedTestResults(self):
