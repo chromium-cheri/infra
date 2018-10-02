@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1d93ed_e9dd5d9c",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-02T18:38:55Z",
+      "side": 1,
+      "message": "nit: now that I think of it, if this error actually happens due to a bug, we\u0027ll have very little info to debug it. I\u0027d suggest to add logging.warning() here (and for other errors) with more data, like the metric name, the bad start_time value, or mismatched fields.",
+      "revId": "3f48aabda72790097e493722c15a0a5d9acd6efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
