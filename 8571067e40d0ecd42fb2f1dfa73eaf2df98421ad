@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20922155_84d00ade",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-02T18:57:24Z",
+      "side": 1,
+      "message": "I\u0027d call this something besides fetch. Using both [window.]fetch() and this.fetch() in this class, with different args no less, might be a little hard for humans to follow.",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 9
+      },
+      "revId": "8571067e40d0ecd42fb2f1dfa73eaf2df98421ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
