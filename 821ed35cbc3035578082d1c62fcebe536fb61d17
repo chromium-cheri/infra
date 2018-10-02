@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2659cdd6_90a8b0ea",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-02T01:49:48Z",
+      "side": 1,
+      "message": "Do you know a better way to do this?\nAlso, I can still see errors like\n\n  VM15282 prpc.js:36 POST http://localhost:8080/prpc/monorail.Features/UpdateHotlistIssueNote 500 (Internal Server Error)\n\nso I don\u0027t know if there\u0027s something else I should catch.",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
