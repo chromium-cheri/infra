@@ -263,6 +263,7 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
 
   @monorail_servicer.PRPCMethod
   def UpdateHotlistIssueNote(self, mc, request):
+    assert False
     hotlist_id = converters.IngestHotlistRef(
         mc.cnxn, self.services.user, self.services.features,
         request.hotlist_ref)
