@@ -5,6 +5,7 @@
 from recipe_engine.recipe_api import Property
 
 DEPS = [
+  "recipe_engine/buildbucket",
   "recipe_engine/cipd",
   "recipe_engine/file",
   "recipe_engine/path",
@@ -213,6 +214,7 @@ def GenTests(api):
     test = (api.test('integration_test_%s-%s' % (goos, goarch))
       + api.platform(plat_name, 64)  # assume all hosts are 64 bits.
       + api.properties(GOOS=goos, GOARCH=goarch)
+      + api.buildbucket.ci_build()
       + api.step_data('find package specs',
                       api.file.glob_paths([
                         pkg_repo_path % name for name, _ in pkgs]))

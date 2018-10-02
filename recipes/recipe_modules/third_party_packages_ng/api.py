@@ -263,11 +263,15 @@ including:
 
 [dockcross]: https://github.com/dockcross/dockcross
 
-#### Dry runs
+#### Dry runs / experiments
 
-If the recipe is run in experimental mode (according to the
-"recipe_engine/runtime" module), then this recipe will skip the final CIPD
-upload.
+If the recipe is run with `force_build` it will always build all packages
+indicated (and their dependencies), and will not upload any of them to the
+central server.
+
+If the recipe is run in experimental mode (without `force_build`) then the
+recipe will build and upload, but with different tags and refs (appended with
+'.experimental').
 
 #### Examples
 

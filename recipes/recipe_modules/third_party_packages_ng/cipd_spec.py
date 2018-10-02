@@ -45,6 +45,10 @@ class CIPDSpec(object):
     assert 'None' not in self._symver
     assert self._symver != 'latest'
 
+    self._experiment_suffix = (
+      '.experiment' if api.runtime.is_experimental else '')
+    self._symver += self._experiment_suffix
+
   @property
   def tag(self):
     return 'version:'+self._symver
@@ -198,6 +202,8 @@ class CIPDSpec(object):
     """
     pkg_path = self.local_pkg_path()
     assert pkg_path
-    tags = {'version': self._symver}
-    refs = ['latest'] if latest else []
+    tags = { 'version': self._symver }
+    if self._api.buildbucket.build.id:
+      tags['build_id'] = str(self._api.buildbucket.build.id)
+    refs = ['latest' + self._experiment_suffix] if latest else []
     self._api.cipd.register(self._pkg, pkg_path, tags=tags, refs=refs)
