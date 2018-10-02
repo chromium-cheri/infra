@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46ebed5f_097e4360",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-02T23:42:33Z",
+      "side": 0,
+      "message": "Just for future reference: we should not include such field with a large number of different values in monitoring. That would blow up data processing, and we don\u0027t need such fine-grained info either.",
+      "range": {
+        "startLine": 254,
+        "startChar": 35,
+        "endLine": 254,
+        "endChar": 48
+      },
+      "revId": "f23a9025cf70889484b01912a072ed730f659819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
