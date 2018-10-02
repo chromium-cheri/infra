@@ -306,6 +306,30 @@
       "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d3b6bae_3ad3fb16",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-02T19:08:51Z",
+      "side": 1,
+      "message": "If this bubbles up what is the user experience? Collecting metrics is good. It\u0027d also be good to message the user that there was a problem but keep the app as a whole working.",
+      "parentUuid": "76e584fb_550548e3",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
