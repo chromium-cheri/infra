@@ -46,6 +46,30 @@
       "revId": "21fa39dc0f7970dc42001bdcc7535a3f0cd259f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065de93f_8e3b647c",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T20:22:26Z",
+      "side": 1,
+      "message": "Rebased, this is gone now.",
+      "parentUuid": "b7513d61_7dfa5576",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 17
+      },
+      "revId": "21fa39dc0f7970dc42001bdcc7535a3f0cd259f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
