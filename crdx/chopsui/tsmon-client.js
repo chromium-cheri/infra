@@ -4,7 +4,9 @@
 
 (function(window) {
   "use strict";
-  const FLUSH_THRESHOLD_MS = 60 * 1000;
+  // TODO(CL): (DEBUGGING)
+  // const FLUSH_THRESHOLD_MS = 60 * 1000;
+  const FLUSH_THRESHOLD_MS = 10 * 1000;
 
   // ValueType enum:
   const ValueType = Object.freeze({

@@ -1,7 +1,7 @@
 'use strict';
 
 class SomAlertItem extends Polymer.mixinBehaviors(
-    [LinkifyBehavior, AlertTypeBehavior, TimeBehavior],
+    [LinkifyBehavior, AlertTypeBehavior, TimeBehavior, TreeBehavior],
     Polymer.Element) {
 
   static get is() {
@@ -100,14 +100,13 @@ class SomAlertItem extends Polymer.mixinBehaviors(
         type: Boolean,
         computed: '_computeHasUngroup(alert)',
       },
-      // _hasResolve and _hasUnresolve disabled.
       _hasResolve: {
         type: Boolean,
-        value: false,
+        computed: '_computeHasResolve(treeName, alert)',
       },
       _hasUnresolve: {
         type: Boolean,
-        value: false,
+        computed: '_computeHasUnresolve(treeName, alert)',
       },
       _isCollapsed: {
         type: Boolean,
@@ -200,6 +199,14 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
   _computeHasUngroup(alert) {
     return alert && !!alert.grouped;
+  }
+
+  _computeHasResolve(treeName, alert) {
+    return this._isCrOSTree(treeName) && !alert.resolved;
+  }
+
+  _computeHasUnresolve(treeName, alert) {
+    return this._isCrOSTree(treeName) && alert.resolved;
   }
 
   _linkBug(evt) {
