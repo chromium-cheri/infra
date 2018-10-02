@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd836d5c_467a7935",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-02T01:56:38Z",
+      "side": 1,
+      "message": "Nit: Should these be camelcase? ie: projectname -\u003e projectName",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f76c611c_afd90d1d",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-02T01:56:38Z",
+      "side": 1,
+      "message": "Nit: The pRPC client allows using both camelCase and snake_case style. I\u0027d reommend using camelCase instead of snake_case since that\u0027s more consistent with general JS style.",
+      "range": {
+        "startLine": 1553,
+        "startChar": 14,
+        "endLine": 1553,
+        "endChar": 24
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2659cdd6_90a8b0ea",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 2
@@ -13,6 +59,30 @@
       "writtenOn": "2018-10-02T01:49:48Z",
       "side": 1,
       "message": "Do you know a better way to do this?\nAlso, I can still see errors like\n\n  VM15282 prpc.js:36 POST http://localhost:8080/prpc/monorail.Features/UpdateHotlistIssueNote 500 (Internal Server Error)\n\nso I don\u0027t know if there\u0027s something else I should catch.",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0e3d7d_f06f01f5",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-02T01:56:38Z",
+      "side": 1,
+      "message": "In the code for the Chops pRPC client ( https://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js?l\u003d183 ), there\u0027s also a ProtocolError. I think that might be something else to catch though I can\u0027t think of anything else. Jeff might know more, maybe.",
+      "parentUuid": "2659cdd6_90a8b0ea",
       "range": {
         "startLine": 1562,
         "startChar": 7,
