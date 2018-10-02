@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b75a59da_8bcb74aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-02T23:38:59Z",
+      "side": 1,
+      "message": "in commit message, explain why this is needed",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "432d5e40be2305c9cd82fe229aa8feebc324602d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dc4738f_a4a251bf",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 2
