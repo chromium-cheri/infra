@@ -22,6 +22,30 @@
       "revId": "0a7f996279c1305349e422474ca1ac1df18cc363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c195e980_3e952cdd",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-02T19:38:17Z",
+      "side": 1,
+      "message": "It\u0027s a small optimization, but I added this intermediate variable because _nextMilestone\u0027s observer only fires is the value of _nextMilestone actually changes (independently of whether the inputs changed). So it saves a few redundant AJAX requests in the case when _target/_approved/_launchedMilestone change but the highest value of them is still the same. \n\n_nextMilestone is a super confusing variable name, though, so I changed it to \"_fetchedMilestone\"",
+      "parentUuid": "52fb416d_01d63e34",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "0a7f996279c1305349e422474ca1ac1df18cc363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
