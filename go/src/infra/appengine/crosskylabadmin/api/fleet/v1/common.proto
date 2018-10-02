@@ -17,5 +17,23 @@ option go_package = "fleet";
 message BotSelector {
     // dut_ids selects bots by the dut_id dimension.
     string dut_id = 1;
+
+    // dimensions select bots by Swarming dimensions.
+    //
+    // If multiple dimension messages are included, union of the filtered bots
+    // is selected.  All fields in each dimension message must match for a bot
+    // to be selected for that dimensino message.
+    // In other words, dimensions provides a way to filter bots via disjunction
+    // of conjunction of specific Swarming dimensions.
+    //
+    // It is an error to set dimensions if dut_id is set.
+    repeated BotDimensions dimensions = 2;
+}
+
+// BotDimensons is a subset of Swarming bot dimensions.
+message BotDimensions {
+    string board = 1;
+    string model = 2;
+    string pool = 3;
 }
 
