@@ -351,16 +351,20 @@ runOnLoad(function() {
   // the maximum possible value is 120 seconds. This guards against stale
   // stored timing information from being picked up and skewing the
   // distribution.
-  if (typeof(ClientLogger) === "function") {
-    let cl = new ClientLogger("issues");
-    if (cl.started("new-issue")) {
-      cl.logEnd("new-issue", null, 120 * 1000);
+  if (typeof(ClientLogger) === 'function') {
+    let cl = new ClientLogger('issues');
+
+    console.log('what le heck, new-issue', cl.started('new-issue'))
+
+    if (cl.started('new-issue')) {
+      console.log('CALLING LOGEND')
+      cl.logEnd('new-issue', null, 120 * 1000);
     }
-    if (cl.started("issue-search")) {
-      cl.logEnd("issue-search");
+    if (cl.started('issue-search')) {
+      cl.logEnd('issue-search');
     }
-    if (cl.started("issue-update")) {
-      cl.logEnd("issue-update", null, 120 * 1000);
+    if (cl.started('issue-update')) {
+      cl.logEnd('issue-update', null, 120 * 1000);
     }
   }
 });
