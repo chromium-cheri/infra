@@ -330,6 +330,30 @@
       "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc51a059_7687b518",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-02T19:20:08Z",
+      "side": 1,
+      "message": "It should be invisible to the user. I don\u0027t think we currently have a solution for JS-initiated user messaging. The only messaging from JS I know of in Monorail are alerts(), which aren\u0027t the best UX. We should have a better solution. In the short-term we could call alert() if many retries fail.",
+      "parentUuid": "2d3b6bae_3ad3fb16",
+      "range": {
+        "startLine": 1562,
+        "startChar": 7,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "821ed35cbc3035578082d1c62fcebe536fb61d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
