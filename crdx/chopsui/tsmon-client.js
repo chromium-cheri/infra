@@ -78,7 +78,7 @@
       this._flushTimer = setTimeout(() => {
         this._onFlush();
       }, this._flushIntervalMs);
-      this._initTimeMs = new Date().getTime();
+      this._initTimeMs = new Date().getTime() / 1e3;
     }
 
     _onFlush() {
@@ -159,6 +159,12 @@
       this.fetchImpl(rawMetricValues)
         .then(resp => {
           window.console.log("ts_mon response", resp);
+          return resp.text();
+        })
+        .then(text => {
+          if (text !== 'Ok.') {
+            window.console.error('Non-ok response body:', text);
+          }
         })
         .catch(error => {
           window.console.error("Failed to report ts_mon metrics.", error);
@@ -210,7 +216,7 @@
       const expectedFieldLen = metric.info.Fields
         ? metric.info.Fields.length
         : 0;
-      const gotFieldLen = fields ? fields.length : 0;
+      const gotFieldLen = fields ? fields.size : 0;
       if (expectedFieldLen != gotFieldLen) {
         throw `field count ${
           metric.name
