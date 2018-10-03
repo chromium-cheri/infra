@@ -60,6 +60,7 @@ disable=
   too-many-return-statements,
   too-many-statements,
   trailing-whitespace, # Overlap with Spacey analyzer.
+  undefined-variable,  # Doesn't work with star imports, crbug.com/891748.
   wrong-import-order,
   wrong-import-position,
 
