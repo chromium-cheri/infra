@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from recipe_engine import post_process
 from recipe_engine.recipe_api import Property
 from recipe_engine.types import freeze
 
@@ -53,7 +54,13 @@ BUILDERS = freeze({
 
 
 def RunSteps(api):
-  botconfig = BUILDERS[api.buildbucket.builder_name]
+  botconfig = api.properties.get(
+      'botconfig', BUILDERS.get(api.buildbucket.builder_name))
+  if not botconfig:
+    api.python.failing_step(
+        'configuration missing',
+        'No LKGR botconfig found or provided. Specify one in properties '
+        + 'or in the lkgr_finder recipe.')
   api.gclient.set_config('infra')
   api.gclient.c.revisions['infra'] = 'HEAD'
 
@@ -153,14 +160,17 @@ def RunSteps(api):
 
 
 def GenTests(api):
-  def test_props_and_data(buildername):
+  def test_props(buildername):
     return (
         api.properties.generic(buildername=buildername) +
-        api.properties(path_config='kitchen') +
+        api.properties(path_config='kitchen'))
+
+  def test_props_and_data(buildername):
+    return (
+        test_props(buildername) +
         api.step_data(
             'read lkgr from ref',
-            api.gitiles.make_commit_test_data('deadbeef1', 'Commit1'))
-    )
+            api.gitiles.make_commit_test_data('deadbeef1', 'Commit1')))
 
   for buildername, botconfig in BUILDERS.iteritems():
     yield (
@@ -190,4 +200,29 @@ def GenTests(api):
       api.test('v8_experimental') +
       test_props_and_data('V8 lkgr finder') +
       api.runtime(is_luci=True, is_experimental=True)
+  )
+
+  yield (
+      api.test('custom_botconfig') +
+      test_props_and_data('custom-lkgr-finder') +
+      api.properties(
+          botconfig={
+              'project': 'custom',
+              'lkgr_status_gs_path': 'custom/lkgr-status',
+              'repo': 'https://custom.googlesource.com/src',
+              'ref': 'refs/heads/lkgr',
+              'gclient_config': 'custom',
+          }) +
+      api.runtime(is_luci=True, is_experimental=False) +
+      api.post_process(post_process.MustRun, 'calculate custom lkgr') +
+      api.post_process(post_process.StatusCodeIn, 0) +
+      api.post_process(post_process.DropExpectation)
+  )
+
+  yield (
+      api.test('missing_botconfig') +
+      test_props('missing-lkgr-finder') +
+      api.runtime(is_luci=True, is_experimental=False) +
+      api.post_process(post_process.MustRun, 'configuration missing') +
+      api.post_process(post_process.DropExpectation)
   )
