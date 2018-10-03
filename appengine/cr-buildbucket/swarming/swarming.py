@@ -642,7 +642,7 @@ def _setup_swarming_request_task_slices(
     secrets = launcher_pb2.BuildSecrets(
         build_token=tokens.generate_build_token(build.key.id()),
     )
-    task['task_slices'][0]['properties']['secret_bytes'] = (
+    task['task_slices'][0]['properties']['secret_bytes'] = base64.b64encode(
         secrets.SerializeToString()
     )
 

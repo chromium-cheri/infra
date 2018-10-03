@@ -686,7 +686,7 @@ class SwarmingTest(BaseTest):
         'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
     )
     actual_task_def = net.json_request_async.call_args[1]['payload']
-    expected_secret_bytes = (
+    expected_secret_bytes = base64.b64encode(
         launcher_pb2.BuildSecrets(build_token='beeff00d').SerializeToString()
     )
     props_def = {
@@ -1134,7 +1134,7 @@ class SwarmingTest(BaseTest):
         'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
     )
     actual_task_def = net.json_request_async.call_args[1]['payload']
-    expected_secret_bytes = (
+    expected_secret_bytes = base64.b64encode(
         launcher_pb2.BuildSecrets(build_token='beeff00d').SerializeToString()
     )
     props_def = {
