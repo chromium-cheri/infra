@@ -1,0 +1,377 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38f02b37_ec245b83",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/dist/bundle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "This file is built by Webpack, right? I think this should probably be Gitignored as well.",
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d536b7db_391afbc9",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/.eslintrc.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Neat! :) We do want to use both ESLint and prettier across all of Chops frontends eventually, so this is cool to see.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e536904_8f5c9fd8",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Neat! I\u0027ve used Moment in some other codebases in Chops but haven\u0027t really been happy with it. Luxon seems like it could be a nice replacement.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f1cadce_6361200c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "I\u0027m not super familiar with Typescript, so I do just want to clarify my understanding here: \n- This defines a \"Shifts\" data type, and that type is checked by making sure the value parses as a JSON. \n- So, Shifts would be a JSON-formatted string?\n- (And, I\u0027m guessing that you could add more checks later on to verify that Shifts follows a particular schema)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c10bd44f_a0a20845",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Cool see that TypeScript supports interfaces! Since this code is commented out, should it be removed?",
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8d625b_f529abb6",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Is it necessary to declare a constructor to define this value or is it possible to define this property with an initial value in the properties() function?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02390580_cf554262",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Optional: I\u0027ve been using HSL colors in Monorail instead of hex codes because it\u0027s a bit easier to tweak colors on the fly (since you can reason about what H, S, and L values would change).",
+      "range": {
+        "startLine": 134,
+        "startChar": 53,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e88efc_a93f1c1b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "It\u0027s neat to see map statements as a way to handle repeating elements in an HTML template. Alas, I wish there was syntax highlighting for this since it gets a bit hard to scan with multiple nested HTML templates. \n\nNot something I have a good solution for right now, but maybe something we can think about in frontend team.",
+      "range": {
+        "startLine": 153,
+        "startChar": 34,
+        "endLine": 153,
+        "endChar": 61
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e929642_5c358934",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Nit: Should this be indented twice?",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 15
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a7e230_d4871be4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Nit: Perhaps align this with the starting ${ here?",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c904da6_29a0bf26",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Nit: I think maybe these should be indented more? (with nested elements indented 2 spaces relative to their parents) Though I know it gets a bit confusing when mixing the indented HTML with the indented JavaScript. I wonder if we can find a linter for lit-html templates.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 14
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080df335_0cc2a004",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Naming convention nit: I think \"-element\" feels a bit redundant, so you could call this shift-current. Also, if you want, you can add a prefix (ie: rota-shift-current). Element prefixes are a common convention in web components and they make it easy to immediately tell which set a particular element came from.\n\nAlso, it\u0027s a common convention to name the filename for an element the exact same name as the element iself since that makes it easy to tell the element name from the import.",
+      "range": {
+        "startLine": 186,
+        "startChar": 22,
+        "endLine": 186,
+        "endChar": 44
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5260ac7_31999f7a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "These values were also in shiftscurrent. Can they be factored out into shared code?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2e1e81_53619509",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Nit: Considr initializing these in properties insted (see comment in previous file)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe17b3f2_06f78db9",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Nit: I think there\u0027s some mising indentation here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37548237_7b24545c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "(See comments from last two elements. More or less the same thoughts here)",
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0075b1d_7eeb7043",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/tsconfig.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:57:26Z",
+      "side": 1,
+      "message": "Does this change use JSX?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
