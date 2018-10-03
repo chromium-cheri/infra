@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "70750d56_215616d0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:59:21Z",
+      "side": 1,
+      "message": "Whoops, I just realized this isn\u0027t part of TypeScript. Sorry for the confusion!",
+      "parentUuid": "4f1cadce_6361200c",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c10bd44f_a0a20845",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 5
