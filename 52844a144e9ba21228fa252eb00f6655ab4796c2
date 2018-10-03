@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc5d07f4_c1fc57dc",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T18:06:40Z",
+      "side": 0,
+      "message": "Is this used anywhere? The key `timestampMs` isn\u0027t mentioned anywhere else in this file or in all of infra/infra, so I removed it in this CL in the spirit of YAGNI.",
+      "range": {
+        "startLine": 222,
+        "startChar": 50,
+        "endLine": 222,
+        "endChar": 79
+      },
+      "revId": "52844a144e9ba21228fa252eb00f6655ab4796c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
