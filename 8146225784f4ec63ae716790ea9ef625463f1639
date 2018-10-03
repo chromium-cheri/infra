@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11b77071_2be7ebff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-03T23:18:37Z",
+      "side": 1,
+      "message": "If there\u0027s an error, but we have already posted comments to some bugs, we should indicate so in the state (so that on retry we don\u0027t notify again), I\u0027d suggest returning Comment posted on BUG(S)\u003d\u003cvalidBugs\u003e if validBugs contains something already.\n\nAlso, before calling postComment, make sure that the bug is not already in the state, or in valid bugs so that we avoid repeated notifications on the same bug, and that way we can remove the check in line 99.",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "8146225784f4ec63ae716790ea9ef625463f1639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1953d5_9ed1f6a3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-03T23:18:37Z",
+      "side": 1,
+      "message": "Maybe we should append this to the current state, and return that.",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "8146225784f4ec63ae716790ea9ef625463f1639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2d2844_d7dc3ce4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-03T23:18:37Z",
+      "side": 1,
+      "message": "return the current state.",
+      "range": {
+        "startLine": 129,
+        "startChar": 10,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "8146225784f4ec63ae716790ea9ef625463f1639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
