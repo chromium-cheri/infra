@@ -22,6 +22,30 @@
       "revId": "f23a9025cf70889484b01912a072ed730f659819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e7aa52_81a3e5b8",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-03T22:49:49Z",
+      "side": 0,
+      "message": "Right. build_number was not recorded, it\u0027s just to use to get canonical_step_name.",
+      "parentUuid": "46ebed5f_097e4360",
+      "range": {
+        "startLine": 254,
+        "startChar": 35,
+        "endLine": 254,
+        "endChar": 48
+      },
+      "revId": "f23a9025cf70889484b01912a072ed730f659819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
