@@ -46,6 +46,7 @@ func adminOrOwner(ctx *router.Context, cfg *rotang.Configuration) bool {
 
 // State holds shared state between handlers.
 type State struct {
+	prodENV     string
 	selfURL     string
 	prodENV     string
 	calendar    rotang.Calenderer
