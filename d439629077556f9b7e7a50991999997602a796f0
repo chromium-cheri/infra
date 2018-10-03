@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf784be_7926e0e2",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T02:20:30Z",
+      "side": 1,
+      "message": "I noticed this client was sending milliseconds to the back-end, but the back-end was expecting seconds for the value of start_time. Unsure of the best place to do this tranformation (I realize if it\u0027s done here it probably shouldn\u0027t be called this._initTimeMs anymore).",
+      "range": {
+        "startLine": 81,
+        "startChar": 48,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "d439629077556f9b7e7a50991999997602a796f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a365fd_ac838528",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T02:20:30Z",
+      "side": 1,
+      "message": "Useful for debugging.",
+      "revId": "d439629077556f9b7e7a50991999997602a796f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8916718f_2290e3cf",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T02:20:30Z",
+      "side": 1,
+      "message": "Should fields be a Map Map and not a JS object? If so, it should use Map.prototype.size.",
+      "range": {
+        "startLine": 219,
+        "startChar": 42,
+        "endLine": 219,
+        "endChar": 46
+      },
+      "revId": "d439629077556f9b7e7a50991999997602a796f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
