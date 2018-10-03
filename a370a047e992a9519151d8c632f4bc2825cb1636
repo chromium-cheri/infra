@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "380b13a2_2323e75c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/manageshifts.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:26:32Z",
+      "side": 1,
+      "message": "Optional nit: Perhaps shift-history might be a simpler element name? If you want, it\u0027s also a common convention in web components to add a prefix for elements in a collection. \n\nSo you could name this rota-shift-history if you wanted. Prefixes can be useful once you start importing custom elements from other collections because then you can easily tell which ones come from where.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "a370a047e992a9519151d8c632f4bc2825cb1636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767b04d9_6724fa6f",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/manageshifts.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:26:32Z",
+      "side": 1,
+      "message": "(See above comment.)",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "a370a047e992a9519151d8c632f4bc2825cb1636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
