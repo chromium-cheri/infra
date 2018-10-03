@@ -11,6 +11,7 @@ from api.api_proto import common_pb2
 from api.api_proto import features_pb2
 from api.api_proto import features_prpc_pb2
 from businesslogic import work_env
+from features import component_helpers
 from features import features_bizobj
 from framework import exceptions
 from framework import framework_bizobj
@@ -276,3 +277,18 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
 
     result = features_pb2.UpdateHotlistIssueNoteResponse()
     return result
+
+  @monorail_servicer.PRPCMethod
+  def PredictComponent(self, mc, request):
+    component_id = component_helpers.PredictComponent(request.text)
+
+    component_ref = None
+    if component_id:
+      with work_env.WorkEnv(mc, self.services) as we:
+        project = we.GetProjectByName(request.project_name)
+        config = we.GetProjectConfig(project.project_id)
+      component_ref = converters.ConvertComponentRef(component_id, config)
+
+    result = features_pb2.PredictComponentResponse(component_ref=component_ref)
+    return result
+
