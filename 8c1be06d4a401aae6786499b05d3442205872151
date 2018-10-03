@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e4033e2_9c076781",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/fifo/fifo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-03T20:22:21Z",
+      "side": 1,
+      "message": "No, there\u0027s no reason why Close would be called in two goroutines.  It\u0027s assumed objects are not concurrency safe unless explicitly noted.",
+      "parentUuid": "02e31dea_d768f1e1",
+      "revId": "8c1be06d4a401aae6786499b05d3442205872151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aac5377f_b24b49fe",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/fifo/fifo.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "8c1be06d4a401aae6786499b05d3442205872151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce7949b_e9b54427",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/fifo/fifo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-03T20:22:21Z",
+      "side": 1,
+      "message": "Attempted",
+      "parentUuid": "aac5377f_b24b49fe",
+      "revId": "8c1be06d4a401aae6786499b05d3442205872151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
