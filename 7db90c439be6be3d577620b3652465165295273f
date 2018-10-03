@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0621a13c_5fedb68e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "ack, added comment. Leaving the todo in place because it still needs to be clarified in the protos at some point",
+      "parentUuid": "5fee4fdf_c927ae92",
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff91d2f8_f9d19df1",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "58037454_adff8d92",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "Clarified comment a bit, ptal.",
+      "parentUuid": "ff91d2f8_f9d19df1",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "036f5523_f761d984",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2018-10-03T15:36:36Z",
       "side": 1,
       "message": "Who creates this \"request id\" ?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31716bd_5eb9a5c1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "Added comment -- clarified?",
+      "parentUuid": "036f5523_f761d984",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f12d1743_f506889a",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "ack, i\u0027ll revisit and consider a rename up and down the stack separately.",
+      "parentUuid": "a88cb2a1_58b188f0",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ad40719_dae16e95",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
         "patchSetId": 4
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "95441819_0229d110",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "Added to comment to clarify.",
+      "parentUuid": "1ad40719_dae16e95",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e2293d2_08700898",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/test_helpers.go",
         "patchSetId": 4
@@ -122,6 +236,24 @@
       "writtenOn": "2018-10-03T15:36:36Z",
       "side": 1,
       "message": "You have it twice. If you think you\u0027ll have 3 times, you should create a public implementation in package infra/qscheduler/qslib/scheduler/schedulertest instead of copy pasting code. But two copies is fine. :)",
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5a6fdf_a6df60f8",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/test_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-03T19:18:59Z",
+      "side": 1,
+      "message": "Because the Scheduler interface is defined in reconciler package (golang style is to define interfaces near their point of use), it makes sense to me that the mock versions are also in this package. But yeah, I see your point. Would be happy for additional golang input from smut@ or ayatane@",
+      "parentUuid": "9e2293d2_08700898",
       "revId": "7db90c439be6be3d577620b3652465165295273f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
