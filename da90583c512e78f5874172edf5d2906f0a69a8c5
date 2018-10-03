@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b4d97e6_9148eaff",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-03T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3278e2_00a652bb",
+      "range": {
+        "startLine": 5,
+        "startChar": 61,
+        "endLine": 5,
+        "endChar": 66
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "922204c3_10516072",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-03T16:55:42Z",
       "side": 1,
       "message": "Mind helping me understand that patchset is not needed here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e70c648_fc2bfe49",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-03T18:37:36Z",
+      "side": 1,
+      "message": "1. For retry with patch flakes, we don\u0027t need to group by issue or patchset anymore, each flaky test is detected within a standalone build.\n\n2. cr-buildbucket table also has the patchset information: gerrit_change.patchset AS gerrit_cl_patchset_number, we used that one.",
+      "parentUuid": "922204c3_10516072",
       "range": {
         "startLine": 31,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4589eee_20546664",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-03T18:37:36Z",
+      "side": 1,
+      "message": "Yes, it is the same. Because we\u0027re still exploring the possibility of getting failed tests from logdog, and it it happens, this logic can be removed, so I\u0027m planning to keep this duplicate logic for now, and only refactoring it if it still turns out to be necessary after the dust settles.",
+      "parentUuid": "dabe21ae_88584321",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 14
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
