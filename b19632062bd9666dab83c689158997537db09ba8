@@ -39,6 +39,48 @@
       "revId": "b19632062bd9666dab83c689158997537db09ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87223d76_db1d3f58",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T21:55:03Z",
+      "side": 1,
+      "message": "That works, thanks!",
+      "parentUuid": "f9f737b1_73322beb",
+      "revId": "b19632062bd9666dab83c689158997537db09ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5491dbfc_74b90006",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T21:55:03Z",
+      "side": 1,
+      "message": "Ahhh TIL 🙏",
+      "parentUuid": "a7bbc027_c3e80c87",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "b19632062bd9666dab83c689158997537db09ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
