@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfaef1ad_f72472a1",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-03T20:06:01Z",
+      "side": 0,
+      "message": "This wasn\u0027t necessary to include since on this page since issue-chart-body.ezt is included from within an EZT template. All the chart needs is the include below.",
+      "revId": "f6c2c9665af02054c9e4e84749a36ccb081fe3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
