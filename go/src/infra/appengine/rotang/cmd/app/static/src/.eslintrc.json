@@ -1,0 +1,16 @@
+{
+  "extends": "google",
+  "env": {
+      "es6": true
+  },
+  "plugins": [
+    "prettier"
+  ],
+  "rules": {
+      "require-jsdoc": 0,
+      "indent": ["error", 2]
+  },
+  "parserOptions": {
+        "sourceType": "module"
+  }
+}
