@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9f737b1_73322beb",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:10:30Z",
+      "side": 1,
+      "message": "Nit: I think you might be able to do if\u003d\"[[unsupportedFields.length]]\" here instead.",
+      "revId": "b19632062bd9666dab83c689158997537db09ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7bbc027_c3e80c87",
+        "filename": "appengine/monorail/elements/mr-bar-chart/mr-bar-chart.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-03T20:10:30Z",
+      "side": 1,
+      "message": "General note: if you do keep the function, it\u0027s better to pass in unsupportedFields as a parameter to the function rather than gathering it through the this variable. This is because Polymer decides when to re-render the template based on when variables referenced in the template change (including method arguments). So I *think* as it currently works, this dom-if might not necessarily update if unsupportedFields changes.",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "b19632062bd9666dab83c689158997537db09ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
