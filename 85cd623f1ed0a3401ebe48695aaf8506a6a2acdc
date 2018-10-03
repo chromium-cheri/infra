@@ -16,6 +16,24 @@
       "revId": "85cd623f1ed0a3401ebe48695aaf8506a6a2acdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f5c16a_e381c414",
+        "filename": "go/src/infra/appengine/chromium_build_stats/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-03T04:36:30Z",
+      "side": 1,
+      "message": "Seems to use different table name is difficult.\nLet me change default table name to ninjalog.ninjalog.",
+      "parentUuid": "b7238c8d_f07b6150",
+      "revId": "85cd623f1ed0a3401ebe48695aaf8506a6a2acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
