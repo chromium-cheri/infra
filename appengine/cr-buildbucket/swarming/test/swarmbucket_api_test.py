@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import datetime
 import json
 
@@ -256,7 +257,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     }
     resp = self.call_api('get_task_def', req).json_body
     actual_task_def = json.loads(resp['task_definition'])
-    expected_secret_bytes = (
+    expected_secret_bytes = base64.b64encode(
         launcher_pb2.BuildSecrets(build_token='beeff00d').SerializeToString()
     )
     props_def = {
