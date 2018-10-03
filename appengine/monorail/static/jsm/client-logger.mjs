@@ -69,8 +69,16 @@ export class ClientLogger {
     this.category = category;
     this.ts_mon = new MonorailTSMonClient();
 
-    // TODO(jeffcarp): Populate this with ts_mon metrics.
-    this.metrics = {};
+    this.metrics = {
+      autoCompleteLatency: {
+        category: 'autocomplete',
+        eventName: 'populate-options',
+        metric: this.ts_mon.cumulativeDistribution(
+          'monorail/frontend/autocomplete_populate_latency',
+          'Latency between page load and autocomplete options loading.',
+          null, []),
+      },
+    };
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
