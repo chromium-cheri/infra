@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "10222e0c_8950f6f6",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-03T18:48:26Z",
+      "side": 1,
+      "message": "Thanks, this helps me understand this.\n\nWith that, I think the query could be much simpler -- find the passing tests of the \"retry with patch\" steps. What do you think?",
+      "parentUuid": "0e70c648_fc2bfe49",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dabe21ae_88584321",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Yes, it is the same. Because we\u0027re still exploring the possibility of getting failed tests from logdog, and it it happens, this logic can be removed, so I\u0027m planning to keep this duplicate logic for now, and only refactoring it if it still turns out to be necessary after the dust settles.",
       "parentUuid": "dabe21ae_88584321",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 14
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9cd5a33_81e673cc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-03T18:48:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4589eee_20546664",
       "range": {
         "startLine": 153,
         "startChar": 2,
