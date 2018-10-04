@@ -14,9 +14,30 @@
 
 package scheduler
 
+import (
+	"time"
+
+	"infra/qscheduler/qslib/tutils"
+)
+
 // isIdle returns whether the given worker is currently idle.
 func (w *Worker) isIdle() bool {
 	return w.RunningTask == nil
+}
+
+// confirmedTime returns the effective ConfirmedTime for this worker, which is
+// the newer of the ConfirmedIdleTime or the ConfirmedTime of the request it is
+// running (if it is running one).
+func (w *Worker) confirmedTime() time.Time {
+	t := tutils.Timestamp(w.ConfirmedIdleTime)
+	if w.isIdle() {
+		return t
+	}
+	tr := tutils.Timestamp(w.RunningTask.Request.ConfirmedTime)
+	if tr.After(t) {
+		return tr
+	}
+	return t
 }
 
 // NewWorker creates a new worker, with given labels.
