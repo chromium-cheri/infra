@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "bfa14214_f2a4fae6",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-04T19:55:07Z",
+      "side": 1,
+      "message": "Ack, no strong opinions.\n\n1. If it often takes a single argument, maybe the function should just take a single TaskUpdate?\n2. Every call to this will allocate a slice otherwise.\n3. Don\u0027t optimize before profiling however.",
+      "parentUuid": "d784870e_3279752e",
+      "range": {
+        "startLine": 202,
+        "startChar": 40,
+        "endLine": 202,
+        "endChar": 63
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7c59427_870525ef",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 5
