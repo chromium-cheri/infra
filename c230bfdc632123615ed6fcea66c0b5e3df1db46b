@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65fb6d16_570f2559",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-04T20:13:59Z",
+      "side": 1,
+      "message": "current variable name is ambiguous, is it the current TaskUpdate or the current WorkerQueue?\n\nBetter as q, queue, wq",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 13
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eece89ec_372fee8f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-04T20:13:59Z",
+      "side": 1,
+      "message": "Is this supposed to be an AND?\n\nCan you fill out all of the branches in this case, using panic/TODO in the branches to be implemented?  I can\u0027t really tell the intent here.",
+      "range": {
+        "startLine": 234,
+        "startChar": 43,
+        "endLine": 234,
+        "endChar": 45
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f209cf_cdbdba04",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-04T20:13:59Z",
+      "side": 1,
+      "message": "1. ACKed not ack\u0027d (that\u0027s not how apostrophes work)\n2. Capitalize ack/ACK consistent.\n3. Maybe just spell out acknowledgement, acknowledged",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9239c522_93c9bd4c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-04T20:13:59Z",
+      "side": 1,
+      "message": "You can define as constants\n\n const req \u003d \"r1\"",
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
