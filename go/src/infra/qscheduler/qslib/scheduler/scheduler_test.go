@@ -81,30 +81,34 @@ func TestSchedulerReprioritize(t *testing.T) {
 			Workers: map[string]*Worker{
 				"w1": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r1",
 					},
 				},
 				"w2": &Worker{
 					RunningTask: &task.Run{
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r2",
 					},
 				},
 				"w3": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r3",
 					},
 				},
 				"w4": &Worker{
 					RunningTask: &task.Run{
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r4",
 					},
 				},
 			},
@@ -119,6 +123,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 	expects := s.state.Clone()
 	expects.Workers["w2"].RunningTask.Priority = 1
 	expects.Workers["w3"].RunningTask.Priority = 1
+	expects.regenCache()
 
 	muts := s.RunOnce()
 
@@ -126,9 +131,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 		t.Errorf("Unexpected muts, got %s want {}", muts)
 	}
 
-	if diff := pretty.Compare(s.state, expects); diff != "" {
-		t.Errorf(fmt.Sprintf("Unexpected state diff (-got +want): %s", diff))
-	}
+	assertStateEqual(t, "reprioritize", s.state, expects)
 }
 
 // TestPreempt tests that the scheduler correctly preempts lower priority jobs
@@ -400,10 +403,201 @@ func TestAddRequest(t *testing.T) {
 	}
 }
 
+// TestMarkIdle ensures that MarkIdle behaves correctly.
+func TestMarkIdle(t *testing.T) {
+	cases := []struct {
+		name   string
+		before *State
+		expect *State
+		wid    string
+		labels task.LabelSet
+	}{
+		{
+			"new idle worker",
+			NewState(),
+			&State{
+				Workers: map[string]*Worker{
+					"w1": &Worker{Labels: []string{"lab1"}},
+				},
+			},
+			"w1",
+			[]string{"lab1"},
+		},
+		{
+			"previously running idle worker",
+			&State{
+				Workers: map[string]*Worker{
+					"w1": &Worker{Labels: []string{"lab0"}, RunningTask: &task.Run{RequestId: "r1"}},
+				},
+			},
+			&State{
+				Workers: map[string]*Worker{
+					"w1": &Worker{Labels: []string{"lab1"}},
+				},
+			},
+			"w1",
+			[]string{"lab1"},
+		},
+		{
+			"label change on prevously idle worker",
+			&State{
+				Workers: map[string]*Worker{
+					"w1": &Worker{Labels: []string{"lab0"}},
+				},
+			},
+			&State{
+				Workers: map[string]*Worker{
+					"w1": &Worker{Labels: []string{"lab1"}},
+				},
+			},
+			"w1",
+			[]string{"lab1"},
+		},
+	}
+
+	for _, c := range cases {
+		c.before.regenCache()
+		c.before.markIdle(c.wid, c.labels)
+		assertStateEqual(t, c.name, c.before, c.expect)
+	}
+}
+
+// TestEnforce tests that the enforce method deletes inconsistent records
+// correctly.
+func TestEnforce(t *testing.T) {
+	// Helper method to create test State instances with given set of |idle| workers,
+	// given set of |queued| requests, and set of running tasks (w*, r*) based on the
+	// elements of |running|.
+	stateWith := func(idle []string, queued []string, running []string) *State {
+		s := NewState()
+		for _, i := range idle {
+			s.Workers[i] = &Worker{}
+		}
+		for _, q := range queued {
+			s.Requests[q] = &task.Request{}
+		}
+		for _, r := range running {
+			wid := "w" + r
+			rid := "r" + r
+			s.Workers[wid] = &Worker{RunningTask: &task.Run{RequestId: rid}}
+		}
+		return s
+	}
+
+	cases := []struct {
+		name   string
+		before *State
+		expect *State
+		wid    string
+		rid    string
+	}{
+		{
+			// Do nothing if the pair being enforced is already consistent with state.
+			"correct pair",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"w2",
+			"r2",
+		},
+		{
+			// Do nothing if both elements of the pair being enforced are unknown
+			// to present state.
+			"irrelevant pair",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"wOther",
+			"rOther",
+		},
+		{
+			// Delete worker if it is unexpectedly non-idle.
+			"unexpectedly non-idle worker, incorrect unknown request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{"r1"}, []string{"2"}),
+			"w1",
+			"rOther",
+		},
+		{
+			// Delete worker and request if worker is unexpectedly running
+			// request.
+			"unexpectedly non-idle, worker incorrect known request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{}, []string{"2"}),
+			"w1",
+			"r1",
+		},
+		{
+			// Delete worker and request if worker is unexpectedly running
+			// request.
+			"incorrect worker for known request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{"r1"}, []string{}),
+			"w1",
+			"r2",
+		},
+		{
+			// Delete multiple workers and requests if a different worker is running
+			// the expected request and a different request is on the expected worker.
+			"mis-assigned worker and request",
+			stateWith([]string{}, []string{}, []string{"1", "2"}),
+			NewState(),
+			"w1",
+			"r2",
+		},
+		{
+			// Do nothing if worker is correctly idle.
+			"correctly idle worker",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"w1",
+			"",
+		},
+		{
+			// Do nothing if request is correctly idle.
+			"correctly idle request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"",
+			"r1",
+		},
+		{
+			// Delete worker and request if worker should be idle.
+			"worker should be idle",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{}),
+			"w2",
+			"",
+		},
+		{
+			// Delete worker and request if request should be idle.
+			"request should be idle",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{}),
+			"",
+			"r2",
+		},
+	}
+
+	for _, c := range cases {
+		c.before.regenCache()
+		c.before.enforce(c.wid, c.rid)
+		assertStateEqual(t, c.name, c.before, c.expect)
+	}
+}
+
 // stateAtTime is a testing helper that creates an initialized but empty
 //  State instance with the given time as its LastAccountUpdate time.
 func stateAtTime(t time.Time) *State {
 	s := NewState()
 	s.LastUpdateTime = tutils.TimestampProto(t)
 	return s
+}
+
+// Helper method to assert that two State instances are deeply equal.
+func assertStateEqual(t *testing.T, desc string, got *State, want *State) {
+	t.Helper()
+	got.regenCache()
+	want.regenCache()
+	if diff := pretty.Compare(got, want); diff != "" {
+		t.Errorf(fmt.Sprintf("Case [%s] unexpected state diff (-got +want): %s", desc, diff))
+	}
 }
