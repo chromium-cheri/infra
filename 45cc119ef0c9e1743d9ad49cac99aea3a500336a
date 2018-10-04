@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "555e85ce_c9358c12",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "It\u0027s unlikely any user would attempt to construct such a link by themselves, so when this happens, it most likely indicate that there is something wrong at our side, do we want to log an error for record?",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 69
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c7efd7_3756c498",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "What is this line trying to test?",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 48
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667cc1eb_f106e6b5",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "What is the list of allowed values?",
+      "range": {
+        "startLine": 771,
+        "startChar": 40,
+        "endLine": 771,
+        "endChar": 55
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f682d440_8fe6737d",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "Can\u0027t we just construct the path on the fly?",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 47
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d785ab56_f25ca163",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "What is this used for?",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 783,
+        "endChar": 43
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b85bbd_8e3d4a37",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "Combine to one line?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d7a27d4_e2dd5748",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "This method doesn\u0027t seem to be very related to pipeline, so maybe move it to services/?",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6435eec7_792fe479",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "I didn\u0027t find any return statement.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3791c1_e85cba7b",
+        "filename": "appengine/findit/pipelines/flake_failure/test/analyze_recent_flakiness_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T17:00:23Z",
+      "side": 1,
+      "message": "Please assert these mocks are called with correct parameters.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
