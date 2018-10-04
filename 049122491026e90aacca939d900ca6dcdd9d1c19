@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "689e0b22_e62edabe",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-04T18:14:39Z",
+      "side": 1,
+      "message": "Not really in detail.  There is [1] (not public); but I discovered the \"commit\" label simply by experimentation.\n\n1. https://g3doc.corp.google.com/company/teams/gerritcodereview/users/rest-api.md?cl\u003dhead#Gitiles",
+      "parentUuid": "d66d2af8_e8d9954f",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a4aa450_78a58265",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d4dd7374_3f04990c",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-04T18:14:39Z",
+      "side": 1,
+      "message": "How about if we create our own exception class if/when we decide we need to catch it specifically?  Currently all exceptions are caught at top level (a custom exception class would be too specific), and lead to a retry (after a pause, and only so long as we haven\u0027t exceeded our total allocated run time).",
+      "parentUuid": "2a4aa450_78a58265",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 21
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8050c08b_ea0031c8",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2a5cff_ace2731d",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-04T18:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8050c08b_ea0031c8",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 14
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
