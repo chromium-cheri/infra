@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "b52b1695_d193746b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T15:57:44Z",
+      "side": 1,
+      "message": "After offline discussions, took a different approach that only checks for successful retry with patch steps. Please see the comments in the query.",
+      "parentUuid": "10222e0c_8950f6f6",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "da90583c512e78f5874172edf5d2906f0a69a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabe21ae_88584321",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
         "patchSetId": 1
