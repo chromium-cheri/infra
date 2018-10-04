@@ -46,6 +46,30 @@
       "revId": "1feaebe377a7a87b3a83111fc5256b77ef236cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353e5e01_f1161e96",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-04T19:38:44Z",
+      "side": 1,
+      "message": "Ah got it, will start a new thread with sergeyberezin. 👍",
+      "parentUuid": "dd985ba8_7bfc37f6",
+      "range": {
+        "startLine": 146,
+        "startChar": 29,
+        "endLine": 146,
+        "endChar": 45
+      },
+      "revId": "1feaebe377a7a87b3a83111fc5256b77ef236cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
