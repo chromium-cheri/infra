@@ -30,9 +30,6 @@ const NumPriorities = 3
 // IntVector is the integer equivalent of Vector, to store things
 // like per-bucket counts. It doesn't have an underlying Proto, because it
 // is only used internally within qslib, never persisted.
-//
-// TODO(akeshet): Consider renaming this to something that makes it more obvious
-// what it is.
 type IntVector [NumPriorities]int
 
 // New creates an new 0-initialized Vector with the correct
@@ -86,10 +83,8 @@ func (a Vector) Less(b Vector) bool {
 	return false
 }
 
-// TODO(akeshet): Rename Plus->Add, Minus->Sub, for better consistenct with go libraries.
-
-// Plus returns the sum of two vectors.
-func (a Vector) Plus(b Vector) Vector {
+// Add returns the sum of two vectors.
+func (a Vector) Add(b Vector) Vector {
 	// Why a copy a and then add b, instead of a single loop? This works
 	// even if len(a.Values) or len(b.Values) < NumPriorities.
 	ans := New(a.Values...)
@@ -99,8 +94,8 @@ func (a Vector) Plus(b Vector) Vector {
 	return *ans
 }
 
-// Minus returns the difference of two vectors.
-func (a Vector) Minus(b Vector) Vector {
+// Sub returns the difference of two vectors.
+func (a Vector) Sub(b Vector) Vector {
 	ans := New(a.Values...)
 	for i, v := range b.Values {
 		ans.Values[i] -= v

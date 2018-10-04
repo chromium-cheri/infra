@@ -162,7 +162,7 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) error {
 // IdleWorker describes a worker that is idle, along with
 // the provisionable labels that it possesses.
 type IdleWorker struct {
-	WorkerId string
+	WorkerID string
 	Labels   LabelSet
 }
 
@@ -192,30 +192,28 @@ func (s *Scheduler) NotifyRequest(ctx context.Context, requestID string, workerI
 
 // RunOnce performs a single round of the quota scheduler algorithm
 // on a given state and config, and returns a slice of state mutations.
-//
-// TODO(akeshet): Revisit how to make this function an interruptable goroutine-based
-// calculation.
 func (s *Scheduler) RunOnce(ctx context.Context) ([]*Assignment, error) {
 	s.ensureMaps()
 	state := s.State
 	config := s.Config
 	requests := s.prioritizeRequests()
 	var output []*Assignment
+	maybeIdle := true
 
 	// Proceed through multiple passes of the scheduling algorithm, from highest
 	// to lowest priority requests (high priority = low p).
 	for p := int32(0); p < vector.NumPriorities; p++ {
-		// TODO(akeshet): There are a number of ways to optimize this loop eventually.
-		// For instance:
-		// - Bail out if there are no more idle workers and no more
-		//   running jobs beyond a given
 		jobsAtP := requests.forPriority(p)
-		// Step 1: Match any requests to idle workers that have matching
-		// provisionable labels.
-		output = append(output, matchIdleBotsWithLabels(state, jobsAtP)...)
-		// Step 2: Match request to any remaining idle workers, regardless of
-		// provisionable labels.
-		output = append(output, matchIdleBots(state, jobsAtP)...)
+		if maybeIdle {
+			// Step 1: Match any requests to idle workers that have matching
+			// provisionable labels.
+			output = append(output, matchIdleBotsWithLabels(state, jobsAtP)...)
+			// Step 2: Match request to any remaining idle workers, regardless of
+			// provisionable labels.
+			var m []*Assignment
+			m, maybeIdle = matchIdleBots(state, jobsAtP)
+			output = append(output, m...)
+		}
 		// Step 3: Demote (out of this level) or promote (into this level) any
 		// already running tasks that qualify.
 		reprioritizeRunningTasks(state, config, p)
@@ -225,9 +223,12 @@ func (s *Scheduler) RunOnce(ctx context.Context) ([]*Assignment, error) {
 
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
 	// idle workers. The reprioritize and preempt stages do not apply here.
-	freeJobs := requests.forPriority(account.FreeBucket)
-	output = append(output, matchIdleBotsWithLabels(state, freeJobs)...)
-	output = append(output, matchIdleBots(state, freeJobs)...)
+	if maybeIdle {
+		freeJobs := requests.forPriority(account.FreeBucket)
+		output = append(output, matchIdleBotsWithLabels(state, freeJobs)...)
+		m, _ := matchIdleBots(state, freeJobs)
+		output = append(output, m...)
+	}
 
 	return output, nil
 }
@@ -248,7 +249,7 @@ func matchIdleBotsWithLabels(state *State, requestsAtP orderedRequests) []*Assig
 				m := &Assignment{
 					Type:      Assignment_IDLE_WORKER,
 					WorkerId:  wid,
-					RequestId: request.RequestId,
+					RequestId: request.RequestID,
 					Priority:  request.Priority,
 					Time:      state.LastUpdateTime,
 				}
@@ -263,15 +264,9 @@ func matchIdleBotsWithLabels(state *State, requestsAtP orderedRequests) []*Assig
 }
 
 // matchIdleBots matches requests with any idle workers.
-func matchIdleBots(state *State, requestsAtP []prioritizedRequest) []*Assignment {
+func matchIdleBots(state *State, requestsAtP []prioritizedRequest) ([]*Assignment, bool) {
 	var output []*Assignment
-
-	// TODO(akeshet): Use maybeIdle to communicate back to caller that there is no need
-	// to call matchIdleBots again, or to attempt FreeBucket scheduling.
-	// Even though maybeIdle is unused, the logic to compute it is non-trivial
-	// so leaving it in place and suppressing unused variable message.
 	maybeIdle := false
-	var _ = maybeIdle // Drop this once maybeIdle is used.
 
 	idleWorkersIds := make([]string, 0, len(state.Workers))
 	for wid, worker := range state.Workers {
@@ -291,7 +286,7 @@ func matchIdleBots(state *State, requestsAtP []prioritizedRequest) []*Assignment
 		m := &Assignment{
 			Type:      Assignment_IDLE_WORKER,
 			WorkerId:  wid,
-			RequestId: request.RequestId,
+			RequestId: request.RequestID,
 			Priority:  request.Priority,
 			Time:      state.LastUpdateTime,
 		}
@@ -303,7 +298,7 @@ func matchIdleBots(state *State, requestsAtP []prioritizedRequest) []*Assignment
 			maybeIdle = false
 		}
 	}
-	return output
+	return output, maybeIdle
 }
 
 // reprioritizeRunningTasks changes the priority of running tasks by either
@@ -322,38 +317,40 @@ func reprioritizeRunningTasks(state *State, config *Config, priority int32) {
 	// should be demoted immediately to the FreeBucket (probably their account
 	// was deleted while running).
 	for accountID, fullBalance := range state.Balances {
-		// TODO(akeshet): move the body of this loop to own function.
-		accountConfig, ok := config.AccountConfigs[accountID]
-		if !ok {
-			panic(fmt.Sprintf("There was a balance for unknown account %s", accountID))
-		}
-		balance := fullBalance.At(priority)
-		demote := balance < account.DemoteThreshold
-		promote := balance > account.PromoteThreshold
-		if !demote && !promote {
-			continue
-		}
-
-		runningAtP := workersAt(state.Workers, priority, accountID)
-
-		chargeRate := accountConfig.ChargeRate.At(priority) - float64(len(runningAtP))
-
-		switch {
-		case demote && chargeRate < 0:
-			doDemote(state, runningAtP, chargeRate, priority)
-		case promote && chargeRate > 0:
-			runningBelowP := workersBelow(state.Workers, priority, accountID)
-			doPromote(state, runningBelowP, chargeRate, priority)
-		}
+		reprioritizeOneAccount(state, config, priority, accountID, fullBalance)
 	}
 }
 
-// TODO(akeshet): Consider unifying doDemote and doPromote somewhat
-// to reuse more code.
+// reprioritizeOneAccount is a helper for reprioritizeRunningTasks, which
+// implements the logic for reprioritizing jobs from a single account.
+func reprioritizeOneAccount(state *State, config *Config, priority int32, accountID string, fullBalance *vector.Vector) {
+	accountConfig, ok := config.AccountConfigs[accountID]
+	if !ok {
+		panic(fmt.Sprintf("There was a balance for unknown account %s", accountID))
+	}
+	balance := fullBalance.At(priority)
+	demote := balance < account.DemoteThreshold
+	promote := balance > account.PromoteThreshold
+	if !demote && !promote {
+		return
+	}
+
+	runningAtP := workersAt(state.Workers, priority, accountID)
+
+	chargeRate := accountConfig.ChargeRate.At(priority) - float64(len(runningAtP))
+
+	switch {
+	case demote && chargeRate < 0:
+		doDemote(state, runningAtP, chargeRate, priority)
+	case promote && chargeRate > 0:
+		runningBelowP := workersBelow(state.Workers, priority, accountID)
+		doPromote(state, runningBelowP, chargeRate, priority)
+	}
+}
 
 // doDemote is a helper function used by reprioritizeRunningTasks
 // which demotes some jobs (selected from candidates) from priority to priority + 1.
-func doDemote(state *State, candidates []workerWithId, chargeRate float64, priority int32) {
+func doDemote(state *State, candidates []workerWithID, chargeRate float64, priority int32) {
 	sortAscendingCost(candidates)
 
 	numberToDemote := minInt(len(candidates), int(math.Ceil(-chargeRate)))
@@ -365,7 +362,7 @@ func doDemote(state *State, candidates []workerWithId, chargeRate float64, prior
 // doPromote is a helper function use by reprioritizeRunningTasks
 // which promotes some jobs (selected from candidates) from any level > priority
 // to priority.
-func doPromote(state *State, candidates []workerWithId, chargeRate float64, priority int32) {
+func doPromote(state *State, candidates []workerWithID, chargeRate float64, priority int32) {
 	sortDescendingCost(candidates)
 
 	numberToPromote := minInt(len(candidates), int(math.Ceil(chargeRate)))
@@ -376,13 +373,13 @@ func doPromote(state *State, candidates []workerWithId, chargeRate float64, prio
 
 // workersAt is a helper function that returns the workers with a given
 // account id and running.
-func workersAt(ws map[string]*Worker, priority int32, accountID string) []workerWithId {
-	ans := make([]workerWithId, 0, len(ws))
+func workersAt(ws map[string]*Worker, priority int32, accountID string) []workerWithID {
+	ans := make([]workerWithID, 0, len(ws))
 	for wid, worker := range ws {
 		if !worker.isIdle() &&
 			worker.RunningTask.Request.AccountId == accountID &&
 			worker.RunningTask.Priority == priority {
-			ans = append(ans, workerWithId{worker, wid})
+			ans = append(ans, workerWithID{worker, wid})
 		}
 	}
 	return ans
@@ -390,13 +387,13 @@ func workersAt(ws map[string]*Worker, priority int32, accountID string) []worker
 
 // workersBelow is a helper function that returns the workers with a given
 // account id and below a given running.
-func workersBelow(ws map[string]*Worker, priority int32, accountID string) []workerWithId {
-	ans := make([]workerWithId, 0, len(ws))
+func workersBelow(ws map[string]*Worker, priority int32, accountID string) []workerWithID {
+	ans := make([]workerWithID, 0, len(ws))
 	for wid, worker := range ws {
 		if !worker.isIdle() &&
 			worker.RunningTask.Request.AccountId == accountID &&
 			worker.RunningTask.Priority > priority {
-			ans = append(ans, workerWithId{worker, wid})
+			ans = append(ans, workerWithID{worker, wid})
 		}
 	}
 	return ans
@@ -407,7 +404,7 @@ func workersBelow(ws map[string]*Worker, priority int32, accountID string) []wor
 // the account that had been charged for the task.
 func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority int32) []*Assignment {
 	var output []*Assignment
-	candidates := make([]workerWithId, 0, len(state.Workers))
+	candidates := make([]workerWithID, 0, len(state.Workers))
 	// Accounts that are already running a lower priority job are not
 	// permitted to preempt jobs at this priority. This is to prevent a type
 	// of thrashing that may occur if an account is unable to promote jobs to
@@ -416,7 +413,7 @@ func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority in
 	bannedAccounts := make(map[string]bool)
 	for wid, worker := range state.Workers {
 		if !worker.isIdle() && worker.RunningTask.Priority > priority {
-			candidates = append(candidates, workerWithId{worker, wid})
+			candidates = append(candidates, workerWithID{worker, wid})
 			bannedAccounts[worker.RunningTask.Request.AccountId] = true
 		}
 	}
@@ -441,7 +438,7 @@ func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority in
 		mut := &Assignment{
 			Type:        Assignment_PREEMPT_WORKER,
 			Priority:    priority,
-			RequestId:   request.RequestId,
+			RequestId:   request.RequestID,
 			TaskToAbort: candidate.worker.RunningTask.RequestId,
 			WorkerId:    candidate.id,
 			Time:        state.LastUpdateTime,

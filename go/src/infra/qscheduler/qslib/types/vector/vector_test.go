@@ -83,8 +83,8 @@ func TestArithmetic(t *testing.T) {
 		{*New(1, 2, 3), *New(4, 5, 6), *New(5, 7, 9), *New(-3, -3, -3)},
 	}
 	for _, c := range cases {
-		actualPlus := c.A.Plus(c.B)
-		actualMinus := c.A.Minus(c.B)
+		actualPlus := c.A.Add(c.B)
+		actualMinus := c.A.Sub(c.B)
 		if !actualPlus.Equal(c.ExpectPlus) {
 			t.Errorf("%v + %v = %v, want %v", c.A, c.B, actualPlus, c.ExpectPlus)
 		}

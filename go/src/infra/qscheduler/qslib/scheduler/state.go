@@ -242,7 +242,7 @@ func (s *State) validateAssignment(m *Assignment) {
 // exists).
 func (s *State) refundAccount(accountID string, cost vector.Vector) {
 	if _, ok := s.Balances[accountID]; ok {
-		bal := s.Balances[accountID].Plus(cost)
+		bal := s.Balances[accountID].Add(cost)
 		s.Balances[accountID] = &bal
 	}
 }
@@ -251,7 +251,7 @@ func (s *State) refundAccount(accountID string, cost vector.Vector) {
 // exists).
 func (s *State) chargeAccount(accountID string, cost vector.Vector) {
 	if _, ok := s.Balances[accountID]; ok {
-		bal := s.Balances[accountID].Minus(cost)
+		bal := s.Balances[accountID].Sub(cost)
 		s.Balances[accountID] = &bal
 	}
 }
