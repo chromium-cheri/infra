@@ -22,6 +22,30 @@
       "revId": "52844a144e9ba21228fa252eb00f6655ab4796c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20134ad6_5c62b201",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:19:57Z",
+      "side": 0,
+      "message": "probably left over from when this CL had a server side handler that expected this field. rm is fine",
+      "parentUuid": "bc5d07f4_c1fc57dc",
+      "range": {
+        "startLine": 222,
+        "startChar": 50,
+        "endLine": 222,
+        "endChar": 79
+      },
+      "revId": "52844a144e9ba21228fa252eb00f6655ab4796c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
