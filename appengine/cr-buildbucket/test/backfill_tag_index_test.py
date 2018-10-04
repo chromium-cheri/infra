@@ -28,10 +28,13 @@ class BackfillTagIndexTest(testing.AppengineTestCase):
   def test_process(self):
     builds = [
         model.Build(
-            id=i, bucket='chromium', tags=[
+            id=i,
+            project='chromium',
+            bucket='luci.chromium.try',
+            tags=[
                 'buildset:%d' % (i % 3),
                 'a:b',
-            ]
+            ],
         ) for i in xrange(50, 60)
     ]
 
@@ -40,13 +43,13 @@ class BackfillTagIndexTest(testing.AppengineTestCase):
     backfill_tag_index._enqueue_flush_entries.assert_called_with(
         'buildset', {
             '0': [
-                ['chromium', 51],
-                ['chromium', 54],
+                [51, 'chromium/try', 'luci.chromium.try'],
+                [54, 'chromium/try', 'luci.chromium.try'],
             ],
-            '1': [['chromium', 52]],
+            '1': [[52, 'chromium/try', 'luci.chromium.try']],
             '2': [
-                ['chromium', 50],
-                ['chromium', 53],
+                [50, 'chromium/try', 'luci.chromium.try'],
+                [53, 'chromium/try', 'luci.chromium.try'],
             ],
         }
     )
@@ -55,23 +58,35 @@ class BackfillTagIndexTest(testing.AppengineTestCase):
     search.TagIndex(
         id='buildset:0',
         entries=[
-            search.TagIndexEntry(bucket='chormium', build_id=51),
+            search.TagIndexEntry(
+                build_id=51,
+                bucket_id='chromium/try',
+                bucket='luci.chromium.try',
+            ),
         ]
     ).put()
     search.TagIndex(
         id='buildset:2',
         entries=[
-            search.TagIndexEntry(bucket='chormium', build_id=1),
-            search.TagIndexEntry(bucket='chormium', build_id=100),
+            search.TagIndexEntry(
+                build_id=1,
+                bucket_id='chromium/try',
+                bucket='luci.chromium.try',
+            ),
+            search.TagIndexEntry(
+                build_id=100,
+                bucket_id='chromium/try',
+                bucket='luci.chromium.try',
+            ),
         ]
     ).put()
 
     backfill_tag_index._flush_entries(
         'buildset',
         {
-            '0': [['chromium', 51]],
-            '1': [['chromium', 52]],
-            '2': [['chromium', 50]],
+            '0': [[51, 'chromium/try', 'luci.chromium.try']],
+            '1': [[52, 'chromium/try', 'luci.chromium.try']],
+            '2': [[50, 'chromium/try', 'luci.chromium.try']],
         },
     )
 
@@ -105,9 +120,9 @@ class BackfillTagIndexTest(testing.AppengineTestCase):
       backfill_tag_index._flush_entries(
           'buildset',
           {
-              '0': [['chromium', 51]],
-              '1': [['chromium', 52]],
-              '2': [['chromium', 50]],
+              '0': [[51, 'chromium/try', 'chromium']],
+              '1': [[52, 'chromium/try', 'chromium']],
+              '2': [[50, 'chromium/try', 'chromium']],
           },
       )
 
@@ -122,13 +137,13 @@ class BackfillTagIndexTest(testing.AppengineTestCase):
     self.assertEqual(idx2.entries[0].build_id, 50)
 
     backfill_tag_index._enqueue_flush_entries.assert_called_with(
-        'buildset', {'1': [['chromium', 52]]}
+        'buildset', {'1': [[52, 'chromium/try', 'chromium']]}
     )
 
   def test_flush_entries_too_many(self):
     backfill_tag_index._flush_entries(
         'buildset',
-        {'0': [['chromium', i] for i in xrange(1, 2001)]},
+        {'0': [[i, 'chromium/try', 'chromium'] for i in xrange(1, 2001)]},
     )
 
     idx0 = search.TagIndex.get_by_id('buildset:0')

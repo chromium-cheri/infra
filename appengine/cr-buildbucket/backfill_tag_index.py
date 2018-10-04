@@ -45,7 +45,7 @@ def _process_builds(builds, tag_key, entry_limit):
     for t in b.tags:
       k, v = buildtags.parse(t)
       if k == tag_key:
-        new_entries[v].append([b.bucket, b.key.id()])
+        new_entries[v].append([b.key.id(), b.bucket_id, b.bucket])
         entry_count += 1
         if entry_count >= entry_limit:
           break
@@ -69,7 +69,7 @@ def _enqueue_flush_entries(tag_key, new_entries):  # pragma: no cover
 def _flush_entries(tag_key, new_entries):
   """Adds new entries to TagIndex entities.
 
-  new_entries is {tag_value: [[bucket, build_id]]}.
+  new_entries is {tag_value: [[build_id, bucket_id, bucket]]}.
   """
   logging.info(
       'flushing %d tag entries in %d TagIndex entities for tag key %s',
@@ -105,7 +105,7 @@ def _flush_entries(tag_key, new_entries):
 def _add_index_entries_async(tag, entries):
   """Adds TagIndexEntries to one TagIndex.
 
-  entries is [[bucket, build_id]].
+  entries is [[build_id, bucket_id, bucket]].
 
   Returns True if made changes.
   """
@@ -117,7 +117,7 @@ def _add_index_entries_async(tag, entries):
 
   existing = {e.build_id for e in idx.entries}
   added = False
-  for bucket, build_id in entries:
+  for build_id, bucket_id, bucket in entries:
     if build_id not in existing:
       if len(idx.entries) >= search.TagIndex.MAX_ENTRY_COUNT:
         logging.warning((
@@ -129,7 +129,13 @@ def _add_index_entries_async(tag, entries):
         yield idx.put_async()
         raise ndb.Return(True)
 
-      idx.entries.append(search.TagIndexEntry(bucket=bucket, build_id=build_id))
+      idx.entries.append(
+          search.TagIndexEntry(
+              build_id=build_id,
+              bucket_id=bucket_id,
+              bucket=bucket,
+          )
+      )
       added = True
   if not added:
     raise ndb.Return(False)
