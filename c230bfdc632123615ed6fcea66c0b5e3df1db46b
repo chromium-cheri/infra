@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b71d4594_feac32eb",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fb6d16_570f2559",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 13
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eece89ec_372fee8f",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5319c0_721da70f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:48:17Z",
+      "side": 1,
+      "message": "Done in this and following CL.",
+      "parentUuid": "eece89ec_372fee8f",
+      "range": {
+        "startLine": 234,
+        "startChar": 43,
+        "endLine": 234,
+        "endChar": 45
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "11dab610_139278e5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f209cf_cdbdba04",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9239c522_93c9bd4c",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a5cab7_f55f4085",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9239c522_93c9bd4c",
+      "revId": "c230bfdc632123615ed6fcea66c0b5e3df1db46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
