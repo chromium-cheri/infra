@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e8088b9_c4ed1764",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c499e2c2_71ae6b95",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 80
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "605d74d3_74b03afc",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1965c443_307e08cb",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605d74d3_74b03afc",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "63881e98_aeceb33e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4746777_6eb441a5",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d23da4e3_877eecaa",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa17865_d2287352",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done. This name is still in flux though.",
+      "parentUuid": "d23da4e3_877eecaa",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "ad970a52_a5af615f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fae5f35_cb5c55ec",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f7ed910_75c1b2d1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "The noun causes those verbs to happen. Reworded a bit to clarify.",
+      "parentUuid": "97bd61c2_090241b3",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 76
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78817c61_07333b83",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 5
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5418890f_31aec98f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78817c61_07333b83",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 29
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fe7596_1113cead",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 5
@@ -174,6 +342,30 @@
       "writtenOn": "2018-10-04T00:42:13Z",
       "side": 1,
       "message": "Is there a reason to use a variadic param here instead of a slice?",
+      "range": {
+        "startLine": 202,
+        "startChar": 40,
+        "endLine": 202,
+        "endChar": 63
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d784870e_3279752e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Most of the test code will call Notify with a single update. This syntax makes it a little less verbose to do so. I\u0027m not overly attached to it though, if you object.",
+      "parentUuid": "35fe7596_1113cead",
       "range": {
         "startLine": 202,
         "startChar": 40,
@@ -203,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "48a73c6e_68b2f028",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "e7c59427_870525ef",
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44603534_7f908b77",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
         "patchSetId": 5
@@ -217,6 +427,24 @@
       "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58744ed_fdb85d0d",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44603534_7f908b77",
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "651f342a_06195581",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7594b7b4_81a16f14",
+      "range": {
+        "startLine": 64,
+        "startChar": 73,
+        "endLine": 64,
+        "endChar": 75
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c36f122_c190d2d1",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/assignment.go",
         "patchSetId": 5
@@ -257,6 +509,24 @@
       "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882bc0c2_eb63f65e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/assignment.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Agreed. Needs to be handled more gracefully, but I want to flesh out the swarming/reconciler/scheduler interaction a bit first to figure how out. Added a TODO.",
+      "parentUuid": "1c36f122_c190d2d1",
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +550,30 @@
       "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1881850_85a1ff1b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/assignment.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T18:09:58Z",
+      "side": 1,
+      "message": "Oops, this came from development on a parallel branch.",
+      "parentUuid": "9fc00c3e_d53cef70",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "aead6a2737872afb6551ac36b022df8ec56ee4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
