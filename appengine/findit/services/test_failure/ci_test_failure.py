@@ -91,6 +91,8 @@ def _StartTestLevelCheckForFirstFailure(master_name, builder_name, build_number,
       test_results_service.GetFailedTestsInformationFromTestResult(
           test_results_object))
 
+  print failed_test_log, reliable_failed_tests
+
   _SaveIsolatedResultToStep(master_name, builder_name, build_number, step_name,
                             failed_test_log)
   return _InitiateTestLevelFirstFailure(reliable_failed_tests, failed_step)
