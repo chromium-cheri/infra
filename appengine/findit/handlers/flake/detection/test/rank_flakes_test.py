@@ -8,6 +8,7 @@ import mock
 import webapp2
 
 from handlers.flake.detection import rank_flakes
+from libs import time_util
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
 from waterfall.test.wf_testcase import WaterfallTestCase
@@ -60,9 +61,13 @@ class RankFlakesTest(WaterfallTestCase):
     self.flake1_dict['flake_issue'] = self.flake_issue.to_dict()
     self.flake1_dict['flake_issue']['issue_link'] = FlakeIssue.GetLinkForIssue(
         self.flake_issue.monorail_project, self.flake_issue.issue_id)
+    self.flake1_dict['last_occurred_time'] = time_util.FormatDatetime(
+        self.flake1_dict['last_occurred_time'])
 
     self.flake3_dict = self.flake3.to_dict()
     self.flake3_dict['flake_urlsafe_key'] = self.flake3.key.urlsafe()
+    self.flake3_dict['last_occurred_time'] = time_util.FormatDatetime(
+        self.flake3_dict['last_occurred_time'])
 
   def testRankFlakes(self):
     response = self.test_app.get(
