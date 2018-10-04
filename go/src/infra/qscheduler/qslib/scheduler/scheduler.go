@@ -153,6 +153,35 @@ func (s *Scheduler) MarkIdle(id string, labels task.LabelSet) {
 	s.state.Workers[id] = &Worker{Labels: labels}
 }
 
+// Enforce ensures that the scheduler's state is consistent with the given
+// worker running the given request.
+//
+// If scheduler's state is inconsistent with this, then scheduler will remove the
+// inconsistency by deleting:
+//  - its records about that worker and that request
+//  - its records about any worker previously believed to be running the task
+//    or task believed to be running on that worker.
+func (s *Scheduler) Enforce(workerID string, requestID string) {
+	s.state.enforce(workerID, requestID)
+}
+
+// enforce is a helper that implements Scheduler.Enforce for a given State.
+func (s *State) enforce(workerID string, requestID string) {
+	var allegedRequest string
+	if w, ok := s.Workers[workerID]; ok {
+		allegedRequest = w.RunningTask.RequestId
+	}
+
+	allegedWorker := s.RunningCache[requestID]
+
+	if allegedWorker != workerID || allegedRequest != requestID {
+		delete(s.Workers, workerID)
+		delete(s.Workers, allegedWorker)
+		delete(s.Requests, requestID)
+		s.regenCache()
+	}
+}
+
 // RunOnce performs a single round of the quota scheduler algorithm
 // on a given state and config, and returns a slice of state mutations.
 func (s *Scheduler) RunOnce() []*Assignment {
@@ -192,6 +221,7 @@ func (s *Scheduler) RunOnce() []*Assignment {
 		output = append(output, m...)
 	}
 
+	state.regenCache()
 	return output
 }
 
@@ -410,6 +440,14 @@ func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority in
 		cI++
 	}
 	return output
+}
+
+// regenCache recomputes and stores the RunningTask cache.
+func (state *State) regenCache() {
+	state.RunningCache = make(map[string]string)
+	for wid, req := range state.Workers {
+		state.RunningCache[req.RunningTask.RequestId] = wid
+	}
 }
 
 // minInt returns the lesser of two integers.
