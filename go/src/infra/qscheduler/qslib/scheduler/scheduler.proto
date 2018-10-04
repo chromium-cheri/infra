@@ -33,6 +33,11 @@ message Worker {
   // RunningTask is, if non-nil, the task that is currently running on the
   // worker.
   task.Run running_task = 2;
+
+  // ConfirmedTime is the most recent time at which the Worker state was
+  // provided or confirmed by external authority (via a call to Notify or
+  // MarkIdle).
+  google.protobuf.Timestamp confirmed_time = 4;
 }
 
 // State represents the overall state of a quota scheduler worker pool,
@@ -40,9 +45,9 @@ message Worker {
 // configuration information. The state is expected to be updated frequently,
 // on each scheduler tick.
 message State {
-  // Requests that are waiting to be assigned to a worker, keyed by
-  // request id.
-  map<string, task.Request> requests = 1;
+  // QueuedRequests is the set of Requests that are waiting to be assigned to a
+  // worker, keyed by request id.
+  map<string, task.Request> queued_requests = 1;
 
   // Balance of all quota accounts for this pool, keyed by account id.
   map<string, vector.Vector> balances = 2;
@@ -53,6 +58,13 @@ message State {
   // LastUpdateTime is the last time at which UpdateTime was called on a scheduler,
   // and corresponds to the when the quota account balances were updated.
   google.protobuf.Timestamp last_update_time = 4;
+
+  // RunningRequestsCache should be treated as private and unexported.
+  //
+  // It is logically the inverse of Workers, a map from request id to worker id
+  // for running tasks. This is used to optimize certain lookups, however
+  // Workers is the authoritative source.
+  map<string, string> running_requests_cache = 5;
 }
 
 // Config represents configuration information about the behavior of accounts
