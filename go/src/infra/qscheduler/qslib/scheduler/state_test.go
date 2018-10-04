@@ -17,12 +17,97 @@ package scheduler
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/kylelemons/godebug/pretty"
 
+	"infra/qscheduler/qslib/tutils"
 	"infra/qscheduler/qslib/types/task"
 	"infra/qscheduler/qslib/types/vector"
 )
+
+// TestNotify tests that the Notify method behaves as expected.
+func TestNotify(t *testing.T) {
+	tm0 := time.Unix(0, 0)
+	tm1 := tm0.Add(1)
+	tm2 := tm1.Add(1)
+	state := &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{
+				ConfirmedTime: tutils.TimestampProto(tm1),
+				RunningTask: &task.Run{
+					RequestId: "r1",
+					Request:   &task.Request{ConfirmedTime: tutils.TimestampProto(tm1)},
+				},
+			},
+		},
+	}
+	state.regenCache()
+	backup := state.Clone()
+
+	// Backward in time updates should be ignored.
+	want := state.Clone()
+	state.notify("w1", "", tm0)
+	assertStateEqual(t, "ignored idle worker update", state, want)
+	state.notify("", "r1", tm0)
+	assertStateEqual(t, "ignored idle request update", state, want)
+	state.notify("w2", "r1", tm0)
+	assertStateEqual(t, "ignored wrong worker update", state, want)
+	state.notify("w1", "r2", tm0)
+	assertStateEqual(t, "ignored wrong request update", state, want)
+
+	// Forward in time updates should be respected.
+
+	// Notification of already known match, should only update timestamps.
+	state = backup.Clone()
+	want = state.Clone()
+	tp2 := tutils.TimestampProto(tm2)
+	want.Workers["w1"].RunningTask.Request.ConfirmedTime = tp2
+	want.Workers["w1"].ConfirmedTime = tp2
+	state.notify("w1", "r1", tm2)
+	assertStateEqual(t, "forward update of known match", state, want)
+
+	// Notification of wrong worker for request should delete both worker and request.
+	state = backup.Clone()
+	want = NewState()
+	state.notify("w2", "r1", tm2)
+	assertStateEqual(t, "forward update of wrong worker for request", state, want)
+
+	// Notification of idle worker for request should be equivalent to state with
+	// idle worker.
+	state = backup.Clone()
+	want = NewState()
+	want.markIdle("w1", []string{}, tm2)
+	state.notify("w1", "", tm2)
+	assertStateEqual(t, "forward update of idle worker", state, want)
+
+	// Notification of idle request should be equivalent to state with enqueued
+	// request.
+	state = backup.Clone()
+	want = NewState()
+	want.addRequest("r1", &task.Request{ConfirmedTime: tutils.TimestampProto(tm2)}, tm2)
+	state.notify("", "r1", tm2)
+	assertStateEqual(t, "forward update of idle request", state, want)
+
+}
+
+// stateAtTime is a testing helper that creates an initialized but empty
+//  State instance with the given time as its LastAccountUpdate time.
+func stateAtTime(t time.Time) *State {
+	s := NewState()
+	s.LastUpdateTime = tutils.TimestampProto(t)
+	return s
+}
+
+// Helper method to assert that two State instances are deeply equal.
+func assertStateEqual(t *testing.T, desc string, got *State, want *State) {
+	t.Helper()
+	got.regenCache()
+	want.regenCache()
+	if diff := pretty.Compare(got, want); diff != "" {
+		t.Errorf(fmt.Sprintf("Case [%s] unexpected state diff (-got +want): %s", desc, diff))
+	}
+}
 
 // TestApplyIdleAssignment tests that Apply for IDLE_WORKER behaves correctly.
 func TestApplyIdleAssignment(t *testing.T) {
