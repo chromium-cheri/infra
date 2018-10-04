@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "b1889d4e_7d065e68",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Do you want to use async/await?\nThat would allow using try/catch, which would be more readable and extensible:\n\nasync sendJSON() {\n  try {\n    await fetch(...);\n  } catch (error) {\n    console.error(error);\n    // Maybe someday display error to the user or record error via Google Analytics...\n  }\n}",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eebf4c6_bdb0f528",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
@@ -99,6 +116,23 @@
       "writtenOn": "2018-10-04T16:15:16Z",
       "side": 1,
       "message": "style nit: split this line up, and space between ...(even) and  {...",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc9ef19_29264809",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Would it help to split this logic and subtemplate to a helper method?",
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -162,6 +196,57 @@
     },
     {
       "key": {
+        "uuid": "f1109a7f_e2347466",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Would it be possible to re-render instead of reload?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f77e64_55b8e1c2",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Apologies if this is a dumb question, but why are there two backticks here?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a04a1ed_09aaf910",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Maybe split this to a helper method?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "779bddda_fa09b52b",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
         "patchSetId": 16
@@ -179,6 +264,46 @@
     },
     {
       "key": {
+        "uuid": "1e820258_c70463bb",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Maybe split this to a helper method?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67bb13d_4fef068a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "There are a lot of backticks here. I tried to read this for a few minutes and gave up. I\u0027m not sure if fixing indentation will be enough. Please consider using helper methods.",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f06bf22_07ffea63",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
         "patchSetId": 16
@@ -190,6 +315,29 @@
       "writtenOn": "2018-10-04T16:15:16Z",
       "side": 1,
       "message": "same comment as before re: indentation",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1a638f_70a44057",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-04T18:29:47Z",
+      "side": 1,
+      "message": "Wow.",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 104,
+        "endChar": 14
+      },
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
