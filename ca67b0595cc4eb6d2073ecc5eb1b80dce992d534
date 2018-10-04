@@ -22,6 +22,30 @@
       "revId": "ca67b0595cc4eb6d2073ecc5eb1b80dce992d534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d669b3_39fb5d42",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T17:32:39Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "114db1ad_c2970a31",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 46
+      },
+      "revId": "ca67b0595cc4eb6d2073ecc5eb1b80dce992d534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
