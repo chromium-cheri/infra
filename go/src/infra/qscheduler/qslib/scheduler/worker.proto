@@ -33,5 +33,9 @@ message Worker {
   // RunningTask is, if non-nil, the task that is currently running on the
   // worker.
   task.Run running_task = 2;
+
+  // ConfirmedIdleTime is the most recent time at which the Worker state was
+  // confirmed as idle by external authority (via a call to MarkIdle).
+  google.protobuf.Timestamp confirmed_idle_time = 3;
 }
 
