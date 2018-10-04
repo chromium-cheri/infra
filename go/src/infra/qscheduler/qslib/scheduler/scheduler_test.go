@@ -39,7 +39,7 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 				"w0": NewWorker(),
 				"w1": &Worker{Labels: []string{"label1"}},
 			},
-			Requests: map[string]*task.Request{
+			QueuedRequests: map[string]*task.Request{
 				"t1": &task.Request{AccountId: "a1", Labels: []string{"label1"}},
 				"t2": &task.Request{AccountId: "a1", Labels: []string{"label2"}},
 			},
@@ -81,30 +81,34 @@ func TestSchedulerReprioritize(t *testing.T) {
 			Workers: map[string]*Worker{
 				"w1": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r1",
 					},
 				},
 				"w2": &Worker{
 					RunningTask: &task.Run{
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r2",
 					},
 				},
 				"w3": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r3",
 					},
 				},
 				"w4": &Worker{
 					RunningTask: &task.Run{
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r4",
 					},
 				},
 			},
@@ -119,6 +123,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 	expects := s.state.Clone()
 	expects.Workers["w2"].RunningTask.Priority = 1
 	expects.Workers["w3"].RunningTask.Priority = 1
+	expects.regenCache()
 
 	muts := s.RunOnce()
 
@@ -126,9 +131,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 		t.Errorf("Unexpected muts, got %s want {}", muts)
 	}
 
-	if diff := pretty.Compare(s.state, expects); diff != "" {
-		t.Errorf(fmt.Sprintf("Unexpected state diff (-got +want): %s", diff))
-	}
+	assertStateEqual(t, "reprioritize", s.state, expects)
 }
 
 // TestPreempt tests that the scheduler correctly preempts lower priority jobs
@@ -149,7 +152,7 @@ func TestSchedulerPreempt(t *testing.T) {
 						"a1": vector.New(),
 						"a2": vector.New(1),
 					},
-					Requests: map[string]*task.Request{
+					QueuedRequests: map[string]*task.Request{
 						"t1": &task.Request{AccountId: "a2"},
 					},
 					Workers: map[string]*Worker{
@@ -191,7 +194,7 @@ func TestSchedulerPreempt(t *testing.T) {
 						// thus is banned from preempting jobs.
 						"a2": vector.New(0.9 * account.PromoteThreshold),
 					},
-					Requests: map[string]*task.Request{
+					QueuedRequests: map[string]*task.Request{
 						"t1": &task.Request{AccountId: "a1"},
 						"t2": &task.Request{AccountId: "a2"},
 					},
@@ -392,12 +395,137 @@ func TestUpdateBalance(t *testing.T) {
 
 // TestAddRequest ensures that AddRequest enqueues a request.
 func TestAddRequest(t *testing.T) {
+	tm := time.Unix(0, 0)
 	s := New()
 	r := &task.Request{}
-	s.AddRequest("r1", r)
-	if s.state.Requests["r1"] != r {
+	s.AddRequest("r1", r, tm)
+	if s.state.QueuedRequests["r1"] != r {
 		t.Errorf("AddRequest did not enqueue request.")
 	}
+}
+
+// TestMarkIdle tests that a new worker is marked idle by MarkIdle, and that
+// a subsequent updates to it are only respected if their timestamp is newer
+// that the previous one.
+func TestMarkIdle(t *testing.T) {
+	// Previously unknown worker should be marked as idle.
+	tm := time.Unix(1, 1)
+	state := NewState()
+	state.markIdle("w1", []string{"lab1"}, tm)
+	want := &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{Labels: []string{"lab1"}, ConfirmedTime: tutils.TimestampProto(tm)}},
+	}
+	assertStateEqual(t, "new idle worker", state, want)
+
+	// Forward in time update should be respected.
+	tm2 := tm.Add(1)
+	state.markIdle("w1", []string{"lab2"}, tm2)
+	want = &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{Labels: []string{"lab2"}, ConfirmedTime: tutils.TimestampProto(tm2)}},
+	}
+	assertStateEqual(t, "updated idle worker", state, want)
+
+	// Backward in time update should be ignored.
+	state.markIdle("w1", []string{"lab3"}, tm)
+	assertStateEqual(t, "ignored update to idle worker", state, want)
+}
+
+// TestMarkRunningWorkerIdle tests that a previously running worker can be
+// marked idle.
+func TestMarkRunningWorkerIdle(t *testing.T) {
+	tm0 := time.Unix(0, 0)
+	tm1 := tm0.Add(1)
+	tm2 := tm1.Add(1)
+
+	state := &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{
+				ConfirmedTime: tutils.TimestampProto(tm1),
+				RunningTask:   &task.Run{RequestId: "r1", Request: &task.Request{}},
+			},
+		},
+	}
+	state.regenCache()
+
+	// Backward in time update should be ignored.
+	want := state.Clone()
+	state.markIdle("w1", []string{"lab1"}, tm0)
+	assertStateEqual(t, "backward update to running worker", state, want)
+
+	// Forward in time update should be respected.
+	state.markIdle("w1", []string{"lab1"}, tm2)
+	want = &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{Labels: []string{"lab1"}, ConfirmedTime: tutils.TimestampProto(tm2)}},
+	}
+	assertStateEqual(t, "forward update to running worker", state, want)
+}
+
+// TestNotify tests that the Notify method behaves as expected.
+func TestNotify(t *testing.T) {
+	tm0 := time.Unix(0, 0)
+	tm1 := tm0.Add(1)
+	tm2 := tm1.Add(1)
+	state := &State{
+		Workers: map[string]*Worker{
+			"w1": &Worker{
+				ConfirmedTime: tutils.TimestampProto(tm1),
+				RunningTask: &task.Run{
+					RequestId: "r1",
+					Request:   &task.Request{ConfirmedTime: tutils.TimestampProto(tm1)},
+				},
+			},
+		},
+	}
+	state.regenCache()
+	backup := state.Clone()
+
+	// Backward in time updates should be ignored.
+	want := state.Clone()
+	state.notify("w1", "", tm0)
+	assertStateEqual(t, "ignored idle worker update", state, want)
+	state.notify("", "r1", tm0)
+	assertStateEqual(t, "ignored idle request update", state, want)
+	state.notify("w2", "r1", tm0)
+	assertStateEqual(t, "ignored wrong worker update", state, want)
+	state.notify("w1", "r2", tm0)
+	assertStateEqual(t, "ignored wrong request update", state, want)
+
+	// Forward in time updates should be respected.
+
+	// Notification of already known match, should only update timestamps.
+	state = backup.Clone()
+	want = state.Clone()
+	tp2 := tutils.TimestampProto(tm2)
+	want.Workers["w1"].RunningTask.Request.ConfirmedTime = tp2
+	want.Workers["w1"].ConfirmedTime = tp2
+	state.notify("w1", "r1", tm2)
+	assertStateEqual(t, "forward update of known match", state, want)
+
+	// Notification of wrong worker for request should delete both worker and request.
+	state = backup.Clone()
+	want = NewState()
+	state.notify("w2", "r1", tm2)
+	assertStateEqual(t, "forward update of wrong worker for request", state, want)
+
+	// Notification of idle worker for request should be equivalent to state with
+	// idle worker.
+	state = backup.Clone()
+	want = NewState()
+	want.markIdle("w1", []string{}, tm2)
+	state.notify("w1", "", tm2)
+	assertStateEqual(t, "forward update of idle worker", state, want)
+
+	// Notification of idle request should be equivalent to state with enqueued
+	// request.
+	state = backup.Clone()
+	want = NewState()
+	want.addRequest("r1", &task.Request{ConfirmedTime: tutils.TimestampProto(tm2)}, tm2)
+	state.notify("", "r1", tm2)
+	assertStateEqual(t, "forward update of idle request", state, want)
+
 }
 
 // stateAtTime is a testing helper that creates an initialized but empty
@@ -406,4 +534,14 @@ func stateAtTime(t time.Time) *State {
 	s := NewState()
 	s.LastUpdateTime = tutils.TimestampProto(t)
 	return s
+}
+
+// Helper method to assert that two State instances are deeply equal.
+func assertStateEqual(t *testing.T, desc string, got *State, want *State) {
+	t.Helper()
+	got.regenCache()
+	want.regenCache()
+	if diff := pretty.Compare(got, want); diff != "" {
+		t.Errorf(fmt.Sprintf("Case [%s] unexpected state diff (-got +want): %s", desc, diff))
+	}
 }

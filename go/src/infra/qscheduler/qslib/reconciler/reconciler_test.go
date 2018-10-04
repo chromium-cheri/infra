@@ -113,7 +113,7 @@ func TestQueuedAssignment(t *testing.T) {
 	assertAssignments(t, "Post-assignment call for w1", got, want)
 }
 
-// TestNotifyNewTask ensures that Notify for a NEW task results in that task
+/*// TestNotifyNewTask ensures that Notify for a NEW task results in that task
 // being enqueued, and later scheduled.
 func TestNotifyNewTask(t *testing.T) {
 	r := New()
@@ -129,3 +129,4 @@ func TestNotifyNewTask(t *testing.T) {
 	want := []Assignment{Assignment{"w1", "r1"}}
 	assertAssignments(t, "New task", got, want)
 }
+*/
