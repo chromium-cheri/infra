@@ -81,30 +81,34 @@ func TestSchedulerReprioritize(t *testing.T) {
 			Workers: map[string]*Worker{
 				"w1": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r1",
 					},
 				},
 				"w2": &Worker{
 					RunningTask: &task.Run{
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r2",
 					},
 				},
 				"w3": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r3",
 					},
 				},
 				"w4": &Worker{
 					RunningTask: &task.Run{
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r4",
 					},
 				},
 			},
@@ -119,6 +123,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 	expects := s.state.Clone()
 	expects.Workers["w2"].RunningTask.Priority = 1
 	expects.Workers["w3"].RunningTask.Priority = 1
+	expects.regenCache()
 
 	muts := s.RunOnce()
 
@@ -126,6 +131,8 @@ func TestSchedulerReprioritize(t *testing.T) {
 		t.Errorf("Unexpected muts, got %s want {}", muts)
 	}
 
+	s.state.regenCache()
+	expects.regenCache()
 	if diff := pretty.Compare(s.state, expects); diff != "" {
 		t.Errorf(fmt.Sprintf("Unexpected state diff (-got +want): %s", diff))
 	}
@@ -397,6 +404,96 @@ func TestAddRequest(t *testing.T) {
 	s.AddRequest("r1", r)
 	if s.state.Requests["r1"] != r {
 		t.Errorf("AddRequest did not enqueue request.")
+	}
+}
+
+// TestEnforce tests that the enforce method deletes inconsistent records
+// correctly.
+func TestEnforce(t *testing.T) {
+	// Helper method to create test State instances with given set of |idle| workers,
+	// given set of |queued| requests, and set of running tasks (w*, r*) based on the
+	// elements of |running|.
+	stateWith := func(idle []string, queued []string, running []string) *State {
+		s := NewState()
+		for _, i := range idle {
+			s.Workers[i] = &Worker{}
+		}
+		for _, q := range queued {
+			s.Requests[q] = &task.Request{}
+		}
+		for _, r := range running {
+			wid := "w" + r
+			rid := "r" + r
+			s.Workers[wid] = &Worker{RunningTask: &task.Run{RequestId: rid}}
+		}
+		return s
+	}
+
+	// Helper method to assert that two State instances are deeply equal.
+	assert := func(t *testing.T, desc string, got *State, want *State) {
+		t.Helper()
+		got.regenCache()
+		want.regenCache()
+		if diff := pretty.Compare(got, want); diff != "" {
+			t.Errorf(fmt.Sprintf("Case [%s] unexpected state diff (-got +want): %s", desc, diff))
+		}
+	}
+
+	cases := []struct {
+		name   string
+		before *State
+		after  *State
+		wid    string
+		rid    string
+	}{
+		{
+			"correct pair",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"w2",
+			"r2",
+		},
+		{
+			"irrelevant pair",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			"wOther",
+			"rOther",
+		},
+		{
+			"unexpectedly non-idle worker, incorrect unknown request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{"r1"}, []string{"2"}),
+			"w1",
+			"rOther",
+		},
+		{
+			"unexpectedly non-idle, incorrect known request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{}, []string{"2"}),
+			"w1",
+			"r1",
+		},
+		{
+			"incorrect worker for known request",
+			stateWith([]string{"w1"}, []string{"r1"}, []string{"2"}),
+			stateWith([]string{}, []string{"r1"}, []string{}),
+			"w1",
+			"r2",
+		},
+		{
+			"mis-assigned worker and request",
+			stateWith([]string{}, []string{}, []string{"1", "2"}),
+			NewState(),
+			"w1",
+			"r2",
+		},
+	}
+
+	for _, c := range cases {
+		c.before.regenCache()
+		c.before.enforce(c.wid, c.rid)
+		assert(t, c.name, c.before, c.after)
 	}
 }
 

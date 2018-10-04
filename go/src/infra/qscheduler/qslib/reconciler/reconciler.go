@@ -129,6 +129,10 @@ type Scheduler interface {
 	// AddRequest adds a task request to the queue.
 	AddRequest(id string, request *task.Request)
 
+	// Enforce ensures that scheduler's state is consistent with the given
+	// worker running the given request.
+	Enforce(workerID string, requestID string)
+
 	// TODO(akeshet): Add the following calls to interface and implementations:
 	//   - ForgetWorker: Inform scheduler to stop tracking state of a given worker,
 	//     because it no longer belongs to that scheduler or is running work that
