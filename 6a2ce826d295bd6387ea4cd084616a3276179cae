@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6aa9d94d_cd6375d2",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:53:52Z",
+      "side": 1,
+      "message": "How about WorkerRequest?\n\nReusing this type makes the test code simpler and more readable.",
+      "parentUuid": "4a2dc1e4_58dd1710",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5010e67_a6f4d6fd",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5870567_97492132",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5010e67_a6f4d6fd",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 13
+      },
+      "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7cecbbcd_fc880c17",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabf94d7_a4c36fc4",
+      "range": {
+        "startLine": 244,
+        "startChar": 42,
+        "endLine": 244,
+        "endChar": 44
+      },
+      "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07dd0afa_eace3431",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-04T20:37:10Z",
       "side": 1,
       "message": "tangential comment: I don\u0027t think tutils.Timestamp is worth making an exported function in a separate package.  It\u0027s trivial enough to be defined as a private function here, and it seems specialized enough (relies on the input to be known to be valid) to not be worth sharing.\n\nAlso, I *think* being defined in a separate package prevents it from being inlined (since packages are compiled separately and then linked).  If it were defined here, I *think* it\u0027s simple enough the compiler could just inline it.",
+      "range": {
+        "startLine": 245,
+        "startChar": 32,
+        "endLine": 245,
+        "endChar": 48
+      },
+      "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10ba1d50_fda6a253",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-04T20:53:52Z",
+      "side": 1,
+      "message": "I used to have many copies of it, but it was getting tedious, and it is needed in a number of packages. I don\u0027t think performance is a concern yet that justifies the extra copy-pasted code.",
+      "parentUuid": "07dd0afa_eace3431",
       "range": {
         "startLine": 245,
         "startChar": 32,
