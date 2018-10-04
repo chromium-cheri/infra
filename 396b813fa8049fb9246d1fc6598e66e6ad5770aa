@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eae0ccf2_2ef9b336",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-04T00:37:21Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 7
+      },
+      "revId": "396b813fa8049fb9246d1fc6598e66e6ad5770aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a4303b_58e5ed13",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-04T00:37:21Z",
+      "side": 1,
+      "message": "Tiny nit: can this be more specific? maybe:\n\n  // Prediction is only used for Chromium issues.",
+      "range": {
+        "startLine": 119,
+        "startChar": 15,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "396b813fa8049fb9246d1fc6598e66e6ad5770aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42430621_b10fea68",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-04T00:37:21Z",
+      "side": 1,
+      "message": "Nit: ;",
+      "range": {
+        "startLine": 124,
+        "startChar": 49,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "396b813fa8049fb9246d1fc6598e66e6ad5770aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
