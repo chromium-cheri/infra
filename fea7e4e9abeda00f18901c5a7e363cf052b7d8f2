@@ -16,6 +16,24 @@
       "revId": "fea7e4e9abeda00f18901c5a7e363cf052b7d8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a422ddb_315801ce",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-04T00:04:52Z",
+      "side": 1,
+      "message": "Actually a better example would be https://chromium.googlesource.com/infra/infra.git/+/master/recipes/recipes/third_party_packages_ng.py#27 ; this shows how to do the definition of the internal dictionary too.\n\nI\u0027ll eventually elevate PROPERTIES into the generated recipe docs too :)",
+      "parentUuid": "ab552281_b580dfc9",
+      "revId": "fea7e4e9abeda00f18901c5a7e363cf052b7d8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
