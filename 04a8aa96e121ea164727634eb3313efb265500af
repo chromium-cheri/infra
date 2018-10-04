@@ -46,6 +46,30 @@
       "revId": "04a8aa96e121ea164727634eb3313efb265500af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907eb51b_ab0aefcc",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-04T22:50:05Z",
+      "side": 1,
+      "message": "We can theoretically get an email of whoever submitted the task (from Swarming perspective) and put it into some \u0027$runtime/...\u0027 property. On CI and Try builders it will be some service account (either Scheduler or CQ). But for LED it will be end-user.\n\nBut it\u0027s too much work probably for now.",
+      "parentUuid": "9719b100_ad4fa2f1",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "04a8aa96e121ea164727634eb3313efb265500af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
