@@ -1,0 +1,167 @@
+import {LitElement, html} from '@polymer/lit-element';
+import {DateTime} from 'luxon';
+
+// TODO(olakar): Make the constant shared between elements.
+const timeFormat = 'y-MM-dd HH:mm ZZZZ';
+const zone = 'America/Los_Angeles';
+const Shifts = {
+  fromAttribute: (value) => {
+    let result;
+    try {
+      result = JSON.parse(value);
+    } catch (x) {
+      result = value;
+      console.warn(`Could not JSON.parse value ${value}`);
+    }
+    return result;
+  },
+};
+
+class ShiftCurrentElement extends LitElement {
+  static get properties() {
+    return {
+      shifts: {type: Shifts},
+    };
+  }
+
+  constructor() {
+    super();
+    this.datesFixed = false;
+  }
+
+  toDateTime(ss) {
+    for (let split of ss) {
+      for (let shift of split.Shifts) {
+        shift.StartTime = DateTime.fromISO(shift.StartTime.toString())
+          .setZone(zone);
+        shift.EndTime = DateTime.fromISO(shift.EndTime.toString())
+          .setZone(zone);
+      }
+    }
+  }
+
+  addMember(splitIdx, shiftIdx) {
+    if (!this.shifts.SplitShifts[splitIdx].Shifts[shiftIdx].OnCall) {
+      this.shifts.SplitShifts[splitIdx].Shifts[shiftIdx].OnCall = [];
+    }
+    let shift = this.shifts.SplitShifts[splitIdx].Shifts[shiftIdx];
+    shift.OnCall = [...shift.OnCall, {
+      Email: this.shifts.SplitShifts[splitIdx].Members[0],
+      ShiftName: this.shifts.SplitShifts[splitIdx].Name,
+    }];
+    this.requestUpdate();
+  }
+
+  removeMember(splitIdx, shiftIdx, oncallIdx) {
+    let shift = this.shifts.SplitShifts[splitIdx].Shifts[shiftIdx];
+    shift.OnCall = shift.OnCall.slice(0, oncallIdx)
+      .concat(shift.OnCall.slice(oncallIdx+1));
+    this.requestUpdate();
+  }
+
+  removeShifts(splitIdx, shiftIdx) {
+    this.shifts.SplitShifts[splitIdx].Shifts =
+      this.shifts.SplitShifts[splitIdx].Shifts.slice(0, shiftIdx);
+    this.requestUpdate();
+  }
+
+  sendJSON() {
+    fetch('shiftsupdate', {
+      method: 'POST',
+      body: JSON.stringify(this.shifts),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+      .catch((error) => console.error('Error', error));
+  }
+
+  render() {
+    if (!this.datesFixed) {
+      if (this.shifts && this.shifts.SplitShifts &&
+        this.shifts.SplitShifts.length > 0) {
+        this.toDateTime(this.shifts.SplitShifts);
+        this.datesFixed = true;
+      }
+    }
+    return html`
+      <style>
+        #shifts {
+          font-size: small;
+          border-collapse: collapse;
+        }
+
+        #shifts td, #shifts th {
+          border: 1px, solid #ddd;
+          padding: 8px;
+        }
+
+        #shifts th {
+          text-align: left;
+        }
+
+        .roInput {
+          font-size: small;
+          border: 0px solid;
+          background-color: transparent;
+        }
+
+        #shifts tr:nth-child(even){background-color: hsl(0, 0%, 95%);};
+      </style>
+      <form action="modifyshifts" method=POST>
+        <fieldset>
+          <legend>Current shifts</legend>
+          ${this.shifts && this.shifts.SplitShifts &&
+              this.shifts.SplitShifts.map((s, splitIdx) => html`
+          <h4>${s.Name}</h4>
+            <table id="shifts">
+            <thead>
+              <th>Oncallers</th>
+              <th>Start</th>
+              <th>End</th>
+             <th>Comment</th>
+            <thead>
+            <tbody>
+              ${s.Shifts.map((i, shiftIdx) => html`
+              <tr>
+                <td>
+                  ${i.OnCall && i.OnCall.map((oncall, oncallIdx) => html`
+                    <select name="shiftMember">
+                      <option value="${oncall.Email}">${oncall.Email}</option>
+                      ${s.Members.map((o) => html`
+                      <option value=${o}>${o}</option>`
+  )}
+                  </select>
+                  <button type="button" @click=${() => this.removeMember(splitIdx, shiftIdx, oncallIdx)}><small>-</small></button>
+                `
+  )}
+                  <button type="button" @click=${() => this.addMember(splitIdx, shiftIdx)}><small>+</small></button>
+                </td>
+                <td>
+                  <input type="text" name="shiftStart" class="roInput" value="${i.StartTime.toFormat(timeFormat)}" readonly>
+                </td>
+                <td>
+                  <input type="text" name="shiftEnd" class="roInput" value="${i.EndTime.toFormat(timeFormat)}" readonly>
+                </td>
+                <td>
+                  <input type=text name="shiftComment" value="${i.Comment}">
+                </td>
+                <td>
+                  <button type="button" @click=${() => this.removeShifts(splitIdx, shiftIdx)}>&#x21e3;</button>
+                </td>
+              </tr>`
+  )}
+            </tbody>
+            `
+              )}
+            <br>
+              <button type="button" @click=${() => this.sendJSON()}>Update Shifts
+              </button>
+          </table>
+        </fieldset>
+      </form>
+      `;
+  }
+}
+
+customElements.define('rota-shift-current', ShiftCurrentElement);
