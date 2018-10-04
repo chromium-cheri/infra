@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "506996bb_3981fa11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-04T23:23:04Z",
+      "side": 1,
+      "message": "so, is \u0027Finish\u0027 closing some stream on which RunStream operates?",
+      "range": {
+        "startLine": 11,
+        "startChar": 62,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "5da6926d3176f34967b4ab7df7bf09fb20ab3e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
