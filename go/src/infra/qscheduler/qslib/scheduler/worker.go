@@ -14,9 +14,37 @@
 
 package scheduler
 
+import (
+	"time"
+
+	"infra/qscheduler/qslib/tutils"
+)
+
 // isIdle returns whether the given worker is currently idle.
 func (w *Worker) isIdle() bool {
 	return w.RunningTask == nil
+}
+
+// markIdle marks the worker as idle as of the given time with the given labels
+// It returns (the previous request that was running, whether a request was running).
+//
+// If the existing worker state is newer than the provided time, then this
+// does nothing.
+func (w *Worker) markIdle(labels []string, t time.Time) (string, bool) {
+	if !tutils.Timestamp(w.ConfirmedTime).Before(t) {
+		return "", false
+	}
+
+	w.ConfirmedTime = tutils.TimestampProto(t)
+	w.Labels = labels
+
+	if w.isIdle() {
+		return "", false
+	}
+
+	previousRequestID := w.RunningTask.RequestId
+	w.RunningTask = nil
+	return previousRequestID, true
 }
 
 // NewWorker creates a new worker, with given labels.
