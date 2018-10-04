@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321338cc_1072a0c2",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T16:31:35Z",
+      "side": 1,
+      "message": "Seems that this is a boolean, not a list, so maybe change to show_all_occurrences?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ee0792_a42ee869",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T16:31:35Z",
+      "side": 1,
+      "message": "Should these lines be removed?",
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90b6aac_89fb222a",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T16:31:35Z",
+      "side": 1,
+      "message": "Why are they all in upper case?",
+      "range": {
+        "startLine": 65,
+        "startChar": 104,
+        "endLine": 65,
+        "endChar": 120
+      },
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
