@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5450e77d_d45db4a0",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-04T00:19:49Z",
+      "side": 1,
+      "message": "nit: since we allow \u0027/\u0027 in refs, maybe we should use \u0027experiment/\u0027 prefix instead, to be fancy?\n\n(For extra fancy, can use \u0027experiment/\u003cusername\u003e/\u0027, assuming LED, but it may be harder).",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "04a8aa96e121ea164727634eb3313efb265500af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
