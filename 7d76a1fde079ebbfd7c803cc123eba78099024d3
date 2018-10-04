@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688b6caf_ea558498",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-04T23:19:14Z",
+      "side": 1,
+      "message": "It seems that this template is only used within \n_NOTIFICATION_WITH_BUG_TEMPLATE, so let\u0027s move it to be inline.",
+      "revId": "7d76a1fde079ebbfd7c803cc123eba78099024d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
