@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0bdc2229_5a99b4c4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/dist/bundle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-04T19:56:07Z",
+      "side": 1,
+      "message": "Yup, that makes sense to me. In Monorail and Sheriff-o-Matic, we have frontend build steps that run before deployment. And you could also add a step to start Webpack\u0027s watch process for the ocmmand to run a build.",
+      "parentUuid": "dd6015db_20216088",
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d536b7db_391afbc9",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/.eslintrc.json",
         "patchSetId": 5
@@ -625,6 +643,30 @@
       "side": 1,
       "message": "Added a TODO. \n\nIf it\u0027s fine with you I\u0027ll add that in a coming CL.",
       "parentUuid": "e5260ac7_31999f7a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "120e633353a1cb5c40421318ae84395ba1b816a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcb97554_b9bba5ee",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-04T19:56:07Z",
+      "side": 1,
+      "message": "Sure, SGTM.",
+      "parentUuid": "c3ff9ece_9a028aec",
       "range": {
         "startLine": 4,
         "startChar": 0,

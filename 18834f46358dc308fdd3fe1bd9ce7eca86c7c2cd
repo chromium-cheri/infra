@@ -71,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "51487956_391b0afc",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-04T19:56:07Z",
+      "side": 1,
+      "message": "Nit: For this and all the other elements, try and make the class name and file names match the element name. ie: RotatShiftCurrent and rota-shift-current.js",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bbbba09_55775961",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-04T19:56:07Z",
+      "side": 1,
+      "message": "Nit: Is it possible to move these properties to the be intialized in the properties() function instead of in a constructor? (for this and other elements)",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1889d4e_7d065e68",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
