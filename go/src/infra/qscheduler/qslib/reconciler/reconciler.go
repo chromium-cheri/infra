@@ -100,8 +100,10 @@ type IdleWorker struct {
 	ProvisionableLabels task.LabelSet
 }
 
-// Assignment represents a scheduler-initated operation to assign a task to a worker.
-type Assignment struct {
+// Match is a WorkerID, RequestID tuple which can represent various scheduler
+// operations, such a assigning a task to a worker or cancelling a task on a
+// worker.
+type Match struct {
 	// WorkerID is the ID the worker that is being assigned a task.
 	WorkerID string
 
@@ -135,7 +137,7 @@ type Scheduler interface {
 
 // AssignTasks accepts a slice of idle workers, and returns tasks to be assigned
 // to those workers (if there are tasks available).
-func (state *State) AssignTasks(s Scheduler, workers []*IdleWorker, t time.Time) []Assignment {
+func (state *State) AssignTasks(s Scheduler, workers []*IdleWorker, t time.Time) []Match {
 	// Step 1: Update scheduler time.
 	s.UpdateTime(t)
 
@@ -164,10 +166,10 @@ func (state *State) AssignTasks(s Scheduler, workers []*IdleWorker, t time.Time)
 	}
 
 	// Step 4: Yield from worker queues.
-	assignments := make([]Assignment, 0, len(workers))
+	assignments := make([]Match, 0, len(workers))
 	for _, w := range workers {
 		if q, ok := state.WorkerQueues[w.ID]; ok {
-			assignments = append(assignments, Assignment{RequestID: q.TaskToAssign, WorkerID: w.ID})
+			assignments = append(assignments, Match{RequestID: q.TaskToAssign, WorkerID: w.ID})
 			// TODO: If q was a preempt-type assignment, then turn it into assign_idle
 			// type assignment now (as the worker already became idle) and log that
 			// we no longer need to abort the previous task.
@@ -177,22 +179,15 @@ func (state *State) AssignTasks(s Scheduler, workers []*IdleWorker, t time.Time)
 	return assignments
 }
 
-// Cancellation represents a scheduler-initated operation to cancel a task on a worker.
-// The worker should be aborted if and only if it is currently running the given task.
-//
-//TODO: Consider unifying this with Assignment, since it is in fact the same content.
-type Cancellation struct {
-	// WorkerID is the id the worker where we should cancel a task.
-	WorkerID string
-
-	// RequestID is the id of the task that we should request.
-	RequestID string
-}
-
 // Cancellations returns the set of workers and tasks that should be cancelled.
-func (state *State) Cancellations() []Cancellation {
-	// TODO(akeshet): Implement me.
-	return nil
+func (state *State) Cancellations() []Match {
+	resp := make([]Match, 0, len(state.WorkerQueues))
+	for w, q := range state.WorkerQueues {
+		if q.TaskToAbort != "" {
+			resp = append(resp, Match{q.TaskToAbort, w})
+		}
+	}
+	return resp
 }
 
 // Notify informs the quotascheduler about task state changes.
@@ -242,7 +237,17 @@ func (state *State) Notify(s Scheduler, updates ...*TaskUpdate) error {
 			}
 
 		case TaskUpdate_INTERRUPTED:
-			// TODO(akeshet): Implement me.
+			// Remove cancellation from queue for given worker if either:
+			//   - This notification ACK's the expected cancellation.
+			//   - This notification has a newer timestamp than the assignment.
+			if current, ok := state.WorkerQueues[u.WorkerId]; ok {
+				if current.TaskToAbort == u.RequestId ||
+					current.EnqueueTime.Before(tutils.Timestamp(u.Time)) {
+					current.TaskToAbort = ""
+					// TODO(akeshet): Handle case in which unexpected task was cancelled.
+					// In this case, we should probably call scheduler.ForgetWorker.
+				}
+			}
 		}
 	}
 

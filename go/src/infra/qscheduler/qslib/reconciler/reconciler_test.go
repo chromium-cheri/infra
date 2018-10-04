@@ -34,11 +34,11 @@ func TestQuotaschedulerInterface(t *testing.T) {
 	}
 }
 
-func assertAssignments(t *testing.T, description string,
-	got []Assignment, want []Assignment) {
+func assertMatches(t *testing.T, description string,
+	got []Match, want []Match) {
 	t.Helper()
 	if diff := pretty.Compare(got, want); diff != "" {
-		t.Errorf(fmt.Sprintf("%s got unexpected assignment diff (-got +want): %s", description, diff))
+		t.Errorf(fmt.Sprintf("%s got unexpected matches diff (-got +want): %s", description, diff))
 	}
 }
 
@@ -66,14 +66,14 @@ func TestOneAssignment(t *testing.T) {
 
 	// Assign once for worker "w1".
 	got := state.AssignTasks(fs, idleWorkers, ti)
-	want := []Assignment{Assignment{worker, req}}
-	assertAssignments(t, "Simple single-worker assignment call", got, want)
+	want := []Match{Match{worker, req}}
+	assertMatches(t, "Simple single-worker assignment call", got, want)
 
 	// Subsequent AssignTasks should return the same assignment, as it has not been
 	// ACK'd.
 	ti = ti.Add(1)
 	got = state.AssignTasks(fs, idleWorkers, ti)
-	assertAssignments(t, "Second assignment call", got, want)
+	assertMatches(t, "Second assignment call", got, want)
 
 	// Once the request is ACK'd, it should stop being returned by AssignTasks.
 	update := &TaskUpdate{
@@ -84,7 +84,70 @@ func TestOneAssignment(t *testing.T) {
 	}
 	state.Notify(fs, update)
 	got = state.AssignTasks(fs, idleWorkers, ti)
-	assertAssignments(t, "Post-ACK assignment call", got, []Assignment{})
+	assertMatches(t, "Post-ACK assignment call", got, []Match{})
+}
+
+// TestOneCancellation tests that a scheduler assignment to cancel a job
+// is returned by Cancellations until ACK'd, and that the preempting job
+// is later assigned to the worker.
+func TestOneCancellation(t *testing.T) {
+	fs := newFakeScheduler()
+	state := New()
+	oldReq := "r1"
+	newReq := "r2"
+	worker := "w1"
+	otherWorker := &IdleWorker{
+		ID:                  "w2",
+		ProvisionableLabels: []string{},
+	}
+
+	epoch := time.Unix(0, 0)
+	ti := epoch
+	fs.fakeSchedule(&scheduler.Assignment{
+		RequestId:   newReq,
+		TaskToAbort: oldReq,
+		Time:        tutils.TimestampProto(ti),
+		Type:        scheduler.Assignment_PREEMPT_WORKER,
+		WorkerId:    worker,
+	})
+
+	// Run an iteration of the scheduler, but fetching assignments for a different
+	// worker.
+	got := state.AssignTasks(fs, []*IdleWorker{otherWorker}, ti)
+	assertMatches(t, "Other worker assignment", got, []Match{})
+
+	// As a result of that scheduler iteration, we should now have a cancellation
+	// pending.
+	got = state.Cancellations()
+	want := []Match{Match{oldReq, worker}}
+	assertMatches(t, "Initial Cancellations call", got, want)
+
+	// Cancellation should stay pending if it is not yet ACK'd, across several
+	// scheduler iterations.
+	got = state.Cancellations()
+	assertMatches(t, "Second Cancellations call", got, want)
+
+	ti = ti.Add(1)
+	state.AssignTasks(fs, []*IdleWorker{otherWorker}, ti)
+	got = state.Cancellations()
+	assertMatches(t, "Third Cancellations call", got, want)
+
+	// Once ACK'd cancellation should no longer be pending.
+	ti = ti.Add(1)
+	update := &TaskUpdate{
+		Type:      TaskUpdate_INTERRUPTED,
+		RequestId: oldReq,
+		WorkerId:  worker,
+		Time:      tutils.TimestampProto(ti),
+	}
+	state.Notify(fs, update)
+	got = state.Cancellations()
+	assertMatches(t, "Post-ACK Cancellations call", got, []Match{})
+
+	// The new request should be assigned to the worker once it is idle.
+	got = state.AssignTasks(fs, []*IdleWorker{&IdleWorker{worker, []string{}}}, ti)
+	want = []Match{Match{worker, newReq}}
+	assertMatches(t, "Post-ACK assignment call", got, want)
 }
 
 // TestQueuedAssignment tests that a scheduler assignment is queued until
@@ -106,7 +169,7 @@ func TestQueuedAssignment(t *testing.T) {
 
 	// Mark w1 as idle, prior to any assignment for it.
 	got := state.AssignTasks(fakeSch, w1, ti)
-	assertAssignments(t, "Pre-assignment call", got, []Assignment{})
+	assertMatches(t, "Pre-assignment call", got, []Match{})
 
 	// Give an assignment to w1, but make call for w2.
 	ti = ti.Add(1)
@@ -117,13 +180,13 @@ func TestQueuedAssignment(t *testing.T) {
 		Time:      tutils.TimestampProto(ti),
 	})
 	got = state.AssignTasks(fakeSch, w2, ti)
-	assertAssignments(t, "Post-assignment call for w2", got, []Assignment{})
+	assertMatches(t, "Post-assignment call for w2", got, []Match{})
 
 	// Assign for w1.
 	ti = ti.Add(1)
 	got = state.AssignTasks(fakeSch, w1, ti)
-	want := []Assignment{Assignment{"w1", "r1"}}
-	assertAssignments(t, "Post-assignment call for w1", got, want)
+	want := []Match{Match{"w1", "r1"}}
+	assertMatches(t, "Post-assignment call for w1", got, want)
 }
 
 // TestNotifyNewTask ensures that Notify for a NEW task results in that task
@@ -139,6 +202,6 @@ func TestNotifyNewTask(t *testing.T) {
 
 	epoch := time.Unix(0, 0)
 	got := r.AssignTasks(s, []*IdleWorker{&IdleWorker{ID: "w1"}}, epoch)
-	want := []Assignment{Assignment{"w1", "r1"}}
-	assertAssignments(t, "New task", got, want)
+	want := []Match{Match{"w1", "r1"}}
+	assertMatches(t, "New task", got, want)
 }
