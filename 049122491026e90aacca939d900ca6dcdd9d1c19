@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "228c9be4_af3fce2e",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-04T18:38:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "689e0b22_e62edabe",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a4aa450_78a58265",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "How about if we create our own exception class if/when we decide we need to catch it specifically?  Currently all exceptions are caught at top level (a custom exception class would be too specific), and lead to a retry (after a pause, and only so long as we haven\u0027t exceeded our total allocated run time).",
       "parentUuid": "2a4aa450_78a58265",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 21
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d45df773_d61a35ae",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-04T18:38:17Z",
+      "side": 1,
+      "message": "Ok.\nMy concern is that if, for example, you mistype return props[\u0027commit\u0027] as return props[\u0027comit\u0027] it will raise an exception, and depending on how those are handled, it might obscure what\u0027s going on.\nBut that would probably be a bigger change than this CL.",
+      "parentUuid": "d4dd7374_3f04990c",
       "range": {
         "startLine": 176,
         "startChar": 12,

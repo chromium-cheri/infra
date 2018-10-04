@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908a3195_dc07f9af",
+        "filename": "infra/libs/deps2submodules/test/deps2submodules_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-04T18:38:17Z",
+      "side": 1,
+      "message": "\u003e Unused import requests.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "e8903cd5_ac0b38a0",
+      "revId": "e854d8ee195e225d432f377eb059c22953858c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
