@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86b1124b_f180ecd6",
+        "filename": "appengine/findit/handlers/flake/detection/show_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T17:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321338cc_1072a0c2",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79ee0792_a42ee869",
         "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658db7c8_428e873d",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T17:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ee0792_a42ee869",
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8eba863_d412a06e",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T17:22:59Z",
+      "side": 1,
+      "message": "For display purpose",
+      "parentUuid": "f90b6aac_89fb222a",
+      "range": {
+        "startLine": 65,
+        "startChar": 104,
+        "endLine": 65,
+        "endChar": 120
+      },
+      "revId": "574fba0abf33cecfafd9020bcf440648547688d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
