@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbfb8e10_a5159846",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "555e85ce_c9358c12",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 69
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c7efd7_3756c498",
         "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c0ea9e_88648b45",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "copied from another test, this is unnecessary. Removed.",
+      "parentUuid": "b7c7efd7_3756c498",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 48
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "49ede778_a0c96b21",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "These must be set to values defined in analysis_status.py",
+      "parentUuid": "667cc1eb_f106e6b5",
+      "range": {
+        "startLine": 771,
+        "startChar": 40,
+        "endLine": 771,
+        "endChar": 55
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f682d440_8fe6737d",
         "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6f1e4d_276e13ad",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "Yes but for debugging after the pipelines complete we need this to be stored somewhere to have the link",
+      "parentUuid": "f682d440_8fe6737d",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 47
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "da73b30d_c5f37ef1",
+        "filename": "appengine/findit/model/flake/analysis/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "Good point, this is not necessary. Removed",
+      "parentUuid": "d785ab56_f25ca163",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 783,
+        "endChar": 43
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7b85bbd_8e3d4a37",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "c8f88c4d_cfc4d5f1",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep separate, as analysis_urlsafe_key gets used again later a couple times",
+      "parentUuid": "d7b85bbd_8e3d4a37",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d7a27d4_e2dd5748",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2018-10-04T17:00:23Z",
       "side": 1,
       "message": "This method doesn\u0027t seem to be very related to pipeline, so maybe move it to services/?",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20c9753_a2eb7a0f",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "This method constructs a pipeline and triggers it. AFAIK services/* should know nothing of pipelines if possible. This is one of those gray areas and we will need to find a better home for those other calling pipelines as well. Anyone have thoughts?",
+      "parentUuid": "0d7a27d4_e2dd5748",
       "range": {
         "startLine": 14,
         "startChar": 4,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "4ea3dc97_8e62f7bd",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "Copy paste fail :)",
+      "parentUuid": "6435eec7_792fe479",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a3791c1_e85cba7b",
         "filename": "appengine/findit/pipelines/flake_failure/test/analyze_recent_flakiness_pipeline_test.py",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a818808_1e073522",
+        "filename": "appengine/findit/pipelines/flake_failure/test/analyze_recent_flakiness_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-04T19:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3791c1_e85cba7b",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
