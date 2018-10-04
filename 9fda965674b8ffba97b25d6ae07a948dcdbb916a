@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b0996d6_e85bf714",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T18:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37afa142_8ef0371f",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "9fda965674b8ffba97b25d6ae07a948dcdbb916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6f7156_2b362c82",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9fda965674b8ffba97b25d6ae07a948dcdbb916a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bedb065_ec9e15f2",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T18:28:06Z",
+      "side": 1,
+      "message": "I think it\u0027ll make the header too long. Added a tooltip instead.",
+      "parentUuid": "cb6f7156_2b362c82",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "9fda965674b8ffba97b25d6ae07a948dcdbb916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "9fda965674b8ffba97b25d6ae07a948dcdbb916a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe694ed_45270966",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-04T18:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32687292_2c251826",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 59
+      },
+      "revId": "9fda965674b8ffba97b25d6ae07a948dcdbb916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
