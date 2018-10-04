@@ -73,6 +73,7 @@ func main() {
 		log.Fatalf("Unexpected argument")
 	}
 	cp := loadCommentsJSONFile()
+	dict = loadDictionaryFile()
 
 	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
@@ -117,8 +118,6 @@ func main() {
 func analyzeFile(scanner *bufio.Scanner, filePath string, checkEveryWord bool, commentPatterns *commentFormat, results *tricium.Data_Results) {
 	lineno := 1
 	s := noComment
-
-	dict = buildDict()
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -325,10 +324,10 @@ func fixesMessage(fixes []string) string {
 	}
 }
 
-// buildDict constructs a map of misspellings to slices of proposed fixes.
+// loadDictionaryFile reads the dictionary file and builds a map.
 //
 // All keys in the dictionary are lower-case.
-func buildDict() map[string][]string {
+func loadDictionaryFile() map[string][]string {
 	f := openFileOrDie(dictPath)
 	defer closeFileOrDie(f)
 
