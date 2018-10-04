@@ -34,6 +34,24 @@
       "revId": "fea7e4e9abeda00f18901c5a7e363cf052b7d8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534deaea_385f8fc8",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-04T14:32:57Z",
+      "side": 1,
+      "message": "Pulled everything into top-level properties. That internal dict is kind of clunky...",
+      "parentUuid": "8a422ddb_315801ce",
+      "revId": "fea7e4e9abeda00f18901c5a7e363cf052b7d8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
