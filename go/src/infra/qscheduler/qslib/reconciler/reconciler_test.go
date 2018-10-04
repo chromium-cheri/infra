@@ -44,34 +44,47 @@ func assertAssignments(t *testing.T, description string,
 
 // TestOneAssignment tests that a scheduler assignment for a single idle
 // worker is correctly assigned, and that subsequent calls prior to
-// ack return the same assignment.
+// ack return the same assignment until it is ACK'd.
 func TestOneAssignment(t *testing.T) {
 	fs := newFakeScheduler()
 	state := New()
+	req := "r1"
+	worker := "w1"
 
 	epoch := time.Unix(0, 0)
 	ti := epoch
 	fs.fakeSchedule(&scheduler.Assignment{
-		RequestId: "r1",
-		WorkerId:  "w1",
+		RequestId: req,
+		WorkerId:  worker,
 		Type:      scheduler.Assignment_IDLE_WORKER,
 		Time:      tutils.TimestampProto(ti),
 	})
 
 	idleWorkers := []*IdleWorker{
-		&IdleWorker{"w1", []string{}},
+		&IdleWorker{worker, []string{}},
 	}
 
 	// Assign once for worker "w1".
 	got := state.AssignTasks(fs, idleWorkers, ti)
-	want := []Assignment{Assignment{"w1", "r1"}}
+	want := []Assignment{Assignment{worker, req}}
 	assertAssignments(t, "Simple single-worker assignment call", got, want)
 
 	// Subsequent AssignTasks should return the same assignment, as it has not been
-	// ack'd.
+	// ACK'd.
 	ti = ti.Add(1)
 	got = state.AssignTasks(fs, idleWorkers, ti)
 	assertAssignments(t, "Second assignment call", got, want)
+
+	// Once the request is ACK'd, it should stop being returned by AssignTasks.
+	update := &TaskUpdate{
+		Type:      TaskUpdate_ASSIGNED,
+		RequestId: req,
+		WorkerId:  worker,
+		Time:      tutils.TimestampProto(epoch),
+	}
+	state.Notify(fs, update)
+	got = state.AssignTasks(fs, idleWorkers, ti)
+	assertAssignments(t, "Post-ACK assignment call", got, []Assignment{})
 }
 
 // TestQueuedAssignment tests that a scheduler assignment is queued until

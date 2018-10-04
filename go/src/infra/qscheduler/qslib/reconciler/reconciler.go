@@ -126,6 +126,11 @@ type Scheduler interface {
 
 	// AddRequest adds a task request to the queue.
 	AddRequest(id string, request *task.Request)
+
+	// TODO(akeshet): Add the following calls to interface and implementations:
+	//   - ForgetWorker: Inform scheduler to stop tracking state of a given worker,
+	//     because it no longer belongs to that scheduler or is running work that
+	//     is outside of the scope / knowledge of the scheduler.
 }
 
 // AssignTasks accepts a slice of idle workers, and returns tasks to be assigned
@@ -222,7 +227,20 @@ func (state *State) Notify(s Scheduler, updates ...*TaskUpdate) error {
 				})
 
 		case TaskUpdate_ASSIGNED:
-			// TODO(akeshet): Implement me.
+			// Clear the queue for the given worker if either:
+			//   - This notification ACK's that the expected task is now running.
+			//   - This notification has a newer timestamp than the assignment.
+			if current, ok := state.WorkerQueues[u.WorkerId]; ok {
+				if current.TaskToAssign == u.RequestId ||
+					current.EnqueueTime.Before(tutils.Timestamp(u.Time)) {
+					delete(state.WorkerQueues, u.WorkerId)
+					// TODO(akeshet): Handle case in which an unexpected task was assigned.
+					// In this case, we should call scheduler.ForgetWorker to inform
+					// scheduler to stop billing for previous task and stop tracking
+					// this worker.
+				}
+			}
+
 		case TaskUpdate_INTERRUPTED:
 			// TODO(akeshet): Implement me.
 		}
