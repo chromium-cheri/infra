@@ -16,10 +16,145 @@ package scheduler
 
 import (
 	"fmt"
+	"time"
 
+	"infra/qscheduler/qslib/tutils"
 	"infra/qscheduler/qslib/types/task"
 	"infra/qscheduler/qslib/types/vector"
 )
+
+// AddRequest enqueues a new task request.
+func (s *State) addRequest(requestID string, request *task.Request, t time.Time) {
+	if _, ok := s.getRequest(requestID); ok {
+		// Request already exists, simply notify that it should be idle at the
+		// given time.
+		s.notifyRequest(requestID, "", t)
+	} else {
+		s.QueuedRequests[requestID] = request
+	}
+}
+
+// markIdle implements MarkIdle for a given state.
+func (s *State) markIdle(workerID string, labels task.LabelSet, t time.Time) {
+	worker, ok := s.Workers[workerID]
+	if !ok {
+		// This is a new worker, create it and return.
+		s.Workers[workerID] = &Worker{ConfirmedIdleTime: tutils.TimestampProto(t), Labels: labels}
+		return
+	}
+
+	// Ignore call if our state is newer.
+	if worker.confirmedTime().After(t) {
+		return
+	}
+
+	worker.ConfirmedIdleTime = tutils.TimestampProto(t)
+	worker.Labels = labels
+
+	if worker.isIdle() {
+		// Our worker was already idle and we've updated its labels and idle time, so
+		// we're done.
+		return
+	}
+
+	// Our worker wasn't previously idle. Remove the previous request it was
+	// running.
+	previousRequestID := worker.RunningTask.RequestId
+	s.removeRunningRequestOnWorker(previousRequestID, workerID)
+}
+
+// notifyRequest that implements Scheduler.NotifyRequest for a given State.
+func (s *State) notifyRequest(requestID string, workerID string, t time.Time) {
+	if requestID == "" {
+		panic("Must supply a requestID.")
+	}
+
+	// Update request if our state is stale.
+	request, ok := s.getRequest(requestID)
+	stale := ok && tutils.Timestamp(request.ConfirmedTime).Before(t)
+	if stale {
+		s.updateRequest(requestID, workerID, t, request)
+	}
+}
+
+// getRequest looks up the given requestID among either the running or queued
+// tasks, and returns (the request it if it exists, boolean indication if
+// request exists).
+func (s *State) getRequest(requestID string) (*task.Request, bool) {
+	s.ensureCache()
+	if wid, ok := s.RunningRequestsCache[requestID]; ok {
+		return s.Workers[wid].RunningTask.Request, true
+	}
+	r, ok := s.QueuedRequests[requestID]
+	return r, ok
+}
+
+// updateRequest fixes stale opinion about the given request.
+func (s *State) updateRequest(requestID string, workerID string, t time.Time, request *task.Request) {
+
+	s.ensureCache()
+	allegedWorkerID := s.RunningRequestsCache[requestID]
+	if allegedWorkerID == workerID {
+		// Our state is right, so just update its time and we're done.
+		request.ConfirmedTime = tutils.TimestampProto(t)
+		return
+	}
+
+	if workerID == "" {
+		// We thought the request was running on a worker, but were notified it
+		// is idle.
+		allegedWorker := s.Workers[allegedWorkerID]
+
+		if t.Before(allegedWorker.confirmedTime()) {
+			// However, the worker was marked idle more recently than this notification's
+			// timestamp, and was later matched to this request. This probably means
+			// that this notification is a late delivery of a message that was emitted after
+			// the task was already assigned to the worker. Ignore it.
+			//
+			// NOTE: Revisit if this is the actual desired behavior. If the assignment
+			// of the request to the worker was dropped or ignored by swarming, then
+			// the inconsistency will only be healed by a future call to either MarkIdle
+			// for this worker or Notify for this request.
+			//
+			// TODO(akeshet): Once a logging or metrics layer is added, log the fact
+			// that this has occurred.
+			return
+		} else {
+			// The request should be queued, although it is not. Fix this by putting the
+			// request into the queue and removing the alleged worker.
+			request.ConfirmedTime = tutils.TimestampProto(t)
+			s.QueuedRequests[requestID] = request
+			s.removeRunningRequestOnWorker(requestID, allegedWorkerID)
+			delete(s.Workers, allegedWorkerID)
+			return
+		}
+
+	}
+
+	if allegedWorkerID != "" {
+		// The request was believed to be non-idle, but is running on a different
+		// worker than expected. Take the previously believed worker out of the
+		// scheduling pool because we don't know what task it is actually running.
+		// Also, delete this request because we don't know what priority level the
+		// request is actually running at.
+		s.removeRunningRequestOnWorker(requestID, allegedWorkerID)
+		delete(s.Workers, allegedWorkerID)
+	}
+
+	if actualWorker, ok := s.Workers[workerID]; ok {
+		// We have an opinion on the actual worker for this request. If that opinion
+		// is older than this notification, then fix that worker as well by deleting
+		// it and its request, because that information is out of date and contradicted
+		// by this notification.
+		if actualWorker.confirmedTime().Before(t) {
+			if !actualWorker.isIdle() {
+				allegedRequestOnActualWorker := actualWorker.RunningTask.RequestId
+				s.removeRunningRequestOnWorker(allegedRequestOnActualWorker, workerID)
+			}
+			delete(s.Workers, workerID)
+		}
+	}
+}
 
 // applyAssignment applies the given Assignment to state.
 func (s *State) applyAssignment(m *Assignment) {
@@ -109,14 +244,6 @@ func (s *State) removeRunningRequestOnWorker(requestID string, workerID string) 
 	s.ensureCache()
 	s.Workers[workerID].RunningTask = nil
 	delete(s.RunningRequestsCache, requestID)
-}
-
-// getRunningWorkerID returns the workerID that is running the given request,
-// if it exists (nil otherwise) and a bool indication of if it exists.
-func (s *State) getRunningWorkerID(requestID string) (string, bool) {
-	s.ensureCache()
-	workerID, ok := s.RunningRequestsCache[requestID]
-	return workerID, ok
 }
 
 // ensureCache ensures that the running request cache exists and regenerates it
