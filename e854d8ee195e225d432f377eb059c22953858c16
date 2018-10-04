@@ -17,6 +17,24 @@
       "revId": "e854d8ee195e225d432f377eb059c22953858c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351ab470_c62b698f",
+        "filename": "infra/libs/deps2submodules/test/deps2submodules_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-04T18:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908a3195_dc07f9af",
+      "revId": "e854d8ee195e225d432f377eb059c22953858c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

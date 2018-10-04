@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "014e248d_01105a98",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-04T18:53:09Z",
+      "side": 1,
+      "message": "We could explicitly check for the presence of the \"commit\" field, and if missing throw an exception that says something to the effect of \"expected `commit` field in JSON response, but it wasn\u0027t present.\"\n\nWould that be worth it?  (It\u0027s of course just a very small addition to this CL.)",
+      "parentUuid": "d45df773_d61a35ae",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 21
+      },
+      "revId": "049122491026e90aacca939d900ca6dcdd9d1c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8050c08b_ea0031c8",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
