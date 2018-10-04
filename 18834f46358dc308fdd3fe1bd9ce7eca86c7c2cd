@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f6b96c_d56f4764",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/.gcloudignore",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "are you sure you don\u0027t want to deploy this dir?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268b5c6d_be9d481c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "Did you try to use go.chromium.org/luci/appengine/gaeauth for this and it didn\u0027t work for some reason?\n\nUsing that instead of jwt json files is usually preferable, even for local dev servers.  If that\u0027s the reason you\u0027re doing this, I think if you have GOOGLE_APPLICATION_CREDENTIALS env var set (pointing to some jwt file you\u0027ve generated from Cloud Console for the app) then when you run the devserver it\u0027ll auth just like as if it was running on GAE.",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e515eedb_fe0d5359",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/package.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "can probably remove this now that it doesn\u0027t use TypeScript?",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eebf4c6_bdb0f528",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "Does this need to include credentials in order to auth the request?\nhttps://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#Sending_a_request_with_credentials_included",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cc6b8e_cffc7dd7",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "style nit: split this line up, and space between ...(even) and  {...",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e537a683_d77519c0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "indentation looks a little odd here, hard to tell which beginning {( it matches. Should this be right at the start of the line? Same for other instances below.",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed53bc92_1aaf0a74",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ffa072_0d54a212",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "style: while this is valid JS, it\u0027s more consistent to include the parenthesis when calling new, even when there are no parameters.\n\nI can\u0027t find a rule in the style guide about this, but I think most linters complain.",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779bddda_fa09b52b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "Did prettier add these extra newlines?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f06bf22_07ffea63",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "same comment as before re: indentation",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8161eb_f9a4928a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/webpack.config.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "still needed?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8906c639_af410cbf",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_rota.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-04T16:15:16Z",
+      "side": 1,
+      "message": "https://golang.org/pkg/time/#ParseDuration or https://golang.org/pkg/time/#Parse wouldn\u0027t work?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
