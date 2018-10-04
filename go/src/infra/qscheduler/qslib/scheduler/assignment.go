@@ -53,13 +53,13 @@ func (m *Assignment) apply(state *State) {
 			// longer exists.
 			oldAcc := oldTask.Request.AccountId
 			if _, ok := state.Balances[oldAcc]; ok {
-				oldBal := state.Balances[oldAcc].Plus(*cost)
+				oldBal := state.Balances[oldAcc].Add(*cost)
 				state.Balances[oldAcc] = &oldBal
 			}
 
 			// Charge the preempting account for the cost of the preempted task.
 			newAcc := newTask.AccountId
-			newBal := state.Balances[newAcc].Minus(*cost)
+			newBal := state.Balances[newAcc].Sub(*cost)
 			state.Balances[newAcc] = &newBal
 
 			// Reenqueue the old task.
