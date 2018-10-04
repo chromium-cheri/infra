@@ -732,7 +732,6 @@ class ValidateBucketIDTest(testing.AppengineTestCase):
       ('a:b',),
       ('a b',),
       ('a b/c',),
-      ('chromium/luci.chromium.try',),
   ])
   def test_invalid(self, bucket_id):
     with self.assertRaises(errors.InvalidInputError):
