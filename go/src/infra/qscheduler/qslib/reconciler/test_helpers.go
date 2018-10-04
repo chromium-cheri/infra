@@ -61,6 +61,9 @@ func (s *fakeScheduler) RunOnce() []*scheduler.Assignment {
 // AddRequest is an implementation of the Scheduler interface.
 func (s *fakeScheduler) AddRequest(id string, request *task.Request) {}
 
+// Enforce is an implementation of the Scheduler interface.
+func (s *fakeScheduler) Enforce(workerID string, requestID string) {}
+
 // fakeSchedule sets the given assignment in a fakeScheduler.
 func (s *fakeScheduler) fakeSchedule(a *scheduler.Assignment) {
 	s.assignments[a.WorkerId] = a
@@ -128,3 +131,6 @@ func (s *fifoScheduler) RunOnce() []*scheduler.Assignment {
 func (s *fifoScheduler) AddRequest(id string, request *task.Request) {
 	s.queueIDs = append(s.queueIDs, id)
 }
+
+// Enforce is an implementation of the Scheduler interface.
+func (s *fifoScheduler) Enforce(workerID string, requestID string) {}

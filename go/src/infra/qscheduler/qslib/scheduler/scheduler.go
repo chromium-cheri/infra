@@ -150,7 +150,60 @@ type IdleWorker struct {
 // MarkIdle marks the given worker as idle, and with
 // the given provisionable labels.
 func (s *Scheduler) MarkIdle(id string, labels task.LabelSet) {
-	s.state.Workers[id] = &Worker{Labels: labels}
+	s.state.markIdle(id, labels)
+}
+
+// markIdle is a helper that implements MarkIdle for a given state.
+func (s *State) markIdle(id string, labels task.LabelSet) {
+	if w, ok := s.Workers[id]; ok && !w.isIdle() {
+		prevReq := w.RunningTask.RequestId
+		delete(s.RunningCache, prevReq)
+	}
+	s.Workers[id] = &Worker{Labels: labels}
+}
+
+// Enforce ensures that the scheduler's state is consistent with the given
+// worker running the given request.
+//
+// If scheduler's state is inconsistent with this, then scheduler will remove the
+// inconsistency by deleting:
+//  - its records about that worker and that request
+//  - its records about any worker previously believed to be running that request
+//    or request believed to be running on that worker.
+//
+// Either workerID or requestID may be "", in which case this enforces that
+// the worker is not running any request or the request is not running on any worker.
+func (s *Scheduler) Enforce(workerID string, requestID string) {
+	s.state.enforce(workerID, requestID)
+}
+
+// enforce is a helper that implements Scheduler.Enforce for a given State.
+func (s *State) enforce(workerID string, requestID string) {
+	allegedWorker := s.RunningCache[requestID]
+	workerMismatch := requestID != "" && allegedWorker != workerID
+
+	var allegedRequest string
+	if w, ok := s.Workers[workerID]; ok && !w.isIdle() {
+		allegedRequest = w.RunningTask.RequestId
+	}
+	requestMismatch := workerID != "" && allegedRequest != requestID
+
+	if workerMismatch || requestMismatch {
+		delete(s.Workers, workerID)
+		delete(s.Workers, allegedWorker)
+		// Note: Deleting workers from s.Workers is fairly harmless, the worst
+		// it can do is cause us to not correctly account for quota that should
+		// have been spent by jobs running on those workers. Deleting requests from
+		// s.Requests is a little more harmful, because it means the scheduler is
+		// potentially dropping queued requests, and it will not attempt to schedule
+		// them unless it is somehow re-informed that those requests exist.
+		// TODO(akeshet): When we add the logging / diagnostic layer, add logging
+		// for all these enforement events, and add particularly loud logging
+		// about these s.Request deletion events.
+		delete(s.Requests, requestID)
+		delete(s.Requests, allegedRequest)
+		s.regenCache()
+	}
 }
 
 // RunOnce performs a single round of the quota scheduler algorithm
@@ -192,6 +245,12 @@ func (s *Scheduler) RunOnce() []*Assignment {
 		output = append(output, m...)
 	}
 
+	if len(output) > 0 {
+		// Possible performance optimization: Instead of recomputing the entire
+		// running cache, update it incrementally inside the scheduler iteration
+		// as tasks are being assigned.
+		state.regenCache()
+	}
 	return output
 }
 
@@ -410,6 +469,16 @@ func preemptRunningTasks(state *State, jobsAtP []prioritizedRequest, priority in
 		cI++
 	}
 	return output
+}
+
+// regenCache recomputes and stores the RunningTask cache.
+func (s *State) regenCache() {
+	s.RunningCache = make(map[string]string)
+	for wid, w := range s.Workers {
+		if !w.isIdle() {
+			s.RunningCache[w.RunningTask.RequestId] = wid
+		}
+	}
 }
 
 // minInt returns the lesser of two integers.
