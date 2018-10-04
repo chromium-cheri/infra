@@ -47,9 +47,10 @@ func (s *fakeScheduler) MarkIdle(id string, labels task.LabelSet) {
 // RunOnce is an implementation of the Scheduler interface.
 func (s *fakeScheduler) RunOnce() []*scheduler.Assignment {
 	response := make([]*scheduler.Assignment, 0, len(s.idleWorkers))
-	for worker := range s.idleWorkers {
-		if match, ok := s.assignments[worker]; ok {
-			response = append(response, match)
+	for worker, assignment := range s.assignments {
+		idle := s.idleWorkers[worker]
+		if assignment.Type == scheduler.Assignment_PREEMPT_WORKER || idle {
+			response = append(response, assignment)
 			delete(s.assignments, worker)
 			delete(s.idleWorkers, worker)
 		}
