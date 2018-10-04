@@ -81,30 +81,34 @@ func TestSchedulerReprioritize(t *testing.T) {
 			Workers: map[string]*Worker{
 				"w1": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r1",
 					},
 				},
 				"w2": &Worker{
 					RunningTask: &task.Run{
-						Priority: 0,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  0,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r2",
 					},
 				},
 				"w3": &Worker{
 					RunningTask: &task.Run{
-						Cost:     vector.New(1),
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
+						Cost:      vector.New(1),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						RequestId: "r3",
 					},
 				},
 				"w4": &Worker{
 					RunningTask: &task.Run{
-						Priority: 2,
-						Request:  &task.Request{AccountId: "a1"},
-						Cost:     vector.New(),
+						Priority:  2,
+						Request:   &task.Request{AccountId: "a1"},
+						Cost:      vector.New(),
+						RequestId: "r4",
 					},
 				},
 			},
@@ -119,6 +123,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 	expects := s.state.Clone()
 	expects.Workers["w2"].RunningTask.Priority = 1
 	expects.Workers["w3"].RunningTask.Priority = 1
+	expects.regenCache()
 
 	muts := s.RunOnce()
 
@@ -398,6 +403,96 @@ func TestAddRequest(t *testing.T) {
 	if s.state.Requests["r1"] != r {
 		t.Errorf("AddRequest did not enqueue request.")
 	}
+}
+
+// TestEnforce tests that the enforce method deletes inconsistent records
+// correctly.
+func TestEnforce(t *testing.T) {
+	wFor := func(req string) *Worker {
+		return &Worker{
+			RunningTask: &task.Run{RequestId: req},
+		}
+	}
+
+	assert := func(t *testing.T, desc string, got *State, want *State) {
+		t.Helper()
+		if diff := pretty.Compare(got, want); diff != "" {
+			t.Errorf(fmt.Sprintf("Case %s unexpected state diff (-got +want): %s", desc, diff))
+		}
+	}
+
+	s := &State{
+		Requests: map[string]*task.Request{
+			"r1": &task.Request{},
+			"r2": &task.Request{},
+		},
+		Workers: map[string]*Worker{
+			"w3": wFor("r3"),
+			"w4": wFor("r4"),
+			"w5": wFor("r5"),
+			"w6": wFor("r6"),
+		},
+	}
+	s.regenCache()
+
+	// Enforcing a match that is currently satisfied should not change state.
+	s.enforce("w3", "r3")
+	want := s.Clone()
+	assert(t, "already known match", s, want)
+
+	// Enforcing a match in which both worker and request are unknown to current
+	// state should not change state.
+	s.enforce("w10", "r10")
+	assert(t, "irrelevant match", s, want)
+
+	// Enforcing a violated match about a worker should delete inconsistent records from
+	// both request queue and worker set.
+	s.enforce("w4", "r1")
+	want = &State{
+		Requests: map[string]*task.Request{
+			"r2": &task.Request{},
+		},
+		Workers: map[string]*Worker{
+			"w3": wFor("r3"),
+			"w5": wFor("r5"),
+			"w6": wFor("r6"),
+		},
+	}
+	want.regenCache()
+	assert(t, "violated match about known worker", s, want)
+
+	// Enforcing a violated match about an unknown worker should delete from request queue.
+	s.enforce("w2", "r2")
+	want = &State{
+		Workers: map[string]*Worker{
+			"w3": wFor("r3"),
+			"w5": wFor("r5"),
+			"w6": wFor("r6"),
+		},
+	}
+	want.regenCache()
+	assert(t, "violated match about unknown worker", s, want)
+
+	// Enforcing a violated match about an unknown task should delete just the worker.
+	s.enforce("w6", "r10")
+	want = &State{
+		Workers: map[string]*Worker{
+			"w3": wFor("r3"),
+			"w5": wFor("r5"),
+		},
+	}
+	want.regenCache()
+	assert(t, "violated match about unknown task", s, want)
+
+	// Enforcing a violated match about an known task with unknown worker.
+	s.enforce("w10", "r3")
+	want = &State{
+		Workers: map[string]*Worker{
+			"w5": wFor("r5"),
+		},
+	}
+	want.regenCache()
+	assert(t, "violated match about known task and unknown worker", s, want)
 }
 
 // stateAtTime is a testing helper that creates an initialized but empty
