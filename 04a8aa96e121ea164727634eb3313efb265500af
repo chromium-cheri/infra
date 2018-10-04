@@ -22,6 +22,30 @@
       "revId": "04a8aa96e121ea164727634eb3313efb265500af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9719b100_ad4fa2f1",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-04T22:36:21Z",
+      "side": 1,
+      "message": "yeah that\u0027s a great idea!\n\nNot sure about the username thing... do you have something in mind? I think even with led the detectable username would be the service account name, right?",
+      "parentUuid": "5450e77d_d45db4a0",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "04a8aa96e121ea164727634eb3313efb265500af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
