@@ -68,10 +68,8 @@ func (e *UpdateOrderError) Error() string {
 }
 
 // AddRequest enqueues a new task request.
-func (s *Scheduler) AddRequest(id string, request *task.Request) {
-	// TODO(akeshet): Handle already-enqueued task.
-	// TODO(akeshet): Handle already-running task.
-	s.state.QueuedRequests[id] = request
+func (s *Scheduler) AddRequest(id string, request *task.Request, t time.Time) {
+	s.state.addRequest(id, request, t)
 }
 
 // UpdateTime updates the current time for a quotascheduler, and
@@ -147,10 +145,23 @@ type IdleWorker struct {
 	Labels   task.LabelSet
 }
 
-// MarkIdle marks the given worker as idle, and with
-// the given provisionable labels.
-func (s *Scheduler) MarkIdle(id string, labels task.LabelSet) {
-	s.state.Workers[id] = &Worker{Labels: labels}
+// MarkIdle marks the given worker as idle, and with the given provisionable,
+// labels, as of the given time.
+//
+// Note: calls to MarkIdle come from bot reap calls from swarming.
+func (s *Scheduler) MarkIdle(id string, labels task.LabelSet, t time.Time) {
+	s.state.markIdle(id, labels, t)
+}
+
+// Notify informs the scheduler authoritatively that the given worker was running
+// the given request at the given time.
+//
+// Either workerID or requestID may be "", indicating either that the request was
+// queuing or the worker was idle at the given time.
+//
+// Note: calls to Notify come from task update pubsub messages from swarming.
+func (s *Scheduler) Notify(workerID string, requestID string, t time.Time) {
+	s.state.notify(workerID, requestID, t)
 }
 
 // RunOnce performs a single round of the quota scheduler algorithm
