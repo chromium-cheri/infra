@@ -52,7 +52,7 @@ func TestBasicPrioritization(t *testing.T) {
 				},
 				NewConfig(),
 			},
-			[]prioritizedRequest{{RequestId: "t1", Priority: 0, Request: &task.Request{AccountId: "a1"}}},
+			[]prioritizedRequest{{RequestID: "t1", Priority: 0, Request: &task.Request{AccountId: "a1"}}},
 		},
 
 		// One request without quota, should be in the FreeBucket.
@@ -63,7 +63,7 @@ func TestBasicPrioritization(t *testing.T) {
 				},
 				NewConfig(),
 			},
-			[]prioritizedRequest{{RequestId: "t1", Priority: account.FreeBucket, Request: &task.Request{}}},
+			[]prioritizedRequest{{RequestID: "t1", Priority: account.FreeBucket, Request: &task.Request{}}},
 		},
 	}
 
@@ -99,8 +99,8 @@ func TestPrioritizeWithEnqueueTimeTieBreaker(t *testing.T) {
 	}
 	actual := (&Scheduler{state, NewConfig()}).prioritizeRequests()
 	expected := orderedRequests([]prioritizedRequest{
-		{RequestId: "t1", Priority: 0, Request: &eR},
-		{RequestId: "t2", Priority: 0, Request: &lR},
+		{RequestID: "t1", Priority: 0, Request: &eR},
+		{RequestID: "t2", Priority: 0, Request: &lR},
 	})
 
 	if diff := pretty.Compare(actual, expected); diff != "" {
@@ -147,19 +147,19 @@ func TestDemoteBeyondFanout(t *testing.T) {
 	}
 
 	priList := []prioritizedRequest{
-		{RequestId: "5", Priority: 0, Request: &r1},
-		{RequestId: "6", Priority: 0, Request: &r2},
-		{RequestId: "7", Priority: 0, Request: &r3},
-		{RequestId: "8", Priority: account.FreeBucket, Request: &r4},
+		{RequestID: "5", Priority: 0, Request: &r1},
+		{RequestID: "6", Priority: 0, Request: &r2},
+		{RequestID: "7", Priority: 0, Request: &r3},
+		{RequestID: "8", Priority: account.FreeBucket, Request: &r4},
 	}
 
 	expected := []prioritizedRequest{
-		{RequestId: "5", Priority: 0, Request: &r1},
+		{RequestID: "5", Priority: 0, Request: &r1},
 		// This request got demoted from P0 to FreeBucket because it
 		// exceeded the account's max fanout.
-		{RequestId: "6", Priority: account.FreeBucket, Request: &r2},
-		{RequestId: "7", Priority: 0, Request: &r3},
-		{RequestId: "8", Priority: account.FreeBucket, Request: &r4},
+		{RequestID: "6", Priority: account.FreeBucket, Request: &r2},
+		{RequestID: "7", Priority: 0, Request: &r3},
+		{RequestID: "8", Priority: account.FreeBucket, Request: &r4},
 	}
 
 	demoteTasksBeyondFanout(priList, state, config)
@@ -238,14 +238,14 @@ func TestPrioritize(t *testing.T) {
 
 	expected := orderedRequests([]prioritizedRequest{
 		// A1 gets one additional request at P0, prior to overflowing fanout.
-		{RequestId: "1", Priority: 0, Request: &req1},
+		{RequestID: "1", Priority: 0, Request: &req1},
 		// A2 gets a P1 request.
-		{RequestId: "4", Priority: 1, Request: &req4},
+		{RequestID: "4", Priority: 1, Request: &req4},
 		// Remaining requests are all in the free bucket, ordered by enqueue time.
-		{RequestId: "2", Priority: account.FreeBucket, Request: &req2},
-		{RequestId: "3", Priority: account.FreeBucket, Request: &req3},
-		{RequestId: "5", Priority: account.FreeBucket, Request: &req5},
-		{RequestId: "6", Priority: account.FreeBucket, Request: &req6},
+		{RequestID: "2", Priority: account.FreeBucket, Request: &req2},
+		{RequestID: "3", Priority: account.FreeBucket, Request: &req3},
+		{RequestID: "5", Priority: account.FreeBucket, Request: &req5},
+		{RequestID: "6", Priority: account.FreeBucket, Request: &req6},
 	})
 
 	actual := (&Scheduler{state, config}).prioritizeRequests()
