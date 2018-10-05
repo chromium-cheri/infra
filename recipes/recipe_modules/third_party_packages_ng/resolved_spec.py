@@ -58,10 +58,9 @@ class ResolvedSpec(object):
 
   It has helper methods and properties to read the resolved data.
   """
-  def __init__(self, api, cipd_spec_pool, package_prefix, name, platform,
-               base_path, spec, deps, unpinned_tools):
+  def __init__(self, api, cipd_spec_pool, name, platform, base_path, spec, deps,
+               unpinned_tools):
     self._api = api
-    self._package_prefix = package_prefix
     self._cipd_spec_pool = cipd_spec_pool
 
     self._name = name                     # Name of the package
@@ -71,11 +70,6 @@ class ResolvedSpec(object):
     self._spec_pb = spec                  # spec_pb2.Spec
     self._deps = deps                     # list[ResolvedSpec]
     self._unpinned_tools = unpinned_tools # list[ResolvedSpec]
-
-    # Universal specs always target linux-amd64, for consistency when running
-    # the recipe on different platforms.
-    if self._spec_pb.upload.universal:
-      self._platform = 'linux-amd64'
 
   @property
   def name(self):
@@ -203,8 +197,7 @@ class ResolvedSpec(object):
     Args:
       * version (str) - The symver of this package to get the CIPDSpec for.
     """
-    pkg_name = '%s%s/%s' % (self._package_prefix, self.upload_pb.pkg_prefix,
-                            self.name)
+    pkg_name = '%s/%s' % (self.upload_pb.pkg_prefix, self.name)
     if not self._spec_pb.upload.universal:
       pkg_name = '/'.join([pkg_name, self.platform])
     patch_ver = self.create_pb.source.patch_version

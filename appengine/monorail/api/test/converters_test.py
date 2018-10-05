@@ -273,24 +273,6 @@ class ConverterFunctionsTest(unittest.TestCase):
         ]
     self.assertEqual(expected, actual)
 
-  def testConvertComponentRef(self):
-    """We can convert a component ref."""
-    self.config.component_defs = [
-        tracker_pb2.ComponentDef(component_id=1, path='UI'),
-        tracker_pb2.ComponentDef(component_id=2, path='DB')]
-
-    self.assertEqual(
-        common_pb2.ComponentRef(
-            path='UI',
-            is_derived=False),
-        converters.ConvertComponentRef(1, self.config))
-
-    self.assertEqual(
-        common_pb2.ComponentRef(
-            path='DB',
-            is_derived=True),
-        converters.ConvertComponentRef(2, self.config, True))
-
   def testConvertComponents(self):
     """We can convert a list of components."""
     self.config.component_defs = [
@@ -437,53 +419,37 @@ class ConverterFunctionsTest(unittest.TestCase):
         tracker_pb2.Phase(phase_id=1, name='Dev', rank=1),
         tracker_pb2.Phase(phase_id=2, name='Beta', rank=2),
         ]
-    issue.dangling_blocked_on_refs = [
-        tracker_pb2.DanglingIssueRef(project='dangling_proj', issue_id=1234)]
 
     actual = converters.ConvertIssue(
         issue, self.users_by_id, related_refs_dict, self.config)
 
     expected = issue_objects_pb2.Issue(
-        project_name='proj',
-        local_id=3,
-        summary='sum',
+        project_name='proj', local_id=3, summary='sum',
         status_ref=common_pb2.StatusRef(
-            status='New',
-            is_derived=False,
-            means_open=True),
+            status='New', is_derived=False, means_open=True),
         owner_ref=common_pb2.UserRef(
-            user_id=111L,
-            display_name='one@example.com',
-            is_derived=False),
-        cc_refs=[
-            common_pb2.UserRef(
-                user_id=111L,
-                display_name='one@example.com',
-                is_derived=False),
-            common_pb2.UserRef(
-                user_id=222L,
-                display_name='two@example.com',
-                is_derived=True)],
-        label_refs=[
-            common_pb2.LabelRef(label='Hot', is_derived=False),
-            common_pb2.LabelRef(label='Scalability', is_derived=True)],
+            user_id=111L, display_name='one@example.com', is_derived=False),
+        cc_refs=[common_pb2.UserRef(
+                     user_id=111L, display_name='one@example.com',
+                     is_derived=False),
+                 common_pb2.UserRef(
+                     user_id=222L, display_name='two@example.com',
+                     is_derived=True)],
+        label_refs=[common_pb2.LabelRef(label='Hot', is_derived=False),
+                    common_pb2.LabelRef(label='Scalability', is_derived=True)],
         component_refs=[common_pb2.ComponentRef(path='UI', is_derived=False)],
         is_deleted=False,
         reporter_ref=common_pb2.UserRef(
             user_id=222L, display_name='two@example.com', is_derived=False),
-        opened_timestamp=now,
-        star_count=12,
-        is_spam=False,
-        attachment_count=0,
-        dangling_blocked_on_refs=[
-            common_pb2.IssueRef(project_name='dangling_proj', local_id=1234)],
+        opened_timestamp=now, star_count=12, is_spam=False, attachment_count=0,
         phases=[
             issue_objects_pb2.PhaseDef(
               phase_ref=issue_objects_pb2.PhaseRef(phase_name='Dev'),
               rank=1),
             issue_objects_pb2.PhaseDef(
               phase_ref=issue_objects_pb2.PhaseRef(phase_name='Beta'),
-              rank=2)])
+              rank=2)],
+        )
     self.assertEqual(expected, actual)
 
   def testConvertPhaseDef(self):

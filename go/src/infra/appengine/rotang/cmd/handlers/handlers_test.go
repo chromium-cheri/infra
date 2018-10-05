@@ -9,106 +9,10 @@ import (
 	"infra/appengine/rotang/pkg/algo"
 	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
-	"net/http"
-	"strconv"
 	"testing"
-	"time"
 
-	"go.chromium.org/luci/appengine/gaetesting"
-	"go.chromium.org/luci/server/router"
 	"golang.org/x/net/context"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
-
-const templatesLocation = "../app/templates"
-
-func newTestContext() context.Context {
-	ctx := gaetesting.TestingContext()
-	datastore.TestTable(ctx)
-	return ctx
-}
-
-func getRequest(url, email string) *http.Request {
-	req, err := http.NewRequest("GET", url, nil)
-	if err != nil {
-		panic(err)
-	}
-	return req
-}
-
-func testSetup(t *testing.T) *State {
-	t.Helper()
-	// Sort out the generators.
-	gs := algo.New()
-	gs.Register(algo.NewLegacy())
-	gs.Register(algo.NewFair())
-	gs.Register(algo.NewRandomGen())
-
-	fake := &fakeCal{}
-
-	opts := Options{
-		URL:         "http://localhost:8080",
-		Generators:  gs,
-		Calendar:    fake,
-		MailSender:  &testableMail{},
-		MailAddress: "admin@example.com",
-		ProdENV:     "production",
-	}
-	setupStoreHandlers(&opts, datastore.New)
-	h, err := New(&opts)
-	if err != nil {
-		t.Fatalf("New failed: %v", err)
-	}
-	return h
-}
-
-type fakeCal struct {
-	ret      []rotang.ShiftEntry
-	fail     bool
-	changeID bool
-	rotang.Calenderer
-	id     int
-	events map[time.Time]rotang.ShiftEntry
-}
-
-func (f *fakeCal) Events(_ *router.Context, _ *rotang.Configuration, _, _ time.Time) ([]rotang.ShiftEntry, error) {
-	if f.fail {
-		return nil, status.Errorf(codes.Internal, "fake is failing as requested")
-	}
-	return f.ret, nil
-}
-
-func (f *fakeCal) Event(_ *router.Context, _ *rotang.Configuration, shift *rotang.ShiftEntry) (*rotang.ShiftEntry, error) {
-	if f.fail {
-		return nil, status.Errorf(codes.Internal, "fake is failing as requested")
-	}
-	sp := f.events[shift.StartTime]
-	if f.changeID {
-		sp.EvtID = strconv.Itoa(f.id)
-		f.id++
-	}
-	f.events[shift.StartTime] = sp
-	return &sp, nil
-}
-
-func (f *fakeCal) Set(ret []rotang.ShiftEntry, fail, changeID bool, id int) {
-	f.ret = ret
-	f.fail = fail
-	f.id = id
-	f.changeID = changeID
-}
-
-func (f *fakeCal) CreateEvent(_ *router.Context, _ *rotang.Configuration, shifts []rotang.ShiftEntry) ([]rotang.ShiftEntry, error) {
-	if f.fail {
-		return nil, status.Errorf(codes.Internal, "fake is failing as requested")
-	}
-	for i := range shifts {
-		shifts[i].EvtID = strconv.Itoa(f.id)
-		f.id++
-	}
-	return shifts, nil
-}
 
 func TestNew(t *testing.T) {
 
@@ -120,7 +24,6 @@ func TestNew(t *testing.T) {
 		name: "Success",
 		opts: &Options{
 			URL:        "http://localhost:8080",
-			ProdENV:    "production",
 			Generators: &algo.Generators{},
 			MemberStore: func(ctx context.Context) rotang.MemberStorer {
 				return datastore.New(ctx)
@@ -141,7 +44,6 @@ func TestNew(t *testing.T) {
 		fail: true,
 		opts: &Options{
 			Generators: &algo.Generators{},
-			ProdENV:    "production",
 			MemberStore: func(ctx context.Context) rotang.MemberStorer {
 				return datastore.New(ctx)
 			},
@@ -157,8 +59,7 @@ func TestNew(t *testing.T) {
 		name: "Generators Empty",
 		fail: true,
 		opts: &Options{
-			URL:     "http://localhost:8080",
-			ProdENV: "production",
+			URL: "http://localhost:8080",
 			MemberStore: func(ctx context.Context) rotang.MemberStorer {
 				return datastore.New(ctx)
 			},
@@ -175,7 +76,6 @@ func TestNew(t *testing.T) {
 		fail: true,
 		opts: &Options{
 			URL:        "http://localhost:8080",
-			ProdENV:    "production",
 			Generators: &algo.Generators{},
 			Calendar:   &calendar.Calendar{},
 			ConfigStore: func(ctx context.Context) rotang.ConfigStorer {
@@ -187,7 +87,6 @@ func TestNew(t *testing.T) {
 		fail: true,
 		opts: &Options{
 			URL:        "http://localhost:8080",
-			ProdENV:    "production",
 			Generators: &algo.Generators{},
 			MemberStore: func(ctx context.Context) rotang.MemberStorer {
 				return datastore.New(ctx)
@@ -198,23 +97,6 @@ func TestNew(t *testing.T) {
 			ConfigStore: func(ctx context.Context) rotang.ConfigStorer {
 				return datastore.New(ctx)
 			},
-		},
-	}, {
-		name: "No ProdENV",
-		fail: true,
-		opts: &Options{
-			URL:        "http://localhost:8080",
-			Generators: &algo.Generators{},
-			MemberStore: func(ctx context.Context) rotang.MemberStorer {
-				return datastore.New(ctx)
-			},
-			ShiftStore: func(ctx context.Context) rotang.ShiftStorer {
-				return datastore.New(ctx)
-			},
-			ConfigStore: func(ctx context.Context) rotang.ConfigStorer {
-				return datastore.New(ctx)
-			},
-			Calendar: &calendar.Calendar{},
 		},
 	}}
 

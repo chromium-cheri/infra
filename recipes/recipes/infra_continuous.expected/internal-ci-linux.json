@@ -102,6 +102,23 @@
     "cmd": [
       "python",
       "-u",
+      "[CACHE]/infra_internal_gclient_with_go/infra_internal/go/env.py",
+      "go",
+      "version"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go",
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "init infra go env"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "test.py",
       "test"
     ],
@@ -127,23 +144,6 @@
       ]
     },
     "name": "ccompute config test"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_internal_gclient_with_go/infra_internal/go/env.py",
-      "go",
-      "version"
-    ],
-    "cwd": "[CACHE]/infra_internal_gclient_with_go",
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
-    "infra_step": true,
-    "name": "init infra go env"
   },
   {
     "cmd": [

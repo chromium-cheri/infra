@@ -145,21 +145,15 @@ def ConvertLabels(explicit_labels, derived_labels):
   return explicit_refs + derived_refs
 
 
-def ConvertComponentRef(component_id, config, is_derived=False):
-  """Make a ComponentRef from the component_id and project config."""
-  component_def = tracker_bizobj.FindComponentDefByID(component_id, config)
-  result = common_pb2.ComponentRef(
-      path=component_def.path,
-      is_derived=is_derived)
-  return result
-
-
 def ConvertComponents(explicit_component_ids, derived_component_ids, config):
   """Make a ComponentRef for each component_id."""
-  result = [ConvertComponentRef(cid, config) for cid in explicit_component_ids]
-  result += [
-      ConvertComponentRef(cid, config, is_derived=True)
-      for cid in derived_component_ids]
+  result = []
+  for cid in explicit_component_ids:
+    cd = tracker_bizobj.FindComponentDefByID(cid, config)
+    result.append(common_pb2.ComponentRef(path=cd.path, is_derived=False))
+  for cid in derived_component_ids:
+    cd = tracker_bizobj.FindComponentDefByID(cid, config)
+    result.append(common_pb2.ComponentRef(path=cd.path, is_derived=True))
   return result
 
 
@@ -283,9 +277,6 @@ def ConvertIssue(issue, users_by_id, related_refs, config):
       issue.component_ids, issue.derived_component_ids, config)
   blocked_on_issue_refs = ConvertIssueRefs(
       issue.blocked_on_iids, related_refs)
-  dangling_blocked_on_refs = [
-      ConvertIssueRef((dangling_issue.project, dangling_issue.issue_id))
-      for dangling_issue in issue.dangling_blocked_on_refs]
   blocking_issue_refs = ConvertIssueRefs(
       issue.blocking_iids, related_refs)
   merged_into_issue_ref = None
@@ -304,7 +295,6 @@ def ConvertIssue(issue, users_by_id, related_refs, config):
       summary=issue.summary, status_ref=status_ref, owner_ref=owner_ref,
       cc_refs=cc_refs, label_refs=label_refs, component_refs=component_refs,
       blocked_on_issue_refs=blocked_on_issue_refs,
-      dangling_blocked_on_refs=dangling_blocked_on_refs,
       blocking_issue_refs=blocking_issue_refs,
       merged_into_issue_ref=merged_into_issue_ref, field_values=field_values,
       is_deleted=issue.deleted, reporter_ref=reporter_ref,

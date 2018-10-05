@@ -1,13 +1,6 @@
 [
   {
     "cmd": [
-      "echo",
-      "experimental/"
-    ],
-    "name": "echo package_prefix"
-  },
-  {
-    "cmd": [
       "python",
       "-u",
       "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
@@ -198,7 +191,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/tools/already_uploaded/mac-amd64",
+      "tools/already_uploaded/mac-amd64",
       "-version",
       "version:1.4.1",
       "-json-output",
@@ -212,7 +205,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building already_uploaded.cipd describe experimental/tools/already_uploaded/mac-amd64",
+    "name": "building already_uploaded.cipd describe tools/already_uploaded/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_TEXT@found 'resolved-instance_id-of-version:1.4.1---'@@@",
@@ -220,7 +213,7 @@
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"pin\": {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.4.1---\", @@@",
-      "@@@STEP_LOG_LINE@json.output@      \"package\": \"experimental/tools/already_uploaded/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"tools/already_uploaded/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    \"refs\": [@@@",
       "@@@STEP_LOG_LINE@json.output@      {@@@",
@@ -252,7 +245,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/prefix/deps/bottom_dep/mac-amd64",
+      "prefix/deps/bottom_dep/mac-amd64",
       "-version",
       "version:1.0",
       "-json-output",
@@ -266,7 +259,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building bottom_dep.cipd describe experimental/prefix/deps/bottom_dep/mac-amd64",
+    "name": "building bottom_dep.cipd describe prefix/deps/bottom_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -621,7 +614,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/prefix/deps/bottom_dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/out\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/bottom_dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/bottom_dep/mac-amd64/1.0/out\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_1",
       "-hash-algo",
@@ -638,13 +631,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0"
     },
-    "name": "building bottom_dep.build experimental/prefix/deps/bottom_dep/mac-amd64",
+    "name": "building bottom_dep.build prefix/deps/bottom_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/bottom_dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -660,7 +653,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/bottom_dep/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -686,7 +679,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_1",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -723,11 +716,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:1.0",
       "-json-output",
@@ -742,13 +733,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0"
     },
-    "name": "building bottom_dep.do upload.register experimental/prefix/deps/bottom_dep/mac-amd64",
+    "name": "building bottom_dep.do upload.register prefix/deps/bottom_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/bottom_dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/bottom_dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -762,7 +753,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/prefix/deps/deep_dep/mac-amd64",
+      "prefix/deps/deep_dep/mac-amd64",
       "-version",
       "version:1.0.0",
       "-json-output",
@@ -776,7 +767,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building deep_dep.cipd describe experimental/prefix/deps/deep_dep/mac-amd64",
+    "name": "building deep_dep.cipd describe prefix/deps/deep_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -899,7 +890,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/prefix/deps/deep_dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/deep_dep/mac-amd64/1.0.0/checkout\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/deep_dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/deep_dep/mac-amd64/1.0.0/checkout\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_2",
       "-hash-algo",
@@ -916,13 +907,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building deep_dep.build experimental/prefix/deps/deep_dep/mac-amd64",
+    "name": "building deep_dep.build prefix/deps/deep_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/deep_dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/deep_dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -938,7 +929,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -964,7 +955,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_2",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -1001,11 +992,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:1.0.0",
       "-json-output",
@@ -1020,13 +1009,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building deep_dep.do upload.register experimental/prefix/deps/deep_dep/mac-amd64",
+    "name": "building deep_dep.do upload.register prefix/deps/deep_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/deep_dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/deep_dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -1040,7 +1029,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/prefix/deps/dep/mac-amd64",
+      "prefix/deps/dep/mac-amd64",
       "-version",
       "version:1.0.0",
       "-json-output",
@@ -1054,7 +1043,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building dep.cipd describe experimental/prefix/deps/dep/mac-amd64",
+    "name": "building dep.cipd describe prefix/deps/dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -1171,7 +1160,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/prefix/build_tools/tool/mac-amd64",
+      "prefix/build_tools/tool/mac-amd64",
       "-version",
       "version:1.4.1.chops.1",
       "-json-output",
@@ -1187,7 +1176,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.cipd describe experimental/prefix/build_tools/tool/mac-amd64",
+    "name": "building dep.fetch sources.installing tools.building tool.cipd describe prefix/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@4@@@",
       "step returned non-zero exit code: 1",
@@ -1265,7 +1254,7 @@
     "cmd": [
       "cipd",
       "pkg-fetch",
-      "experimental/prefix/build_tools/tool/mac-amd64",
+      "prefix/build_tools/tool/mac-amd64",
       "-version",
       "version:0.9.0.chops.1",
       "-out",
@@ -1283,14 +1272,14 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-fetch experimental/prefix/build_tools/tool/mac-amd64",
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-fetch prefix/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@6@@@",
-      "@@@STEP_TEXT@experimental/prefix/build_tools/tool/mac-amd64 resolved-instance_id-of-version:0.9.0.ch@@@",
+      "@@@STEP_TEXT@prefix/build_tools/tool/mac-amd64 resolved-instance_id-of-version:0.9.0.ch@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:0.9.0.ch\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/build_tools/tool/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -1306,7 +1295,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -1333,7 +1322,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_3",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch"
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -1354,8 +1343,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch",
       "-root",
       "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/tools_prefix",
       "-json-output",
@@ -1371,7 +1360,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch",
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/resolved-instance_id-of-version:0.9.0.ch",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@6@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -1403,8 +1392,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/deps_prefix",
       "-json-output",
@@ -1420,7 +1409,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building dep.fetch sources.installing tools.building tool.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/bottom_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@6@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -1930,7 +1919,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}, {\"version_file\": \".versions/tool.cipd_version\"}], \"install_mode\": \"symlink\", \"package\": \"experimental/prefix/build_tools/tool/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/out\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}, {\"version_file\": \".versions/tool.cipd_version\"}], \"install_mode\": \"symlink\", \"package\": \"prefix/build_tools/tool/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/out\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_4",
       "-hash-algo",
@@ -1948,13 +1937,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.build experimental/prefix/build_tools/tool/mac-amd64",
+    "name": "building dep.fetch sources.installing tools.building tool.build prefix/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@4@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/build_tools/tool/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -1970,7 +1959,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -1997,7 +1986,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_4",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -2068,7 +2057,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "[START_DIR]/3pp/wd/tool/mac-amd64/1.4.1/verify/cipd.pkg"
     ],
     "env": {
@@ -2246,11 +2235,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:1.4.1.chops.1",
       "-json-output",
@@ -2266,13 +2253,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.4.1"
     },
-    "name": "building dep.fetch sources.installing tools.building tool.do upload.register experimental/prefix/build_tools/tool/mac-amd64",
+    "name": "building dep.fetch sources.installing tools.building tool.do upload.register prefix/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@5@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/build_tools/tool/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/build_tools/tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -2281,8 +2268,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/tools_prefix",
       "-json-output",
@@ -2297,7 +2284,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building dep.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building dep.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -2328,8 +2315,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/deps_prefix",
       "-json-output",
@@ -2344,7 +2331,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building dep.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building dep.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -2656,7 +2643,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/prefix/deps/dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/out\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/deps/dep/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/dep/mac-amd64/1.0.0/out\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_5",
       "-hash-algo",
@@ -2673,13 +2660,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building dep.build experimental/prefix/deps/dep/mac-amd64",
+    "name": "building dep.build prefix/deps/dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -2695,7 +2682,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/dep/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/deps/dep/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -2721,7 +2708,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_5",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -2758,11 +2745,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:1.0.0",
       "-json-output",
@@ -2777,13 +2762,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building dep.do upload.register experimental/prefix/deps/dep/mac-amd64",
+    "name": "building dep.do upload.register prefix/deps/dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/deps/dep/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/deps/dep/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -2802,10 +2787,11 @@
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64"
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
     "name": "building fetch_and_package.fetch.py latest",
     "stdout": "/path/to/tmp/",
@@ -2818,7 +2804,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/tools/fetch_and_package",
+      "tools/fetch_and_package",
       "-version",
       "version:2.0.0",
       "-json-output",
@@ -2826,12 +2812,13 @@
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64"
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building fetch_and_package.cipd describe experimental/tools/fetch_and_package",
+    "name": "building fetch_and_package.cipd describe tools/fetch_and_package",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -2853,14 +2840,15 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[START_DIR]/3pp/wd/fetch_and_package/linux-amd64/2.0.0"
+      "[START_DIR]/3pp/wd/fetch_and_package/mac-amd64/2.0.0"
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "infra_step": true,
@@ -2873,10 +2861,11 @@
     "cmd": [],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "name": "building fetch_and_package.fetch sources",
@@ -2894,14 +2883,15 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[START_DIR]/3pp/wd/fetch_and_package/linux-amd64/2.0.0/checkout"
+      "[START_DIR]/3pp/wd/fetch_and_package/mac-amd64/2.0.0/checkout"
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "infra_step": true,
@@ -2916,17 +2906,18 @@
       "-u",
       "[CACHE]/builder/package_repo/fetch_and_package/fetch.py",
       "checkout",
-      "[START_DIR]/3pp/wd/fetch_and_package/linux-amd64/2.0.0/checkout"
+      "[START_DIR]/3pp/wd/fetch_and_package/mac-amd64/2.0.0/checkout"
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building fetch_and_package.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/fetch_and_package/linux-amd64/2.0.0/checkout",
+    "name": "building fetch_and_package.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/fetch_and_package/mac-amd64/2.0.0/checkout",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -2936,7 +2927,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/tools/fetch_and_package\", \"root\": \"[START_DIR]/3pp/wd/fetch_and_package/linux-amd64/2.0.0/checkout\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"tools/fetch_and_package\", \"root\": \"[START_DIR]/3pp/wd/fetch_and_package/mac-amd64/2.0.0/checkout\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_6",
       "-hash-algo",
@@ -2946,19 +2937,20 @@
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building fetch_and_package.build experimental/tools/fetch_and_package",
+    "name": "building fetch_and_package.build tools/fetch_and_package",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/tools/fetch_and_package\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"tools/fetch_and_package\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -2974,14 +2966,15 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/tools/fetch_and_package"
+      "[CACHE]/3pp_cipd/tools/fetch_and_package"
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "infra_step": true,
@@ -2999,14 +2992,15 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_6",
-      "[CACHE]/3pp_cipd/experimental/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "infra_step": true,
@@ -3019,10 +3013,11 @@
     "cmd": [],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
     "name": "building fetch_and_package.do upload",
@@ -3034,11 +3029,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:2.0.0",
       "-json-output",
@@ -3046,19 +3039,20 @@
     ],
     "env": {
       "GOARCH": "amd64",
-      "GOOS": "linux",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
       "_3PP_PACKAGE_NAME": "fetch_and_package",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building fetch_and_package.do upload.register experimental/tools/fetch_and_package",
+    "name": "building fetch_and_package.do upload.register tools/fetch_and_package",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/tools/fetch_and_package\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"tools/fetch_and_package\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3072,7 +3066,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/tools/posix_tool/mac-amd64",
+      "tools/posix_tool/mac-amd64",
       "-version",
       "version:1.2.0",
       "-json-output",
@@ -3086,7 +3080,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building posix_tool.cipd describe experimental/tools/posix_tool/mac-amd64",
+    "name": "building posix_tool.cipd describe tools/posix_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -3595,7 +3589,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/tools/posix_tool/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/out\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"tools/posix_tool/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/posix_tool/mac-amd64/1.2.0/out\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_8",
       "-hash-algo",
@@ -3612,13 +3606,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.2.0"
     },
-    "name": "building posix_tool.build experimental/tools/posix_tool/mac-amd64",
+    "name": "building posix_tool.build tools/posix_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/tools/posix_tool/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"tools/posix_tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3634,7 +3628,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/tools/posix_tool/mac-amd64"
+      "[CACHE]/3pp_cipd/tools/posix_tool/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -3660,7 +3654,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_8",
-      "[CACHE]/3pp_cipd/experimental/tools/posix_tool/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/tools/posix_tool/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -3697,11 +3691,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/tools/posix_tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/tools/posix_tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:1.2.0",
       "-json-output",
@@ -3716,13 +3708,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.2.0"
     },
-    "name": "building posix_tool.do upload.register experimental/tools/posix_tool/mac-amd64",
+    "name": "building posix_tool.do upload.register tools/posix_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/tools/posix_tool/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"tools/posix_tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3758,7 +3750,7 @@
     "cmd": [
       "cipd",
       "describe",
-      "experimental/prefix/tools/pkg/mac-amd64",
+      "prefix/tools/pkg/mac-amd64",
       "-version",
       "version:2.0.0",
       "-json-output",
@@ -3772,7 +3764,7 @@
       "_3PP_PLATFORM": "mac-amd64",
       "_3PP_TOOL_PLATFORM": "mac-amd64"
     },
-    "name": "building pkg.cipd describe experimental/prefix/tools/pkg/mac-amd64",
+    "name": "building pkg.cipd describe prefix/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "step returned non-zero exit code: 1",
@@ -3846,8 +3838,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/tools_prefix",
       "-json-output",
@@ -3862,7 +3854,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building pkg.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building pkg.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -3893,8 +3885,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/deps_prefix",
       "-json-output",
@@ -3909,7 +3901,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -3924,8 +3916,8 @@
   {
     "cmd": [
       "cipd",
-      "pkg-deploy",
-      "[CACHE]/3pp_cipd/experimental/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "pkg-deploy ",
+      "[CACHE]/3pp_cipd/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-root",
       "[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/deps_prefix",
       "-json-output",
@@ -3940,7 +3932,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/experimental/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "name": "building pkg.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/prefix/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -4238,7 +4230,7 @@
       "cipd",
       "pkg-build",
       "-pkg-def",
-      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"experimental/prefix/tools/pkg/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/out\"}",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"prefix/tools/pkg/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/out\"}",
       "-out",
       "[TMP_BASE]/tmp_tmp_9",
       "-hash-algo",
@@ -4255,13 +4247,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building pkg.build experimental/prefix/tools/pkg/mac-amd64",
+    "name": "building pkg.build prefix/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/tools/pkg/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -4277,7 +4269,7 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/3pp_cipd/experimental/prefix/tools/pkg/mac-amd64"
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/mac-amd64"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -4303,7 +4295,7 @@
       "/path/to/tmp/json",
       "move",
       "[TMP_BASE]/tmp_tmp_9",
-      "[CACHE]/3pp_cipd/experimental/prefix/tools/pkg/mac-amd64/40-chars-fake-of-the-package-instance_id"
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/mac-amd64/40-chars-fake-of-the-package-instance_id"
     ],
     "env": {
       "GOARCH": "amd64",
@@ -4340,11 +4332,9 @@
     "cmd": [
       "cipd",
       "pkg-register",
-      "[CACHE]/3pp_cipd/experimental/prefix/tools/pkg/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "[CACHE]/3pp_cipd/prefix/tools/pkg/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
-      "-tag",
-      "build_id:8945511751514863184",
       "-tag",
       "version:2.0.0",
       "-json-output",
@@ -4359,13 +4349,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building pkg.do upload.register experimental/prefix/tools/pkg/mac-amd64",
+    "name": "building pkg.do upload.register prefix/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"experimental/prefix/tools/pkg/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"prefix/tools/pkg/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"

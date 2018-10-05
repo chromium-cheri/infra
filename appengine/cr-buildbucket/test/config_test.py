@@ -170,11 +170,6 @@ class ConfigTest(testing.AppengineTestCase):
     expected = {'chromium/try': short_bucket_cfg(LUCI_CHROMIUM_TRY)}
     self.assertEqual(actual, expected)
 
-  def test_get_buckets_async_with_bucket_ids_not_found(self):
-    bid = 'chromium/try'
-    with self.assertRaises(errors.NotFoundError):
-      config.get_buckets_async([bid], legacy_mode=False).get_result()
-
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets(self, get_project_configs):
     chromium_buildbucket_cfg = parse_cfg(
@@ -660,6 +655,20 @@ class ConfigTest(testing.AppengineTestCase):
     self.assertTrue(config.is_swarming_config(cfg))
 
 
+# class ValidateProjectIDTest(testing.AppengineTestCase):
+
+#   def test_valid(self):
+#     errors.validate_project_id('chromium')
+
+#   @parameterized.expand([
+#       ('a/b',),
+#       ('a:b',),
+#   ])
+#   def test_invalid(self, project_id):
+#     with self.assertRaises(errors.InvalidInputError):
+#       errors.validate_project_id(project_id)
+
+
 class ValidateBucketIDTest(testing.AppengineTestCase):
 
   @parameterized.expand([
@@ -676,7 +685,6 @@ class ValidateBucketIDTest(testing.AppengineTestCase):
       ('a:b',),
       ('a b',),
       ('a b/c',),
-      ('chromium/luci.chromium.try',),
   ])
   def test_invalid(self, bucket_id):
     with self.assertRaises(errors.InvalidInputError):

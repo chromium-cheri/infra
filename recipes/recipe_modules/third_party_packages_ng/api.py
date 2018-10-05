@@ -202,8 +202,6 @@ pkg-deploy` command to deploy it (or whatever cipd commands you like, though
 I wouldn't recommend uploading it to CIPD, as the 3pp recipe will do that after
 the test exits 0).
 
-Additionally, vpython for the tool platform will be guaranteed to be in $PATH.
-
 ##### Upload
 
 Once the test comes back positive, the CIPD package will be uploaded to the CIPD
@@ -215,12 +213,6 @@ CIPD package name is constructed as:
 So for example with the prefix `infra`, the `bzip2` package on linux-amd64 would
 be uploaded to `infra/bzip2/linux-amd64` and tagged with the version that was
 built (e.g. `version:1.2.3.patch_version1`).
-
-You can also mark the upload as a `universal` package, which will:
-  * Omit the `${platform}` suffix from the upload name
-  * Set the target platform for the package to `linux-amd64`, regardless of
-    what platform you build the recipe on. This was chosen arbitrarially to
-    ensure that "universal" packages build consistently.
 
 #### Versions
 
@@ -263,33 +255,16 @@ including:
 
 [dockcross]: https://github.com/dockcross/dockcross
 
-#### Dry runs / experiments
+#### Dry runs
 
-If the recipe is run with `force_build` it will always build all packages
-indicated (and their dependencies), and will not upload any of them to the
-central server.
-
-If the recipe is run in experimental mode (without `force_build`) then the
-recipe will prepend 'experimental/' to all built packages (when fetching or
-uploading). This prefix does not apply to CIPD Sources.  e.g.
-'infra/tools/thing/${platform}' would become
-'experimental/infra/tools/thing/${platform}'. Additionally, you can set the
-package_prefix explicitly, if you want to use a different namespace; the set
-package_prefix overrides 'experimental/' entirely.
+If the recipe is run in experimental mode (according to the
+"recipe_engine/runtime" module), then this recipe will skip the final CIPD
+upload.
 
 #### Examples
 
 As an example of the package definition layout in action, take a look at the
 [third_party_packages](/third_party_packages) folder in this infra.git repo.
-
-#### Caches
-
-This module uses the following named caches:
-  * `3pp_cipd` - Caches all downloaded and uploaded CIPD packages. Currently
-    tag lookups are performed every time against the CIPD server, but this will
-    hold the actual package files.
-  * `osx_sdk` - Cache for `depot_tools/osx_sdk`. Only on Mac.
-  * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 """
 
 import re
@@ -381,35 +356,9 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
     # Used by CIPDSpec; must be defined here so that it doesn't persist
     # accidentally between recipe tests.
     self._cipd_spec_pool = None
-    # The package prefix to use for built packages (not for package sources).
-    #
-    # NOTE: if this has a Falsey value and the recipe is run as
-    # `runtime.is_experimental`, then the @property accessor for this will
-    # always return "experimental/". This is so that there's no way to
-    # misconfigure the module to upload to prod while the user directed the
-    # recipe to run in experimental mode.
-    self._package_prefix = ''
 
   def initialize(self):
     self._cipd_spec_pool = cipd_spec.CIPDSpecPool(self.m)
-
-  @property
-  def package_prefix(self):
-    """Returns the CIPD package name prefix (str), if any is set."""
-    ret = self._package_prefix
-    if not ret and self.m.runtime.is_experimental:
-      ret = 'experimental/'
-    return ret
-
-  @package_prefix.setter
-  def package_prefix(self, prefix):
-    """Set the CIPD package name prefix (str).
-
-    All CIPDSpecs for built packages (not sources) will have this string
-    prepended to them.
-    """
-    assert isinstance(prefix, str)
-    self._package_prefix = prefix
 
   BadParse = BadParse
   DuplicatePackage = DuplicatePackage
@@ -470,7 +419,7 @@ class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
           tool_name, tool_platform(self.m, platform, spec)))
 
     ret = ResolvedSpec(
-      self.m, self._cipd_spec_pool, self.package_prefix,
+      self.m, self._cipd_spec_pool,
       pkgname, platform, base_path, spec, deps, unpinned_tools)
     self._resolved_packages[key] = ret
     return ret

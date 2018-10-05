@@ -18,7 +18,7 @@ import (
 
 const (
 	bqDataset     = "ninjalog"
-	bqResultTable = "ninjalog"
+	bqResultTable = "staging"
 )
 
 // SendToBigquery sends ninjalog converted to protocol buffer to BigQuery.

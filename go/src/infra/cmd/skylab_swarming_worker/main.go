@@ -27,27 +27,26 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
 	"io"
-	"log"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"github.com/pkg/errors"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/logdog/common/types"
 
 	"infra/cmd/skylab_swarming_worker/internal/autotest"
-	"infra/cmd/skylab_swarming_worker/internal/fifo"
 	"infra/cmd/skylab_swarming_worker/internal/flagx"
+	"infra/cmd/skylab_swarming_worker/internal/log"
 	"infra/cmd/skylab_swarming_worker/internal/lucifer"
 	"infra/cmd/skylab_swarming_worker/internal/swarming"
 	"infra/cmd/skylab_swarming_worker/internal/swarming/harness"
 )
 
 func main() {
-	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
+	log.Setup()
 	log.Printf("skylab_swarming_worker starting with args: %s", os.Args)
 	a := parseArgs()
 	if err := runSwarmingTask(a); err != nil {
@@ -110,6 +109,8 @@ func runSwarmingTask(a *args) (err error) {
 			var annotWriter io.Writer
 			annotWriter = os.Stdout
 
+			var fifoDone chan<- struct{}
+			var wg sync.WaitGroup
 			if a.logdogAnnotationURL != "" {
 				// Set up FIFO, pipe, and goroutines like so:
 				//
@@ -132,13 +133,27 @@ func runSwarmingTask(a *args) (err error) {
 				annotWriter = lc.Stdout()
 
 				fifoPath := filepath.Join(resultsDir, "logdog.fifo")
-				fc, err := fifo.NewCopier(annotWriter, fifoPath)
+				if err := makeFIFO(fifoPath); err != nil {
+					return err
+				}
+				r, c, err := openFIFO(fifoPath)
 				if err != nil {
 					return err
 				}
-				defer fc.Close()
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					io.Copy(lc.Stdout(), r)
+				}()
+				ta.LogDogFile = fifoPath
+				fifoDone = c
 			}
-			if err := runLuciferTask(b, a, annotWriter, ta, b.DUTName()); err != nil {
+			err := runLuciferTask(b, a, annotWriter, ta, b.DUTName())
+			if fifoDone != nil {
+				close(fifoDone)
+			}
+			wg.Wait()
+			if err != nil {
 				return errors.Wrap(err, "run lucifer task")
 			}
 			return nil

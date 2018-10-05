@@ -241,7 +241,7 @@ def get_accessible_buckets_async(legacy_mode=True):
         for rule in cfg.acls:
           if rule.identity == identity:
             available_buckets.add(bucket_id)
-          elif rule.group:
+          if rule.group:
             group_buckets_map[rule.group].add(bucket_id)
 
     for group, buckets in group_buckets_map.iteritems():

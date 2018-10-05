@@ -1,4 +1,7 @@
 (function(window) {
+  // TODO: make this dynamic so it works on prod too.
+   const PREDICT_ENDPOINT = '/p/chromium/suggest/component.do';
+
   var componentsEl, commentEl, suggestionsEl, newIssueTextArea,
       addCommentTextArea, issueSummaryInput, existingComments, componentEdit;
 
@@ -39,7 +42,7 @@
   }
 
   // Update the list of suggested components.
-  function updateComponents(component) {
+  function updateComponents(resp) {
     componentsEl = document.getElementById('components');
     if (!componentsEl) {
       componentsEl = document.getElementById('componentedit');
@@ -61,8 +64,13 @@
       }
     }
 
+    var suggested = resp.components || [];
     var current = currentComponents();
-    if (!component || caseInsensitiveContains(current, component)) {
+    suggested = suggested.filter(function(comp) {
+      return !caseInsensitiveContains(current, comp);
+    });
+
+    if (suggested.length == 0) {
       return;
     }
 
@@ -72,18 +80,19 @@
     labelEl.style.padding = '0.25em';
     suggestionsEl.appendChild(labelEl);
 
-    const comp = document.createElement('div');
-    comp.textContent = component;
-    comp.className = 'component-suggestion';
-    comp.title = 'Click to use this component';
-    comp.addEventListener('click', acceptSuggestion);
-    // TODO: UI for explicit rejection.
-    suggestionsEl.appendChild(comp);
-
+    suggested.forEach(function(component) {
+      var comp = document.createElement('div');
+      comp.textContent = component;
+      comp.className = 'component-suggestion';
+      comp.title = 'Click to use this component';
+      comp.addEventListener('click', acceptSuggestion);
+      // TODO: UI for explicit rejection.
+      suggestionsEl.appendChild(comp);
+    });
     componentsEl.parentElement.appendChild(suggestionsEl);
   }
 
-  async function gatherTextAndPredict() {
+  function gatherTextAndPredict() {
     // Only suggest components if there are none already.
     if (componentEdit && componentEdit.value.trim() != '') {
       return;
@@ -113,16 +122,17 @@
       }
     }
 
-    const response = await window.prpcClient.call(
-        'monorail.Features', 'PredictComponent', {
-            text: text.join('\n').trim(),
-            // Component prediction is only done on Chromium issues.
-            project_name: 'chromium',
-    });
+    var data = {
+      text: text.join('\n').trim(),
+      // TODO: other values?
+    };
 
-    if (response.componentRef) {
-      updateComponents(response.componentRef.path);
-    }
+    CS_doPost(PREDICT_ENDPOINT, function(evt) {
+      if (evt.target.responseText) {
+        resp = CS_parseJSON(evt.target);
+        updateComponents(resp);
+      }
+    }, data);
   }
 
   window.addEventListener('load', function() {

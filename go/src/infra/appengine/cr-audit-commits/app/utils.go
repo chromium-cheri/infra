@@ -35,7 +35,7 @@ const (
 	failedBuildPrefix = "Sample Failed Build:"
 	failedStepPrefix  = "Sample Failed Step:"
 	flakyTestPrefix   = "Sample Flaky Test:"
-	bugIDRegex        = "^(?i) *bug[:= ]*(chromium[:= ]*)?(.*) *"
+	bugIDRegex        = "^(?i)Bug(:|=)(.*)"
 )
 
 type gerritClientInterface interface {

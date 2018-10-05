@@ -17,10 +17,13 @@ class ProjectCfgTest(unittest.TestCase):
   def test_parse_dimensions(self):
     dims = ['pool:default', '60:cpu:x86-64']
     actual = flatten_swarmingcfg.parse_dimensions(dims)
-    self.assertEqual({'pool': ('default', 0), 'cpu': ('x86-64', 60)}, actual)
+    self.assertEqual({0: {'pool': 'default'}, 60: {'cpu': 'x86-64'}}, actual)
 
   def test_format_dimensions(self):
-    dims = {'pool': ('default', 0), 'cpu': ('x86-64', 60)}
+    dims = {
+      0: {'pool': 'default'},
+      60: {'cpu': 'x86-64'},
+    }
     actual = flatten_swarmingcfg.format_dimensions(dims)
     self.assertEqual(['60:cpu:x86-64', 'pool:default'], actual)
 
@@ -121,7 +124,6 @@ class ProjectCfgTest(unittest.TestCase):
             dimensions: "d1:base"
             dimensions: "d2:base"
             dimensions: "d3:base"
-            dimensions: "60:d4:base"
             swarming_tags: "t1:base"
             swarming_tags: "t2:base"
             swarming_tags: "t3:base"
@@ -152,7 +154,6 @@ class ProjectCfgTest(unittest.TestCase):
             mixins: "base"
             dimensions: "d2:first"
             dimensions: "d3:first"
-            dimensions: "120:d4:first"
             swarming_tags: "t2:first"
             swarming_tags: "t3:first"
             caches {
@@ -202,7 +203,6 @@ class ProjectCfgTest(unittest.TestCase):
           }
         ''', '''
           name: "builder"
-          dimensions: "60:d4:base"
           dimensions: "d1:base"
           dimensions: "d2:"
           dimensions: "d3:second"

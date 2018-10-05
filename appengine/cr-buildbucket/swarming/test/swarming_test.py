@@ -27,7 +27,6 @@ from third_party import annotations_pb2
 
 from proto import build_pb2
 from proto import common_pb2
-from proto import launcher_pb2
 from proto import step_pb2
 from proto.config import project_config_pb2
 from proto.config import service_config_pb2
@@ -83,7 +82,6 @@ class SwarmingTest(BaseTest):
 
     self.json_response = None
     self.net_err_response = None
-    self.maxDiff = None
 
     def json_request_async(*_, **__):
       if self.net_err_response is not None:
@@ -307,13 +305,8 @@ class SwarmingTest(BaseTest):
         ]
     )
 
-  def test_dimensions_and_cache_fallback(self):
-    # Creates 4 task_slices by modifying the buildercfg in 2 ways:
-    # - Add two named caches, one expiring at 60 seconds, one at 360 seconds.
-    # - Add an optional builder dimension, expiring at 120 seconds.
-    #
-    # This ensures the combination of these features works correctly, and that
-    # multiple 'caches' dimensions can be injected.
+  def test_cache_fallback(self):
+    # Creates 3 task_slices.
     builder_cfg = self.bucket_cfg.swarming.builders[0]
     builder_cfg.caches.add(
         path='builder',
@@ -325,7 +318,6 @@ class SwarmingTest(BaseTest):
         name='second_cache',
         wait_for_warm_cache_secs=360,
     )
-    builder_cfg.dimensions.append("120:opt:ional")
 
     build = mkBuild(
         parameters={
@@ -336,7 +328,7 @@ class SwarmingTest(BaseTest):
 
     task_def = swarming.prepare_task_def_async(build).get_result()
 
-    self.assertEqual(4, len(task_def['task_slices']))
+    self.assertEqual(3, len(task_def['task_slices']))
     for t in task_def['task_slices']:
       # They all use the same cache definitions.
       self.assertEqual(
@@ -349,54 +341,39 @@ class SwarmingTest(BaseTest):
           ]
       )
 
-    # But the dimensions are different. 'opt' and 'caches' are injected.
+    # But the dimensions are different. 'caches' is injected.
     self.assertEqual(
         task_def['task_slices'][0]['properties']['dimensions'], [
-            {u'key': u'caches', u'value': u'second_cache'},
-            {u'key': u'caches', u'value': u'shared_builder_cache'},
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'opt', u'value': u'ional'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
+            {'key': u'cores', 'value': u'8'},
+            {'key': u'os', 'value': u'Ubuntu'},
+            {'key': u'pool', 'value': u'Chrome'},
+            {'key': 'caches', 'value': u'second_cache'},
+            {'key': 'caches', 'value': u'shared_builder_cache'},
         ]
     )
     self.assertEqual(task_def['task_slices'][0]['expiration_secs'], '60')
 
-    # One 'caches' expired. 'opt' and one 'caches' are still injected.
     self.assertEqual(
         task_def['task_slices'][1]['properties']['dimensions'], [
-            {u'key': u'caches', u'value': u'second_cache'},
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'opt', u'value': u'ional'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
+            {'key': u'cores', 'value': u'8'},
+            {'key': u'os', 'value': u'Ubuntu'},
+            {'key': u'pool', 'value': u'Chrome'},
+            {'key': 'caches', 'value': u'second_cache'},
         ]
     )
-    # 120-60
-    self.assertEqual(task_def['task_slices'][1]['expiration_secs'], '60')
+    # 360-60
+    self.assertEqual(task_def['task_slices'][1]['expiration_secs'], '300')
 
-    # 'opt' expired, one 'caches' remains.
+    # The cold fallback.
     self.assertEqual(
         task_def['task_slices'][2]['properties']['dimensions'], [
-            {u'key': u'caches', u'value': u'second_cache'},
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
-        ]
-    )
-    # 360-120
-    self.assertEqual(task_def['task_slices'][2]['expiration_secs'], '240')
-
-    # The cold fallback; the last 'caches' expired.
-    self.assertEqual(
-        task_def['task_slices'][3]['properties']['dimensions'], [
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
+            {'key': u'cores', 'value': u'8'},
+            {'key': u'os', 'value': u'Ubuntu'},
+            {'key': u'pool', 'value': u'Chrome'},
         ]
     )
     # 3600-360
-    self.assertEqual(task_def['task_slices'][3]['expiration_secs'], '3240')
+    self.assertEqual(task_def['task_slices'][2]['expiration_secs'], '3240')
 
   def test_cache_fallback_fail_multiple_task_slices(self):
     # Make it so the swarming task template has two task_slices, which is
@@ -505,11 +482,11 @@ class SwarmingTest(BaseTest):
     task_def = swarming.prepare_task_def_async(build).get_result()
     self.assertEqual(
         task_def['task_slices'][0]['properties']['dimensions'], [
-            {u'key': u'builder', u'value': u'linux_chromium_rel_ng'},
-            {u'key': u'caches', u'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME},
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
+            {'key': 'builder', 'value': u'linux_chromium_rel_ng'},
+            {'key': u'cores', 'value': u'8'},
+            {'key': u'os', 'value': u'Ubuntu'},
+            {'key': u'pool', 'value': u'Chrome'},
+            {'key': 'caches', 'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME},
         ]
     )
 
@@ -518,30 +495,13 @@ class SwarmingTest(BaseTest):
     task_def = swarming.prepare_task_def_async(build).get_result()
     self.assertEqual(
         task_def['task_slices'][0]['properties']['dimensions'], [
-            {u'key': u'builder', u'value': u'custom'},
-            {u'key': u'caches', u'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME},
-            {u'key': u'cores', u'value': u'8'},
-            {u'key': u'os', u'value': u'Ubuntu'},
-            {u'key': u'pool', u'value': u'Chrome'},
+            {'key': u'builder', 'value': u'custom'},
+            {'key': u'cores', 'value': u'8'},
+            {'key': u'os', 'value': u'Ubuntu'},
+            {'key': u'pool', 'value': u'Chrome'},
+            {'key': 'caches', 'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME},
         ]
     )
-
-  def test_unset_dimension(self):
-    builder_cfg = self.bucket_cfg.swarming.builders[0]
-    builder_cfg.dimensions[:] = ['cores:']
-
-    build = mkBuild(
-        parameters={
-            model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
-        },
-        tags=['builder:linux_chromium_rel_ng'],
-    )
-
-    task_def = swarming.prepare_task_def_async(build).get_result()
-    dim_keys = {
-        d['key'] for d in task_def['task_slices'][0]['properties']['dimensions']
-    }
-    self.assertNotIn('cores', dim_keys)
 
   def test_is_migrating_builder_prod_async_no_master_name(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -590,25 +550,6 @@ class SwarmingTest(BaseTest):
                                                   build).get_result()
     )
     self.assertTrue(net.json_request_async.called)
-
-  def test_is_migrating_builder_prod_async_custom_name(self):
-    builder_cfg = self.bucket_cfg.swarming.builders[0]
-    builder_cfg.luci_migration_host = 'migration.example.com'
-    build = mkBuild(
-        parameters={
-            'properties': {
-                'luci_migration_master_name': 'custom_master',
-                'mastername': 'ordinary_mastername',
-            },
-        }
-    )
-    self.json_response = {'luci_is_prod': True, 'bucket': 'luci.chromium.try'}
-    self.assertTrue(
-        swarming._is_migrating_builder_prod_async(builder_cfg,
-                                                  build).get_result()
-    )
-    self.assertTrue(net.json_request_async.called)
-    self.assertIn('custom_master', net.json_request_async.call_args[0][0])
 
   def test_is_migrating_builder_prod_async_404(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]
@@ -660,11 +601,6 @@ class SwarmingTest(BaseTest):
         'swarming.swarming._is_migrating_builder_prod_async',
         autospec=True,
         return_value=future(True)
-    )
-    self.patch(
-        'v2.tokens.generate_build_token',
-        autospec=True,
-        return_value='beeff00d',
     )
 
     build = mkBuild(
@@ -722,9 +658,6 @@ class SwarmingTest(BaseTest):
         'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
     )
     actual_task_def = net.json_request_async.call_args[1]['payload']
-    expected_secret_bytes = base64.b64encode(
-        launcher_pb2.BuildSecrets(build_token='beeff00d').SerializeToString()
-    )
     props_def = {
         'env': [{
             'key': 'BUILDBUCKET_EXPERIMENTAL',
@@ -782,8 +715,6 @@ class SwarmingTest(BaseTest):
             '-logdog-project',
             'chromium',
         ],
-        'secret_bytes':
-            expected_secret_bytes,
         'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Ubuntu'},
@@ -812,11 +743,10 @@ class SwarmingTest(BaseTest):
     }
     # The swarming template has fallback.
     props_def_first = copy.deepcopy(props_def)
-    props_def_first[u'dimensions'].append({
-        u'key': u'caches',
-        u'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME,
+    props_def_first['dimensions'].append({
+        'key': 'caches',
+        'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME,
     })
-    props_def_first[u'dimensions'].sort(key=lambda x: (x[u'key'], x[u'value']))
     expected_task_def = {
         'name':
             'buildbucket:luci.chromium.try:linux_chromium_rel_ng',
@@ -1086,48 +1016,7 @@ class SwarmingTest(BaseTest):
       build.parameters[model.BUILDER_PARAMETER] = 2
       swarming.create_task_async(build).get_result()
 
-  def test_create_task_async_max_dimensions(self):
-    build = mkBuild(
-        parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
-    )
-    self.json_response = {
-        'task_id': 'deadbeef',
-    }
-    builder_cfg = self.bucket_cfg.swarming.builders[0]
-    builder_cfg.dimensions.append("60:opt1:ional")
-    builder_cfg.dimensions.append("120:opt2:ional")
-    builder_cfg.dimensions.append("240:opt3:ional")
-    builder_cfg.dimensions.append("300:opt4:ional")
-    builder_cfg.dimensions.append("360:opt5:ional")
-    builder_cfg.dimensions.append("420:opt6:ional")
-    swarming.create_task_async(build).get_result()
-
-  def test_create_task_async_bad_request_dimensions(self):
-    # One too much.
-    build = mkBuild(
-        parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
-    )
-    self.json_response = {
-        'task_id': 'deadbeef',
-    }
-    builder_cfg = self.bucket_cfg.swarming.builders[0]
-    builder_cfg.dimensions.append("60:opt1:ional")
-    builder_cfg.dimensions.append("120:opt2:ional")
-    builder_cfg.dimensions.append("240:opt3:ional")
-    builder_cfg.dimensions.append("300:opt4:ional")
-    builder_cfg.dimensions.append("360:opt5:ional")
-    builder_cfg.dimensions.append("420:opt6:ional")
-    builder_cfg.dimensions.append("480:opt7:ional")
-    with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
-
   def test_create_task_async_canary_template(self):
-    self.patch(
-        'v2.tokens.generate_build_token',
-        autospec=True,
-        return_value='beeff00d',
-    )
-
     build = mkBuild(
         parameters={
             model.BUILDER_PARAMETER: 'linux_chromium_rel_ng',
@@ -1170,9 +1059,6 @@ class SwarmingTest(BaseTest):
         'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
     )
     actual_task_def = net.json_request_async.call_args[1]['payload']
-    expected_secret_bytes = base64.b64encode(
-        launcher_pb2.BuildSecrets(build_token='beeff00d').SerializeToString()
-    )
     props_def = {
         'env': [{
             'key': 'BUILDBUCKET_EXPERIMENTAL',
@@ -1220,8 +1106,6 @@ class SwarmingTest(BaseTest):
             '-logdog-project',
             'chromium',
         ],
-        'secret_bytes':
-            expected_secret_bytes,
         'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Ubuntu'},
@@ -1250,11 +1134,10 @@ class SwarmingTest(BaseTest):
     }
     # The swarming template has fallback.
     props_def_first = copy.deepcopy(props_def)
-    props_def_first[u'dimensions'].append({
-        u'key': u'caches',
-        u'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME,
+    props_def_first['dimensions'].append({
+        'key': 'caches',
+        'value': LINUX_CHROMIUM_REL_NG_CACHE_NAME,
     })
-    props_def_first[u'dimensions'].sort(key=lambda x: (x[u'key'], x[u'value']))
     expected_task_def = {
         'name':
             'buildbucket:luci.chromium.try:linux_chromium_rel_ng-canary',

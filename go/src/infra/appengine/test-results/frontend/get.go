@@ -151,17 +151,14 @@ func respondTestFileList(ctx *router.Context, params URLParams) {
 }
 
 func keysJSON(c context.Context, tfiles []*model.TestFile) ([]byte, error) {
-	type wireFormat struct {
-		*model.TestFile
-		// Not sure if anything actually uses this, but it's already here,
-		// so keep it around in case something relies on it.
+	type K struct {
 		Key string `json:"key"`
 	}
-	toMarshal := make([]wireFormat, len(tfiles))
+	keys := make([]K, len(tfiles))
 	for i, tf := range tfiles {
-		toMarshal[i] = wireFormat{tf, datastore.KeyForObj(c, tf).Encode()}
+		keys[i] = K{datastore.KeyForObj(c, tf).Encode()}
 	}
-	return json.Marshal(toMarshal)
+	return json.Marshal(keys)
 }
 
 func respondTestFileDefault(ctx *router.Context, params URLParams) {

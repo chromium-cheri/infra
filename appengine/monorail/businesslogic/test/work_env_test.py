@@ -683,24 +683,6 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual([issue], actual_open)
     self.assertEqual([other_issue], actual_closed)
 
-  def testListReferencedIssues_PreservesOrder(self):
-    ref_tuples = [('proj', i) for i in range(1, 10)]
-    # Duplicate some ref_tuples. The result should have no duplicated issues,
-    # with only the first occurrence being preserved.
-    ref_tuples += [('proj', 1), ('proj', 5)]
-    expected_open = [
-        fake.MakeTestIssue(789, i, 'sum', 'New', 111L) for i in range(1, 5)]
-    expected_closed = [
-        fake.MakeTestIssue(789, i, 'sum', 'Fixed', 111L) for i in range(5, 10)]
-    for issue in expected_open + expected_closed:
-      self.services.issue.TestAddIssue(issue)
-
-    with self.work_env as we:
-      actual_open, actual_closed = we.ListReferencedIssues(ref_tuples, 'proj')
-
-    self.assertEqual(expected_open, actual_open)
-    self.assertEqual(expected_closed, actual_closed)
-
   def testGetIssueByLocalID_Normal(self):
     """We can get an existing issue by project_id and local_id."""
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
@@ -1360,27 +1342,6 @@ class WorkEnvTest(unittest.TestCase):
     with self.work_env as we:
       with self.assertRaises(exceptions.InputException):
         self.assertFalse(we.GetUserStarCount(None))
-
-  def testUpdateUserSettings(self):
-    """We can update the settings of the logged in user."""
-    self.SignIn()
-    with self.work_env as we:
-      we.UpdateUserSettings(
-          obscure_email=True,
-          dismissed_cues=['code_of_conduct'],
-          keep_people_perms_open=True)
-
-    user = self.services.user.GetUser(self.cnxn, 111L)
-    self.assertTrue(user.obscure_email)
-    self.assertTrue(user.keep_people_perms_open)
-    self.assertEqual(['code_of_conduct'], user.dismissed_cues)
-
-  def testUpdateUserSettings_Anon(self):
-    """A user must be logged in."""
-    with self.work_env as we:
-      with self.assertRaises(exceptions.InputException):
-        we.UpdateUserSettings(keep_people_perms_open=True)
-
 
   # FUTURE: GetUser()
   # FUTURE: UpdateUser()

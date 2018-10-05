@@ -237,14 +237,6 @@ def validate_bucket_id(bucket_id):
     validate_project_id(project_id)
     validate_bucket_name(bucket_name)
 
-    parts = bucket_name.split('.', 2)
-    if len(parts) == 3 and parts[0] == 'luci' and parts[1] == project_id:
-      expected_bucket_id = '%s/%s' % (project_id, parts[2])
-      raise errors.InvalidInputError(
-          'invalid bucket_id string %r. Did you mean %r?' %
-          (bucket_id, expected_bucket_id)
-      )
-
 
 class Bucket(ndb.Model):
   """Stores bucket configurations.
@@ -252,8 +244,7 @@ class Bucket(ndb.Model):
   Bucket entities are updated in cron_update_buckets() from project configs.
 
   Entity key:
-    Parent is Project. Id is a "short" bucket name.
-    See also bucket_name attribute and short_bucket_name().
+    Parent is Project. Id is bucket name.
   """
 
   @classmethod
@@ -291,7 +282,6 @@ class Bucket(ndb.Model):
 
 
 def short_bucket_name(bucket_name):
-  """Returns bucket name without "luci.<project_id>." prefix."""
   parts = bucket_name.split('.', 2)
   if len(parts) == 3 and parts[0] == 'luci':
     return parts[2]
@@ -313,17 +303,14 @@ def is_swarming_config(cfg):
 @ndb.non_transactional
 @ndb.tasklet
 def get_buckets_async(bucket_ids=None, legacy_mode=True):
-  """Returns configured buckets.
+  """Returns a list of configured buckets.
 
   If bucket_ids is None, returns all buckets.
   Otherwise returns only specified buckets.
+  Assumes all specified buckets exist.
 
   Returns:
     {bucket_id: project_config_pb2.Bucket} dict.
-    In legacy mode, returns [(project_id, project_config_pb2.Bucket)].
-
-  Raises:
-    errors.NotFoundError if a specified bucket is not found.
   """
   if legacy_mode:  # pragma: no cover
     # Legacy mode. TODO(crbug.com/851036): remove.
@@ -344,9 +331,6 @@ def get_buckets_async(bucket_ids=None, legacy_mode=True):
   if bucket_ids is not None:
     keys = [Bucket.make_key(*parse_bucket_id(bid)) for bid in bucket_ids]
     buckets = yield ndb.get_multi_async(keys)
-    for bid, b in zip(bucket_ids, buckets):
-      if not b:
-        raise errors.NotFoundError('bucket %s not found' % bid)
   else:
     buckets = yield Bucket.query().fetch_async()
   raise ndb.Return({b.bucket_id: b.config for b in buckets})

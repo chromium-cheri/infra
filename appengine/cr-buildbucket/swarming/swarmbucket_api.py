@@ -103,8 +103,6 @@ class SwarmbucketApi(remote.Service):
   def get_builders(self, request):
     """Returns defined swarmbucket builders.
 
-    Returns legacy bucket names, e.g. "luci.chromium.try", not "chromium/try".
-
     Can be used to discover builders.
     """
     if len(request.bucket) > 100:
@@ -133,7 +131,7 @@ class SwarmbucketApi(remote.Service):
         config.get_buckets_async(bucket_ids, legacy_mode=False).get_result()
     )
     for bucket_id, cfg in buckets.iteritems():
-      if not cfg.swarming.builders:
+      if not cfg or not cfg.swarming.builders:
         continue
 
       def to_dims(b):

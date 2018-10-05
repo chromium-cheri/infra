@@ -11,12 +11,13 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"math/rand"
 	"net/http"
 	"path"
 	"strings"
+	"time"
 
 	"cloud.google.com/go/storage"
-	"github.com/GoogleCloudPlatform/google-cloud-go-testing/storage/stiface"
 	pubsub "google.golang.org/api/pubsub/v1"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
@@ -30,6 +31,7 @@ type Req struct {
 }
 
 func init() {
+	rand.Seed(time.Now().UnixNano())
 	http.Handle("/_ah/push-handlers/pubsub", http.HandlerFunc(pubsubHandler))
 }
 
@@ -61,6 +63,12 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	bucketID := request.PubsubMessage.Attributes["bucketId"]
 	log.Debugf(ctx, "objectId: %v, bucketId: %v", filename, bucketID)
 
+	if rand.Intn(10) != 0 {
+		fmt.Fprintln(w, "OK")
+		log.Infof(ctx, "request is skipped")
+		return
+	}
+
 	basename := path.Base(filename)
 	if !strings.HasPrefix(basename, "ninja_log") {
 		log.Debugf(ctx, "not ninjalog file: %v", filename)
@@ -83,13 +91,10 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	fmt.Fprintln(w, "OK")
 }
 
-var createAdaptClient = stiface.AdaptClient
-var createClient = storage.NewClient
-
 // getFile fetches GCS upload file.
 func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.NinjaLog, error) {
 	// Creates a client.
-	client, err := createClient(ctx)
+	client, err := storage.NewClient(ctx)
 	if err != nil {
 		log.Errorf(ctx, "failed to create client: %v", err)
 		return nil, err
@@ -99,11 +104,10 @@ func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.N
 			log.Warningf(ctx, "failed to close client: %v", err)
 		}
 	}()
-	sclient := createAdaptClient(client)
 
 	var reader io.ReadCloser
 	// Creates a Bucket instance.
-	reader, err = sclient.Bucket(bucketID).Object(filename).ReadCompressed(true).NewReader(ctx)
+	reader, err = client.Bucket(bucketID).Object(filename).ReadCompressed(true).NewReader(ctx)
 	if err != nil {
 		log.Errorf(ctx, "failed to get reader: %v", err)
 		return nil, err

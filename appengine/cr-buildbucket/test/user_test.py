@@ -66,9 +66,7 @@ class UserTest(testing.AppengineTestCase):
         return_value=future(all_buckets)
     )
 
-    bucket_map = {
-        config.format_bucket_id(pid, b.name): b for pid, b in all_buckets
-    }
+    bucket_map = {'%s/%s' % (pid, b.name): b for pid, b in all_buckets}
     self.patch(
         'config.get_bucket_async',
         autospec=True,

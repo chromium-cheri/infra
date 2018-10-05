@@ -51,15 +51,13 @@ def read_dimensions(builder_cfg):  # pragma: no cover
   * Removes empty value fields.
 
   Returns:
-    dimensions is returned as dict {key: (value, expiration_secs)}.
+    dimensions is returned as dict {expiration_secs: list of (key, value)}.
   """
   dimensions = flatten_swarmingcfg.parse_dimensions(builder_cfg.dimensions)
   if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
-      u'builder' not in dimensions):
-    dimensions[u'builder'] = (builder_cfg.name, 0)
-
-  # Remove empty values.
-  return {k: (v, exp) for k, (v, exp) in dimensions.iteritems() if v}
+      'builder' not in dimensions[0]):
+    dimensions[0]['builder'] = builder_cfg.name
+  return dimensions
 
 
 def _validate_tag(tag, ctx):
@@ -91,7 +89,6 @@ def _validate_dimension_key(key, known_keys, ctx):
 
 def _validate_dimensions(field_name, dimensions, ctx):
   known_keys = set()
-  expirations = set()
   for i, dim in enumerate(dimensions):
     with ctx.prefix('%s #%d: ', field_name, i + 1):
       parts = dim.split(':', 1)
@@ -116,10 +113,11 @@ def _validate_dimensions(field_name, dimensions, ctx):
       if expiration_secs % 60:
         ctx.error('expiration_secs must be a multiple of 60 seconds')
         continue
-      expirations.add(expiration_secs)
+      if expiration_secs != 0:
+        # TODO(maruel): crbug.com/880550 implement
+        ctx.error('expiration_secs is not supported yet')
+        continue
       _validate_dimension_key(key, known_keys, ctx)
-  if len(expirations) >= 6:
-    ctx.error('at most 6 different expiration_secs values can be used')
 
 
 def _validate_relative_path(path, ctx):
