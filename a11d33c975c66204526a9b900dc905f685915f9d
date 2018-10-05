@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "be1654f7_2569af23",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:04:06Z",
+      "side": 1,
+      "message": "that\u0027s why i said this migration is super ugly, but it is better than one giant CL that changes all the code",
+      "parentUuid": "0d8b6024_36b260bc",
+      "range": {
+        "startLine": 232,
+        "startChar": 25,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "872a1761_5720b187",
         "filename": "appengine/cr-buildbucket/user.py",
         "patchSetId": 8
