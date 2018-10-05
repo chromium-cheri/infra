@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e732097c_1d03985c",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-05T23:26:10Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this name, I think it\u0027s too general, and most likely hidden flake won\u0027t be using this class, and I had an offline discussion with Chan, we agreed this is the best name we can think of, but if anyone has better ideas, please let me know.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
