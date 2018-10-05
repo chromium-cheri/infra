@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cac39b6f_9fa49cce",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T18:21:19Z",
+      "side": 1,
+      "message": "You\u0027re right. Used users.get_current_user(); user.email() to get email.",
+      "parentUuid": "4a3eac5b_6d36de8e",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a70b9654_2a2b4ef5",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 8
@@ -45,6 +69,47 @@
       "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cfa056d_1422d85d",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T18:21:19Z",
+      "side": 1,
+      "message": "This was meant to spur a discussion - here\u0027s the problem: every instance of ClientLogger sends its metrics to ts_mon on a regular interval. This could mean a lot of unnecessary network traffic. Want to get your thoughts on this. Since this isn\u0027t in the scope of this CL I created a bug where we can continue discussion:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4370\n\nRemoved this TODO.",
+      "parentUuid": "a70b9654_2a2b4ef5",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72758012_d35c7f23",
+        "filename": "appengine/monorail/static/jsm/tsmon-client.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T18:21:19Z",
+      "side": 1,
+      "message": "Via another CL I\u0027m working on, I don\u0027t think this symlink funny business is necessary. I\u0027ll try that here.\n\n[update] confirmed it works. (Because JS files in bower_components are also served with Content-Type: application/javascript.) Removed this symlink.",
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
