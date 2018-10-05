@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c7e640c_908b2286",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-05T19:57:04Z",
+      "side": 1,
+      "message": "Strange: I could have sworn \"ReST\" was a common way to spell it, y\u0027know, because it stands for \"representational state transfer\"; i.e., the \"e\" isn\u0027t an initial of anything.  But I can\u0027t find a citation for that now.",
+      "parentUuid": "f4d10911_734b51b8",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ab3e0a3_cb311500",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6834261a_8066fd4a",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-05T19:57:04Z",
+      "side": 1,
+      "message": "Done.\n\nFunny, I had previously considered raise_for_status(), but IIRC rejected it for some reason.  But now I can\u0027t remember why.\n\nOne funny thing is, it hides a (logical) branch from the coverage analyzer.",
+      "parentUuid": "7ab3e0a3_cb311500",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a84ed87_e19b588d",
         "filename": "infra/libs/deps2submodules/test/deps2submodules_test.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df169443_a984020d",
+        "filename": "infra/libs/deps2submodules/test/deps2submodules_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-10-05T19:57:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a84ed87_e19b588d",
+      "range": {
+        "startLine": 232,
+        "startChar": 48,
+        "endLine": 232,
+        "endChar": 56
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
