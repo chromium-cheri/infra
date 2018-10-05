@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e5bdbb4_a95eeae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-05T22:01:34Z",
+      "side": 1,
+      "message": "Nit: space",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "7a0fac6beab5630d77320d61be529314d6219537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a52b390_dc93e9da",
         "filename": "appengine/monorail/tracker/test/issueexport_test.py",
         "patchSetId": 6
