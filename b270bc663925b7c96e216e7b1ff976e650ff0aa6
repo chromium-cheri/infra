@@ -46,6 +46,29 @@
       "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5962f798_0759e29b",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-05T21:49:50Z",
+      "side": 1,
+      "message": "Just think out loud: do we need such precision on UI?\nMaybe just \u00272 day(s) 6.5 hour(s)\u0027?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
