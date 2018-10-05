@@ -16,6 +16,24 @@
       "revId": "36db92156367370d5c90981bae82c4be7fb09738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af02ca67_870ca7da",
+        "filename": "appengine/monorail/templates/framework/master-header-shared.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T20:11:49Z",
+      "side": 1,
+      "message": "Great catch! Unfortunately, this did end up revealing some other issues with my changes: Loading polymer-resin non-vulcanized has issues since none of the imports within polymer-resin itself use Monorail\u0027s nonce. \n\nI considered vulcanizing polymer-resin, but I don\u0027t think that\u0027d work since then there\u0027d be duplicated dependencies against other polymer ifles used in Monorail. So for now, I decided to move this to only the FLT page.",
+      "parentUuid": "d839054a_ac4bc2e8",
+      "revId": "36db92156367370d5c90981bae82c4be7fb09738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
