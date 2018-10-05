@@ -70,8 +70,9 @@
     /**
      * @constructor
      */
-    constructor() {
-      this._reportPath = "/_/jstsmon";
+    constructor(reportPath="/_/jstsmon", xsrfToken=null) {
+      this._reportPath = reportPath;
+      this._xsrfToken = xsrfToken;
       this._metrics = new Map();
       this._metricValues = new Map();
       this._flushIntervalMs = FLUSH_THRESHOLD_MS;
@@ -172,8 +173,8 @@
     }
 
     /**
-     * Override this method in a subclass to pass application-specific data
-     * like user IDs or XSRF tokens.
+     * Override this method in a subclass to customize the structure of the
+     * request sent to the back-end.
      *
      * @param {Array<Object>} an Array of raw metric values, defined in flush().
      * @returns {Promise} a Promise that resolves an HTTP Response.
@@ -184,6 +185,7 @@
         credentials: "same-origin",
         body: JSON.stringify({
           metrics: rawMetricValues,
+          token: this._xsrfToken,
         }),
       });
     }
