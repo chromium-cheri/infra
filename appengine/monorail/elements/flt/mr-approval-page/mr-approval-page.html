@@ -1,4 +1,5 @@
 <link rel="import" href="../../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../../bower_components/polymer-resin/standalone/polymer-resin.html">
 
 <link rel="import" href="../../../bower_components/app-route/app-location.html">
 <link rel="import" href="../../../bower_components/app-route/app-route.html">
@@ -14,6 +15,9 @@
 
 <dom-module id="mr-approval-page">
   <template>
+    <script>
+      security.polymer_resin.install({});
+    </script>
     <style>
       .container-main {
         overflow: hidden;
