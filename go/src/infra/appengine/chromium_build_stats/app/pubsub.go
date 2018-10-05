@@ -70,8 +70,12 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 
 	info, err := getFile(ctx, filename, bucketID)
 	if err != nil {
-		http.Error(w, "failed to get file", http.StatusInternalServerError)
 		log.Errorf(ctx, "failed to get file: %v", err)
+
+		// Sometimes ninja_log is collapses and getFile return error.
+		// In such case, we don't want Pub/Sub to send
+		// notification again.
+		fmt.Fprintln(w, "Error")
 		return
 	}
 
