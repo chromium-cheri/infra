@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57fcf210_d71a1f44",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-05T19:32:12Z",
+      "side": 1,
+      "message": "If the request is not both fresh and expected, doesn\u0027t that mean the scheduler state is now out of sync with reality?\n\nThere are also a few other branches here that aren\u0027t being handled:\n\n1. We have no WorkerQueue: (still need to update scheduler state?)\n2. not fresh and not expected: (still need to update scheduler state?)\n2. not fresh and expected : need some logging? (still need to update scheduler state?)",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 236,
+        "endChar": 24
+      },
+      "revId": "2fb9b48354bf27c45b09b9633de2873052fd7f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
