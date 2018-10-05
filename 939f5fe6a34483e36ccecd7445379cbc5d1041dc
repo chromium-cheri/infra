@@ -22,6 +22,30 @@
       "revId": "939f5fe6a34483e36ccecd7445379cbc5d1041dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd510e1_7a77d2b9",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-10-05T20:26:15Z",
+      "side": 1,
+      "message": "Thanks. This also prompted me to double check wpt-exporter, and it turns out we don\u0027t need to set git user at all in that recipe.",
+      "parentUuid": "7154a2c9_2d384a16",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "939f5fe6a34483e36ccecd7445379cbc5d1041dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
