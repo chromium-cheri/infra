@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4d10911_734b51b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-05T18:29:38Z",
+      "side": 1,
+      "message": "REST?",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ab3e0a3_cb311500",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-05T18:29:38Z",
+      "side": 1,
+      "message": "r.raise_for_status() might be what you want?",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a84ed87_e19b588d",
+        "filename": "infra/libs/deps2submodules/test/deps2submodules_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-05T18:29:38Z",
+      "side": 1,
+      "message": ":\u0027C",
+      "range": {
+        "startLine": 232,
+        "startChar": 48,
+        "endLine": 232,
+        "endChar": 56
+      },
+      "revId": "a1f107fff6f17c1fb1402c6f861ab14314bec73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
