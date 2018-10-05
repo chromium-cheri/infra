@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "543ef6b5_65e7f464",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T18:50:12Z",
+      "side": 1,
+      "message": "\u003e ts_mon doesn\u0027t need user IDs for anything we\u0027re interested in measuring, does it?\n\nCorrect, user info is only used for XSRF token validation.",
+      "parentUuid": "be822a46_e6d022f1",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a70b9654_2a2b4ef5",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 8
