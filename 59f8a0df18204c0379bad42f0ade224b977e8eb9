@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b18ccdca_6ae262bf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-05T19:53:58Z",
+      "side": 1,
+      "message": "Instead of making this function do two things, extract the idleWorker getting into a standalone function.\n\nPlease do not do \"we\u0027ll return some extra info from this function because it shares/reuses some internal stuff\" unless it\u0027s provably a necessary performance improvement.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "59f8a0df18204c0379bad42f0ade224b977e8eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26c7624_6fc8f913",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-05T19:53:58Z",
+      "side": 1,
+      "message": "s/reprioritizeOneAccount/reprioritizeAccount/\n\nThe One seems redundant",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 286,
+        "endChar": 26
+      },
+      "revId": "59f8a0df18204c0379bad42f0ade224b977e8eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
