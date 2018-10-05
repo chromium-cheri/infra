@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a52b390_dc93e9da",
+        "filename": "appengine/monorail/tracker/test/issueexport_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-05T22:01:09Z",
+      "side": 1,
+      "message": "\u003e Unused import logging.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "042fe2d9_920670e6",
+      "revId": "7a0fac6beab5630d77320d61be529314d6219537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8e9c2a_54c91c78",
+        "filename": "appengine/monorail/tracker/test/issueexport_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-05T22:01:09Z",
+      "side": 1,
+      "message": "\u003e Exactly one space required around assignment.\n\u003e To disable, add: # pylint: disable\u003dbad-whitespace\n\nPlease Fix",
+      "parentUuid": "2ccac19b_cbf88f7f",
+      "revId": "7a0fac6beab5630d77320d61be529314d6219537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df35fb86_3927cc67",
+        "filename": "appengine/monorail/tracker/test/issueexport_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-05T22:01:09Z",
+      "side": 1,
+      "message": "\u003e Exactly one space required around assignment.\n\u003e To disable, add: # pylint: disable\u003dbad-whitespace\n\nPlease Fix",
+      "parentUuid": "184896f4_1923c606",
+      "revId": "7a0fac6beab5630d77320d61be529314d6219537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
