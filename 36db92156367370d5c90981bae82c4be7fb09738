@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d839054a_ac4bc2e8",
+        "filename": "appengine/monorail/templates/framework/master-header-shared.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T04:07:59Z",
+      "side": 1,
+      "message": "I\u0027m getting in the browser console:\n\nRefused to load the script \u0027https://18116-c4d7808-tainted-zhangtiff-dot-monorail-staging.appspot.com/bower_components/polymer-resin/standalone/polymer-resin.html\u0027\n\nThis \u003clink\u003e also might need a nonce?",
+      "revId": "36db92156367370d5c90981bae82c4be7fb09738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
