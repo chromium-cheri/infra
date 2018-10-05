@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "6cf8e060_d4e66224",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-05T09:08:14Z",
+      "side": 1,
+      "message": "It come from ninjalog.Parse\nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go?l\u003d182\u0026rcl\u003d9b2a650015eb6568aa545b05f2bcbaa1ae609902\n\nLog link is this.\nhttps://pantheon.corp.google.com/logs/viewer?project\u003dchromium-build-stats-staging\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2018-10-05T09%3A04%3A50.739000000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026interval\u003dP1D\u0026resource\u003dgae_app%2Fmodule_id%2Fdefault\u0026logName\u003dprojects%2Fchromium-build-stats-staging%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2018-10-05T06%3A32%3A16.083467000Z\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.zone%3D%22asia-northeast1-1%22%0Aresource.labels.project_id%3D%22chromium-build-stats-staging%22%0Aresource.labels.version_id%3D%2218129-2bc0a07%22%0Aresource.labels.module_id%3D%22default%22%0Atimestamp%3D%222018-10-05T06%3A32%3A14.279943000Z%22%0AinsertId%3D%225bb7056f000837108d4e8903%22\u0026dateRangeStart\u003d2018-10-04T09%3A04%3A51.602Z\u0026dateRangeEnd\u003d2018-10-05T09%3A04%3A51.602Z",
+      "parentUuid": "8f92f256_6a7db479",
+      "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ca9abc0_024796fe",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 4
