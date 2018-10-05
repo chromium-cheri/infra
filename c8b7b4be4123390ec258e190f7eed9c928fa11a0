@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "8f92f256_6a7db479",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-10-05T08:53:49Z",
+      "side": 1,
+      "message": "I failed retrieving the log (from your url), It\u0027s too long to take the log)\nIs it error from ninjalog.Parse or another point?",
+      "parentUuid": "c9766937_82c91867",
+      "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ca9abc0_024796fe",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
         "patchSetId": 4
