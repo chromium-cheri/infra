@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db8d29a1_cdff59be",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T22:17:22Z",
+      "side": 1,
+      "message": "This file isn\u0027t being vulcanized --\u003e we can use async 🎉😂",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd24a0b_aabff952",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T22:17:22Z",
+      "side": 1,
+      "message": "Adding the script tag here alongside the element. Since it has the `defer` attribute (and should also probably have the `async` attribute), it\u0027s equivalent to putting it in the footer. Lmk what you think about this.",
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

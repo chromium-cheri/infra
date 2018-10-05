@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dd14a5a_857a4231",
+        "filename": "appengine/monorail/elements/mr-flipper/mr-flipper_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T22:17:22Z",
+      "side": 0,
+      "message": "I\u0027m not sure if this still works. I should try it with the new element before deleting this file. I\u0027ll get back to you on that.",
+      "revId": "dfceea9856b565498263f387579f98798a5583c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5779907e_e08ed143",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T22:17:22Z",
+      "side": 0,
+      "message": "Basically this will never work if it\u0027s loading more than one vulcanized component (re: discussion). Since it\u0027s only loading the flipper now, it can be deleted.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "dfceea9856b565498263f387579f98798a5583c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
