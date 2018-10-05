@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b739c095_fef9f69b",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-05T19:41:36Z",
+      "side": 1,
+      "message": "WorkerRequest is good, but I don\u0027t think making test code simpler is a good reason, especially not just for sharing an assertion function.\n\n1. Is there any possibility that Assignment or Cancellation could get a field in the future that doesn\u0027t make sense on the other? (I think so)\n2. Is there any case in actual usage where it makes sense to interchange a Cancellation with an Assignment?  Otherwise, having two different types protects against accidentally using one for the other, and we\u0027re throwing away that protection. (I don\u0027t think so)\n\nThe answer to these questions should be no and yes if we want to merge them.",
+      "parentUuid": "6aa9d94d_cd6375d2",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "6a2ce826d295bd6387ea4cd084616a3276179cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5010e67_a6f4d6fd",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
