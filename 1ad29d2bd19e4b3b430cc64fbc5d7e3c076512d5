@@ -22,6 +22,30 @@
       "revId": "1ad29d2bd19e4b3b430cc64fbc5d7e3c076512d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9372ec_a024cca4",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T22:39:39Z",
+      "side": 1,
+      "message": "see the note below. This is written this way intentionally. If it blows up, this code is incorrect.\n\nalso note there will be some time interval between this and \nhttps://chromium-review.googlesource.com/c/infra/infra/+/1263422\nwill be deployed\n\nalso see how bucket_ids are constructed. There is an entry even for non-existing builds.\n\nalso see\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1264016/6/appengine/cr-buildbucket/test/search_test.py#691",
+      "parentUuid": "99daf350_e3de10f5",
+      "range": {
+        "startLine": 446,
+        "startChar": 10,
+        "endLine": 446,
+        "endChar": 36
+      },
+      "revId": "1ad29d2bd19e4b3b430cc64fbc5d7e3c076512d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
