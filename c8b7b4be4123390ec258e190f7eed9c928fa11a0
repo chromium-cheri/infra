@@ -22,6 +22,30 @@
       "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a06a1469_2d8a3022",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-05T08:02:20Z",
+      "side": 1,
+      "message": "Sometimes ninjalog seems to be broken.\nninjalog in description contains a line like below.\n391723  392278  560421870       obj/ui/accessibility/accessibility/ax_platform_# end of ninja log",
+      "parentUuid": "d894d2b1_37f28d21",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
