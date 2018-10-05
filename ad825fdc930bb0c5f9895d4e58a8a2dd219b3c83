@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f4290aa_0b01db09",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:00:17Z",
+      "side": 1,
+      "message": "done in non-legacy mode\n\nnote that previous version had a bug, it actually failed in L331\nalso note that this code is practically dead. Before this code runs, we always check ACLs where (bucket not found) \u003d\u003e (access denied)",
+      "parentUuid": "463ee7a4_dc4de4c9",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 38
+      },
+      "revId": "ad825fdc930bb0c5f9895d4e58a8a2dd219b3c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b4177f4_9d0a9315",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "ad825fdc930bb0c5f9895d4e58a8a2dd219b3c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681f0a1d_db3d94fa",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:00:17Z",
+      "side": 1,
+      "message": "updated docstring\n\ni am going to delete this code anyway",
+      "parentUuid": "9b4177f4_9d0a9315",
+      "range": {
+        "startLine": 339,
+        "startChar": 21,
+        "endLine": 339,
+        "endChar": 24
+      },
+      "revId": "ad825fdc930bb0c5f9895d4e58a8a2dd219b3c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
