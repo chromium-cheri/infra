@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d8b6024_36b260bc",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:03:30Z",
+      "side": 1,
+      "message": "yes.. i want to take this opportunity to change the signature.\n\nget_buckets_async in legacy mode returns a list.\n\nto be clear: when this CL series is landed, I will delete the legacy mode. All this is temporary.",
+      "parentUuid": "da99aedb_76d5b030",
+      "range": {
+        "startLine": 232,
+        "startChar": 25,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "872a1761_5720b187",
         "filename": "appengine/cr-buildbucket/user.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0dec3c_179ceb8e",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872a1761_5720b187",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 12
+      },
+      "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
