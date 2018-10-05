@@ -22,6 +22,30 @@
       "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577cc456_b9761c9d",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T21:38:37Z",
+      "side": 1,
+      "message": "I prefer keeping it.",
+      "parentUuid": "0b204ea2_479b992c",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
