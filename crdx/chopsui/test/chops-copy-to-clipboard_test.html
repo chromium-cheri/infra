@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<title>ChopsCopyToClipboard</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<link rel="import" href="../chops-copy-to-clipboard.html">
+
+<test-fixture id="chops-copy-to-clipboard-test">
+  <template>
+    <chops-copy-to-clipboard></chops-copy-to-clipboard>
+  </template>
+</test-fixture>
+
+<script>
+  'use strict';
+
+  suite('chops-copy-to-clipboard', function() {
+    let element;
+    setup(function() {
+      element = fixture('chops-copy-to-clipboard-test');
+
+    });
+
+    test('TEST DESCRIPTION', function(done) {
+      assert.isDefined(element);
+      done();
+    });
+
+  });
+</script>
+
