@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea8caa80_0cf3da4b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/.gcloudignore",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "So my theory here was the webpack would include anything it needs in the generated bundle.js file..\n\nFor a dev wanting to make changes I figured they could use the package.json files to get the env going.",
+      "parentUuid": "c5f6b96c_d56f4764",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "268b5c6d_be9d481c",
         "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800cffe4_6d31d5e3",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "This is temporary use of the legacy rotation token to access the current rotation calendars. \nThe service use this to import shifts from the shared calendars. \n\nThe service itself when a rotation has switched over uses the Appengine service account to access calendars. \n\nThis will be removed when everyone has switched over to the new service. \n\nAbout GOOGLE_APPLICATION_CREDENTIALS, will definitively make things easier.",
+      "parentUuid": "268b5c6d_be9d481c",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "128f18d0_5e69b8d8",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/package.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e515eedb_fe0d5359",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51487956_391b0afc",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
@@ -91,6 +163,30 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ea0a26_c29a5314",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51487956_391b0afc",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "488405b1_679584a9",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "As I understand it , if I make this a property lit-element will start watching it and trigger a re-render on change. Even if I made it a property I\u0027d still have to set the initial value of it in the constructor.\n\nThis was a lot nicer in TS. \n\nSee the \"Minimal Example\"(JS) vs. \"Bigger Example\"(TS) https://github.com/Polymer/lit-element",
+      "parentUuid": "9bbbba09_55775961",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1889d4e_7d065e68",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
@@ -131,6 +251,24 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c77e84_1c9bf7ec",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Yes I do.. Just didn\u0027t know it existed .. :) \n\nPTAL",
+      "parentUuid": "b1889d4e_7d065e68",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "2a279ed5_7c86436b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Expected the need to include them but from the looks of it things work without that bit set. \n\nThe handlers do check for owner before anything is changed.",
+      "parentUuid": "8eebf4c6_bdb0f528",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45cc6b8e_cffc7dd7",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
@@ -165,6 +321,24 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb88a1a9_844cd8eb",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45cc6b8e_cffc7dd7",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "5900fb07_a91d775b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc9ef19_29264809",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e537a683_d77519c0",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
         "patchSetId": 16
@@ -202,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "caaaf1bf_1911b4f1",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftscurrent.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Yeah does look odd , it\u0027s what eslint fix generates though ..\n\nMaybe we should figure out a way for eslint to handle those templates better.\n\nAlso see the comment in the generate element.",
+      "parentUuid": "e537a683_d77519c0",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed53bc92_1aaf0a74",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
         "patchSetId": 16
@@ -216,6 +426,24 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e0351a_83a90223",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed53bc92_1aaf0a74",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "8bfe274a_ecc5b5c0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ffa072_0d54a212",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1109a7f_e2347466",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
         "patchSetId": 16
@@ -259,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "9033fc47_8333919f",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "The reason I\u0027m reloading here is really to update the other elements with the updated information.",
+      "parentUuid": "f1109a7f_e2347466",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45f77e64_55b8e1c2",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
         "patchSetId": 16
@@ -273,6 +543,24 @@
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42b5498_c1ce08bb",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftsgenerate.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Turns out it works fine without them ... Thx.",
+      "parentUuid": "45f77e64_55b8e1c2",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -310,6 +598,24 @@
     },
     {
       "key": {
+        "uuid": "9fbfd4a0_ae2ef67f",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "All me.",
+      "parentUuid": "779bddda_fa09b52b",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e820258_c70463bb",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
         "patchSetId": 16
@@ -333,6 +639,30 @@
     },
     {
       "key": {
+        "uuid": "33e748d2_2aab328b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e820258_c70463bb",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f67bb13d_4fef068a",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
         "patchSetId": 16
@@ -344,6 +674,24 @@
       "writtenOn": "2018-10-04T18:29:47Z",
       "side": 1,
       "message": "There are a lot of backticks here. I tried to read this for a few minutes and gave up. I\u0027m not sure if fixing indentation will be enough. Please consider using helper methods.",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bfb15c7_61d63a34",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Sorry about that. Moved the shift related part into their own method , still some ` in there too though .",
+      "parentUuid": "f67bb13d_4fef068a",
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -367,6 +715,24 @@
     },
     {
       "key": {
+        "uuid": "0eb25fb9_49fb979e",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Yeah see my previous comment. \n\nComing from Go where this is a non-problem going past Python (totally broken) to C++ (Better than Python, not as good as Go). This is what eslint --fix produces .. Changing it gives lint errors.  .. All this imo of-course.\n\nQ is then if we should try to figure out a way to get the linter/fixer to work or manual change files in CLs?",
+      "parentUuid": "4f06bf22_07ffea63",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e1a638f_70a44057",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
         "patchSetId": 16
@@ -378,6 +744,30 @@
       "writtenOn": "2018-10-04T18:29:47Z",
       "side": 1,
       "message": "Wow.",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3936c72c_7ef6132b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/shiftshistory.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Hah , don\u0027t know if this is a shaking-head in despair wow. Or some other kind.. I\u0027m guessing the first .. :) \n\nMoved the bulk over to it\u0027s own method, maybe all the templates past a line should be their own functions.",
+      "parentUuid": "0e1a638f_70a44057",
       "range": {
         "startLine": 100,
         "startChar": 15,
@@ -418,6 +808,24 @@
       "writtenOn": "2018-10-04T16:15:16Z",
       "side": 1,
       "message": "https://golang.org/pkg/time/#ParseDuration or https://golang.org/pkg/time/#Parse wouldn\u0027t work?",
+      "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54dbeed_c2dd053f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_rota.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-05T05:02:39Z",
+      "side": 1,
+      "message": "Nope, when using just a 24h time it dreams up a TZ that doesn\u0027t even line up with full hours. \n\nKeep getting things like 05:04 utc and such for 00:00 timestamps.\n\nhttps://goplay.googleplex.com/p/qKLdNtS4H9s\n\nAs said in the comment I plan to come back to this.. Just Parse works fine it\u0027s when adding in the location things go pear shaped. Could just read it in UTC and Add the offset to it.\n\nIf it\u0027s fine with you though I\u0027ll save that for another CL.",
+      "parentUuid": "8906c639_af410cbf",
       "revId": "18834f46358dc308fdd3fe1bd9ce7eca86c7c2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
