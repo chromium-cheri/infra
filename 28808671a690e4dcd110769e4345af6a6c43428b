@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "be822a46_e6d022f1",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-05T18:29:13Z",
+      "side": 1,
+      "message": "bigger question is why would performance metric measurements need to know user email (regardless of whether you collect it on the client or the server)? \n\nts_mon doesn\u0027t need user IDs for anything we\u0027re interested in measuring, does it?",
+      "parentUuid": "cac39b6f_9fa49cce",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a70b9654_2a2b4ef5",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 8
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "This was meant to spur a discussion - here\u0027s the problem: every instance of ClientLogger sends its metrics to ts_mon on a regular interval. This could mean a lot of unnecessary network traffic. Want to get your thoughts on this. Since this isn\u0027t in the scope of this CL I created a bug where we can continue discussion:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4370\n\nRemoved this TODO.",
       "parentUuid": "a70b9654_2a2b4ef5",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13ff5668_fb0ca45d",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-05T18:29:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cfa056d_1422d85d",
       "range": {
         "startLine": 65,
         "startChar": 8,
