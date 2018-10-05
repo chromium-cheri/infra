@@ -275,6 +275,24 @@
       "revId": "7db90c439be6be3d577620b3652465165295273f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61221b36_ace8123c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/test_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-05T01:16:23Z",
+      "side": 1,
+      "message": "Yeah, it was moved to reconciler_test. I don\u0027t foresee the users of these fake schedulers being needed outside of the reconciler package either, so, I like keeping them here.",
+      "parentUuid": "61307ce2_5b95c90b",
+      "revId": "7db90c439be6be3d577620b3652465165295273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
