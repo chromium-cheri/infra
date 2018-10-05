@@ -168,6 +168,9 @@ class IssueExportJSON(jsonfeed.JsonFeed):
     }
     return comment_json
 
+  def _MakePhaseJSON(self, phase):
+    return {'name': phase.name, 'rank': phase.rank}
+
   def _MakeFieldValueJSON(self, mr, field, email_dict):
     field_value_json = {
       'field': self.services.config.LookupField(
@@ -195,6 +198,7 @@ class IssueExportJSON(jsonfeed.JsonFeed):
         'status': issue.status,
         'cc': [email_dict[cc_id] for cc_id in issue.cc_ids],
         'labels': issue.labels,
+        'phases': [self._MakePhaseJSON(mr, phase) for phase in issue.phases],
         'fields': [self._MakeFieldValueJSON(mr, field, email_dict)
                    for field in issue.field_values],
         'starrers': [email_dict[starrer] for starrer in starrer_id_list],
