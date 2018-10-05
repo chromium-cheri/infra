@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "74084ec6_89d1f00a",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-05T17:31:36Z",
+      "side": 1,
+      "message": "Ack. I didn\u0027t have much context of of existing structures of pipeline v.s. service, so I\u0027m not a good person to review this part. +chanli@, +robertocn@, +stgao@, WDTY?",
+      "parentUuid": "a20c9753_a2eb7a0f",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "45cc119ef0c9e1743d9ad49cac99aea3a500336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6435eec7_792fe479",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 3
