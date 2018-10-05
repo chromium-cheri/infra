@@ -22,6 +22,30 @@
       "revId": "5da6926d3176f34967b4ab7df7bf09fb20ab3e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdce1c4_68b22be2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-05T17:50:41Z",
+      "side": 1,
+      "message": "I believe so.  In any case it\u0027s not documented to be concurrency safe, and I know there is a racy send on closed channel bug here, this seem very likely to be the cause.",
+      "parentUuid": "506996bb_3981fa11",
+      "range": {
+        "startLine": 11,
+        "startChar": 62,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "5da6926d3176f34967b4ab7df7bf09fb20ab3e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
