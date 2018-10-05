@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79eaa3af_6085f043",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24256b1c_c66d4d23",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "645a692fa69d10c36fc1a835e90c04d1659711fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb0b3800_44e3e5ac",
         "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "645a692fa69d10c36fc1a835e90c04d1659711fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb154bd_84ed95dc",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-05T19:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0b3800_44e3e5ac",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "645a692fa69d10c36fc1a835e90c04d1659711fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
