@@ -69,6 +69,30 @@
       "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19313991_7b970ab7",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T21:59:18Z",
+      "side": 1,
+      "message": "We can do that. But I\u0027m not sure how well it\u0027ll be displayed on the UI.\n\nThe intention of changing the format to \u0027HH:MM:SS\u0027 is to make the strings to have the same length for the hours part. \n\nI\u0027ll land the change as it is. We can change the format again if want.",
+      "parentUuid": "5962f798_0759e29b",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "b270bc663925b7c96e216e7b1ff976e650ff0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
