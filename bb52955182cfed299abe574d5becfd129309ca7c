@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "069dcded_927b081f",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T19:04:47Z",
+      "side": 1,
+      "message": "I still find this very weird... Would it be very hard to make a separate function get_buckets_legacy_async and keep only non-legacy code in get_buckets_async? You still will need conditional \u0027if\u0027 branches everywhere when calling them to interpret results differently (since result type is different).",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 70
+      },
+      "revId": "bb52955182cfed299abe574d5becfd129309ca7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
