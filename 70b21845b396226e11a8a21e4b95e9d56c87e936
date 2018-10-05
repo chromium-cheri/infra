@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd6b5fae_9fc5cf09",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T21:22:08Z",
+      "side": 1,
+      "message": "is this going to be deleted? What\u0027s the difference between \u0027bucket id of the build\u0027 and \u0027bucket of the build\u0027? If \u0027bucket\u0027 isn\u0027t going to be deleted, please add an example into both comments.",
+      "range": {
+        "startLine": 639,
+        "startChar": 2,
+        "endLine": 639,
+        "endChar": 8
+      },
+      "revId": "70b21845b396226e11a8a21e4b95e9d56c87e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
