@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7d87612_280fbf3a",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T22:18:43Z",
+      "side": 1,
+      "message": "Specifically I also wanted to get feedback on if the above plus _updateTemplate is an OK way of going about DOM updates. There\u0027s little enough logic that it\u0027s possible to handle relatively cleanly in _updateTemplate.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db8d29a1_cdff59be",
         "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
         "patchSetId": 1
