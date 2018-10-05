@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a07d757_498686c1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "Use key directly?",
+      "range": {
+        "startLine": 412,
+        "startChar": 8,
+        "endLine": 412,
+        "endChar": 30
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39b66bc_98e40782",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "analysis.Update(...)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c3b4d3_15d9d757",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "What if:\n1. the analysis is still running?\n2. another \u0027check recent flakiness\u0027 is running?\n3. checking flakiness on the same commit position has completed?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0216dfc7_d1e26b16",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "When checking existing code, this pipeline is a GeneratorPipeline? It seems it should be a SynchronousPipeline",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fce77c_6be8d0a6",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "nit: add empty line.",
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cec1dd_24141cd6",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "Should this docstring be updated?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 80
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea542f38_70ac0796",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "nit: indent.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe85c0b9_81be948d",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "Since it\u0027s also checked in AnalyzeRecentFlakinessPipeline, It seems no need to check here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8f4679_7d1d605d",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-05T20:04:39Z",
+      "side": 1,
+      "message": "Seems no need to create a dto for a single string",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
