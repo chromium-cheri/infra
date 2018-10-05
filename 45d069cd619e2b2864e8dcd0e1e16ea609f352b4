@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "38e6c56c_29ce808b",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-05T23:08:37Z",
+      "side": 1,
+      "message": "Definitely agree, this way would be untenable with more UI logic.\n\n\u003e What do you think about trying out lit-html?\n\nIs it possible to use lit-html without introducing a compile step? Last time I checked, the npm module couldn\u0027t be imported from HTML without building first.\n\nMaybe they also distribute a one-file \u0027dist\u0027 version. Using lit-html would be nice. I will check if it can be used sans build.",
+      "parentUuid": "75252dcc_108d5cf0",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db8d29a1_cdff59be",
         "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
         "patchSetId": 1
