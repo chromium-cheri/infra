@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99daf350_e3de10f5",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T22:19:24Z",
+      "side": 1,
+      "message": "I think it would blow up on \u0027bucket_ids[e.build_id]\u0027 for non-existing builds. Should it be bucket_ids.get(e.build_id) instead?",
+      "range": {
+        "startLine": 446,
+        "startChar": 10,
+        "endLine": 446,
+        "endChar": 36
+      },
+      "revId": "1ad29d2bd19e4b3b430cc64fbc5d7e3c076512d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
