@@ -16,6 +16,24 @@
       "revId": "296da58b7a5e5acb5729e6589462e447855b1d3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c860be0e_a379fc1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-05T05:14:16Z",
+      "side": 1,
+      "message": "I expect so.\n0 or 1 instance become active recently.\nhttps://pantheon.corp.google.com/appengine?project\u003dchromium-build-stats-staging\u0026serviceId\u003ddefault\u0026duration\u003dP1D\u0026graph\u003dAE_INSTANCES",
+      "parentUuid": "e5a117fa_0ac67c9d",
+      "revId": "296da58b7a5e5acb5729e6589462e447855b1d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
