@@ -183,10 +183,23 @@ class IssueExportJSON(jsonfeed.JsonFeed):
       field_value_json['date_value'] = field.date_value
     return field_value_json
 
+  def _MakeApprovalValueJSON(self, mr, approval_value, email_dict, phase_dict):
+    av_json = {
+      'approval': self.services.config.LookupField(
+          mr.cnxn, mr.project.project_id, approval_value.approval_id)}
+    av_json['status'] = approval_value.status.name
+    av_json['setter'] = email_dict.get(approval_value.setter_id)
+    av_json['set_on'] = approval_value.set_on
+    av_json['approvers'] = [email_dict.get(approver_id) for
+                            approver_id in approval_value.approver_ids]
+    av_json['phase'] = phase_dict.get(approval_value.phase_id)
+    return av_json
+
   def _MakeIssueJSON(
         self, mr, issue, email_dict, comment_list, starrer_id_list):
     """Return a dict of info about the issue and its comments."""
     comments = [self._MakeCommentJSON(c, email_dict) for c in comment_list]
+    phase_dict = {phase.phase_id: phase.name for phase in issue.phases}
     issue_json = {
         'local_id': issue.local_id,
         'reporter': email_dict.get(issue.reporter_id),
@@ -197,6 +210,9 @@ class IssueExportJSON(jsonfeed.JsonFeed):
         'labels': issue.labels,
         'fields': [self._MakeFieldValueJSON(mr, field, email_dict)
                    for field in issue.field_values],
+        'approvals': [
+            self._MakeApprovalValueJSON(mr, approval, email_dict, phase_dict)
+            for approval in issue.approval_values],
         'starrers': [email_dict[starrer] for starrer in starrer_id_list],
         'comments': [c for c in comments if c],
         'opened': issue.opened_timestamp,

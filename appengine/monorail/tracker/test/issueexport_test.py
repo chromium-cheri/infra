@@ -27,3 +27,5 @@ class IssueExportTest(unittest.TestCase):
                       self.servlet.AssertBasePermission, mr)
     mr.auth.user_pb.is_site_admin = True
     self.servlet.AssertBasePermission(mr)
+
+  # TODO(jojwang): test _MakeIssueJSON()
