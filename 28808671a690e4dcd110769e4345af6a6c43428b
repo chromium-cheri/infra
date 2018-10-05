@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a3eac5b_6d36de8e",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-05T17:28:56Z",
+      "side": 1,
+      "message": "why would you need user_email to report performance metrics? credentials and token are already present in the request.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70b9654_2a2b4ef5",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-05T17:28:56Z",
+      "side": 1,
+      "message": "TODO in this CL?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "28808671a690e4dcd110769e4345af6a6c43428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
