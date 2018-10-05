@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54e8baf4_4caf42d9",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-05T19:48:29Z",
+      "side": 1,
+      "message": "but passing in (without patch)",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 76
+      },
+      "revId": "37fabf79720ada2603e774e510a2e229944777a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fafbaf72_017e0309",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-05T19:48:29Z",
+      "side": 1,
+      "message": "use gitiles instead, and pin a revision",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 146
+      },
+      "revId": "37fabf79720ada2603e774e510a2e229944777a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf06919_f3553f58",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-05T19:48:29Z",
+      "side": 1,
+      "message": "Need updating",
+      "range": {
+        "startLine": 259,
+        "startChar": 10,
+        "endLine": 259,
+        "endChar": 75
+      },
+      "revId": "37fabf79720ada2603e774e510a2e229944777a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
