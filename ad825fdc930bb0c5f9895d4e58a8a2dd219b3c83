@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463ee7a4_dc4de4c9",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T18:26:01Z",
+      "side": 1,
+      "message": "can we raise BucketNotFoundError instead of cryptic AttributeError trying to read from None?",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 38
+      },
+      "revId": "ad825fdc930bb0c5f9895d4e58a8a2dd219b3c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4177f4_9d0a9315",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T18:26:01Z",
+      "side": 1,
+      "message": "this is not a dict...",
+      "range": {
+        "startLine": 339,
+        "startChar": 21,
+        "endLine": 339,
+        "endChar": 24
+      },
+      "revId": "ad825fdc930bb0c5f9895d4e58a8a2dd219b3c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
