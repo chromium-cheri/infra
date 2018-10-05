@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24256b1c_c66d4d23",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T19:02:10Z",
+      "side": 1,
+      "message": "please add a note that it operates using legacy bucket names",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "645a692fa69d10c36fc1a835e90c04d1659711fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0b3800_44e3e5ac",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T19:02:10Z",
+      "side": 1,
+      "message": "how is this possible?",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "645a692fa69d10c36fc1a835e90c04d1659711fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
