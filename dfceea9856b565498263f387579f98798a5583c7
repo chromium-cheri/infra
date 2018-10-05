@@ -39,6 +39,30 @@
       "revId": "dfceea9856b565498263f387579f98798a5583c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215ff79f_1ed298b5",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T22:31:40Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "5779907e_e08ed143",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "dfceea9856b565498263f387579f98798a5583c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

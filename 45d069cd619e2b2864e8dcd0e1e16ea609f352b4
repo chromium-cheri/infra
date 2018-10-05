@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75252dcc_108d5cf0",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T22:31:40Z",
+      "side": 1,
+      "message": "I think this isn\u0027t too bad for just this component, but long-term, I think this approach would become hard to maintain with larger components. What do you think about trying out lit-html? \n\nIt can be used outside of lit-element and adds html template strings, which might make the logic to change the template here a bit simpler. (long-term I think we\u0027ll likely want some sort of templating system even with raw web components).",
+      "parentUuid": "e7d87612_280fbf3a",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db8d29a1_cdff59be",
         "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
         "patchSetId": 1
@@ -48,6 +72,53 @@
     },
     {
       "key": {
+        "uuid": "e1b661e0_a2cd3ed2",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T22:31:40Z",
+      "side": 1,
+      "message": ":D Yay!",
+      "parentUuid": "db8d29a1_cdff59be",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a135979_6d4b3463",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T22:31:40Z",
+      "side": 1,
+      "message": "Feel a little bit weird about setting innerHTML though this is just a static string, so I *think* it\u0027s fine.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd24a0b_aabff952",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -62,6 +133,24 @@
       "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d798037c_fc42028c",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-05T22:31:40Z",
+      "side": 1,
+      "message": "Feels a little strange to have script tags in the middle of code, but I think it\u0027s fine as a temporary thing that lets us make sure we only load these components when they\u0027re used.",
+      "parentUuid": "7dd24a0b_aabff952",
+      "revId": "45d069cd619e2b2864e8dcd0e1e16ea609f352b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
