@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da99aedb_76d5b030",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T18:30:51Z",
+      "side": 1,
+      "message": "all_buckets.iteritems()?\n\nOr you really intended the return type of get_buckets_async() depend on legacy_mode?..",
+      "range": {
+        "startLine": 232,
+        "startChar": 25,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872a1761_5720b187",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-05T18:30:51Z",
+      "side": 1,
+      "message": "nit: elif",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 12
+      },
+      "revId": "a11d33c975c66204526a9b900dc905f685915f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
