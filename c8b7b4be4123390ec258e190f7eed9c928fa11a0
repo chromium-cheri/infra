@@ -46,6 +46,30 @@
       "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8b52ed_d3437a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-05T08:05:35Z",
+      "side": 1,
+      "message": "Fixed the term.",
+      "parentUuid": "a06a1469_2d8a3022",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "c8b7b4be4123390ec258e190f7eed9c928fa11a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
