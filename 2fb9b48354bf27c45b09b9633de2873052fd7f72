@@ -22,6 +22,30 @@
       "revId": "2fb9b48354bf27c45b09b9633de2873052fd7f72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc850a57_259cf637",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-05T20:10:42Z",
+      "side": 1,
+      "message": "Yes, these are good points. I am rethinking a bit. I think the Enforce api that I implemented in a later CL combined with a slightly simplified Notify API is more in line with what we need. Stay tuned...",
+      "parentUuid": "57fcf210_d71a1f44",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 236,
+        "endChar": 24
+      },
+      "revId": "2fb9b48354bf27c45b09b9633de2873052fd7f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
