@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fae1ed11_2dc1bc81",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "In general, nesting templates reduces readability. By analogy, we use early-returns to reduce indentation. It looks like this can easily reduce template nesting like this:\n\nif (!this.shifts || !this.shifts.SplitShifts) return;\nreturn this.shifts.SplitShifts.map((splitShifts, splitIndex) \u003d\u003e html`\n...\n`);",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315afdbd_3a43b07d",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It\u0027s difficult to see where this nested template ends.\nWould it be reasonable to say that single-line nested templates are fine, but nested templates that are many lines long should be split to helper methods?\nFixing indentation would also help.",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c406622c_27bda81b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like this should be indented by 2 spaces.",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1103d4_34568a27",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like this should be indented to line up with L108.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 4
+      },
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c5cafc_cf982098",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like this should be indented to line up with one of the \u0027${\u0027 above, though I can\u0027t tell which one.",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e784817_f24b96be",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "In JS, if a function call contains more parameters than can fit on 1 line, and we can\u0027t refactor the function signature, we indent the call like this:\n\ncall(\n    arg,\n    arg,\n    arg)\n\nI think a similar strategy should be used for HTML, so this tag could look like this:\n\n\u003cinput\n    type\u003d\"text\"\n    name\u003d\"shiftStart\"\n    class\u003d\"roInput\"\n    value\u003d\"...\"\n    readonly\u003e\n\nThoughts?",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca521815_11445e1c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like this should be indented to line up with one of the \u0027${\u0027 above, though I can\u0027t tell which one.",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed21af7a_d0b5a53b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like this line should be dedented by 2 spaces.",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700bc03b_59b32dc4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "I think this would be easier to read if \"Update Shifts\" were indented and the close tag were moved to the following line and indented to line up with the open tag.",
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3610fcd_b2d01ef8",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-05T22:39:21Z",
+      "side": 1,
+      "message": "It looks like these lines should be dedented by 4 spaces.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 68
+      },
+      "revId": "1460c42cd4a91176383030bc6a4bc2c12206feba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
