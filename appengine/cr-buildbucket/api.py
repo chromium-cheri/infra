@@ -351,7 +351,8 @@ class BuildBucketApi(remote.Service):
     assert isinstance(request.tag, list)
     builds, next_cursor = search.search_async(
         search.Query(
-            buckets=request.bucket,
+            # TODO(crbug.com/851036): pass new bucket ids.
+            bucket_ids=request.bucket,
             tags=request.tag,
             status=request.status,
             result=request.result,

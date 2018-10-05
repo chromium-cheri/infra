@@ -204,7 +204,7 @@ class Project(ndb.Model):
 
 
 def is_legacy_bucket_id(bucket_id):
-  return '/' not in bucket_id
+  return isinstance(bucket_id, basestring) and '/' not in bucket_id
 
 
 def format_bucket_id(project_id, bucket_name):  # pragma: no cover
@@ -230,6 +230,7 @@ validate_bucket_name = errors.validate_bucket_name
 
 def validate_bucket_id(bucket_id):
   """Raises errors.InvalidInputError if bucket_id is invalid."""
+  assert isinstance(bucket_id, basestring), bucket_id
   if is_legacy_bucket_id(bucket_id):
     validate_bucket_name(bucket_id)
   else:

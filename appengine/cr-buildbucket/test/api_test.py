@@ -57,15 +57,15 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     self.future_ts = str(utils.datetime_to_timestamp(self.future_date))
     self.test_build = model.Build(
         id=1,
-        bucket='chromium',
+        project='chromium',
+        bucket='try',
         create_time=datetime.datetime(2017, 1, 1),
         parameters={
             'buildername': 'linux_rel',
         },
     )
-    self.project_id = 'test'
     config.put_bucket(
-        self.project_id, 'a' * 40, project_config_pb2.Bucket(name='chromium')
+        'chromium', 'a' * 40, project_config_pb2.Bucket(name='try')
     )
 
   def expect_error(self, method_name, req, error_reason):
@@ -120,7 +120,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     add_async.assert_called_once_with(
         creation.BuildRequest(
             bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
             tags=req['tags'],
             client_operation_id='42',
             pubsub_callback=model.PubSubCallback(
@@ -156,7 +156,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     add_async.assert_called_once_with(
         creation.BuildRequest(
             bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
             lease_expiration_date=self.future_date,
             tags=[],
         )
@@ -225,7 +225,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
 
     build2 = model.Build(id=2, bucket='v8')
     config.put_bucket(
-        self.project_id, 'a' * 40, project_config_pb2.Bucket(name='v8')
+        'chromium', 'a' * 40, project_config_pb2.Bucket(name='v8')
     )
 
     add_many_async.return_value = future([
@@ -253,13 +253,13 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     add_many_async.assert_called_once_with([
         creation.BuildRequest(
             bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
             tags=self.test_build.tags,
             client_operation_id='0',
         ),
         creation.BuildRequest(
             bucket=build2.bucket,
-            project=self.project_id,
+            project='chromium',
             tags=[],
             client_operation_id='1',
         ),
@@ -324,7 +324,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
 
     search_async.assert_called_once_with(
         search.Query(
-            buckets=req['bucket'],
+            bucket_ids=req['bucket'],
             tags=req['tag'],
             status=search.StatusFilter.COMPLETED,
             result=model.BuildResult.CANCELED,
