@@ -221,19 +221,6 @@ class Query(object):
           'project is mutually exclusive with bucket_ids'
       )
 
-    if self.bucket_ids:
-      # Reject a mix of legacy and non-legacy bucket ids.
-      # TODO(crbug.com/851036): delete this.
-      legacy_bucket_ids = None
-      for bid in self.bucket_ids:
-        is_legacy = config.is_legacy_bucket_id(bid)
-        if legacy_bucket_ids is None:
-          legacy_bucket_ids = is_legacy
-        elif legacy_bucket_ids != is_legacy:  # pragma: no cover
-          raise errors.InvalidInputError(
-              'mix of legacy and non-legacy bucket ids is not supported'
-          )
-
     buildtags.validate_tags(self.tags, 'search')
 
     create_time_range = (
@@ -256,12 +243,6 @@ class Query(object):
       return (self.build_low, self.build_high)
     else:
       return model.build_id_range(self.create_time_low, self.create_time_high)
-
-  def legacy_bucket_ids(self):
-    return (
-        self.bucket_ids and
-        config.is_legacy_bucket_id(next(iter(self.bucket_ids)))
-    )
 
 
 @ndb.tasklet
@@ -403,13 +384,8 @@ def _query_search_async(q):
   if not q.include_experimental:
     dq = dq.filter(model.Build.experimental == False)
 
-  legacy_bucket_ids = q.legacy_bucket_ids()
   if q.bucket_ids and not check_buckets_locally:
-    if legacy_bucket_ids:  # pragma: no cover
-      # TODO(crbug.com/851036): legacy mode. Remove.
-      dq = dq.filter(model.Build.bucket.IN(q.bucket_ids))
-    else:
-      dq = dq.filter(model.Build.bucket_id.IN(q.bucket_ids))
+    dq = dq.filter(model.Build.bucket_id.IN(q.bucket_ids))
 
   id_low, id_high = q.get_create_time_order_build_id_range()
   if id_low is not None:
@@ -426,8 +402,7 @@ def _query_search_async(q):
     elif expected_statuses_v1 and build.status not in expected_statuses_v1:
       return False  # pragma: no cover
 
-    bucket_id = build.bucket if legacy_bucket_ids else build.bucket_id
-    if q.bucket_ids and bucket_id not in q.bucket_ids:
+    if q.bucket_ids and build.bucket_id not in q.bucket_ids:
       return False
 
     if not _between(build.create_time, q.create_time_low, q.create_time_high):
@@ -578,7 +553,6 @@ def _tag_index_search_async(q):
   skipped_entries = 0
   inconsistent_entries = 0
   eof = False
-  legacy_bucket_ids = q.legacy_bucket_ids()
   while len(result) < q.max_builds:
     fetch_count = q.max_builds - len(result)
     entries_to_fetch = []  # ordered by build id by ascending.
@@ -591,14 +565,13 @@ def _tag_index_search_async(q):
         continue
       # If we filter by bucket, check it here without fetching the build.
       # This is not a security check.
-      bucket_id = e.bucket if legacy_bucket_ids else e.bucket_id
-      if q.bucket_ids and bucket_id not in q.bucket_ids:
+      if q.bucket_ids and e.bucket_id not in q.bucket_ids:
         continue
       if check_permissions:
-        has = has_access_cache.get(bucket_id)
+        has = has_access_cache.get(e.bucket_id)
         if has is None:
-          has = yield user.can_search_builds_async(bucket_id)
-          has_access_cache[bucket_id] = has
+          has = yield user.can_search_builds_async(e.bucket_id)
+          has_access_cache[e.bucket_id] = has
         if not has:
           continue
       entries_to_fetch.append(e)
