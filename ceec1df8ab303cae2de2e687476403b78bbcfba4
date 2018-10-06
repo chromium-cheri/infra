@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66943e21_99c56e58",
+        "filename": "recipes/recipes/snapshots/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-06T02:19:13Z",
+      "side": 1,
+      "message": "do they have to be unique though? maybe add random source like api.uuid()?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "ceec1df8ab303cae2de2e687476403b78bbcfba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
