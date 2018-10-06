@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a60b2d62_9333fef8",
+        "filename": "recipes/recipes/snapshots/builder.expected/snapshot.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-06T02:22:30Z",
+      "side": 1,
+      "message": "if you care, https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/buildbucket/examples/full.py?sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026g\u003d0\u0026l\u003d113",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "81386903a4f4a82d81c50562fa8ff14892676817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
