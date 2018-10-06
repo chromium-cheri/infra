@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62d97977_7500f0cf",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-06T01:42:59Z",
+      "side": 1,
+      "message": "What did build it? You on your workstation? This horrifies me :)\n\n(Everyone talk about Docker as replacement for writing building automation and dependency management and pinning. While in fact it is just sweeping them under the carpet...)",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "a39c932c3e654759256792e69fae59a7d5c5c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
