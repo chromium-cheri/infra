@@ -159,6 +159,51 @@ def catch_errors(fn, response_message_class):
   return decorated
 
 
+def to_bucket_id(bucket):
+  """Converts a bucket string to a bucket id.
+
+  A bucket string is either a bucket id (e.g. "chromium/try") or
+  a legacy bucket name (e.g. "master.tryserver.x", "luci.chromium.try").
+
+  Raises:
+    auth.AuthorizationError if a legacy non-LUCI bucket string does not match
+      any bucket that the requester has access to.
+    errors.InvalidInputError if bucket is ambiguous.
+  """
+  if not config.is_legacy_bucket_id(bucket):
+    return bucket
+
+  bid = api_common.parse_luci_bucket(bucket)
+  if bid:
+    return bid
+
+  # The slowest code path.
+  # Does not apply to LUCI.
+  buckets = config.get_buckets_by_name_async(bucket).get_result()
+  ret = None
+  for bid in buckets:
+    if user.can_access_bucket_async(bid).get_result():
+      if ret:
+        raise errors.InvalidInputError(
+            'bucket name %r is ambiguous, '
+            'it has to be prefixed with a project id, e.g. %r, %r' %
+            (bucket, bid, ret)
+        )
+      ret = bid
+
+  if not ret:
+    raise user.current_identity_cannot('access bucket %r', bucket)
+
+  logging.info('resolved bucket id %r => %r', bucket, ret)
+  return ret
+
+
+def to_bucket_id_list(buckets):
+  # This could be made concurrent, but in practice we search by at most one
+  # bucket.
+  return map(to_bucket_id, buckets)
+
+
 def buildbucket_api_method(
     request_message_class, response_message_class, **kwargs
 ):
@@ -351,7 +396,7 @@ class BuildBucketApi(remote.Service):
     assert isinstance(request.tag, list)
     builds, next_cursor = search.search_async(
         search.Query(
-            buckets=request.bucket,
+            bucket_ids=to_bucket_id_list(request.bucket),
             tags=request.tag,
             status=request.status,
             result=request.result,
