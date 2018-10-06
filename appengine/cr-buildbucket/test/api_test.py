@@ -35,7 +35,7 @@ import v2
 import user
 
 
-class EndpointsApiTest(testing.EndpointsTestCase):
+class V1ApiTest(testing.EndpointsTestCase):
   api_service_cls = api.BuildBucketApi
 
   test_build = None
@@ -44,7 +44,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
   future_date = None
 
   def setUp(self):
-    super(EndpointsApiTest, self).setUp()
+    super(V1ApiTest, self).setUp()
     gae_ts_mon.reset_for_unittest(disable=True)
     auth.disable_process_cache()
     user.clear_request_cache()
@@ -57,15 +57,17 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     self.future_ts = str(utils.datetime_to_timestamp(self.future_date))
     self.test_build = model.Build(
         id=1,
-        bucket='chromium',
+        project='chromium',
+        bucket='luci.chromium.try',
         create_time=datetime.datetime(2017, 1, 1),
         parameters={
             'buildername': 'linux_rel',
         },
     )
-    self.project_id = 'test'
     config.put_bucket(
-        self.project_id, 'a' * 40, project_config_pb2.Bucket(name='chromium')
+        'chromium',
+        'a' * 40,
+        project_config_pb2.Bucket(name='luci.chromium.try'),
     )
 
   def expect_error(self, method_name, req, error_reason):
@@ -119,8 +121,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put', req).json_body
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
+            bucket='luci.chromium.try',
             tags=req['tags'],
             client_operation_id='42',
             pubsub_callback=model.PubSubCallback(
@@ -155,8 +157,8 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put', req).json_body
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
+            bucket='luci.chromium.try',
             lease_expiration_date=self.future_date,
             tags=[],
         )
@@ -229,24 +231,27 @@ class EndpointsApiTest(testing.EndpointsTestCase):
   def test_put_batch(self, add_many_async):
     self.test_build.tags = ['owner:ivan']
 
-    build2 = model.Build(id=2, bucket='v8')
+    build2 = model.Build(id=2, project='chromium', bucket='luci.chromium.ci')
     config.put_bucket(
-        self.project_id, 'a' * 40, project_config_pb2.Bucket(name='v8')
+        'chromium',
+        'a' * 40,
+        project_config_pb2.Bucket(name='luci.chromium.ci')
     )
 
     add_many_async.return_value = future([
-        (self.test_build,
-         None), (build2, None), (None, errors.InvalidInputError('Just bad'))
+        (self.test_build, None),
+        (build2, None),
+        (None, errors.InvalidInputError('Just bad')),
     ])
     req = {
         'builds': [
             {
-                'bucket': self.test_build.bucket,
+                'bucket': 'luci.chromium.try',
                 'tags': self.test_build.tags,
                 'client_operation_id': '0',
             },
             {
-                'bucket': build2.bucket,
+                'bucket': 'luci.chromium.ci',
                 'client_operation_id': '1',
             },
             {
@@ -258,20 +263,20 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put_batch', req).json_body
     add_many_async.assert_called_once_with([
         creation.BuildRequest(
-            bucket=self.test_build.bucket,
-            project=self.project_id,
+            project='chromium',
+            bucket='luci.chromium.try',
             tags=self.test_build.tags,
             client_operation_id='0',
         ),
         creation.BuildRequest(
-            bucket=build2.bucket,
-            project=self.project_id,
+            project='chromium',
+            bucket='luci.chromium.ci',
             tags=[],
             client_operation_id='1',
         ),
         creation.BuildRequest(
-            bucket='bad name',
             project=None,
+            bucket='bad name',
             tags=[],
             client_operation_id='2',
         ),
@@ -314,7 +319,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     time_low = model.BEGINING_OF_THE_WORLD
     time_high = datetime.datetime(2120, 5, 4)
     req = {
-        'bucket': ['chromium'],
+        'bucket': ['luci.chromium.try'],
         'cancelation_reason': 'CANCELED_EXPLICITLY',
         'created_by': 'user:x@chromium.org',
         'result': 'CANCELED',
@@ -330,7 +335,7 @@ class EndpointsApiTest(testing.EndpointsTestCase):
 
     search_async.assert_called_once_with(
         search.Query(
-            buckets=req['bucket'],
+            bucket_ids=['chromium/try'],
             tags=req['tag'],
             status=search.StatusFilter.COMPLETED,
             result=model.BuildResult.CANCELED,
@@ -766,3 +771,51 @@ class EndpointsApiTest(testing.EndpointsTestCase):
     auth.bootstrap_group(auth.ADMIN_GROUP, [auth.Anonymous])
     self.call_api('backfill_tag_index', {}, status=400)
     self.call_api('backfill_tag_index', {'tag_key': 'a:b'}, status=400)
+
+
+class ToBucketIDTest(testing.AppengineTestCase):
+
+  def test_to_bucket_id_native(self):
+    self.assertEqual(api.to_bucket_id('chromium/try'), 'chromium/try')
+
+  def test_to_bucket_id_luci(self):
+    self.assertEqual(api.to_bucket_id('luci.chromium.try'), 'chromium/try')
+
+  def test_to_bucket_id_resolution_fails(self):
+    with self.assertRaises(auth.AuthorizationError):
+      api.to_bucket_id('master.x')
+
+  @mock.patch('user.can_access_bucket_async', autospec=True)
+  def test_to_bucket_id_resolution(self, can_access_bucket_async):
+    can_access_bucket_async.side_effect = (
+        lambda bid: future('secret' not in bid)
+    )
+
+    config.put_bucket(
+        'chromium',
+        'a' * 40,
+        project_config_pb2.Bucket(name='master.x'),
+    )
+    config.put_bucket(
+        'secret',
+        'a' * 40,
+        project_config_pb2.Bucket(name='master.x'),
+    )
+    self.assertEqual(api.to_bucket_id('master.x'), 'chromium/master.x')
+
+  @mock.patch('user.can_access_bucket_async', autospec=True)
+  def test_to_bucket_id_ambiguity(self, can_access_bucket_async):
+    can_access_bucket_async.return_value = future(True)
+
+    config.put_bucket(
+        'chromium',
+        'a' * 40,
+        project_config_pb2.Bucket(name='try'),
+    )
+    config.put_bucket(
+        'v8',
+        'a' * 40,
+        project_config_pb2.Bucket(name='try'),
+    )
+    with self.assertRaisesRegexp(errors.InvalidInputError, r'ambiguous'):
+      api.to_bucket_id('try')
