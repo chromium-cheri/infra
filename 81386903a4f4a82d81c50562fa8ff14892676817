@@ -22,6 +22,30 @@
       "revId": "81386903a4f4a82d81c50562fa8ff14892676817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd9c510_3d90f964",
+        "filename": "recipes/recipes/snapshots/builder.expected/snapshot.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-10-06T02:57:01Z",
+      "side": 1,
+      "message": "I don\u0027t need all that data right now. Changed to {}.",
+      "parentUuid": "a60b2d62_9333fef8",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "81386903a4f4a82d81c50562fa8ff14892676817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
