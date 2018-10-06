@@ -354,6 +354,18 @@ def get_buckets_async(bucket_ids=None, legacy_mode=True):
 
 @ndb.non_transactional
 @ndb.tasklet
+def get_buckets_by_name_async(bucket_name):
+  """Returns configured buckets with the name.
+
+  Returns:
+    {bucket_id: project_config_pb2.Bucket} dict.
+  """
+  buckets = yield Bucket.query(Bucket.bucket_name == bucket_name).fetch_async()
+  raise ndb.Return({b.bucket_id: b.config for b in buckets})
+
+
+@ndb.non_transactional
+@ndb.tasklet
 def get_bucket_async(bucket_id):
   """Returns a (project_id, project_config_pb2.Bucket) tuple."""
   if is_legacy_bucket_id(bucket_id):  # pragma: no cover

@@ -175,6 +175,19 @@ class ConfigTest(testing.AppengineTestCase):
     with self.assertRaises(errors.NotFoundError):
       config.get_buckets_async([bid], legacy_mode=False).get_result()
 
+  def test_get_buckets_by_name_async(self):
+    config.put_bucket('chromium', 'deadbeef', LUCI_CHROMIUM_TRY)
+    config.put_bucket('dart', 'deadbeef', LUCI_DART_TRY)
+
+    buckets = config.get_buckets_by_name_async('try').get_result()
+    self.assertEqual(
+        buckets,
+        {
+            'chromium/try': short_bucket_cfg(LUCI_CHROMIUM_TRY),
+            'dart/try': short_bucket_cfg(LUCI_DART_TRY),
+        },
+    )
+
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets(self, get_project_configs):
     chromium_buildbucket_cfg = parse_cfg(
