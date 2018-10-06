@@ -149,7 +149,8 @@ def build_predicate_to_search_query(predicate):
   # Filter by builder.
   if predicate.HasField('builder'):
     if predicate.builder.bucket:
-      q.buckets = [v1_bucket(predicate.builder)]
+      # TODO(crbug.com/851036): pass new bucket ids.
+      q.bucket_ids = [v1_bucket(predicate.builder)]
     else:
       q.project = predicate.builder.project
     if predicate.builder.builder:
@@ -193,7 +194,7 @@ def get_build_async(req, _ctx, mask):
         bucket, req.builder.builder, req.build_number
     )
     found, _ = yield search.search_async(
-        search.Query(buckets=[bucket], tags=[tag])
+        search.Query(bucket_ids=[bucket], tags=[tag])
     )
     build_v1 = found[0] if found else None
 
