@@ -260,7 +260,7 @@ class SearchTests(BaseTestCase):
 
     search_async.assert_called_once_with(
         search.Query(
-            bucket_ids=['luci.chromium.try'],
+            bucket_ids=['chromium/try'],
             tags=['builder:linux-try'],
             include_experimental=False,
             status=common_pb2.STATUS_UNSPECIFIED,
@@ -477,7 +477,7 @@ class BatchTests(BaseTestCase):
     res = self.call(self.api.Batch, req)
     search_async.assert_called_once_with(
         search.Query(
-            bucket_ids=['luci.chromium.try'],
+            bucket_ids=['chromium/try'],
             tags=['builder:linux-rel'],
             status=common_pb2.STATUS_UNSPECIFIED,
             include_experimental=False,
@@ -542,7 +542,7 @@ class BuildPredicateToSearchQueryTests(BaseTestCase):
     )
     q = api.build_predicate_to_search_query(predicate)
     self.assertFalse(q.project)
-    self.assertEqual(q.bucket_ids, ['luci.chromium.try'])
+    self.assertEqual(q.bucket_ids, ['chromium/try'])
     self.assertFalse(q.tags)
 
   def test_project_bucket_builder(self):
@@ -553,7 +553,7 @@ class BuildPredicateToSearchQueryTests(BaseTestCase):
     )
     q = api.build_predicate_to_search_query(predicate)
     self.assertFalse(q.project)
-    self.assertEqual(q.bucket_ids, ['luci.chromium.try'])
+    self.assertEqual(q.bucket_ids, ['chromium/try'])
     self.assertEqual(q.tags, ['builder:linux-rel'])
 
   def test_create_time(self):
