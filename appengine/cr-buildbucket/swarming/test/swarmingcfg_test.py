@@ -42,6 +42,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
           builder_defaults {
             swarming_tags: "master:master.a"
             dimensions: "cores:8"
+            dimensions: "60:cores:64"
             dimensions: "pool:default"
             dimensions: "cpu:x86-64"
             service_account: "bot"
@@ -219,8 +220,8 @@ class ProjectCfgTest(testing.AppengineTestCase):
           builders {
             name: "b2"
             swarming_tags: "builder:b2"
+            dimensions: "x:"
             dimensions: "x:y"
-            dimensions: "x:y2"
             caches {}
             caches { name: "a/b" path: "a" }
             caches { name: "b" path: "a\\c" }
@@ -262,7 +263,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
                 'builder b2: tag #1: do not specify builder tag; '
                 'it is added by swarmbucket automatically'
             ),
-            'builder b2: dimension #2: duplicate key x',
+            'builder b2: dimension #2: "x:" and "x:y" are mutually exclusive',
             'builder b2: cache #1: name is required',
             'builder b2: cache #1: path is required',
             (
@@ -477,6 +478,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
           builder_mixins {
             name: "a"
             dimensions: "a:b"
+            dimensions: "a:c"
           }
           builder_mixins {
             name: "b"
