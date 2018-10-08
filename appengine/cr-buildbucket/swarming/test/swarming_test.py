@@ -34,7 +34,6 @@ from proto.config import service_config_pb2
 from swarming import isolate
 from swarming import swarming
 from test.test_util import future, future_exception, ununicide
-import annotations
 import errors
 import model
 import user
