@@ -1073,6 +1073,12 @@ function TKR_handleDetailActions() {
       'to a closed value.\n' +
       'Are you sure you want to delete this issue?');
     if (ok) {
+      window.prpcClient.call('monorail.Issues', 'DeleteIssue', {
+          issueRef: {
+            projectName: window.CS_env.projectName,
+            localId: ???,
+          },
+          delete: true
       $('delete_form').submit();
       return;
     }
