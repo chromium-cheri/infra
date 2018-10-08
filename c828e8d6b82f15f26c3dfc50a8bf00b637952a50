@@ -22,6 +22,30 @@
       "revId": "c828e8d6b82f15f26c3dfc50a8bf00b637952a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53263ee4_611474db",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-08T22:10:11Z",
+      "side": 1,
+      "message": "Based off what I learned from reading and practicing Martin Fowler\u0027s Refactoring book techniques\n\nMaking small changes that preserve the behavior of the code is generally better for refactoring.  \n\nFewer lines touched means less chance of merge conflict.\nSmaller chance for typos (static checking helps, but in languages like Python is especially helpful).\nPrevents going down rabbit holes when refactoring (I\u0027ll fix this, I\u0027ll fix this too, now I have a hundred lines changed and the code doesn\u0027t work.)  Better to make a obvious dumb change, run tests, commit/land, rinse repeat.  You aren\u0027t forced into finishing the work, you improve the code gradually over time, and it won\u0027t change any behavior.\n\nIt\u0027s sort of like writing intermediate steps when solving mathematical equations.  You can perform multiple simplifications during each step, but if you make a mistake you need to start over and write out all the steps individual steps anyway, so I generally err on smaller CLs rather than larger (but I\u0027ll merge CLs if I\u0027m feeling confident, like a few unrelated comment changes).",
+      "parentUuid": "0613624f_e214ff11",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "c828e8d6b82f15f26c3dfc50a8bf00b637952a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
