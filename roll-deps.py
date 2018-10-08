@@ -113,15 +113,36 @@ def main(args):
     if k.s not in roll_whitelist:
       continue
     v = entry.value.values[i]
-    if not isinstance(v, ast.Str):
-      logging.warning('Revision for [%s] is not a string.', k.s)
-      continue
+    lineno = v.lineno
 
-    parts = v.s.split('@', 1)
-    if len(parts) != 2:
-      logging.info('Could not process repo/revision for [%s]', v.s)
+    # Supports:
+    #   "key": "spec@revision"
+    #   "key":
+    #      "spec@" +
+    #      "revision"
+    if isinstance(v, ast.BinOp):
+      if not v.op != '+':
+        logging.warning('Operator for [%s] is not `+`: %r', k.s, v.op)
+        continue
+      if any(not isinstance(x, ast.Str) for x in (v.left, v.right)):
+        logging.warning('Revision for [%s] is not `str+str`: %s + %s',
+                        k.s, type(v.left), type(v.right))
+        continue
+      if not v.left.s.endswith('@'):
+        logging.warning(
+          'Plus-split revisions must have ONLY the revision on the right half: '
+          ' left=%r right=%r', v.left.s, v.right.s)
+        continue
+      rev = v.right.s
+    elif isinstance(v, ast.Str):
+      parts = v.s.split('@', 1)
+      if len(parts) != 2:
+        logging.info('Could not process repo/revision for [%s]', v.s)
+        continue
+      _, rev = parts
+    else:
+      logging.warning('Revision for [%s] is not a string: %s', k.s, type(v))
       continue
-    _, rev = parts
 
     logging.info('Rolling [%s]...', k.s)
     newrev, changes = _do_roll(gclient_root, k.s, rev)
@@ -131,7 +152,7 @@ def main(args):
 
     logging.info('Rolling [%s]: [%s] => [%s]', k.s, rev, newrev)
     changelog.append((k.s, changes))
-    ed.replace_next(v.lineno, rev, newrev)
+    ed.replace_next(lineno, rev, newrev)
 
   if len(changelog) > 0:
     with open(DEPS_PATH, 'w') as fd:
