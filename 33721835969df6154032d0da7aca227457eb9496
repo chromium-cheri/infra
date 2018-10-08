@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "454fdf00_14b6ca84",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39b66bc_98e40782",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1c5588d_12109bd7",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c3b4d3_15d9d757",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0216dfc7_d1e26b16",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "00169382_b14f7259",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "SynchronousPipeline is expected to return a value, which this pipeline does not",
+      "parentUuid": "0216dfc7_d1e26b16",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37fce77c_6be8d0a6",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -108,6 +180,24 @@
       "revId": "33721835969df6154032d0da7aca227457eb9496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff2e10a_89f36423",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fce77c_6be8d0a6",
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "5a73f5f1_d7cb17e6",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "More copy paste fail :)",
+      "parentUuid": "13cec1dd_24141cd6",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 80
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea542f38_70ac0796",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -154,6 +268,30 @@
       "revId": "33721835969df6154032d0da7aca227457eb9496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cbf620_0d26638f",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "I believe 4 spaces is correct?",
+      "parentUuid": "ea542f38_70ac0796",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "a0ea9d2c_ec0bcff3",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "We do this everywhere to be safe, so I\u0027d like to leave it as is",
+      "parentUuid": "fe85c0b9_81be948d",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e8f4679_7d1d605d",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -200,6 +362,30 @@
       "revId": "33721835969df6154032d0da7aca227457eb9496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c123a78_2556a5b1",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T16:45:21Z",
+      "side": 1,
+      "message": "All pipelines should consume DTOs IMO, and in case we update it in the future to add more parameters it\u0027ll be ready to go",
+      "parentUuid": "7e8f4679_7d1d605d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
