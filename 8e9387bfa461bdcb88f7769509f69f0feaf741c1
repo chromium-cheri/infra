@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03434e74_611cc678",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-08T23:35:10Z",
+      "side": 0,
+      "message": "node_modules was in skip_files but it also has a handler entry above on line 48, which means nothing from node_modules was used in production, but it might have been used in development? Does anyone know why this was ignored and if it\u0027s alright to serve?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "8e9387bfa461bdcb88f7769509f69f0feaf741c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

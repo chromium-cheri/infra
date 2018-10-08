@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88759735_cf117e3a",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-08T23:35:10Z",
+      "side": 1,
+      "message": "Good catch, I have no idea how that happened... fixed",
+      "parentUuid": "301456da_e4130451",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4034bc4_f0dd2b14",
         "filename": "appengine/monorail/static/jsm/mr-flipper.js",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "110bf8d2_8cb0ce32",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-08T23:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4034bc4_f0dd2b14",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd08d59e_e042fc6d",
         "filename": "appengine/monorail/static/jsm/mr-flipper.js",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2018-10-08T22:58:03Z",
       "side": 1,
       "message": "How do we systematically protect against XSS in this approach?  I realize that for this specific response the server should be giving us values that are safe-by-construction, but how would this eventually work for comment text, issue summary lines, etc.?",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00fbac1d_623c5b3d",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-08T23:35:10Z",
+      "side": 1,
+      "message": "Template variables in lit-html don\u0027t get inserted as innerHTML.[1] For instance, if I do this:\n\n    currentIndex \u003d \u0027\u003cscript\u003ealert(1)\u003c/script\u003e\u0027\n\nThen the UI renders as:\n\n    \u003cscript\u003ealert(1)\u003c/script\u003e of 13\n\nThat said, zhangtiff@ mentioned that the library is still pending security review.\n\n[1] Here\u0027s where I believe text is inserted. lit-html uses document.createTextNode.\nhttps://github.com/Polymer/lit-html/blob/14f7e67b1a325946030aff031d4518c4a9e54ff2/src/lib/template.ts#L127-L134",
+      "parentUuid": "dd08d59e_e042fc6d",
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
