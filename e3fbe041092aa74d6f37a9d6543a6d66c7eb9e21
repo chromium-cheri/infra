@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22740d68_067245e2",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "can this check also be made for non-legacy buckets?\n\nA function that skips auth check for only one flavor of inputs seems dangerous. And IIUC, we won\u0027t be able to delete it soon, since we need to understand legacy bucket names for quite some time.\n\nGenerally, making auth checks in a function that looks like a \"pure\" converter looks odd.",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910665e2_131d78ef",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "After looking through entire CL, I still don\u0027t understand why this logic is applied only to legacy buckets here.\n\nAfter line 182, we either have 1 bucket_id, and the situation is same as if we were given new-style bucket_id from the start. Or we have \u003e1 bucket_id, which is a misconfiguration regardless of the ACLs (the config loader should\u0027t allow creating identically named buckets).",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ed171a_b34ca625",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "This seems weird. If there are two ambiguous buckets, but user has access only to one, it won\u0027t be recognized as ambiguous. Is that intended? I can imagine situation when two different users will successfully use \"same\" bucket, while in fact it is two different buckets.",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 9
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3c4b9f_8d4f2f80",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "Beware that this is no longer memcache-able, so it will somewhat increase our datastore costs for searches. Consider caching for like 5 min. It\u0027s rare when we add new buckets.",
+      "range": {
+        "startLine": 363,
+        "startChar": 18,
+        "endLine": 363,
+        "endChar": 30
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0293d7d4_4f9316d5",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "can the ambiguity check be done here instead? When is it OK to return more than one bucket?",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 60
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745635bb_7b3d6eaf",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "nit: maybe sorted(set(bucket_ids)) to dedup?",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e5e1e3_ddf4bf3c",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "\u0027bucket\u0027 (user-facing API uses \u0027bucket\u0027 IIRC)",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 56
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5314887_b8e365ee",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "I believe most of searches are scoped by a project. It would be nice instead of \"fetch all, filter by project\" to do \"fetch by project\", e.g. \n\n  user.get_accessible_buckets_async(project\u003dq.project)",
+      "range": {
+        "startLine": 349,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 18
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dda3d85_1ee1af8e",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T18:38:26Z",
+      "side": 1,
+      "message": "nit: consider extracting this into config.project_from_bucket_id(bid)\n\n[0] is sort of cryptic",
+      "range": {
+        "startLine": 352,
+        "startChar": 15,
+        "endLine": 352,
+        "endChar": 45
+      },
+      "revId": "e3fbe041092aa74d6f37a9d6543a6d66c7eb9e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
