@@ -29,7 +29,7 @@ See [Design Doc](https://docs.google.com/document/d/1WdvMckyfzfx9anU1hLHJ16EuvXv
 
    Choose `Create new rotation` from the `Manage rotation page`.
 
-###Configure a Rotation
+### Configure a Rotation
 
   - If your rotation already existed press the `modify` button.
 
