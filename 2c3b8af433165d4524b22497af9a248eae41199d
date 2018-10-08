@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "301456da_e4130451",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-08T22:58:03Z",
+      "side": 1,
+      "message": "These lines are indented with tabs, and don\u0027t match surrounding lines.",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4034bc4_f0dd2b14",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-08T22:58:03Z",
+      "side": 1,
+      "message": "Prev and Next also need to be conditional on whether those values are defined.",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd08d59e_e042fc6d",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-08T22:58:03Z",
+      "side": 1,
+      "message": "How do we systematically protect against XSS in this approach?  I realize that for this specific response the server should be giving us values that are safe-by-construction, but how would this eventually work for comment text, issue summary lines, etc.?",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
