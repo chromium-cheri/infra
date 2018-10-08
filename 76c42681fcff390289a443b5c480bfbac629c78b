@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "211e3ea7_f3b36c2d",
+        "filename": "appengine/findit/handlers/flake/detection/test/show_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-08T17:24:03Z",
+      "side": 1,
+      "message": "Yes, as long as the test is written correctly, which I think so.",
+      "parentUuid": "e06d9680_5fb2c7f1",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e732097c_1d03985c",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f98687_116e5b48",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-08T17:24:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e732097c_1d03985c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa8e99ff_c207a397",
+        "filename": "appengine/findit/services/flake_detection/detect_cq_false_rejection_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-08T17:24:03Z",
+      "side": 1,
+      "message": "Yes, there are two stages:\n1. refactoring model to make it work for existing cq false rejection flakes.\n2. add new retry with patch flakes.",
+      "parentUuid": "12aa7797_fae092c9",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81ec15d8_c4482daf",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b598e252_c656af04",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-08T17:24:03Z",
+      "side": 1,
+      "message": "oops.",
+      "parentUuid": "81ec15d8_c4482daf",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 20
+      },
+      "revId": "76c42681fcff390289a443b5c480bfbac629c78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
