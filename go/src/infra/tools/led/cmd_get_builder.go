@@ -138,10 +138,15 @@ func (c *cmdGetBuilder) grabBuilderDefinition(ctx context.Context, bucket, build
 	if err != nil {
 		return nil, err
 	}
-	// TODO(iannucci): obtain swarming server from answer
+	// TODO(iannucci): obtain swarming server from buildbucket; answer currently
+	// doesn't tell us the target swarming host.
 	jd.SwarmingHostname = "chromium-swarm.appspot.com"
 	if strings.Contains(c.bbHost, "-dev.") {
 		jd.SwarmingHostname = "chromium-swarm-dev.appspot.com"
+	} else if strings.Contains(bucket, "internal") ||
+		strings.Contains(bucket, "perf") ||
+		strings.Contains(bucket, "official") {
+		jd.SwarmingHostname = "chrome-swarming.appspot.com"
 	}
 
 	return jd, nil
