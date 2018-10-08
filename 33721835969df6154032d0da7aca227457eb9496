@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "26e79c59_de7844c0",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T18:23:47Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t know what \"up-to-date\" is until the pipeline kicks off, and if something goes wrong we have this pipeline status path to debug with. analyze_recent_flakiness_status should be set regardless to prevent concurrent requests to analyze recent flakiness",
+      "parentUuid": "c4495b2d_72757ddb",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0216dfc7_d1e26b16",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -340,6 +364,30 @@
       "revId": "33721835969df6154032d0da7aca227457eb9496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3346ca3b_60551b69",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-08T18:23:47Z",
+      "side": 1,
+      "message": "I\u0027ve always used 4... I\u0027ll use 2 from now on",
+      "parentUuid": "9b7defa2_1210ce6c",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
