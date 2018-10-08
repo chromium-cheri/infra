@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e47c21b5_6697044a",
+        "filename": "roll-deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-08T20:42:51Z",
+      "side": 1,
+      "message": "Please split it into a separate CL.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "ad3635bdeb450d6e1dd0c35ae8f5d51dea9da8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
