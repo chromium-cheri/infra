@@ -94,6 +94,8 @@ from tracker import issuetips
 from tracker import spam
 from tracker import templatecreate
 from tracker import templatedetail
+from tracker import fltconversion
+
 
 from api import api_service
 
@@ -256,6 +258,7 @@ class ServletRegistry(object):
         urls.ISSUE_EXPORT_JSON: issueexport.IssueExportJSON,
         urls.ISSUE_IMPORT: issueimport.IssueImport,
         urls.SPAM_MODERATION_QUEUE: spam.ModerationQueue,
+        urls.SPAM_FLT_CONVERSION: fltconversion.FLTConvert,
         })
 
     self._SetupUserServlets({
