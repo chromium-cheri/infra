@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c4495b2d_72757ddb",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-08T16:58:38Z",
+      "side": 1,
+      "message": "Sorry I\u0027m confused, if the analysis already has the most up-to-date info on recent commits, do we still need to update the analysis with this pipeline_status_path? And how about the analyze_recent_flakiness_status?",
+      "parentUuid": "f1c5588d_12109bd7",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0216dfc7_d1e26b16",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
         "patchSetId": 4
@@ -292,6 +316,30 @@
       "revId": "33721835969df6154032d0da7aca227457eb9496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b7defa2_1210ce6c",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-08T16:58:38Z",
+      "side": 1,
+      "message": "Oh, I\u0027ve always use 2 spaces in this case... And it looks so in the style guide:http://go/pystyle#382-modules？",
+      "parentUuid": "f5cbf620_0d26638f",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "33721835969df6154032d0da7aca227457eb9496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
