@@ -40,7 +40,7 @@
      [end]
      <h1 class="not_styled_as_heading">
        <a href="detail?id=[issue.local_id]">Issue [issue.local_id]</a>
-       <a href="detail?id=[issue.local_id]" class="material-icons" title="direct link">link</a>
+       <span id="copy_id" class="material-icons" title="Copy issue ID" data-content="[issue.local_id]">content_copy</span>
      </h1>
 
    </div> [# end issuemetaheader]
@@ -95,7 +95,13 @@
    </div>
 
    <div>
-    <h1 class="not_styled_as_heading"><span class="h3" style="padding:4px">[issue.summary]</span></h1>
+    <h1 class="not_styled_as_heading">
+     <span class="h3" style="position: relative; padding:4px">[issue.summary]
+       <span id="copy_summary" class="material-icons" title="Copy issue summary" data-content="[issue.summary]">content_copy</span>
+     </span>
+    </h1>
+
+
     <div style="padding:4px">
       [if-any first_description.creator_role]<span class="role_label">Project Member</span>[end]
       Reported by
@@ -244,6 +250,12 @@ runOnLoad(function() {
     $('desc_update_form').style.display = '';
   });
   [end][# page_perms.EditIssue]
+
+  function copyContent(event) {
+    navigator.clipboard.writeText(event.target.getAttribute("data-content"));
+  }
+  $('copy_id').addEventListener('click', copyContent);
+  $('copy_summary').addEventListener('click', copyContent);
 
   function delComment(sequence_num, delete_mode) {
     var r = true;
