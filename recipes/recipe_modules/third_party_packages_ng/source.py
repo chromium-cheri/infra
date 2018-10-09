@@ -42,12 +42,14 @@ def resolve_latest(api, spec):
                    step_test_data=lambda: api.raw_io.test_api.stream_output(
                      '\n'.join([
                        'hash\trefs/tags/unrelated',
-                       'hash\trefs/tags/v1-0-0a2',
-                       'hash\trefs/tags/v1-3-0',
-                       'hash\trefs/tags/v1-4-0',
-                       'hash\trefs/tags/v1-4-1',
+                       'hash\trefs/tags/v1.0.0-a2',
+                       'hash\trefs/tags/v1.3.0',
+                       'hash\trefs/tags/v1.4.0',
+                       'hash\trefs/tags/v1.4.1',
+                       'hash\trefs/tags/v1.5.0-rc1',
                      ])))
-    highest = None
+
+    highest = None  # (Version(...), original_version_string)
     for line in step.stdout.splitlines():
       _hash, ref = line.split('\t')
       if ref.startswith('refs/tags/'):
@@ -59,10 +61,11 @@ def resolve_latest(api, spec):
             v_str = '.'.join(v_str.split(source_method_pb.version_join))
 
           v = parse_version(v_str)
-          if highest is None or v > highest:
-            highest = v
+          if highest is None or v > highest[0]:
+            highest = (v, v_str)
     assert highest is not None
-    version = str(highest)
+
+    version = highest[1]
     api.step.active_result.presentation.step_text = (
       'resolved version: %s' % (version,))
 
