@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "f6adc05e_5ec02e04",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-09T05:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903af684_3c919742",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "a2b2d1ff7367200e79ea0d4e51f3b4229ad93882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3d9c39_0ab3e4e1",
         "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
         "patchSetId": 2
