@@ -104,6 +104,24 @@
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef3b00b_3efbacd8",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-09T00:11:28Z",
+      "side": 1,
+      "message": "OK good.  Also in the lit-html docs it says \"Expressions can only occur in attribute-value and text-content positions\", which narrows the set of possible attacks a lot.\nhttps://polymer.github.io/lit-html/guide/writing-templates\nSo, I\u0027m guessing that we don\u0027t need something like polymer-resin with lit-html.\n\nAnd, for the attibute-value case, something like href\u003d\"javascript:...\" could get through, but it would be caught by CSP when the user clicks.  So, that\u0027s good for a lot of cases, but I\u0027m not sure that we have thought of everything.\n\nWeb technologies can be such a security minefield.  We should block this CL on the library security review that zhangtiff mentioned, or at least get some insight into how that review is going.  Also, see if you can reach out to any other team that is currently using lit-html, and ask them if they have any further XSS defenses on the client-side that we should have too.",
+      "parentUuid": "00fbac1d_623c5b3d",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
