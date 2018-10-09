@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78864db8_db11ad95",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-09T00:49:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. Why? Because we have no mechanism to say that version X of a tool T needs version Y of a dependency D? (Or rather we don\u0027t want to pin them?)",
+      "range": {
+        "startLine": 577,
+        "startChar": 6,
+        "endLine": 578,
+        "endChar": 37
+      },
+      "revId": "a2b2d1ff7367200e79ea0d4e51f3b4229ad93882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4231f4_babb684d",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-09T00:49:28Z",
+      "side": 1,
+      "message": "is this alright that we may possible end up with same package being built both for some specific version and for \u0027latest\u0027?\n\nShould \u0027expanded_build_plan\u0027 be a dict \"subpkg \u003d\u003e version\"?",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 27
+      },
+      "revId": "a2b2d1ff7367200e79ea0d4e51f3b4229ad93882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903af684_3c919742",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-09T00:49:28Z",
+      "side": 1,
+      "message": "Returns a list",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "a2b2d1ff7367200e79ea0d4e51f3b4229ad93882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3d9c39_0ab3e4e1",
+        "filename": "recipes/recipe_modules/third_party_packages_ng/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-09T00:49:28Z",
+      "side": 1,
+      "message": "is this still true?",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 64
+      },
+      "revId": "a2b2d1ff7367200e79ea0d4e51f3b4229ad93882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
