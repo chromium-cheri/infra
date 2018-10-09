@@ -122,6 +122,24 @@
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815b7cb3_6f5e8cc1",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-09T00:53:37Z",
+      "side": 1,
+      "message": "Created a thread and CC\u0027d y\u0027all. If a security review of lit-html is blocking this CL, I can rewind this CL to not use any libraries at all (implemented as a pure web component):\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1266015/1/appengine/monorail/static/jsm/mr-flipper.mjs",
+      "parentUuid": "eef3b00b_3efbacd8",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
