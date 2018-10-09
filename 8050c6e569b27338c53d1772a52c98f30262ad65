@@ -69,6 +69,24 @@
       "revId": "8050c6e569b27338c53d1772a52c98f30262ad65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac9b037_c960669f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-10-09T04:31:40Z",
+      "side": 1,
+      "message": "but with pending_latency 1s, we might need more than 1 sec?",
+      "parentUuid": "5425c66b_cbc1f087",
+      "revId": "8050c6e569b27338c53d1772a52c98f30262ad65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
