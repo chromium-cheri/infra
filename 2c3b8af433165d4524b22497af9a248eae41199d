@@ -140,6 +140,24 @@
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a23eb4_cf37d3f0",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-09T20:47:07Z",
+      "side": 1,
+      "message": "What about keeping this in regular polymer for now and loading this element without vulcanize? FLT would still vulcanize.\n\nIn the earlier version, you set innerHtml, which I think should be off-limits.  So, you\u0027d need to do it another way, like with \u003ctemplate\u003e and/or JS DOM manipulations.",
+      "parentUuid": "815b7cb3_6f5e8cc1",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
