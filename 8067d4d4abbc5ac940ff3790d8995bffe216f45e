@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a293fc_c9039274",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-09T21:26:16Z",
+      "side": 1,
+      "message": "FYI: Filed a Gerrit bug to ad syntax highlight to mjs files: b/117500694",
+      "revId": "8067d4d4abbc5ac940ff3790d8995bffe216f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03fd46e5_dd3e6222",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-09T21:26:16Z",
+      "side": 1,
+      "message": "Optional: I briefly considered that you could add indices to this map function to iterate in reverse in stead of reversing the list at the end. But I think it\u0027s a bit more readable this way, so it\u0027s sort of a toss-up.",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "8067d4d4abbc5ac940ff3790d8995bffe216f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dbb0cae_e533691e",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-09T21:26:16Z",
+      "side": 1,
+      "message": "Optional nit: Should this constant be defined outside of the class?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "8067d4d4abbc5ac940ff3790d8995bffe216f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91784919_d02f81ba",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-09T21:26:16Z",
+      "side": 1,
+      "message": "Optional style nit: I think it looks a bit odd for the chart to take up almost all of the space on the screen. I think it\u0027d be nice to make it just a bit smaller.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "8067d4d4abbc5ac940ff3790d8995bffe216f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
