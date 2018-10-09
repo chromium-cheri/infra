@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653296b2_90727569",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-09T19:41:49Z",
+      "side": 1,
+      "message": "I would revert this bit (or actually make sure that infra_libs is uploaded at 1.4.1)",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 996,
+        "endChar": 26
+      },
+      "revId": "680f3b4cf269ce02b7db894d6ecc0a2bb0114abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
