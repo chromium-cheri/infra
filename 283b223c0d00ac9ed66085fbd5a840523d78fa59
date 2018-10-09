@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce8a2e95_45c0d98b",
+        "filename": "crdx/chopsui/chops-copy-to-clipboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-09T20:52:44Z",
+      "side": 1,
+      "message": "I think this makes the user lose any existing text selection.  E.g., if I was editing this comment, and then wanted to copy some value to paste it here, I would lose my text selection.",
+      "revId": "283b223c0d00ac9ed66085fbd5a840523d78fa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
