@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "239a6e0e_36d1ca84",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-09T04:24:54Z",
+      "side": 1,
+      "message": "I think so, based on 75%ile request.\nhttps://pantheon.corp.google.com/traces/tasks/3662208678697727368?project\u003dchromium-build-stats-staging",
+      "parentUuid": "5065cd64_1f215345",
+      "revId": "8050c6e569b27338c53d1772a52c98f30262ad65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17b56f30_19926a1f",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-09T03:59:20Z",
       "side": 1,
       "message": "no need to keep at least one instance (for non pubsub request)?",
+      "revId": "8050c6e569b27338c53d1772a52c98f30262ad65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5425c66b_cbc1f087",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-09T04:24:54Z",
+      "side": 1,
+      "message": "I think we can wait several ten milliseconds when no idle instances are running.",
+      "parentUuid": "17b56f30_19926a1f",
       "revId": "8050c6e569b27338c53d1772a52c98f30262ad65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
