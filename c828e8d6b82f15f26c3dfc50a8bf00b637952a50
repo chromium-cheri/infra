@@ -46,6 +46,30 @@
       "revId": "c828e8d6b82f15f26c3dfc50a8bf00b637952a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2249524c_7b2be1ef",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-09T13:48:26Z",
+      "side": 1,
+      "message": "ACK! Your CLs are indeed nicely split, I\u0027ve been trying to practice the same thing, but I had hard time avoiding combining several unrelated nits together. I guess I didn\u0027t trust you enough till I saw followup CL :P",
+      "parentUuid": "53263ee4_611474db",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "c828e8d6b82f15f26c3dfc50a8bf00b637952a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
