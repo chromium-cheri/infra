@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401341b9_79c5583b",
+        "filename": "go/src/infra/tools/led/clients.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-09T22:05:12Z",
+      "side": 1,
+      "message": "nit: \"Login required: run \u0027led auth-login\u0027\"\n\n(why capitalize?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "27b3838cfaabf0afd54135872a465341ba2dd72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
