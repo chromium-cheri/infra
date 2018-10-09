@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3861fb2_561a3aa8",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-09T01:51:55Z",
+      "side": 1,
+      "message": "TODO: add license",
+      "revId": "51a956076eaced7d207a9118aceffc86c5d10827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc4f695_f39dc97b",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-09T01:51:55Z",
+      "side": 1,
+      "message": "TODO: rate limit this so we don\u0027t send 30 requests all at once. Maybe maximum 8 concurrent requests.\n\nAlso TODO: either in this CL or next: update data points as requests come in, not all at once at the end. And we can send requests strategically to do a \"binary search\" until all points are filled in.",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "51a956076eaced7d207a9118aceffc86c5d10827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
