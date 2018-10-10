@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f19e251_6aaf0bcd",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-10T23:06:57Z",
+      "side": 1,
+      "message": "I was a little confused. html`` returns a TemplateResult, not a String, but I thought that specifying type was only necessary if you were deserializing property values from attribute strings, not if you only set it via js?",
+      "revId": "f9e216e28e4447b6ce5de122c08f7d5b32eff028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2bb495d_f36c017c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-10T23:06:57Z",
+      "side": 1,
+      "message": "Do you really need the outer html`` or can you just return the array returned by map()?",
+      "revId": "f9e216e28e4447b6ce5de122c08f7d5b32eff028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
