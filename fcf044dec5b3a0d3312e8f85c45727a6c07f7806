@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5747f44a_a030dab1",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T19:37:46Z",
+      "side": 1,
+      "message": "TODO need to update this name to be correct",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0386cf2e_f38e6889",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 2
@@ -179,6 +202,30 @@
       "side": 1,
       "message": "SGTM. Please CC me on retention CLs, or ping me offline - there are a few obscure defaults that we may need to work around.",
       "parentUuid": "7dd50306_542acba4",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1604d0b5_cd991b0e",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T19:37:46Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "77d13401_d4f1f560",
       "range": {
         "startLine": 236,
         "startChar": 7,
