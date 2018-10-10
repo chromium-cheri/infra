@@ -158,6 +158,24 @@
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43381ae_86f76ef3",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T01:08:42Z",
+      "side": 1,
+      "message": "\u003e What about keeping this in regular polymer for now and loading this element without vulcanize? FLT would still vulcanize.\n\nI want to avoid HTML imports if possible since we have ~6 months until they\u0027re dropped from Chrome.\n\nImporting Polymer elements sans vulcanize pulls in about 200+ files via the dependency chain, so I\u0027d like to avoid that if possible as well.\n\n\u003e In the earlier version, you set innerHtml, which I think should be off-limits. \n\nThe innerHTML was used to create a template and no variables were interpolated into it, so no XSS risk. If setting innerHTML this way isn\u0027t an option, here are two alternatives:\n\n1. I can add this HTML in a \u003ctemplate\u003e somewhere in our EZT template, then instead of returning document.createElement(\u0027template\u0027) I can return document.getElementById(\u0027mr-flipper-template\u0027).\n2. I can construct the template without setting innerHTML by calling template.appendChild(document.createChild(\u0027div\u0027)) and so on.",
+      "parentUuid": "b1a23eb4_cf37d3f0",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
