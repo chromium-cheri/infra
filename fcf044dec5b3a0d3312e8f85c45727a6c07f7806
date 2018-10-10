@@ -164,6 +164,30 @@
       "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77d13401_d4f1f560",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-10T19:21:51Z",
+      "side": 1,
+      "message": "SGTM. Please CC me on retention CLs, or ping me offline - there are a few obscure defaults that we may need to work around.",
+      "parentUuid": "7dd50306_542acba4",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
