@@ -46,6 +46,30 @@
       "revId": "939f5fe6a34483e36ccecd7445379cbc5d1041dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a9e5ab1_27a9ebe7",
+        "filename": "recipes/recipes/wpt_import.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-10-10T21:11:46Z",
+      "side": 1,
+      "message": "Vadim, I tried this but it doesn\u0027t seem to work. The user email is set to the username@hostname on the bot. `git commit` says:\n\n  Committer: Chromium WPT Sync \u003cchrome-bot@[redacted].internal\u003e\n  Your name and email address were configured automatically based\n  on your username and hostname. Please check that they are accurate.\n  You can suppress this message by setting them explicitly:\n\nDid I miss anything?",
+      "parentUuid": "3cd510e1_7a77d2b9",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "939f5fe6a34483e36ccecd7445379cbc5d1041dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
