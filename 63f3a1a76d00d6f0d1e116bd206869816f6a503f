@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67881864_6d19a44b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T22:21:59Z",
+      "side": 1,
+      "message": "Had a stab at it.",
+      "parentUuid": "d2ba836a_d89e541c",
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c614b6db_2bfd5079",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
         "patchSetId": 19
@@ -76,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "d17bede4_c39976ce",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T22:21:59Z",
+      "side": 1,
+      "message": "Just missed it.",
+      "parentUuid": "5c6b227c_968a279a",
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef199df2_84a7dbff",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
         "patchSetId": 19
@@ -99,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "ccc8cb22_38ad02f4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T22:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef199df2_84a7dbff",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 70
+      },
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5beec3da_1af174ba",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
         "patchSetId": 19
@@ -113,6 +173,24 @@
       "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba9f517_6342eb69",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T22:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5beec3da_1af174ba",
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +214,30 @@
       "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9cff38e_bf73d663",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T22:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0bfa1b_12405d8e",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
