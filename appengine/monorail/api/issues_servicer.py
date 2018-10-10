@@ -460,3 +460,16 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     result = issues_pb2.DeleteIssueResponse()
     return result
+
+  @monorail_servicer.PRPCMethod
+  def DeleteIssueComment(self, mc, request):
+    """Mark or unmark the given comment as deleted."""
+    _project, issue, _config = self._GetProjectIssueAndConfig(
+        mc, request.issue_ref, view_deleted=True)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      comment = we.ListIssueComments(issue)[request.sequence_num]
+      we.DeleteComment(issue, comment, request.delete)
+
+    result = issues_pb2.DeleteIssueCommentResponse()
+    return result
