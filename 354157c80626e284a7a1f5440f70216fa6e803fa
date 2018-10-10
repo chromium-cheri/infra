@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d704ee47_b7793965",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-10T23:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1f4ddfd_30051105",
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15739ad_68633ef5",
         "filename": "go/src/infra/libs/skylab/inventory/common.proto",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5f2e85fc_c290b738",
+        "filename": "go/src/infra/libs/skylab/inventory/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-10T23:34:05Z",
+      "side": 1,
+      "message": "The protos were imported from here: https://chromium.googlesource.com/chromiumos/infra/skylab_inventory/+/master/protos/\n\nThe justification for copying the protos here:\n\nThey will be needed from both places, and sharing them is tricky.\nprotobuf is designed for binary forward/backward compatibility so clients can implement directly against the binary format, so I don\u0027t feel too bad about this.\nAll of the tools will eventually migrate here so the other copy can be deleted.",
+      "parentUuid": "f15739ad_68633ef5",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c008fea_6dbdf0c6",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2018-10-10T23:20:11Z",
       "side": 1,
       "message": "is this like an oversight, or is this a convention I don\u0027t know of?",
+      "range": {
+        "startLine": 230,
+        "startChar": 12,
+        "endLine": 230,
+        "endChar": 15
+      },
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31d703f_2ee9fa80",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-10T23:34:05Z",
+      "side": 1,
+      "message": "I think it\u0027s a oversight, but fixing it isn\u0027t in scope for a proto import.",
+      "parentUuid": "0c008fea_6dbdf0c6",
       "range": {
         "startLine": 230,
         "startChar": 12,
