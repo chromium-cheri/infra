@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ee273f1_b217f6b6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-10T12:15:44Z",
+      "side": 1,
+      "message": "Please put all members in the same file where the struct is defined. Otherwise it is hard to understand the code, as one has to hunt for the members.\n\ntypes.go shouldn\u0027t exist, its functions should be moved where Config and State are defined, which is currently reconciler.go.\n\nAnother recommendation is to to use an order like:\n- struct definition\n- \"contructor\", aka NewState, when necessary.\n- public methods\n- private methods\n\nHaving a consistent ordering helps readability and grouping makes the reader more aware that she doesn\u0027t miss bits of code by not having to read the whole package sources to be sure she found all the methods.",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
