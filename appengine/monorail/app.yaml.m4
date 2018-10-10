@@ -48,6 +48,7 @@ handlers:
 - url: /node_modules
   static_dir: node_modules
   secure: always
+  mime_type: application/javascript
 
 - url: /elements
   static_dir: elements
@@ -101,4 +102,3 @@ skip_files:
 - ^(.*/)?.*\.py[co]$
 - ^(.*/)?.*/RCS/.*$
 - ^(.*/)?\..*$
-- node_modules/
