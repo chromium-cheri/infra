@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1dad19c8_825e532f",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-10T01:19:04Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "0386cf2e_f38e6889",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df9175c0_3c240def",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "49119b96_58f9a8e8",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-10T01:19:04Z",
+      "side": 1,
+      "message": "Yes, cumulative metrics should use add().",
+      "parentUuid": "df9175c0_3c240def",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fef640e1_82ef4877",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d9302a_3b6d38eb",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-10T01:19:04Z",
+      "side": 1,
+      "message": "This sounds accurate enough. However, you\u0027d only need to worry about collisions within a few hours, since this metric should be retained for a short period of time and promptly aggregated on the backend for longer storage. We shouldn\u0027t retain client_ids long term, since it\u0027ll cause capacity problems on the backend. (Retention won\u0027t be part of this CL, just FYI.)",
+      "parentUuid": "fef640e1_82ef4877",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
