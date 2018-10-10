@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "c614b6db_2bfd5079",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-10T22:16:09Z",
+      "side": 1,
+      "message": "Nit: console.warn?",
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc34ec20_e741e852",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-10T22:16:09Z",
+      "side": 1,
+      "message": "Nit: I\u0027d consider indenting hanging attributes past the opening tag. (so an extra two here)",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "63f3a1a76d00d6f0d1e116bd206869816f6a503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c6b227c_968a279a",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
         "patchSetId": 19
