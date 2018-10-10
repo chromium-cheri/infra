@@ -339,10 +339,14 @@ func TestPollBasicBehavior(t *testing.T) {
 					So(ar.Files, ShouldResemble, []*tricium.Data_File{
 						{
 							Path:     "binary.png",
-							IsBinary: true},
+							IsBinary: true,
+							Status:   fileStatusModified,
+						},
 						{
 							Path:     "changed.txt",
-							IsBinary: false},
+							IsBinary: false,
+							Status:   fileStatusModified,
+						},
 					})
 				}
 			})

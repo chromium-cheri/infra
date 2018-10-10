@@ -41,6 +41,8 @@ const (
 	fileStatusAdded    = "A"
 	fileStatusDeleted  = "D"
 	fileStatusModified = "M"
+	fileStatusRenamed  = "R"
+	fileStatusCopied   = "C"
 )
 
 // Project tracks the last poll of a Gerrit project.
@@ -355,6 +357,7 @@ func enqueueAnalyzeRequests(ctx context.Context, triciumProject string, repo *tr
 			if v.Status != fileStatusDeleted {
 				files = append(files, &tricium.Data_File{
 					Path:     k,
+					Status:   v.Status,
 					IsBinary: v.Binary,
 				})
 			}

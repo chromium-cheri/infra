@@ -72,8 +72,15 @@ message Data {
     // and the path separator character is "/".
     string path = 1;
 
-    // Whether or not this file contains binary content (not text)
+    // Whether or not this file contains binary content (not text).
     bool is_binary = 2;
+
+    // How the file was changed.
+    //
+    // Valid values include "A"=Added, "D"=Deleted, "R"=Renamed,
+    // "C"=Copied, "W"=Rewritten, "M"=Modified. An empty string value
+    // is the same as "M".
+    string status = 3;
   }
 
   // Details needed to replay a clang compilation.
