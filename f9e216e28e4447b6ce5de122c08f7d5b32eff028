@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ca8f4d7_6c113109",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T23:31:19Z",
+      "side": 1,
+      "message": "This might be me keeping stuff in that wasn\u0027t needed anymore after going from TS -\u003e JS ..",
+      "parentUuid": "4f19e251_6aaf0bcd",
+      "revId": "f9e216e28e4447b6ce5de122c08f7d5b32eff028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2bb495d_f36c017c",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "f9e216e28e4447b6ce5de122c08f7d5b32eff028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6508b502_26c307f6",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-10T23:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bb495d_f36c017c",
+      "revId": "f9e216e28e4447b6ce5de122c08f7d5b32eff028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
