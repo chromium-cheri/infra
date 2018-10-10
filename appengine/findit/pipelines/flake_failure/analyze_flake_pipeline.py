@@ -159,9 +159,9 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
           culprit_urlsafe_key=culprit.key.urlsafe(),
           result_status=result_status.FOUND_UNTRIAGED)
 
-      if parameters.rerun:
-        # Skip performing auto actions for rerun to prevent spamming.
-        analysis.LogInfo('Bailing out of taking auto actions for admin rerun')
+      # TODO(crbug.com/893787): Auto actions to live outside of analysis.
+      if not flake_analysis_util.ShouldTakeAutoAction(analysis,
+                                                      parameters.rerun):
         return
 
       with pipeline.InOrder():
