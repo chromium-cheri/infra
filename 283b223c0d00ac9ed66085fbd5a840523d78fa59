@@ -16,6 +16,24 @@
       "revId": "283b223c0d00ac9ed66085fbd5a840523d78fa59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b14c8e_6a147405",
+        "filename": "crdx/chopsui/chops-copy-to-clipboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-10T03:18:52Z",
+      "side": 1,
+      "message": "That\u0027s a real bear of a corner case you\u0027re describing, and I propose making it a TODO for now. \n\nAdded some code to handle this regardless, if you want to try it out (it is not perfect): https://18249-8366c8a-tainted-seanmccullough-dot-chopsui-gallery.appspot.com/demo/chops-copy-to-clipboard_demo.html",
+      "parentUuid": "ce8a2e95_45c0d98b",
+      "revId": "283b223c0d00ac9ed66085fbd5a840523d78fa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
