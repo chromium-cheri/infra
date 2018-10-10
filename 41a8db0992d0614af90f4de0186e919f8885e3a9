@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeff52ba_f5f2c172",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T22:59:06Z",
+      "side": 1,
+      "message": "TODO I\u0027m not sure how I missed this before but this should probably not be named \"Bar\" chart anymore...",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "41a8db0992d0614af90f4de0186e919f8885e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
