@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f36f3d7_d599e3cb",
+        "filename": "third_party_packages/cpython3/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-10T14:25:40Z",
+      "side": 1,
+      "message": "can you add similar readme to cpython3_bootstrap explaining why we need it?",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c02739_840b8de1",
+        "filename": "third_party_packages/cpython3/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-10T14:25:40Z",
+      "side": 1,
+      "message": "3.x?",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
