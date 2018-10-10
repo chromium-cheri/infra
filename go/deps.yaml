@@ -391,3 +391,6 @@ import:
 - package: github.com/GoogleCloudPlatform/google-cloud-go-testing
   version: master
   repo: https://chromium.googlesource.com/external/github.com/GoogleCloudPlatform/google-cloud-go-testing.git
+- package: gopkg.in/src-d/go-git.v4
+  version: v4.7.0
+  repo: https://chromium.googlesource.com/external/github.com/src-d/go-git.git
