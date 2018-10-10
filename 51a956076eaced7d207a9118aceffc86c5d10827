@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da33a734_8116cdf5",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T01:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3861fb2_561a3aa8",
+      "revId": "51a956076eaced7d207a9118aceffc86c5d10827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffc4f695_f39dc97b",
         "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "51a956076eaced7d207a9118aceffc86c5d10827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503da33f_23f2ba0a",
+        "filename": "appengine/monorail/static/jsm/mr-bar-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-10T01:31:03Z",
+      "side": 1,
+      "message": "I\u0027m going to reduce the number of days loaded in this CL to 14 and work on this change outside the scope of this CL. Adding a TODO and a bug (https://crbug.com/monorail/4387).",
+      "parentUuid": "ffc4f695_f39dc97b",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "51a956076eaced7d207a9118aceffc86c5d10827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
