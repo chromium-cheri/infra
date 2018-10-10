@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9631378f_13ff7365",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-10T23:36:42Z",
+      "side": 1,
+      "message": "For the single-line case, could we label the Y axis \"Issue count\" and have no legend?  We will probably want a legend when multiple lines are shown, but we might go with just tooltips.",
+      "revId": "01e2ff41bab16349c45a0fb91ccc337526334532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
