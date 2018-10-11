@@ -46,6 +46,30 @@
       "revId": "9f060af5045f711dcff839570ba9b3e7ed8ebc8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3e96ce_9eacbaa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:12:25Z",
+      "side": 1,
+      "message": "This is intended to be run on developer machines in addition to Swarming bots.\n\nI\u0027d like to get working tools out fast.  We currently use Git to checkout Gerrit repos and gitcookies for auth, and I intend on keeping that for now and fixing it with service accounts/proper auth? in the future.  If it\u0027s trivial to do now then I\u0027d prefer doing it correctly now, but if it\u0027s going to take more than a day I\u0027ll punt.",
+      "parentUuid": "b88faa31_2a1ee8ce",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "9f060af5045f711dcff839570ba9b3e7ed8ebc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
