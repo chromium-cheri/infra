@@ -176,6 +176,24 @@
       "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7eb2b16_f0c5d4b1",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-11T18:37:00Z",
+      "side": 1,
+      "message": "\u003e The innerHTML was used to create a template and no variables were interpolated into it, so \n\u003e no XSS risk. If setting innerHTML this way isn\u0027t an option, here are two alternatives:\n\nOh, I missed that detail.  You are right that that is safe.  However, let\u0027s add a TODO to replace with lit-html.  I just don\u0027t want future monorail developers to see this code setting innerHtml and think that that is something to copy in new code.",
+      "parentUuid": "f43381ae_86f76ef3",
+      "revId": "2c3b8af433165d4524b22497af9a248eae41199d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
