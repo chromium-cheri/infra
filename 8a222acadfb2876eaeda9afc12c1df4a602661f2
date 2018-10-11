@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "59596f9f_31f4e3c0",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I think it\u0027s worth mentioning here that MarkIdle comes from the bot reap, and Notify comes from request/bot status updates, if someone needs to implement this interface.",
+      "parentUuid": "b740b6b5_f8b09f63",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ee273f1_b217f6b6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
@@ -161,6 +185,24 @@
       "side": 1,
       "message": "Proto are indeed a special case. In this case, put as much as you can in a single file, excluding the struct itself.\n\nWe generally try to not add \"too much\" methods to proto generated structs, since they are data, not an actor. Obviously, YMMV it depends on specifics.",
       "parentUuid": "8ae5c4a1_e9f61760",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0530947_7c9f44ee",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I prefer scheduler.go so it makes it obvious that the corresponding structs are in scheduler.proto",
+      "parentUuid": "3b4e0c69_701ce910",
       "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -613,6 +655,24 @@
     },
     {
       "key": {
+        "uuid": "7498daf5_17ac7fb9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e4c2c75_d6c17c4f",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "591b1915_0015f28b",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 13
@@ -648,6 +708,24 @@
     },
     {
       "key": {
+        "uuid": "973dcce6_039b4b2b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "\u003e That would add at least 1 dictionary lookup into s.Workers,\n\n worker, ok :\u003d s.Workers[id]\n if !ok {\n   worker \u003d \u0026Worker{Labels: labels, ConfirmedTime: tutils.TimestampProto(t)}\n   s.Workers[id] \u003d worker\n }\n if !tutils.Timestamp(worker.ConfirmedTime).Before(t) {\n   return\n }\n if !worker.isIdle() {\n   s.RemoveWorkerRequest(id)\n }\n worker.Labels \u003d labels\n worker.ConfirmedTime \u003d ...\n\n\u003e It would also complicate the s.RunningRequestsCache update.\n\nMake that a separate method (mentioned in other comments as well)\n\n\u003e I don\u0027t see it as significantly simpler\n\nThe current code flow looks like\n\n .   if worker, ok\n |\\\n | .   if !tutils.Timestamp\n | |\\\n | | .   return\n | .   If !worker.isIdle()\n | |\\\n | | .   delete(s.Running\n | |/\n | /\n |/\n .\n\nMy suggested looks like\n\n .   if worker, ok\n |\\\n | .   worker \u003d \u0026Worker\n |/\n .   If !tutils.Timestamp\n |\\\n | .  return\n .   If !worker.isIdle())\n |\\\n | .  s.RemoveWorkerRequest\n |/\n .   worker.Labels \u003d labels\n\nI think I can safely claim that the latter is objectively simpler.",
+      "parentUuid": "3334f7e1_886a9001",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e696c0f5_8fa4b85a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 13
@@ -680,6 +758,24 @@
       "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e986c7_9dd1db77",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I agree that we should optimize readability over performance generally, but in this case I think we\u0027re really shooting ourselves in the foot for something that\u0027s trivial.  Adding extra GC operations for every single bot reap will greatly impact our scalability.\n\nAlso see previous comment about complexity.",
+      "parentUuid": "88cb3ae2_c2edfa2f",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

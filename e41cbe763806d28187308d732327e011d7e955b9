@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d64dc9d_1331ecb1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "less ambiguous: Fix request if our state is older/stale.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecf4752_5af4e9e9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "Just because the requestID is empty doesn\u0027t mean we don\u0027t need to fix request related information.  I mention this again later, but having separate fixRequest/Worker isn\u0027t easy to understand, we potentially need to do both request and worker related updates if either is empty.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47c7cb17_456677a4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "less ambiguous: Fix worker if our state is older/stale.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28171f9_a35025b4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "Slightly prefer returning (..., ok bool) because it makes the missing case obvious in the function signature.",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6873eea9_be5a1feb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "Instead of fix, I think update is better.  Our information is not necessarily wrong, just stale.  We may just need to bump our confirmed time, but fix* implies that our info is wrong.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417c5cb6_1cf83467",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I think the caching should be abstracted behind methods (including the delete operations mentioned below).  Having everything know about the cache complicates matters if we need to change or remove the cache later, you need to change every reference (DRY principle applies in full force)",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340ec65a_c1b1673a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I feel like I need to see a state diagram for this.\n\nWhat\u0027s the point of deleting the worker?  We\u0027ll just add it back during the bot reap/markIdle.\n\n(I guess it\u0027s to take the worker temporarily out of the scheduling pool, but I don\u0027t think that\u0027s obvious.)\n\nEdit: For both of the fix functions, could you comment each case with what the case is and the intended way for handling? e.g.\n\n // Our info is right, exit after updating confirmed time.\n\n // The request is running on a different worker than expected, take our worker out of the scheduling pool until it gets marked idle again, because we don\u0027t know what task it is running.\n\nEdit 2:  I\u0027m not sure fixing the request and worker separately is the right way to express the problem, because the state of the two is intertwined (for example, here we\u0027re fixing some worker related stuff and below in the note we\u0027re punting other worker related fixes).  The reader needs to figure out which inconsistencies get fixed in which function, and it\u0027s not immediately clear if the order in which fixRequest/Worker gets called matters.",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e37d4ae_c70e5e1d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "The various delete operations should be put into separate methods so you only have to worry about keeping the cache consistent in a limited number of places.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc21622_1581e747",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "This is a smell that the code structure is bad",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a432dff0_225388f6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "I think this deserves comments to explain what it\u0027s doing, e.g.\n\n// If the worker is idle, we don\u0027t care if we think it\u0027s running a request.\n\n(I\u0027m not sure this is correct?)",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23269e05_cd863740",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "Can be rewritten as if worker.isIdle() { return }\n\nSo you don\u0027t need the extra var decl",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6324840_e333f462",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T20:06:45Z",
+      "side": 1,
+      "message": "s/be either removed/either be removed/",
+      "range": {
+        "startLine": 84,
+        "startChar": 69,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
