@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a7019cd1_516914ed",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-11T23:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59596f9f_31f4e3c0",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ee273f1_b217f6b6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
