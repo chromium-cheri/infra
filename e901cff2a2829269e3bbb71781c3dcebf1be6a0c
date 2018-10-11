@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f44c2e1_36ecc7f3",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-11T21:22:46Z",
+      "side": 1,
+      "message": "Yes. This is so that it is displayed as \n\n  Delete comment ⚐\n\nInstead of\n\n  Delete comment\n               ⚐",
+      "parentUuid": "26ca9c1b_35f3b0cf",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a952d60_3eb85dbd",
         "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bb88d5_01ad77cf",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-11T21:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a952d60_3eb85dbd",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6f45ecf4_b66e876f",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-11T21:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d851ed_a8beb21d",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 8
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbee13b5_a5d817dd",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -129,6 +201,30 @@
       "writtenOn": "2018-10-11T18:44:22Z",
       "side": 1,
       "message": "Nit: mixing double and single spaces",
+      "range": {
+        "startLine": 280,
+        "startChar": 54,
+        "endLine": 280,
+        "endChar": 55
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5430072b_4f3ebc14",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-11T21:22:46Z",
+      "side": 1,
+      "message": "Done. Assuming by spaces you mean quotes.",
+      "parentUuid": "cbee13b5_a5d817dd",
       "range": {
         "startLine": 280,
         "startChar": 54,
