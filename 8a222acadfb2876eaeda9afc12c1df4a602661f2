@@ -209,6 +209,24 @@
     },
     {
       "key": {
+        "uuid": "e4bcd20f_81282190",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-11T20:11:30Z",
+      "side": 1,
+      "message": "I actually prefer state.go and would be happy to move State to state.proto; Config to config.proto, etc. WDYT?",
+      "parentUuid": "d0530947_7c9f44ee",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
