@@ -117,6 +117,7 @@ class IsolatedTarget(ndb.Model):
 
     The reulsts will exclude the revision given.
     """
+    # pylint: disable=singleton-comparison
     return cls.query(
         cls.has_patch == False, cls.luci_project == luci_project,
         cls.bucket == bucket, cls.builder_name == builder_name,
@@ -140,6 +141,7 @@ class IsolatedTarget(ndb.Model):
     The results will exclude the revision given and uses master_name instead of
     project + bucket.
     """
+    # pylint: disable=singleton-comparison
     return cls.query(
         cls.has_patch == False, cls.master_name == master_name,
         cls.builder_name == builder_name, cls.gitiles_host == gitiles_host,
@@ -162,6 +164,7 @@ class IsolatedTarget(ndb.Model):
 
     The results may include the commit postion given.
     """
+    # pylint: disable=singleton-comparison
     return cls.query(cls.has_patch == False, cls.luci_project == luci_project,
                      cls.bucket == bucket, cls.builder_name == builder_name,
                      cls.gitiles_host == gitiles_host,
@@ -186,6 +189,7 @@ class IsolatedTarget(ndb.Model):
     The results may include the commit position given and uses master_name
     instead of project + bucket.
     """
+    # pylint: disable=singleton-comparison
     return cls.query(
         cls.has_patch == False, cls.master_name == master_name,
         cls.builder_name == builder_name, cls.gitiles_host == gitiles_host,
