@@ -245,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "2b392eaf_0270ecdc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T21:39:00Z",
+      "side": 1,
+      "message": "I think we are in agreement.  If the proto is in foo.proto, the methods and constructor should be in foo.go.",
+      "parentUuid": "a4ec736d_48fc2c4b",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
