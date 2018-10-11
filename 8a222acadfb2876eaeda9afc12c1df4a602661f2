@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "8ae5c4a1_e9f61760",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-11T01:21:43Z",
+      "side": 1,
+      "message": "Thinking about this.\n\nSo, I can\u0027t put everything into the same file where the State struct is defined, because that is a proto. But I can do the next best thing (I think) and put them all in scheduler.go; or I could create a new state.go which serves as the home for all State constructors and methods.\n\nWDYT?",
+      "parentUuid": "b23a4c18_5e7e1b1d",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
