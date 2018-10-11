@@ -258,6 +258,30 @@
       "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a62afda_7754f993",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T22:05:01Z",
+      "side": 1,
+      "message": "didn\u0027t realize () are required. agree with reasoning and conclusion.",
+      "parentUuid": "06151ce5_210b40e2",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
