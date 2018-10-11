@@ -17,6 +17,24 @@
       "revId": "fe4d6bfa7e643a077f96d898358b8bfe72a755e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec9b594_0e0ca0f8",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-11T23:03:25Z",
+      "side": 1,
+      "message": "This seems necessary in order to get the query to work. Adding pylint disable",
+      "parentUuid": "0126b8e0_033ec0ab",
+      "revId": "fe4d6bfa7e643a077f96d898358b8bfe72a755e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
