@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0126b8e0_033ec0ab",
+        "filename": "appengine/findit/model/isolated_target.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-11T22:29:21Z",
+      "side": 1,
+      "message": "\u003e Comparison to False should be \u0027not expr\u0027 or \u0027expr is False\u0027.\n\u003e To disable, add: # pylint: disable\u003dsingleton-comparison\n\nPlease Fix",
+      "parentUuid": "cd665eb6_e47cfbd6",
+      "revId": "fe4d6bfa7e643a077f96d898358b8bfe72a755e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
