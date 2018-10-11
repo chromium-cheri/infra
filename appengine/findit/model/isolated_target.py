@@ -193,3 +193,20 @@ class IsolatedTarget(ndb.Model):
         cls.target_name == target_name,
         cls.commit_position >= commit_position).order(
             cls.commit_position).fetch(limit=limit)
+
+  @classmethod
+  def FindLatestIsolateByMaster(cls,
+                                master_name,
+                                builder_name,
+                                gitiles_host,
+                                gitiles_project,
+                                gitiles_ref,
+                                target_name,
+                                limit=1):
+    """Finds the latest isolate target with master_name by commit position."""
+    return cls.query(
+        cls.has_patch == False, cls.master_name == master_name,
+        cls.builder_name == builder_name, cls.gitiles_host == gitiles_host,
+        cls.gitiles_project == gitiles_project, cls.gitiles_ref == gitiles_ref,
+        cls.target_name == target_name).order(-cls.commit_position).fetch(
+            limit=limit)
