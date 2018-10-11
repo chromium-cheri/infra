@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4470a0a5_1b31d9be",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/webpack.config.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-10-11T16:20:42Z",
+      "side": 1,
+      "message": "Do you still need tsx and ts?",
+      "revId": "dcac7ccd58f5db1145e30ff5f8f2f18d548da16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
