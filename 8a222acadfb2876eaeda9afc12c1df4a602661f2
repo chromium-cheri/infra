@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "3b4e0c69_701ce910",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-11T01:25:09Z",
+      "side": 1,
+      "message": "Proto are indeed a special case. In this case, put as much as you can in a single file, excluding the struct itself.\n\nWe generally try to not add \"too much\" methods to proto generated structs, since they are data, not an actor. Obviously, YMMV it depends on specifics.",
+      "parentUuid": "8ae5c4a1_e9f61760",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
