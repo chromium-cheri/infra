@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "41ea8e35_3aa6a734",
+        "filename": "go/src/infra/libs/skylab/inventory/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T21:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25dfad2_5472207b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c008fea_6dbdf0c6",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 2
@@ -172,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "21b529a4_35bd8395",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T21:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96e8e88_3531401e",
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d14f2aa0_0f520ae7",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 2
@@ -192,6 +234,30 @@
       "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06151ce5_210b40e2",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-11T21:57:53Z",
+      "side": 1,
+      "message": "I moved m down here so it\u0027s easier to read.\n\nI\u0027m not sure I like inlining the struct:\n\n if err :\u003d (proto.TextMarshaler{}).Marshal(f, lab); err !\u003d nil {\n\nThe parens are required.  Calling a method on a struct literal feels off to me, both reading and writing.  I read it as \"create an object and call a method on it\" even if the object has all zero fields, rather than \"call a function that happens to be defined as a method on an empty struct literal\".  Having an object and methods implies internal state that is used by the methods.\n\ntl;dr it feels weird to me.",
+      "parentUuid": "d14f2aa0_0f520ae7",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "354157c80626e284a7a1f5440f70216fa6e803fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
