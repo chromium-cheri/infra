@@ -16,6 +16,24 @@
       "revId": "dcac7ccd58f5db1145e30ff5f8f2f18d548da16c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911f2eaa_504b7f2e",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/webpack.config.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-11T22:30:40Z",
+      "side": 1,
+      "message": "Just me unconsciously not wanting to drop TS .. :) \n\nFixe.",
+      "parentUuid": "4470a0a5_1b31d9be",
+      "revId": "dcac7ccd58f5db1145e30ff5f8f2f18d548da16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
