@@ -4,13 +4,16 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 """FLT task to be manually triggered to convert launch issues."""
+
 import re
+import logging
 import settings
 
 from framework import permissions
 from framework import exceptions
 from framework import jsonfeed
 from proto import tracker_pb2
+from tracker import tracker_bizobj
 
 APPROVALS_TO_LABELS = {
     'Chrome-Accessibility': 'Launch-Accessibility-',
@@ -35,6 +38,9 @@ VALUE_TO_STATUS = {
 # Adding '^' before each label prefix to ensure Blah-Launch-UI-Yes is ignored
 REVIEW_LABELS_RE = re.compile('^' + '|^'.join(APPROVALS_TO_LABELS.values()))
 
+PM_PREFIX = 'pm-'
+TL_PREFIX = 'tl-'
+TEST_PREFIX = 'test-'
 
 class FLTConvertTask(jsonfeed.InternalTask):
   """FLTConvert converts current Type=Launch issues into Type=FLT-Launch."""
@@ -57,6 +63,58 @@ class FLTConvertTask(jsonfeed.InternalTask):
         'app_id': settings.app_id,
         'is_site_admin': mr.auth.user_pb.is_site_admin,
         }
+
+  def ConvertPeopleLabels(
+      self, mr, issue, pm_field_id, tl_field_id, te_field_id):
+    field_values = []
+    pm_ldap, tl_ldap, test_ldaps = ExtractLabelLDAPs(issue.labels)
+
+    pm_fv = self.CreateUserFieldValue(mr, pm_ldap, pm_field_id)
+    if pm_fv:
+      field_values.append(pm_fv)
+
+    tl_fv = self.CreateUserFieldValue(mr, tl_ldap, tl_field_id)
+    if tl_fv:
+      field_values.append(tl_fv)
+
+    for test_ldap in test_ldaps:
+      te_fv = self.CreateUserFieldValue(mr, test_ldap, te_field_id)
+      if te_fv:
+        field_values.append(te_fv)
+    return field_values
+
+  def CreateUserFieldValue(self, mr, ldap, field_id):
+    if ldap is None:
+      return None
+    try:
+      user_id = self.services.user.LookupUserID(mr.cnxn, ldap+'@chromium.org')
+    except exceptions.NoSuchUserException:
+      try:
+        user_id = self.services.user.LookupUserID(mr.cnxn, ldap+'@google.com')
+      except exceptions.NoSuchUserException:
+        logging.info('No chromium.org or google.com accound found for %s', ldap)
+        return None
+    return tracker_bizobj.MakeFieldValue(
+        field_id, None, None, user_id, None, None, False)
+
+
+def ExtractLabelLDAPs(labels):
+  """Extracts LDAPs from labels 'PM-', 'TL-', and 'test-'"""
+
+  pm_ldap = None
+  tl_ldap = None
+  test_ldaps = []
+  for label in labels:
+    label = label.lower()
+    if label.startswith(PM_PREFIX):
+      pm_ldap = label.split(PM_PREFIX, 1)[1]
+    elif label.startswith(TL_PREFIX):
+      tl_ldap = label.split(TL_PREFIX, 1)[1]
+    elif label.startswith(TEST_PREFIX):
+      ldap = label.split(TEST_PREFIX, 1)[1]
+      if ldap:
+        test_ldaps.append(ldap)
+  return pm_ldap, tl_ldap, test_ldaps
 
 
 def ConvertLaunchLabels(issue, approvals, project_fds):
