@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3cf78ae_4e883b2a",
+        "filename": "appengine/monorail/static/jsm/mr-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-11T21:34:26Z",
+      "side": 1,
+      "message": "Neat! I\u0027ve never used window.requestAnimationFrame before, but it looks awesome.",
+      "revId": "71737fe93d8085d7ffcfa9a60f54021ebca74fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfdd723c_3746ea7a",
+        "filename": "appengine/monorail/static/jsm/mr-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-11T21:34:26Z",
+      "side": 1,
+      "message": "Should we consider loading all of the chart data at once instead of through separate snapshot requests? I don\u0027t have a lot of context for the decision here, but making 14 requests to get individual points on the graph does feel like a lot to me.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 18
+      },
+      "revId": "71737fe93d8085d7ffcfa9a60f54021ebca74fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
