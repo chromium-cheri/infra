@@ -39,6 +39,172 @@
       "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0888a00a_0fd32b9f",
+        "filename": "third_party_packages/cpython3/example.vpython",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "can vpython.md instead link to this example here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 66
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c04b38_a44a4903",
+        "filename": "third_party_packages/cpython3/gnu_version_script.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac26cf25_dd6bb57d",
+        "filename": "third_party_packages/cpython3/python_mod_gen.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "wow, and we\u0027d have to maintain this going forward? Or is the expectation here that py 3.x doesn\u0027t change its release infra too much and too frequently?",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a3684c_c19323f2",
+        "filename": "third_party_packages/cpython3/python_mod_gen.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "don\u0027t and they? or am I misreading this?",
+      "range": {
+        "startLine": 117,
+        "startChar": 40,
+        "endLine": 117,
+        "endChar": 47
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49130bc_0bc193da",
+        "filename": "third_party_packages/cpython3/python_ssl_suffix.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "why do we need to load it into ssl? (see also comment on L46)",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7cc94e_091e9e82",
+        "filename": "third_party_packages/cpython3/python_ssl_suffix.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "so, if python invoker (user) doesn\u0027t have write permissions in this dir, then this python invocation won\u0027t get ssl certs support?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf6676a_12a856e5",
+        "filename": "third_party_packages/cpython3/python_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": "can we do something smaller instead, like infra/luci/luci-py?",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6c4596_53e7e923",
+        "filename": "third_party_packages/ncursesw/patches/0001-Fixes-bug-where-MKfallback.sh-hangs-on-rm-rf-tmp_inf.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T00:34:41Z",
+      "side": 1,
+      "message": ":\u0027(",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
