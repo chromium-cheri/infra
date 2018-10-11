@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71f68969_ba8b2a51",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-11T19:53:42Z",
+      "side": 1,
+      "message": "I believe OnFinalized() would handle that",
+      "parentUuid": "5d343f67_9f3b6615",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "17dc3f9cb98fe8f42f6cea9710bab6674902e669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "577e8f18_673b0585",
         "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "17dc3f9cb98fe8f42f6cea9710bab6674902e669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347c3e77_cdc26e5f",
+        "filename": "appengine/findit/pipelines/flake_failure/initialize_analyze_recent_flakiness_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-11T19:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577e8f18_673b0585",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 49
+      },
+      "revId": "17dc3f9cb98fe8f42f6cea9710bab6674902e669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
