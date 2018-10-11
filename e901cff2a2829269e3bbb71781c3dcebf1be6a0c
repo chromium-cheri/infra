@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6e37ce99_4ece3d35",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T23:10:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f44c2e1_36ecc7f3",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a952d60_3eb85dbd",
         "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
         "patchSetId": 1
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "3ba19a2e_e17dcdc5",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T23:10:04Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "fc6d6cff_39af4bdf",
+      "range": {
+        "startLine": 277,
+        "startChar": 34,
+        "endLine": 277,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81d851ed_a8beb21d",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -234,6 +282,30 @@
       "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45caf9be_90e3ee84",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T23:10:04Z",
+      "side": 1,
+      "message": "Ack, yes 🤦",
+      "parentUuid": "5430072b_4f3ebc14",
+      "range": {
+        "startLine": 280,
+        "startChar": 54,
+        "endLine": 280,
+        "endChar": 55
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
