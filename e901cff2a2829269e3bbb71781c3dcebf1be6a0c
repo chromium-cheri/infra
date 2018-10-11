@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "fc6d6cff_39af4bdf",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-11T19:00:54Z",
+      "side": 1,
+      "message": "A [ character by itself begins an EZT directive.  So, to escape a [ character in EZT, you write it as a format-string directive [\"[\"] or just [[].",
+      "parentUuid": "c7b68719_584abe66",
+      "range": {
+        "startLine": 277,
+        "startChar": 34,
+        "endLine": 277,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81d851ed_a8beb21d",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1

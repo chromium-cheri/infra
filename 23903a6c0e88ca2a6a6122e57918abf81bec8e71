@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "990f36d2_b4eb3cda",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-11T19:00:54Z",
+      "side": 0,
+      "message": "No, that anchor is defined by name\u003d\"c[comments.sequence]\" on line 7.  I actually don\u0027t recall why we needed this id\u003d\"\" attribute, and I don\u0027t see a reference to it in any source code.  So, I think it can be removed.",
+      "parentUuid": "5d6c3d8d_84d6e638",
+      "range": {
+        "startLine": 1,
+        "startChar": 40,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "23903a6c0e88ca2a6a6122e57918abf81bec8e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "065285ae_1442d50e",
         "filename": "appengine/monorail/templates/tracker/issue-comment-tombstone-part.ezt",
         "patchSetId": 1
