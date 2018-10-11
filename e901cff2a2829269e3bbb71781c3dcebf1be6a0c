@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26ca9c1b_35f3b0cf",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T18:44:22Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this here and below? To render inline as if it\u0027s not in a \u003cdiv\u003e?",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a952d60_3eb85dbd",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T18:44:22Z",
+      "side": 1,
+      "message": "I know these are unmodified but can they be `font-size: 0.9em` to be more consistent with how font sizes are elsewhere?",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b68719_584abe66",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T18:44:22Z",
+      "side": 1,
+      "message": "What does this do?",
+      "range": {
+        "startLine": 277,
+        "startChar": 34,
+        "endLine": 277,
+        "endChar": 37
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d851ed_a8beb21d",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T18:44:22Z",
+      "side": 1,
+      "message": "Nit: too much indent here",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 8
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbee13b5_a5d817dd",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T18:44:22Z",
+      "side": 1,
+      "message": "Nit: mixing double and single spaces",
+      "range": {
+        "startLine": 280,
+        "startChar": 54,
+        "endLine": 280,
+        "endChar": 55
+      },
+      "revId": "e901cff2a2829269e3bbb71781c3dcebf1be6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
