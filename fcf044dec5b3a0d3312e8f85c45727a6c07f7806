@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b95d484_fcdb2426",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T01:31:40Z",
+      "side": 1,
+      "message": "Done (turned into an array of objects instead).",
+      "parentUuid": "5747f44a_a030dab1",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "fcf044dec5b3a0d3312e8f85c45727a6c07f7806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0386cf2e_f38e6889",
         "filename": "appengine/monorail/static/jsm/client-logger.mjs",
         "patchSetId": 2
