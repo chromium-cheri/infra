@@ -16,6 +16,24 @@
       "revId": "01e2ff41bab16349c45a0fb91ccc337526334532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b719186_a29f164b",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-11T00:52:34Z",
+      "side": 1,
+      "message": "Done. Also removed the title since it\u0027s redundant with the Y axis.",
+      "parentUuid": "9631378f_13ff7365",
+      "revId": "01e2ff41bab16349c45a0fb91ccc337526334532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
