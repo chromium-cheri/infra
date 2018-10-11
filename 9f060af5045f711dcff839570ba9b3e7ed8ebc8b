@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec811b30_c1145e2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-11T01:31:33Z",
+      "side": 1,
+      "message": "is this intend to run this from inside chroot where LUCI_CONTEXT isn\u0027t available? Or is this intended to run on legacy buildbot slaves?\n\nasking because we already have git \u0026 gerrit CIPD packages which will automatically pick up the task service account from LUCI_CONTEXT.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "9f060af5045f711dcff839570ba9b3e7ed8ebc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
