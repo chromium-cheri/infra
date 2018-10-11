@@ -263,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "328f6646_8dbb7c65",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-11T21:51:04Z",
+      "side": 1,
+      "message": "Will address code movement in a later patchset after adressing code functionality comments.",
+      "parentUuid": "a4ec736d_48fc2c4b",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
@@ -774,6 +792,24 @@
       "side": 1,
       "message": "\u003e That would add at least 1 dictionary lookup into s.Workers,\n\n worker, ok :\u003d s.Workers[id]\n if !ok {\n   worker \u003d \u0026Worker{Labels: labels, ConfirmedTime: tutils.TimestampProto(t)}\n   s.Workers[id] \u003d worker\n }\n if !tutils.Timestamp(worker.ConfirmedTime).Before(t) {\n   return\n }\n if !worker.isIdle() {\n   s.RemoveWorkerRequest(id)\n }\n worker.Labels \u003d labels\n worker.ConfirmedTime \u003d ...\n\n\u003e It would also complicate the s.RunningRequestsCache update.\n\nMake that a separate method (mentioned in other comments as well)\n\n\u003e I don\u0027t see it as significantly simpler\n\nThe current code flow looks like\n\n .   if worker, ok\n |\\\n | .   if !tutils.Timestamp\n | |\\\n | | .   return\n | .   If !worker.isIdle()\n | |\\\n | | .   delete(s.Running\n | |/\n | /\n |/\n .\n\nMy suggested looks like\n\n .   if worker, ok\n |\\\n | .   worker \u003d \u0026Worker\n |/\n .   If !tutils.Timestamp\n |\\\n | .  return\n .   If !worker.isIdle())\n |\\\n | .  s.RemoveWorkerRequest\n |/\n .   worker.Labels \u003d labels\n\nI think I can safely claim that the latter is objectively simpler.",
       "parentUuid": "3334f7e1_886a9001",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa7d9fb_d3144f8e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-11T21:51:04Z",
+      "side": 1,
+      "message": "Restructured, through additional worker method.\n\nIf this looks good to you then I\u0027ll separately address the s.RunningRequestsCache update.",
+      "parentUuid": "973dcce6_039b4b2b",
       "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
