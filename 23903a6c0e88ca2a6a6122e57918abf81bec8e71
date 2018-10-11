@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "734307b1_9018e02d",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-11T19:16:50Z",
+      "side": 0,
+      "message": "After digging through revision history, I see that I added these id\u003d\"hcNNN\" attributes in cl/18323127.  However, they are not used in that CL and I did not find any code that used them later.  So, I think that they were dead code.",
+      "parentUuid": "990f36d2_b4eb3cda",
+      "range": {
+        "startLine": 1,
+        "startChar": 40,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "23903a6c0e88ca2a6a6122e57918abf81bec8e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "065285ae_1442d50e",
         "filename": "appengine/monorail/templates/tracker/issue-comment-tombstone-part.ezt",
         "patchSetId": 1
