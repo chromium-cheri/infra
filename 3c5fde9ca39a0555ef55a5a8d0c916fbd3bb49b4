@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb41995_ffc7011e",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-12T22:15:18Z",
+      "side": 1,
+      "message": "This seems to be the old cron config for the legacy rotation script. It\u0027s a bit confusing to see it here without context. What do you think about deleting this comment or maybe replacing it with a Codesearch or Gitiles link to the old file?",
+      "revId": "3c5fde9ca39a0555ef55a5a8d0c916fbd3bb49b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
