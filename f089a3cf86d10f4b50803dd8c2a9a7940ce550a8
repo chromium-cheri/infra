@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d87c06f1_837beede",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "marked idle and returned to the scheduling pool\n\nI know markIdle does that as a side effect, but that\u0027s not obvious from the name.  As a future improvement maybe MarkIdle needs a better name, like EnsureIdleWorker maybe?\n\nWhat happens if one of our requests is running on an unknown worker, for example if we thought A was running on the worker but B is running on it, when we get Notify for A we remove the worker, when we get B then what?",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15c6a26_241b783c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "What if the confirmed time of the alleged worker is newer?  We still delete it along with its good request?",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b3d9b3_538af69f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "How do we mark requests as done?  By getting a Notify that it is running on a Worker followed by MarkIdle on the worker?  What if we get a Notify(request, worker\u003d\"\") before we get the MarkIdle, we will put the request back in the queue?\n\nOn a tangential note, the Notify and MarkIdle handlers/listeners will be running in separate goroutines?  We\u0027ll eventually need a mutex and we need to think about ordering issues.",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8e0bd1_799c96ff",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 88,
+        "startChar": 39,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495f2358_75d52a0e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "Move the confirmed time up/out? I don\u0027t think the behavior changes (since in the two code paths below, we either markIdle or delete) but as the reader I wonder if there\u0027s a specific reason for confirmed time to only be updated if correct and not when fixing.",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30f23fb_339b95df",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "either be x2",
+      "range": {
+        "startLine": 94,
+        "startChar": 68,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

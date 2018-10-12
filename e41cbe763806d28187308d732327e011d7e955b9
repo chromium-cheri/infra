@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "70b16fc9_11b52d95",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fd277cc_8b903bd0",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47c7cb17_456677a4",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 14
@@ -301,6 +325,24 @@
       "side": 1,
       "message": "We only want to fix the worker if the worker is stale, and the request if the request is stale, so we cannot intertwine their logic. It is possible for only one of the two to be stale.\n\nRestructured the code a bit to hopefully make it more clear.",
       "parentUuid": "340ec65a_c1b1673a",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70ac96f_a00861d0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T20:04:53Z",
+      "side": 1,
+      "message": "My concern is that there are a lot of cases and I am not convinced that all of them are being handled right now (I have left some comments to that effect).\n\nI see what you mean by only one being stale.  However, it\u0027s not clear to me what state falls under the request being stale vs the worker being stale.  When a request is on a worker, only the worker\u0027s confirmed time matters (we can set the request\u0027s confirmed time to the same).  The request\u0027s confirmed time only matters if we think it is currently queued.  When a request is on a worker, any updates to either will affect both the worker and the request.\n\nSo I think maybe having it split as updateWorker/Request isn\u0027t the clearest.  The comment note below alludes to it; the state of the system is inconsistent between updateRequest and updateWorker and tracing that is difficult.\n\nI think these are all the cases:\n\n we have worker+request\n   notify correct\n   notify worker idle\n   notify request queued\n   notify worker with request\n     notify worker with wrong request\n       other request is not stale\n       other request is stale\n     notify worker with unknown request\n     notify request on wrong worker\n       other worker is not stale\n       other worker is stale\n     notify request on unknown worker\n we have idle worker\n   notify correct\n   notify worker with request\n     notify worker with wrong request\n       other request is not stale\n       other request is stale\n     notify worker with unknown request\n we have queued request\n   notify correct\n   notify worker with request\n     notify request on wrong worker\n       other worker is not stale\n       other worker is stale\n     notify request on unknown worker\n\nEspecially, what happens if we\u0027re updating a worker+request relationship, but the other side of the relationship is newer than the update?\n\nActually, the above cases are perfect for testing.  I think you can write goconvey tests following the exact organization I used above and test for the desired end state, then get the implementation to pass the tests (which I don\u0027t think it will initially).  That will make it easier to refactor if needed since we can verify that all the cases are still covered when moving things around.",
+      "parentUuid": "54993b2d_b3b339fe",
       "revId": "e41cbe763806d28187308d732327e011d7e955b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
