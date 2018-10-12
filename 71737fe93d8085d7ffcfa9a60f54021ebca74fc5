@@ -39,6 +39,30 @@
       "revId": "71737fe93d8085d7ffcfa9a60f54021ebca74fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32fa45f_d716b35e",
+        "filename": "appengine/monorail/static/jsm/mr-chart.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-12T21:50:22Z",
+      "side": 1,
+      "message": "The rationale for splitting each timestamp up into its own individual request was to be able to better load balance the effort of fetching this data across back-ends and DBs. Otherwise all 14 queries would be hitting the same DB. Though you could argue that MySQL would better cache queries with repeated overlapping rows if we hit the same DB. The sense I got from jrobbins is that in general for Monorail it\u0027s better to do scaling at the GAE instance level and not the DB level. We can start a separate thread if you want to discuss this further. I\u0027m glad you brought this up.",
+      "parentUuid": "dfdd723c_3746ea7a",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 18
+      },
+      "revId": "71737fe93d8085d7ffcfa9a60f54021ebca74fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
