@@ -305,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "1fc8e4ec_b9bd19f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T21:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328f6646_8dbb7c65",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbfb2608_8606071c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 13
@@ -840,6 +858,24 @@
     },
     {
       "key": {
+        "uuid": "42696654_bd77fe5e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T21:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa7d9fb_d3144f8e",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e696c0f5_8fa4b85a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 13
@@ -890,6 +926,24 @@
       "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9ac2e9_cb98f880",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T21:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e986c7_9dd1db77",
+      "revId": "8a222acadfb2876eaeda9afc12c1df4a602661f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
