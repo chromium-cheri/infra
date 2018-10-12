@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d136e98_1630b683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-12T22:06:50Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "b14ffb1916ec2e4e0a50c209a62dce6bff319ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ab8d2f3_b90e8dbd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-12T22:06:50Z",
+      "side": 1,
+      "message": "nit: add 1 empty line\n//",
+      "revId": "b14ffb1916ec2e4e0a50c209a62dce6bff319ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bc8ac3_b834a6d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test_common_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-12T22:06:50Z",
+      "side": 1,
+      "message": "1) how does it look if middle test fails? Are others still run?\n\n2) it seems that using more typical convey usage will actually be less boilerplate because you save on keys, and will definitely be WAI in Convey framework:\n\nConvey(\u0027..\u0027, t, func(){\n  Convey(\"first\", func(){\n    So(botContainsDims( \u0026swarming.SwarmingRpcsBotInfo{...}, strpair.Map{...}, ShouldBe[True|False])\n  })\n  Convey(\"second\", func(){\n  ...\n})\n\n\npersonally, i\u0027d also make easier to read \u0026 write test with:\n\nfunc makeBot(kvses ...string){\n   r \u003d \u0026swarming.SwarmingRpcsBotInfo{}\n   for kvs :\u003d range kvses {\n     key, vs \u003d strings.Split(kvs, \":\", 2)\n     r.Dimensions \u003d append(r.Dimensions, strings.Split(vs, \u0027,\u0027))\n   }\n   return r\n}\n\nConvey(\"all\", t, func(){\n  So(botContainsDims(makeBot(\"a:b\", \"j:l,m\"),  strpair.Map{\"a\": []string{\"b\", \"c\"}}, ShouldBeFalse)\n  So(botContainsDims(makeBot(\"a:b,c\", \"j:l,m\"),  strpair.Map{\"a\": []string{\"b\", \"c\"}}, ShouldBeTrue)\n  ...\n})",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "b14ffb1916ec2e4e0a50c209a62dce6bff319ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
