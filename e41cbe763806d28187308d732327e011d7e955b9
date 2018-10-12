@@ -409,6 +409,24 @@
     },
     {
       "key": {
+        "uuid": "32bbabf3_0c72f181",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T23:53:07Z",
+      "side": 1,
+      "message": "Have you looked at the existing test? It already covers 8 of your 18* redundant cases, and effectively more than that due to the redundancy.\n\n* unclear to me exactly how to count your cases.\n\nAdding a test for each of those cases risks turning the tests into a \"change detector\" over cases and behaviors that we don\u0027t care about and can be left undefined. The cases I am missing are mainly ones in which only one out of (request, worker) is stale. I\u0027ll add a few cases around those for the those that need to be defined.",
+      "parentUuid": "3c9af305_c061aa93",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e37d4ae_c70e5e1d",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 14
