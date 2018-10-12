@@ -391,6 +391,24 @@
     },
     {
       "key": {
+        "uuid": "3c9af305_c061aa93",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-12T23:06:17Z",
+      "side": 1,
+      "message": "\u003e I think you are overcomplicating the cases\n\nThat may be so.  I still want to see all of the cases and make sure they are handled and tested, even if it means combining many of the cases I listed because they are identical.\n\nInconsistent state is a huge problem in Autotest, I don\u0027t want to bring that problem with us and \"fix it later\".\n\nAlthough I don\u0027t want to delay this CL getting it perfect either.  So I\u0027ll punt on implementation design, but I still want reasonably comprehensive tests, of the form \"given some state, when we receive such a notify, we end up in expected state\".  I believe using goconvey and one or two helpers would make the test code reasonably compact.\n\nAs Donald Knuth said:\n\n\u003e Beware of bugs in the above code; I have only proved it correct, not tried it.\n\nFrankly I don\u0027t think this code can be safely verified by reading it, I want to see tests actually exercising it.",
+      "parentUuid": "4add39c5_aa497132",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e37d4ae_c70e5e1d",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 14
