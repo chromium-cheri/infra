@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff7497a0_fdfbb990",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "Done.\n\n\u003e What happens if one of our requests is running on an unknown worker, for example if we thought A was running on the worker but B is running on it, when we get Notify for A we remove the worker, when we get B then what?\n\nWe will ignore both A and B and that worker (i.e. they will all be deleted from state).",
+      "parentUuid": "d87c06f1_837beede",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15c6a26_241b783c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 16
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-12T20:04:53Z",
       "side": 1,
       "message": "What if the confirmed time of the alleged worker is newer?  We still delete it along with its good request?",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827fb1bc_2a6f180d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "Hmm. Ok, there is a wrinkle here, if the following order of events occurs:\n\n1) Request R1 and Worker W1 are both added to state and marked idle.\n2) Scheduler runs and matches R1 to W1. Now the allegedWorker for R1 \u003d W1.\n3) We get a duplicate notify(R1, worker\u003d\"\") at a future time, because swarming chose to send us this additional update.\n4) Therefore, we delete both R1 and W1.\n\nIt\u0027s not clear if #4 was the right thing to do, this somewhat depends on whether the extra notify from #3 is just a transient state prior to the job being reaped to the worker, or if it is permanent or authoritatively true. We are erring strongly on the side of it being authoritative, but that means we might end up deleting R1, W1 just prior to another notify(R1, W1), and therefore we are making an account billing error.\n\nI\u0027ll add a TODO to this effect, as I don\u0027t see how to resolve this currently, and probably requires adding some \"hysteresis\" to notify in cases like this.",
+      "parentUuid": "d15c6a26_241b783c",
       "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdff6931_e0aa3dc8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "\u003e How do we mark requests as done?  By getting a Notify that it is running on a Worker followed by MarkIdle on the worker?  What if we get a Notify(request, worker\u003d\"\") before we get the MarkIdle, we will put the request back in the queue?\n\nWe will not get a Notify(request, worker\u003d\"\")  if the request is done, worker\u003d\"\" means request is queued and idle. Might need to add a notify handler for \"request is done\" haven\u0027t considered that yet.\n\nYes, the normal means for a request finishing will be a MarkIdle on that worker.\n\n\u003e On a tangential note, the Notify and MarkIdle handlers/listeners will be running in separate goroutines?  We\u0027ll eventually need a mutex and we need to think about ordering issues.\n\nYes, reconciler will need a mutex.",
+      "parentUuid": "63b3d9b3_538af69f",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "bd0ca70b_e721f69f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8e0bd1_799c96ff",
+      "range": {
+        "startLine": 88,
+        "startChar": 39,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "495f2358_75d52a0e",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 16
@@ -96,6 +180,24 @@
       "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8401b164_3ecefcaf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "worker.markIdle below will only act if worker is still stale, so this needs to be here.",
+      "parentUuid": "495f2358_75d52a0e",
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +221,30 @@
       "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a4b5ba_257dfa7c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-12T22:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30f23fb_339b95df",
+      "range": {
+        "startLine": 94,
+        "startChar": 68,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "f089a3cf86d10f4b50803dd8c2a9a7940ce550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
