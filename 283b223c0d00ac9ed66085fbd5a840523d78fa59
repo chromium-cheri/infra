@@ -34,6 +34,24 @@
       "revId": "283b223c0d00ac9ed66085fbd5a840523d78fa59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d28f7c_b62aed1e",
+        "filename": "crdx/chopsui/chops-copy-to-clipboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-12T16:12:03Z",
+      "side": 1,
+      "message": "Actually text areas do *not* lose their text selection in this case (selection isn\u0027t highlighted any more but it still exists). The text area will lose focus when the button gets focus, but if you *tab* back into the text area you\u0027ll see it still has your original selection.\n\nNow, *clicking* back into the text area to give it focus again *will* collapse its selection to a caret, but that\u0027s WAI and we shouldn\u0027t try to change that behavior.\n\nRemoved the code that attempts to preserve text area selections even when you click to refocus it.",
+      "parentUuid": "36b14c8e_6a147405",
+      "revId": "283b223c0d00ac9ed66085fbd5a840523d78fa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
