@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58eeb27f_1ea73851",
+        "filename": "recipes/recipes/snapshots/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-10-13T01:48:01Z",
+      "side": 1,
+      "message": "-\u003e L43 \u003e 80 chars",
+      "parentUuid": "5b1c67a2_6a32c749",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "95ee53ecf98ebf6bf89367f500e4ef770c8ea4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ebaf454_06624fc2",
         "filename": "recipes/recipes/snapshots/snapshot.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "95ee53ecf98ebf6bf89367f500e4ef770c8ea4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa70a0d7_bf9c0419",
+        "filename": "recipes/recipes/snapshots/snapshot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-10-13T01:48:01Z",
+      "side": 1,
+      "message": "Probably not, I mean the TODO is to ensure in this recipe that everything is moved into spec-compliant strings, not to ensure it upstream of this recipe.",
+      "parentUuid": "1ebaf454_06624fc2",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "95ee53ecf98ebf6bf89367f500e4ef770c8ea4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
