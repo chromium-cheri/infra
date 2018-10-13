@@ -50,7 +50,13 @@
           <input type="hidden" name="analyze_recent_commit" value="1" />
           <input type="hidden" name="key" value="[[key]]" />
           <input type="hidden" name="xsrf_token" value="[[xsrfToken]]" />
-          <input type="submit" value="Analyze tip of tree"/>
+          <template is="dom-if" if="[[_canCheckRecentFlakiness()]]">
+            <input type="submit" value="Analyze tip of tree [[canCheckRecentFlakiness]]"/>
+          </template>
+          <template is="dom-if" if="[[!_canCheckRecentFlakiness()]]">
+            <input type="submit" value="Analyzing... [[canCheckRecentFlakiness]]" disabled>
+          </template>
+          <!--<input type="submit" value="[[canCheckRecentFlakiness]] 123">-->
         </form>
       </div>
       <div slot="expandable-card-content">
@@ -99,8 +105,13 @@
           passRate: String,
           passCount: Number,
           iterations: Number,
+          canCheckRecentFlakiness: String,
           swarmTask: String,
           xsrfToken: String,
+        },
+        
+        _canCheckRecentFlakiness: function() {
+          return this.canCheckRecentFlakiness == 'True';
         },
       });
     })();
