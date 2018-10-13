@@ -427,6 +427,24 @@
     },
     {
       "key": {
+        "uuid": "b35e221b_e7b815e5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-13T00:10:56Z",
+      "side": 1,
+      "message": "Oh, I swear those tests weren\u0027t there before.  I\u0027ll take a closer look.\n\nFrom a brief skim:  I think it would be easier to read/better if they were formatted BDD style as with goconvey: given A, when doing B, then C result.  Having one continuous test that goes through multiple mutations is bad.",
+      "parentUuid": "32bbabf3_0c72f181",
+      "revId": "e41cbe763806d28187308d732327e011d7e955b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e37d4ae_c70e5e1d",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/notify.go",
         "patchSetId": 14
