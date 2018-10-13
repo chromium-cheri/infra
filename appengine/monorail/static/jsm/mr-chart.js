@@ -30,8 +30,11 @@ class MrChart extends HTMLElement {
     // Attach DOM and initialize chart onto canvas.
     const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.appendChild(this._makeTemplate().content.cloneNode(true));
-    const ctx = shadowRoot.getElementById('canvas').getContext('2d');
+    this.canvas = shadowRoot.getElementById('canvas');
+    const ctx = this.canvas.getContext('2d');
     this.chart = new window.Chart(ctx, this._chartConfig(indices, this.values));
+
+    this._downloadEl = shadowRoot.querySelector('a#download');
 
     this._fetchData(this.timestamps);
   }
@@ -64,6 +67,7 @@ class MrChart extends HTMLElement {
       this.chart.data.datasets[0].data = this.values;
       this.chart.update();
       this._animationFrameRequested = false;
+      this._downloadEl.href = this.canvas.toDataURL('image/png;base64');
     });
   }
 
@@ -166,9 +170,17 @@ class MrChart extends HTMLElement {
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
 
+    const options = document.createElement('div');
+    const download = document.createElement('a');
+    download.id = 'download';
+    download.download = 'monorail-chart.png';
+    download.innerText = 'Download chart';
+    options.appendChild(download);
+
     // TODO(jeffcarp, 4384): Add progress bar.
 
     div.appendChild(canvas);
+    div.appendChild(options);
     templateEl.content.appendChild(div);
 
     return templateEl;
