@@ -539,6 +539,9 @@ def _ProcessCustomFieldCond(
       'Issue.shard = {alias}.issue_shard AND '
       '{alias}.field_id = %s'.format(alias=alias))
   join_args = [field_def.field_id]
+  where = []
+
+
 
   if cond.op not in (
       ast_pb2.QueryOp.IS_DEFINED, ast_pb2.QueryOp.IS_NOT_DEFINED):
@@ -575,23 +578,27 @@ def _ProcessCustomFieldCond(
       join_str += ' AND ' + cond_str
       join_args.extend(cond_args)
 
+  left_joins.append((join_str, join_args))
+
+  where = _CompareAlreadyJoined(alias, cond.op, 'field_id')
   if cond.phase_name:
     phase_cond_str, phase_cond_args = _Compare(
         phase_alias, ast_pb2.QueryOp.EQ, tracker_pb2.FieldTypes.STR_TYPE,
         'name', [cond.phase_name])
     left_joins.append((
-        'IssuePhaseDef AS {phase_alias} ON {phase_cond}'.format(
-            phase_alias=phase_alias, phase_cond=phase_cond_str),
+        'IssuePhaseDef AS {phase_alias} ON {phase_cond}'
+        ' AND {alias}.phase_id = {phase_alias}.id'.format(
+            phase_alias=phase_alias, phase_cond=phase_cond_str, alias=alias),
         phase_cond_args))
-    cond_str = '{alias}.phase_id = {phase_alias}.id'.format(
-        alias=alias, phase_alias=phase_alias)
-    cond_args = []
-    join_str += ' AND ' + cond_str
-    join_args.extend(cond_args)
+    phase_where  = _CompareAlreadyJoined(phase_alias, cond.op, 'id')
+    where_comb = 'AND'
+    if cond.op in (ast_pb2.QueryOp.NE, ast_pb2.QueryOp.NOT_TEXT_HAS,
+            ast_pb2.QueryOp.IS_NOT_DEFINED):
+      where_comb = 'OR'
+    where = ('(%s %s %s)' % (where[0], where_comb, phase_where[0]),
+             where[1] + phase_where[1])
 
-  left_joins.append((join_str, join_args))
-  where = [_CompareAlreadyJoined(alias, cond.op, 'field_id')]
-  return left_joins, where, []
+  return left_joins, [where], []
 
 
 def _ProcessAttachmentCond(cond, alias, _spare_alias, snapshot_mode):
