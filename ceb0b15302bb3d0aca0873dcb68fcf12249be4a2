@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27db1d0d_f47043f8",
+        "filename": "go/src/infra/qscheduler/qslib/.vscode/launch.json",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-14T17:10:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we have a precedent of checking in vscode configuration files in the repository.\n\nProbably worth adding \".vscode\" to your global gitexcludes as we generally do not commit IDE specific files in the repo as everyone has their own preference.",
+      "revId": "ceb0b15302bb3d0aca0873dcb68fcf12249be4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
