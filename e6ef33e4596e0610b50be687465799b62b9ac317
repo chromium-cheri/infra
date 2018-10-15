@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dbdcf4b_e5119075",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-15T23:50:39Z",
+      "side": 1,
+      "message": "Open to suggestions for how to do this differently. Didn\u0027t seem like luci-py fit into the bootstrap/deps.pyl model...",
+      "revId": "e6ef33e4596e0610b50be687465799b62b9ac317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
