@@ -6,7 +6,10 @@ from datetime import datetime
 import mock
 
 from handlers.flake.detection import flake_detection_utils
+from libs import analysis_status
 from libs import time_util
+from model.flake.analysis.flake_culprit import FlakeCulprit
+from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
 from model.flake.flake import Flake
 from model.flake.flake import TestLocation
 from model.flake.flake_issue import FlakeIssue
@@ -95,6 +98,16 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     occurrence3.time_detected = datetime(2018, 1, 2, 2)
     occurrence3.put()
 
+    culprit = FlakeCulprit.Create('chromium', 'rev', 123456, 'culprit_url')
+    culprit.put()
+
+    analysis = MasterFlakeAnalysis.Create(
+        legacy_master_name, luci_builder, legacy_build_number, step_ui_name,
+        test_name)
+    analysis.bug_id = 900
+    analysis.culprit_urlsafe_key = culprit.key.urlsafe()
+    analysis.put()
+
     expected_flake_dict = {
         'luci_project':
             'chromium',
@@ -130,6 +143,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             'file_path': '../../some/test/path/a.cc',
             'line_number': 42,
         },
+        'culprits': [
+          {
+              'revision': 'rev',
+              'commit_position': 123456,
+              'culprit_key': culprit.key.urlsafe()
+          }
+        ],
+        'sample_analysis': None,
         'occurrences': [{
             'group_by_field':
                 'luci builder 2',
@@ -284,3 +305,49 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
 
     self.assertEqual(expected_flake_dict,
                      flake_detection_utils.GetFlakeInformation(flake, 2))
+
+  def testGetFlakeAnalysesResultsNoAnalyses(self):
+    self.assertEqual(([], None),
+                     flake_detection_utils._GetFlakeAnalysesResults(123))
+
+  def testGetFlakeAnalysesResultsFailedToGetCulprit(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 12345, 's', 't')
+    analysis.bug_id = 123
+    analysis.culprit_urlsafe_key = 'culprit.key'
+    analysis.status = analysis_status.COMPLETED
+    analysis.put()
+
+    self.assertEqual(([], {
+      'status': 'Completed',
+      'analysis_key': analysis.key.urlsafe()
+    }),
+                     flake_detection_utils._GetFlakeAnalysesResults(123))
+
+  def testGetFlakeAnalysesResultsShowRunningAnalysis(self):
+    analysis_1 = MasterFlakeAnalysis.Create('m', 'b', 12345, 's', 't')
+    analysis_1.bug_id = 123
+    analysis_1.status = analysis_status.RUNNING
+    analysis_1.put()
+
+    analysis_2 = MasterFlakeAnalysis.Create('m', 'b', 12345, 's', 't')
+    analysis_2.bug_id = 123
+    analysis_2.status = analysis_status.ERROR
+    analysis_2.put()
+
+    self.assertEqual(([], {
+      'status': 'Running',
+      'analysis_key': analysis_1.key.urlsafe()
+    }),
+                     flake_detection_utils._GetFlakeAnalysesResults(123))
+
+  def testGetFlakeAnalysesResultsShowErrorAnalysis(self):
+    analysis_2 = MasterFlakeAnalysis.Create('m', 'b', 12345, 's', 't')
+    analysis_2.bug_id = 123
+    analysis_2.status = analysis_status.ERROR
+    analysis_2.put()
+
+    self.assertEqual(([], {
+      'status': 'Error',
+      'analysis_key': analysis_2.key.urlsafe()
+    }),
+                     flake_detection_utils._GetFlakeAnalysesResults(123))
