@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5176c7d2_22290541",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-15T16:54:55Z",
+      "side": 1,
+      "message": "Why 14? Should this be a named constant or documented somewhere?",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11230b5c_6a123aa1",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-15T16:54:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this already happening. By not specifying an hour, minute, or second to Date.UTC they all default to 0? Though does that mean you don\u0027t actually show any data for your end day?",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46fe042_f0642c89",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-15T16:54:55Z",
+      "side": 1,
+      "message": "You should in a comment or method name be clear what exactly this is returning. Based on the spec for Date.UTC is seems like you\u0027re returning the time in seconds since epoch/1970 (It\u0027s not clear to me if it\u0027s exactly epoch seems like that might depend on how Date.UTC treats leap seconds)?",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
