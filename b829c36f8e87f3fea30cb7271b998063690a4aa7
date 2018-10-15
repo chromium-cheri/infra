@@ -16,6 +16,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3860fd8c_81ce7370",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T23:12:36Z",
+      "side": 1,
+      "message": "It\u0027s not being serialized yet, but it will be by the upcoming appengine app.",
+      "parentUuid": "84a3348d_e6bc13d5",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
