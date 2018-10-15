@@ -28,6 +28,10 @@ import xml.etree.ElementTree as xml
 import infra_libs
 from infra.libs import git
 
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__),
+                    '..', '..', '..', 'luci', 'client')))
+from utils import oauth
 
 class RunLogger(logging.Filter):
   log = []
@@ -155,6 +159,13 @@ def FetchBuilderJsonFromMilo(master, builder, limit=100,
       creds = infra_libs.get_signed_jwt_assertion_credentials(
                 service_account_file, scope=OAUTH_SCOPES)
       creds.authorize(http)
+  elif oauth.has_local_auth():
+    access_token = oauth._get_luci_context_access_token(
+        oauth._load_local_auth())
+    if access_token:
+      headers['Authorization'] = 'Bearer %s' % access_token.token
+
+  LOGGER.debug('Authorization header: %s' % headers.get('Authorization'))
 
   resp, content = http.request(
       MILO_JSON_ENDPOINT, method='POST', headers=headers, body=json.dumps(body))
