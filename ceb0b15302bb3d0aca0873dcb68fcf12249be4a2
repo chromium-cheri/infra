@@ -16,6 +16,24 @@
       "revId": "ceb0b15302bb3d0aca0873dcb68fcf12249be4a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7949c325_6e875719",
+        "filename": "go/src/infra/qscheduler/qslib/.vscode/launch.json",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T20:20:28Z",
+      "side": 1,
+      "message": "This was a mistake, will remove.",
+      "parentUuid": "27db1d0d_f47043f8",
+      "revId": "ceb0b15302bb3d0aca0873dcb68fcf12249be4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
