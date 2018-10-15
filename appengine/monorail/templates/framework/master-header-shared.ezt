@@ -9,6 +9,13 @@
     <link rel="canonical" href="[link_rel_canonical]">
   [end]
 
+  <script>
+  // Required by time-to-interactive polyfill.
+  !function(){if('PerformanceLongTaskTiming' in window){var g=window.__tti={e:[]};
+  g.o=new PerformanceObserver(function(l){g.e=g.e.concat(l.getEntries())});
+  g.o.observe({entryTypes:['longtask']})}}();
+  </script>
+
   <script type="text/javascript"
           src="/bower_components/chopsui/prpc-client.js?version=[app_version]"
           nonce="[nonce]"></script>

@@ -2,8 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// tsmon-client.js exports its classes onto window.chops.tsmon.
 import '/bower_components/chopsui/tsmon-client.js';
+// import {getFirstConsistentlyInteractive} from '/node_modules/tti-polyfill/src/index.js';
+//import '/node_modules/tti-polyfill/tti-polyfill.js';
+
+// tsmon-client.js exports its classes onto window.chops.tsmon.
 const TSMonClient = window.chops.tsmon.TSMonClient;
 
 /*
@@ -79,6 +82,15 @@ export class ClientLogger {
           null, standardFields),
       },
     ];
+    // TODO(CL): Tests. Lots of tests.
+    this.navigationTimingMetric = this.ts_mon.cumulativeDistribution(
+        'monorail/frontend/navigation_timing/dom_content_loaded',
+        'Page load timing for certain pages.',
+        null, new Map([
+          ['client_id', TSMonClient.stringField('client_id')],
+          ['page_type', TSMonClient.stringField('page_type')],
+        ])
+    );
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
@@ -87,6 +99,46 @@ export class ClientLogger {
     } else {
       this.startedEvents = {};
     }
+
+    // TODO(CL): Record other timings
+    const {interactive, domContentLoaded, complete} = this.getPageLoadTiming();
+    const measurePageTypes = new Set(['issue_list', 'issue_detail']);
+    const pageType = this.getPageTypeFromPath();
+    if (pageType) {
+      console.log('MEASURING DCL', pageType, domContentLoaded)
+      const metricFields = new Map(Object.entries({
+        'client_id': this._clientId,
+        'page_type': pageType,
+      }));
+      this.navigationTimingMetric.add(domContentLoaded, metricFields);
+    }
+  }
+
+  getPageTypeFromPath() {
+    const regexToPageType = {
+      '/p/[A-Za-z]+/issues/detail': 'issue_detail',
+      '/p/[A-Za-z]+/issues/list': 'issue_list',
+    };
+
+    for (const [regex, pageType] of Object.entries(regexToPageType)) {
+      if (location.pathname.match(regex)) {
+        return pageType;
+      }
+    }
+
+    return null;
+  }
+
+  // Record page load timing of current page.
+  getPageLoadTiming() {
+    // See timing definitions here:
+    // https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming
+    const timing = window.performance.timing;
+    return {
+      interactive: timing.domInteractive - timing.domLoading,
+      domContentLoaded: timing.domContentLoadedEventStart - timing.domLoading,
+      complete: timing.domComplete - timing.domLoading,
+    };
   }
 
   started(eventName) {
