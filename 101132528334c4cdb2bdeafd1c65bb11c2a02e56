@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1783a54b_4aa5690a",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-15T17:42:16Z",
+      "side": 1,
+      "message": "Good question, we want to show 30 days by default:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4340\u0026hotlist_id\u003d4485\n\nHowever I didn\u0027t want to make this 30 yet until I implement this:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4387\n\nSo that this doesn\u0027t send 30QPS to the server instantly upon page load.\n\nRegardless of the above this shouldn\u0027t be a magic number, will make it into a named constant.",
+      "parentUuid": "5176c7d2_22290541",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11230b5c_6a123aa1",
         "filename": "appengine/monorail/static/jsm/mr-chart.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c81ecaaf_379156dc",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-15T17:42:16Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t this already happening.\n\nYou\u0027re right, I forgot to remove this TODO\n\n\u003e Though does that mean you don\u0027t actually show any data for your end day?\n\nYes, this design likely needs to be given more thought. I\u0027ll make a bug for discussion.",
+      "parentUuid": "11230b5c_6a123aa1",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f46fe042_f0642c89",
         "filename": "appengine/monorail/static/jsm/mr-chart.js",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-10-15T16:54:55Z",
       "side": 1,
       "message": "You should in a comment or method name be clear what exactly this is returning. Based on the spec for Date.UTC is seems like you\u0027re returning the time in seconds since epoch/1970 (It\u0027s not clear to me if it\u0027s exactly epoch seems like that might depend on how Date.UTC treats leap seconds)?",
+      "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7fa5260_acb55086",
+        "filename": "appengine/monorail/static/jsm/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-15T17:42:16Z",
+      "side": 1,
+      "message": "That\u0027s right, will add comments and look into leap seconds.",
+      "parentUuid": "f46fe042_f0642c89",
       "revId": "101132528334c4cdb2bdeafd1c65bb11c2a02e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
