@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6953bd5b_36f9b9b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T21:25:12Z",
+      "side": 1,
+      "message": "The new code is deeply intertwined, please review as though it is a new implementation of Assignment.",
+      "parentUuid": "d76b0685_c554e2f6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "a93ebfef79e81d8351891cc5001a2fb7970d32da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73661be4_5c203bfb",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 3
