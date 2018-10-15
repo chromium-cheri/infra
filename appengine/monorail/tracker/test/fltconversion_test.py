@@ -4,7 +4,7 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 """Unittests for the flt launch issues conversion task."""
-
+import logging
 import unittest
 import settings
 import mock
