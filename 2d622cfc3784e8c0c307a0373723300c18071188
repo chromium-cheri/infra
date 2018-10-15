@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "9afce227_d82096f4",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-15T19:52:31Z",
+      "side": 1,
+      "message": "Let\u0027s just call it DeleteAttachment().  There are no other kinds of attachments in monorail.",
+      "revId": "2d622cfc3784e8c0c307a0373723300c18071188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fdcc13_0d54d3e3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-15T19:52:31Z",
+      "side": 1,
+      "message": "This could be named DeleteAttachment() too.",
+      "revId": "2d622cfc3784e8c0c307a0373723300c18071188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "261dd0ce_c8e71141",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 1
@@ -13,6 +47,30 @@
       "writtenOn": "2018-10-12T21:08:08Z",
       "side": 1,
       "message": "Based on https://cs.chromium.org/chromium/infra/appengine/monorail/tracker/issueattachment.py?l\u003d119",
+      "range": {
+        "startLine": 1049,
+        "startChar": 6,
+        "endLine": 1049,
+        "endChar": 68
+      },
+      "revId": "2d622cfc3784e8c0c307a0373723300c18071188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b62302b_292d0548",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-15T19:52:31Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "261dd0ce_c8e71141",
       "range": {
         "startLine": 1049,
         "startChar": 6,
