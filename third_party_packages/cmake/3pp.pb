@@ -4,6 +4,7 @@ create {
 }
 
 create {
+  platform_re: "linux-.*|mac-.*"
   source {
     git {
       repo: "https://chromium.googlesource.com/external/github.com/Kitware/CMake"
@@ -13,18 +14,8 @@ create {
   }
 
   build {
-    tool: "cmake@3.11.4"
+    tool: "cmake_bootstrap"
     tool: "ninja"
-  }
-}
-
-create {
-  # Prebuild cmake@3.11.4 doesn't work on the dockerbuild container for
-  # linux-amd64, because of not-very-interesting reasons.
-  platform_re: "linux-amd64"
-  build {
-    tool: ""  # don't need any tools, is self bootstrapping
-    install: "install_native.sh"
   }
 }
 
