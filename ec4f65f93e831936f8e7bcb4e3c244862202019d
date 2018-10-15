@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2529477_ddcccfd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T21:29:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4c17c60_4948a0d0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ec4f65f93e831936f8e7bcb4e3c244862202019d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d82f3265_2e710612",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/task.infra_testing",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "ec4f65f93e831936f8e7bcb4e3c244862202019d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160f4c62_bea53706",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/task.infra_testing",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T21:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82f3265_2e710612",
+      "revId": "ec4f65f93e831936f8e7bcb4e3c244862202019d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

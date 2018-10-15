@@ -16,6 +16,24 @@
       "revId": "d71ea3594ac983f0edc55da99f4baab70f11d519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30292fb5_65065638",
+        "filename": "go/src/infra/qscheduler/qslib/types/task/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-15T21:29:45Z",
+      "side": 0,
+      "message": "This directory is gone now, there\u0027s nothing left to generate.",
+      "parentUuid": "efbe35e3_c5f341ff",
+      "revId": "d71ea3594ac983f0edc55da99f4baab70f11d519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
