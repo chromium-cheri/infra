@@ -2,6 +2,367 @@
   "comments": [
     {
       "key": {
+        "uuid": "c708c138_31516e55",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "This variable is only used in the preempt case?  In which case move it inside that block.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f84e267_40d9ddac",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "I prefer defining\n\n cost :\u003d vector.New()\n\nhere, since having nil pointers lying around makes me feel nervous.  Proving that cost will never end up as a nil pointer at the end is not as trivial as I\u0027d like it as the code is now (you need to check validateAssignment and cross-reference the switch cases here to make sure they match up).",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bd2f31_faa5c29c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Code smell http://wiki.c2.com/?SwitchStatementsSmell\nthe full page is rambling, but the first section is succinct\n\nBasically, try to minimize the number of places to switch on a type, because you\u0027re basically reimplementing dynamic dispatch.  One is fine, two is a warning, three needs fixing.",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857efcb0_b365d103",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "I think startRunning should be responsible for making the copy, rather than relying on the caller making the copy here.  That makes it easier to verify that the places that mutate the vector get a copy and aren\u0027t sharing with something else.",
+      "range": {
+        "startLine": 37,
+        "startChar": 48,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4148c2e_257aaf5f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Use worker variable.\n\nWhen reading this code, it\u0027s not obvious that the case where the worker id is invalid is already handled in the validateAssignment function.",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8394db9b_3b95898b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Add a default case (maybe, it\u0027s not obvious that it\u0027s handled already in validate",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82dd1e40_447de320",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "This variable is kind of pointless, since it isn\u0027t much longer to read m.WorkerId.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126c1440_43c5b6eb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "If you check this before the worker, the worker variable definition will be closer to where it\u0027s used below.",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6da27b2_722b201a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "I think these checks should be made inline in the applyAssignment switch/case",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47889d1c_468e00e8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "The way you\u0027re using Vector and *Vector is all over the place.\n\nWhy does Plus return a Vector, but Balances contain *Vector?\nWhy does refundAccount take a *Vector but when it only uses Vector?\n\n1. You should either consistently use Vector everywhere that doesn\u0027t need a pointer.\n2. or use *Vector everywhere.\n\nKeep in mind garbage collection with pointers, each separate object is one GC operation.  One more thing to keep in mind is using sync.Pool to help reuse objects.  I don\u0027t think you need to add it now, but keep it in mind.\n\nhttps://godoc.org/sync#Pool",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc0d367_70c182af",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "if it exists",
+      "range": {
+        "startLine": 99,
+        "startChar": 75,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1bef15_92b7b6ea",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Why doesn\u0027t Request contain RequestID?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea9ee6e_d97e6da6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 137,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf35b69_72520c91",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Wait, so if the request isn\u0027t running, we don\u0027t queue it?\n\nI don\u0027t like that API very much.  At the least, the method should be called reenqueueRunningRequest, abortRequest, interruptRequest, preemptRequest, preemptWorker, etc.\n\n(I think conceptually this is preempting a worker so should take a workerID since what the scheduler really wants is to free up a worker.  This method could be \n\n  preemptWorker(workerID) (cost int)\n\nand handle refunding the preempted account.  Then the caller applyAssignment could chargeback the returned cost to the new account.\n\nWhy ignore if the request isn\u0027t running?  You\u0027re being pretty thorough with panics elsewhere.",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d831f9d_b126b299",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "worker -\u003e w",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec6e04d_894bc098",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Prefer early exit\n\n if w.isIdle() {\n    continue\n }\n\nespecially since the inner block is longer than one/two lines.  e.g. for ensureCache it wouldn\u0027t be worth it.",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42d25cd_02cc8e46",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "Use variable rid",
+      "range": {
+        "startLine": 170,
+        "startChar": 26,
+        "endLine": 170,
+        "endChar": 49
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84a3348d_e6bc13d5",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
         "patchSetId": 4
@@ -31,6 +392,46 @@
       "side": 1,
       "message": "It\u0027s not being serialized yet, but it will be by the upcoming appengine app.",
       "parentUuid": "84a3348d_e6bc13d5",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416efe38_50fc0a6e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "You can give it a suggestive name, e.g. Internal, Private, Priv\n\nAlternatively, wrap it in an outer struct\n\n type State {\n  State State\n  runningRequestsCache ...\n }\n\nMy main concern is the semantics of serialization/deserialization.  Should this field be serialized at all?  If not, does it even belong in the protobuf?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4deb712_8cf53c25",
+        "filename": "go/src/infra/qscheduler/qslib/types/vector/vector.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-15T23:50:59Z",
+      "side": 1,
+      "message": "I thought one of the reasons for using a protobuf was because you get copying for free?",
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
