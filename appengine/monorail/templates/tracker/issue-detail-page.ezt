@@ -330,6 +330,38 @@ runOnLoad(function() {
     });
   }
 
+  const delAttachmentElements =
+      document.getElementsByClassName('delAttachment');
+  for (var i = 0; i < delAttachmentElements.length; ++i) {
+    const el = delAttachmentElements[[]i];
+    el.addEventListener("click", function(event) {
+      const mode = Boolean(Number(event.target.getAttribute('data-mode')));
+      const localId = event.target.getAttribute('data-local_id');
+      const sequenceNum = event.target.getAttribute('data-sequence_num');
+      const attachmentId = event.target.getAttribute('data-attachment_id');
+
+      window.prpcClient.call('monorail.Issues', 'DeleteAttachment', {
+        issueRef: {
+          projectName: window.CS_env.projectName,
+          localId: localId,
+        },
+        sequenceNum: sequenceNum,
+        attachmentId: attachmentId,
+        delete: mode,
+      });
+
+      const deletedAttachment = $(`attachment-${attachmentId}-deleted`);
+      const undeletedAttachment = $(`attachment-${attachmentId}`);
+      if (mode) {
+        deletedAttachment.classList.remove('hidden');
+        undeletedAttachment.classList.add('hidden');
+      } else {
+        deletedAttachment.classList.add('hidden');
+        undeletedAttachment.classList.remove('hidden');
+      }
+    });
+  }
+
   function flagComment(comment_id, sequence_num, isSpam) {
     var f = document.forms[[]"flagcom"];
     f.comment_id.value = comment_id;
