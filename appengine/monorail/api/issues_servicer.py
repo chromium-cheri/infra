@@ -475,3 +475,15 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     result = issues_pb2.DeleteIssueCommentResponse()
     return result
+
+  @monorail_servicer.PRPCMethod
+  def FlagIssueAsSpam(self, mc, request):
+    """Flag or unflag the given issue as spam."""
+    _project, issue, _config = self._GetProjectIssueAndConfig(
+        mc, request.issue_ref)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.FlagIssueAsSpam(issue, request.flag)
+
+    result = issues_pb2.FlagIssueAsSpamResponse()
+    return result
