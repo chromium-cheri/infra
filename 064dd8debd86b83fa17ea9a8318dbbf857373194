@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8dd88e_c459163d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-15T23:04:38Z",
+      "side": 1,
+      "message": "Add a description instead, since the link will be 404 in some time I believe.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 103
+      },
+      "revId": "064dd8debd86b83fa17ea9a8318dbbf857373194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512fa171_e522dd74",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-15T23:04:38Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 588,
+        "startChar": 35,
+        "endLine": 588,
+        "endChar": 36
+      },
+      "revId": "064dd8debd86b83fa17ea9a8318dbbf857373194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6fdaff_423c040e",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-10-15T23:04:38Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 599,
+        "startChar": 33,
+        "endLine": 599,
+        "endChar": 34
+      },
+      "revId": "064dd8debd86b83fa17ea9a8318dbbf857373194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
