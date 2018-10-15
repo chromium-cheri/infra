@@ -147,7 +147,7 @@ class MastersTest(wf_testcase.WaterfallTestCase):
         'auto_create_revert_daily_threshold_test':
             10,
         'rotations_url': (
-            'https://build.chromium.org/deprecated/chromium/all_rotations.js'),
+            'https://rota-ng.appspot.com/legacy/all_rotations.js'),
     }, waterfall_config.GetActionSettings())
 
   def testGetCheckFlakeSettings(self):
