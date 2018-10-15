@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3527ef30_8dffbc8e",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-15T17:50:42Z",
+      "side": 1,
+      "message": "We should use the \"\u003d\" character in front of the docstring because that matches the syntax on the admin pages.",
+      "revId": "57284dc507246ff6830eb01c3a6ee2c481f8d7e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50c4664_b37e1f46",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-15T17:50:42Z",
+      "side": 1,
+      "message": "Same, use \"\u003d\".",
+      "revId": "57284dc507246ff6830eb01c3a6ee2c481f8d7e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
