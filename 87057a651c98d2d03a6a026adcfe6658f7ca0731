@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6c313f11_e39060e8",
+        "filename": "appengine/monorail/static/jsm/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-16T16:19:38Z",
+      "side": 1,
+      "message": "I realized this isn\u0027t the best place to do this. Since ClientLogger is instantiated multiple times (once per category or usage in a page), this would send duplicate page load timings under different client IDs.\n\nIn that same vein, since each ClientLogger instance generates its own client ID, metrics from different ClientLogger instances in the same page send metrics under different client IDs. So a few updates need to be made to our ts_mon monitoring:\n1. Generate only one client ID per session\n2. Record page load timings only once per page load (break this out into a separate singleton class)",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "87057a651c98d2d03a6a026adcfe6658f7ca0731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f7e2320_1ca93b7c",
         "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
         "patchSetId": 3
