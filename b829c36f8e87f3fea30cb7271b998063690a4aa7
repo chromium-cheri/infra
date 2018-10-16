@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c00ef315_9217fce5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c708c138_31516e55",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f84e267_40d9ddac",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "250c9e03_adb9366e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Sure, though this means potentially needlessly constructing a vector on the heap only to discard it (which on a separate review you were against).",
+      "parentUuid": "3f84e267_40d9ddac",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10bd2f31_faa5c29c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bb8b01_f02c43dd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "This was an if statement in the previous patchset; turned it into a switch per your request. I tend to agree that if is more readable, but it works either way. We want to do a few extra preconditions prior to assignment if this was a preemption. Adding a new level of inheritence or abstraction to different assignment types would be overkill.",
+      "parentUuid": "10bd2f31_faa5c29c",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +165,54 @@
     },
     {
       "key": {
+        "uuid": "dba8d05d_72a61f7f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857efcb0_b365d103",
+      "range": {
+        "startLine": 37,
+        "startChar": 48,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01784bff_c6757190",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4148c2e_257aaf5f",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8394db9b_3b95898b",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -119,6 +227,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebda1e7_f3e51d7b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Already handled by validate.",
+      "parentUuid": "8394db9b_3b95898b",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "b3b3045c_bae1c53a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82dd1e40_447de320",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "126c1440_43c5b6eb",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "126e8f32_11dc230b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126c1440_43c5b6eb",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6da27b2_722b201a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -182,6 +356,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1ef2d0_902e9bbb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "I disagree, they significantly reduce the readability of applyAssignment, which is why I pulled them out.",
+      "parentUuid": "d6da27b2_722b201a",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "caeeaf93_79d6886c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "\u003e Why does Plus return a Vector, but Balances contain *Vector?\nBalances must contain *Vector because it is a proto dictionary.\nPlus (and Minus) return a vector because of early choices in the vector library, which involved their methods acting on value rather than pointer, and the strong desire to have that be consistent between methods. I\u0027m open to revisiting that in a separate CL.",
+      "parentUuid": "47889d1c_468e00e8",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fc0d367_70c182af",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -228,6 +444,30 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633d1445_c19895d4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc0d367_70c182af",
+      "range": {
+        "startLine": 99,
+        "startChar": 75,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -254,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "b4a43a9d_7e223aed",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Requests in the queue all live in a id -\u003e request map. Initially, request also contained its id, but this was redundant / denormalized and opened the door to internal inconsistencies within the scheduler state. So, I removed that (along with the same for workers, and accounts) back in https://chromium-review.googlesource.com/c/infra/infra/+/1175556/",
+      "parentUuid": "9e1bef15_92b7b6ea",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea9ee6e_d97e6da6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -274,6 +538,30 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23ae9c2_1114e75d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea9ee6e_d97e6da6",
+      "range": {
+        "startLine": 137,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "cf432679_7bf41d0e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Renamed to reenqueueRunningRequest.",
+      "parentUuid": "0cf35b69_72520c91",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d831f9d_b126b299",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -323,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "2cfde329_d8228154",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d831f9d_b126b299",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec6e04d_894bc098",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -337,6 +673,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515c5578_53d3a912",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec6e04d_894bc098",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -360,6 +714,30 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c37d856_2013ac59",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42d25cd_02cc8e46",
+      "range": {
+        "startLine": 170,
+        "startChar": 26,
+        "endLine": 170,
+        "endChar": 49
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -421,6 +799,30 @@
     },
     {
       "key": {
+        "uuid": "eb2893d1_a18a482d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "ACK. Future CLs already depend on this name, it would be easier to rename after those land.\n\nI think it should be serialized, because it is potentially costly to recalculate (approximately as costly and the cost of serlializing / deserializing it).",
+      "parentUuid": "416efe38_50fc0a6e",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4deb712_8cf53c25",
         "filename": "go/src/infra/qscheduler/qslib/types/vector/vector.go",
         "patchSetId": 4
@@ -435,6 +837,24 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34c005d2_b0152348",
+        "filename": "go/src/infra/qscheduler/qslib/types/vector/vector.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:28:38Z",
+      "side": 1,
+      "message": "I believe this is cheaper than proto clone, and since it is really simple to implement for Vector is worth doing so.\n\nVector is only a proto because it needs to be referenced by other protos.",
+      "parentUuid": "b4deb712_8cf53c25",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
