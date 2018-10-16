@@ -776,6 +776,24 @@
     },
     {
       "key": {
+        "uuid": "303a7b08_6c30debf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T00:32:36Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "3860fd8c_81ce7370",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "416efe38_50fc0a6e",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
         "patchSetId": 4
