@@ -24,7 +24,6 @@
     return tokenExpiresDate < new Date();
   }
 
-
   class AutoRefreshPrpcClient {
     constructor(token, tokenExpiresSec) {
       this.token = token;
