@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "002a3cb8_ca4e68a9",
+        "filename": "appengine/monorail/templates/tracker/issue-attachment-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-16T18:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "501796a5_a53dcd54",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba21b530_bc13894b",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-16T00:36:51Z",
       "side": 1,
       "message": "This could be:\n\n  delAttachmentElements.forEach(el \u003d\u003e {\n    ...\n  });",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00e407b_088d9ac9",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-16T18:50:31Z",
+      "side": 1,
+      "message": "delAttachmentElements has no forEach.\nI don\u0027t know why, but it doesn\u0027t.",
+      "parentUuid": "ba21b530_bc13894b",
       "range": {
         "startLine": 335,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e46758bf_e8b93f7f",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-16T18:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d02e04d_6caddc2e",
+      "range": {
+        "startLine": 337,
+        "startChar": 30,
+        "endLine": 337,
+        "endChar": 31
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6adb344_99318dbd",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36f832b_61a42d4b",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-16T18:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6adb344_99318dbd",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 341,
+        "endChar": 75
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
