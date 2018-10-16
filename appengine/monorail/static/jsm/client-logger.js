@@ -50,6 +50,7 @@ export class ClientLogger {
     this.ts_mon = new TSMonClient('/_/jstsmon.do', window.CS_env.token);
     this._clientId = ClientLogger.generateClientId();
 
+    // TODO(jeffcarp, 4415): Deduplicate metric defs.
     const standardFields = new Map([
       ['client_id', TSMonClient.stringField('client_id')]
     ]);
@@ -79,6 +80,14 @@ export class ClientLogger {
           null, standardFields),
       },
     ];
+    this.navigationTimingMetric = this.ts_mon.cumulativeDistribution(
+        'monorail/frontend/navigation_timing/dom_content_loaded',
+        'Page load timing for certain pages ().',
+        null, new Map([
+          ['client_id', TSMonClient.stringField('client_id')],
+          ['page_type', TSMonClient.stringField('page_type')],
+        ])
+    );
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
@@ -87,6 +96,40 @@ export class ClientLogger {
     } else {
       this.startedEvents = {};
     }
+
+    this.recordPageLoadTiming();
+  }
+
+  recordPageLoadTiming() {
+    // See timing definitions here:
+    // https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming
+    const t = window.performance.timing;
+    const domContentLoadedMs = t.domContentLoadedEventEnd - t.navigationStart;
+
+    const measurePageTypes = new Set(['issue_list', 'issue_detail']);
+    const pageType = this.getPageTypeFromPath();
+    if (measurePageTypes.has(pageType)) {
+      const metricFields = new Map(Object.entries({
+        'client_id': this._clientId,
+        'page_type': pageType,
+      }));
+      this.navigationTimingMetric.add(domContentLoadedMs, metricFields);
+    }
+  }
+
+  getPageTypeFromPath(pathname=window.location.pathname) {
+    const regexToPageType = {
+      '/p/[A-Za-z]+/issues/detail': 'issue_detail',
+      '/p/[A-Za-z]+/issues/list': 'issue_list',
+    };
+
+    for (const [regex, pageType] of Object.entries(regexToPageType)) {
+      if (pathname.match(regex)) {
+        return pageType;
+      }
+    }
+
+    return null;
   }
 
   started(eventName) {
