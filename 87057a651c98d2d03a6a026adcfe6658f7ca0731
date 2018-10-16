@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "732bf057_97907a05",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-16T18:09:13Z",
+      "side": 1,
+      "message": "Huge +1 to this suggestion.  This would also allow us to compare metrics across apps, and also include a set of standard frontend metrics in a viceroy template.",
+      "parentUuid": "5891b84a_7e402cc8",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "87057a651c98d2d03a6a026adcfe6658f7ca0731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c313f11_e39060e8",
         "filename": "appengine/monorail/static/jsm/client-logger.js",
         "patchSetId": 3
