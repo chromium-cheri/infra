@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "869e25ac_282b75d6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T18:31:00Z",
+      "side": 1,
+      "message": "Sorry, I overlooked that.  I think it\u0027s better to remove both the vector.New calls and make startRunning handling a nil for *Vector.  Since it\u0027s making a copy of its argument anyway, that\u0027s also the obvious place for allocating a new empty *Vector.  That way we avoid the nil pointer problem and the extra allocations problem.",
+      "parentUuid": "250c9e03_adb9366e",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10bd2f31_faa5c29c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -424,6 +442,30 @@
     },
     {
       "key": {
+        "uuid": "d8829155_3047ff99",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T18:31:00Z",
+      "side": 1,
+      "message": "Ack, we can\u0027t do anything about the protos.  In that case my comment here is maybe make cost not a pointer since it is not used as a pointer here.",
+      "parentUuid": "caeeaf93_79d6886c",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8fc0d367_70c182af",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -609,6 +651,30 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d2d0c_177a01f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T18:31:00Z",
+      "side": 1,
+      "message": "Thoughts about the preemptWorker approach?  I think organizing the cost calculations as suggested is a lot cleaner, with regard to keeping the internal state consistent between method calls.",
+      "parentUuid": "cf432679_7bf41d0e",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
