@@ -22,7 +22,7 @@ Each subfolder defines a single software package to fetch, build and upload.
 For example, you might have a folder in your repo like this:
 
     my_repo.git/
-      third_party_packages/  # "root folder"
+      3pp/  # "root folder"
         .vpython             # common vpython file for all package scripts
         zlib/                # zlib "package folder"
           3pp.pb             # REQUIRED: the Spec.proto definition for zlib
@@ -58,7 +58,7 @@ allows specifying differences in how it's fetched/built/tested on a per-target
 basis, and the upload section has some details on how the final result gets
 uploaded to CIPD.
 
-[spec.proto]: /recipes/recipe_modules/third_party_packages_ng/spec.proto
+[spec.proto]: /recipes/recipe_modules/support_3pp/spec.proto
 
 #### Creation Stages
 
@@ -228,8 +228,7 @@ You can also mark the upload as a `universal` package, which will:
 
 Every package will try to build the latest identifiable semver of its source, or
 will attempt to build the semver requested as an input property to the
-`third_party_packages` recipe. This semver is also used to tag the uploaded
-artifacts in CIPD.
+`3pp` recipe. This semver is also used to tag the uploaded artifacts in CIPD.
 
 Because some of the packages here are used as dependencies for others (e.g.
 curl and zlib are dependencies of git, and zlib is a dependency of curl), each
@@ -282,7 +281,7 @@ package_prefix overrides 'experimental/' entirely.
 #### Examples
 
 As an example of the package definition layout in action, take a look at the
-[third_party_packages](/third_party_packages) folder in this infra.git repo.
+[3pp](/3pp) folder in this infra.git repo.
 
 #### Caches
 
@@ -371,9 +370,9 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
   return spec
 
 
-class ThirdPartyPackagesNGApi(recipe_api.RecipeApi):
+class Support3ppApi(recipe_api.RecipeApi):
   def __init__(self, **kwargs):
-    super(ThirdPartyPackagesNGApi, self).__init__(**kwargs)
+    super(Support3ppApi, self).__init__(**kwargs)
     # map of name -> (base_path, spec_pb2.Spec)
     self._loaded_specs = {}
     # map of (name, platform) -> ResolvedSpec
