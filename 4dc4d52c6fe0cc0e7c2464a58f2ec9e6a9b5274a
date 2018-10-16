@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c35cc94_9e70b331",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "The method semantic could be more clearly defined.  addRequest adds a request if it is missing, and marks it idle otherwise?  Neither the method name nor the doc comment explain that clearly.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b58ca78_31d4dcdc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "This method sounds way too specific.\n\n if s.WorkerOlderThan(workerID, t) {\n   s.deleteWorker(workerID)\n }\n\nSomething about embedding a conditional in a function like that bugs me\n\n doIfTrue(someFunc, someBool)",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "787c7504_37a596f6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 96,
+        "startChar": 35,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b72a7b31_f0be3bb6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "style: usually name the return values so the function signature by itself is self-describing\n\n r *taskRequest, ok bool",
+      "range": {
+        "startLine": 98,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e629c6_98501c76",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "just return s.QueuedRequests...",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eb47a8_cd115060",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "s/request/r",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 8
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35da5d43_b9f20f5c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "I think these confirm methods are overkill.  Do we reasonably expect to need to change how we updated confirmed time (in which case having the abstraction is helpful)?\n\nEdit: I see that these are checking if the time is older, that\u0027s not obvious when reading it in context.\n\nIs there a reason to not always check if the update is older than our information as the first step and return out of these update functions?",
+      "range": {
+        "startLine": 114,
+        "startChar": 10,
+        "endLine": 114,
+        "endChar": 17
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7cb0a3b_2316aad8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "Is it possible to eliminate this case at the very beginning of the function?\n\ne.g. if our info about the request is newer than t, then just return.",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcbbf19_d6656730",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "Don\u0027t need this else?, dedent the following block",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc7dd50_4c938c85",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "Why is this case separate from below?  If we receive a stale update here we\u0027ll respect it and delete the worker?",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b20aac_c896f9a5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "I think you should just have a s.GetWorkerByRequest method so you don\u0027t need to call ensureCache everywhere.  The method would call ensureCache internally.",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 14
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973e471c_18c78665",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "Avoid tests that require multiple sequences of steps:\n\n Given an empty state\n   When a new worker is marked idle\n     Then new worker should be created\n Given a state with a worker\n   When MarkIdle is called with new time\n     Then the worker should be updated\n   When MarkIdle is called with old time\n     Then nothing changes\n\nEach case should be independent. I believe goconvey\u0027s Reset provides any cleanup needed.",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e78c22_c6cd4748",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "In addition to the previous comment about independent tests, prefer describing what behavior is being tested, e.g.\n\ninstead of \"idle notification at t\u003d0 should be ignored.\"\nuse \"Notifying with older time is ignored\"\n\nSo when the test fails, it\u0027s clear what aspect of the behavior is broken.",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd44fc1b_04d6e470",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-16T21:14:41Z",
+      "side": 1,
+      "message": "Again, keep tests independent.  You can use subtests to separate them if you don\u0027t want to make separate test functions.\n\nhttps://godoc.org/testing#T.Run\n\nTests should be worded so that a new contributor can easily understand why a test failed.  \"backward update to running worker\" is a little unclear, better something like \"marking a running worker with a newer confirmed time\"",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
