@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ba939a1_24ba3c63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-16T20:02:56Z",
+      "side": 1,
+      "message": "How is this bug related to this CL? The way this CL is phrased, it\u0027s a QPS reduction, not a 4xx errors mitigation.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "577937f219389370229179dbce17ffe9ab225baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
