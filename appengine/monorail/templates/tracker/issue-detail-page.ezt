@@ -253,25 +253,6 @@ runOnLoad(function() {
   });
   [end][# page_perms.EditIssue]
 
-  function delComment(sequence_num, delete_mode) {
-    var r = true;
-    if (delete_mode == 1) {
-      r = confirm('Delete this comment?');
-    }
-    if (!r) {
-      return false;
-    }
-    var f = document.forms[[]"delcom"];
-    f.sequence_num.value = sequence_num;
-    f.mode.value = delete_mode;
-    [# TODO(jrobbins): submit in a subframe,XHR or ask user before losing comment in-progress ]
-    var loading = $('comment-action-loading-' + sequence_num);
-    loading.style.display = 'inline';
-    TKR_initialFormValues = TKR_currentFormValues();
-    f.submit();
-    return false;
-  }
-
   if ($("star"))
     $("star").addEventListener("click", function (event) {
        _TKR_toggleStar($("star"), "[projectname]", [issue.local_id], null, null);
