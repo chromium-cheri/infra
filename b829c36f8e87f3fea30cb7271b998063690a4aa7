@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "12f42c9e_0c03adc1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T20:21:49Z",
+      "side": 1,
+      "message": "addressed in follow up",
+      "parentUuid": "869e25ac_282b75d6",
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10bd2f31_faa5c29c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -466,6 +484,30 @@
     },
     {
       "key": {
+        "uuid": "168025e4_529cf54c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T20:21:49Z",
+      "side": 1,
+      "message": "addressed in follow up",
+      "parentUuid": "d8829155_3047ff99",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fc0d367_70c182af",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -675,6 +717,30 @@
       "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a815341_e646b713",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-16T20:21:49Z",
+      "side": 1,
+      "message": "This method can be used by the forthcoming NotifyRequest call as well, which it wouldn\u0027t be possible to do if it also included preemption cost handling.",
+      "parentUuid": "187d2d0c_177a01f5",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 30
+      },
+      "revId": "b829c36f8e87f3fea30cb7271b998063690a4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
