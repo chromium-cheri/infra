@@ -130,6 +130,7 @@ class ShowFlakeTest(WaterfallTestCase):
             0,
         'impacted_cl_count_last_week':
             0,
+        'weekly_counts': [],
         'component':
             'Mock>Component',
         'test_location': {

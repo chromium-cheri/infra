@@ -117,6 +117,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             0,
         'impacted_cl_count_last_week':
             0,
+        'weekly_counts': [],
         'flake_issue': {
             'monorail_project':
                 'chromium',
@@ -266,6 +267,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             0,
         'impacted_cl_count_last_week':
             0,
+        'weekly_counts': [],
         'component':
             None,
         'test_location':
