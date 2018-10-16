@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "501796a5_a53dcd54",
+        "filename": "appengine/monorail/templates/tracker/issue-attachment-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-16T00:36:51Z",
+      "side": 1,
+      "message": "The attribute and value for mode here are a bit confusing. Can the key be renamed from mode to something more clear, and can the value make the purpose more obvious? If I understand correctly how about something like:\n\n  \u003cinput data-is-deleted\u003d\"true\"\n\nAnd then:\n\n  const isDeleted \u003d Boolean(input.dataset.isDeleted \u003d\u003d\u003d \u0027true\u0027);\n\n?",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba21b530_bc13894b",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-16T00:36:51Z",
+      "side": 1,
+      "message": "This could be:\n\n  delAttachmentElements.forEach(el \u003d\u003e {\n    ...\n  });",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d02e04d_6caddc2e",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-16T00:36:51Z",
+      "side": 1,
+      "message": "Nit: use single quotes",
+      "range": {
+        "startLine": 337,
+        "startChar": 30,
+        "endLine": 337,
+        "endChar": 31
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6adb344_99318dbd",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-16T00:36:51Z",
+      "side": 1,
+      "message": "You can access these like:\n\n  const localId \u003d event.target.dataset.local_id;",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 341,
+        "endChar": 75
+      },
+      "revId": "e5c903898852b652884064acd6ceaa4ead79b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
