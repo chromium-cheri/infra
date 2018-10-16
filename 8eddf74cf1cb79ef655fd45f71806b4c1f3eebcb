@@ -16,6 +16,24 @@
       "revId": "8eddf74cf1cb79ef655fd45f71806b4c1f3eebcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7cdd7a5_c408f2b4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app_prod.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-10-16T01:15:26Z",
+      "side": 1,
+      "message": "Just missed in the relevant CL. So it managed to sneak in here.",
+      "parentUuid": "f5ca3f34_e7a653a7",
+      "revId": "8eddf74cf1cb79ef655fd45f71806b4c1f3eebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
