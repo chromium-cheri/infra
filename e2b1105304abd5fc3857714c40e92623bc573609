@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256bf962_a0849917",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:19:13Z",
+      "side": 1,
+      "message": "I find that explicitly using given, when, then helps keep the parts focused under BDD practice.\n\n Given ...\n   When marking idle with a newer time\n     Then the update is applied\n\nEspecially, the action and assert parts should be distinct.\n\nexample https://github.com/smartystreets/goconvey/blob/master/examples/simple_example_test.go",
+      "revId": "e2b1105304abd5fc3857714c40e92623bc573609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd88223a_8cfc0440",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:19:13Z",
+      "side": 1,
+      "message": "Use given for state setup e.g.\n\n Given an empty state\n   Given a running worker is added\n     When marking idle with a newer time\n        Then ...\n     When marking idle with an older time\n        THen ...",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "e2b1105304abd5fc3857714c40e92623bc573609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6feb4505_54f5eb35",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:19:13Z",
+      "side": 1,
+      "message": "Echoing given, when, then\n\nEach of these assertions is a separate Then.  This makes regressions easier to understand, it\u0027ll look like\n\n Given ...\n   When notifying about an idle request with a newer time\n     OK   Then the request\u0027s worker should be deleted\n     FAIL Then the request should be requeued\n     OK   Then the request\u0027s confirmed time should be updated",
+      "revId": "e2b1105304abd5fc3857714c40e92623bc573609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee57819c_6e8c5913",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:19:13Z",
+      "side": 1,
+      "message": "It\u0027s better to describe the important qualities of the state rather than the exact ids and such\n\ne.g.\n\nGiven a state with a worker with a request and another newer idle worker",
+      "range": {
+        "startLine": 132,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 182
+      },
+      "revId": "e2b1105304abd5fc3857714c40e92623bc573609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
