@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "263d3a95_1d3428c0",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T18:31:16Z",
+      "side": 1,
+      "message": "Nit: why not make them using the same line?",
+      "range": {
+        "startLine": 522,
+        "startChar": 7,
+        "endLine": 522,
+        "endChar": 12
+      },
+      "revId": "ef0644c9a6d3b72a58d017cbaefd769a1b5b38d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
