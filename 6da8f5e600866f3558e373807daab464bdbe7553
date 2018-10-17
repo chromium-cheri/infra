@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4cd8ec0_1b5cd33e",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-17T18:50:59Z",
+      "side": 1,
+      "message": "This clearly works on your demo site, but I\u0027m surprised that the non-escaped \"[\" gets passed through EZT.",
+      "revId": "6da8f5e600866f3558e373807daab464bdbe7553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
