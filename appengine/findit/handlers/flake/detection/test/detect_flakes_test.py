@@ -5,21 +5,17 @@
 import mock
 import webapp2
 
-from google.appengine.api import app_identity
-
 from gae_libs.handlers.base_handler import BaseHandler
 from handlers.flake.detection import detect_flakes
 from waterfall.test.wf_testcase import WaterfallTestCase
-from services.flake_detection import detect_cq_false_rejection_flakes
 
 
 class DetectCQFalseRejectionFlakesCronJobTest(WaterfallTestCase):
-  app_module = webapp2.WSGIApplication(
-      [
-          ('/flake/detection/cron/detect-cq-false-rejection-flakes',
-           detect_flakes.DetectCQFalseRejectionFlakesCronJob),
-      ],
-      debug=True)
+  app_module = webapp2.WSGIApplication([
+      ('/flake/detection/cron/detect-cq-false-rejection-flakes',
+       detect_flakes.DetectCQFalseRejectionFlakesCronJob),
+  ],
+                                       debug=True)
 
   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
   def testTaskAddedToQueue(self, mocked_is_request_from_appself):
