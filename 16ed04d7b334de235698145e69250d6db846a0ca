@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e25652e_1ed67066",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-17T18:31:36Z",
+      "side": 1,
+      "message": "Just a thought: It might be useful to also allow yourself to convert a specific issue by specifying an issue ID or list of IDs.",
+      "revId": "16ed04d7b334de235698145e69250d6db846a0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f80e48d_c562fa06",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-17T18:31:36Z",
+      "side": 1,
+      "message": "Nit: please use single quotes throughout file.",
+      "revId": "16ed04d7b334de235698145e69250d6db846a0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
