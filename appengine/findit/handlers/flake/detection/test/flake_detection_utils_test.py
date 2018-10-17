@@ -67,7 +67,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     occurrence.put()
 
     occurrence2 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        flake_type=FlakeType.RETRY_WITH_PATCH,
         build_id=124,
         step_ui_name=step_ui_name,
         test_name=test_name,
@@ -154,7 +154,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                 'gerrit_cl_id': gerrit_cl_id
             },
                             {
-                                'flake_type': FlakeType.CQ_FALSE_REJECTION,
+                                'flake_type': FlakeType.RETRY_WITH_PATCH,
                                 'build_id': '124',
                                 'step_ui_name': step_ui_name,
                                 'test_name': test_name,
@@ -295,4 +295,4 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     }
 
     self.assertEqual(expected_flake_dict,
-                     flake_detection_utils.GetFlakeInformation(flake, 2))
+                     flake_detection_utils.GetFlakeInformation(flake, 1))
