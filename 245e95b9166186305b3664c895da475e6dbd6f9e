@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4868c7cd_28e85e79",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T17:42:06Z",
+      "side": 1,
+      "message": "Make it private? Seems that this method is ONLY used within this file.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 23
+      },
+      "revId": "245e95b9166186305b3664c895da475e6dbd6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a24af2_613f5a4e",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T17:42:06Z",
+      "side": 1,
+      "message": "I think previous code is more readable.",
+      "revId": "245e95b9166186305b3664c895da475e6dbd6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
