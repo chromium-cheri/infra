@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb162a44_9546e7ff",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-17T17:02:02Z",
+      "side": 1,
+      "message": "Let\u0027s shorten the name to FlagIssue().  I like shorter names.  And, although we usually refer to these issues as \"spam\", they really can include any kind of inappropriate, off-topic, or abusive content, even if there is no commercial intent.",
+      "revId": "3b071fd69ca9db0ce8f4568ef44e14785b2f6179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
