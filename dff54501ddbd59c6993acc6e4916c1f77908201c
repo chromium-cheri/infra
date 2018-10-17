@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5bbc0b2_1a3825ea",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-17T18:39:52Z",
+      "side": 1,
+      "message": "This is fine for now.  But, future developers will forget to do this, especially since they might be making a change in tsmon-client.js without looking here.   Please Add a TODO to consider replacing this with the git-style way of doing keyword expansion.  See:\nhttps://stackoverflow.com/questions/11534655/git-keyword-substitution-like-those-in-subversion\nand\nhttps://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitattributes.html",
+      "revId": "dff54501ddbd59c6993acc6e4916c1f77908201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
