@@ -403,8 +403,10 @@ class Support3ppApi(recipe_api.RecipeApi):
     """Returns the CIPD package name prefix (str), if any is set."""
     ret = self._package_prefix
     if not ret and self.m.runtime.is_experimental:
-      ret = 'experimental/3pp/'
-    return ret
+      ret = 'experimental/3pp'
+    ret = ret.strip('/')
+    assert ret, 'A non-empty package prefix is required.'
+    return ret + '/'
 
   @package_prefix.setter
   def package_prefix(self, prefix):
