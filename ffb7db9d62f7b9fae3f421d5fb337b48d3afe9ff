@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42563ab8_563fca2e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T19:35:21Z",
+      "side": 1,
+      "message": "I don\u0027t want to bikeshed this, so no action required, but I wanted to clarify my position.\n\nThis kind of checking an enum type should be a switch case since that fits better semantically, even if there\u0027s only one case handled.\n\nHowever, using switch case on a type enum in multiple places is a smell that the code should instead use dynamic dispatch of methods.\n\nSpecifically, the tradeoff is:\n\nif we\u0027re likely to add more types than methods, then dynamic dispatch is better since you only need to add a new type and methods, rather than adding the new case to every function that has such a switch case.\n\nIf we\u0027re likely to add more methods than types, then switch/case is better so we don\u0027t need to hunt down every type to add new methods to each one.",
+      "revId": "ffb7db9d62f7b9fae3f421d5fb337b48d3afe9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12732a3b_33c6f3d5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T19:35:21Z",
+      "side": 1,
+      "message": "Can be simplified:\n\n if initialCost \u003d\u003d nil {\n   initialCost \u003d vector.New()\n } else {\n   initialCost \u003d initialCost.Copy()\n }\n\nwe\u0027re mutating a copy of the pointer value, not what it\u0027s pointing at.",
+      "revId": "ffb7db9d62f7b9fae3f421d5fb337b48d3afe9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
