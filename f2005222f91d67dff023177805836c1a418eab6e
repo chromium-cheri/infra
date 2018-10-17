@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "0f3ba0ef_bda16769",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T21:26:54Z",
+      "side": 1,
+      "message": "My main concern was that \"we\u0027d want to detect retry with patch less frequent than cq false rejection\", but let\u0027s start a separate discussion for this and unblock this CL.",
+      "parentUuid": "e2ecb809_37c537e2",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79974d8_766b1501",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 2
