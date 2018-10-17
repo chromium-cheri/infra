@@ -21,7 +21,7 @@ DEPS = [
 PROPERTIES = {
   'GOOS': Property(),
   'GOARCH': Property(),
-  'package_prefix': Property(kind=str, default=''),
+  'package_prefix': Property(kind=str, default='prefix'),
   'load_dupe': Property(kind=bool, default=False),
 }
 
@@ -221,7 +221,7 @@ def GenTests(api):
     test = (api.test('integration_test_%s-%s' % (goos, goarch))
       + api.runtime(is_luci=True, is_experimental=True)
       + api.platform(plat_name, 64)  # assume all hosts are 64 bits.
-      + api.properties(GOOS=goos, GOARCH=goarch)
+      + api.properties(GOOS=goos, GOARCH=goarch, package_prefix='')
       + api.buildbucket.ci_build()
       + api.step_data('find package specs',
                       api.file.glob_paths([
