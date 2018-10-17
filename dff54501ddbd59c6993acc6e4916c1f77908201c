@@ -34,6 +34,24 @@
       "revId": "dff54501ddbd59c6993acc6e4916c1f77908201c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7447274_346a01df",
+        "filename": "appengine/monorail/static/jsm/client-logger.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-17T20:38:40Z",
+      "side": 1,
+      "message": "Creating bug and adding TODO.\n\nIf I understand, that would run into the same problem though where ts-mon.js could change and Monorail\u0027s version number wouldn\u0027t change, right?\n\nActually a way we can surefire solve this now is importing tsmon-client.js in a script tag before this file in master-footer-shared.ezt. It\u0027s a step backwards, but I think it\u0027s a more sustainable solution to the problem than this for now.",
+      "parentUuid": "363f63a9_b0367b67",
+      "revId": "dff54501ddbd59c6993acc6e4916c1f77908201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
