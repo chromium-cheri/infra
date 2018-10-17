@@ -19,6 +19,7 @@ import (
 	"github.com/xeipuuv/gojsonschema"
 	"golang.org/x/net/context"
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/log"
 )
 
 const (
@@ -83,6 +84,7 @@ func uploadHandler(w http.ResponseWriter, r *http.Request) {
 
 	err := putMetrics(ctx, r.Body)
 	if err != nil {
+		log.Errorf(ctx, "Could not write metrics: %v", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
