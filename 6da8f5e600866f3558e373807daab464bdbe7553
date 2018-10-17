@@ -16,6 +16,24 @@
       "revId": "6da8f5e600866f3558e373807daab464bdbe7553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4721363_dbf8bf19",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-17T19:29:25Z",
+      "side": 1,
+      "message": "... hope that\u0027s not because it\u0027s just matching on the first \u003cform\u003e tag since the selector got mangled after that part....",
+      "parentUuid": "e4cd8ec0_1b5cd33e",
+      "revId": "6da8f5e600866f3558e373807daab464bdbe7553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
