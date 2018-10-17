@@ -22,6 +22,47 @@
       "revId": "f2005222f91d67dff023177805836c1a418eab6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0523d077_d28f6b74",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:00:02Z",
+      "side": 1,
+      "message": "Why not just separate the functionality in this CL? I think we\u0027d want to detect retry with patch less frequent than cq false rejection.",
+      "parentUuid": "84c8de14_45c1d8d1",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79974d8_766b1501",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:00:02Z",
+      "side": 1,
+      "message": "I think the code on the left side is more readable.",
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
