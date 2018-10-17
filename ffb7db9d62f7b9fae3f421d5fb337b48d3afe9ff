@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c1ebce0_c108374c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T23:44:05Z",
+      "side": 1,
+      "message": "ACK. We\u0027re unlikely to add more cases. Also, given that Assignment is a proto that will be shared with caller of scheduler (not an interface that we can chose to implement with multiple different classes), dynamic dispatch isn\u0027t really an option here without a more fundamental change.",
+      "parentUuid": "42563ab8_563fca2e",
+      "revId": "ffb7db9d62f7b9fae3f421d5fb337b48d3afe9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12732a3b_33c6f3d5",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "ffb7db9d62f7b9fae3f421d5fb337b48d3afe9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e536f536_93c836f0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T23:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12732a3b_33c6f3d5",
+      "revId": "ffb7db9d62f7b9fae3f421d5fb337b48d3afe9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
