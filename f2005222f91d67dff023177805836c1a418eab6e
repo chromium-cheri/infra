@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84c8de14_45c1d8d1",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T02:33:53Z",
+      "side": 1,
+      "message": "Here I\u0027m using the same cron job to query and store occurrences from both flake types, because currently we also create bugs and trigger analyses in this job.\n\nI will make another change to separate the functionality of the cron jobs, in preparation for unified auto_actions. And then we can also separate cron jobs for different types of flake so that we can have the flexibility to query each type of flakes in different frequency (if wanted)",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
