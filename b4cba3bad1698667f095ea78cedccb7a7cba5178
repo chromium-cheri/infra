@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d9bd6f_38bf661e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:27:15Z",
+      "side": 1,
+      "message": "Use Given, When, Then format",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 87
+      },
+      "revId": "b4cba3bad1698667f095ea78cedccb7a7cba5178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0daef977_87a193d9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:27:15Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "b4cba3bad1698667f095ea78cedccb7a7cba5178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6e672e_70677138",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:27:15Z",
+      "side": 1,
+      "message": "Describe the important qualities of the state rather than an exact description of the state.\n\ne.g.\n\n  Given two running requests with different costs for an account that needs demotion\n     Given both requests are P0\n       When running scheduling once\n          Then the cheaper one should be demoted\n\ne.g.\n\ninstead of\n  \n  Given X\u003d1 and Y\u003d2\n\nbetter\n\n  Given X smaller than Y\n\nThe exact recharge rates aren\u0027t important for the feature being tested.  The costs can be jiggled and the code would still be testing the same code paths, so that detail isn\u0027t important.  The fact that there are two request however is important, the fact that the account needs demotion is important.",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 181
+      },
+      "revId": "b4cba3bad1698667f095ea78cedccb7a7cba5178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b26d56_24382076",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:27:15Z",
+      "side": 1,
+      "message": "already is redundant?",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "b4cba3bad1698667f095ea78cedccb7a7cba5178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c42848_f61ca2c0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-17T21:27:15Z",
+      "side": 1,
+      "message": "style: a nested Given is fine, it\u0027ll get reported as\n\n Given foo\n   Given bar\n     When ...\n       Then ...\n   Given spam\n     When ...\n       Then ...",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "b4cba3bad1698667f095ea78cedccb7a7cba5178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
