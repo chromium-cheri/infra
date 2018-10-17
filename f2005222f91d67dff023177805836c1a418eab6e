@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "e2ecb809_37c537e2",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T20:14:11Z",
+      "side": 1,
+      "message": "We definitely want to set another criteria on filing bugs and trigger analyses on \u0027retry with patch\u0027 flakes (not for any occurrences, I believe).\n\nAnd as you mentioned, the first priority is to detect and show the \u0027retry with patch\u0027 flakes, hence this CL.\n\nThe thing to argue is do we want to have one cron job to detect false rejects, file bugs and trigger analysis; whereas another should-be-similar job only detects \u0027retry-with-patch\u0027 flakes. I prefer no.",
+      "parentUuid": "7e27331d_08f88d25",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d79974d8_766b1501",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 2
