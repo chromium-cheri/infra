@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a000f4d9_d914b3a2",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T18:26:48Z",
+      "side": 1,
+      "message": "As I mentioned right now this cron job is doing more than just detect false positives.\n\nI think it will make more sense if I separate the functionality of filing bugs and triggering analyses first.\n\nI can hold this change and do the separation first\n\n+stgao, wdyt?",
+      "parentUuid": "0523d077_d28f6b74",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d79974d8_766b1501",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 2
@@ -63,6 +87,24 @@
       "revId": "f2005222f91d67dff023177805836c1a418eab6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ee26ad_6de59587",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T18:26:48Z",
+      "side": 1,
+      "message": "make format did this ... Changed to a more readable format.",
+      "parentUuid": "d79974d8_766b1501",
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
