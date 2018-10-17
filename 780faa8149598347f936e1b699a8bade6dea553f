@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ae39665_3f330af4",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:59:25Z",
+      "side": 1,
+      "message": "nits: I think this name is a little bit inaccurate, it feels like it\u0027s tracking counts for each week. Maybe flake_counts_last_week?\n\nAny case, please add a comment.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "780faa8149598347f936e1b699a8bade6dea553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e458d08_2685dd2f",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:59:25Z",
+      "side": 1,
+      "message": "Maybe just flake_type?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "780faa8149598347f936e1b699a8bade6dea553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c60348_bc458ef2",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:59:25Z",
+      "side": 1,
+      "message": "Does it mean that we\u0027ll start by just combining the two types of flakes into one column?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "780faa8149598347f936e1b699a8bade6dea553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab24b5f9_f6788876",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:59:25Z",
+      "side": 1,
+      "message": "_UpdateFlakeCounts?",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "780faa8149598347f936e1b699a8bade6dea553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
