@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08c768db_64a4e18a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c35cc94_9e70b331",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b58ca78_31d4dcdc",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -45,6 +69,30 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b975828_bf3c0611",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "It\u0027s used in two places, and is non-trivial enough that I don\u0027t want to duplicate it. (in particular, it uses the correct definition of \"older\", which is based on the newest timestamp of either the worker or the task it is running.\n\nHaving this method (whose name is pretty self explanatory) makes the code in both of its call sites more readable.",
+      "parentUuid": "3b58ca78_31d4dcdc",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "491e0d37_d069a787",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "787c7504_37a596f6",
+      "range": {
+        "startLine": 96,
+        "startChar": 35,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b72a7b31_f0be3bb6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "70b0908d_a9c5bcc7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72a7b31_f0be3bb6",
+      "range": {
+        "startLine": 98,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67e629c6_98501c76",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -108,6 +204,24 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edbd8c11_0e6b99c1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "can\u0027t, \n\nscheduler/state.go:104:2: not enough arguments to return\n\napparently dictionaries are magic, and unless you unwrap both return values then it only returns one.",
+      "parentUuid": "67e629c6_98501c76",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "470d1cad_6b62c74b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2eb47a8_cd115060",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 8
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35da5d43_b9f20f5c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -154,6 +292,30 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c073d0_b45c197d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "The caller to updateRequest already checks for staleness of request, so we shouldn\u0027t be entering this method anyway if the update was a backwards one.\n\nStill, I prefer not to have any methods directly modifying ConfirmedTime on a request or Worker, and have only confirm() do those mutations. Putting a forward-in-time check makes it safer to call from multiple places, including ones that aren\u0027t already within a staleness check. That said, I\u0027ve already changed one other location that was directly modifying ConfirmedTame into a caller to confirm()",
+      "parentUuid": "35da5d43_b9f20f5c",
+      "range": {
+        "startLine": 114,
+        "startChar": 10,
+        "endLine": 114,
+        "endChar": 17
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "7eeb497c_f72eee62",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "No, this check could be True in the allegedWorkerID \u003d\u003d workerID case, in which case we want to do what we did above (confirm on both request and worker) rather than just return.",
+      "parentUuid": "e7cb0a3b_2316aad8",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dcbbf19_d6656730",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "726a892c_e24d215e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dcbbf19_d6656730",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bc7dd50_4c938c85",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 32
@@ -217,6 +427,24 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b681aea_7206b5be",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "this might delete the worker with ID \"allegedWorkerID\", but not the worker with id workerID. They are two separate inconsistencies to address.\n\ni.e. if we thought r1 was running on w1 and that w2 was idle, but we got notified that r1 was running on w2, then we want to delete both w1 and w2. (there\u0027s also a test case covering this).",
+      "parentUuid": "7bc7dd50_4c938c85",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "f650c8b3_f80c8422",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Will take as follow-up.",
+      "parentUuid": "a4b20aac_c896f9a5",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 14
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973e471c_18c78665",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
         "patchSetId": 32
@@ -263,6 +515,30 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056eaca2_99a9b38e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Cleaned up so the test cases are all at the same scope/nesting level, and don\u0027t rely on side effects from eachother.\n\nI believe the shared setup code is in line with the intent of goconvey, and Reset isn\u0027t really suitable for setup code (it is only called after each case, rather than before).",
+      "parentUuid": "973e471c_18c78665",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "4af75bb9_6a9696d8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e78c22_c6cd4748",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd44fc1b_04d6e470",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
         "patchSetId": 32
@@ -303,6 +603,24 @@
       "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f074a7c_efe2adda",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-17T01:29:39Z",
+      "side": 1,
+      "message": "unified this with the other MarkIdle test case, and reworded.",
+      "parentUuid": "fd44fc1b_04d6e470",
+      "revId": "4dc4d52c6fe0cc0e7c2464a58f2ec9e6a9b5274a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
