@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7e27331d_08f88d25",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-17T18:39:50Z",
+      "side": 1,
+      "message": "\u003e\u003e I think it will make more sense if I separate the functionality of filing bugs and triggering analyses first.\nI\u0027m not sure about the necessity, I think the first priority is to store them and show them on the UI, filing bugs and triggering analyses are less important as of now, besides, I think there are still some open questions regarding filing bugs and triggering analyses for retry with patch flakes. For example: do we want to file bugs at all? Should we trigger analysis for all occurrences of retry with patch flakes? How many are there? Is Analyzer able to handle that many?",
+      "parentUuid": "a000f4d9_d914b3a2",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "f2005222f91d67dff023177805836c1a418eab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d79974d8_766b1501",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 2
