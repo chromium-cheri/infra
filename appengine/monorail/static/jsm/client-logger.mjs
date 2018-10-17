@@ -2,8 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Append version to bust cache. Update whenever the file changes.
+// $ sha256sum ../../crdx/chopsui/tsmon-client.js | head -c 10
+import '/bower_components/chopsui/tsmon-client.js?version=6cbfed4d7b';
+
 // tsmon-client.js exports its classes onto window.chops.tsmon.
-import '/bower_components/chopsui/tsmon-client.js';
 const TSMonClient = window.chops.tsmon.TSMonClient;
 
 /*
