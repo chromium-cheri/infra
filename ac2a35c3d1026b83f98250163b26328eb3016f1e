@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "519d8625_51bb79c7",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-17T23:13:08Z",
+      "side": 1,
+      "message": "how about also add \"(No findings)\" or \"(unknown culprit)\" or \"(unreproducible or low-flakiness)\" or something similar after the link depending on the sample analysis\u0027 outcome? Just an observation I\u0027ve had is people don\u0027t like clicking around through links so we should surface as much information that\u0027s already available in 1 place where possible",
+      "range": {
+        "startLine": 62,
+        "startChar": 149,
+        "endLine": 62,
+        "endChar": 153
+      },
+      "revId": "ac2a35c3d1026b83f98250163b26328eb3016f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
