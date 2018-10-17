@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/jsm/client-logger.js"></script>
+
+<script type="module">
+suite('ClientLogger', () => {
+  var cl;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+    };
+    cl = new ClientLogger();
+  });
+
+  teardown(() => {
+    delete window.CS_env;
+  });
+
+  suite('constructor', () => {
+    test('sets up navigationTimingMetric', () => {
+      const name = 'monorail/frontend/navigation_timing/dom_content_loaded';
+      assert.equal(name, cl.navigationTimingMetric.name);
+      assert.equal(2, cl.navigationTimingMetric.info.Fields.size);
+    });
+  });
+
+  suite('recordPageLoadTiming', () => {
+    test('sends a page timing metric if on the right page', () => {
+      cl.getPageTypeFromPath = () => ('issue_detail');
+      cl.navigationTimingMetric.add = sinon.spy();
+      cl.recordPageLoadTiming();
+
+      assert.isTrue(cl.navigationTimingMetric.add.called);
+    });
+  });
+
+  suite('getPageTypeFromPath', () => {
+    test('does not recognize a random path', () => {
+      const actual = cl.getPageTypeFromPath('/rutabaga');
+      assert.equal(null, actual);
+    });
+
+    test('recognizes issue list page', () => {
+      const pathname = '/p/rutabaga/issues/list';
+      const actual = cl.getPageTypeFromPath(pathname);
+      assert.equal('issue_list', actual);
+    });
+
+    test('recognizes issue detail page', () => {
+      const pathname = '/p/rutabaga/issues/detail';
+      const actual = cl.getPageTypeFromPath(pathname);
+      assert.equal('issue_detail', actual);
+    });
+  });
+
+  test('generateClientId', () => {
+    const clientID = ClientLogger.generateClientId();
+    const clientIDNum = parseInt(clientID, 32);
+    assert.isAtLeast(clientIDNum, 0);
+    assert.isAtMost(clientIDNum, Math.pow(2, 32));
+  });
+});
+</script>

@@ -1,10 +1,7 @@
 // Copyright 2018 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-// tsmon-client.js exports its classes onto window.chops.tsmon.
-import '/bower_components/chopsui/tsmon-client.js';
-const TSMonClient = window.chops.tsmon.TSMonClient;
+import MonorailTSMon from './ts-mon.js';
 
 /*
 ClientLogger is a JavaScript library for tracking events with Google Analytics
@@ -47,38 +44,7 @@ This would record the following metrics:
 export class ClientLogger {
   constructor(category) {
     this.category = category;
-    this.ts_mon = new TSMonClient('/_/jstsmon.do', window.CS_env.token);
-    this._clientId = ClientLogger.generateClientId();
-
-    const standardFields = new Map([
-      ['client_id', TSMonClient.stringField('client_id')]
-    ]);
-    this.metrics = [
-      {
-        category: 'issues',
-        eventName: 'issue-update',
-        metric: this.ts_mon.cumulativeDistribution(
-          'monorail/frontend/issue_update_latency',
-          'Latency between issue update form submit and issue detail page load.',
-          null, standardFields),
-      },
-      {
-        category: 'issues',
-        eventName: 'new-issue',
-        metric: this.ts_mon.cumulativeDistribution(
-          'monorail/frontend/issue_create_latency',
-          'Latency between issue entry form submit and issue detail page load.',
-          null, standardFields),
-      },
-      {
-        category: 'autocomplete',
-        eventName: 'populate-options',
-        metric: this.ts_mon.cumulativeDistribution(
-          'monorail/frontend/autocomplete_populate_latency',
-          'Latency between page load and autocomplete options loading.',
-          null, standardFields),
-      },
-    ];
+    this.ts_mon = new MonorailTSMon();
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
@@ -227,15 +193,7 @@ export class ClientLogger {
         });
       }
 
-      const metricFields = new Map(Object.entries({
-        'client_id': this._clientId,
-      }));
-      for (let metric of this.metrics) {
-        if (this.category === metric.category
-            && eventName === metric.eventName) {
-          metric.metric.add(elapsed, metricFields);
-        }
-      }
+      this.ts_mon.recordUserTiming(this.category, eventName, elapsed);
 
       delete this.startedEvents[eventName];
     }
@@ -243,33 +201,6 @@ export class ClientLogger {
         JSON.stringify(this.startedEvents);
 
     this.logEvent(`${eventName}-end`, eventLabel);
-  }
-
-  static generateClientId() {
-    /**
-     * Returns a random string used as the client_id field in ts_mon metrics.
-     *
-     * Rationale:
-     * If we assume Monorail has sustained 40 QPS, assume every request
-     * generates a new ClientLogger (likely an overestimation), and we want
-     * the likelihood of a client ID collision to be 0.01% for all IDs
-     * generated in any given year (in other words, 1 collision every 10K
-     * years), we need to generate a random string with at least 2^30 different
-     * possible values (i.e. 30 bits of entropy, see log2(d) in Wolfram link
-     * below). Using an unsigned integer gives us 32 bits of entropy, more than
-     * enough.
-     *
-     * Returns:
-     *   A string (the base-32 representation of a random 32-bit integer).
-
-     * References:
-     * - https://en.wikipedia.org/wiki/Birthday_problem
-     * - https://www.wolframalpha.com/input/?i=d%3D40+*+60+*+60+*+24+*+365,+p%3D0.0001,+n+%3D+sqrt(2d+*+ln(1%2F(1-p))),+d,+log2(d),+n
-     * - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toString
-     */
-    const randomvalues = new Uint32Array(1);
-    window.crypto.getRandomValues(randomvalues);
-    return randomvalues[0].toString(32);
   }
 }
 
