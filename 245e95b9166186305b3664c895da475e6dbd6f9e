@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "823a2bc3_563344a6",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-17T22:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4868c7cd_28e85e79",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 23
+      },
+      "revId": "245e95b9166186305b3664c895da475e6dbd6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2a24af2_613f5a4e",
         "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "245e95b9166186305b3664c895da475e6dbd6f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93d94fe_59fb1da8",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-17T22:11:48Z",
+      "side": 1,
+      "message": "Seems to be what the formatter insists on, but I\u0027ll revert it manually.",
+      "parentUuid": "f2a24af2_613f5a4e",
+      "revId": "245e95b9166186305b3664c895da475e6dbd6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
