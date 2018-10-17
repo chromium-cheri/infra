@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f92f90d0_56c6cf19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T20:08:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "881c7d72_eb301697",
+      "range": {
+        "startLine": 11,
+        "startChar": 132,
+        "endLine": 11,
+        "endChar": 162
+      },
+      "revId": "bf910b179150a9ed7c0a680a54f7c0e7c6f859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563f5d80_0adb19e5",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-15T22:56:19Z",
       "side": 1,
       "message": "optional: is there a reason for using dict form and not just returning the entities themselves? It seems this is in preparation for the handler to display, but IMO the conversion should be done as late as possible. I believe each ndb entity has a .to_dict() method that should give you these values for free",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 7
+      },
+      "revId": "bf910b179150a9ed7c0a680a54f7c0e7c6f859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebb619a_afd7f463",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T20:08:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes much difference. And I only need limited information on culprits and analysis - I only need to link them, but not display detailed information.",
+      "parentUuid": "563f5d80_0adb19e5",
       "range": {
         "startLine": 151,
         "startChar": 6,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "92ef6a0d_cf6f435a",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T20:08:49Z",
+      "side": 1,
+      "message": "This part can only be reached if there is no culprit at all.",
+      "parentUuid": "a9809bc2_7ac9d45a",
+      "revId": "bf910b179150a9ed7c0a680a54f7c0e7c6f859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "391eff2d_dbbc3fc4",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2018-10-15T22:56:19Z",
       "side": 1,
       "message": "same here, why not just use the analysis directly?",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 167,
+        "endChar": 67
+      },
+      "revId": "bf910b179150a9ed7c0a680a54f7c0e7c6f859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2465e3e6_d29ebffa",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-17T20:08:49Z",
+      "side": 1,
+      "message": "I only need analysis\u0027 status and it\u0027s urlsafe_key. I don\u0027t think it makes sense to use the who analysis.",
+      "parentUuid": "391eff2d_dbbc3fc4",
       "range": {
         "startLine": 166,
         "startChar": 17,
