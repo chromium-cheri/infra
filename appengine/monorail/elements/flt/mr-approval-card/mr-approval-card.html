@@ -43,6 +43,14 @@
         --approval-bg-color: hsl(5, 60%, 92%);
         --approval-accent-color: hsl(357, 100%, 39%);
       }
+      h2 {
+        margin: 0;
+        padding: 0;
+        display: inline;
+        font-weight: inherit;
+        font-size: inherit;
+        line-height: inherit;
+      }
       h3 {
         display: flex;
         justify-content: space-between;
@@ -108,9 +116,9 @@
         box-sizing: border-box;
       }
     </style>
-    <button class="header" on-click="toggleCard" aria-expanded$="[[opened]]">
+    <button class="header" on-click="toggleCard" aria-expanded$="[[_toString(opened)]]">
       <iron-icon class="expand-icon" icon="[[_expandIcon]]"></iron-icon>
-      [[fieldName]]
+      <h2>[[fieldName]]</h2>
       <span class="status">
         <iron-icon class="status-icon" icon=[[_statusIcon]]></iron-icon>
         [[_status]]
@@ -144,7 +152,7 @@
           <mr-comment-content content="[[_survey.content]]"></mr-comment-content>
         </div>
       </mr-inline-editor>
-      <h3>Approval comments / Changelog</h3>
+      <h3 class="medium-heading">Approval comments / Changelog</h3>
       <mr-comments
         comments="[[_comments]]"
         on-submit-comment="[[_onSubmitComment]]"
