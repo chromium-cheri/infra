@@ -34,6 +34,24 @@
       "revId": "6da8f5e600866f3558e373807daab464bdbe7553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc197d7_61a46774",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-18T00:02:12Z",
+      "side": 1,
+      "message": "Weird. It looks like it gets through ezt just fine. /shrug",
+      "parentUuid": "b4721363_dbf8bf19",
+      "revId": "6da8f5e600866f3558e373807daab464bdbe7553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
