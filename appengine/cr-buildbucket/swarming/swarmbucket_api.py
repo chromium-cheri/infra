@@ -120,8 +120,8 @@ class SwarmbucketApi(remote.Service):
       bucket_ids = [bid for bid in bucket_ids if bid]
       # Filter out inaccessible ones.
       bucket_ids = [
-          bid for bid, can in
-          utils.async_apply(bucket_ids, user.can_access_bucket_async) if can
+          bid for bid, can in utils
+          .async_apply(bucket_ids, user.can_access_bucket_async) if can
       ]
     else:
       # Buckets were not specified explicitly.
