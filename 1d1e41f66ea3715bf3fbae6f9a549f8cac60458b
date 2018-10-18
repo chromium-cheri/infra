@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "286fa0da_4605536d",
+        "filename": "packages/infra_libs/infra_libs/luci_auth.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-18T00:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac5038b_d39cfe55",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d7a7fcb_648f645a",
         "filename": "packages/infra_libs/infra_libs/luci_auth.py",
         "patchSetId": 2
@@ -63,6 +87,24 @@
       "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3dc717_7236637e",
+        "filename": "packages/infra_libs/infra_libs/luci_auth.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-18T00:14:20Z",
+      "side": 1,
+      "message": "This is all \u0027inherited\u0027 fields. It\u0027s API contract of OAuth2Credentials._refresh to override them as far as I can tell. I hate oauth2client...\n\nAdded pylint disable.",
+      "parentUuid": "fa2725bb_89af2af7",
+      "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
