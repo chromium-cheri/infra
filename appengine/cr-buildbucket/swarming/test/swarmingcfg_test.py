@@ -121,6 +121,22 @@ class ProjectCfgTest(testing.AppengineTestCase):
 
     test([], ['$recipe_engine/runtime:{"unrecognized_is_fine": 1}'], [])
 
+    test(
+        properties=[json.dumps({
+          'foo': 'bar',
+          'int': 1,
+        })],
+        properties_j=[],
+        expected_errors=[],
+    )
+    test(
+        properties=['{invalid json}'],
+        properties_j=[],
+        expected_errors=[
+            'properties: Expecting property name: line 1 column 2 (char 1)',
+        ],
+    )
+
   def test_bad(self):
     self.cfg_test(
         '''
