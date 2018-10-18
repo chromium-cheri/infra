@@ -90,13 +90,13 @@ func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 }
 
 var createAdaptClient = stiface.AdaptClient
-var createClient = storage.NewClient
 
 // getFile fetches GCS upload file.
 func getFile(ctx context.Context, filename string, bucketID string) (*ninjalog.NinjaLog, error) {
 	// Creates a client.
-	client, err := createClient(ctx)
+	client, err := storage.NewClient(ctx)
 	if err != nil {
+		fmt.Printf("client error: %v\n", err)
 		log.Errorf(ctx, "failed to create client: %v", err)
 		return nil, err
 	}

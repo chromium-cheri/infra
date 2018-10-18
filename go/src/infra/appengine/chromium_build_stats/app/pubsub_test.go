@@ -8,8 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"google.golang.org/api/option"
-
 	"cloud.google.com/go/storage"
 	"github.com/GoogleCloudPlatform/google-cloud-go-testing/storage/stiface"
 	"golang.org/x/net/context"
@@ -145,13 +143,6 @@ func (r reader) Read(b []byte) (int, error) {
 
 func TestGetFile(t *testing.T) {
 	ctx := context.Background()
-	originalCreateClient := createClient
-	defer func() {
-		createClient = originalCreateClient
-	}()
-	createClient = func(ctx context.Context, opts ...option.ClientOption) (*storage.Client, error) {
-		return &storage.Client{}, nil
-	}
 
 	originalCreateAdaptClient := createAdaptClient
 	defer func() {
