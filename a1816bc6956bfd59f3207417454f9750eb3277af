@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d11397b_273964d2",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-18T00:42:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this would work.\n\nOutput of _generate_assertion is expected to be a signed JWT token, not an access token. It is then passed to /token endpoint, see e.g. https://cs.chromium.org/chromium/tools/depot_tools/third_party/oauth2client/client.py?q\u003dAssertionCredentials\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d859\n\nI think you may need something similar to https://chromium.googlesource.com/infra/infra/+/be8003a9b4b25541e9e77abea3577ce23535484e/packages/infra_libs/infra_libs/luci_auth.py#104 (except implement _refresh differently).",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 25
+      },
+      "revId": "a1816bc6956bfd59f3207417454f9750eb3277af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
