@@ -40,6 +40,9 @@ class ProjectCfgTest(unittest.TestCase):
       protobuf.text_format.Merge(expected_builder_text, expected)
       self.assertEqual(builder, expected)
 
+    def prop_string(props):
+      return json.dumps(json.dumps(props, sort_keys=True))
+
     test(
         '''
         buckets {
@@ -95,8 +98,7 @@ class ProjectCfgTest(unittest.TestCase):
         recipe {
           repository: "https://example.com/repo"
           name: "recipe"
-          properties_j: "predefined-property:\\\"x\\\""
-          properties_j: "predefined-property-bool:true"
+          properties: %s
         }
         caches {
           name: "a"
@@ -110,7 +112,10 @@ class ProjectCfgTest(unittest.TestCase):
           name: "git_chromium"
           path: "git_cache"
         }
-      '''
+      ''' % prop_string({
+        'predefined-property': 'x',
+        'predefined-property-bool': True,
+      })
     )
 
     # Diamond merge.
@@ -142,9 +147,6 @@ class ProjectCfgTest(unittest.TestCase):
               properties: "p1:base"
               properties: "p2:base"
               properties: "p3:base"
-              properties_j: "pj1:\\\"base\\\""
-              properties_j: "pj2:\\\"base\\\""
-              properties_j: "pj3:\\\"base\\\""
             }
           }
           builder_mixins {
@@ -167,7 +169,6 @@ class ProjectCfgTest(unittest.TestCase):
               repository: "https://example.com/first"
               name: "first"
               properties: "p2:first"
-              properties_j: "pj2:\\\"first\\\""
             }
           }
           builder_mixins {
@@ -183,10 +184,6 @@ class ProjectCfgTest(unittest.TestCase):
             recipe {
               name: "second"
               properties: "p3:second"
-              # Unset p2 and p2j
-              properties_j: "p2:null"
-              properties_j: "pj2:null"
-              properties_j: "pj3:\\\"second\\\""
             }
           }
           buckets {
@@ -200,7 +197,8 @@ class ProjectCfgTest(unittest.TestCase):
               }
             }
           }
-        ''', '''
+        ''',
+        '''
           name: "builder"
           dimensions: "60:d4:base"
           dimensions: "d1:base"
@@ -227,14 +225,13 @@ class ProjectCfgTest(unittest.TestCase):
           recipe {
             repository: "https://example.com/first"
             name: "second"
-            properties_j: "p1:\\\"base\\\""
-            properties_j: "p2:\\\"first\\\""
-            properties_j: "p3:\\\"second\\\""
-            properties_j: "pj1:\\\"base\\\""
-            properties_j: "pj2:\\\"first\\\""
-            properties_j: "pj3:\\\"second\\\""
+            properties: %s
           }
-        '''
+        ''' % prop_string({
+            'p1': 'base',
+            'p2': 'base',
+            'p3': 'second',
+        }),
     )
 
     # builder_defaults, a builder_defaults mixin and a builder mixin.
