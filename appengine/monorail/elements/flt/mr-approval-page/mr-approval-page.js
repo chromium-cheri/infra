@@ -51,6 +51,12 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: String,
         observer: '_userChanged',
       },
+      _boundOnHashChange: {
+        type: Function,
+        value: function() {
+          return this._onHashChange.bind(this);
+        },
+      },
       _user: {
         type: String,
         statePath: 'user',
@@ -67,6 +73,21 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       '_issueIdChanged(issueId, projectName)',
       '_routeChanged(routeData, queryParams)',
     ];
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    window.addEventListener('hashchange', this._boundOnHashChange);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    window.removeEventListener('hashchange', this._boundOnHashChange);
+  }
+
+  _onHashChange() {
+    console.log("FSDF");
+    console.log(location.hash);
   }
 
   _projectNameChanged(projectName) {

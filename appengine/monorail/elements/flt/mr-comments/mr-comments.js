@@ -1,15 +1,15 @@
 'use strict';
 
 /**
- * `<mr-compact-comments>`
+ * `<mr-comments>`
  *
  * Display Monorail comments in a dense and compact way. Currently used by the
  * feature launch tracking page.
  *
  */
-class MrCompactComments extends Polymer.Element {
+class MrComments extends Polymer.Element {
   static get is() {
-    return 'mr-compact-comments';
+    return 'mr-comments';
   }
 
   static get properties() {
@@ -21,11 +21,6 @@ class MrCompactComments extends Polymer.Element {
       comments: {
         type: Array,
         value: [],
-      },
-      onSubmitComment: Function,
-      user: {
-        type: String,
-        value: 'you@google.com',
       },
       _commentsHidden: {
         type: Boolean,
@@ -40,8 +35,6 @@ class MrCompactComments extends Polymer.Element {
         value: false,
         computed: '_computeHideToggle(_commentsHiddenCount)',
       },
-      _newCommentText: String,
-      _newCommentFiles: Array,
     };
   }
 
@@ -70,15 +63,8 @@ class MrCompactComments extends Polymer.Element {
     return count == 1 ? baseWord : pluralWord;
   }
 
-  _submitComment() {
-    if (this.onSubmitComment) {
-      this.onSubmitComment(this._newCommentText, this._newCommentFiles);
-    }
-    this.$.commentText.value = '';
-  }
-
   _showDiff(comment) {
     return comment.descriptionNum || comment.amendments;
   }
 }
-customElements.define(MrCompactComments.is, MrCompactComments);
+customElements.define(MrComments.is, MrComments);
