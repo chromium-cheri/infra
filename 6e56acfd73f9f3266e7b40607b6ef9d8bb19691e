@@ -16,6 +16,24 @@
       "revId": "6e56acfd73f9f3266e7b40607b6ef9d8bb19691e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3523da88_5ea901aa",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-18T22:10:36Z",
+      "side": 1,
+      "message": "I deleted this. Thanks! Meant to try adding this stuff in a later CL.",
+      "parentUuid": "07e7d11c_ff1448ae",
+      "revId": "6e56acfd73f9f3266e7b40607b6ef9d8bb19691e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
