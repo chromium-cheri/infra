@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0b38336_799082fd",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-18T21:36:18Z",
+      "side": 1,
+      "message": "Since this is just one line and no other code is using it. I\u0027ll keep it here. Changed the way to generate the url.",
+      "parentUuid": "d70d9b2f_a4041176",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 70
+      },
+      "revId": "4113df5a96b549daa3a7652a5efb064bb7e0dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54ccacd5_874d4eae",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4113df5a96b549daa3a7652a5efb064bb7e0dd1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529db5c8_98e6246f",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-18T21:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ccacd5_874d4eae",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "4113df5a96b549daa3a7652a5efb064bb7e0dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
