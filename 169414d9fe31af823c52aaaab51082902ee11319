@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "51aac9ee_6a85b899",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-18T17:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e98ae2cd_574ae80f",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "169414d9fe31af823c52aaaab51082902ee11319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74a3c211_936e41b8",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 1
@@ -81,6 +105,24 @@
       "revId": "169414d9fe31af823c52aaaab51082902ee11319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb4b1d5_47423167",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-10-18T17:26:55Z",
+      "side": 1,
+      "message": "Sorry for the confusion, I was more of wondering if users would like to see some samples of retry-with-patch flakes when cq-false-rejection flakes have hit the limit.\n\nIt\u0027s not a real concern as of now because the #false-rejection-flakes are way below the limit, but it is a valid question to think about and it still applies when hidden flakes are added.",
+      "parentUuid": "29f9ab91_fa569929",
+      "revId": "169414d9fe31af823c52aaaab51082902ee11319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
