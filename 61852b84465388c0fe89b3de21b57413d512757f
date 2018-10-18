@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d06228c_11964bd7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-18T00:20:13Z",
+      "side": 1,
+      "message": "s/given/when/ since this is an action whose results you\u0027re testing, given is for setup only.\n\n(Ideally, you don\u0027t then go on and test more actions (nested whens), but it works out better here so eh)",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "61852b84465388c0fe89b3de21b57413d512757f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c91d26_f3322fa8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-18T00:20:13Z",
+      "side": 1,
+      "message": "s//then the worker should be added to the state\n\nless ambiguous",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "61852b84465388c0fe89b3de21b57413d512757f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee00e594_a5a32ed2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-18T00:20:13Z",
+      "side": 1,
+      "message": "Regular English preferred, then *the* update is applied",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "61852b84465388c0fe89b3de21b57413d512757f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e926f343_faac737b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-18T00:20:13Z",
+      "side": 1,
+      "message": "test separately",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 45
+      },
+      "revId": "61852b84465388c0fe89b3de21b57413d512757f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b146b87c_d06d93db",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-18T00:20:13Z",
+      "side": 1,
+      "message": "The mention of notify call should be a part of the when statements, not the given test fixture",
+      "range": {
+        "startLine": 156,
+        "startChar": 109,
+        "endLine": 156,
+        "endChar": 172
+      },
+      "revId": "61852b84465388c0fe89b3de21b57413d512757f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
