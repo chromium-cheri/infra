@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac5038b_d39cfe55",
+        "filename": "packages/infra_libs/infra_libs/luci_auth.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-18T00:06:12Z",
+      "side": 1,
+      "message": "a\nthough with plural credentialS it makes not much sense",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7a7fcb_648f645a",
+        "filename": "packages/infra_libs/infra_libs/luci_auth.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-18T00:06:12Z",
+      "side": 1,
+      "message": "LOL",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 48
+      },
+      "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2725bb_89af2af7",
+        "filename": "packages/infra_libs/infra_libs/luci_auth.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-18T00:06:12Z",
+      "side": 1,
+      "message": "\u003e Attribute \u0027access_token\u0027 defined outside __init__.\n\u003e To disable, add: # pylint: disable\u003dattribute-defined-outside-init\n\nIMO, a good idea, in case somebody forks/inherits and/or adds methods to your class. Please Fix",
+      "parentUuid": "f3c9b8b3_a62fe863",
+      "revId": "1d1e41f66ea3715bf3fbae6f9a549f8cac60458b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
