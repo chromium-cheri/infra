@@ -21,42 +21,42 @@ function TKR_onload() {
   _ac_install();
 
   _ac_register(function (input, event) {
-     if (input.id.startsWith('hotlists')) return TKR_hotlistsStore;
-     if (input.id.startsWith('search')) return TKR_searchStore;
-     if (input.id.startsWith('query_') || input.id.startsWith('predicate_'))
-       return TKR_projectQueryStore;
-     if (input.id.startsWith('cmd')) return TKR_quickEditStore;
-     if (input.id.startsWith('label')) return TKR_labelStore;
-     if (input.id.startsWith('component')) return TKR_componentListStore;
-     if (input.id.startsWith('status')) return TKR_statusStore;
-     if (input.id.startsWith('member')) return TKR_memberListStore;
-     if (input.id == 'admin_names_editor') return TKR_memberListStore;
-     if (input.id.startsWith('owner')) return TKR_ownerStore;
-     if (input.name == 'needs_perm' || input.name == 'grants_perm') {
-       return TKR_customPermissionsStore;
-     }
-     if (input.id == 'owner_editor') return TKR_ownerStore;
-     if (input.className.indexOf('userautocomplete') != -1) {
-       var customFieldIDStr = input.name;
-       var uac = TKR_userAutocompleteStores[customFieldIDStr];
-       if (uac) return uac;
-       return TKR_ownerStore;
-     }
-     if (input.className.indexOf('autocomplete') != -1) {
-       return TKR_autoCompleteStore;
-     }
-     if (input.id.startsWith('copy_to') || input.id.startsWith('move_to') ||
-         input.id.startsWith('new_savedquery_projects') ||
-         input.id.startsWith('savedquery_projects')) {
-       return TKR_projectStore;
-     }
-   });
+    if (input.id.startsWith('hotlists')) return TKR_hotlistsStore;
+    if (input.id.startsWith('search')) return TKR_searchStore;
+    if (input.id.startsWith('query_') || input.id.startsWith('predicate_'))
+      return TKR_projectQueryStore;
+    if (input.id.startsWith('cmd')) return TKR_quickEditStore;
+    if (input.id.startsWith('label') || input.dataset.acType === 'label') return TKR_labelStore;
+    if (input.id.startsWith('component') || input.dataset.acType === 'component') return TKR_componentListStore;
+    if (input.id.startsWith('status')) return TKR_statusStore;
+    if (input.id.startsWith('member') || input.dataset.acType === 'member') return TKR_memberListStore;
+    if (input.id == 'admin_names_editor') return TKR_memberListStore;
+    if (input.id.startsWith('owner')) return TKR_ownerStore;
+    if (input.name == 'needs_perm' || input.name == 'grants_perm') {
+      return TKR_customPermissionsStore;
+    }
+    if (input.id == 'owner_editor' || input.dataset.acType === 'owner') return TKR_ownerStore;
+    if (input.className.indexOf('userautocomplete') != -1) {
+      var customFieldIDStr = input.name;
+      var uac = TKR_userAutocompleteStores[customFieldIDStr];
+      if (uac) return uac;
+      return TKR_ownerStore;
+    }
+    if (input.className.indexOf('autocomplete') != -1) {
+      return TKR_autoCompleteStore;
+    }
+    if (input.id.startsWith('copy_to') || input.id.startsWith('move_to') ||
+        input.id.startsWith('new_savedquery_projects') ||
+        input.id.startsWith('savedquery_projects')) {
+      return TKR_projectStore;
+    }
+  });
 
- _PC_Install();
- TKR_allColumnNames = _allColumnNames;
- TKR_labelFieldIDPrefix = _lfidprefix;
- TKR_allOrigLabels = _allOrigLabels;
- TKR_initialFormValues = TKR_currentFormValues();
+  _PC_Install();
+  TKR_allColumnNames = _allColumnNames;
+  TKR_labelFieldIDPrefix = _lfidprefix;
+  TKR_allOrigLabels = _allOrigLabels;
+  TKR_initialFormValues = TKR_currentFormValues();
 }
 
 // External names for functions that are called directly from HTML.
