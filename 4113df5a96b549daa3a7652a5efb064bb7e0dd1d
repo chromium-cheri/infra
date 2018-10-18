@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d70d9b2f_a4041176",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-18T21:14:35Z",
+      "side": 1,
+      "message": "nit:\n\nhow about move this to a separate function and do\n\nreturn \u0027https://{host}/logs/{project}/{path}?format\u003draw\u0027.format(host\u003dhost, project\u003dproject, path\u003dpath) or something?",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 70
+      },
+      "revId": "4113df5a96b549daa3a7652a5efb064bb7e0dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ccacd5_874d4eae",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-10-18T21:14:35Z",
+      "side": 1,
+      "message": "nit: log an error in this case",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "4113df5a96b549daa3a7652a5efb064bb7e0dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
