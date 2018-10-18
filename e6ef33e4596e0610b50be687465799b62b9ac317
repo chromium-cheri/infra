@@ -16,6 +16,24 @@
       "revId": "e6ef33e4596e0610b50be687465799b62b9ac317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97fa9902_ecaf323f",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-18T20:42:05Z",
+      "side": 1,
+      "message": "(resolved via vadim\u0027s changes)",
+      "parentUuid": "9dbdcf4b_e5119075",
+      "revId": "e6ef33e4596e0610b50be687465799b62b9ac317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
