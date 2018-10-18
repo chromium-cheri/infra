@@ -26,6 +26,13 @@ def read_properties(recipe):
 
   Uses NO_PROPERTY for empty values.
   """
+  if (not recipe.properties_j
+      and len(recipe.properties) == 1
+      and recipe.properties[0].lstrip().startswith('{')):
+      # recipe.properties[0] is a single JSON object representing all of the
+      # properties.
+      return json.loads(recipe.properties[0])
+
   result = dict(p.split(':', 1) for p in recipe.properties)
   for p in recipe.properties_j:
     k, v = p.split(':', 1)
@@ -132,15 +139,13 @@ def _merge_recipe(r1, r2):
 
   Expects messages to be valid.
 
-  All properties are converted to properties_j.
+  All properties are converted into a single JSON object in r1.properties[0].
   """
   props = read_properties(r1)
   props.update(read_properties(r2))
 
   r1.MergeFrom(r2)
-  r1.properties[:] = []
-  r1.properties_j[:] = [
-      '%s:%s' % (k, json.dumps(v))
-      for k, v in sorted(props.iteritems())
-      if v is not None
-  ]
+  # Do not exclude None values: leave tombstones because this is not the final
+  # step of the merging.
+  r1.properties[:] = [json.dumps(props, sort_keys=True)] if props else []
+  r1.properties_j[:] = []
