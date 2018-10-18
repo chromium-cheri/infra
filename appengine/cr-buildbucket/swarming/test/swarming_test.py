@@ -17,6 +17,7 @@ from google.protobuf import json_format
 
 from components import auth
 from components import net
+from components import protoutil
 from components import utils
 from testing_utils import testing
 from webob import exc
@@ -34,7 +35,6 @@ from proto.config import service_config_pb2
 from swarming import isolate
 from swarming import swarming
 from test.test_util import future, future_exception, ununicide
-import annotations
 import errors
 import model
 import user
@@ -145,9 +145,13 @@ class SwarmingTest(BaseTest):
             cipd_package: "infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build"
             cipd_version: "refs/heads/master"
             name: "recipe"
-            properties_j: "predefined-property:\\\"x\\\""
-            properties_j: "predefined-property-bool:true"
-            properties: "buildername:linux_chromium_rel_ng"
+            properties: <<END
+            {
+                "predefined-property": "x",
+                "predefined-property-bool": true,
+                "buildername": "linux_chromium_rel_ng"
+            }
+            END
           }
           caches {
             path: "a"
@@ -164,6 +168,7 @@ class SwarmingTest(BaseTest):
         }
       }
     '''
+    bucket_cfg_text = protoutil.parse_multiline(bucket_cfg_text)
     self.bucket_cfg = project_config_pb2.Bucket()
     protobuf.text_format.Merge(bucket_cfg_text, self.bucket_cfg)
 
