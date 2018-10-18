@@ -170,6 +170,18 @@ class MasterFlakeAnalysisTest(TestCase):
     self.assertEqual((master_name, builder_name),
                      MasterFlakeAnalysis.GetBuildConfigurationFromKey(key))
 
+  def testGetPassCount(self):
+    self.assertEqual(
+        0,
+        DataPoint.Create(pass_rate=0.0, iterations=100).GetPassCount())
+    self.assertEqual(
+        10,
+        DataPoint.Create(pass_rate=0.5, iterations=20).GetPassCount())
+    self.assertEqual(
+        429,
+        DataPoint.Create(pass_rate=0.9976744186046511,
+                         iterations=430).GetPassCount())
+
   def testGetSwarmingTaskId(self):
     task_ids = ['a', 'b', 'c']
     data_point = DataPoint.Create(task_ids=task_ids)
@@ -458,13 +470,9 @@ class MasterFlakeAnalysisTest(TestCase):
 
   def testFindMatchingDataPoint(self):
     old_data_point = DataPoint.Create(
-        commit_position=1,
-        pass_rate=1.0,
-        iterations=10)
+        commit_position=1, pass_rate=1.0, iterations=10)
     new_data_point = DataPoint.Create(
-        commit_position=2,
-        pass_rate=0.5,
-        iterations=10)
+        commit_position=2, pass_rate=0.5, iterations=10)
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [old_data_point]

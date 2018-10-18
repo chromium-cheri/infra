@@ -107,6 +107,18 @@ class DataPoint(ndb.Model):
     # in case the last one doesn't have any failures (expected to be rare).
     return self.task_ids[-1] if self.task_ids else None
 
+  def GetPassCount(self):
+    """Computes the number of iterations that passed given a DataPoint."""
+    if self.pass_rate is None or self.iterations is None:
+      # Can't compute, so return None.
+      return None
+
+    if self.pass_rate < 0:
+      # Test doesn't exist.
+      return 0
+
+    return int(round(self.pass_rate * self.iterations))
+
 
 class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
                           TriagedModel):
