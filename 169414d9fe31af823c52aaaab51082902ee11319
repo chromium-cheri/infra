@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e98ae2cd_574ae80f",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-18T16:32:03Z",
+      "side": 1,
+      "message": "IIRC, list is much easier to manipulate than dict on the frontend.\n\nAnd I\u0027m not sure the necessity of differentiating occurrences in different type.",
+      "parentUuid": "1aa66138_7430a4c7",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "169414d9fe31af823c52aaaab51082902ee11319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74a3c211_936e41b8",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-17T18:53:11Z",
       "side": 1,
       "message": "Does it make more sense to make the |max_occurrence_count| cap separate to each type of flake?",
+      "revId": "169414d9fe31af823c52aaaab51082902ee11319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f9ab91_fa569929",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-18T16:32:03Z",
+      "side": 1,
+      "message": "Unless we believe that it\u0027s necessary to show occurrences in each different type, there is no need to have separate caps for them?\n\nIn fact, if we want to show both types of flakes, we can simply query occurrences without specifying flake_type.",
+      "parentUuid": "74a3c211_936e41b8",
       "revId": "169414d9fe31af823c52aaaab51082902ee11319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
