@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70124bd6_49592a87",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T21:26:40Z",
+      "side": 1,
+      "message": "We don\u0027t need cache busting in elements because the files in there are compiled with vulcanize and only loaded via \u003cscript\u003e tags which already have cache busters.",
+      "parentUuid": "10dc5c93_c1459460",
+      "revId": "5d05f047c540f9bde39911386149419047dc4e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb638908_9e50b15e",
         "filename": "appengine/monorail/static/jsm/client-logger.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5d05f047c540f9bde39911386149419047dc4e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cde54f4_429237e5",
+        "filename": "appengine/monorail/static/jsm/client-logger.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T21:26:40Z",
+      "side": 1,
+      "message": "Thanks for catching, done.",
+      "parentUuid": "bb638908_9e50b15e",
+      "revId": "5d05f047c540f9bde39911386149419047dc4e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
