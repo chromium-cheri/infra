@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0eec7f74_65956b1a",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T23:17:33Z",
+      "side": 1,
+      "message": "Ack 👍",
+      "parentUuid": "3ea2f14f_b206550f",
+      "revId": "0227be70e2b95115b448d4c5e0f8dac09ff21f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2a7636_a2e18164",
         "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "0227be70e2b95115b448d4c5e0f8dac09ff21f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39bbddec_f2f40728",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T23:17:33Z",
+      "side": 1,
+      "message": "Good catch haha, removed app_version",
+      "parentUuid": "7c2a7636_a2e18164",
+      "revId": "0227be70e2b95115b448d4c5e0f8dac09ff21f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
