@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "142f4515_f5331e29",
+        "filename": "appengine/monorail/tracker/test/fltconversion_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-19T00:02:07Z",
+      "side": 1,
+      "message": "Nit: Never called. Could you remove it?",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "4f10cd2d215b5bb1672c3b701d0bbf514e192bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
