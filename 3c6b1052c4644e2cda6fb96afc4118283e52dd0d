@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb9ce328_4c71578f",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-10-19T19:28:36Z",
+      "side": 0,
+      "message": "In what cases again were we potentially not getting a bucket in the requests? Can those still happen? If so the assertion in parse_bucket_id will catch it.",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 54
+      },
+      "revId": "3c6b1052c4644e2cda6fb96afc4118283e52dd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
