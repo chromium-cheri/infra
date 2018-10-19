@@ -16,6 +16,24 @@
       "revId": "ccde1f73ff7deeb65f56f5d2d20e483454725e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e853b7_e6358435",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-19T18:11:46Z",
+      "side": 1,
+      "message": "My plan was to keep the buttons, add hash routing, and make the edit forms highlighted when the URL hash was set to them so users immediately notice them (I think there\u0027s still value in having some sort of edit button next tothe data being edited even with inline forms), but it will take additional work to get hash routing working properly with Shadow DOM (which obscures ids) and app-route (which intercepts browser URL changes)\n\nI can remove both this and the metadata button for now.",
+      "parentUuid": "f366e39e_3ba88721",
+      "revId": "ccde1f73ff7deeb65f56f5d2d20e483454725e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
