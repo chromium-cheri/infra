@@ -16,6 +16,24 @@
       "revId": "e4849c473d88b7a8502dc002ae93b49abe3aef52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e45dd14_717de63d",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-19T01:09:38Z",
+      "side": 1,
+      "message": "Yeah, otherwise it will become an empty string when the value is \"false\", which is in invalid attribute value. Also, I\u0027m excited to switch to lit-html, so that we can stop writing 1 line template helper functions.",
+      "parentUuid": "5180cff6_18f740dd",
+      "revId": "e4849c473d88b7a8502dc002ae93b49abe3aef52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
