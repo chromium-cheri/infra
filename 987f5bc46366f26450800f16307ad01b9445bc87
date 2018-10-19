@@ -22,6 +22,30 @@
       "revId": "987f5bc46366f26450800f16307ad01b9445bc87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ff565f_ff8684b8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-19T04:15:17Z",
+      "side": 1,
+      "message": "\u003e where does net.Error come?\n\u003e \n\nnetwork error may come from ninjalog.Parse when storage reader returns that.\n\n\u003e createClient, which is storage.NewClient, looks to return fmt.Errorf() for dialing failure.\n\u003e https://godoc.org/cloud.google.com/go/storage#NewClient \n\u003e --\u003e https://github.com/GoogleCloudPlatform/google-cloud-go/blob/master/storage/storage.go#L88\n\u003e \n\u003e Then does it from sclient.Bucket(bucketID).Object(filename).ReadCompressed(true).NewReader(ctx)? or gzip.NewReader(reader)?\n\u003e \n\u003e Is there any log that net.Error is happening?\n\nI don\u0027t see this type of error yet.",
+      "parentUuid": "c31c0f97_c906d521",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "987f5bc46366f26450800f16307ad01b9445bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
