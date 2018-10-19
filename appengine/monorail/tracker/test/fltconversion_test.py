@@ -79,7 +79,7 @@ class FLTConvertTask(unittest.TestCase):
     # Set up mocks
     patcher = mock.patch(
         'search.frontendsearchpipeline.FrontendSearchPipeline',
-        spec=True, visible_results=[issue1])
+        spec=True, allowed_results=[issue1])
     mockPipeline = patcher.start()
 
     self.task.services.issue.GetIssue = mock.Mock(return_value=issue1)
