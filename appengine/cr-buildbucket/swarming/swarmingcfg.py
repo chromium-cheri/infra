@@ -169,6 +169,19 @@ def validate_recipe_property(key, value, ctx):
 def validate_recipe_properties(properties, properties_j, ctx):
   keys = set()
 
+  if (not properties_j and len(properties) == 1 and
+      properties[0].lstrip().startswith('{')):
+    # properties[0] is a single JSON object representing all of the properties.
+    with ctx.prefix('properties: '):
+      try:
+        prop_dict = json.loads(properties[0])
+      except ValueError as ex:
+        ctx.error('%s', ex)
+      else:
+        for k, v in sorted(prop_dict.iteritems()):
+          validate_recipe_property(k, v, ctx)
+    return
+
   def validate(props, is_json):
     for p in props:
       with ctx.prefix('%r: ', p):
