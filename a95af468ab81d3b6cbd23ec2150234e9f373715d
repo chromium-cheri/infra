@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c20a2e6a_5394597c",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T21:18:27Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "3a469e88_9124d59f",
+      "revId": "a95af468ab81d3b6cbd23ec2150234e9f373715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ff52ff6_31066cbb",
         "filename": "appengine/monorail/static/jsm/client-logger.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "a95af468ab81d3b6cbd23ec2150234e9f373715d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb3edcb_0ae1f77d",
+        "filename": "appengine/monorail/static/jsm/client-logger.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-19T21:18:27Z",
+      "side": 1,
+      "message": "Will remove in crrev.com/c/1292332 (the CL that fixes 4430)",
+      "parentUuid": "7ff52ff6_31066cbb",
+      "revId": "a95af468ab81d3b6cbd23ec2150234e9f373715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
