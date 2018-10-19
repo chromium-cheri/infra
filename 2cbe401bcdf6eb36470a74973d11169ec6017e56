@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84186f53_ab458091",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-19T16:20:51Z",
+      "side": 1,
+      "message": "Let\u0027s just call it FlagComment to match ListComments and DeleteComment.  Code.google.com used to be specific about issue comments vs. code review comments, but in monorail issue comments are the only kind of comments in the whole app.",
+      "revId": "2cbe401bcdf6eb36470a74973d11169ec6017e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
