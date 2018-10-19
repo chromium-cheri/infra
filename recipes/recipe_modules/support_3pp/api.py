@@ -449,6 +449,14 @@ class Support3ppApi(recipe_api.RecipeApi):
         "%s not supported for %s" % (pkgname, platform))
 
     create_pb = spec.create[0]
+
+    # Universal specs using docker always target linux-amd64, for consistency
+    # when running the recipe on different platforms. We change the target
+    # platform here from the native platform so that dep and tool resolutions
+    # occur for linux-amd64.
+    if spec.upload.universal and not create_pb.build.no_docker_env:
+      platform = 'linux-amd64'
+
     source_pb = create_pb.source
     assert source_pb.patch_version == source_pb.patch_version.strip('.'), (
       'source.patch_version has starting/trailing dots')
