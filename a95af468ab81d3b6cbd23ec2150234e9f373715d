@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a469e88_9124d59f",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-19T21:05:22Z",
+      "side": 1,
+      "message": "Are you effectively testing that it\u0027s deep equal given that startedEvents is a single level? Perhaps you should nest something in the \u0027event1\u0027 object to help validate that.",
+      "revId": "a95af468ab81d3b6cbd23ec2150234e9f373715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff52ff6_31066cbb",
+        "filename": "appengine/monorail/static/jsm/client-logger.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-19T21:05:22Z",
+      "side": 1,
+      "message": "cleanup TODOs",
+      "revId": "a95af468ab81d3b6cbd23ec2150234e9f373715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
