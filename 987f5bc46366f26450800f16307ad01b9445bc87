@@ -81,6 +81,30 @@
       "revId": "987f5bc46366f26450800f16307ad01b9445bc87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "170ee721_2391debb",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-10-19T04:42:02Z",
+      "side": 1,
+      "message": "Even so, createClient error is made from fmt.Errorf and it also can be network error.\nSo, this doesn\u0027t cover all. Then good to mention so with TODO.\n\nMaybe it\u0027s hard to cover all cases, so I\u0027m ok if there is a case we cannot cover, though.\nAnyway, I\u0027d like to delegate this to go meister",
+      "parentUuid": "89ff565f_ff8684b8",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "987f5bc46366f26450800f16307ad01b9445bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
