@@ -61,7 +61,7 @@ func TestPrioritizeOne(t *testing.T) {
 
 	Convey("Given a scheduler, with a request for account a1", t, func() {
 		tm := time.Unix(0, 0)
-		s := New()
+		s := New(tm)
 		s.AddRequest(rid, &TaskRequest{AccountId: aid}, tm)
 		for _, c := range accountCases {
 			Convey(fmt.Sprintf("given account balance is %v", c.accountBalance.Values), func() {
@@ -95,7 +95,7 @@ func TestPrioritizeMany(t *testing.T) {
 	nReqs := 10
 	aid := "a1"
 	Convey("Given requests with different enqueue times, but inserted in random order", t, func() {
-		s := New()
+		s := New(time.Unix(0, 0))
 		perm := rand.Perm(nReqs)
 		for _, i := range perm {
 			tm := time.Unix(int64(i), 0)
