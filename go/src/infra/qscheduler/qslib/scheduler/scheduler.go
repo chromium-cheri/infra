@@ -12,15 +12,67 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package scheduler provides Scheduler, which is an implementation of
-// the quotascheduler algorithm.
-//
-// TODO(akeshet): Describe a story around the main calls that scheduler exposes,
-// and implement a few remaining ones. They will be things like:
-//  - Get/Set Config
-//  - InsertTask
-//  - UpdateTime
-//  - ReapFor
+/*
+Package scheduler provides Scheduler, which is an implementation of the
+quotascheduler algorithm. The algorithm encompasses prioritization and matching
+of requests to workers, tracking of account balances, and ensuring consistency
+between the scheduler's estimate of Request and Worker states and the client-supplied
+authoritative state.
+
+A basic flow to make use of the algorithm would look like this:
+
+	// Create a scheduler.
+	s = scheduler.New(time.Now())
+
+	// Create a quota account.
+	accountConfig := account.NewConfig(0, 1, vector.New(1, 2, 3))
+	s.AddAccount("Account1", accountConfig, vector.New())
+
+	// Update time, causing quota accounts to accumulate quota.
+	s.UpdateTime(time.Now())
+
+	// Create a task request, and add it to the scheduler queue.
+	request := NewRequest("Account1", []string{"Label1"}, time.Now())
+	s.AddRequest("Request1", request, time.Now())
+
+	// Inform the scheduler of the existence of an idle worker.
+	s.MarkIdle("Worker1", []string{"Label2"}, time.Now())
+
+	// Run a round of the scheduling algorithm, after updating time and accounts
+	// again.
+	t := time.Now()
+	s.UpdateTime(t)
+	// This will return a match between Request1 and Worker1.
+	assignments := s.RunOnce()
+
+	// Your code for handling these assignments goes here...
+	handleAssignments(assignments)
+
+	// Update time, causing quota accounts to be charged for their running tasks
+	// In this case, Account1 will be charged for Request1 running on Worker1.
+	s.UpdateTime(time.Now())
+
+	// Notify the scheduler that the task has started running on that worker.
+	// This is an acknowledgement of the above assignment.
+	// Note: the account is already being charged for this task prior to the
+	// notification. The notification ensures consistency of request and worker
+	// state, but does not affect account state.
+	s.NotifyRequest("Request1", "Worker1", time.Now())
+
+	// Update time, causing quota accounts to again accumulate quota or be charged
+	// quota for their running tasks.
+	s.UpdateTime(time.Now())
+
+	// Notifications that contradict the scheduler's state estimate will cause
+	// inconsistent records to be deleted from the state.
+	// Notify the scheduler that a different task is now running on Worker1,
+	// causing records about that worker and previous request to be deleted.
+	// Note: This deletion will not affect the current balance of Account1; quota
+	// that was spent already on Request1 will not be refunded. Future calls to
+	// UpdateTime will not charge for Request1, or for anything running on
+	// Worker1 until is is marked idle and given an assignment.
+	s.NotifyRequest("Request2", "Worker1", time.Now())
+*/
 package scheduler
 
 import (
@@ -35,12 +87,9 @@ import (
 	"infra/qscheduler/qslib/types/vector"
 )
 
-// TODO(akeshet): Move all public API calls for scheduler to their own
-// file.
-// TODO(akeshet): Add unit test around the public API calls.
-
-// Scheduler encapsulates the state of a running quotascheduler, and its method
-// provide an implementation of the quotascheduler algorithm.
+// Scheduler encapsulates the state and configuration of a running
+// quotascheduler for a single pool, and its methods provide an implementation
+// of the quotascheduler algorithm.
 type Scheduler struct {
 	state  *State
 	config *Config
