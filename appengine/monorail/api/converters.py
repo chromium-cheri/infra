@@ -638,6 +638,11 @@ def IngestFieldValues(cnxn, user_service, field_values, config, phases=None):
     if fd:
       ingested_fv = field_helpers.ParseOneFieldValue(
           cnxn, user_service, fd, str(fv.value))
+      if not ingested_fv:
+        logging.info('Ignoring unparsable field value: %r', fv)
+        continue
+      if ingested_fv.user_id == field_helpers.INVALID_USER_ID:
+        raise exceptions.NoSuchUserException()
       if fd.is_phase_field:
         ingested_fv.phase_id = phases_by_name.get(fv.phase_ref.phase_name)
       ingested_fvs.append(ingested_fv)
