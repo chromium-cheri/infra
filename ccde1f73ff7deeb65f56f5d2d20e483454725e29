@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f366e39e_3ba88721",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-19T17:16:51Z",
+      "side": 1,
+      "message": "I think you could take this out.  Most of the time, the top of the form is already on the screen, so nothing happens when the user presses the button.  Users who don\u0027t know that this button is just scrolling will think that it is broken.",
+      "revId": "ccde1f73ff7deeb65f56f5d2d20e483454725e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
