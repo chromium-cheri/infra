@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e7ecf3_12f86f88",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-20T23:42:17Z",
+      "side": 1,
+      "message": "v2 supports this natively: build.number",
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3e7451_cfccca39",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-20T23:42:17Z",
+      "side": 1,
+      "message": "\"fields\" field in v2 requests supports fetching only properties you are interested in:\n\nhttps://cr-buildbucket.appspot.com/rpcexplorer/services/buildbucket.v2.Builds/SearchBuilds?request\u003d{%20%20%20%20%22predicate%22:%20{%20%20%20%20%20%20%20%20%22builder%22:%20{%20%20%20%20%20%20%20%20%20%20%20%20%22project%22:%20%22chromium%22,%20%20%20%20%20%20%20%20%20%20%20%20%22bucket%22:%20%22ci%22,%20%20%20%20%20%20%20%20%20%20%20%20%22builder%22:%20%22Android%20arm%20Builder%20(dbg)%22%20%20%20%20%20%20%20%20},%20%20%20%20%20%20%20%20%22status%22:%20%22ENDED_MASK%22%20%20%20%20},%20%20%20%20%22fields%22:%20%22builds.*.output.properties.fields.gotRevision%22}\n\nthe fact that it requires gotRevision instead of got_revision is weird\n\nthe correct way to write it is \n\n  builds.*.output.properties.fields.`got_revision`\n\ni think it is a bug in JSONPB parser\n\n--\n\nlater it would be build.output.gitiles_commit.id\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#95",
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247e8fd0_48cbbf92",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-20T23:42:17Z",
+      "side": 1,
+      "message": "with v2 this isn\u0027t needed because there is Batch API. It accepts multiple requests\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/rpc.proto#145",
+      "range": {
+        "startLine": 380,
+        "startChar": 22,
+        "endLine": 380,
+        "endChar": 35
+      },
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
