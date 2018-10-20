@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "3ea28bab_a1a4cf87",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-20T03:38:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure if new components should be Polymer (current) or lit-html (future), talk to zhangtiff@ about that.",
+      "parentUuid": "03bf97f9_1e9b91d9",
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3397d2db_35a7ad08",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
