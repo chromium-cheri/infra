@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6462ce93_05afd1bd",
+        "filename": "appengine/monorail/templates/framework/master-header-shared.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-20T18:15:37Z",
+      "side": 1,
+      "message": "FYI ehmaldonado@: I forgot to change this in the first patch set, this also needs to be changed to make the browser interpret the script as a JS module, my mistake",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "2abf6476aa2849800c7b5f44ac25e522a9a0262e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
