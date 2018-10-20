@@ -74,6 +74,7 @@ func (s *State) markIdle(workerID string, labels LabelSet, t time.Time) {
 	// running.
 	previousRequestID := worker.RunningTask.RequestId
 	s.deleteRequest(previousRequestID)
+	return
 }
 
 // notifyRequest that implements Scheduler.NotifyRequest for a given State.

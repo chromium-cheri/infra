@@ -12,23 +12,34 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package reconciler implements logic necessary to reconcile qslib API calls
-// with a quotascheduler state. This is the main public interface for  qslib
-// should use.
-//
-// reconciler provides a State struct with the following principle methods:
-//
-//  - AssignTasks: Informs the quotascheduler that the given workers
-//    are idle, and assigns them new tasks.
-//  - Cancellations: Determine which workers should have their currently
-//    running tasks aborted.
-//  - Notify: Informs the quotascheduler of task state changes, in order to
-//    enqueue new tasks in the scheduler or acknowledge that scheduler
-//    assignments have been completed.
-//
-// Not yet implemented methods:
-//  - UpdateConfig: Informs quotascheduler of a new configuration, (for
-//    instance, containing new account policies).
+/*
+Package reconciler provides a wrapper around a global state scheduler that is
+suitable for use by a per-worker pulling dispatcher. TODO(akeshet): Rename this
+package to something more descriptive but still succinct. Options include:
+broker, distributor, mediator, etc.
+
+The primary Scheduler implementation this is intended for is the quotascheduler
+algorithm as implemented in qslib/scheduler. The primary dispatcher client
+is intended to be swarming.
+
+The reconciler encompasses tracking the queue of actions for workers (both those
+currently pulling work, and other known workers not currently pulling), holding
+actions in the queue for a worker until they are acknowledged, and orchestrating
+task preemption by another task.
+
+The main methods:
+  - AssignTasks: Informs the quotascheduler that the given workers
+    are idle, and assigns them new tasks.
+  - Cancellations: Determine which workers should have their currently
+    running tasks aborted.
+  - Notify: Informs the quotascheduler of task state changes, in order to
+    enqueue new tasks in the scheduler or acknowledge that scheduler
+    assignments have been completed.
+
+ Not yet implemented methods:
+  - UpdateConfig: Informs quotascheduler of a new configuration, (for
+		instance, containing new account policies).
+*/
 package reconciler
 
 import (
@@ -126,6 +137,10 @@ type Scheduler interface {
 	// AddRequest adds a task request to the queue.
 	AddRequest(id string, request *scheduler.TaskRequest, t time.Time)
 
+	// IsAssigned returns whether the given request is currently assigned to the
+	// given worker.
+	IsAssigned(requestID string, workerID string) bool
+
 	// NotifyRequest informs the scheduler authoritatively that the given request
 	// was running on the given worker (or was idle, for workerID = "") at the
 	// given time.
@@ -136,17 +151,21 @@ type Scheduler interface {
 	NotifyRequest(requestID string, workerID string, t time.Time)
 }
 
-// AssignTasks accepts a slice of idle workers, and returns tasks to be assigned
+// AssignTasks accepts one more more idle workers, and returns tasks to be assigned
 // to those workers (if there are tasks available).
-func (state *State) AssignTasks(s Scheduler, workers []*IdleWorker, t time.Time) []Assignment {
+func (state *State) AssignTasks(s Scheduler, t time.Time, workers ...*IdleWorker) []Assignment {
 	// Step 1: Update scheduler time.
 	s.UpdateTime(t)
 
 	// Step 2: Determine which of the supplied workers should be newly marked as
-	// idle (because they don't have anything already enqueued). Mark these as idle.
+	// idle (because they don't have anything already enqueued, or their queue's
+	// state is inconsistent with the scheduler state).
 	for _, w := range workers {
-		if q := state.WorkerQueues[w.ID]; q == nil {
-			s.MarkIdle(w.ID, w.ProvisionableLabels, t)
+		wid := w.ID
+		q, ok := state.WorkerQueues[wid]
+		if !ok || !s.IsAssigned(q.TaskToAssign, wid) {
+			s.MarkIdle(wid, w.ProvisionableLabels, t)
+			delete(state.WorkerQueues, wid)
 		}
 	}
 
@@ -192,10 +211,15 @@ type Cancellation struct {
 	RequestID string
 }
 
-// Cancellations returns the set of workers and tasks that should be cancelled.
-func (state *State) Cancellations() []Cancellation {
-	// TODO(akeshet): Implement me.
-	return nil
+// GetCancellations returns the set of workers and tasks that should be cancelled.
+func (state *State) GetCancellations() []Cancellation {
+	c := make([]Cancellation, 0, len(state.WorkerQueues))
+	for wid, q := range state.WorkerQueues {
+		if q.TaskToAbort != "" {
+			c = append(c, Cancellation{RequestID: q.TaskToAbort, WorkerID: wid})
+		}
+	}
+	return c
 }
 
 // Notify informs the quotascheduler about task state changes.
@@ -208,6 +232,42 @@ func (state *State) Cancellations() []Cancellation {
 // Cancellations will return stale data until internal timeouts within reconciler
 // expire).
 func (state *State) Notify(s Scheduler, updates ...*TaskUpdate) error {
-	// TODO(akeshet): Implement me.
+	for _, update := range updates {
+		switch update.Type {
+		case TaskUpdate_NEW:
+			req := scheduler.NewRequest(update.AccountId, update.ProvisionableLabels,
+				tutils.Timestamp(update.EnqueueTime))
+			s.AddRequest(update.RequestId, req, tutils.Timestamp(update.Time))
+
+		case TaskUpdate_ASSIGNED:
+			wid := update.WorkerId
+			rid := update.RequestId
+			updateTime := tutils.Timestamp(update.Time)
+			// Note: This NotifyRequest call informs the
+			s.NotifyRequest(rid, wid, updateTime)
+			if q, ok := state.WorkerQueues[wid]; ok {
+				if q.EnqueueTime.Before(updateTime) {
+					delete(state.WorkerQueues, wid)
+					// TODO(akeshet): Log or handle "unexpected request on worker" here.
+				} else {
+					// TODO(akeshet): Consider whether we should delete from workerqueue
+					// here for non-forward updates that are still a (wid, rid) match
+					// for the expected assignment.
+				}
+			}
+
+		case TaskUpdate_INTERRUPTED:
+			rid := update.RequestId
+			updateTime := tutils.Timestamp(update.Time)
+			s.NotifyRequest(rid, "", updateTime)
+			// TODO(akeshet): Add an inverse map from aborting request -> previous
+			// worker to avoid the need for this iteration through all workers.
+			for wid, q := range state.WorkerQueues {
+				if q.TaskToAbort == rid && q.EnqueueTime.Before(updateTime) {
+					delete(state.WorkerQueues, wid)
+				}
+			}
+		}
+	}
 	return nil
 }
