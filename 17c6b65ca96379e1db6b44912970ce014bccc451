@@ -16,6 +16,24 @@
       "revId": "17c6b65ca96379e1db6b44912970ce014bccc451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def35a0d_2a46c856",
+        "filename": "appengine/monorail/static/jsm/prpc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-20T03:12:08Z",
+      "side": 1,
+      "message": "Ah got it, will remove",
+      "parentUuid": "9c86f553_52936bbb",
+      "revId": "17c6b65ca96379e1db6b44912970ce014bccc451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
