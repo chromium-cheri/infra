@@ -45,24 +45,27 @@ func TestMarkIdle(t *testing.T) {
 	Convey("Given an empty state", t, func() {
 		state := NewState(tm0)
 		Convey("when a worker marked idle at t=1", func() {
-			state.markIdle("w1", []string{"old_label"}, tm1)
+			idle := state.markIdle("w1", []string{"old_label"}, tm1)
 			Convey("then the worker is added to the state.", func() {
 				want := NewState(tm0)
 				want.Workers["w1"] = &Worker{Labels: []string{"old_label"}, ConfirmedTime: tutils.TimestampProto(tm1)}
 				So(state, shouldResemblePretty, want)
+				So(idle, ShouldBeTrue)
 			})
 			Convey("when marking idle again with newer time t=2", func() {
-				state.markIdle("w1", []string{"new_label"}, tm2)
+				idle = state.markIdle("w1", []string{"new_label"}, tm2)
 				Convey("then the update is applied.", func() {
 					So(tutils.Timestamp(state.Workers["w1"].ConfirmedTime), ShouldEqual, tm2)
 					So(state.Workers["w1"].Labels, ShouldResemble, []string{"new_label"})
+					So(idle, ShouldBeTrue)
 				})
 			})
 			Convey("when marking idle again with older time t=0", func() {
-				state.markIdle("w1", []string{"new_label"}, tm0)
+				idle = state.markIdle("w1", []string{"new_label"}, tm0)
 				Convey("then the update is ignored.", func() {
 					So(tutils.Timestamp(state.Workers["w1"].ConfirmedTime), ShouldEqual, tm1)
 					So(state.Workers["w1"].Labels, ShouldResemble, []string{"old_label"})
+					So(idle, ShouldBeTrue)
 				})
 			})
 		})
@@ -72,18 +75,20 @@ func TestMarkIdle(t *testing.T) {
 			state.addRequest("r1", NewRequest("", nil, tm1), tm1)
 			state.applyAssignment(&Assignment{Type: Assignment_IDLE_WORKER, RequestId: "r1", WorkerId: "w1"})
 			Convey("when marking idle again with newer time t=2", func() {
-				state.markIdle("w1", []string{}, tm2)
+				idle := state.markIdle("w1", []string{}, tm2)
 				Convey("then the update is applied.", func() {
 					So(state.Workers["w1"].isIdle(), ShouldBeTrue)
 					So(tutils.Timestamp(state.Workers["w1"].ConfirmedTime), ShouldEqual, tm2)
+					So(idle, ShouldBeTrue)
 				})
 			})
 
 			Convey("when marking idle again with older time t=0", func() {
-				state.markIdle("w1", []string{}, tm0)
+				idle := state.markIdle("w1", []string{}, tm0)
 				Convey("then the update is ignored.", func() {
 					So(state.Workers["w1"].isIdle(), ShouldBeFalse)
 					So(tutils.Timestamp(state.Workers["w1"].ConfirmedTime), ShouldEqual, tm1)
+					So(idle, ShouldBeFalse)
 				})
 			})
 		})

@@ -136,6 +136,17 @@ func (s *Scheduler) AddRequest(id string, request *TaskRequest, t time.Time) {
 	s.state.addRequest(id, request, t)
 }
 
+// IsAssigned returns whether the given request is currently assigned to the
+// given worker. It is provided for a consistency checks.
+func (s *Scheduler) IsAssigned(requestID string, workerID string) bool {
+	if w, ok := s.state.Workers[workerID]; ok {
+		if !w.isIdle() {
+			return w.RunningTask.RequestId == requestID
+		}
+	}
+	return false
+}
+
 // UpdateTime updates the current time for a quotascheduler, and
 // updates quota account balances accordingly, based on running jobs,
 // account policies, and the time elapsed since the last update.
@@ -210,11 +221,15 @@ type IdleWorker struct {
 }
 
 // MarkIdle marks the given worker as idle, and with the given provisionable,
-// labels, as of the given time.
+// labels, as of the given time. If this call is contradicted by newer knowledge
+// of state, then it does nothing.
+//
+// It returns a boolean indication of whether the worker believed to be idle
+// after this call.
 //
 // Note: calls to MarkIdle come from bot reap calls from swarming.
-func (s *Scheduler) MarkIdle(id string, labels LabelSet, t time.Time) {
-	s.state.markIdle(id, labels, t)
+func (s *Scheduler) MarkIdle(id string, labels LabelSet, t time.Time) bool {
+	return s.state.markIdle(id, labels, t)
 }
 
 // NotifyRequest informs the scheduler authoritatively that the given request
