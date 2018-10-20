@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c86f553_52936bbb",
+        "filename": "appengine/monorail/static/jsm/prpc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:21:53Z",
+      "side": 1,
+      "message": "This isn\u0027t used anywhere.\nI added this as a safety margin when checking if the token was already expired, but then realized monorail already did that (see [1]) and I forgot to remove it.\n\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/framework/xsrf.py?l\u003d29",
+      "revId": "17c6b65ca96379e1db6b44912970ce014bccc451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
