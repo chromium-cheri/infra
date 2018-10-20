@@ -35,13 +35,14 @@ func (s *State) addRequest(requestID string, request *TaskRequest, t time.Time) 
 	}
 }
 
-// markIdle implements MarkIdle for a given state.
-func (s *State) markIdle(workerID string, labels LabelSet, t time.Time) {
+// markIdle implements MarkIdle for a given state. It returns an indication
+// of whether the worker was is in fact believed to be idle.
+func (s *State) markIdle(workerID string, labels LabelSet, t time.Time) bool {
 	worker, ok := s.Workers[workerID]
 	if !ok {
 		// This is a new worker, create it and return.
 		s.Workers[workerID] = &Worker{ConfirmedTime: tutils.TimestampProto(t), Labels: labels}
-		return
+		return true
 	}
 
 	// Ignore call if our state is newer.
@@ -58,7 +59,7 @@ func (s *State) markIdle(workerID string, labels LabelSet, t time.Time) {
 			// later markIdle call for this worker or notifyRequest for this
 			// match at t=3.
 		}
-		return
+		return worker.isIdle()
 	}
 
 	worker.Labels = labels
@@ -67,13 +68,14 @@ func (s *State) markIdle(workerID string, labels LabelSet, t time.Time) {
 	if worker.isIdle() {
 		// Our worker was already idle and we've updated its labels and idle time, so
 		// we're done.
-		return
+		return true
 	}
 
 	// Our worker wasn't previously idle. Remove the previous request it was
 	// running.
 	previousRequestID := worker.RunningTask.RequestId
 	s.deleteRequest(previousRequestID)
+	return true
 }
 
 // notifyRequest that implements Scheduler.NotifyRequest for a given State.
