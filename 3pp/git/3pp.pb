@@ -24,7 +24,10 @@ create {
 
 create {
   platform_re: "windows-.*"
-  source { script { name: "windows_fetch.py" }}
+  source {
+    script { name: "windows_fetch.py" }
+    unpack_archive: true
+  }
   build { install: "build_win.sh" }
 }
 
