@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d32d399f_5551419f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f983516_4fe156fb",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67429758_adf67068",
         "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b2d916f5_a2dbfee6",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67429758_adf67068",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "382488ca_1dc2e5a0",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2018-10-19T21:23:02Z",
       "side": 1,
       "message": "Not in this CL but this sort of logic makes this seem like a good candidate for a web component.",
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03bf97f9_1e9b91d9",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:29:00Z",
+      "side": 1,
+      "message": "Agreed.\nI seem to recall there was a discussion on whether we were continuing to use Polymer or something else. Should I do this in Polymer?",
+      "parentUuid": "382488ca_1dc2e5a0",
       "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a7aaec58_2f571ac3",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3397d2db_35a7ad08",
+      "range": {
+        "startLine": 285,
+        "startChar": 62,
+        "endLine": 285,
+        "endChar": 63
+      },
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a18945fb_42a7ea2c",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 1
@@ -108,6 +198,30 @@
       "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b218602a_9ccf1803",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-20T02:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18945fb_42a7ea2c",
+      "range": {
+        "startLine": 289,
+        "startChar": 54,
+        "endLine": 289,
+        "endChar": 56
+      },
+      "revId": "5c7d4f6a166059c1876dd2da2a2c8d8dfb7280ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
