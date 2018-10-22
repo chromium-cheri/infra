@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3e41fbf_5ec0b8da",
+        "filename": "go/src/infra/tricium/functions/eslint/cipd.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-22T23:46:07Z",
+      "side": 1,
+      "message": "In order to make it so that others can build/deploy this analyzer, there needs to be a way for others to fetch these dependencies. You could potentially add some rules to the Makefile, or add a Python script (more cross-platform) to fetch any dependencies.",
+      "revId": "533084a3e8c2c1aa9a1751ff64e6df2fb831609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
