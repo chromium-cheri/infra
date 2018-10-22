@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "520a7eba_62dfd994",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:22:13Z",
+      "side": 1,
+      "message": "grammarly nit (avoid -ing forms except as gerunds): The algorithm prioritizes and matches requests to workers, tracks account balances, and ensures consistency between the scheduler\u0027s estimate of ...\n\nsimpler, with the same content :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cc1bfa_5c2ceb59",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:22:13Z",
+      "side": 1,
+      "message": "Consider making this an example test https://blog.golang.org/examples\nYou get compilation of your example! Also, handleAssignments can print nice things to stdout telling us what\u0027s happening.\n\nPoint the reader to the example here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e0d3c8_600ce6e2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:22:13Z",
+      "side": 1,
+      "message": "s.UpdateTime(time.Now())",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec2e212_845e2d46",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:22:13Z",
+      "side": 1,
+      "message": "These notes are important enough that I\u0027d like a bulletted list.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0c176a_fb5470b9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:22:13Z",
+      "side": 1,
+      "message": "Why the afterthought? :)\nMove this above after line 20.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
