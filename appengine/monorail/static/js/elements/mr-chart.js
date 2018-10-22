@@ -39,11 +39,30 @@ class MrChart extends HTMLElement {
   _makeTimestamps(numDaysBack) {
     const endTimeSeconds = this._getEndTime();
     const secondsInDay = 24 * 60 * 60;
-    const timestamps = [];
+    let timestamps = [];
     for (let i = 0; i < numDaysBack; i++) {
       timestamps.unshift(endTimeSeconds - (secondsInDay * i));
     }
+    // TODO(CL): Unit test!
+    timestamps = this._sortInBisectOrder(timestamps);
     return timestamps;
+  }
+
+  _sortInBisectOrder(timestamps) {
+    const arr = [];
+    if (timestamps.length === 0) {
+      return arr;
+    } else if (timestamps.length === 1) {
+      return timestamps;
+    } else if (timestamps.length === 2) {
+      return timestamps;
+    } else {
+      const beginTs = timestamps.shift();
+      const endTs = timestamps.pop();
+      const medianTs = timestamps.splice(timestamps.length / 2, 1)[0];
+      return [beginTs, endTs, medianTs].concat(
+        this._sortInBisectOrder(timestamps));
+    }
   }
 
   // Get the chart end time from either the URL or current time.
@@ -90,14 +109,26 @@ class MrChart extends HTMLElement {
   }
 
   async _fetchData(timestamps) {
-    // TODO(jeffcarp, 4387): Load data points in bisect order.
-    const fetchPromises = timestamps.map(async (ts, index) => {
-      const data = await this._fetchDataAtTimestamp(ts);
-      this.values[index] = data.issues;
-      this._updateChartValues();
-      return data;
-    });
+    // At this point timestamps are already in bisect order.
+    const MAX_CONCURRENT_REQUESTS = 4;
+    let inFlightRequests = 0;
+    const fetchPromises = [];
 
+    // TODO(CL): Make this async?
+    while (timestamps.length > 0) {
+      while (inFlightRequests <= MAX_CONCURRENT_REQUESTS) {
+        const ts = timestamps.pop();
+        this._fetchDataAtTimestamp(ts).then((data) => {
+          // TODO(CL): Figure out how to make this work
+          this.values[index] = data.issues;
+          this._updateChartValues();
+        });
+      }
+    }
+
+    // TODO(CL): Update unsupported fields
+    // Don't need to use Promise.all since the while is synchronous
+    /*
     Promise.all(fetchPromises).then((chartData) => {
       // TODO(jeffcarp): Reintroduce unsupported fields into UI.
       const flatUnsupportedFields = chartData.reduce((acc, datum) => {
@@ -106,6 +137,7 @@ class MrChart extends HTMLElement {
       }, []);
       this.unsupportedFields = Array.from(new Set(flatUnsupportedFields));
     });
+    */
   }
 
   _fetchDataAtTimestamp(timestamp) {
