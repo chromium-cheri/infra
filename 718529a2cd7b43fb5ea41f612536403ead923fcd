@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163efdfd_02a7da65",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-22T21:30:15Z",
+      "side": 1,
+      "message": "This will need to be updated to be static/js/elements/mr-flipper.js if 1292862 lands. (Update: it landed)",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7415b7fa_b9461a03",
+        "filename": "appengine/monorail/elements/test/mr-flipper_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-22T21:30:15Z",
+      "side": 1,
+      "message": "Same here re: static/js/elements/mr-flipper.js",
+      "range": {
+        "startLine": 4,
+        "startChar": 27,
+        "endLine": 4,
+        "endChar": 52
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b05ecc_ead30269",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-22T21:30:15Z",
+      "side": 1,
+      "message": "Style nit: on EZT issues the text is too small now.",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124d12a9_3c452000",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-22T21:30:15Z",
+      "side": 1,
+      "message": "Why % and not em? Is there a difference?",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
