@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c3bea62_4ea99214",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-22T18:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e7ecf3_12f86f88",
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac3e7451_cfccca39",
         "filename": "infra/services/lkgr_finder/lkgr_lib.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfff4bdb_e1c37c3f",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-22T18:45:30Z",
+      "side": 1,
+      "message": "Used fields.\n\nI\u0027m going to start w/ using build.input.gitiles_commit.id rather than got_revision. Its limitations should be ok for now.",
+      "parentUuid": "ac3e7451_cfccca39",
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e70ebc_77a22da3",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-22T18:45:30Z",
+      "side": 1,
+      "message": "I think this might be worth revisiting once we\u0027re no longer hitting both milo and buildbucket in here.",
+      "parentUuid": "247e8fd0_48cbbf92",
+      "range": {
+        "startLine": 380,
+        "startChar": 22,
+        "endLine": 380,
+        "endChar": 35
+      },
+      "revId": "6b44aab55780e035e121248b9ee6f3be64e7514c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
