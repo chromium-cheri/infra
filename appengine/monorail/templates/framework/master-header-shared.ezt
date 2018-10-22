@@ -9,10 +9,11 @@
     <link rel="canonical" href="[link_rel_canonical]">
   [end]
 
+  <!-- TODO(4442): Move pRPC script includes out of the header. -->
   <script type="text/javascript"
           src="/bower_components/chopsui/prpc-client.js?version=[app_version]"
           nonce="[nonce]"></script>
-  <script type="text/javascript"
+  <script type="module"
           src="/static/js/prpc.js?version=[app_version]"
           nonce="[nonce]"></script>
   <script type="text/javascript" nonce="[nonce]">
@@ -40,7 +41,7 @@
      'is_member': '[format "js"][is_member][end]',
    };
    [# Global client for pRPC requests]
-   var prpcClient = new window.__prpc.AutoRefreshPrpcClient(
+   window.prpcClient = new window.__prpc.AutoRefreshPrpcClient(
       CS_env.token, CS_env.tokenExpiresSec);
   </script>
 
