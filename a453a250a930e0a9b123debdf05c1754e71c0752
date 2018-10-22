@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a20586f_41d9eef3",
+        "filename": "go/src/infra/qscheduler/qslib/types/account/account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:32:41Z",
+      "side": 1,
+      "message": "Why?\n\nIn golang, New() functions are used when there is non-trivial initialization (even that should be avoided when possible, taking empty struct to be well defined).\n\nOTOH, if you want to merely forward arguments, golang prefers inline struct initialization at the point-of-use.",
+      "revId": "a453a250a930e0a9b123debdf05c1754e71c0752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
