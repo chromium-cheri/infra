@@ -1,0 +1,550 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9faf65e3_ecf7b19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Can you summarize how you\u0027re overhauling the method? The description above, as worded, tells me what reconciler does, not what change was made in this CL.",
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6648a228_33e7ee18",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "grammarly nit (simplify): to be used by",
+      "range": {
+        "startLine": 16,
+        "startChar": 70,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90baef0e_a2b6224a",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "grammarly nit (specificity): reconciler",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b853abed_dc898992",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "grammarly nit (simplify, avoid -ing forms except as gerunds): The reconciler tracks the queue of actions for all workers (both those currently pulling work, and inactive ones). For each worker, reconciler holds actions in the queue until they are acknowledged and orchestrates task preemption.",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b5f3bf_a67eec46",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "I\u0027d drop this block. It\u0027s best to document each public function at the point of definition so that documentation stays up to date with the behaviour.\n\ne.g., you already do not document IsAssigned() here, making the documentation inconsistent.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcec3997_04b4fd94",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Other methods in this interface use the first argument |id| to mean worker id.\n\nI\u0027d\n\n- Make sure that order of arguments is consistent. First argument should be worker ID.\n- (optional) Rename this argument to be id, for consistency.\n- (optional, but strongly recommended) Creates opaque types for requestID and workerID. Right now, especially due to the confusing order, it is very easy to call IsAssigned() with the worker ID as the first argument without any compilation failures.",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faaecff6_10a3fb05",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "comment nit: I\u0027d drop this comment. It tells me nothing that I can\u0027t read from line 158. Comments should do one of two things:\n\n- tell me why something is done the way it is.\n- explain complicated piece of logic, preferably with a reason why it can\u0027t be simpler.\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/coding/comments.md?cl\u003dhead",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c2a5db_dd0afdb5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "totally style preference nit: I wouldn\u0027t create a new variable to save one keystroke. Each variable adds to the mental state needed to read the code. Actual struct field access is no slower than local variable access.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 13
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb519e5c_26001ae1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "This condition and the decision are non-trivial. The comment above should clarify:\n\n- How do we get into this state (does this mean that we failed to get an ack for Swarming?)\n- Why do we override the scheduler state (instead of updating the queue to match what the scheduler says)\n- How do we expect the state to eventually get reconciled (e.g., is there an expectation here from Swarming to re-report some state?)",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 46
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e147f249_51298cf7",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Why the rename? golang prefers shorter names. state.Cancellations() is preferred over state.GetCancellations()\n\nhttps://golang.org/doc/effective_go.html#Getters",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5d550e_79dc758b",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Ouch. Me not like lugging around empty strings to mean non-existent stuff :\u0027(",
+      "range": {
+        "startLine": 218,
+        "startChar": 22,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "372db1af_0fb72c23",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Can you provide an example here instead of text. I have enough context to (sort of) understand this paragraph, but I don\u0027t think a new reader will.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 11
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d7ee15_a6770cc1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Not in this CL, but please use go.chromium.org/luci/common/proto/google/util.go instead of local implementation.",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 20
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98da34c5_6595d6b3",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "I\u0027d want a clarifying comment here, answering some of the following questions:\n\nThe request is added with the timestamp provided by Swarming. What happens when pub-sub delays messages / swarming resends old messages.\n\n- is scheduler expected to deal with messages showing up with ancient timestamps?\n- is scheduler expected to deal with messages showing up with timestamps in the future? I see that Scheduler.UpdateTime() is only called from AssignTasks() so theoretically Notify() may get messages from Swarming that are in the future of the last call to AssignTasks()",
+      "range": {
+        "startLine": 240,
+        "startChar": 56,
+        "endLine": 240,
+        "endChar": 67
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969ba7d6_589d7c13",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "I\u0027d recommend at least logging in these cases as a start. The gae logging library allows for good AE logging from the app.",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc8e14d_ab5cb4f4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "nitty nit: I like to be able to read a path down the goconvey tree as a single meaningful sentence about what is happening, so\n\n  For an empty scheduler and reconciler state\n    after an idle task is notified\n      and AssignTasks is called for a worker\n        the worker is given the assigned task",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d068cb6_c648977f",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "nitty nit: Especially for tests, I find that fewer lines make for more readable code than redundant constant declarations. For example, I\u0027d not have t0, t1, t2, rid* wid* in this test. Instead, I\u0027d inline the definitions at the (multiple) points of use, trusting for the short length and obvious logical structure to let the reader detect the identical constants in the setup - vs - expectation points of use.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314e364f_2100a983",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "this is mysterious, especially if a failure happens in this block. Explicitly say what that precondition is.",
+      "range": {
+        "startLine": 205,
+        "startChar": 10,
+        "endLine": 205,
+        "endChar": 81
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95381fba_7e28183c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Instead say what the condition is (e.g., give a new request with higher priority...)",
+      "range": {
+        "startLine": 223,
+        "startChar": 31,
+        "endLine": 223,
+        "endChar": 62
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef815784_b6e78935",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "Why do you need this here? Would you get a panic below when this fails. If not, you shouldn\u0027t test the scheduler API here at all. Doesn\u0027t matter what IsAssigned() says as long as the conditions below are met. Test separate interfaces separately.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61258fb2_dd553387",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "nitty nit: drop period for consistency.",
+      "range": {
+        "startLine": 273,
+        "startChar": 52,
+        "endLine": 273,
+        "endChar": 53
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1e9616_b88f3833",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "What about if AssignTasks() was called for both workers together? Is the preemption expected to complete in a single call? Or is it possible that the task will get kicked off, but not reassigned till as second call to AssignTasks().\n\nAdd a test if the expectation is that preemption will complete in a single call.",
+      "range": {
+        "startLine": 280,
+        "startChar": 13,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7c6d55_f6f37669",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "s/a//",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68fffb3b_b010c9e3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:02:49Z",
+      "side": 1,
+      "message": "I don\u0027t grok the extended description.\nCan you add an example of call sequence to describe this instead of text?",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
