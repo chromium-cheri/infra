@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ddfb9f5_9d7a7c93",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-issue-header.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-22T21:42:39Z",
+      "side": 1,
+      "message": "Done. Luckily Git was smart enough to merge my changes into the moved file.",
+      "parentUuid": "163efdfd_02a7da65",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7415b7fa_b9461a03",
         "filename": "appengine/monorail/elements/test/mr-flipper_test.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901bad95_4e9d9fb8",
+        "filename": "appengine/monorail/elements/test/mr-flipper_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-22T21:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7415b7fa_b9461a03",
+      "range": {
+        "startLine": 4,
+        "startChar": 27,
+        "endLine": 4,
+        "endChar": 52
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,54 @@
       "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1984ad_0d5b5207",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-22T21:42:39Z",
+      "side": 1,
+      "message": "Changed this to make the links bigger instead of the count smaller. LMK if that works for you.",
+      "parentUuid": "21b05ecc_ead30269",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0537377_e55c96e9",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-22T21:42:39Z",
+      "side": 1,
+      "message": "Not really AFAIK. Changed to em.",
+      "parentUuid": "124d12a9_3c452000",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
