@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cef93917_ba758761",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-10-22T18:13:27Z",
+      "side": 1,
+      "message": "nit: would it make sense to keep this metric generic, independent of a service?\nUse \"service_name\" target field to identify the actual service instance. In particular, this would help distinguish monorail prod vs. staging instances.\n(I left the same comment in another CL, don\u0027t remember the conclusion - sorry if I missed it.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "f96f3c977024f74120693c5c525eae9421b81216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
