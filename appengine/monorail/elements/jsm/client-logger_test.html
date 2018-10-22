@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/js/monitoring/client-logger.js"></script>
+
+<script type="module">
+suite('ClientLogger', () => {
+  var cl;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+    };
+    cl = new ClientLogger();
+  });
+
+  teardown(() => {
+    delete window.CS_env;
+  });
+
+  test('generateClientId', () => {
+    const clientID = ClientLogger.generateClientId();
+    const clientIDNum = parseInt(clientID, 32);
+    assert.isAtLeast(clientIDNum, 0);
+    assert.isAtMost(clientIDNum, Math.pow(2, 32));
+  });
+});
+</script>
