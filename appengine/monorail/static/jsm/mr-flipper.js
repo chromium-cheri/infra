@@ -85,39 +85,46 @@ class MrFlipper extends HTMLElement {
     // Also don't use innerHTML anywhere other than in this specific scenario.
     tmpl.innerHTML = `
       <style>
-        .pagination {
-          text-align: center;
+        :host {
           display: flex;
+          align-items: baseline;
+          flex-direction: row;
         }
-        .pagination div {
+        a {
+          display: block;
+          padding: 0.25em 0;
+        }
+        a, div {
           flex: 1;
           white-space: nowrap;
           padding: 0 2px;
         }
-        .pagination div.counts, a.prev-url, a.next-url {
+        .counts {
+          font-size: 85%;
+          padding: 0 16px;
+        }
+        .counts, a.prev-url, a.next-url {
           /* Initially not shown */
           visibility: hidden;
         }
         @media (max-width: 960px) {
-          .pagination {
-            display: block;
+          :host {
+            display: inline-block;
           }
         }
       </style>
 
-      <div class="pagination">
-        <div>
-          <a href="" title="Prev" class="prev-url">&lsaquo; Prev</a>
-        </div>
-        <div class="counts">
-          <span class="current-index">&nbsp;</span>
-          <span>of</span>
-          <span class="total-count">&nbsp;</span>
-        </div>
-        <div>
-          <a href="" title="Next" class="next-url">Next &rsaquo;</a>
-        </div>
+      <a href="" title="Prev" class="prev-url">
+        &lsaquo; Prev
+      </a>
+      <div class="counts">
+        <span class="current-index">&nbsp;</span>
+        <span>of</span>
+        <span class="total-count">&nbsp;</span>
       </div>
+      <a href="" title="Next" class="next-url">
+        Next &rsaquo;
+      </a>
     `;
     return tmpl;
   }
