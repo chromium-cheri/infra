@@ -45,6 +45,5 @@ class MonorailTSMonJSHandler(TSMonJSHandler):
     """This method expects the body dictionary to include two fields:
     `token` and `user_id`.
     """
-    # Temporarily disable XSRF checking until we fix the errors we are getting
-    # due to expired tokens.
+    # TODO(CL): reinstate XSRF checking here
     return True
