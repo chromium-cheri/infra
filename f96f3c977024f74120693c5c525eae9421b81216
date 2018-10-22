@@ -22,6 +22,30 @@
       "revId": "f96f3c977024f74120693c5c525eae9421b81216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd448d7_4eb91229",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-10-22T20:33:39Z",
+      "side": 1,
+      "message": "(I still +1 this advice too ;)",
+      "parentUuid": "cef93917_ba758761",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "f96f3c977024f74120693c5c525eae9421b81216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
