@@ -30,6 +30,13 @@ AUTOCOMPLETE_POPULATE_LATENCY_METRIC = ts_mon.CumulativeDistributionMetric(
   'monorail/frontend/autocomplete_populate_latency', (
     'Latency between page load and autocomplete options loading.'
   ), field_spec=[ts_mon.StringField('client_id')])
+# See for definitions:
+# https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming
+DOM_CONTENT_LOADED_LATENCY_METRIC = ts_mon.CumulativeDistributionMetric(
+  'monorail/frontend/navigation_timing/dom_content_loaded', (
+    'Performance navigation timing for domContentLoaded.'
+  ), field_spec=[
+      ts_mon.StringField('client_id'), ts_mon.StringField('page_type')])
 
 
 class MonorailTSMonJSHandler(TSMonJSHandler):
@@ -39,7 +46,8 @@ class MonorailTSMonJSHandler(TSMonJSHandler):
     self.register_metrics([
         ISSUE_CREATE_LATENCY_METRIC,
         ISSUE_UPDATE_LATENCY_METRIC,
-        AUTOCOMPLETE_POPULATE_LATENCY_METRIC])
+        AUTOCOMPLETE_POPULATE_LATENCY_METRIC,
+        DOM_CONTENT_LOADED_LATENCY_METRIC])
 
   def xsrf_is_valid(self, _body):
     """This method expects the body dictionary to include two fields:
