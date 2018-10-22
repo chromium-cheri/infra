@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25f11bd8_656e255c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:30:38Z",
+      "side": 1,
+      "message": "seems weird. Why not \n\n  ns :\u003d NewState(s.LastUpdateTime)\n  proto.Merge(ns, proto.Clone(s))\n  return ns",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "07db8bffa60aae9ec3a403e67d85a962c090a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
