@@ -211,6 +211,30 @@
       "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d0a41c_b0363067",
+        "filename": "appengine/monorail/static/jsm/mr-flipper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-22T21:52:24Z",
+      "side": 1,
+      "message": "Works for me. Changed to all the same size. \n\nAlas, I think it will probably continue to be tricky to style things to work well with both the old Monorail pages and the new ones. I\u0027ll probably revisit playing with the styles a bit more later.",
+      "parentUuid": "99439c96_89c746ed",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "718529a2cd7b43fb5ea41f612536403ead923fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
