@@ -22,6 +22,30 @@
       "revId": "9f9fea4c7ce0a1010ad389cbcdbfae8d002dc526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15899153_d0cfb5a0",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-10-22T19:20:41Z",
+      "side": 1,
+      "message": "No. But I think it\u0027s ok to leave it there, though. It\u0027s still a valid HTTP method.",
+      "parentUuid": "f7e58934_4416b510",
+      "range": {
+        "startLine": 309,
+        "startChar": 9,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "9f9fea4c7ce0a1010ad389cbcdbfae8d002dc526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
