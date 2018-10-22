@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1856b2e6_42885b75",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-22T23:27:11Z",
+      "side": 1,
+      "message": "- Please say why you\u0027re adding this in the commit message\n- If this is only for unittests, I\u0027d add it in a test_common.go file instead.",
+      "revId": "2149817fb0f1c3cb83a418cd0a5fa35943bb09e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
