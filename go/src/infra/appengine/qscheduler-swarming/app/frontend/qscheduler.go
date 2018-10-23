@@ -1,0 +1,112 @@
+// Copyright 2018 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package frontend
+
+import (
+	"context"
+
+	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
+	swarming "infra/qscheduler/qslib/protos/swarming"
+
+	"infra/qscheduler/qslib/reconciler"
+	"infra/qscheduler/qslib/scheduler"
+	"infra/qscheduler/qslib/tutils"
+)
+
+type SchedulerPool struct {
+	poolID     string
+	scheduler  *scheduler.Scheduler
+	reconciler *reconciler.State
+	config     *qscheduler.SchedulerPoolConfig
+}
+
+// QSchedulerServerImpl implements the QSchedulerServer interface.
+type QSchedulerServerImpl struct {
+	// TODO(akeshet): Implement in-memory cache of SchedulerPool struct, so that
+	// we don't need to load and re-persist its state on every call.
+	// TODO(akeshet): Implement request batching for AssignTasks and NotifyTasks.
+}
+
+// AssignTasks implements QSchedulerServer.
+func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.AssignTasksRequest) (*swarming.AssignTasksResponse, error) {
+	sp := load(ctx, r.SchedulerId)
+
+	idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
+	for i, v := range r.IdleBots {
+		idles[i] = &reconciler.IdleWorker{
+			ID: v.BotId,
+			// TODO(akeshet): Compute provisionable labels properly. This should actually
+			// be the workers label set minus the scheduler pool's label set.
+			ProvisionableLabels: v.Dimensions,
+		}
+	}
+
+	a := sp.reconciler.AssignTasks(ctx, sp.scheduler, tutils.Timestamp(r.Time), idles...)
+
+	assignments := make([]*swarming.TaskAssignment, len(a))
+	for i, v := range a {
+		assignments[i] = &swarming.TaskAssignment{
+			BotId:  v.WorkerID,
+			TaskId: v.RequestID,
+		}
+	}
+	save(ctx, sp)
+	return &swarming.AssignTasksResponse{Assignments: assignments}, nil
+}
+
+// GetCancellations implements QSchedulerServer.
+func (s *QSchedulerServerImpl) GetCancellations(ctx context.Context, r *swarming.GetCancellationsRequest) (*swarming.GetCancellationsResponse, error) {
+	sp := load(ctx, r.SchedulerId)
+	c := sp.reconciler.Cancellations(ctx)
+	rc := make([]*swarming.GetCancellationsResponse_Cancellation, len(c))
+	for i, v := range c {
+		rc[i] = &swarming.GetCancellationsResponse_Cancellation{BotId: v.WorkerID, TaskId: v.RequestID}
+	}
+	return &swarming.GetCancellationsResponse{Cancellations: rc}, nil
+}
+
+// NotifyTasks implements QSchedulerServer.
+func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.NotifyTasksRequest) (*swarming.NotifyTasksResponse, error) {
+	sp := load(ctx, r.SchedulerId)
+	for _, n := range r.Notifications {
+		var t reconciler.TaskUpdate_Type
+		if n.Task.State == swarming.TaskState_PENDING {
+			t = reconciler.TaskUpdate_NEW
+		} else if n.Task.State == swarming.TaskState_RUNNING {
+			t = reconciler.TaskUpdate_ASSIGNED
+		}
+		// TODO(akeshet): Validate that new tasks have dimensions that match the
+		// worker pool dimensions for this scheduler pool.
+		update := &reconciler.TaskUpdate{
+			// TODO(akeshet): implement me. This will be based upon task tags.
+			AccountId: "",
+			// TODO(akeshet): implement me properly. This should be a separate field
+			// of the task state, not the notification time.
+			EnqueueTime: n.Time,
+			// TODO(akeshet): implement me properly. This should be determined by the
+			// difference between the first and last task slice of the task.
+			ProvisionableLabels: []string{},
+			RequestId:           n.Task.Id,
+			Time:                n.Time,
+			Type:                t,
+			WorkerId:            n.Task.BotId,
+		}
+		if err := sp.reconciler.Notify(ctx, sp.scheduler, update); err != nil {
+			panic(err)
+		}
+	}
+	save(ctx, sp)
+	return &swarming.NotifyTasksResponse{}, nil
+}
