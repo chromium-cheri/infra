@@ -1,0 +1,117 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package qscheduler;
+
+import "google/protobuf/timestamp.proto";
+import "infra/qscheduler/qslib/types/account/account.proto";
+import "infra/qscheduler/qslib/types/vector/vector.proto";
+
+// This API is under development and subject to compatibility-breaking changes.
+// Do not use for production.
+
+message SchedulerPoolConfig{
+    repeated string labels = 1;
+}
+
+message CreateSchedulerPoolRequest {
+    string pool_id = 1;
+
+    SchedulerPoolConfig config = 2;
+}
+
+message CreateSchedulerPoolResponse {}
+
+message CreateAccountRequest {
+    string pool_id = 1;
+
+    string account_id = 2;
+
+    account.Config config = 3;
+
+    vector.Vector initial_balance = 4;
+}
+
+message CreateAccountResponse {}
+
+message ListAccountsRequest {
+    string pool_id = 1;
+}
+
+message ListAccountsResponse {
+    map<string, account.Config> accounts = 1;
+}
+
+message AssignTasksRequest {
+    string pool_id = 1;
+}
+
+message AssignTasksResponse {}
+
+message GetCancellationsRequest {
+    string pool_id = 1;
+}
+
+message GetCancellationsResponse {
+    message Cancellation {
+        string bot_id = 1;
+        string task_id = 2;
+    }
+
+    repeated Cancellation cancellations = 1;
+}
+
+// TODO: This proto should be replaced by an authoritative one from swarming,
+// if one exists.
+message TaskState {
+    string task_id = 1;
+
+    string bot_id = 2;
+
+    enum State {
+        INVALID = 0;
+        QUEUED = 1;
+        RUNNING = 2;
+    }
+
+    State state = 3;
+}
+
+message NotifyTasksItem {
+    google.protobuf.Timestamp time = 1;
+
+    TaskState state = 2;
+}
+
+message NotifyTasksRequest {
+    string pool_id = 1;
+
+    repeated NotifyTasksItem notifications = 2;
+}
+
+message NotifyTasksResponse {}
+
+service QSchedulerAdmin {
+    // Administrative endpoints.
+
+    rpc CreateSchedulerPool(CreateSchedulerPoolRequest) returns (CreateSchedulerPoolResponse);
+
+    rpc CreateAccount(CreateAccountRequest) returns (CreateAccountResponse);
+
+    rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+}
+
+// TODO(akeshet): Move these protos outside of qscheduler-swarming, as they specity
+// the generic scheduler plugin API, not anything qscheduler specific.
+service QScheduler {
+    // Swarming-scheduler plugin endpoints.
+
+    rpc AssignTasks(AssignTasksRequest) returns (AssignTasksResponse);
+
+    rpc GetCancellations(GetCancellationsRequest) returns (GetCancellationsResponse);
+
+    rpc NotifyTasks(NotifyTasksRequest) returns (NotifyTasksResponse);
+}

@@ -1,0 +1,15 @@
+cron:
+- description: refresh bots
+  url: /internal/cron/update_time
+  schedule: every 1 minutes
+  retry_parameters:
+    # The cron handlers are idempotent, and called frequently. A small number of
+    # retries is enough to paper over trasient Swarming service failures. Beyond
+    # that, we can always catch the next cron train.
+    job_retry_limit: 3
+- description: LUCI config datastore cache periodic refresh
+  url: /admin/config/cache/manager
+  schedule: every 10 minutes
+- description: tsmon house keeping
+  url: /internal/cron/ts_mon/housekeeping
+  schedule: every 1 minutes
