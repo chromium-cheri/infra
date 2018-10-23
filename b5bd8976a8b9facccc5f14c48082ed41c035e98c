@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aae5d596_68b3a991",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520a7eba_62dfd994",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5cc1bfa_5c2ceb59",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc666bf_7c4e673f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cc1bfa_5c2ceb59",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "33d47c7c_fc3e7bc6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e0d3c8_600ce6e2",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ec2e212_845e2d46",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9882ba77_4fd9006e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:14:01Z",
+      "side": 1,
+      "message": "The latter items were not as important, and are now made fairly clear by the new doc_test output, so removed them.",
+      "parentUuid": "4ec2e212_845e2d46",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a0c176a_fb5470b9",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73b6e61_e1fe600e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0c176a_fb5470b9",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "b5bd8976a8b9facccc5f14c48082ed41c035e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
