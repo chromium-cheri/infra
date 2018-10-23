@@ -115,8 +115,7 @@ func getBotsFromSwarming(ctx context.Context, sc clients.SwarmingClient, pool st
 
 	sels = dropDuplicateSelectors(sels)
 
-	// For now, each selector can only yield 0 or 1 bot to update.
-	bots := make([]*swarming.SwarmingRpcsBotInfo, 0, len(sels))
+	bots := make([][]*swarming.SwarmingRpcsBotInfo, 0, len(sels))
 	// Protects access to bots
 	m := &sync.Mutex{}
 	err := parallel.WorkPool(clients.MaxConcurrentSwarmingCalls, func(workC chan<- func() error) {
@@ -130,25 +129,51 @@ func getBotsFromSwarming(ctx context.Context, sc clients.SwarmingClient, pool st
 				}
 				m.Lock()
 				defer m.Unlock()
-				bots = append(bots, bs...)
+				bots = append(bots, bs)
 				return nil
 			}
 		}
 	})
-	return bots, err
+	return flattenAndDedpulicateBots(bots), err
 }
 
 // getFilteredBotsFromSwarming lists bots for a single selector by calling the Swarming service.
 // This function is intended to be used in a parallel.WorkPool().
 func getFilteredBotsFromSwarming(ctx context.Context, sc clients.SwarmingClient, pool string, sel *fleet.BotSelector) ([]*swarming.SwarmingRpcsBotInfo, error) {
-	dims := strpair.Map{
-		clients.DutIDDimensionKey: []string{sel.DutId},
+	dims := make(strpair.Map)
+	if sel.DutId != "" {
+		dims[clients.DutIDDimensionKey] = []string{sel.DutId}
+	}
+	if sel.Dimensions != nil {
+		if sel.Dimensions.Model != "" {
+			dims[clients.DutModelDimensionKey] = []string{sel.Dimensions.Model}
+		}
+		if sel.Dimensions.Pool != "" {
+			dims[clients.DutPoolDimensionKey] = []string{sel.Dimensions.Pool}
+		}
+	}
+	if len(dims) == 0 {
+		return nil, fmt.Errorf("found empty selector %v", sel)
 	}
 	bs, err := sc.ListAliveBotsInPool(ctx, pool, dims)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get bots in pool %s with dimensions %s", pool, dims).Err()
 	}
 	return bs, nil
+}
+
+func flattenAndDedpulicateBots(nb [][]*swarming.SwarmingRpcsBotInfo) []*swarming.SwarmingRpcsBotInfo {
+	bm := make(map[string]*swarming.SwarmingRpcsBotInfo)
+	for _, bs := range nb {
+		for _, b := range bs {
+			bm[b.BotId] = b
+		}
+	}
+	bots := make([]*swarming.SwarmingRpcsBotInfo, 0, len(bm))
+	for _, v := range bm {
+		bots = append(bots, v)
+	}
+	return bots
 }
 
 var dutStateMap = map[string]fleet.DutState{
@@ -169,20 +194,35 @@ func botInfoToSummary(bots []*swarming.SwarmingRpcsBotInfo) (map[string]*fleet.B
 		if err != nil {
 			return bsm, errors.Annotate(err, "failed to obtain dutID for bot %q", bi.BotId).Err()
 		}
-		dutStateStr, err := extractSingleValuedDimension(bi, clients.DutStateDimensionKey)
+		bs := &fleet.BotSummary{DutId: dutID}
+
+		dss, err := extractSingleValuedDimension(bi, clients.DutStateDimensionKey)
 		if err != nil {
 			return bsm, errors.Annotate(err, "failed to obtain DutState for bot %q", bi.BotId).Err()
 		}
-		dutState, ok := dutStateMap[dutStateStr]
-		if !ok {
-			dutState = fleet.DutState_DutStateInvalid
+		if ds, ok := dutStateMap[dss]; ok {
+			bs.DutState = ds
+		} else {
+			bs.DutState = fleet.DutState_DutStateInvalid
 		}
-		bsm[bi.BotId] = &fleet.BotSummary{
-			DutId:    dutID,
-			DutState: dutState,
+
+		if l, err := extractSingleValuedDimension(bi, clients.DutModelDimensionKey); err == nil {
+			dimensionsForBotSummary(bs).Model = l
 		}
+		if l, err := extractSingleValuedDimension(bi, clients.DutPoolDimensionKey); err == nil {
+			dimensionsForBotSummary(bs).Pool = l
+		}
+
+		bsm[bi.BotId] = bs
 	}
 	return bsm, nil
+}
+
+func dimensionsForBotSummary(bs *fleet.BotSummary) *fleet.BotDimensions {
+	if bs.Dimensions == nil {
+		bs.Dimensions = &fleet.BotDimensions{}
+	}
+	return bs.Dimensions
 }
 
 // setIdleDuration updates the bot summaries with the duration each bot has been idle.
