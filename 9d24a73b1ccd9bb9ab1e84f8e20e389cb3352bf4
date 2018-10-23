@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7656f05_4333ef6c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Your other unittests are in the reconciler package.\nDoes this need to be in the reconciler_test package? If so, can all unittests be moved to reconciler_test?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0564699f_31e0e457",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Not needed?",
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9f20d9_bd76a936",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Would be more useful as an output:\n\nfmt.Printf(\"Worker %s was assigned %s\\n\", a[0].WorkerID, a[0].RequestID)",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d7d320_a5ee17c5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Perhaps:\n\nfmt.Printf(\"Worker %s continued to be assigned %s\\n\", a[0].WorkerID, a[0].RequestID)",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2594a67_74f8a9c9",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "fmt.Printf(\"# new assignments: %d\\n\", len(a))",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4525c15a_d85db74b",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "s/give//",
+      "range": {
+        "startLine": 151,
+        "startChar": 69,
+        "endLine": 151,
+        "endChar": 73
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faafc336_22750ed4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "I\u0027d create a map and then compare.\n\nasm :\u003d make(map[string]Assignment)\nfor _, a :\u003d range as {\n  asm[a.WorkerID] \u003d a\n}\nSo(asm[a1.WorkerID], ShouldResemble, a1)\nSo(asm[a2.WorkerID], ShouldResemble, a2)",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 38
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "b86a8321_ddf9bd21",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "253a1ede_4dfa54a6",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faaecff6_10a3fb05",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -624,6 +648,30 @@
     },
     {
       "key": {
+        "uuid": "78da4875_3d24dd2a",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "If the details of the logic are in Scheduler, the comment belongs there, close to the implementation so that it can be kept fresh.",
+      "parentUuid": "196baa37_a145232d",
+      "range": {
+        "startLine": 240,
+        "startChar": 56,
+        "endLine": 240,
+        "endChar": 67
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "969ba7d6_589d7c13",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -906,6 +954,30 @@
     },
     {
       "key": {
+        "uuid": "c34933b7_0b057ad6",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "I understand the need now.\n\nIn that case, don\u0027t add a Convey() block. Instead So(s.IsAssigned...) should be directly in the Convey() block opened on line 237\n\nCurrently, even if this assertion fails, its sibling Convey() blocks will be run, and will fail. OTOH, if you have a bare So() that fails, execution of that path down the Convey() tree halts (by default): https://godoc.org/github.com/smartystreets/goconvey/convey#FailureMode",
+      "parentUuid": "fb2b0e81_a16b5db5",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61258fb2_dd553387",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -1082,6 +1154,30 @@
       "side": 1,
       "message": "This is the same idea as the NotifyRequest ordering that is described in the scheduler\u0027s doc test. Also, this CL seems like the wrong place to be editing this docstring.\n\nIs this clarified enough by the scheduler doctest?",
       "parentUuid": "68fffb3b_b010c9e3",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfb49e8_4fc30fb3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:43:04Z",
+      "side": 1,
+      "message": "Not necessarily in this CL. But if you want readers to go to doc_test.go to understand this, just reference that here and don\u0027t add this second line which is adding confusion rather than clarity.",
+      "parentUuid": "9b78b907_dc02b506",
       "range": {
         "startLine": 224,
         "startChar": 32,
