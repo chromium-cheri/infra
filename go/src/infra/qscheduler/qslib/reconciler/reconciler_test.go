@@ -300,7 +300,7 @@ func TestPreemption(t *testing.T) {
 							// own quick-n-dirty 2-element membership comparison.
 							i := 0
 							if as[0].WorkerID != wid {
-								i=1
+								i = 1
 							}
 							So(as[i], ShouldResemble, a1)
 							So(as[1-i], ShouldResemble, a2)
