@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb16c8f1_a5b041e5",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-23T03:16:49Z",
+      "side": 1,
+      "message": "a proto trick:\n\n  request_pb.fields.paths[:] \u003d [ .... ]",
+      "range": {
+        "startLine": 270,
+        "startChar": 25,
+        "endLine": 270,
+        "endChar": 33
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8dc326_403eedc8",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-23T03:16:49Z",
+      "side": 1,
+      "message": "FWIW this is the default, so unnecessary\nalso this is only partial: it specifies request format, but not response format (Accept header)",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 3
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f584d2ad_1a539970",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-23T03:16:49Z",
+      "side": 1,
+      "message": "FWIW this is redundant with grpc_code check below",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 30
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3afee5_1154f61e",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-23T03:16:49Z",
+      "side": 1,
+      "message": "this is great. This is exactly the format of bucket_ids used internally",
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c922fc4_2c20623c",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-23T03:16:49Z",
+      "side": 1,
+      "message": "this can be true iff build_pb.status is not in _BUILDBUCKET_STATUS.\nproto3 doesn\u0027t allow None in scalar fields.\n\nperhaps \n\n  if all((number, result, revision)):",
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
