@@ -1,0 +1,17 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package qscheduler;
+
+option go_package = "qscheduler";
+
+message FooMessage {
+    string foo = 1;
+}
+
+service QScheduler {
+    rpc FooCall(FooMessage) returns (FooMessage);
+}
