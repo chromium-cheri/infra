@@ -22,17 +22,25 @@ class TestGit(unittest.TestCase):
 
   @classmethod
   def setUpClass(cls):
+    os.environ.pop('GIT_CONFIG_NOSYSTEM', None)
+
     cls._orig_environ = os.environ.copy()
-    cls._is_windows = os.name == 'nt'
-    cls._exe_suffix = '.exe' if cls._is_windows else ''
+    cls._exe_suffix = '.exe' if os.name == 'nt' else ''
 
     cls.tdir = tempfile.mkdtemp(dir=os.getcwd(), suffix='test_git')
 
     cls.pkg_dir = os.path.join(cls.tdir, 'install')
     subprocess.check_call([
-        'cipd', 'pkg-deploy', CIPD_PACKAGE_PATH, '-root', cls.pkg_dir],
-        shell=cls._is_windows)
+      'cipd' + self._exe_suffix,
+      'pkg-deploy', CIPD_PACKAGE_PATH, '-root', cls.pkg_dir
+    ])
     cls.bin_dir = os.path.join(cls.pkg_dir, 'bin')
+
+    print "GIT CONFIG INFO DUMP:"
+    subprocess.call([
+      os.path.join(cls.bin_dir, 'git' + self._exe_suffix),
+      'config', '-l', '--show-origin'
+    ])
 
   @classmethod
   def tearDownClass(cls):
@@ -52,30 +60,31 @@ class TestGit(unittest.TestCase):
     os.environ = self._orig_environ
 
   def test_version_from_relpath(self):
-    rv = subprocess.call(['git', 'version'],
-        cwd=self.bin_dir, shell=self._is_windows)
+    rv = subprocess.call(['git' + self._exe_suffix, 'version'],
+        cwd=self.bin_dir)
     self.assertEqual(rv, 0)
 
   def test_clone_from_relpath(self):
     git = os.path.join('install', 'bin', 'git' + self._exe_suffix)
     dst = os.path.join(self.workdir, 'repo')
     rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst],
-        cwd=self.tdir, shell=self._is_windows)
+        cwd=self.tdir)
     self.assertEqual(rv, 0)
 
   def test_clone_from_abspath(self):
     git = os.path.join(self.bin_dir, 'git' + self._exe_suffix)
     dst = os.path.join(self.workdir, 'repo')
     rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst],
-        cwd=self.tdir, shell=self._is_windows)
+        cwd=self.tdir)
     self.assertEqual(rv, 0)
 
   def test_clone_from_indirect_path(self):
     dst = os.path.join(self.workdir, 'repo')
     os.environ['PATH'] = self.bin_dir
 
-    rv = subprocess.call(['git', 'clone', self.HTTPS_REPO_URL, dst],
-                         cwd=self.tdir, shell=self._is_windows)
+    rv = subprocess.call(
+      ['git' + self._exe_suffix, 'clone', self.HTTPS_REPO_URL, dst],
+      cwd=self.tdir)
     self.assertEqual(rv, 0)
 
   def _setup_test_repo(self, git, path):
@@ -96,7 +105,7 @@ class TestGit(unittest.TestCase):
 
     rv = subprocess.call(
         [git, '--no-pager', 'log', '--perl-regexp', '--author', '^.*$'],
-        cwd=self.workdir, shell=self._is_windows)
+        cwd=self.workdir)
     self.assertEqual(rv, 0)
 
 
@@ -113,4 +122,4 @@ if __name__ == '__main__':
   CIPD_PACKAGE_PATH = sys.argv[1]
   sys.argv[1:2] = []
 
-  unittest.main()
+  unittest.main(verbosity=2)
