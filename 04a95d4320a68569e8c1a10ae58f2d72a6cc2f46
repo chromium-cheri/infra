@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb06b1a8_2b5b7800",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-23T12:23:44Z",
+      "side": 1,
+      "message": "That seems less readable; I\u0027d prefer to leave it as extend.",
+      "parentUuid": "bb16c8f1_a5b041e5",
+      "range": {
+        "startLine": 270,
+        "startChar": 25,
+        "endLine": 270,
+        "endChar": 33
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f8dc326_403eedc8",
         "filename": "infra/services/lkgr_finder/lkgr_lib.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "db1dbffe_77f085e2",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-23T12:23:44Z",
+      "side": 1,
+      "message": "This may be the default from buildbucket\u0027s perspective, but httplib2 sends this as application/x-www-form-urlencoded if no Content-Type is provided.\n\nAdded an Accept header.",
+      "parentUuid": "4f8dc326_403eedc8",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 3
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f584d2ad_1a539970",
         "filename": "infra/services/lkgr_finder/lkgr_lib.py",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edae054_5094f0c4",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-23T12:23:44Z",
+      "side": 1,
+      "message": "Ah. Removing the grpc_code check, then.",
+      "parentUuid": "f584d2ad_1a539970",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 30
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +174,24 @@
       "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea3b3b9_2780e170",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-23T12:23:44Z",
+      "side": 1,
+      "message": "That\u0027s intentional; if the build has a status that this doesn\u0027t understand (i.e., the build hasn\u0027t ended for some reason), I don\u0027t want to add it.",
+      "parentUuid": "3c922fc4_2c20623c",
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
