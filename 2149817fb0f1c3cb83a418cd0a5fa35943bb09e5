@@ -16,6 +16,24 @@
       "revId": "2149817fb0f1c3cb83a418cd0a5fa35943bb09e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5625cd32_29301a1e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1856b2e6_42885b75",
+      "revId": "2149817fb0f1c3cb83a418cd0a5fa35943bb09e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
