@@ -16,6 +16,7 @@ import (
 	"strconv"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // The pylint output format specification.
@@ -129,12 +130,7 @@ func main() {
 	// so we don't need to look at the error returned by Wait.
 	cmd.Wait()
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, output)
+	functions.WriteResults(*outputDir, output)
 }
 
 // scanPylintOutput reads Pylint output line by line and populates results.
