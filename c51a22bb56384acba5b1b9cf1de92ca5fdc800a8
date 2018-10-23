@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41b5ab91_7c743570",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T21:18:45Z",
+      "side": 1,
+      "message": "fairly confident, because the final convey block is always of the form \"then X happens.\" so the string will need editing in any case.",
+      "parentUuid": "05c75241_83ddc039",
+      "range": {
+        "startLine": 118,
+        "startChar": 57,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "c51a22bb56384acba5b1b9cf1de92ca5fdc800a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c4a597c_050ee23b",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c51a22bb56384acba5b1b9cf1de92ca5fdc800a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63bb814_1abe9fb9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T21:18:45Z",
+      "side": 1,
+      "message": "ACK, will do in followup.",
+      "parentUuid": "1c4a597c_050ee23b",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 115
+      },
+      "revId": "c51a22bb56384acba5b1b9cf1de92ca5fdc800a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
