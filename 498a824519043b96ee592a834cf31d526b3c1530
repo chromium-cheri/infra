@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f5781b_bd699061",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-23T21:44:57Z",
+      "side": 1,
+      "message": "Since this is used from other files, I\u0027d move it to a test_common.go file.",
+      "revId": "498a824519043b96ee592a834cf31d526b3c1530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
