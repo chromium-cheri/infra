@@ -34,6 +34,12 @@ class TestGit(unittest.TestCase):
         shell=cls._is_windows)
     cls.bin_dir = os.path.join(cls.pkg_dir, 'bin')
 
+    os.environ.pop('GIT_CONFIG_NOSYSTEM', None)
+
+    print "GIT CONFIG INFO DUMP:"
+    subprocess.call([
+      os.path.join(cls.bin_dir, 'git'), 'config', '-l', '--show-origin'])
+
   @classmethod
   def tearDownClass(cls):
     # If we fail to delete, that's fine since we're within the workdir, which
