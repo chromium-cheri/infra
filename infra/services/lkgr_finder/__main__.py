@@ -195,6 +195,7 @@ def main(argv):
       return 1
   else:
     buildbot_builders = config.get('masters', [])
+    buildbucket_builders = config.get('buckets', [])
 
     builds = None
     if args.build_data:
@@ -208,11 +209,18 @@ def main(argv):
     if builds is None:
       builds = {}
       if buildbot_builders:
-        buildbot_builds, failures = lkgr_lib.FetchBuilds(
+        buildbot_builds, failures = lkgr_lib.FetchBuildbotBuilds(
             buildbot_builders, args.max_threads, args.service_account)
         if failures > 0:
           return 1
         builds.update(buildbot_builds)
+
+      if buildbucket_builders:
+        buildbucket_builds, failures = lkgr_lib.FetchBuildbucketBuilds(
+            buildbucket_builders, args.max_threads, args.service_account)
+        if failures > 0:
+          return 1
+        builds.update(buildbucket_builds)
 
     if args.dump_build_data:
       try:
