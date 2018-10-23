@@ -22,6 +22,8 @@ class TestGit(unittest.TestCase):
 
   @classmethod
   def setUpClass(cls):
+    os.environ.pop('GIT_CONFIG_NOSYSTEM', None)
+
     cls._orig_environ = os.environ.copy()
     cls._is_windows = os.name == 'nt'
     cls._exe_suffix = '.exe' if cls._is_windows else ''
@@ -33,6 +35,10 @@ class TestGit(unittest.TestCase):
         'cipd', 'pkg-deploy', CIPD_PACKAGE_PATH, '-root', cls.pkg_dir],
         shell=cls._is_windows)
     cls.bin_dir = os.path.join(cls.pkg_dir, 'bin')
+
+    print "GIT CONFIG INFO DUMP:"
+    subprocess.call([
+      os.path.join(cls.bin_dir, 'git'), 'config', '-l', '--show-origin'])
 
   @classmethod
   def tearDownClass(cls):
@@ -113,4 +119,4 @@ if __name__ == '__main__':
   CIPD_PACKAGE_PATH = sys.argv[1]
   sys.argv[1:2] = []
 
-  unittest.main()
+  unittest.main(verbosity=2)
