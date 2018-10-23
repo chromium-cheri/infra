@@ -1,0 +1,56 @@
+// Copyright 2018 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package qscheduler;
+
+import "infra/qscheduler/qslib/types/account/account.proto";
+import "infra/qscheduler/qslib/types/vector/vector.proto";
+
+// This API is under development and subject to compatibility-breaking changes.
+// Do not use for production.
+
+message SchedulerPoolConfig{
+    repeated string labels = 1;
+}
+
+message CreateSchedulerPoolRequest {
+    string pool_id = 1;
+
+    SchedulerPoolConfig config = 2;
+}
+
+message CreateSchedulerPoolResponse {}
+
+message CreateAccountRequest {
+    string pool_id = 1;
+
+    string account_id = 2;
+
+    account.Config config = 3;
+
+    vector.Vector initial_balance = 4;
+}
+
+message CreateAccountResponse {}
+
+message ListAccountsRequest {
+    string pool_id = 1;
+}
+
+message ListAccountsResponse {
+    map<string, account.Config> accounts = 1;
+}
+
+
+service QSchedulerAdmin {
+    // Administrative endpoints.
+
+    rpc CreateSchedulerPool(CreateSchedulerPoolRequest) returns (CreateSchedulerPoolResponse);
+
+    rpc CreateAccount(CreateAccountRequest) returns (CreateAccountResponse);
+
+    rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+}
