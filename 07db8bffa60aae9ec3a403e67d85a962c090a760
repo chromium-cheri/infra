@@ -22,6 +22,30 @@
       "revId": "07db8bffa60aae9ec3a403e67d85a962c090a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d12b0c_81952f6b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T18:04:11Z",
+      "side": 1,
+      "message": "I\u0027d need to do ns :\u003d NewState(tutils.Timesstamp(s.LastUpdateTime))\n\nBut that wouldn\u0027t handle s.LastUpdateTime \u003d nil, so then I\u0027d need to add panic recovery or error handling, which ends up being more code then as written.",
+      "parentUuid": "25f11bd8_656e255c",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "07db8bffa60aae9ec3a403e67d85a962c090a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
