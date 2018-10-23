@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3c8afdc_9ab3eaa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9faf65e3_ecf7b19e",
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6648a228_33e7ee18",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a604356_80e68f89",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6648a228_33e7ee18",
+      "range": {
+        "startLine": 16,
+        "startChar": 70,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8331e269_af69b870",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90baef0e_a2b6224a",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b853abed_dc898992",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9589b9d_f66c2c69",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b853abed_dc898992",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "aaf99cf1_216cf8db",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b5f3bf_a67eec46",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcec3997_04b4fd94",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253a1ede_4dfa54a6",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "The methods that accept two IDs always take requestID as the first arg.\n\nI\u0027ll rename all the args to workerID and requestID respectively. I will revisit later the idea of adding an opaque type for both.",
+      "parentUuid": "bcec3997_04b4fd94",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "c4d61ff8_94d9228c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faaecff6_10a3fb05",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c2a5db_dd0afdb5",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -177,6 +339,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657cf696_b7aecf1c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8c2a5db_dd0afdb5",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 13
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "1c1822cf_7f41198c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb519e5c_26001ae1",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 46
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e147f249_51298cf7",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -223,6 +433,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40fc9ac_5dc2731e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e147f249_51298cf7",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "47f71517_9653a527",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "There\u0027s now an example in the doc test.",
+      "parentUuid": "372db1af_0fb72c23",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 11
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53d7ee15_a6770cc1",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -295,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "5923222f_ca79e5e7",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Ack, will investigate. I use tutils all over the place.",
+      "parentUuid": "53d7ee15_a6770cc1",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 20
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98da34c5_6595d6b3",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -306,6 +588,30 @@
       "writtenOn": "2018-10-22T23:02:49Z",
       "side": 1,
       "message": "I\u0027d want a clarifying comment here, answering some of the following questions:\n\nThe request is added with the timestamp provided by Swarming. What happens when pub-sub delays messages / swarming resends old messages.\n\n- is scheduler expected to deal with messages showing up with ancient timestamps?\n- is scheduler expected to deal with messages showing up with timestamps in the future? I see that Scheduler.UpdateTime() is only called from AssignTasks() so theoretically Notify() may get messages from Swarming that are in the future of the last call to AssignTasks()",
+      "range": {
+        "startLine": 240,
+        "startChar": 56,
+        "endLine": 240,
+        "endChar": 67
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196baa37_a145232d",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Let\u0027s discuss where this comment should go. The complexities you are talking about handled by the scheduler package, not by reconciler.\n\n\u003e is scheduler expected to deal with messages showing up with ancient timestamps?\n\nYes. Proviso: if the request has already been completed, then in today\u0027s implementation scheduler forgets about it and an ancient message about it will cause it to be re-enqueued, at which point it will get reaped to a worker and swarming will have to tell us again that it is completed. I intend to address that in a follow-up. Will add TODO about this.\n\n\u003e is scheduler expected to deal with messages showing up with timestamps in the future? I see that Scheduler.UpdateTime() is only called from AssignTasks() so theoretically Notify() may get messages from Swarming that are in the future of the last call to AssignTasks()\n\nYes, the future (compared to LastUpdateTime) is fine and fully supported.",
+      "parentUuid": "98da34c5_6595d6b3",
       "range": {
         "startLine": 240,
         "startChar": 56,
@@ -341,6 +647,30 @@
     },
     {
       "key": {
+        "uuid": "28f78473_bc2a06d1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "ACK, will take these up as one of the first actions after landing this stack. I need to thread context object through everything...",
+      "parentUuid": "969ba7d6_589d7c13",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acc8e14d_ab5cb4f4",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -364,6 +694,30 @@
     },
     {
       "key": {
+        "uuid": "d28c3b39_76c6e8cb",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "the \"given, given, when, then\" form is what Allen strongly desired, and I\u0027m using it consistently throughout qslib now, so will stick with it.",
+      "parentUuid": "acc8e14d_ab5cb4f4",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d068cb6_c648977f",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -375,6 +729,30 @@
       "writtenOn": "2018-10-22T23:02:49Z",
       "side": 1,
       "message": "nitty nit: Especially for tests, I find that fewer lines make for more readable code than redundant constant declarations. For example, I\u0027d not have t0, t1, t2, rid* wid* in this test. Instead, I\u0027d inline the definitions at the (multiple) points of use, trusting for the short length and obvious logical structure to let the reader detect the identical constants in the setup - vs - expectation points of use.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326d1a34_fe900ca5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Not sure I understand which you prefer -- do you want these inline (e.g. at the point of use) \u003d more lines of code, or do you want them consolidated above in the setup / creation of shared variables \u003d fewer lines of code?",
+      "parentUuid": "3d068cb6_c648977f",
       "range": {
         "startLine": 114,
         "startChar": 5,
@@ -410,6 +788,30 @@
     },
     {
       "key": {
+        "uuid": "3fd8b561_2bccca77",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "reworded. The tricky thing here is that this is a test of scheduler behavior, not of reconciler, but it takes some setup to get to the reconciler behavior we are trying to exercise.",
+      "parentUuid": "314e364f_2100a983",
+      "range": {
+        "startLine": 205,
+        "startChar": 10,
+        "endLine": 205,
+        "endChar": 81
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95381fba_7e28183c",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -433,6 +835,30 @@
     },
     {
       "key": {
+        "uuid": "653fba82_4ca259da",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95381fba_7e28183c",
+      "range": {
+        "startLine": 223,
+        "startChar": 31,
+        "endLine": 223,
+        "endChar": 62
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef815784_b6e78935",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -444,6 +870,30 @@
       "writtenOn": "2018-10-22T23:02:49Z",
       "side": 1,
       "message": "Why do you need this here? Would you get a panic below when this fails. If not, you shouldn\u0027t test the scheduler API here at all. Doesn\u0027t matter what IsAssigned() says as long as the conditions below are met. Test separate interfaces separately.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2b0e81_a16b5db5",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Some of the tests below would fail, but not because of a bug in reconciler. They would fail because of incorrect behavior in scheduler. In any case, the premise of the tests below is wrong if a preemption didn\u0027t occur.\n\nIn other words, this is a precondition to make sure the tests below are actually testing what they promise to. Other than creating a fake or mock scheduler, I don\u0027t see a way around this (and a fake or mock would also require either mocking out a lot of the NotifyRequest in this test, which is brittle, or writing a fake that has a re-implementation of NotifyRequest, which then approaches the complexity of the already existing scheduler State).\n\nDo you have any suggestion on how to make this clearer?",
+      "parentUuid": "ef815784_b6e78935",
       "range": {
         "startLine": 239,
         "startChar": 0,
@@ -479,6 +929,30 @@
     },
     {
       "key": {
+        "uuid": "3f4512e9_a89368a7",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "The period in the lowest Convey block is consistent with my other tests.",
+      "parentUuid": "61258fb2_dd553387",
+      "range": {
+        "startLine": 273,
+        "startChar": 52,
+        "endLine": 273,
+        "endChar": 53
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f1e9616_b88f3833",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 4
@@ -499,6 +973,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daec6f8f_1a4a21d4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1e9616_b88f3833",
+      "range": {
+        "startLine": 280,
+        "startChar": 13,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -525,6 +1023,30 @@
     },
     {
       "key": {
+        "uuid": "26a11121_5cbe2757",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "Done. Also, moved to an earlier CL in the stack.",
+      "parentUuid": "af7c6d55_f6f37669",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68fffb3b_b010c9e3",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 4
@@ -536,6 +1058,30 @@
       "writtenOn": "2018-10-22T23:02:49Z",
       "side": 1,
       "message": "I don\u0027t grok the extended description.\nCan you add an example of call sequence to describe this instead of text?",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b78b907_dc02b506",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-23T19:17:55Z",
+      "side": 1,
+      "message": "This is the same idea as the NotifyRequest ordering that is described in the scheduler\u0027s doc test. Also, this CL seems like the wrong place to be editing this docstring.\n\nIs this clarified enough by the scheduler doctest?",
+      "parentUuid": "68fffb3b_b010c9e3",
       "range": {
         "startLine": 224,
         "startChar": 32,
