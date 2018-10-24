@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec93f7d_cd1fceff",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:38:42Z",
+      "side": 1,
+      "message": "Are we linking python statically?\n\nDoesn\u0027t it mean we need to link all other stuff statically too? Otherwise there\u0027ll be two C runtimes inside the python process (one linked statically, another pulled in through system libc). But I have no idea how it really works on Linux. I just remember it being a horror show on Windows with CRT.",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f671fe2_df435e35",
+        "filename": "3pp/openssl_headers/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:38:42Z",
+      "side": 1,
+      "message": "again, how did it get there and how to update it? Where does it says it is \"headers\" version of OpenSSL (or what does it mean really)?\n\nAlso where is the guarantee the headers pulled here match OSX\u0027s version of OpenSSL lib. Shouldn\u0027t we be using system headers as well?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad86d555_c78d2a5c",
+        "filename": "3pp/openssl_headers/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:38:42Z",
+      "side": 1,
+      "message": "how does it work for you?\n\n$ echo $(nproc)\n-bash: nproc: command not found",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
