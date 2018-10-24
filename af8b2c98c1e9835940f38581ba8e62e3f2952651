@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "945dacd8_44af42c4",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-24T16:47:48Z",
+      "side": 1,
+      "message": "This is only for mac",
+      "parentUuid": "3ec93f7d_cd1fceff",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f671fe2_df435e35",
         "filename": "3pp/openssl_headers/3pp.pb",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2c91864a_8af12296",
+        "filename": "3pp/openssl_headers/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-24T16:47:48Z",
+      "side": 1,
+      "message": "headers is the \u0027h\u0027 part of the openssl designation.\n\nThe system headers aren\u0027t available as part of the normal SDK, just an openssl-compatible library.",
+      "parentUuid": "1f671fe2_df435e35",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad86d555_c78d2a5c",
         "filename": "3pp/openssl_headers/install.sh",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5535eb_a5b5559e",
+        "filename": "3pp/openssl_headers/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-10-24T16:47:48Z",
+      "side": 1,
+      "message": "mentioned in the previous cl",
+      "parentUuid": "ad86d555_c78d2a5c",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "af8b2c98c1e9835940f38581ba8e62e3f2952651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
