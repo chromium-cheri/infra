@@ -672,6 +672,30 @@
     },
     {
       "key": {
+        "uuid": "cc0eb073_c51dd949",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Ok. I have comments and TODOs already to this affect in Scheduler.",
+      "parentUuid": "78da4875_3d24dd2a",
+      "range": {
+        "startLine": 240,
+        "startChar": 56,
+        "endLine": 240,
+        "endChar": 67
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "969ba7d6_589d7c13",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 4
@@ -975,6 +999,30 @@
       "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffbe471_9e69afe4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34933b7_0b057ad6",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "52b73e4c9698a3285e297d8724fbf29a49798c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

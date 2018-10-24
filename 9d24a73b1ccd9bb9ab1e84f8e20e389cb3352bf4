@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b63db82_b7c5e4f2",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "I put this in reconciler test because:\n - it strictly uses only the public API\n - As a doctest, it looks nicer if the example code refers to \"reconciler.New()\" rather than New() etc, as a user of the library would.\n\nI\u0027ll investigate moving other tests to reconciler_test in a follow-up.",
+      "parentUuid": "a7656f05_4333ef6c",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0564699f_31e0e457",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd08f0a9_080d5c27",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Needed for this to be excerpted as a whole file by godoc, rather than just the contents of Example. Godoc demands at least 1 non-test non-example exported symbol.",
+      "parentUuid": "0564699f_31e0e457",
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e00d0b59_e00c727d",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9f20d9_bd76a936",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9d7d320_a5ee17c5",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98c1848_1acae8e7",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d7d320_a5ee17c5",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "ba02376e_439b6a28",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/doc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2594a67_74f8a9c9",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4525c15a_d85db74b",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 7
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4018be7a_86948988",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4525c15a_d85db74b",
+      "range": {
+        "startLine": 151,
+        "startChar": 69,
+        "endLine": 151,
+        "endChar": 73
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faafc336_22750ed4",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 7
@@ -154,6 +292,30 @@
       "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e44253d_8c17202d",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faafc336_22750ed4",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 38
+      },
+      "revId": "9d24a73b1ccd9bb9ab1e84f8e20e389cb3352bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
