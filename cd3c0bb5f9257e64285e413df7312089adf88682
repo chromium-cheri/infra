@@ -22,6 +22,30 @@
       "revId": "cd3c0bb5f9257e64285e413df7312089adf88682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2197a897_ff08c6fa",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-24T17:38:42Z",
+      "side": 1,
+      "message": "never, really. This file is generic, does not dictate a particular format of seq name, so this func is trying to respect that, doing migrations only when necessary\n\nturning this into an assertion requires updating tests that use names \"a\" and \"b\". I am lazy",
+      "parentUuid": "a2896c88_e119a5e2",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "cd3c0bb5f9257e64285e413df7312089adf88682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
