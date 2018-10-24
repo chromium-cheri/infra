@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62acabb7_7ad90a95",
+        "filename": "3pp/xzutils/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:34:09Z",
+      "side": 1,
+      "message": "How did it get there? Are there instructions how to update it (where to grab the original source code)? I\u0027m also slightly worried about licenses. I assume the package has LICENSE file inside.",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "1a88c9f842c1bc510f66392203220905cc7da91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b9ee86_ced967b3",
+        "filename": "3pp/xzutils/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:34:09Z",
+      "side": 1,
+      "message": "There\u0027s no nproc on OSX. Just hardcode it to 4 or something? I have a feeling it builds very fast anyway.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "1a88c9f842c1bc510f66392203220905cc7da91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
