@@ -262,3 +262,50 @@ func tagsMatch(ts1 []string, ts2 []string) bool {
 	}
 	return true
 }
+
+// readyBotsForDutIDs returns BotInfos for DUTs in "ready" state.
+func readyBotsForDutIDs(ids []string) []*swarming.SwarmingRpcsBotInfo {
+	bis := make([]*swarming.SwarmingRpcsBotInfo, 0, len(ids))
+	for _, id := range ids {
+		bis = append(bis, &swarming.SwarmingRpcsBotInfo{
+			BotId: fmt.Sprintf("bot_%s", id),
+			Dimensions: []*swarming.SwarmingRpcsStringListPair{
+				{
+					Key:   "dut_id",
+					Value: []string{id},
+				},
+				{
+					Key:   "dut_state",
+					Value: []string{"ready"},
+				},
+			},
+		})
+	}
+	return bis
+}
+
+type dutIDDimensionMatcher struct {
+	dutID string
+}
+
+func (m *dutIDDimensionMatcher) Matches(x interface{}) bool {
+	dims := x.(strpair.Map)
+	ids, ok := dims["dut_id"]
+	if !ok {
+		return false
+	}
+	for _, id := range ids {
+		if id == m.dutID {
+			return true
+		}
+	}
+	return false
+}
+
+func (m *dutIDDimensionMatcher) String() string {
+	return fmt.Sprintf("filters dimensions to dut_id %s", m.dutID)
+}
+
+func MatchDutIDDimension(dutID string) *dutIDDimensionMatcher {
+	return &dutIDDimensionMatcher{dutID}
+}
