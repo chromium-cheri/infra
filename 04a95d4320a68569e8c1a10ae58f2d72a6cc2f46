@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "367a8063_9741da56",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-24T17:23:10Z",
+      "side": 1,
+      "message": "the canonical way is to check GRPC code, not HTTP code, but it does not really matter",
+      "parentUuid": "3edae054_5094f0c4",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 30
+      },
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a3afee5_1154f61e",
         "filename": "infra/services/lkgr_finder/lkgr_lib.py",
         "patchSetId": 5
