@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1917a4f_0d141eb0",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-24T22:52:32Z",
+      "side": 1,
+      "message": "This block is the main part of the CL which introduces the new desired behavior; the rest is to support this: I want to be able to get the file status from the stored request.",
+      "revId": "6eed7d3eee283e8465e521bd1a032500af724c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
