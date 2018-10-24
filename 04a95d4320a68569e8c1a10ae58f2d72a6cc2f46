@@ -192,6 +192,24 @@
       "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "667d41a7_cb7392fc",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-24T17:22:00Z",
+      "side": 1,
+      "message": "i am ok with status\n\nmy point is number and revision can never be None (proto3 doesn\u0027t allow that). They can be 0 and \"\".",
+      "parentUuid": "1ea3b3b9_2780e170",
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
