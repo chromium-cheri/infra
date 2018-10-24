@@ -16,6 +16,24 @@
       "revId": "498a824519043b96ee592a834cf31d526b3c1530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05993509_45765c09",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-24T18:27:43Z",
+      "side": 1,
+      "message": "punting; wouldn\u0027t I want it in a file that ends with _test.go ?\n\nI was under the belief that symbols from _test.go files are not accessible from the rest of the package, but that might be just superstition. In any case, it seems like a good line to draw.",
+      "parentUuid": "52f5781b_bd699061",
+      "revId": "498a824519043b96ee592a834cf31d526b3c1530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
