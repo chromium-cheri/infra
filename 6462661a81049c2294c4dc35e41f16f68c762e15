@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc80b624_1ba9e7a9",
+        "filename": "3pp/ncursesw/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:42:11Z",
+      "side": 1,
+      "message": "I keep asking same question.\n\nUpdating third party code going forward will require a bit of tribal knowledge of where source code is, how exactly to pack and upload it to CIPD.\n\nI wish we had a script that pulls the source code.",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "6462661a81049c2294c4dc35e41f16f68c762e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c9c3e4_14f0128b",
+        "filename": "3pp/ncursesw/patches/0001-Fixes-bug-where-MKfallback.sh-hangs-on-rm-rf-tmp_inf.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-24T16:42:11Z",
+      "side": 1,
+      "message": "lol",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "6462661a81049c2294c4dc35e41f16f68c762e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
