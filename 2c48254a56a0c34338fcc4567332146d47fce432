@@ -22,6 +22,30 @@
       "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32421d92_fe6b8bff",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-25T23:49:18Z",
+      "side": 1,
+      "message": "That seems worse, the deserialization is happening by other packages (like qscheduler appengine app) that shouldn\u0027t need to know about internal details of scheduler like this.\n\nThe alternative I see is writing my own Marshal/Unmarshal functions in this package, but that would be brittle too because they wouldn\u0027t get called if this proto was serialized/deserialized inside of some other proto.",
+      "parentUuid": "dffa1128_946439f5",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
