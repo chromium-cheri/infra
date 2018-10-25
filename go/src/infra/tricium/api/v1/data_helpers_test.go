@@ -23,6 +23,21 @@ func TestGetPathForDataType(t *testing.T) {
 	})
 }
 
+func TestStatusCode(t *testing.T) {
+	Convey("Valid codes", t, func() {
+		So(StatusFromCode("A"), ShouldEqual, Data_ADDED)
+		So(StatusFromCode("D"), ShouldEqual, Data_DELETED)
+		So(StatusFromCode("R"), ShouldEqual, Data_RENAMED)
+		So(StatusFromCode("C"), ShouldEqual, Data_COPIED)
+		So(StatusFromCode("W"), ShouldEqual, Data_REWRITTEN)
+		So(StatusFromCode("M"), ShouldEqual, Data_MODIFIED)
+	})
+
+	Convey("Unknown status means modified", t, func() {
+		So(StatusFromCode("X"), ShouldEqual, Data_MODIFIED)
+	})
+}
+
 func TestFilterFiles(t *testing.T) {
 
 	Convey("Filter with an empty list of patterns", t, func() {

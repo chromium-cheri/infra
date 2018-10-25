@@ -45,6 +45,27 @@ func GetPathForDataType(t interface{}) (string, error) {
 	}
 }
 
+// StatusFromCode returns a file status given a one character code.
+//
+// The input is one of the valid values for the status field in
+// Gerrit FileInfo; see https://goo.gl/ABFHDg.
+func StatusFromCode(status string) Data_Status {
+	switch status {
+	case "A":
+		return Data_ADDED
+	case "D":
+		return Data_DELETED
+	case "R":
+		return Data_RENAMED
+	case "C":
+		return Data_COPIED
+	case "W":
+		return Data_REWRITTEN
+	default:
+		return Data_MODIFIED
+	}
+}
+
 // WriteDataType writes a Tricium data type to the file path assigned to the type.
 func WriteDataType(prefix string, t proto.Message) (string, error) {
 	// The jsonpb marshaler produces a different output than the standard
