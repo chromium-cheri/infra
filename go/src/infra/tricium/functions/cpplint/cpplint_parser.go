@@ -8,7 +8,6 @@ import (
 	"bufio"
 	"flag"
 	"fmt"
-	"infra/tricium/api/v1"
 	"log"
 	"os"
 	"os/exec"
@@ -16,6 +15,9 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // Paths to the required resources relative to the executable directory.
@@ -48,12 +50,7 @@ func main() {
 	exPath := filepath.Dir(ex)
 	log.Printf("Using executable path: %s", exPath)
 
-	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %#v", input)
+	input := functions.ReadFiles(*inputDir)
 
 	filters := []string{
 		"-whitespace",
@@ -93,12 +90,7 @@ func main() {
 	<-done
 	cmd.Wait()
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, output)
+	functions.WriteResults(*outputDir, output)
 }
 
 //  Reads cpplint's output line by line and populates results.
