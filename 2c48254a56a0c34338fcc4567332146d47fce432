@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dffa1128_946439f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-25T22:19:13Z",
+      "side": 1,
+      "message": "This seems very brittle to me, future API method implementations my forget this / you\u0027re creating boilerplate that will get copied around to new methods blindly.\n\nCan\u0027t you call ensureMaps() at the point where state is deserialized?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
