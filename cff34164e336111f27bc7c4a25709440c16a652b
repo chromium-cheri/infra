@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c77a63ad_9904a42b",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-25T13:50:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer an enum. It\u0027s more descriptive and includes inherent validation.",
+      "revId": "cff34164e336111f27bc7c4a25709440c16a652b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dc50d1_e08841d0",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-25T13:50:25Z",
+      "side": 1,
+      "message": "optional nit; I\u0027d personally not wrap this line, I don\u0027t feel it\u0027s long enough to warrant the pain of a wrapped line.",
+      "revId": "cff34164e336111f27bc7c4a25709440c16a652b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
