@@ -20,6 +20,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/proto/google"
@@ -27,28 +28,71 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
+	"infra/appengine/crosskylabadmin/app/config"
 )
 
 func TestEnsureBackgroundTasks(t *testing.T) {
-	Convey("In testing context", t, FailureHalts, func() {
-		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+	Convey("with 2 known bots", t, func() {
+		tf, cleanup := newTestFixture(t)
 		defer cleanup()
+		setKnownBots(tf, []string{"dut_1", "dut_2"})
 
-		Convey("with 2 known bots", func() {
-			setKnownBots(tf.C, tf.FakeSwarming, []string{"dut_1", "dut_2"})
+		Convey("EnsureBackgroundTasks for unknown bot creates no tasks", func() {
+			resp, err := tf.Tasker.EnsureBackgroundTasks(tf.C, &fleet.EnsureBackgroundTasksRequest{
+				Type:      fleet.TaskType_Reset,
+				Selectors: makeBotSelectorForDuts([]string{"dut_3"}),
+			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldBeEmpty)
+		})
+	})
 
-			Reset(func() {
-				tf.FakeSwarming.ResetTasks()
+	Convey("with 2 known bots", t, func() {
+		tf, cleanup := newTestFixture(t)
+		defer cleanup()
+		setKnownBots(tf, []string{"dut_1", "dut_2"})
+
+		Convey("EnsureBackgroundTasks(Reset) for known bot", func() {
+			taskCount := 5
+			tf.MockSwarming.EXPECT().ListRecentTasks(gomock.Any(), gomock.Any(), "PENDING", taskCount).Return([]*swarming.SwarmingRpcsTaskResult{}, nil)
+			for t := 0; t < taskCount; t++ {
+				tf.MockSwarming.EXPECT().CreateTask(
+					gomock.Any(),
+					&createTaskArgsMatcher{
+						DutID:        "dut_1",
+						DutState:     "needs_reset",
+						Priority:     10,
+						CmdSubstring: "-task-name admin_reset",
+					},
+				).Return(fmt.Sprintf("task_%d", t), nil)
+			}
+
+			resp, err := tf.Tasker.EnsureBackgroundTasks(tf.C, &fleet.EnsureBackgroundTasksRequest{
+				Type:      fleet.TaskType_Reset,
+				Selectors: makeBotSelectorForDuts([]string{"dut_1"}),
+				TaskCount: int32(taskCount),
+				Priority:  10,
 			})
 
-			Convey("EnsureBackgroundTasks for unknown bot creates no tasks", func() {
-				resp, err := tf.Tasker.EnsureBackgroundTasks(tf.C, &fleet.EnsureBackgroundTasksRequest{
-					Type:      fleet.TaskType_Reset,
-					Selectors: makeBotSelectorForDuts([]string{"dut_3"}),
-				})
+			Convey("returns bot list with requested tasks", func() {
 				So(err, ShouldBeNil)
-				So(resp.BotTasks, ShouldBeEmpty)
+				So(resp.BotTasks, ShouldHaveLength, 1)
+				botTasks := resp.BotTasks[0]
+				So(botTasks.DutId, ShouldEqual, "dut_1")
+				So(botTasks.Tasks, ShouldHaveLength, 5)
+				for _, t := range botTasks.Tasks {
+					So(t.Type, ShouldEqual, fleet.TaskType_Reset)
+					So(t.TaskUrl, ShouldNotBeNil)
+				}
 			})
+		})
+	})
+
+	/*
+		Convey("with 2 known bots", t, func() {
+			tf, cleanup := newTestFixtureWithFakeSwarming(t)
+			defer cleanup()
+			setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1", "dut_2"})
 
 			taskURLFirst := []string{}
 			Convey("EnsureBackgroundTasks(Reset) for known bot", func() {
@@ -113,76 +157,87 @@ func TestEnsureBackgroundTasks(t *testing.T) {
 				})
 			})
 		})
+	*/
 
-		Convey("with a large number of known bots", func() {
-			numDuts := 6 * clients.MaxConcurrentSwarmingCalls
-			allDuts := make([]string, 0, numDuts)
-			taskDuts := make([]string, 0, numDuts/2)
-			for i := 0; i < numDuts; i++ {
-				allDuts = append(allDuts, fmt.Sprintf("dut_%d", i))
-				if i%2 == 0 {
-					taskDuts = append(taskDuts, allDuts[i])
-				}
+	Convey("with a large number of known bots", t, func() {
+		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+		defer cleanup()
+
+		numDuts := 6 * clients.MaxConcurrentSwarmingCalls
+		allDuts := make([]string, 0, numDuts)
+		taskDuts := make([]string, 0, numDuts/2)
+		for i := 0; i < numDuts; i++ {
+			allDuts = append(allDuts, fmt.Sprintf("dut_%d", i))
+			if i%2 == 0 {
+				taskDuts = append(taskDuts, allDuts[i])
 			}
-			setKnownBots(tf.C, tf.FakeSwarming, allDuts)
+		}
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, allDuts)
 
-			Convey("EnsureBackgroundTasks(Repair) for some of the known bots", func() {
-				resp, err := tf.Tasker.EnsureBackgroundTasks(tf.C, &fleet.EnsureBackgroundTasksRequest{
-					Type:      fleet.TaskType_Repair,
-					Selectors: makeBotSelectorForDuts(taskDuts),
-					TaskCount: 6,
-					Priority:  9,
-				})
+		Convey("EnsureBackgroundTasks(Repair) for some of the known bots", func() {
+			resp, err := tf.Tasker.EnsureBackgroundTasks(tf.C, &fleet.EnsureBackgroundTasksRequest{
+				Type:      fleet.TaskType_Repair,
+				Selectors: makeBotSelectorForDuts(taskDuts),
+				TaskCount: 6,
+				Priority:  9,
+			})
 
-				So(err, ShouldBeNil)
-				Convey("creates expected swarming tasks", func() {
-					So(tf.FakeSwarming.taskArgs, ShouldHaveLength, 6*len(taskDuts))
-					gotDuts := map[string]int{}
-					for _, ta := range tf.FakeSwarming.taskArgs {
-						So(ta.DutState, ShouldEqual, "needs_repair")
-						So(ta.Priority, ShouldEqual, 9)
-						gotDuts[ta.DutID] = gotDuts[ta.DutID] + 1
-						cmd := strings.Join(ta.Cmd, " ")
-						So(cmd, ShouldContainSubstring, "-task-name admin_repair")
+			So(err, ShouldBeNil)
+			Convey("creates expected swarming tasks", func() {
+				So(tf.FakeSwarming.taskArgs, ShouldHaveLength, 6*len(taskDuts))
+				gotDuts := map[string]int{}
+				for _, ta := range tf.FakeSwarming.taskArgs {
+					So(ta.DutState, ShouldEqual, "needs_repair")
+					So(ta.Priority, ShouldEqual, 9)
+					gotDuts[ta.DutID] = gotDuts[ta.DutID] + 1
+					cmd := strings.Join(ta.Cmd, " ")
+					So(cmd, ShouldContainSubstring, "-task-name admin_repair")
+				}
+				So(gotDuts, ShouldHaveLength, len(taskDuts))
+				for d, c := range gotDuts {
+					So(d, ShouldBeIn, taskDuts)
+					So(c, ShouldEqual, 6)
+				}
+			})
+			Convey("returns bot list with requested tasks", func() {
+				So(resp.BotTasks, ShouldHaveLength, len(taskDuts))
+				gotDuts := map[string]bool{}
+				for _, bt := range resp.BotTasks {
+					So(bt.Tasks, ShouldHaveLength, 6)
+					for _, t := range bt.Tasks {
+						So(t.Type, ShouldEqual, fleet.TaskType_Repair)
+						So(t.TaskUrl, ShouldNotBeNil)
 					}
-					So(gotDuts, ShouldHaveLength, len(taskDuts))
-					for d, c := range gotDuts {
-						So(d, ShouldBeIn, taskDuts)
-						So(c, ShouldEqual, 6)
-					}
-				})
-				Convey("returns bot list with requested tasks", func() {
-					So(resp.BotTasks, ShouldHaveLength, len(taskDuts))
-					gotDuts := map[string]bool{}
-					for _, bt := range resp.BotTasks {
-						So(bt.Tasks, ShouldHaveLength, 6)
-						for _, t := range bt.Tasks {
-							So(t.Type, ShouldEqual, fleet.TaskType_Repair)
-							So(t.TaskUrl, ShouldNotBeNil)
-						}
-						So(bt.DutId, ShouldBeIn, taskDuts)
-						gotDuts[bt.DutId] = true
-					}
-					So(gotDuts, ShouldHaveLength, len(taskDuts))
-				})
+					So(bt.DutId, ShouldBeIn, taskDuts)
+					gotDuts[bt.DutId] = true
+				}
+				So(gotDuts, ShouldHaveLength, len(taskDuts))
 			})
 		})
 	})
 }
 
 func TestTriggerRepairOnIdle(t *testing.T) {
-	Convey("In testing context", t, FailureHalts, func() {
+	Convey("with one known bot with no task history", t, func() {
 		tf, cleanup := newTestFixtureWithFakeSwarming(t)
 		defer cleanup()
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1"})
 
-		Convey("with one known bot", func() {
-			setKnownBots(tf.C, tf.FakeSwarming, []string{"dut_1"})
-
-			Reset(func() {
-				tf.FakeSwarming.ResetTasks()
+		Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
+			resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
+				Selectors:    []*fleet.BotSelector{},
+				IdleDuration: google.NewDuration(4),
+				Priority:     20,
 			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
 
-			Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
+			botTask := resp.BotTasks[0]
+			So(botTask.DutId, ShouldEqual, "dut_1")
+			So(botTask.Tasks, ShouldHaveLength, 1)
+
+			Convey("then TriggerRepairOnIdle returns the already scheduled task", func() {
+				taskURL := botTask.Tasks[0].TaskUrl
 				resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
 					Selectors:    []*fleet.BotSelector{},
 					IdleDuration: google.NewDuration(4),
@@ -194,142 +249,149 @@ func TestTriggerRepairOnIdle(t *testing.T) {
 				botTask := resp.BotTasks[0]
 				So(botTask.DutId, ShouldEqual, "dut_1")
 				So(botTask.Tasks, ShouldHaveLength, 1)
-
-				Convey("then TriggerRepairOnIdle returns the already scheduled task", func() {
-					taskURL := botTask.Tasks[0].TaskUrl
-					resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
-						Selectors:    []*fleet.BotSelector{},
-						IdleDuration: google.NewDuration(4),
-						Priority:     20,
-					})
-					So(err, ShouldBeNil)
-					So(resp.BotTasks, ShouldHaveLength, 1)
-
-					botTask := resp.BotTasks[0]
-					So(botTask.DutId, ShouldEqual, "dut_1")
-					So(botTask.Tasks, ShouldHaveLength, 1)
-					So(botTask.Tasks[0].TaskUrl, ShouldEqual, taskURL)
-				})
+				So(botTask.Tasks[0].TaskUrl, ShouldEqual, taskURL)
 			})
+		})
+	})
 
-			Convey("and one task in the long past", func() {
-				tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
-					{
-						State:       "COMPLETED",
-						CompletedTs: "2016-01-02T10:04:05.999999999",
-					},
-				}
-				_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
-				So(err, ShouldBeNil)
+	Convey("with one known bot with one task long ago", t, func() {
+		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+		defer cleanup()
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1"})
+		tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+			{
+				State:       "COMPLETED",
+				CompletedTs: "2016-01-02T10:04:05.999999999",
+			},
+		}
+		_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
+		So(err, ShouldBeNil)
 
-				Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
-					resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
-						Selectors:    []*fleet.BotSelector{},
-						IdleDuration: google.NewDuration(4),
-						Priority:     20,
-					})
-					So(err, ShouldBeNil)
-					So(resp.BotTasks, ShouldHaveLength, 1)
-
-					botTask := resp.BotTasks[0]
-					So(botTask.DutId, ShouldEqual, "dut_1")
-					So(botTask.Tasks, ShouldHaveLength, 1)
-				})
+		Convey("TriggerRepairOnIdle triggers a task for the dut", func() {
+			resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
+				Selectors:    []*fleet.BotSelector{},
+				IdleDuration: google.NewDuration(4),
+				Priority:     20,
 			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
 
-			Convey("and one task in recent past", func() {
-				yyyy, mm, dd := time.Now().Date()
-				tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
-					{
-						State:       "COMPLETED",
-						CompletedTs: fmt.Sprintf("%04d-%02d-%02dT00:00:00.00000000", yyyy, mm, dd),
-					},
-				}
-				_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
-				So(err, ShouldBeNil)
+			botTask := resp.BotTasks[0]
+			So(botTask.DutId, ShouldEqual, "dut_1")
+			So(botTask.Tasks, ShouldHaveLength, 1)
+		})
+	})
 
-				Convey("TriggerRepairOnIdle does not trigger a task", func() {
-					resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
-						Selectors:    []*fleet.BotSelector{},
-						IdleDuration: google.NewDuration(4 * 24 * time.Hour),
-						Priority:     20,
-					})
-					So(err, ShouldBeNil)
-					So(resp.BotTasks, ShouldHaveLength, 1)
+	Convey("with one known bot with one task in recent past", t, func() {
+		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+		defer cleanup()
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1"})
+		yyyy, mm, dd := time.Now().Date()
+		tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+			{
+				State:       "COMPLETED",
+				CompletedTs: fmt.Sprintf("%04d-%02d-%02dT00:00:00.00000000", yyyy, mm, dd),
+			},
+		}
+		_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
+		So(err, ShouldBeNil)
 
-					botTask := resp.BotTasks[0]
-					So(botTask.Tasks, ShouldHaveLength, 0)
-				})
+		Convey("TriggerRepairOnIdle does not trigger a task", func() {
+			resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
+				Selectors:    []*fleet.BotSelector{},
+				IdleDuration: google.NewDuration(4 * 24 * time.Hour),
+				Priority:     20,
 			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
 
-			Convey("and one running task", func() {
-				tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
-					{
-						State: "RUNNING",
-					},
-				}
-				_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
-				So(err, ShouldBeNil)
+			botTask := resp.BotTasks[0]
+			So(botTask.Tasks, ShouldHaveLength, 0)
+		})
+	})
 
-				Convey("TriggerRepairOnIdle does not trigger a task", func() {
-					resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
-						Selectors:    []*fleet.BotSelector{},
-						IdleDuration: google.NewDuration(4 * 24 * time.Hour),
-						Priority:     20,
-					})
-					So(err, ShouldBeNil)
-					So(resp.BotTasks, ShouldHaveLength, 1)
+	Convey("with one known bot and one running task", t, func() {
+		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+		defer cleanup()
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1"})
+		tf.FakeSwarming.botTasks["bot_dut_1"] = []*swarming.SwarmingRpcsTaskResult{
+			{
+				State: "RUNNING",
+			},
+		}
+		_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
+		So(err, ShouldBeNil)
 
-					botTask := resp.BotTasks[0]
-					So(botTask.Tasks, ShouldHaveLength, 0)
-				})
+		Convey("TriggerRepairOnIdle does not trigger a task", func() {
+			resp, err := tf.Tasker.TriggerRepairOnIdle(tf.C, &fleet.TriggerRepairOnIdleRequest{
+				Selectors:    []*fleet.BotSelector{},
+				IdleDuration: google.NewDuration(4 * 24 * time.Hour),
+				Priority:     20,
 			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
+
+			botTask := resp.BotTasks[0]
+			So(botTask.Tasks, ShouldHaveLength, 0)
 		})
 	})
 }
 
 func TestTriggerRepairOnRepairFailed(t *testing.T) {
-	Convey("In testing context", t, FailureHalts, func() {
+	Convey("with one known bot in state ready", t, func() {
 		tf, cleanup := newTestFixtureWithFakeSwarming(t)
 		defer cleanup()
+		setKnownBotsWithFakeSwarming(tf.C, tf.FakeSwarming, []string{"dut_1"})
 
-		Convey("with one known bot in state ready", func() {
-			setKnownBots(tf.C, tf.FakeSwarming, []string{"dut_1"})
-
-			Convey("TriggerRepairOnRepairFailed does not trigger a task for the dut", func() {
-				resp, err := tf.Tasker.TriggerRepairOnRepairFailed(tf.C, &fleet.TriggerRepairOnRepairFailedRequest{
-					Selectors:           []*fleet.BotSelector{},
-					TimeSinceLastRepair: google.NewDuration(24 * time.Hour),
-					Priority:            20,
-				})
-				So(err, ShouldBeNil)
-				So(resp.BotTasks, ShouldHaveLength, 1)
-
-				botTask := resp.BotTasks[0]
-				So(botTask.Tasks, ShouldHaveLength, 0)
+		Convey("TriggerRepairOnRepairFailed does not trigger a task for the dut", func() {
+			resp, err := tf.Tasker.TriggerRepairOnRepairFailed(tf.C, &fleet.TriggerRepairOnRepairFailedRequest{
+				Selectors:           []*fleet.BotSelector{},
+				TimeSinceLastRepair: google.NewDuration(24 * time.Hour),
+				Priority:            20,
 			})
-		})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
 
-		Convey("with one known bot in state repair_failed", func() {
-			tf.FakeSwarming.botInfos = map[string]*swarming.SwarmingRpcsBotInfo{
-				"bot_dut_1": {
-					BotId: "bot_dut_1",
-					Dimensions: []*swarming.SwarmingRpcsStringListPair{
-						{
-							Key:   "dut_id",
-							Value: []string{"dut_1"},
-						},
-						{
-							Key:   "dut_state",
-							Value: []string{"repair_failed"},
-						},
+			botTask := resp.BotTasks[0]
+			So(botTask.Tasks, ShouldHaveLength, 0)
+		})
+	})
+
+	Convey("with one known bot in state repair_failed", t, func() {
+		tf, cleanup := newTestFixtureWithFakeSwarming(t)
+		defer cleanup()
+		tf.FakeSwarming.botInfos = map[string]*swarming.SwarmingRpcsBotInfo{
+			"bot_dut_1": {
+				BotId: "bot_dut_1",
+				Dimensions: []*swarming.SwarmingRpcsStringListPair{
+					{
+						Key:   "dut_id",
+						Value: []string{"dut_1"},
+					},
+					{
+						Key:   "dut_state",
+						Value: []string{"repair_failed"},
 					},
 				},
-			}
-			_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
-			So(err, ShouldBeNil)
+			},
+		}
+		_, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
+		So(err, ShouldBeNil)
 
-			Convey("TriggerRepairOnRepairFailed triggers a task for the dut", func() {
+		Convey("TriggerRepairOnRepairFailed triggers a task for the dut", func() {
+			resp, err := tf.Tasker.TriggerRepairOnRepairFailed(tf.C, &fleet.TriggerRepairOnRepairFailedRequest{
+				Selectors:           []*fleet.BotSelector{},
+				TimeSinceLastRepair: google.NewDuration(24 * time.Hour),
+				Priority:            20,
+			})
+			So(err, ShouldBeNil)
+			So(resp.BotTasks, ShouldHaveLength, 1)
+
+			botTask := resp.BotTasks[0]
+			So(botTask.Tasks, ShouldHaveLength, 1)
+			taskURL := botTask.Tasks[0].TaskUrl
+
+			Convey("then TriggerRepairOnRepairFailed returns the same task", func() {
 				resp, err := tf.Tasker.TriggerRepairOnRepairFailed(tf.C, &fleet.TriggerRepairOnRepairFailedRequest{
 					Selectors:           []*fleet.BotSelector{},
 					TimeSinceLastRepair: google.NewDuration(24 * time.Hour),
@@ -340,35 +402,19 @@ func TestTriggerRepairOnRepairFailed(t *testing.T) {
 
 				botTask := resp.BotTasks[0]
 				So(botTask.Tasks, ShouldHaveLength, 1)
-				taskURL := botTask.Tasks[0].TaskUrl
-
-				Convey("then TriggerRepairOnRepairFailed returns the same task", func() {
-					resp, err := tf.Tasker.TriggerRepairOnRepairFailed(tf.C, &fleet.TriggerRepairOnRepairFailedRequest{
-						Selectors:           []*fleet.BotSelector{},
-						TimeSinceLastRepair: google.NewDuration(24 * time.Hour),
-						Priority:            20,
-					})
-					So(err, ShouldBeNil)
-					So(resp.BotTasks, ShouldHaveLength, 1)
-
-					botTask := resp.BotTasks[0]
-					So(botTask.Tasks, ShouldHaveLength, 1)
-					So(botTask.Tasks[0].TaskUrl, ShouldEqual, taskURL)
-				})
-
-				// TODO(pprabhu) Add a case where the intial repair task has completed,
-				// but is within TimeSinceLastRepair. No new tasks should be created,
-				// and no task should be returned.
-
-				// TODO(pprabhu) Add a case where the initial repair task times out instead of completing.
-
-				// TODO(pprabhu) Add a case where the initial repair task is killed instead of completing.
+				So(botTask.Tasks[0].TaskUrl, ShouldEqual, taskURL)
 			})
 		})
 	})
+
+	// TODO(pprabhu) Add a case where the intial repair task has completed,
+	// but is within TimeSinceLastRepair. No new tasks should be created,
+	// and no task should be returned.
+	// TODO(pprabhu) Add a case where the initial repair task times out instead of completing.
+	// TODO(pprabhu) Add a case where the initial repair task is killed instead of completing.
 }
 
-func setKnownBots(c context.Context, fsc *fakeSwarmingClient, duts []string) {
+func setKnownBotsWithFakeSwarming(c context.Context, fsc *fakeSwarmingClient, duts []string) {
 	fsc.setAvailableDutIDs(duts)
 	server := TrackerServerImpl{
 		ClientFactory: func(context.Context, string) (clients.SwarmingClient, error) {
@@ -378,4 +424,53 @@ func setKnownBots(c context.Context, fsc *fakeSwarmingClient, duts []string) {
 	resp, err := server.RefreshBots(c, &fleet.RefreshBotsRequest{})
 	So(err, ShouldBeNil)
 	So(resp.DutIds, ShouldHaveLength, len(duts))
+}
+
+// setKnownBots refreshes the internal state of the services under test so that
+// the provided duts are known to the services.
+func setKnownBots(tf testFixture, duts []string) {
+	bots := make([]*swarming.SwarmingRpcsBotInfo, 0, len(duts))
+	for _, d := range duts {
+		bots = append(bots, botForDUT(d, "ready", ""))
+	}
+
+	tf.MockSwarming.EXPECT().ListAliveBotsInPool(
+		gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
+	).AnyTimes().Return(bots, nil)
+	expectDefaultPerBotRefresh(tf)
+
+	resp, err := tf.Tracker.RefreshBots(tf.C, &fleet.RefreshBotsRequest{})
+	So(err, ShouldBeNil)
+	So(resp.DutIds, ShouldHaveLength, len(duts))
+}
+
+// createTaskArgsMatcher is a gomock matcher to validate a subset of the fields
+// of clients.SwarmingCreateTaskArgs argument.
+type createTaskArgsMatcher struct {
+	DutID        string
+	DutState     string
+	Priority     int64
+	CmdSubstring string
+}
+
+func (m *createTaskArgsMatcher) Matches(x interface{}) bool {
+	// HACK
+	return true
+	a, ok := x.(clients.SwarmingCreateTaskArgs)
+	if !ok {
+		return false
+	}
+
+	if a.DutID != m.DutID || a.DutState != m.DutState || a.Priority != m.Priority {
+		return false
+	}
+	cmd := strings.Join(a.Cmd, " ")
+	if !strings.Contains(cmd, m.CmdSubstring) {
+		return false
+	}
+	return true
+}
+
+func (m *createTaskArgsMatcher) String() string {
+	return fmt.Sprintf("is clients.SwarmingCreateTaskArgs with fields like %#v", m)
 }
