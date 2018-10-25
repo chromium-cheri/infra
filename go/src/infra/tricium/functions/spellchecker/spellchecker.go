@@ -17,6 +17,7 @@ import (
 	"strings"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // commentFormat is the expected format for the commentsJSONPath file.
@@ -78,14 +79,9 @@ func main() {
 	dict = loadDictionaryFile()
 
 	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %#v", input)
+	input := functions.ReadFiles(*inputDir)
 
 	results := &tricium.Data_Results{}
-
 	for _, file := range input.Files {
 		if !file.IsBinary {
 			fileExt := filepath.Ext(file.Path)
@@ -107,12 +103,7 @@ func main() {
 		}
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, results)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, results)
+	functions.WriteResults(*outputDir, results)
 }
 
 // Analyzes file line by line to find misspellings within comments.

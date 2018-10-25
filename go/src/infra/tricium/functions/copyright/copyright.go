@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 const (
@@ -44,20 +45,11 @@ func main() {
 		log.Fatalf("Unexpected argument")
 	}
 
-	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %+v", input)
+	input := functions.ReadFiles(*inputDir)
 
 	// Create RESULTS data.
 	output := &tricium.Data_Results{}
-	for _, file := range input.Files {
-		if file.IsBinary {
-			log.Printf("Not performing Copyright checks on binary file: %s", file.Path)
-			continue
-		}
+	for _, file := range functions.ExcludeBinary(input.Files) {
 		if !isWhitelisted(file.Path) {
 			log.Printf("Not emitting comments for file: %s", file.Path)
 			continue
@@ -67,12 +59,7 @@ func main() {
 		}
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %v\n", path, output)
+	functions.WriteResults(*outputDir, output)
 }
 
 func isWhitelisted(path string) bool {
