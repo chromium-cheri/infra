@@ -16,6 +16,7 @@ import (
 	"strconv"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // The pylint output format specification.
@@ -53,15 +54,10 @@ func main() {
 	exPath := filepath.Dir(ex)
 	log.Printf("Using executable path: %s", exPath)
 
-	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %#v", input)
+	input := functions.ReadFiles(*inputDir)
 
 	// Filter the files to include only .py files.
-	files, err := tricium.FilterFiles(input.Files, "*.py")
+	files, err := functions.FilterFiles(input.Files, "*.py")
 	if err != nil {
 		log.Fatalf("Failed to filter files: %v", err)
 	}
@@ -129,12 +125,7 @@ func main() {
 	// so we don't need to look at the error returned by Wait.
 	cmd.Wait()
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, output)
+	functions.WriteResults(*outputDir, output)
 }
 
 // scanPylintOutput reads Pylint output line by line and populates results.

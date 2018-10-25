@@ -10,6 +10,7 @@ import (
 	"log"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 const (
@@ -25,20 +26,10 @@ func main() {
 		log.Fatalf("Unexpected argument")
 	}
 
-	// Read Tricium input FILES data.
-	input := &tricium.Data_Files{}
-	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
-	}
-	log.Printf("Read FILES data: %+v", input)
+	input := functions.ReadFiles(*inputDir)
 
-	// Create RESULTS data.
 	output := &tricium.Data_Results{}
-	for _, file := range input.Files {
-		if file.IsBinary {
-			log.Printf("Not performing Hello checks on binary file: %s", file.Path)
-			continue
-		}
+	for _, file := range functions.ExcludeBinary(input.Files) {
 		output.Comments = append(output.Comments, &tricium.Data_Comment{
 			Category: category,
 			Message:  message,
@@ -46,10 +37,5 @@ func main() {
 		})
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
-	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %v\n", path, output)
+	functions.WriteResults(*outputDir, output)
 }
