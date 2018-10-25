@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c974110b_80d16e1e",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-25T22:40:35Z",
+      "side": 1,
+      "message": "Done: Now, this is an enum and there is a helper function to get the appropriate enum value from Gerrit\u0027s one-character code in data_helpers.go; this means that we can remove the file status code constants from poll.go.",
+      "parentUuid": "c77a63ad_9904a42b",
+      "revId": "cff34164e336111f27bc7c4a25709440c16a652b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38dc50d1_e08841d0",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "cff34164e336111f27bc7c4a25709440c16a652b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19e76d4_9a303e50",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-25T22:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38dc50d1_e08841d0",
+      "revId": "cff34164e336111f27bc7c4a25709440c16a652b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
