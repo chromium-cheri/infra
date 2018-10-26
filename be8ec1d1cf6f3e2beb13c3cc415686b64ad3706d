@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0f5b136_b3369799",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-26T20:08:21Z",
+      "side": 1,
+      "message": "This is the same setup as the previous Convey block. Why do you need it to be separate?",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e72d116_9584bb04",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-26T20:08:21Z",
+      "side": 1,
+      "message": "unless I misunderstand either your test fixture or goconvey execution model, this is irrelevant (unless you merge the Convey blocks as I suggested, in which case it is relevant).",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c85703d_d2ae75a9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-26T20:08:21Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a628a313_93e65aa1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-26T20:08:21Z",
+      "side": 1,
+      "message": "how about \"assertStringSetsEqual\", otherwise when I read this being called I wonder why you didn\u0027t just So(a, ShouldResemble, b)",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
