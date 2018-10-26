@@ -9,15 +9,12 @@
     <link rel="canonical" href="[link_rel_canonical]">
   [end]
 
-  <script type="text/javascript"
-          src="/bower_components/chopsui/prpc-client.js?version=[app_version]"
-          nonce="[nonce]"></script>
-  <script type="text/javascript"
-          src="/static/js/prpc.js?version=[app_version]"
-          nonce="[nonce]"></script>
-  <script type="text/javascript" nonce="[nonce]">
+  <!-- TODO(4442): Move pRPC script includes out of the header. -->
+  <script type="module" nonce="[nonce]">
+  import {isTokenExpired, AutoRefreshPrpcClient} from '/[script_prefix_dir]/static/js/prpc.js';
+
    [# Javascript object containing basic page data. ]
-   var CS_env = {
+   window.CS_env = {
      'absoluteBaseUrl': '[format "js"][absolute_base_url][end]',
      'app_version': '[format "js"][app_version][end]',
      'token': '[format "js"][xhr_token][end]',
@@ -39,8 +36,12 @@
      'projectName': '[format "js"][projectname][end]',
      'is_member': '[format "js"][is_member][end]',
    };
+
    [# Global client for pRPC requests]
-   var prpcClient = new window.__prpc.AutoRefreshPrpcClient(
+   window.__prpc = window.__prpc || {};
+   Object.assign(window.__prpc, {isTokenExpired, AutoRefreshPrpcClient});
+
+   window.prpcClient = new window.__prpc.AutoRefreshPrpcClient(
       CS_env.token, CS_env.tokenExpiresSec);
   </script>
 
