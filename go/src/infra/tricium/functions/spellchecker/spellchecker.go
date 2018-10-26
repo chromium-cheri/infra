@@ -17,6 +17,7 @@ import (
 	"strings"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // commentFormat is the expected format for the commentsJSONPath file.
@@ -77,42 +78,34 @@ func main() {
 	cp := loadCommentsJSONFile()
 	dict = loadDictionaryFile()
 
-	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
 	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
+		log.Fatalf("Failed to read files: %v", err)
 	}
-	log.Printf("Read FILES data: %#v", input)
 
 	results := &tricium.Data_Results{}
-
-	for _, file := range input.Files {
-		if !file.IsBinary {
-			fileExt := filepath.Ext(file.Path)
-			log.Printf("File ext: %q, path: %q\n", fileExt, file.Path)
-			// The analyzer should check every word if the file is a text document.
-			checkEveryWord := inSlice(fileExt, textFileExts)
-			commentPatterns := cp[fileExt]
-			log.Printf("Comment patterns: %+v\n", commentPatterns)
-			if commentPatterns == nil && !checkEveryWord {
-				// If the file type is unknown, skip the file, since there may be
-				// unknown source types that potentially have false positives.
-				continue
-			}
-
-			p := filepath.Join(*inputDir, file.Path)
-			f := openFileOrDie(p)
-			analyzeFile(bufio.NewScanner(f), p, checkEveryWord, commentPatterns, results)
-			closeFileOrDie(f)
+	for _, file := range functions.ExcludeBinary(input.Files) {
+		fileExt := filepath.Ext(file.Path)
+		log.Printf("File ext: %q, path: %q\n", fileExt, file.Path)
+		// The analyzer should check every word if the file is a text document.
+		checkEveryWord := inSlice(fileExt, textFileExts)
+		commentPatterns := cp[fileExt]
+		log.Printf("Comment patterns: %+v\n", commentPatterns)
+		if commentPatterns == nil && !checkEveryWord {
+			// If the file type is unknown, skip the file, since there may be
+			// unknown source types that potentially have false positives.
+			continue
 		}
+
+		p := filepath.Join(*inputDir, file.Path)
+		f := openFileOrDie(p)
+		analyzeFile(bufio.NewScanner(f), p, checkEveryWord, commentPatterns, results)
+		closeFileOrDie(f)
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, results)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
+	if err := tricium.WriteDataType(*outputDir, results); err != nil {
+		log.Fatalf("Failed to write results: %v", err)
 	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, results)
 }
 
 // Analyzes file line by line to find misspellings within comments.

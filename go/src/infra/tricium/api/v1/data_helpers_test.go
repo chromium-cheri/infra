@@ -5,6 +5,9 @@
 package tricium
 
 import (
+	"io/ioutil"
+	"os"
+	"path/filepath"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -23,43 +26,58 @@ func TestGetPathForDataType(t *testing.T) {
 	})
 }
 
-func TestFilterFiles(t *testing.T) {
+func TestReadWriteFiles(t *testing.T) {
+	// NB! This test uses the real filesystem.
 
-	Convey("Filter with an empty list of patterns", t, func() {
-		// The result is the union of all files that match any of the
-		// patterns, so if no patterns are given, then the result is
-		// empty.
-		files := []*Data_File{{Path: "x/y/z.py"}, {Path: "x/y/z.txt"}}
-		filtered, err := FilterFiles(files)
-		So(err, ShouldBeNil)
-		So(filtered, ShouldBeEmpty)
+	// Example content to read/write.
+	details := &tricium.Data_GitFileDetails{
+		Repository: "https://example.com/repo.git",
+		Ref:        "refs/heads/master",
+		Files: []*tricium.Data_File{
+			{Path: "x/y/z.txt"},
+			{Path: "x/y/z.png", IsBinary: true},
+		},
+	}
+	files := &tricium.Data_Files{
+		Files: []*tricium.Data_File{
+			{Path: "x/y/z.txt"},
+			{Path: "x/y/z.png", IsBinary: true},
+		},
+	}
+	results := &tricium.Data_Results{
+		Comments: []*tricium.Data_Comment{
+			{Category: "Hello", Path: "x/y/z.txt", Message: "Hello"},
+		},
+	}
+
+	dir, err := ioutil.TempDir("", "helpers_test")
+	So(err, ShouldBeNil)
+	defer os.RemoveAll(dir)
+
+	Convey("Read with nothing to read results in error", t, func() {
+		read := &tricium.Data_GitFileDetails{}
+		So(ReadDataType(dir, read), ShouldNotBeNil)
+		So(read, ShouldResemble, &tricium.Data_GitFileDetails{})
 	})
 
-	Convey("Filter with one pattern", t, func() {
-		// Note that the pattern only has to match the basename.
-		files := []*Data_File{{Path: "x/y/z.py"}, {Path: "x/y/z.txt"}}
-		filtered, err := FilterFiles(files, "*.py")
-		So(err, ShouldBeNil)
-		So(filtered, ShouldResemble, []*Data_File{{Path: "x/y/z.py"}})
+	Convey("Read with invalid JSON results in error", t, func() {
+		content := []byte("not valid json")
+		name := filepath.Join(dir, "tmpfile")
+		So(ioutil.WriteFile(name, content, 0666), ShouldBeNil)
+		read := &tricium.Data_GitFileDetails{}
+		So(ReadDataType(dir, read), ShouldNotBeNil)
+		So(read, ShouldResemble, &tricium.Data_GitFileDetails{})
 	})
 
-	Convey("Filter with one invalid pattern", t, func() {
-		files := []*Data_File{{Path: "x/y/z.py"}, {Path: "x/y/z.txt"}}
-		_, err := FilterFiles(files, "[-]")
-		So(err, ShouldNotBeNil)
+	Convey("Read and write without error", t, func() {
+		So(WriteDataType(dir, details), ShouldBeNil)
+		read := &tricium.Data_GitFileDetails{}
+		ReadDataType(dir, read)
+		So(ReadDataType(dir, read), ShouldBeNil)
+		So(read, ShouldResemble, details)
 	})
 
-	Convey("Filter with two patterns", t, func() {
-		files := []*Data_File{{Path: "x/y/z.py"}, {Path: "x/y/z.txt"}}
-		filtered, err := FilterFiles(files, "*.py", "*.txt")
-		So(err, ShouldBeNil)
-		So(filtered, ShouldResemble, files)
-	})
-
-	Convey("Filter with two patterns that overlap", t, func() {
-		files := []*Data_File{{Path: "x/y/z.py"}, {Path: "x/y/z.txt"}}
-		filtered, err := FilterFiles(files, "*", "*.txt")
-		So(err, ShouldBeNil)
-		So(filtered, ShouldResemble, files)
+	Convey("Read and write type helpers ", t, func() {
+		So(WriteDataType(dir, details), ShouldBeNil)
 	})
 }

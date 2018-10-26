@@ -21,20 +21,18 @@ func main() {
 	outputDir := flag.String("output", "", "Path to root of Tricium output")
 	flag.Parse()
 
-	// Read Tricium input GIT_FILE_DETAILS data.
 	input := &tricium.Data_GitFileDetails{}
 	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read GIT_FILE_DETAILS data: %v", err)
+		log.Fatalf("Failed to write git file details: %v", err)
 	}
-	log.Printf("Read GIT_FILE_DETAILS data: %+v", input)
 
-	// Set up tmp dir.
+	// Set up temporary directory.
 	dir, err := ioutil.TempDir("", "git-file-isolator")
 	if err != nil {
 		log.Fatalf("Failed to setup temporary directory: %v", err)
 	}
 
-	// Clean up.
+	// Clean up after we're done.
 	defer func() {
 		if err := os.RemoveAll(dir); err != nil {
 			log.Fatalf("Failed to clean up temporary directory, dir: %s, %v", dir, err)
@@ -101,10 +99,7 @@ func main() {
 		output.Files = append(output.Files, file)
 	}
 
-	// Write Tricium output FILES data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
+	if err := tricium.WriteDataType(*outputDir, output); err != nil {
 		log.Fatalf("Failed to write FILES data: %v", err)
 	}
-	log.Printf("Wrote FILES data, path: %q, value: %+v\n", path, output)
 }

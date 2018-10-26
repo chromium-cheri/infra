@@ -11,10 +11,11 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 	"unicode"
 
 	"infra/tricium/api/v1"
-	"strings"
+	"infra/tricium/functions"
 )
 
 const (
@@ -36,20 +37,14 @@ func main() {
 		log.Fatalf("Unexpected argument")
 	}
 
-	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
 	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
+		log.Fatalf("Failed to read files: %v", err)
 	}
-	log.Printf("Read FILES data: %+v", input)
 
 	// Create RESULTS data.
-	output := &tricium.Data_Results{}
-	for _, file := range input.Files {
-		if file.IsBinary {
-			log.Printf("Not performing Spacey checks on binary file: %s", file.Path)
-			continue
-		}
+	results := &tricium.Data_Results{}
+	for _, file := range functions.ExcludeBinary(input.Files) {
 		p := file.Path
 		file, err := os.Open(filepath.Join(*inputDir, p))
 		if err != nil {
@@ -57,18 +52,15 @@ func main() {
 		}
 		comments := analyzeFile(bufio.NewScanner(file), p)
 		commentFreqs := organizeCommentsByCategory(comments)
-		output.Comments = mergeComments(commentFreqs, p)
+		results.Comments = mergeComments(commentFreqs, p)
 		if err := file.Close(); err != nil {
 			log.Fatalf("Failed to close file: %v, path: %s", err, p)
 		}
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
+	if err := tricium.WriteDataType(*outputDir, results); err != nil {
+		log.Fatalf("Failed to write results: %v", err)
 	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %v\n", path, output)
 }
 
 // Checks the whole file for whitespace issues.
