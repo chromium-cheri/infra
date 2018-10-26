@@ -1,0 +1,97 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<script type="module">
+import {
+  MonorailTSMonClient,
+  MonorailTSMon,
+} from '../../static/js/monitoring/ts-mon.js';
+
+suite('MonorailTSMonClient', () => {
+  let client;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+      tokenExpiresSec: 1234,
+    };
+    client = new MonorailTSMonClient();
+  });
+
+  teardown(() => {
+    delete window.CS_env;
+  });
+
+  suite('constructor', () => {
+    test('initializes a prpcClient', () => {
+      assert.isInstance(client.prpcClient.constructor, 'AutoRefreshPrpcClient');
+    });
+  });
+});
+
+suite('MonorailTSMon', () => {
+  let mts;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+      tokenExpiresSec: 1234,
+    };
+    mts = new MonorailTSMon();
+  });
+
+  teardown(() => {
+    delete window.CS_env;
+  });
+
+  suite('constructor', () => {
+    test('initializes a MonorailTSMonClient', () => {
+      assert.isInstance(mts.client.constructor, 'AutoRefreshPrpcClient');
+    });
+
+    test('all instances share the same client', () => {
+      const mts2 = new MonorailTSMon();
+      assert.equal(mts.client, mts2.client);
+
+      const mts3 = new MonorailTSMon();
+      assert.equal(mts2.client, mts3.client);
+    });
+
+    test('all instances share the same client ID', () => {
+      const mts2 = new MonorailTSMon();
+      assert.equal(mts.clientId, mts2.clientId);
+
+      const mts3 = new MonorailTSMon();
+      assert.equal(mts2.clientId, mts3.clientId);
+    });
+  });
+
+  suite('recordUserTiming', () => {
+    test('initializes a MonorailTSMonClient', () => {
+    });
+  });
+
+  suite('recordUserTiming', () => {
+    test('initializes a MonorailTSMonClient', () => {
+    });
+  });
+
+  suite('getPageTypeFromPath', () => {
+    test('initializes a MonorailTSMonClient', () => {
+    });
+  });
+
+  suite('getGlobalClient', () => {
+    test('initializes a MonorailTSMonClient', () => {
+    });
+  });
+
+  test('generateClientId', () => {
+    const clientID = ClientLogger.generateClientId();
+    const clientIDNum = parseInt(clientID, 32);
+    assert.isAtLeast(clientIDNum, 0);
+    assert.isAtMost(clientIDNum, Math.pow(2, 32));
+  });
+
+});
+</script>
