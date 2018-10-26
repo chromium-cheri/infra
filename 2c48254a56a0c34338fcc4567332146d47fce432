@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "37609529_9f35798a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-26T05:56:36Z",
+      "side": 1,
+      "message": "I disagree. That solution would still fail if Scheduler were ever included in another proto that was deserialized (or, we would need to push the \"post-deserialize cleanup\" step even further up the chain, to more and more remote clients).\n\nScheduler\u0027s API should hide any details about its deserialization requirements.",
+      "parentUuid": "cb8085cb_ae75a2a0",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ecf5328_462146b5",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 1
