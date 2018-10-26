@@ -16,6 +16,7 @@ import (
 	"strconv"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/functions"
 )
 
 // The pylint output format specification.
@@ -53,15 +54,13 @@ func main() {
 	exPath := filepath.Dir(ex)
 	log.Printf("Using executable path: %s", exPath)
 
-	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
 	if err := tricium.ReadDataType(*inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
+		log.Fatalf("Failed to read FILES: %v", err)
 	}
-	log.Printf("Read FILES data: %#v", input)
 
 	// Filter the files to include only .py files.
-	files, err := tricium.FilterFiles(input.Files, "*.py")
+	files, err := functions.FilterFiles(input.Files, "*.py")
 	if err != nil {
 		log.Fatalf("Failed to filter files: %v", err)
 	}
@@ -105,12 +104,12 @@ func main() {
 
 	// Creates a scanner from pylint's output to stdout.
 	scanner := bufio.NewScanner(stdoutReader)
-	output := &tricium.Data_Results{}
+	results := &tricium.Data_Results{}
 
 	// Prepare to parse the pylint output in a separate goroutine in case it is
 	// very large.
 	done := make(chan bool)
-	go scanPylintOutput(scanner, output, done)
+	go scanPylintOutput(scanner, results, done)
 
 	// Pylint will start producing output to stdout, and therefore to the
 	// scanner.
@@ -129,12 +128,9 @@ func main() {
 	// so we don't need to look at the error returned by Wait.
 	cmd.Wait()
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(*outputDir, output)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
+	if err := tricium.WriteDataType(*outputDir, results); err != nil {
+		log.Fatalf("Failed to write results: %v", err)
 	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, output)
 }
 
 // scanPylintOutput reads Pylint output line by line and populates results.

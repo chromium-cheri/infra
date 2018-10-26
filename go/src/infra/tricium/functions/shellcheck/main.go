@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	tricium "infra/tricium/api/v1"
+	"infra/tricium/functions"
 	"infra/tricium/functions/shellcheck/runner"
 )
 
@@ -66,14 +67,12 @@ func main() {
 }
 
 func run(r *runner.Runner, inputDir, outputDir, pathFilters string) {
-	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
 	if err := tricium.ReadDataType(inputDir, input); err != nil {
-		log.Fatalf("Failed to read FILES data: %v", err)
+		log.Fatalf("Failed to read files: %v", err)
 	}
-	log.Printf("Read FILES data: %#v", input)
 
-	filtered, err := tricium.FilterFiles(input.Files, strings.Split(pathFilters, ",")...)
+	filtered, err := functions.FilterFiles(input.Files, strings.Split(pathFilters, ",")...)
 	if err != nil {
 		log.Fatalf("Failed to filter files: %v", err)
 	}
@@ -113,12 +112,9 @@ func run(r *runner.Runner, inputDir, outputDir, pathFilters string) {
 		})
 	}
 
-	// Write Tricium RESULTS data.
-	path, err := tricium.WriteDataType(outputDir, results)
-	if err != nil {
-		log.Fatalf("Failed to write RESULTS data: %v", err)
+	if err := tricium.WriteDataType(outputDir, results); err != nil {
+		log.Fatalf("Failed to write results: %v", err)
 	}
-	log.Printf("Wrote RESULTS data, path: %q, value: %+v\n", path, results)
 }
 
 func findShellCheckBin() string {
