@@ -46,6 +46,53 @@
       "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8085cb_ae75a2a0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-26T03:02:56Z",
+      "side": 1,
+      "message": "OK. I hadn\u0027t realized (de)serialization is happening outside the package.\nThe alternative I was thinking of (same as marshal/unmarshal really): Add a\n\n    func (s *Scheduler) CompleteDeserialization() \n\nIf an external package is going to (de)serialize this struct, it should be responsible for at least calling this function at the end.\n\nI think it\u0027s not defensible for external packages to want to serialize/deserialize this state but then claim that they can\u0027t call exported methods intended to ensure the deserialization is sane. If this package exports the Scheduler struct/proto as part of the API, then it is reasonable to also export methods to be called for (de)serialization.",
+      "parentUuid": "32421d92_fe6b8bff",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecf5328_462146b5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-26T03:02:56Z",
+      "side": 1,
+      "message": "Add blank line before secondary details:\n\n// ensureMaps ensures ....\n//\n// This is necessary because ...",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 53
+      },
+      "revId": "2c48254a56a0c34338fcc4567332146d47fce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
