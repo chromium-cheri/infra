@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26066ccf_52fb9bb0",
+        "filename": "go/src/infra/tricium/functions/helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-26T21:50:55Z",
+      "side": 1,
+      "message": "Yeah, I suppose so - although after removing this and making it return an error, it seems that these helper functions don\u0027t do much and probably aren\u0027t worth keeping. And if these aren\u0027t here, I feel like it doesn\u0027t make as much sense to move the ReadDataType/WriteDataType functions here, so I moved those back; this makes this change overall smaller.",
+      "parentUuid": "f646c437_bd03215b",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "36840e9acf707109e05d20a8584a022474e37f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77e67701_577c6936",
         "filename": "go/src/infra/tricium/functions/helpers_test.go",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "36840e9acf707109e05d20a8584a022474e37f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c79eff8_3d150d1c",
+        "filename": "go/src/infra/tricium/functions/helpers_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-10-26T21:50:55Z",
+      "side": 1,
+      "message": "Now added tests for reading/writing functions (back in api/v1/data_helpers.go) and for ExcludeBinary here.",
+      "parentUuid": "77e67701_577c6936",
+      "revId": "36840e9acf707109e05d20a8584a022474e37f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
