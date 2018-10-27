@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb30fef0_5befcafd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-27T22:12:59Z",
+      "side": 1,
+      "message": "FYI: Get\u003cField\u003e takes care of nils, so you can just write: \n  if sel.GetDimensions().GetModel() !\u003d \"\"",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2251f0a5_5e162c73",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-27T22:12:59Z",
+      "side": 1,
+      "message": "remove. Just \"empty selector\" is OK.\n\nThat said, previously empty selector was fine, now it\u0027s not. Was previous state an oversight?",
+      "range": {
+        "startLine": 156,
+        "startChar": 26,
+        "endLine": 156,
+        "endChar": 31
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade46543_9105eea0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-27T22:12:59Z",
+      "side": 1,
+      "message": "this mutates input arg, which is surprising. how about 2x lines, but easier to understand:\n  initDimensionsForBotSummary(bs);\n  bs.Dimensions.attr \u003d val;\n?",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 214,
+        "endChar": 41
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
