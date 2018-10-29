@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a80453a5_be310fd8",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage_thin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-29T23:47:49Z",
+      "side": 1,
+      "message": "I like this idea, I would like to have both the min and max count for the block, that way the uncertainty is known, which I think is important for this \u0027lossy\u0027 form of reporting. so it would be LineRange(29, 32, 9, 11), so even if we tweak the threshold, old data is still accurate.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "88175e85369ad273fc77c975ced590a6f9167cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
