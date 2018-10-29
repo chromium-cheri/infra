@@ -70,6 +70,30 @@
       "revId": "f96f3c977024f74120693c5c525eae9421b81216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52961283_085f3cc7",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-29T20:13:17Z",
+      "side": 1,
+      "message": "(Added to workflow doc and tracked by bug, resolving this comment)",
+      "parentUuid": "bd25eb16_9580bc75",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "f96f3c977024f74120693c5c525eae9421b81216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
