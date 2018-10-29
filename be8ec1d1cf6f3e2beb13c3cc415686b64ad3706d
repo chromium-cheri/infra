@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "63fad18e_2dd67c68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-29T20:28:04Z",
+      "side": 1,
+      "message": "In this case, doesn\u0027t seem like there are many in-scope variables that belong to this scope. Just `tf` I think.\n\nSharing setup code by nesting convey blocks seems like one of the main points of goconvey. But I don\u0027t feel too strongly in this case, since the child cases are long and the setup is short.",
+      "parentUuid": "476a992f_3d4b0dcd",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e72d116_9584bb04",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
         "patchSetId": 12
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This triggers gomock.Controller.Finish() which is required for expectation validation.\n\nMaybe the variable could be named better to clarify this. How about \"close()\" or \"finish()\" or \"done()\"?",
       "parentUuid": "8e72d116_9584bb04",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bfd756_0bddc925",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-29T20:28:04Z",
+      "side": 1,
+      "message": "Yes, that would be much clearer. Maybe even validate()",
+      "parentUuid": "8a06ebfa_710fa948",
       "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
