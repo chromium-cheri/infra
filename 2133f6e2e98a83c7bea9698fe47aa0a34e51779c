@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33854851_c0efa1d6",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-29T17:52:23Z",
+      "side": 1,
+      "message": "This should have a more descriptive name to indicate what is being deleted.  E.g., DeleteAddedInfo() or maybe UndoConversion().",
+      "revId": "2133f6e2e98a83c7bea9698fe47aa0a34e51779c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
