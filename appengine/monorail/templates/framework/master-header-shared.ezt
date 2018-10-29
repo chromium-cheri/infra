@@ -40,6 +40,7 @@
      'projectName': '[format "js"][projectname][end]',
      'is_member': '[format "js"][is_member][end]',
    };
+
    [# Global client for pRPC requests]
    window.prpcClient = new window.__prpc.AutoRefreshPrpcClient(
       CS_env.token, CS_env.tokenExpiresSec);

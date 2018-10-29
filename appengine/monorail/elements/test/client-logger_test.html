@@ -1,34 +1,51 @@
-<!DOCTYPE html>
-<title>ClientLogger Test</title>
 <meta charset="utf-8">
-<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
 <script src="/bower_components/web-component-tester/browser.js"></script>
 
 <script type="module">
 import ClientLogger from '../../static/js/monitoring/client-logger.js';
 
-suite('constructor', function() {
-  test('assigns this.category', function() {
-    const c = new ClientLogger('rutabaga');
-    assert.equal(c.category, 'rutabaga');
-  });
+suite('ClientLogger', () => {
+  var cl;
 
-  test('gets started events from sessionStorage', function() {
-    const startedEvents = {
-      event1: {
-        time: 12345678,
-        labels: ['label1', 'label2'],
-      },
-      event2: {
-        time: 87654321,
-        labels: ['label2'],
-      },
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
     };
-    const key = 'ClientLogger.rutabaga.started';
-    sessionStorage[key] = JSON.stringify(startedEvents);
-
-    const c = new ClientLogger('rutabaga');
-    assert.deepEqual(startedEvents, c.startedEvents);
+    cl = new ClientLogger();
   });
+
+  teardown(() => {
+    delete window.CS_env;
+  });
+
+  suite('constructor', () => {
+    test('sets category', () => {
+      const logger1 = new ClientLogger('rutabaga1');
+      const logger2 = new ClientLogger('rutabaga2');
+      assert.equal(logger1.category, 'rutabaga1');
+      assert.equal(logger2.category, 'rutabaga2');
+    });
+
+    test('startedEvents is empty if no started events', () => {
+      delete sessionStorage['ClientLogger.rutabaga.started'];
+      const logger = new ClientLogger('rutabaga');
+      assert.deepEqual(logger.startedEvents, {});
+    });
+
+    test('picks up any started events', () => {
+      const startedEvents = {
+        'did-stuff': {
+          time: 12345678,
+          labels: ['rutabaga'],
+        },
+      };
+      sessionStorage['ClientLogger.rutabaga.started'] = JSON.stringify(startedEvents);
+      const logger = new ClientLogger('rutabaga');
+      assert.deepEqual(logger.startedEvents, startedEvents);
+    });
+  });
+
+  // TODO test JSON.parse... but I think I wrote tests for this
+
 });
 </script>
