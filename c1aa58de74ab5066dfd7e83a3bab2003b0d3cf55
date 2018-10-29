@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6fed99_0382b74e",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:46:26Z",
+      "side": 1,
+      "message": "Add note about the fact it\u0027s an input?",
+      "revId": "c1aa58de74ab5066dfd7e83a3bab2003b0d3cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00df0fae_d10b3564",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:46:26Z",
+      "side": 1,
+      "message": "Add note that it\u0027s an output, even if this is more obvious.",
+      "revId": "c1aa58de74ab5066dfd7e83a3bab2003b0d3cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41481261_8806e163",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:46:26Z",
+      "side": 1,
+      "message": "I prefer something like \u0027raw\u0027 than \u0027json\u0027.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "c1aa58de74ab5066dfd7e83a3bab2003b0d3cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1365248e_3fe3b732",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:46:26Z",
+      "side": 1,
+      "message": "Please have it fail if the RemoveAll() call fails, it can happen.\n\ngo func() {\n  if err :\u003d os.RemoveAll(dir); err !\u003d nil {\n    t.Fatalf(\"RemoveAll(%s) failed: %v\", dir, err)\n  }\n}()",
+      "revId": "c1aa58de74ab5066dfd7e83a3bab2003b0d3cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
