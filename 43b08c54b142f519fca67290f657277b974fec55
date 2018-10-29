@@ -16,6 +16,24 @@
       "revId": "43b08c54b142f519fca67290f657277b974fec55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df325e8c_b8772d5d",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-10-29T19:27:17Z",
+      "side": 1,
+      "message": "An empty input string is a valid way to remove a field.  I implemented separate checks for empty-to-remove vs. non-empty-but-invalid cases.",
+      "parentUuid": "e1666909_25855d45",
+      "revId": "43b08c54b142f519fca67290f657277b974fec55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
