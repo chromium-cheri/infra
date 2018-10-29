@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "476a992f_3d4b0dcd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T19:36:53Z",
+      "side": 1,
+      "message": "I don\u0027t like long Convey() blocks with many children because it makes for non-linear code flow. The reader has to remember where the in-scope variables came from, and might even have to scroll up to find definitions of variables in use.\n\nI\u0027d rather write a little duplicate boilerplate, using helper functions where possible to make it shorter.",
+      "parentUuid": "c0f5b136_b3369799",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e72d116_9584bb04",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-26T20:08:21Z",
       "side": 1,
       "message": "unless I misunderstand either your test fixture or goconvey execution model, this is irrelevant (unless you merge the Convey blocks as I suggested, in which case it is relevant).",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a06ebfa_710fa948",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T19:36:53Z",
+      "side": 1,
+      "message": "This triggers gomock.Controller.Finish() which is required for expectation validation.\n\nMaybe the variable could be named better to clarify this. How about \"close()\" or \"finish()\" or \"done()\"?",
+      "parentUuid": "8e72d116_9584bb04",
       "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fef3f5ab_8cb6047c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T19:36:53Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "2c85703d_d2ae75a9",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a628a313_93e65aa1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
         "patchSetId": 12
@@ -67,6 +121,24 @@
       "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40e815c_7fdbe7d5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T19:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a628a313_93e65aa1",
+      "revId": "be8ec1d1cf6f3e2beb13c3cc415686b64ad3706d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
