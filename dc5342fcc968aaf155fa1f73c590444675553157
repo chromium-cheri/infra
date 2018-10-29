@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c3afe12_fe759c7f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T18:00:29Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "eb30fef0_5befcafd",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2251f0a5_5e162c73",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3b4e8abe_ac58c291",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T18:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2251f0a5_5e162c73",
+      "range": {
+        "startLine": 156,
+        "startChar": 26,
+        "endLine": 156,
+        "endChar": 31
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ade46543_9105eea0",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 19
@@ -68,6 +116,30 @@
       "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7dff92_c0faa96c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-29T18:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade46543_9105eea0",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 214,
+        "endChar": 41
+      },
+      "revId": "dc5342fcc968aaf155fa1f73c590444675553157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
