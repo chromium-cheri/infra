@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fada5f4c_801f8d34",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:58:36Z",
+      "side": 1,
+      "message": "I wonder what gerrit returns when the type changed, i.e. when you convert a file to a symlink and vice versa. Or when only the file mode changed, i.e. +x.",
+      "revId": "aa37f9f2c617567ba8a7bd7b9ad97a166ffd24a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b95acd_ef493bcb",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-10-29T21:58:36Z",
+      "side": 1,
+      "message": "That will lead to silent failure. I\u0027d prefer explicitly handling M and returning Data_MODIFIED.\nThen default would also return Data_MODIFIED, but only after logging an error so we can track these.",
+      "revId": "aa37f9f2c617567ba8a7bd7b9ad97a166ffd24a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
