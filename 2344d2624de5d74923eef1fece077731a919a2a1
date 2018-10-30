@@ -22,6 +22,30 @@
       "revId": "2344d2624de5d74923eef1fece077731a919a2a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa7b169_f41e5642",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-30T00:08:36Z",
+      "side": 1,
+      "message": "I originally wanted to add this to the header, but the problem was that Polymer Resin depends on Polymer, which is included in the Vulcanized bundle for Polymer elements (so it would error from registering twice). Open to suggestions on how to resolve this.",
+      "parentUuid": "00158f6d_92d8363a",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "2344d2624de5d74923eef1fece077731a919a2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
