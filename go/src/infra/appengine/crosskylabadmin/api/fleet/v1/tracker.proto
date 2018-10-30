@@ -81,8 +81,13 @@ message BotSummary {
   // Killed tasks are counted as legitimate tasks (i.e., time spent running a
   // task that is then killed does not count as idle time)
   google.protobuf.Duration idle_duration = 3;
+
+  // diagnosis contains the tasks that explain how the DUT got into
+  // its present state.
+  repeated Task diagnosis = 4;
 }
 
+// DutState specifies the valid values for DUT state.
 enum DutState {
   DutStateInvalid = 0;
   Ready = 1;
@@ -90,4 +95,12 @@ enum DutState {
   NeedsRepair = 3;
   NeedsReset = 4;
   RepairFailed = 5;
+}
+
+// Task contains information about a Swarming task.
+message Task {
+  string id = 1;
+  string name = 2;
+  DutState state_before = 3;
+  DutState state_after = 4;
 }
