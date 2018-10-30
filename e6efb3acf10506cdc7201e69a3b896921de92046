@@ -38,6 +38,24 @@
     },
     {
       "key": {
+        "uuid": "5e9ad359_930f0915",
+        "filename": "third_party_packages/cpython3/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc6542c5_693277f1",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22c02739_840b8de1",
         "filename": "third_party_packages/cpython3/README.md",
         "patchSetId": 5
@@ -277,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "b481f352_502a5e47",
+        "filename": "third_party_packages/cpython3/python_ssl_suffix.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "667c8d88_940f5ae9",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7cc94e_091e9e82",
         "filename": "third_party_packages/cpython3/python_ssl_suffix.py",
         "patchSetId": 5
@@ -325,6 +361,30 @@
     },
     {
       "key": {
+        "uuid": "18754d40_bef1a53c",
+        "filename": "third_party_packages/cpython3/python_ssl_suffix.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "230cf48a_9a8c5733",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cf6676a_12a856e5",
         "filename": "third_party_packages/cpython3/python_test.py",
         "patchSetId": 5
@@ -358,6 +418,24 @@
       "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8dcad4_d7f006f5",
+        "filename": "third_party_packages/cpython3/python_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "ack, agree.",
+      "parentUuid": "996b027d_3cb2fd75",
+      "revId": "e6efb3acf10506cdc7201e69a3b896921de92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

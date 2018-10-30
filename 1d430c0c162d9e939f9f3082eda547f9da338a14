@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fba0ae_2e6310a0",
+        "filename": "3pp/libuuid/3pp.pb~HEAD",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "~HEAD, really? seems like some sort of rebase artifact.",
+      "revId": "1d430c0c162d9e939f9f3082eda547f9da338a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af64b55f_13525ffb",
+        "filename": "3pp/libuuid/install.sh~HEAD",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-30T00:02:13Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "1d430c0c162d9e939f9f3082eda547f9da338a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
