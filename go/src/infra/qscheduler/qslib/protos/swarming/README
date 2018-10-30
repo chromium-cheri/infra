@@ -1,0 +1,8 @@
+This directory contains golang bindings for protos defined by swarming
+(see luci/appengine/swarming/proto/).
+
+Note that even though qslib doesn't directly depend on swarming, its
+main user (qscheduler-swarming) does, and it is convenient to have
+a single place where these go bindings are being generated that is
+accessible from both qslib and qscheduler-swarming. Thus, these
+bindings are being generated here.
