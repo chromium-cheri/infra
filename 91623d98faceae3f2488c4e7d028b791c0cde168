@@ -22,6 +22,30 @@
       "revId": "91623d98faceae3f2488c4e7d028b791c0cde168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9b5705_f9195ce3",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-30T00:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10b7015_21ea336a",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "91623d98faceae3f2488c4e7d028b791c0cde168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
