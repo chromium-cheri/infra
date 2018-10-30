@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d493910_ca1f8504",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T09:38:23Z",
+      "side": 1,
+      "message": "nit: Move to line 210?",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 49
+      },
+      "revId": "7e28cc0fd1203cc900237011abc2f67703e0a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4f623c_11aab10f",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T09:38:23Z",
+      "side": 1,
+      "message": "Why not keep the else? Is the logic resonable if LoadBuilds returned None?",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 22
+      },
+      "revId": "7e28cc0fd1203cc900237011abc2f67703e0a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e009f817_163d517d",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T09:38:23Z",
+      "side": 1,
+      "message": "nit: spacing missing (from old code). A few more like this below... not important.",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "7e28cc0fd1203cc900237011abc2f67703e0a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
