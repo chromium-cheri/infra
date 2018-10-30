@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f952e9_bae29a9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-30T22:31:16Z",
+      "side": 1,
+      "message": "caching/cacheing",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4165a6_c54dff26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-30T22:31:16Z",
+      "side": 1,
+      "message": "result_validator?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52053502_a58625c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-30T22:31:16Z",
+      "side": 1,
+      "message": "step_metadata.",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335a71e4_8b8c2161",
+        "filename": "appengine/findit/libs/cache_decorator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-10-30T22:31:16Z",
+      "side": 1,
+      "message": "This looks correct but is hard to read. Would you consider adding an inner if block?\n\nif result:\n  if not self._result_validator or self._result_validator(result):\n    self.SetCache(...",
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
