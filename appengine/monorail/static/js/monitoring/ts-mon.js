@@ -71,8 +71,17 @@ export default class MonorailTSMon {
       ['host_name', TSMonClient.stringField('host_name')],
     ]);
 
-    // TODO(jeffcarp): Add metrics.
-    this.userTimingMetrics = [];
+    this.userTimingMetrics = [
+      {
+        category: 'issues',
+        eventName: 'new-issue',
+        metric: this.client.cumulativeDistribution(
+          'monorail/frontend/issue_create_latency',
+          'Latency between issue entry form submit and issue detail page load.',
+          null, standardFields,
+        ),
+      }
+    ];
   }
 
   recordUserTiming(category, eventName, elapsed) {
