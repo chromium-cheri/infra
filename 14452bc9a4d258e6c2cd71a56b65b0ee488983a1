@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90a531dc_c03e9318",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-30T19:50:19Z",
+      "side": 1,
+      "message": "nit: service account token creator role",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "14452bc9a4d258e6c2cd71a56b65b0ee488983a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6046d10d_35305e28",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-30T19:50:19Z",
+      "side": 1,
+      "message": "nit: also Content-Type: application/json, since that\u0027s what we are sending in the body.",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 16
+      },
+      "revId": "14452bc9a4d258e6c2cd71a56b65b0ee488983a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39a25c3_8430eaa3",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-30T19:50:19Z",
+      "side": 1,
+      "message": "I have a feeling this is something not useful (like \"Not Authorized\" derived from 403 status code alone). We should use \u0027content\u0027 instead (or at least log it). It usually has relevant details.",
+      "range": {
+        "startLine": 227,
+        "startChar": 42,
+        "endLine": 227,
+        "endChar": 57
+      },
+      "revId": "14452bc9a4d258e6c2cd71a56b65b0ee488983a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
