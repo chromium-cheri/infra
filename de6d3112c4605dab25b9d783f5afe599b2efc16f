@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bccc05f_68f11220",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-30T22:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f952e9_bae29a9b",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd4165a6_c54dff26",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eaabe02_a7208a89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-30T22:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4165a6_c54dff26",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "26c4cb82_8932f215",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-30T22:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52053502_a58625c5",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be911f2a_e7be81d2",
         "filename": "appengine/findit/libs/cache_decorator.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f70cfee7_97ff2ddf",
+        "filename": "appengine/findit/libs/cache_decorator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-30T22:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be911f2a_e7be81d2",
+      "range": {
+        "startLine": 102,
+        "startChar": 62,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "335a71e4_8b8c2161",
         "filename": "appengine/findit/libs/cache_decorator.py",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2018-10-30T22:31:16Z",
       "side": 1,
       "message": "This looks correct but is hard to read. Would you consider adding an inner if block?\n\nif result:\n  if not self._result_validator or self._result_validator(result):\n    self.SetCache(...",
+      "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb92414_f8e6cf62",
+        "filename": "appengine/findit/libs/cache_decorator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-10-30T22:47:08Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion on it but it seems not necessary to have 2 levels of if conditions. I moved the \u0027not\u0027 inside the second if condition, hope that can help the readability.",
+      "parentUuid": "335a71e4_8b8c2161",
       "revId": "de6d3112c4605dab25b9d783f5afe599b2efc16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
