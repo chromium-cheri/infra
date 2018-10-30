@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a10b7015_21ea336a",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-10-30T00:24:33Z",
+      "side": 1,
+      "message": "Tiny optional nit: In line 70, an Array is used to specify map entries but Object.entries is used here instead. Would it be possible to use the same format for both? (I don\u0027t really care which one)",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "91623d98faceae3f2488c4e7d028b791c0cde168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
