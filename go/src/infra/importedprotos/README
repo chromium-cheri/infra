@@ -1,0 +1,7 @@
+This directory contains golang bindings for protos from various infra-owned
+projects, where the proto files live alongside python code in the python
+repo.
+
+When adding bindings here, make sure to add a corresponding gen.go file
+that generates them, to make it easy for others to update the genereated code
+when necessary.
