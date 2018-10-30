@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00158f6d_92d8363a",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-30T00:06:59Z",
+      "side": 1,
+      "message": "Is there a way to ensure this will be applied not only on the approval page but on any Polymer page in Monorail?",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "2344d2624de5d74923eef1fece077731a919a2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
