@@ -34,6 +34,24 @@
       "revId": "665ed749c11f1b7ae71490e75b4a7e14aaf6dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6cd297c_760a49d2",
+        "filename": "go/src/infra/importedprotos/swarming/bots.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-30T22:09:02Z",
+      "side": 1,
+      "message": "these files are obviously do-not-edit because they are .pb.go files. Also the header file literally says DO NOT EDIT. The editable files are .proto files which are not here, therefore the source of truth is elsewhere. gen.go points to it. I don\u0027t think someone would be confused.\n\nluci-go already has \"ghost\" directories and never was a problem\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/api/\nthere is also https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket\nwhile buildbucket is infra.git and in python\n\ni think the most reasonable place for these files to be in is\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/swarming/proto\nbecause swarming is a luci service, these files are go and luci-go top-level directories are services.\nThe problem is luci-go cannot depend on luci-py, unless we copy proto files there.\nM-A WDYT?\n\nif not in luci-go, i prefer go/src/infra/swarming/proto in this repo",
+      "parentUuid": "b2a4d791_47b7a9eb",
+      "revId": "665ed749c11f1b7ae71490e75b4a7e14aaf6dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
