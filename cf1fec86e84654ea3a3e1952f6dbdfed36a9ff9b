@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f39f233d_81ce870e",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-10-30T02:13:58Z",
+      "side": 1,
+      "message": "\"is\" does not work if custom_field_name is unicode, which it was.",
+      "revId": "cf1fec86e84654ea3a3e1952f6dbdfed36a9ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
