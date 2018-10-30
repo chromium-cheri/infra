@@ -9,7 +9,7 @@
  * A view-only component for an issue flipper.
  *
  */
-class MrFltFlipper extends Polymer.Element {
+class MrFlipper extends Polymer.Element {
   static get is() {
     return 'mr-flt-flipper';
   }
@@ -38,4 +38,4 @@ class MrFltFlipper extends Polymer.Element {
   }
 }
 
-customElements.define(MrFltFlipper.is, MrFltFlipper);
+customElements.define(MrFlipper.is, MrFlipper);
