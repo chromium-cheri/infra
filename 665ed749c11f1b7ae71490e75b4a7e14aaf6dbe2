@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0531bc7d_d1d921d9",
+        "filename": "go/src/infra/importedprotos/swarming/bots.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-10-30T21:15:25Z",
+      "side": 1,
+      "message": "subdirectories of infra are mostly services, e.g. there is monorail, tricium. Note that monorail also has imported protos and compiled to go. From this perspective, I think these pb.go files should be in\n\n  go/src/infra/swarming\n\nor maybe\n\n  go/src/infra/swarming/proto\n\n---\n\nhowever, if we have more proto files in swarming in the future, chances are we will need their go bindings in luci-go. Note that infra.git depends on luci-go. From this perspective, these bindings may be better off being in luci-go. M-A, WDYT?",
+      "revId": "665ed749c11f1b7ae71490e75b4a7e14aaf6dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
