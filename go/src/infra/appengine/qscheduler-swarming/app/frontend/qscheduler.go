@@ -17,6 +17,7 @@ package frontend
 import (
 	"context"
 
+	"go.chromium.org/gae/service/datastore"
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/importedprotos/swarming"
 
@@ -41,35 +42,46 @@ type QSchedulerServerImpl struct {
 
 // AssignTasks implements QSchedulerServer.
 func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.AssignTasksRequest) (*swarming.AssignTasksResponse, error) {
-	sp, err := load(ctx, r.SchedulerId)
+	var response *swarming.AssignTasksResponse
 
-	if err != nil {
+	do := func(ctx context.Context) error {
+		sp, err := load(ctx, r.SchedulerId)
+
+		if err != nil {
+			return err
+		}
+
+		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
+		for i, v := range r.IdleBots {
+			idles[i] = &reconciler.IdleWorker{
+				ID: v.BotId,
+				// TODO(akeshet): Compute provisionable labels properly. This should actually
+				// be the workers label set minus the scheduler pool's label set.
+				ProvisionableLabels: v.Dimensions,
+			}
+		}
+
+		a := sp.reconciler.AssignTasks(ctx, sp.scheduler, tutils.Timestamp(r.Time), idles...)
+
+		assignments := make([]*swarming.TaskAssignment, len(a))
+		for i, v := range a {
+			assignments[i] = &swarming.TaskAssignment{
+				BotId:  v.WorkerID,
+				TaskId: v.RequestID,
+			}
+		}
+		if err := save(ctx, sp); err != nil {
+			return err
+		}
+		response = &swarming.AssignTasksResponse{Assignments: assignments}
+		return nil
+	}
+
+	if err := datastore.RunInTransaction(ctx, do, nil); err != nil {
 		return nil, err
 	}
 
-	idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
-	for i, v := range r.IdleBots {
-		idles[i] = &reconciler.IdleWorker{
-			ID: v.BotId,
-			// TODO(akeshet): Compute provisionable labels properly. This should actually
-			// be the workers label set minus the scheduler pool's label set.
-			ProvisionableLabels: v.Dimensions,
-		}
-	}
-
-	a := sp.reconciler.AssignTasks(ctx, sp.scheduler, tutils.Timestamp(r.Time), idles...)
-
-	assignments := make([]*swarming.TaskAssignment, len(a))
-	for i, v := range a {
-		assignments[i] = &swarming.TaskAssignment{
-			BotId:  v.WorkerID,
-			TaskId: v.RequestID,
-		}
-	}
-	if err := save(ctx, sp); err != nil {
-		return nil, err
-	}
-	return &swarming.AssignTasksResponse{Assignments: assignments}, nil
+	return response, nil
 }
 
 // GetCancellations implements QSchedulerServer.

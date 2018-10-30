@@ -17,8 +17,8 @@ package frontend
 
 import (
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
-	"infra/importedprotos/swarming"
 	"infra/appengine/qscheduler-swarming/app/config"
+	"infra/importedprotos/swarming"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/appengine/gaeauth/server"
