@@ -46,6 +46,30 @@
       "revId": "820d7bbaf8603ad2000baf2ee286c002ba4b1c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a798be3_49693dbe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T23:34:55Z",
+      "side": 1,
+      "message": "I realize that this changes the behavior, but:\n\nIs there code that relies on the fact that if Dimensions is not nil, it cannot have both nil Model and Pools?  I would argue that depending on this behavior is wrong.\n\ndouble-checking with you pprabhu if this is the case.  If there are users depending on this, then I will go fix the users.",
+      "parentUuid": "8dff105a_f49071df",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 37
+      },
+      "revId": "820d7bbaf8603ad2000baf2ee286c002ba4b1c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
