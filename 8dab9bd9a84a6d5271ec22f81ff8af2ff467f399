@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a700fc07_f673fc20",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "grpc errors are intended to be used at API boundaries. Do you really intend the API caller to be retuend NotFound (I\u0027m not even sure what API call will result in load() being called, but as this is internal state of qscheduler, I doubt you\u0027d want to return NotFound)",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff05e53_d1a12361",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "return \u0026QSchedulerState {\n ...\n}, nil",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a472154_d2eedb82",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "surely you can be more specific than that :)\n\nThis is especially fun since do is a keyword in many lanugauges.\n\nMore importantly, this is a long function which makes it difficult to know where the function boundary is in the text. please extract as better named helper function.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab49110b_d4bad61c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "You want make(..., 0, ...) otherwise you just created a bunch of structs that you overwrite in line 56.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ad2cd5_c7edcd18",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "nit: remove newline.",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4153bc5e_7d6b380d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "for i, v :\u003d range sp.reconciler.Cancellations(ctx) {\n  ...\n}",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbea40d_a43380ed",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "make(..., 0, ...)",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3002db50_926af851",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "What about else?\n\nidiomatic: use switch-case-default instead of if-elif.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd168a29_a8df0f25",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "type QSchedulerAdminServerImpl struct{}",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da3e6e4c_4f370720",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "debugging print?",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5b4b30_514c714c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:14:24Z",
+      "side": 1,
+      "message": "I think all these newlines are unnecessary. There\u0027s not complexity to be reduced by differentiating these lines into blocks.",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
