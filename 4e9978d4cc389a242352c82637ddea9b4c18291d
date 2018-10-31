@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd697eb2_99412ed5",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-31T21:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c8c238_5fe37c3f",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "4e9978d4cc389a242352c82637ddea9b4c18291d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d00a9a72_db0b3a6d",
         "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-31T19:51:21Z",
       "side": 1,
       "message": "Unrelated: \u0027-\u0027 and digits are also valid in a project name",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "4e9978d4cc389a242352c82637ddea9b4c18291d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32951ea1_b267d6bb",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-31T21:51:32Z",
+      "side": 1,
+      "message": "Thanks, will fix this when I land the change that uses this method",
+      "parentUuid": "d00a9a72_db0b3a6d",
       "range": {
         "startLine": 78,
         "startChar": 11,
