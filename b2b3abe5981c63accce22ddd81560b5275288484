@@ -85,6 +85,30 @@
       "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f128935_e271e819",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-10-31T18:00:40Z",
+      "side": 1,
+      "message": "We have LRU cache, e.g. see how infraCache is used here: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/server/auth/signing/info.go?type\u003dcs\u0026q\u003dcaching.RegisterLRUCache\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d29\n\nBut I\u0027m not sure how applicable it is here. It was primarily designed for high-concurrency scenario, when single server works with a large set of different stuff and wants to keep hottest in memory. Also, there\u0027s no explicit eviction or invalidation.",
+      "parentUuid": "7284e29d_df0a44a5",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
