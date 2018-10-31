@@ -22,6 +22,30 @@
       "revId": "820d7bbaf8603ad2000baf2ee286c002ba4b1c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dff105a_f49071df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T23:22:59Z",
+      "side": 1,
+      "message": "why?\n\nAt least tests are happy :D\nSo, if this is indeed a hard requirement, then perhaps there should be a test.",
+      "parentUuid": "d7d9a40d_0fd7eb80",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 37
+      },
+      "revId": "820d7bbaf8603ad2000baf2ee286c002ba4b1c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
