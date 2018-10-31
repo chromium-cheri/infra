@@ -22,6 +22,30 @@
       "revId": "7925332855db76964bbe14af09bb9050debae02d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c165de_11bf0733",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-31T19:56:47Z",
+      "side": 1,
+      "message": "Will take as follow-up; it\u0027s not clear to me yet whether we want to annotate literally everywhere that we are passing an error up the chain (which will make error string resemble a stack trace sort of, but then we\u0027d want a strong convention on terms used in annotation) or if we just want to do this strategically. In any case, currently MarkIdle doesn\u0027t actually return any errors.",
+      "parentUuid": "bf778fd0_ca2028b0",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 4
+      },
+      "revId": "7925332855db76964bbe14af09bb9050debae02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
