@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8a435db_f1210a13",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "I imagine many/all inventory management tasks would go through similar APIs, since they all need to modify and commit inventory changes.\n\nDoes it make sense to call this Inventory service and hold other inventory rpcs later?  \n\nAlternatively, we keep this PoolManager service, and then (in the future) make it send RPC calls to a separate Inventory service to actually perform the inventory edits?\n\nI don\u0027t want to create too finely grained services each with a single rpc call if they make sense together.",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956b3636_7bd2b998",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "protobuf style is 2 space indent",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82cce160_43371720",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "Swapping DUTs is by pool and by model.  It doesn\u0027t make sense to swap DUTs by any other selector than by model, or to report dut swaps or pool health without a model dimension.\n\nThe API as of this PS works if you assume you will always be passing a single model DutSelector, but if you want to balance all models or multiple models in a pool cq, then I don\u0027t think the current API is sufficient, esp. wrt. the response.",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecab8459_1df399af",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "I don\u0027t think a nested struct is worth it.  protobuf 3 defaults to optional so basically everything is an option/optional argument.\n\nThis makes the generated struct even more annoying to work with than protobuf structs already are vs native structs.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35241a5_1a26f673",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "dry, dryrun are more commonly understood.",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6488182_b509d143",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "Since the request only allows 2 pools (target, spare), I think it makes more sense to say which two DUTs in the pools were swapped:\n\n message PoolSwap {\n  string swapped_out \u003d 1; // out of target pool\n  string swapped_in \u003d 1; // into target pool\n }",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb57419c_8e9db13c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be only a single CL for each balance pool action vs separate CLs for each DUT?  Thus there should only be one url in the top level response?",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e60862_1a5d7d60",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T19:42:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem very useful to me.\n\nThe caller already knows if they passed dry run or not.\n\nWhat you do need is a way to report no action due to too many bad duts, how many duts were bad, etc.",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
