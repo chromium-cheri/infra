@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f311d386_3b938e9b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T18:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf600a9_2a875023",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "6e7f77268e8719ff6dfb23296d39b2743a496b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a77e3a1_dc6617c5",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-31T17:34:17Z",
       "side": 1,
       "message": "strictly speaking, this isn\u0027t required if diagnosis stores tasks in order.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "6e7f77268e8719ff6dfb23296d39b2743a496b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c9b469_fa23829a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-10-31T18:52:00Z",
+      "side": 1,
+      "message": "Swarming only stores the state of the bot before a task runs, so the state_after I will derive from that, so I plan on populating the state_before during the initial loop and filling in the state_after afterward (so it\u0027s convenient).  Also, it gives the status before the first task in diagnosis.\n\nI may also skip intermediate tasks in diagnosis:\n\n last failed repair\n \u003cskipped tasks\u003e\n first failed repair\n last test job run\n \u003cskipped tasks\u003e\n last successful repair\n\nBut I\u0027m leaving the diagnosis unspecified for now, simply that it provides a list of tasks that we have determined best allows the user to understand what happened.",
+      "parentUuid": "5a77e3a1_dc6617c5",
       "range": {
         "startLine": 128,
         "startChar": 2,
