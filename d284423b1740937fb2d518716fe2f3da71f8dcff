@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf0c2ff_0c174743",
+        "filename": "3pp/gae_go_sdk/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T01:10:53Z",
+      "side": 1,
+      "message": "do you really need this in prod?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "d284423b1740937fb2d518716fe2f3da71f8dcff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
