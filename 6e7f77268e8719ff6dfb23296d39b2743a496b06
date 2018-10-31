@@ -93,6 +93,30 @@
       "revId": "6e7f77268e8719ff6dfb23296d39b2743a496b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a98a76_463a3983",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T20:01:24Z",
+      "side": 1,
+      "message": "oops, i meant this comment to be for state_after. But I\u0027m OK with having two fields.",
+      "parentUuid": "b9c9b469_fa23829a",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "6e7f77268e8719ff6dfb23296d39b2743a496b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
