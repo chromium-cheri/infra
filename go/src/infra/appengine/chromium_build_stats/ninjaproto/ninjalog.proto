@@ -49,3 +49,61 @@ message NinjaTask {
   // created_at indicates the timestamp when the NinjaTask is uploaded to BigQuery.
   google.protobuf.Timestamp created_at = 7;
 }
+
+// NinjaLog message for the log uploaded from chromium developers.
+// NEXT ID TO USE: 11
+message NinjaLog {
+  // Build targets passed to ninja.
+  repeated string targets = 1;
+
+  // ninja’s -j value
+  int32 job = 2;
+
+  // Build directory (e.g. C:/src/chromium/src/out/Default)
+  string build_dir = 3;
+
+  // hostname of machine
+  string hostname = 4;
+
+  // OS
+  enum OS {
+    WIN = 0;
+    LINUX = 1;
+    MAC = 2;
+  }
+  OS os = 5;
+
+  // The number of cpu cores.
+  int32 cpu_core = 6;
+
+  // ID to identify a build, e.g. UUID(v4)
+  string build_id = 7;
+
+  // Content of args.gn.
+  string build_config = 8;
+
+  // Ninja log entry.
+  // https://github.com/ninja-build/ninja/blob/265a6eaf399778c746c7d2c02b8742f3c0ff07e9/src/build_log.h#L54
+  message Task {
+    // Output filenames of a task grouped by command_hash.
+    repeated string outputs = 1;
+
+    // Hash of running command.
+    string command_hash = 2;
+
+    // Duration between the time starting task and the time when ninja started.
+    double start_duration_sec = 3;
+
+    // Duration between the time ending task and the time when ninja started.
+    double end_duration_sec = 4;
+
+    // Weighted build time. This lets us know less parallelized slow build tasks.
+    // More details in https://chromium.googlesource.com/chromium/tools/depot_tools/+/5888d6f676722fdac3f65e673c0232667309296c/post_build_ninja_summary.py#52
+    double weighted_duration_sec = 5;
+  }
+
+  Task task = 9;
+
+  // ninja_log created time, taken from object metadata.
+  google.protobuf.Timestamp created_at = 10;
+}
