@@ -19,7 +19,6 @@ import (
 	"sync"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/golang/protobuf/ptypes/duration"
 	"go.chromium.org/gae/service/datastore"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
@@ -68,7 +67,7 @@ func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.Refres
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to extract bot summary from bot info").Err()
 	}
-	if err := setIdleDuration(ctx, sc, bsm); err != nil {
+	if err := addTaskInfoToSummaries(ctx, sc, bsm); err != nil {
 		return nil, errors.Annotate(err, "failed to set idle time for bots").Err()
 	}
 	updated, err := insertBotSummary(ctx, bsm)
@@ -239,42 +238,42 @@ func singleBotInfoToSummary(bi *swarming.SwarmingRpcsBotInfo) (*fleet.BotSummary
 	return bs, nil
 }
 
-// setIdleDuration updates the bot summaries with the duration each bot has
-// been idle.
-func setIdleDuration(ctx context.Context, sc clients.SwarmingClient, bsm map[string]*fleet.BotSummary) error {
+// addTaskInfoToSummaries updates the bot summaries with information
+// derived from the bot's tasks.
+func addTaskInfoToSummaries(ctx context.Context, sc clients.SwarmingClient, bsm map[string]*fleet.BotSummary) error {
 	return parallel.WorkPool(clients.MaxConcurrentSwarmingCalls, func(workC chan<- func() error) {
 		for bid := range bsm {
 			// In-scope variable for goroutine closure.
 			bid := bid
 			bs := bsm[bid]
 			workC <- func() error {
-				idle, err := getIdleDuration(ctx, sc, bid)
+				err := addTaskInfoToSummar(ctx, sc, bid, bs)
 				if err != nil {
 					return err
 				}
-				bs.IdleDuration = idle
 				return nil
 			}
 		}
 	})
 }
 
-// getIdleDuration queries swarming for the duration since last task on the
-// bot.
-func getIdleDuration(ctx context.Context, sc clients.SwarmingClient, botID string) (*duration.Duration, error) {
+// addTaskInfoToSummary updates the bot summary with information derived
+// from the bot's tasks.
+func addTaskInfoToSummary(ctx context.Context, sc clients.SwarmingClient, botID string, bs *fleet.BotSummary) error {
 	trs, err := sc.ListSortedRecentTasksForBot(ctx, botID, 1)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to list recent tasks for bot %s", botID).Err()
+		return errors.Annotate(err, "failed to list recent tasks for bot %s", botID).Err()
 	}
 	if len(trs) == 0 {
-		return nil, nil
+		return nil
 	}
 	tr := trs[0]
 	d, err := clients.TimeSinceBotTask(tr)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to determine time since task %s", tr.TaskId).Err()
+		return errors.Annotate(err, "failed to determine time since task %s", tr.TaskId).Err()
 	}
-	return d, nil
+	bs.IdleDuration = d
+	return nil
 }
 
 // insertBotSummary returns the dut_ids of bots inserted.
