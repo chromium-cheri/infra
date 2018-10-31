@@ -19,7 +19,6 @@ export default class MonorailTSMon extends TSMonClient {
     this.prpcClient = new window.__prpc.AutoRefreshPrpcClient(
       window.CS_env.token, window.CS_env.tokenExpiresSec);
 
-    // TODO(jeffcarp, 4415): Deduplicate metric defs.
     const standardFields = new Map([
       ['client_id', TSMonClient.stringField('client_id')],
       ['host_name', TSMonClient.stringField('host_name')],
