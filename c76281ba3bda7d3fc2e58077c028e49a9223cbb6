@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fea93e39_122f5f93",
+        "filename": "docker/docker_devices/android/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2018-10-31T18:27:34Z",
+      "side": 1,
+      "message": "You need to install locale here first I think... did you test your change first?  Just make this one command with a list of args space separated to speed up the build.",
+      "revId": "c76281ba3bda7d3fc2e58077c028e49a9223cbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60087b5e_753434a3",
+        "filename": "docker/docker_devices/cros/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2018-10-31T18:27:34Z",
+      "side": 1,
+      "message": "See other file.",
+      "revId": "c76281ba3bda7d3fc2e58077c028e49a9223cbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
