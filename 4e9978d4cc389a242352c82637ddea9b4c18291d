@@ -93,6 +93,30 @@
       "revId": "4e9978d4cc389a242352c82637ddea9b4c18291d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bfaee5_78616b2a",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-31T22:35:44Z",
+      "side": 1,
+      "message": "Fixed here:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1294112/3/appengine/monorail/static/js/monitoring/ts-mon.js#98",
+      "parentUuid": "32951ea1_b267d6bb",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "4e9978d4cc389a242352c82637ddea9b4c18291d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
