@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7205783c_69fb6254",
+        "filename": "appengine/monorail/static/js/framework/framework-display.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-31T17:22:22Z",
+      "side": 1,
+      "message": "Is there a library we should be using for things like this? Would hate to duplicate this logic everywhere we care if a browser is Firefox.",
+      "revId": "56935257ceba1d8a57e7a0dc6196b4bf2d79a63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30193f8f_3726bd3f",
+        "filename": "appengine/monorail/static/js/framework/framework-display.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-10-31T17:22:22Z",
+      "side": 1,
+      "message": "You explain a little bit above, but I think it could be worth a few comments here on why you\u0027re treating \u003ci\u003e and \u003ca\u003e tags specially, why we care about \u0027computehref\u0027 etc. Whenever you need to relax or change event handler logic it\u0027s always hard when you don\u0027t know exactly why they have the current set of conditions (which may end up in the long run overly broad or not broad enough).",
+      "revId": "56935257ceba1d8a57e7a0dc6196b4bf2d79a63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
