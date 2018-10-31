@@ -22,6 +22,30 @@
       "revId": "a8514aaca7cb73d58282289a02feede8d0a71932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8181aa0_f36f0c90",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-31T15:05:54Z",
+      "side": 1,
+      "message": "ah, yeah, good catch. fixed.",
+      "parentUuid": "184e7240_5319ea99",
+      "range": {
+        "startLine": 456,
+        "startChar": 20,
+        "endLine": 456,
+        "endChar": 25
+      },
+      "revId": "a8514aaca7cb73d58282289a02feede8d0a71932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6edaf58_afd8eea2",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-31T15:05:54Z",
+      "side": 1,
+      "message": "Note that this was already doing what you switched the old logic to do in https://chromium-review.googlesource.com/c/infra/infra/+/1308798",
+      "revId": "d2a90ec695ec7ca997b42933bd5e8aca4932e92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
