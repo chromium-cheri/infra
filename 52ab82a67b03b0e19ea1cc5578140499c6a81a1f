@@ -22,6 +22,30 @@
       "revId": "52ab82a67b03b0e19ea1cc5578140499c6a81a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d70c715_1127fd4c",
+        "filename": "appengine/monorail/elements/test/ts-mon_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-10-31T01:12:15Z",
+      "side": 0,
+      "message": "All instances no longer share the same client ID. I changed the pattern from having ClientLogger instantiate a MonorailTSMon which makes sure there\u0027s only one MonorailTSMonClient, to deleting MonorailTSMonClient and having ClientLogger make sure there\u0027s only one MonorailClient by using MonorailTSMon.getGlobalClient() instead of instantiating it. It\u0027s complicated but is that reasonable?",
+      "parentUuid": "5f772cd1_e87fb02e",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "52ab82a67b03b0e19ea1cc5578140499c6a81a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
