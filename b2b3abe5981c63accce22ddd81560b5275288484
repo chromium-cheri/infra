@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4cb1e9_3b600879",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/appengine/handlers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T17:54:34Z",
+      "side": 1,
+      "message": "why // ?",
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4080f2f2_ee4e1d42",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T17:54:34Z",
+      "side": 1,
+      "message": "nit: 2 space indent, please.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb85e30b_883f8f72",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/cron/cron.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T17:54:34Z",
+      "side": 1,
+      "message": "why is this specific to Cron? You can do the same from actual request handlers, too, just use auth.AsSelf when creating a transport.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7284e29d_df0a44a5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-10-31T17:54:34Z",
+      "side": 1,
+      "message": "FYI: I suspect we already have an implementation of such in-instance-RAM caching, but I don\u0027t see it immediately. Vadimsh@ would know, though.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
