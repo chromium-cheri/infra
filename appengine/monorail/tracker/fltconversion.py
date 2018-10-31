@@ -260,7 +260,8 @@ class FLTConvertTask(jsonfeed.InternalTask):
       # and modified to create approval values and phases for each issue.
       # We need to create copies for each issue so changes are not carried
       # over to the conversion of the next issue in the loop.
-      template_avs = self.CreateApprovalCopies(project_info.approval_values)
+      template_avs = self.CreateApprovalCopies(
+          project_info.approval_values, project_info.config.approval_defs)
       template_phases = self.CreatePhasesCopies(project_info.phases)
       issue = self.services.issue.GetIssue(
           mr.cnxn, possible_stale_issue.issue_id, use_cache=False)
@@ -283,16 +284,22 @@ class FLTConvertTask(jsonfeed.InternalTask):
             issue.local_id for issue in pipeline.allowed_results],
         }
 
-  def CreateApprovalCopies(self, avs):
+  def CreateApprovalCopies(self, avs, approval_defs):
     return [
       tracker_pb2.ApprovalValue(
           approval_id=av.approval_id,
           status=av.status,
-          approver_ids=av.approver_ids,
+          approver_ids=self.GetDefaultApprovers(av.approval_id, approval_defs),
           setter_id=av.setter_id,
           set_on=av.set_on,
           phase_id=av.phase_id) for av in avs
     ]
+
+  def GetDefaultApprovers(self, approval_id, approval_defs):
+    for ad in approval_defs:
+      if ad.approval_id == approval_id:
+        return ad.approver_ids
+    return []
 
   def CreatePhasesCopies(self, phases):
     return [
