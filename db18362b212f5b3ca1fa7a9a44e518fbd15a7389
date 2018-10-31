@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6d2ee553_ff4077e6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-31T05:53:10Z",
+      "side": 1,
+      "message": "I think we can and better to do that.\nMerged.",
+      "parentUuid": "ddfdc073_7c52c5c3",
+      "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8835a01d_e642503a",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 4
