@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "8e2dc59a_92460b23",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:03:09Z",
+      "side": 1,
+      "message": "Turns out strings are better than types for debugging purposes, like so https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/git/client.go?l\u003d126",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4080f2f2_ee4e1d42",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
         "patchSetId": 14
@@ -42,6 +65,52 @@
     },
     {
       "key": {
+        "uuid": "8ca95c4b_991aa631",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:03:09Z",
+      "side": 1,
+      "message": "Add when needed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d210e4_38517a24",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/gen.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:03:09Z",
+      "side": 1,
+      "message": "haha, gotcha!",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb85e30b_883f8f72",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/cron/cron.go",
         "patchSetId": 14
@@ -58,6 +127,53 @@
         "startChar": 2,
         "endLine": 20,
         "endChar": 61
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16d46e4_200112b5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/cron/cron.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:03:09Z",
+      "side": 1,
+      "message": "I think this is a stale comment from crosskylabadmin that was copied over. It\u0027s not true there either anymore.",
+      "parentUuid": "eb85e30b_883f8f72",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8808a48_cfa50420",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-10-31T23:03:09Z",
+      "side": 1,
+      "message": "How often will this be called? This looks like something that will create log spam without much benefit.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 35
       },
       "revId": "b2b3abe5981c63accce22ddd81560b5275288484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
