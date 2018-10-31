@@ -173,6 +173,8 @@ func flattenAndDedpulicateBots(nb [][]*swarming.SwarmingRpcsBotInfo) []*swarming
 	return bots
 }
 
+// dutStateMap maps string values to DutState values.  The zero value
+// for unknown keys is DutState_StateInvalid.
 var dutStateMap = map[string]fleet.DutState{
 	"ready":         fleet.DutState_Ready,
 	"needs_cleanup": fleet.DutState_NeedsCleanup,
@@ -205,29 +207,26 @@ func botInfoToSummary(bots []*swarming.SwarmingRpcsBotInfo) (map[string]*fleet.B
 
 // singleBotInfoToSummary returns a BotSummary for the bot.
 func singleBotInfoToSummary(bi *swarming.SwarmingRpcsBotInfo) (*fleet.BotSummary, error) {
-	dims := swarmingDimensionsMap(bi.Dimensions)
-	dutID, err := extractSingleValuedDimension(dims, clients.DutIDDimensionKey)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain dutID for bot %q", bi.BotId).Err()
+	bs := &fleet.BotSummary{
+		Dimensions: &fleet.BotDimensions{},
 	}
-	bs := &fleet.BotSummary{DutId: dutID}
+	dims := swarmingDimensionsMap(bi.Dimensions)
+	var err error
+	bs.DutId, err = extractSingleValuedDimension(dims, clients.DutIDDimensionKey)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain DUT ID for bot %q", bi.BotId).Err()
+	}
 
 	dss, err := extractSingleValuedDimension(dims, clients.DutStateDimensionKey)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain DutState for bot %q", bi.BotId).Err()
 	}
-	if ds, ok := dutStateMap[dss]; ok {
-		bs.DutState = ds
-	} else {
-		bs.DutState = fleet.DutState_DutStateInvalid
-	}
+	bs.DutState = dutStateMap[dss]
 
 	if l, err := extractSingleValuedDimension(dims, clients.DutModelDimensionKey); err == nil {
-		initializeDimensionsForBotSummary(bs)
 		bs.Dimensions.Model = l
 	}
 	if ls, ok := dims[clients.DutPoolDimensionKey]; ok {
-		initializeDimensionsForBotSummary(bs)
 		bs.Dimensions.Pools = ls
 	}
 	if healthy := healthyDutStates[bs.DutState]; healthy {
@@ -236,12 +235,6 @@ func singleBotInfoToSummary(bi *swarming.SwarmingRpcsBotInfo) (*fleet.BotSummary
 		bs.Health = fleet.Health_Unhealthy
 	}
 	return bs, nil
-}
-
-func initializeDimensionsForBotSummary(bs *fleet.BotSummary) {
-	if bs.Dimensions == nil {
-		bs.Dimensions = &fleet.BotDimensions{}
-	}
 }
 
 // setIdleDuration updates the bot summaries with the duration each bot has been idle.
