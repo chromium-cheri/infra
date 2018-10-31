@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ddfdc073_7c52c5c3",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-10-31T04:45:35Z",
+      "side": 1,
+      "message": "hmm, then why do we need to have NinjaTask and NinjaLog?\ncan\u0027t we reuse NinjaTask (with some additional optional field if needed)?",
+      "parentUuid": "c8339a6e_60906d0d",
+      "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8835a01d_e642503a",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 4
