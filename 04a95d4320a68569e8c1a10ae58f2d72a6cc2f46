@@ -276,6 +276,24 @@
       "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca80e087_d86afdf0",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-10-31T18:01:20Z",
+      "side": 1,
+      "message": "well, went with a tweaked version. still checking result against None.",
+      "parentUuid": "e90fc348_8b90b832",
+      "revId": "04a95d4320a68569e8c1a10ae58f2d72a6cc2f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
