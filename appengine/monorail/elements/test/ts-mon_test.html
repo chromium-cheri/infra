@@ -67,7 +67,12 @@ suite('MonorailTSMon', () => {
       const argsKeys = Array.from(metric.add.args[0][1].keys());
       assert.deepEqual(argsKeys, ['client_id', 'host_name']);
     });
+  });
 
+  suite('recordPageLoadTiming', () => {
+    test('record timing metric only if on certain pages', () => {
+      // TODO(CL)
+    });
   });
 
   suite('getPageTypeFromPath', () => {
@@ -77,13 +82,13 @@ suite('MonorailTSMon', () => {
     });
 
     test('picks up issue detail path', () => {
-      const path = '/p/rutabaga/issues/detail?id=1#c3';
+      const path = '/p/ruta-0baga/issues/detail?id=1#c3';
       const actual = MonorailTSMon.getPageTypeFromPath(path);
       assert.equal('issue_detail', actual);
     });
 
     test('picks up issue list path', () => {
-      const path = '/p/rutabaga/issues/list?mode=list#things';
+      const path = '/p/ruta-0baga/issues/list?mode=list#things';
       const actual = MonorailTSMon.getPageTypeFromPath(path);
       assert.equal('issue_list', actual);
     });

@@ -31,6 +31,13 @@ AUTOCOMPLETE_POPULATE_LATENCY_METRIC = ts_mon.CumulativeDistributionMetric(
   'monorail/frontend/autocomplete_populate_latency', (
     'Latency between page load and autocomplete options loading.'
   ), field_spec=[ts_mon.StringField('client_id')])
+DOM_CONTENT_LOADED_METRIC = ts_mon.CumulativeDistributionMetric(
+  'frontend/dom_content_loaded', (
+    'domContentLoaded performance timing.'
+  ), field_spec=[
+    ts_mon.StringField('client_id'),
+    ts_mon.StringField('host_name'),
+    ts_mon.StringField('template_name')])
 
 
 class MonorailTSMonJSHandler(TSMonJSHandler):

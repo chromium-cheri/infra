@@ -35,6 +35,17 @@ export default class MonorailTSMon extends TSMonClient {
         ),
       }
     ];
+
+    this.pageLoadMetric = this.cumulativeDistribution(
+      'frontend/dom_content_loaded',
+      'domContentLoaded performance timing.',
+      null, (new Map([
+        ['client_id', TSMonClient.stringField('client_id')],
+        ['host_name', TSMonClient.stringField('host_name')],
+        ['template_name', TSMonClient.stringField('template_name')],
+      ]))
+    );
+    this.recordPageLoadTiming();
   }
 
   fetchImpl(rawMetricValues) {
@@ -63,11 +74,29 @@ export default class MonorailTSMon extends TSMonClient {
     }
   }
 
+  recordPageLoadTiming() {
+    // See timing definitions here:
+    // https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming
+    const t = window.performance.timing;
+    const domContentLoadedMs = t.domContentLoadedEventEnd - t.navigationStart;
+
+    const measurePageTypes = new Set(['issue_list', 'issue_detail']);
+    const pageType = MonorailTSMon.getPageTypeFromPath();
+    if (measurePageTypes.has(pageType)) {
+      const metricFields = new Map([
+        ['client_id', this.clientId],
+        ['host_name', window.CS_env.app_version],
+        ['template_name', pageType],
+      ]);
+      this.pageLoadMetric.add(domContentLoadedMs, metricFields);
+    }
+  }
+
   // TODO(jeffcarp): This will be used for page load timing metrics.
   static getPageTypeFromPath(pathname=window.location.pathname) {
     const regexToPageType = {
-      '/p/[A-Za-z]+/issues/detail': 'issue_detail',
-      '/p/[A-Za-z]+/issues/list': 'issue_list',
+      '/p/[A-Za-z0-9\-]+/issues/detail': 'issue_detail',
+      '/p/[A-Za-z0-9\-]+/issues/list': 'issue_list',
     };
 
     for (const [regex, pageType] of Object.entries(regexToPageType)) {
