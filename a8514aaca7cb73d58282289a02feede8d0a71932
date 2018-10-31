@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "184e7240_5319ea99",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-31T14:19:57Z",
+      "side": 1,
+      "message": "Isn\u0027t revision the third argument to the build class?",
+      "range": {
+        "startLine": 456,
+        "startChar": 20,
+        "endLine": 456,
+        "endChar": 25
+      },
+      "revId": "a8514aaca7cb73d58282289a02feede8d0a71932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
