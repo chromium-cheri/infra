@@ -52,6 +52,24 @@
       "revId": "665ed749c11f1b7ae71490e75b4a7e14aaf6dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf61d67_c87cd698",
+        "filename": "go/src/infra/importedprotos/swarming/bots.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-10-31T20:27:59Z",
+      "side": 1,
+      "message": "I have a weak preference for including it in this repo, and thus in infra/swarming/proto as you suggest. because \"The problem is luci-go cannot depend on luci-py, unless we copy proto files there.\" I don\u0027t like the idea of two copies of the protos, if we can avoid it.\n\nIf there\u0027s buy in for src/infra/swarming/proto then I can modify this CL accordingly.",
+      "parentUuid": "e6cd297c_760a49d2",
+      "revId": "665ed749c11f1b7ae71490e75b4a7e14aaf6dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
