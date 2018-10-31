@@ -132,47 +132,30 @@ function CS_toggleCollapse(el) {
 /**
  * Register a function for mouse clicks on a table row.  This is needed because
  * some browsers (now including Chrome) do not generate click events for mouse
- * buttons other than the primary mouse button.  So, we look for a mousedown
+ * buttons other than the primary mouse button.  Chrome and Firefox generate
+ * auxclick events, but Edge does not.  So, we look for a mousedown
  * and mouseup at about the same location.
  */
 
-var CS_lastX = 0, CS_lastY = 0;
+const isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
 
 function CS_addClickListener(tableEl, handler) {
-  tableEl.addEventListener('click', function(event) {
-    if (event.target.classList.contains('computehref') &&
-        (event.button == 0 || event.button == 1) &&
-        (event.clientX != 0 || event.clientY != 0)) {
+  function maybeClick(event) {
+      if (isFirefox && event.button == 1 &&
+	  (event.target.tagName == 'I' || event.target.tagName == 'A')) {
+	  return;
+      }
+      if (event.button == 2 ||
+	  event.target.tagName == 'I' ||
+          (event.target.tagName == 'A' &&
+	   !event.target.classList.contains('computehref'))) {
+	  return;
+      }
       event.preventDefault();
-    }
-    if (event.target.tagName == 'A') {
-      return;
-    }
-    if (event.button == 1) {
-      event.preventDefault();
-    }
-  });
-  tableEl.addEventListener('mousedown', function(event) {
-    if (event.target.tagName == 'A' &&
-        !event.target.classList.contains('computehref')) {
-      return;
-    }
-    CS_lastX = event.clientX;
-    CS_lastY = event.clientY;
-    if (event.button == 1) {
-      event.preventDefault();
-    }
-  });
-  tableEl.addEventListener('mouseup', function(event) {
-    if (event.target.tagName == 'A' &&
-        !event.target.classList.contains('computehref')) {
-      return;
-    }
-    if (CS_lastX - 2 < event.clientX && CS_lastX + 2 > event.clientX &&
-        CS_lastY - 2 < event.clientY && CS_lastY + 2 > event.clientY) {
       handler(event);
-    }
-  });
+  }
+  tableEl.addEventListener('click', maybeClick);
+  tableEl.addEventListener('auxclick', maybeClick);
 }
 
 
