@@ -21,6 +21,12 @@ RUN echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula sele
 RUN echo 'msttcorefonts msttcorefonts/defoma select note' \
       | /usr/bin/debconf-set-selections
 
+RUN /usr/sbin/locale-gen en_US.UTF-8
+RUN /usr/sbin/update-locale
+ENV LANG en_US.UTF-8
+ENV LANGUAGE en_US:en
+ENV LC_ALL en_US.UTF-8
+
 RUN /bin/mkdir /tmp/setup-deps
 RUN /usr/bin/wget -O- \
       "https://chromium.googlesource.com/chromium/src/+/${CHROMIUM_REV}/build/install-build-deps.sh?format=TEXT" \
