@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8339a6e_60906d0d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-31T04:19:42Z",
+      "side": 1,
+      "message": "Updated the message.",
+      "parentUuid": "5eb7d349_89122453",
+      "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8835a01d_e642503a",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "777f954c_d073009a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-31T04:19:42Z",
+      "side": 1,
+      "message": "At first, I was considering to use repeated.\nBut stream insert has limit 1MB per row.\nhttps://cloud.google.com/bigquery/quotas#streaming_inserts\n\nninja log may not fit the limit if we use repeated here.",
+      "parentUuid": "8835a01d_e642503a",
+      "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "236411ef_5fba94b9",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2018-10-31T02:44:26Z",
       "side": 1,
       "message": "\"taken from object metadata\" implies \"created time\" is created time in cloud storage, that is, ninja_log uploaded time?",
+      "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4536b991_d07c63e6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-10-31T04:19:42Z",
+      "side": 1,
+      "message": "Updated description",
+      "parentUuid": "236411ef_5fba94b9",
       "revId": "db18362b212f5b3ca1fa7a9a44e518fbd15a7389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
