@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f00f2c87_b0fd5452",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T20:42:07Z",
+      "side": 1,
+      "message": "renamed to admin.proto",
+      "parentUuid": "b932afd1_cb073b3b",
+      "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5c00c34_ba536a61",
         "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6330cb0a_bf3e253d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T20:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c00c34_ba536a61",
+      "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "62addd26_1e286fd7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T20:42:07Z",
+      "side": 1,
+      "message": "Agreed, but punting for now because need to think more about how pools will be addressed and named, and whether there will be a hierarchical structure to them. Adding a TODO.",
+      "parentUuid": "55fd72a2_52c2c4eb",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "370e2d8a_7e77a64f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
         "patchSetId": 1
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7cd49206_e3a2d8d1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T20:42:07Z",
+      "side": 1,
+      "message": "Ditto, same as pool_id above.",
+      "parentUuid": "370e2d8a_7e77a64f",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fcebffd_726eb15f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71211b96_046ddd2e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/api.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T20:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcebffd_726eb15f",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "397e25661591dca99d822c11d5a4c27d8251b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
