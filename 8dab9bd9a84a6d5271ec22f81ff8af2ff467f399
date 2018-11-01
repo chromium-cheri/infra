@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2aaa934d_1f1d646a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "This error means that no scheduler with that ID exists. Not Found seems appropriate.\n\nI can\u0027t treat every err from load as a NotFound though, because load could also fail due to deserialization failures (see below) so I can\u0027t make this determination at the caller to load.",
+      "parentUuid": "a700fc07_f673fc20",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bff05e53_d1a12361",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "10be5a5c_f959bc27",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/entities.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff05e53_d1a12361",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a472154_d2eedb82",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-31T23:14:24Z",
       "side": 1,
       "message": "surely you can be more specific than that :)\n\nThis is especially fun since do is a keyword in many lanugauges.\n\nMore importantly, this is a long function which makes it difficult to know where the function boundary is in the text. please extract as better named helper function.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174768b8_13f94ad9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "It\u0027s hard to extract this as a helper, because is is a closure with some of the arguments and return value (and RunInFransaction only accepts 1-parameter functions).",
+      "parentUuid": "0a472154_d2eedb82",
       "range": {
         "startLine": 47,
         "startChar": 1,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d2f8eba8_e99f6614",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Not really, I just create a bunch of nil pointers.",
+      "parentUuid": "ab49110b_d4bad61c",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ad2cd5_c7edcd18",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
         "patchSetId": 15
@@ -108,6 +204,24 @@
       "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b5871f_8d37e51a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ad2cd5_c7edcd18",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "fb384d06_9c2bf9d5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "If I want to pre-create rc of the correct size, I need to determine the number of cancellations first.",
+      "parentUuid": "4153bc5e_7d6b380d",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fbea40d_a43380ed",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
         "patchSetId": 15
@@ -154,6 +292,30 @@
       "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0317596f_27d2a4f4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Same as above. And this way I avoid needing to do a bunch of appends.",
+      "parentUuid": "7fbea40d_a43380ed",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "592097d1_c70dbce4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3002db50_926af851",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd168a29_a8df0f25",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 15
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "45e31e77_955e24cf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd168a29_a8df0f25",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3e6e4c_4f370720",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 15
@@ -220,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "cb3ca91a_49c6dcaa",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3e6e4c_4f370720",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b5b4b30_514c714c",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 15
@@ -234,6 +462,24 @@
       "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2073b160_03bf1827",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-01T21:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5b4b30_514c714c",
+      "revId": "8dab9bd9a84a6d5271ec22f81ff8af2ff467f399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
