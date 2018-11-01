@@ -155,7 +155,7 @@ export default class ClientLogger {
       if (startEvent.labels[eventLabel]) {
         elapsed = new Date().getTime() - startEvent.labels[eventLabel];
 
-        if (maxThresholdMs !== null && elapsed > maxThresholdMs) {
+        if (!isNaN(maxThresholdMs) && elapsed > maxThresholdMs) {
           return;
         }
 
@@ -182,7 +182,7 @@ export default class ClientLogger {
       for (let label in startEvent.labels) {
         elapsed = new Date().getTime() - startEvent.labels[label];
 
-        if (maxThresholdMs !== null && elapsed > maxThresholdMs) {
+        if (!isNaN(maxThresholdMs) && elapsed > maxThresholdMs) {
           continue;
         }
 
@@ -196,11 +196,14 @@ export default class ClientLogger {
 
       delete this.startedEvents[eventName];
     }
+
+    if (!isNaN(maxThresholdMs) && elapsed <= maxThresholdMs) {
+      this.tsMon.recordUserTiming(this.category, eventName, elapsed);
+    }
+
     sessionStorage[`ClientLogger.${this.category}.started`] =
         JSON.stringify(this.startedEvents);
-
     this.logEvent(`${eventName}-end`, eventLabel);
-    this.tsMon.recordUserTiming(this.category, eventName, elapsed);
   }
 }
 
