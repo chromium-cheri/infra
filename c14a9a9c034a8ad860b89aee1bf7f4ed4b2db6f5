@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a3e53e_b3a6e1f8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-01T04:28:28Z",
+      "side": 1,
+      "message": "build_id + step_name would be unique id for each ninja invocation?",
+      "revId": "c14a9a9c034a8ad860b89aee1bf7f4ed4b2db6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8395cafd_b41615f9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-01T04:28:28Z",
+      "side": 1,
+      "message": "is it full qualified domain name, or just hostname?\nnormalized to lower case or not?",
+      "revId": "c14a9a9c034a8ad860b89aee1bf7f4ed4b2db6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9b0c5c_1581a0a2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-01T04:28:28Z",
+      "side": 1,
+      "message": "better to be UNKNOWN or so for 0?",
+      "revId": "c14a9a9c034a8ad860b89aee1bf7f4ed4b2db6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
