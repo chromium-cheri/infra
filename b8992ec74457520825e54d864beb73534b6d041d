@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88b06192_2b0c6eeb",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-01T03:20:26Z",
+      "side": 1,
+      "message": "If num \u003d CONVERT_NUM is passed into the frontendsearch pipeline for verify(), the pipeline\u0027s allowed_results will only contain 120 issues (even if there are more).",
+      "revId": "b8992ec74457520825e54d864beb73534b6d041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
