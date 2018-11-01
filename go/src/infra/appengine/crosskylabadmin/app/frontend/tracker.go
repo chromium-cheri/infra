@@ -19,7 +19,6 @@ import (
 	"sync"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/golang/protobuf/ptypes/duration"
 	"go.chromium.org/gae/service/datastore"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
@@ -261,30 +260,21 @@ func addTaskInfoToSummaries(ctx context.Context, sc clients.SwarmingClient, bsm 
 // addTaskInfoToSummary updates the bot summary with information derived
 // from the bot's tasks.
 func addTaskInfoToSummary(ctx context.Context, sc clients.SwarmingClient, botID string, bs *fleet.BotSummary) error {
-	d, err := getIdleDuration(ctx, sc, botID)
+	c := sc.ListBotTasks(botID)
+	ts, err := c.Next(ctx, 1)
 	if err != nil {
-		return errors.Annotate(err, "failed to get idle duration of bot %s", botID).Err()
+		return errors.Annotate(err, "failed to list recent tasks for bot %s", botID).Err()
+	}
+	if len(ts) == 0 {
+		return nil
+	}
+	t := ts[0]
+	d, err := clients.TimeSinceBotTask(t)
+	if err != nil {
+		return errors.Annotate(err, "failed to determine time since task %s", t.TaskId).Err()
 	}
 	bs.IdleDuration = d
 	return nil
-}
-
-// getIdleDuration queries swarming for the duration since last task on the
-// bot.
-func getIdleDuration(ctx context.Context, sc clients.SwarmingClient, botID string) (*duration.Duration, error) {
-	trs, err := sc.ListSortedRecentTasksForBot(ctx, botID, 1)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to list recent tasks for bot %s", botID).Err()
-	}
-	if len(trs) == 0 {
-		return nil, nil
-	}
-	tr := trs[0]
-	d, err := clients.TimeSinceBotTask(tr)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to determine time since task %s", tr.TaskId).Err()
-	}
-	return d, nil
 }
 
 // insertBotSummary returns the dut_ids of bots inserted.

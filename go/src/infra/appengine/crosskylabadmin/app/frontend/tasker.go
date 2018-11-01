@@ -20,6 +20,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/google/uuid"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -125,6 +126,24 @@ func triggerRepairOnIdleForBot(ctx context.Context, sc clients.SwarmingClient, r
 	}
 
 	return repairTasksWithIDs(cfg.Swarming.Host, bse.DutID, []string{tid}), nil
+}
+
+// getIdleDuration queries swarming for the duration since last task on the
+// bot.
+func getIdleDuration(ctx context.Context, sc clients.SwarmingClient, botID string) (*duration.Duration, error) {
+	trs, err := sc.ListSortedRecentTasksForBot(ctx, botID, 1)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to list recent tasks for bot %s", botID).Err()
+	}
+	if len(trs) == 0 {
+		return nil, nil
+	}
+	tr := trs[0]
+	d, err := clients.TimeSinceBotTask(tr)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to determine time since task %s", tr.TaskId).Err()
+	}
+	return d, nil
 }
 
 // TriggerRepairOnRepairFailed implements the fleet.TaskerService method.
