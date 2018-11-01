@@ -22,6 +22,30 @@
       "revId": "dc30b288ab60159c0785950dd796eba068c0f708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2483fc30_63795465",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-01T18:09:33Z",
+      "side": 0,
+      "message": "There\u0027s still a return acTpye at the very end outside the if user check.",
+      "parentUuid": "1c8efa40_b7af7cf8",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "revId": "dc30b288ab60159c0785950dd796eba068c0f708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
