@@ -248,7 +248,11 @@ func addTaskInfoToSummaries(ctx context.Context, sc clients.SwarmingClient, bsm 
 			bid := bid
 			bs := bsm[bid]
 			workC <- func() error {
-				return addTaskInfoToSummary(ctx, sc, bid, bs)
+				err := addTaskInfoToSummary(ctx, sc, bid, bs)
+				if err != nil {
+					return err
+				}
+				return nil
 			}
 		}
 	})

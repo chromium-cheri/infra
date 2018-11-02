@@ -49,6 +49,18 @@ func (mr *MockSwarmingClientMockRecorder) ListAliveBotsInPool(arg0, arg1, arg2 i
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAliveBotsInPool", reflect.TypeOf((*MockSwarmingClient)(nil).ListAliveBotsInPool), arg0, arg1, arg2)
 }
 
+// ListBotTasks mocks base method
+func (m *MockSwarmingClient) ListBotTasks(id string) *clients.BotTasksCursor {
+	ret := m.ctrl.Call(m, "ListBotTasks", id)
+	ret0, _ := ret[0].(*clients.BotTasksCursor)
+	return ret0
+}
+
+// ListBotTasks indicates an expected call of ListBotTasks
+func (mr *MockSwarmingClientMockRecorder) ListBotTasks(id interface{}) *gomock.Call {
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBotTasks", reflect.TypeOf((*MockSwarmingClient)(nil).ListBotTasks), id)
+}
+
 // ListRecentTasks mocks base method
 func (m *MockSwarmingClient) ListRecentTasks(c context.Context, tags []string, state string, limit int) ([]*v1.SwarmingRpcsTaskResult, error) {
 	ret := m.ctrl.Call(m, "ListRecentTasks", c, tags, state, limit)
