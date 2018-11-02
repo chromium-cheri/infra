@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package codecoverage;
+
+// This proto defines a fat format for code coverage info by exposing all info
+// to each line.
+
+
+// Represents a commit in a Gitiles repository.
+message GitilesCommit {
+  // Hostname of the Gitiles server.
+  string host = 1;
+
+  // Project name in the Gitiles.
+  string project = 2;
+
+  // The git hash of the commit in Gitiles.
+  string revision = 3;
+
+  // The commit position of the commit in Gitiles.
+  int32 commit_position = 4;
+}
+
+// Represents a patch of a CL in a Gerrit project.
+message GerritPatch {
+  // Hostname of the Gerrit server.
+  string host = 1;
+
+  // Project name of the CL.
+  string project = 2;
+
+  // The id of the CL.
+  int32 cl = 3;
+
+  // The id of the patch in the CL.
+  int32 patch = 4;
+}
+
+// Represents the build and test configurations for the coverage report.
+message BuildTestConfig {
+  // The build configuration.
+  string build = 1;
+
+  // The test configuration.
+  string test = 2;
+
+  // The CPU architecture.
+  string arch = 3;
+
+  // The OS platform where the tests are run.
+  string os = 4;
+}
+
+// Represents the information of the test target/binary.
+message TestTarget {
+  // The name of the test target.
+  string name = 1;
+
+  // The binary name of the test target.
+  string binary = 2;
+
+  // The type of tests, e.g. integration, unittest, end2end, etc.
+  string type = 3;
+}
+
+// Represents the code coverage configuration.
+message CoverageConfig {
+  // The program language of the code.
+  string language = 1;
+
+  // The tool used to generate code coverage info.
+  string coverage_tool = 2;
+
+  // Whether support counting the number of executions.
+  bool support_count = 3;
+
+  // Whether the code coverage is from the full code base.
+  bool full_coverage = 4;
+}
+
+// Represents a code block within the same line.
+message Block {
+  // The first column of the code block.
+  int32 first = 2;
+
+  // The last column of the code block.
+  int32 last = 3;
+}
+
+// Represents the code coverage info for one line.
+message Line {
+  // The number of the line in the source file.
+  // The line number starts from 1 instead of 0.
+  int32 line = 1;
+
+  // How many times the included lines were executed. Meaning of values:
+  // * positive value: the lines are covered.
+  // * zero value: the lines are instrumented but not covered by tests.
+  int32 count = 2;
+
+  // The total number of branches.
+  int32 total_branches = 3;
+
+  // The number of covered branches.
+  int32 covered_branches = 4;
+
+  // The uncovered code blocks within the line.
+  repeated Block uncovered_blocks = 5;
+}
+
+// Represents the code coverage info of a single source file.
+message File {
+  // The file path relative to the root of the code base.
+  string path = 1;
+
+  // The total number of lines in the file.
+  int32 total_lines = 2;
+
+  // The code coverage info of the lines in the file.
+  // If a line is not executable or not instrumented to collect coverage info,
+  // it is not coverable and won't be included here.
+  repeated Line lines = 3;
+}
+
+// Represents a code coverage report.
+message CoverageReport {
+  // Either a Gitiles commit or a Gerrit patch must be provided.
+  optional GitilesCommit commit = 1;
+  optional GerritPatch patch = 2;
+
+  // The build and test configurations that were used to generate the report.
+  BuildTestConfig build_test_config = 3;
+
+  // The configuration of the code coverage tool.
+  CoverageConfig coverage_config = 4;
+
+  // Code coverage info of individual source files.
+  repeated File files = 5;
+}
