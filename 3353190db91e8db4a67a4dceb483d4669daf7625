@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35fd0385_c5f81575",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-02T20:28:30Z",
+      "side": 1,
+      "message": "Optionally you could be fancy and use a Set()",
+      "range": {
+        "startLine": 3,
+        "startChar": 37,
+        "endLine": 3,
+        "endChar": 70
+      },
+      "revId": "3353190db91e8db4a67a4dceb483d4669daf7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
