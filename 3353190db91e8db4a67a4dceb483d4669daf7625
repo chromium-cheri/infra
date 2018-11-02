@@ -22,6 +22,30 @@
       "revId": "3353190db91e8db4a67a4dceb483d4669daf7625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63684bb_5b0a1059",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-02T20:40:04Z",
+      "side": 1,
+      "message": "Done. Thanks! I keep forgetting JavaScript has Sets now. :)",
+      "parentUuid": "35fd0385_c5f81575",
+      "range": {
+        "startLine": 3,
+        "startChar": 37,
+        "endLine": 3,
+        "endChar": 70
+      },
+      "revId": "3353190db91e8db4a67a4dceb483d4669daf7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
