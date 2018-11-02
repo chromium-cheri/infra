@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e04d3b5_31acba10",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "remove newline between\n\n something, err :\u003d dosomething()\n if err !\u003d nil {\n    return wrapped(err)\n }\n\nbecause as it is error handling makes golang verbose.",
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c5d64f_65c4b64c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "simply:\n\n  return save(ctx, sp)",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f37906c7_4ceb9410",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 19
@@ -18,6 +58,98 @@
         "startChar": 0,
         "endLine": 23,
         "endChar": 40
+      },
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c13e54f_28ecf251",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "return save(ctx, sp)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f112c6_54a133d4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "with a",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54efbddb_a029be85",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "I found that creating new Convey() blocks for assertions only is a mistake.\n\nIn this case, if the Convey() block on line 56 fails, Convey() block on 65 will still run (since they are siblings). But this is meaningless -- you\u0027re not even sure that the account was created correctly, so the ListAccount tests will fail and only add noise.\n\nThis is better written as:\n\n  Convey(\"Given an admin server running in a test context\", t, func() {\n    ...\n    Convey(\"calling CreateAccount with nonexistent pool retusnan error with code NotFound\", func() {\n      ...\n      So(...)\n      Convey(\"then calling ListAccount for the same pool returns error code NotFound\", func() {\n        ...\n        So(...)\n      })\n\n    })\n  })\n\nSee a related cleanup CL: https://chromium-review.googlesource.com/c/infra/infra/+/1239231",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d2c021_2a5e1553",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-02T22:16:38Z",
+      "side": 1,
+      "message": "err... succeeds?",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 38
       },
       "revId": "d34873784c7af85753ed51bade0eaa968ced068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
