@@ -22,6 +22,30 @@
       "revId": "88175e85369ad273fc77c975ced590a6f9167cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3663398_dbd6c16a",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage_thin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-02T00:05:55Z",
+      "side": 1,
+      "message": "I added min/max, and clarify that the count is the average value.",
+      "parentUuid": "a80453a5_be310fd8",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "88175e85369ad273fc77c975ced590a6f9167cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
