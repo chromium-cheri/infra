@@ -1,4 +1,4 @@
-
+#
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -22,23 +22,69 @@ def _attach_cacert_bundle():
   # Identify local system "cacert" paths.
   cabases = []
   if sys.platform == 'darwin':
-    # On OS X, dump the system's cert list from the Keychain. Shelling
-    # out isn't super efficient, but reimplementing this with ctypes would also
-    # be pretty gnarly.
-    import subprocess
-    try:
-      certs = subprocess.check_output(
-        ['/usr/local/bin/security', 'find-certificate', '-a', '-p'],
-      ).decode('ascii')
-      SSLContext.set_default_verify_paths = (
-        lambda self: self.load_verify_locations(cadata=certs))
-      return # We're done; this is the best it gets
-    except Exception as ex:
-      print(
-        "ERROR: failed to load certs from system Keychain: %r" % ex,
-        file=sys.stderr)
-      print("   falling back to '/System/Library/OpenSSL'", file=sys.stderr)
-      cabases += ['/System/Library/OpenSSL']
+    def load_certs_from_security_framework(ssl_context):
+      import io
+      import ctypes
+      import ctypes.util
+      from ctypes import byref, memmove, c_void_p, c_char, c_long, c_int32
+
+      SEC = ctypes.CDLL(ctypes.util.find_library('Security'))
+      CF = ctypes.CDLL(ctypes.util.find_library('CoreFoundation'))
+
+      CF.CFDictionaryCreateMutable.restype = c_void_p
+      CF.CFDictionaryAddValue.restype = None
+      CF.CFDictionaryAddValue.argtypes = [c_void_p, c_void_p, c_void_p]
+      SEC.SecItemCopyMatching.restype = c_int32
+      SEC.SecItemCopyMatching.argtypes = [c_void_p, c_void_p]
+      CF.CFArrayGetValueAtIndex.restype = c_void_p
+      CF.CFArrayGetValueAtIndex.argtypes = [c_void_p, c_int32]
+      CF.CFRelease.argtypes = [c_void_p]
+      CF.CFDataGetLength.restype = c_long
+      CF.CFDataGetLength.argtypes = [c_void_p]
+      CF.CFDataGetBytePtr.restype = c_void_p
+      CF.CFDataGetBytePtr.argtypes = [c_void_p]
+      errSecItemNotFound = -25300
+
+      def getRef(refname):
+        return c_void_p.in_dll(SEC, refname)
+
+      query = CF.CFDictionaryCreateMutable(None, 3, None, None)
+      CF.CFDictionaryAddValue(
+        query, getRef('kSecClass'), getRef('kSecClassCertificate'))
+      CF.CFDictionaryAddValue(
+        query, getRef('kSecMatchLimit'), getRef('kSecMatchLimitAll'))
+      CF.CFDictionaryAddValue(
+        query, getRef('kSecReturnData'), getRef('kCFBooleanTrue'))
+
+      items = c_void_p(0)
+      result = SEC.SecItemCopyMatching(query, byref(items))
+      CF.CFRelease(query)
+      if result == errSecItemNotFound:
+        print("found zero certs in System Keychain", file=sys.stderr)
+        return
+      elif result != 0:
+        print("failed to find certs in System Keychain: OSStatus(%r)" % result,
+              file=sys.stderr)
+        return
+
+      cert_pem = io.StringIO()
+      for i in range(CF.CFArrayGetCount(items)):
+        data = CF.CFArrayGetValueAtIndex(items, i)
+        siz = CF.CFDataGetLength(data)
+        buf = bytearray(siz)
+        char_array = c_char * len(buf)
+        memmove(char_array.from_buffer(buf), CF.CFDataGetBytePtr(data), siz)
+        cert_pem.write(DER_cert_to_PEM_cert(buf))
+      CF.CFRelease(items)
+
+      ssl_context.load_verify_locations(cadata=cert_pem.getvalue())
+      return
+
+    # On OS X, we can use the Security.framework to obtain all the certs
+    # installed to the system keychain.
+    SSLContext.set_default_verify_paths = load_certs_from_security_framework
+    return
+
   if sys.platform.startswith('linux'):
     cabases += [
         '/etc/ssl',
