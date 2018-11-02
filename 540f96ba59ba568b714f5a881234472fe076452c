@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "585af8fc_51fc828b",
+        "filename": "infra/services/lkgr_finder/status_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-11-02T20:03:59Z",
+      "side": 0,
+      "message": "note that this also doesn\u0027t attempt to link the master or bucket; there isn\u0027t necessarily a console to link to in the latter case.",
+      "revId": "540f96ba59ba568b714f5a881234472fe076452c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
