@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "03e58f05_400f4bce",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage_fat.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-02T06:07:35Z",
+      "side": 1,
+      "message": "What is \u0027test configuration\u0027?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "88175e85369ad273fc77c975ced590a6f9167cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a80453a5_be310fd8",
         "filename": "go/src/infra/appengine/code-coverage/models/code_coverage_thin.proto",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I added min/max, and clarify that the count is the average value.",
       "parentUuid": "a80453a5_be310fd8",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "88175e85369ad273fc77c975ced590a6f9167cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fb8ccf_484bdfe9",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage_thin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-02T06:07:35Z",
+      "side": 1,
+      "message": "What are the use cases of the (min, max) info? I don\u0027t think we should display these to the developers.\n\nWhile this format helps save space, it might lose important information, one example I can think of is that even though Clang doesn\u0027t support branch coverage yet, it can be sometimes inferred from the \u0027accurate\u0027 coverage numbers. Say we have the following code:\n\n#1 int Foo(int x, int y) {\n#2  if (y !\u003d 0) {\n#3    x +\u003d 1;\n#4  }\n#5  x *\u003d 2;\n#6  return x;\n#7 }\n\nIf all the test cases have y !\u003d 0, then all lines should have the exact same |count|, which indicates that the else branch was never tested. However, it would be wrong to make such conclusions with the compressed format.\n\nAnyway, my main concern is that sometimes our users (developers) can be very creative and try to make different conclusions based on the coverage numbers, and intuitively, they\u0027d assume that the numbers are accurate, so it might be a little bit user-unfriendly if they find out it\u0027s not.\n\nAnother thing we might want to consider is maintainability, imagine that if some user files a bug telling us that some line in some file is incorrect, with the fat format, we can be almost sure that there is a bug in Clang, however, with the compressed format, it becomes unclear where the bug is, and would require more efforts debugging.\n\nThat said, I do think this is a great idea to save space, but I\u0027d like to see more data and evaluations to make sure that space is a valid concern and is worth the tradeoffs.",
+      "parentUuid": "b3663398_dbd6c16a",
       "range": {
         "startLine": 95,
         "startChar": 3,
