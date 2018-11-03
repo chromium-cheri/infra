@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da5e4251_2ece0624",
+        "filename": "appengine/monorail/api/api_proto/users.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-03T00:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0782a677_a84f77db",
+      "revId": "d986bd0bee7122c174c131ce1944eae4667454e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b40b9b4c_c007a09d",
         "filename": "appengine/monorail/elements/redux/redux-mixin.html",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "d986bd0bee7122c174c131ce1944eae4667454e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f27fff6_65655535",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-03T00:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40b9b4c_c007a09d",
+      "range": {
+        "startLine": 234,
+        "startChar": 37,
+        "endLine": 234,
+        "endChar": 43
+      },
+      "revId": "d986bd0bee7122c174c131ce1944eae4667454e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
