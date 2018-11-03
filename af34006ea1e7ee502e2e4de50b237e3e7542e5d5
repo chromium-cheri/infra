@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810a6bf6_ae16404d",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T02:29:34Z",
+      "side": 1,
+      "message": "this adds a single garbage collection list, cleaned up in the finally clause. Unfortunately it adds an indent here, which makes the diff crappy :(",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "af34006ea1e7ee502e2e4de50b237e3e7542e5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116bb33d_1b60e34d",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T02:29:34Z",
+      "side": 1,
+      "message": "This part is new",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "af34006ea1e7ee502e2e4de50b237e3e7542e5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b24164_1431ffe3",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T02:29:34Z",
+      "side": 1,
+      "message": "This is also new.\n\nEverything else is unchanged.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "af34006ea1e7ee502e2e4de50b237e3e7542e5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
