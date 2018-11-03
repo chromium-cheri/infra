@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52f754b0_4e9972f4",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T07:08:16Z",
+      "side": 1,
+      "message": "Hm... I didn\u0027t want to define the _darwin function on non-darwin platforms though. That said, I do agree that scoping the if statement smaller is very desirable... see CL for my compromise :).",
+      "parentUuid": "b5bc5938_22ece829",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24bd92e6_25c3cc81",
         "filename": "3pp/cpython3/python_ssl_suffix.py3",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250ff59f_b1b36f60",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T07:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bd92e6_25c3cc81",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

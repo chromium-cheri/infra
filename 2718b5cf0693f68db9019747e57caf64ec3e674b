@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9eeba08_0d076c22",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T07:08:16Z",
+      "side": 0,
+      "message": "wah! I\u0027m not sure how these went away...",
+      "parentUuid": "949f5166_acdbdfb3",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "2718b5cf0693f68db9019747e57caf64ec3e674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7869a741_b29dca2a",
         "filename": "3pp/cpython3/python_ssl_suffix.py3",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "2718b5cf0693f68db9019747e57caf64ec3e674b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd515e1_2c224965",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T07:08:16Z",
+      "side": 0,
+      "message": "it\u0027s not, it\u0027s just unconditional now.",
+      "parentUuid": "7869a741_b29dca2a",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "2718b5cf0693f68db9019747e57caf64ec3e674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
