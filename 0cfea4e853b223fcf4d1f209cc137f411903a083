@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0656bfcc_958714af",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-03T07:10:51Z",
+      "side": 1,
+      "message": "these prevent these symbols from being visible to anyone after the monkeypatch is done",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "0cfea4e853b223fcf4d1f209cc137f411903a083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
