@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5bc5938_22ece829",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-03T05:24:36Z",
+      "side": 1,
+      "message": "suggestion: I think it\u0027d be easier to read code if you remove the if statement above and instead prefix func name with darwin:\n\ndef _darwin_load_certs...\n  \ndef _linux_...\n\n\nif sys.platform \u003d\u003d \u0027darwin\u0027:\n  # On OS X, we can use the Security.framework to obtain all the certs\n  # installed to the system keychains. We cache them as _system_cert_pem, then\n  # make set_default_verify_paths() install them for each SSL context.\n  #\n  # If you install new certs in the various keychains, you\u0027ll need to restart\n  # the python process... but that seems like a fair tradeoff to make.\n  _system_cert_pem \u003d _darwin_load_certs_from_security_framework()\n\n  SSLContext.set_default_verify_paths \u003d (\n    lambda self: self.load_verify_locations(cadata\u003d_system_cert_pem))\n\nelif sys.platform.startswith(\u0027linux\u0027):\n  ...",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24bd92e6_25c3cc81",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-03T05:24:36Z",
+      "side": 1,
+      "message": "s/\"/\u0027 :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4320b39d_d9c1ca76",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-03T05:24:36Z",
+      "side": 1,
+      "message": "agree",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "3b0d923d5ca1e095f42e73509033c2bdedf93450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

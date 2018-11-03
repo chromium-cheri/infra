@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "949f5166_acdbdfb3",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-03T05:24:36Z",
+      "side": 0,
+      "message": "can you bring back comments, please?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "2718b5cf0693f68db9019747e57caf64ec3e674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7869a741_b29dca2a",
+        "filename": "3pp/cpython3/python_ssl_suffix.py3",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-03T05:24:36Z",
+      "side": 0,
+      "message": "this is gone below. I don\u0027t see why so given CL description.",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "2718b5cf0693f68db9019747e57caf64ec3e674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
