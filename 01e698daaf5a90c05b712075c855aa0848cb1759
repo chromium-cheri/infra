@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863b9030_2826cbf9",
+        "filename": "appengine/cr-buildbucket/errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-11-03T00:13:52Z",
+      "side": 1,
+      "message": "Musing thought: unsorted might be easier to fix since we scan both strings (input and invalid chars) left to right. In practice there are likely not that many invalid characters to make a difference though.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "01e698daaf5a90c05b712075c855aa0848cb1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
