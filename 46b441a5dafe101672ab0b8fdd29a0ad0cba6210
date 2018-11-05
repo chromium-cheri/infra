@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a5ee5b_9c687270",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-05T22:55:52Z",
+      "side": 0,
+      "message": "What if there\u0027s some breakage and we need to turn off filing bugs? Same for below",
+      "range": {
+        "startLine": 328,
+        "startChar": 9,
+        "endLine": 328,
+        "endChar": 28
+      },
+      "revId": "46b441a5dafe101672ab0b8fdd29a0ad0cba6210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
