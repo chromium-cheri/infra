@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7803585b_da5046f0",
+        "filename": "3pp/run_locally.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-05T23:29:13Z",
+      "side": 1,
+      "message": "On mac if you target linux we never run xcode-select so the sudo prompt is not needed.",
+      "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
