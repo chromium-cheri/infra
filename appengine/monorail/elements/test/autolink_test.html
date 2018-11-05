@@ -20,6 +20,13 @@
       assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234'}]);
     });
 
+    test('Extract crbug project and local ids with default project_name', function() {
+      let match = refRegs[0].exec('https://crbug.com/monorail/1234');
+      refRegs[0].lastIndex = 0;
+      let ref = extractRefs(match, 'lemur');
+      assert.deepEqual(ref, [{projectName: 'lemur', localId: '1234'}]);
+    });
+
     test('Replace crbug with found components', function() {
       const str = 'crbug.com/monorail/1234';
       const match = refRegs[0].exec(str);

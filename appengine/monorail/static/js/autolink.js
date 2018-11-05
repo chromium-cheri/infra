@@ -246,7 +246,7 @@
     };
   }
 
-  function getReferencedArtifacts(comments, token, tokenExpiresSec) {
+  function getReferencedArtifacts(comments, defaultProjectName) {
     return new Promise((resolve, reject) => {
       let artifactsByComponents = new Map();
       let fetchPromises = [];
@@ -257,12 +257,12 @@
             let match;
             comments.forEach(comment => {
               while((match = re.exec(comment.content)) !== null) {
-                refs.push.apply(refs, extractRefs(match));
+                refs.push.apply(refs, extractRefs(match, defaultProjectName));
               };
             });
           });
           if (refs.length) {
-            fetchPromises.push(lookup(refs, componentName, token, tokenExpiresSec));
+            fetchPromises.push(lookup(refs, componentName));
           }
         }
       });
