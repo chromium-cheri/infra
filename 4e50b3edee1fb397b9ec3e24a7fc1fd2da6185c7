@@ -22,6 +22,30 @@
       "revId": "4e50b3edee1fb397b9ec3e24a7fc1fd2da6185c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7652b495_a8d18cde",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-05T21:56:24Z",
+      "side": 1,
+      "message": "ExpandAnyUserGroups above, is to get all the possible recipients into users_by_id.\n\nExpandAnyUserGroups here is to add all group members ids for any groups present in recipient_ids.\n\nThen later, users_by_id is used to get the emails of any ids in recipient_ids",
+      "parentUuid": "c73891e3_a0f7e043",
+      "range": {
+        "startLine": 781,
+        "startChar": 48,
+        "endLine": 781,
+        "endChar": 67
+      },
+      "revId": "4e50b3edee1fb397b9ec3e24a7fc1fd2da6185c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
