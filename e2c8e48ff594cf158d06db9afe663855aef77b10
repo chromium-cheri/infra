@@ -16,6 +16,92 @@
       "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a4a5da7_08d186ad",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-05T23:58:22Z",
+      "side": 1,
+      "message": "why not infra, that is \u0027flex\u0027, pool?",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ef07d0_64074fe9",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-05T23:58:22Z",
+      "side": 1,
+      "message": "yet another date format :D\nIMO, 2018-11-05 is more general in our team, at least.",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ef9992_43952d4d",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-05T23:58:22Z",
+      "side": 1,
+      "message": "why can\u0027t you hardcode some bogus values here? Or are correct values actually important?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1ce610_10e1a32a",
+        "filename": "3pp/run_remotely_extract_repo_ref.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-05T23:58:22Z",
+      "side": 1,
+      "message": "feels like jq task, but more readable (but verbose) and doesn\u0027t depend on jq.",
+      "revId": "e2c8e48ff594cf158d06db9afe663855aef77b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
