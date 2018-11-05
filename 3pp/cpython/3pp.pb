@@ -1,5 +1,6 @@
 create {
   platform_re: "windows-.*"
+  # Gonna be false soon!
   unsupported: true
 }
 
