@@ -93,6 +93,30 @@
       "revId": "5267180a4549ec51ed5c51c98d6f56bf0bd61336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50ece061_c0d79326",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-06T20:37:16Z",
+      "side": 1,
+      "message": "I prefer not using the max_flake_bug_updates_per_day for now until we are ready.\n\nMaybe use the old number when we have different limit for FA and FD?",
+      "parentUuid": "3f95343a_ce364175",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 34
+      },
+      "revId": "5267180a4549ec51ed5c51c98d6f56bf0bd61336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
