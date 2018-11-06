@@ -117,6 +117,30 @@
       "revId": "5267180a4549ec51ed5c51c98d6f56bf0bd61336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b7ceb05_b985d52d",
+        "filename": "appengine/findit/services/flake_failure/flake_report_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-06T21:24:55Z",
+      "side": 1,
+      "message": "Per discussion offline these values are both currently 30 for both FA and FD, and for now they operate independently of one another: logging a bug under FA does not count against FD and vice versa (eventually they will, and the limit should be increased).",
+      "parentUuid": "50ece061_c0d79326",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 34
+      },
+      "revId": "5267180a4549ec51ed5c51c98d6f56bf0bd61336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
