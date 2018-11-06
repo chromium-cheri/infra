@@ -27,13 +27,10 @@ def _BuildDataNeedUpdating(build):
       (time_util.GetUTCNow() - build.last_crawled_time).total_seconds() >= 300))
 
 
-def _GetLogLocationForBuild(build_data):
-  """Gets log location for a build.
+def _GetBuildIDForLUCIBuild(build_data):
+  """Gets build_id for a LUCI build.
 
   For a LUCI build, we can get buildbucket_id of the build from buildbucket
-  property and then get log location from buildbucket API.
-
-  For a buildbot build, we can get log location directly from log_location
   property.
 
   Each property would look like a list like:
@@ -46,23 +43,36 @@ def _GetLogLocationForBuild(build_data):
   properties = data_json.get('properties') or []
   buildbucket = None
   for property_item in properties:
-    if property_item[0] == 'log_location':
-      return property_item[1]
-
-    if property_item[0] == 'buildbucket':
+    if property_item[0] == 'buildbucket':  #pragma: no branch.
       buildbucket = property_item[1]
+      break
 
   if not isinstance(buildbucket, dict):
     return None
 
-  buildbucket_id = buildbucket.get('build', {}).get('id')
-  error, build = buildbucket_client.GetTryJobs([buildbucket_id])[0]
-  if error:
-    logging.exception(
-        'Error retrieving buildbucket build id: %s' % buildbucket_id)
+  return int(buildbucket.get('build', {}).get('id'))
+
+
+def _GetLogLocationForBuildbotBuild(build_data):
+  """Gets log location for a buildbot build.
+
+  For a buildbot build, we can get log location directly from log_location
+  property.
+
+  TODO (crbug/902137): remove this logic after all builders are migreated to
+    LUCI.
+
+  Each property would look like a list like:
+    [property_name, property_content, annotation]
+  """
+  if not build_data:
     return None
 
-  return logdog_util.GetLogLocationFromBuildbucketBuild(build.response)
+  data_json = json.loads(build_data)
+  properties = data_json.get('properties') or []
+  for property_item in properties:
+    if property_item[0] == 'log_location':
+      return property_item[1]
 
 
 def DownloadBuildData(master_name, builder_name, build_number):
@@ -81,8 +91,9 @@ def DownloadBuildData(master_name, builder_name, build_number):
     build.last_crawled_time = time_util.GetUTCNow()
     build_updated = True
 
-  if build.data and not build.log_location:
-    build.log_location = _GetLogLocationForBuild(build.data)
+  if build.data and not (build.log_location or build.build_id):
+    build.build_id = _GetBuildIDForLUCIBuild(build.data)
+    build.log_location = _GetLogLocationForBuildbotBuild(build.data)
     build_updated = True
 
   if build_updated:
