@@ -46,6 +46,30 @@
       "revId": "01e698daaf5a90c05b712075c855aa0848cb1759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d3b5927_41026d7c",
+        "filename": "appengine/cr-buildbucket/errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-11-06T23:18:27Z",
+      "side": 1,
+      "message": "Oh, sure, this would need different and additional processing (to dedup while preserving order). As I said, it was just a musing thought!",
+      "parentUuid": "b10f58fc_3a9fbb71",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "01e698daaf5a90c05b712075c855aa0848cb1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
