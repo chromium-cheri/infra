@@ -22,6 +22,30 @@
       "revId": "195a5f63058564a83d8ad9f097247028a6362c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6fc822f_f1ca0043",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-06T00:49:59Z",
+      "side": 1,
+      "message": "I\u0027m sorry I think this snuck in here from a rebase. Removing.",
+      "parentUuid": "a7c8b548_10c21473",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 43
+      },
+      "revId": "195a5f63058564a83d8ad9f097247028a6362c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
