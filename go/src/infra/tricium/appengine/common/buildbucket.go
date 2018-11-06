@@ -150,7 +150,7 @@ func swarmingParametersJSON(worker *admin.Worker, recipe *admin.Worker_Recipe) (
 
 func makeRequest(pubsubTopic, pubsubUserdata, parametersJSON string, tags []string) *bbapi.ApiPutRequestMessage {
 	return &bbapi.ApiPutRequestMessage{
-		Bucket: "luci.infra.tricium",
+		Bucket: "luci.tricium",
 		PubsubCallback: &bbapi.ApiPubSubCallbackMessage{
 			Topic:    pubsubTopic,
 			UserData: pubsubUserdata,
