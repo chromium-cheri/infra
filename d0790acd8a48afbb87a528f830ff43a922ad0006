@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6e034b_3072f6dc",
+        "filename": "appengine/findit/model/base_build_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-06T21:41:11Z",
+      "side": 1,
+      "message": "Can this break anything?",
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4d8be0_904873dc",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-06T21:41:11Z",
+      "side": 1,
+      "message": "legacy",
+      "range": {
+        "startLine": 429,
+        "startChar": 53,
+        "endLine": 429,
+        "endChar": 59
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dfba8d_6ec52013",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-06T21:41:11Z",
+      "side": 1,
+      "message": "nit: For consistency add above the function instead # TODO(crbug.com/902137): Remove this....",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e510f1_9dbec00f",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-06T21:41:11Z",
+      "side": 1,
+      "message": "migrated",
+      "range": {
+        "startLine": 58,
+        "startChar": 64,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
