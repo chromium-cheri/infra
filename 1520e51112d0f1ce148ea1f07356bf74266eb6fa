@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a1668d_79a841db",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-06T02:47:20Z",
+      "side": 1,
+      "message": "Can you add a test where send_email is False?",
+      "range": {
+        "startLine": 565,
+        "startChar": 33,
+        "endLine": 565,
+        "endChar": 44
+      },
+      "revId": "1520e51112d0f1ce148ea1f07356bf74266eb6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a1c64a_fe7b6b69",
+        "filename": "appengine/monorail/features/test/inboundemail_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-06T02:47:20Z",
+      "side": 1,
+      "message": "\u003e Unused Mock imported from mock.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "25f89be0_fd310860",
+      "revId": "1520e51112d0f1ce148ea1f07356bf74266eb6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a3cbc6_01978965",
+        "filename": "appengine/monorail/features/test/inboundemail_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-06T02:47:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we assert these were (not?) called?",
+      "range": {
+        "startLine": 234,
+        "startChar": 38,
+        "endLine": 234,
+        "endChar": 77
+      },
+      "revId": "1520e51112d0f1ce148ea1f07356bf74266eb6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
