@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38179bd_fca2aef9",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-06T02:35:58Z",
+      "side": 1,
+      "message": "How is this test testing this? Because of the value of event-label?",
+      "range": {
+        "startLine": 166,
+        "startChar": 43,
+        "endLine": 166,
+        "endChar": 64
+      },
+      "revId": "26cc2e61bd918cf33b2374e63f02197bb257ecc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573531d4_e808ca74",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-06T02:35:58Z",
+      "side": 1,
+      "message": "Once logEnd is called, what happens to sessionStorage[\u0027ClientLogger.rutabaga.started\u0027]?\nCan you add a test for whatever happens?\nCan you also add another test(s) for logEnd event with labels?\nAnd another where you check that the elapsed field added by logPause is taken into account correctly?",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "26cc2e61bd918cf33b2374e63f02197bb257ecc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
