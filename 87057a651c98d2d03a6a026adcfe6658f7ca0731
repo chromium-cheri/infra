@@ -132,6 +132,30 @@
     },
     {
       "key": {
+        "uuid": "5e34a6cb_aec6ea02",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-11-06T23:40:03Z",
+      "side": 1,
+      "message": "+1, thanks!\n\nnit: I noticed there are no units for this metric (sorry, I should\u0027ve noticed it earlier). Is it milliseconds?\nExample: https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/metrics.py?l\u003d233\u0026rcl\u003d7a9e35be7b179b02e54d5df79049505571c88006",
+      "parentUuid": "0252d02f_b9484e7d",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "87057a651c98d2d03a6a026adcfe6658f7ca0731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c313f11_e39060e8",
         "filename": "appengine/monorail/static/jsm/client-logger.js",
         "patchSetId": 3
