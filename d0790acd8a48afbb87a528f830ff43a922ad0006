@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7785dbcb_946b9590",
+        "filename": "appengine/findit/model/base_build_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-06T22:24:58Z",
+      "side": 1,
+      "message": "I checked the data in data store and it seems this value is empty for all the entities so it should be fine.",
+      "parentUuid": "2f6e034b_3072f6dc",
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d4d8be0_904873dc",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341610e0_d19d9952",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-06T22:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4d8be0_904873dc",
+      "range": {
+        "startLine": 429,
+        "startChar": 53,
+        "endLine": 429,
+        "endChar": 59
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +127,54 @@
       "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70b92fd_9278ca5f",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-06T22:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e510f1_9dbec00f",
+      "range": {
+        "startLine": 58,
+        "startChar": 64,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a224d2f_632cd4d9",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-06T22:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1dfba8d_6ec52013",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "d0790acd8a48afbb87a528f830ff43a922ad0006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
