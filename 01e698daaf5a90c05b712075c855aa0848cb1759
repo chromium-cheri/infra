@@ -22,6 +22,30 @@
       "revId": "01e698daaf5a90c05b712075c855aa0848cb1759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b10f58fc_3a9fbb71",
+        "filename": "appengine/cr-buildbucket/errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-06T23:13:50Z",
+      "side": 1,
+      "message": "the order is lost after doing set() anyway.\nwe sort to make exception message deterministic, to avoid test flakiness",
+      "parentUuid": "863b9030_2826cbf9",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "01e698daaf5a90c05b712075c855aa0848cb1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
