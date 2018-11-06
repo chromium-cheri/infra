@@ -105,9 +105,8 @@ export default class ClientLogger {
 
     let elapsed = new Date().getTime() - startEvent.time;
     if (!startEvent.elapsed) {
-      startEvent.elapsed = {
-        eventLabel: 0
-      };
+      startEvent.elapsed = {};
+      startEvent.elapsed[eventLabel] = 0;
     }
 
     // Save accumulated time.
