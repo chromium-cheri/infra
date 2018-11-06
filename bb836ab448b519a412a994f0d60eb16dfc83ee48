@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb7bf463_48c91f27",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-06T18:53:12Z",
+      "side": 1,
+      "message": "it might be better to mock is_group_member in tests, hitting production implementation is not nice",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "bb836ab448b519a412a994f0d60eb16dfc83ee48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
