@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07a40ec9_b3e0f5c2",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-06T01:39:39Z",
+      "side": 0,
+      "message": "Thanks for suggesting we write more tests for ClientLogger, in the process I caught this bug where this code assumed JS object keys worked like Python dicts",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "e3037811db120aad40e49c9679256f845e8f8809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
