@@ -175,7 +175,8 @@ class AdminLabels(IssueAdminBase):
 
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
     field_names = [fd.field_name for fd in config.field_defs
-                   if not fd.is_deleted]
+                   if fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE
+                   and not fd.is_deleted]
     masked_labels = tracker_helpers.LabelsMaskedByFields(config, field_names)
     wkl_tuples.extend([
         (masked.name, masked.docstring, False) for masked in masked_labels])
