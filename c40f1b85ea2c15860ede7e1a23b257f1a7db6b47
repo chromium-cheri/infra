@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93c2095b_2d69fd0e",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-06T00:21:06Z",
+      "side": 1,
+      "message": "This is somewhat non-trivial to map to \u0027luci.v8.ci\u0027 when reading just this config. Is this going to match 1:1 with the new naming format? Can we please mention old naming format as a comment in the meanwhile? E.g. like this:\n\n  \u0027v8/ci\u0027: {  # bucket name: luci.v8.ci",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4741eb_ab4bbc4b",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-06T00:21:06Z",
+      "side": 1,
+      "message": "Can you please group them by former master they belonged to and add a comment with master name before each group? Within each  group it\u0027s fine to sort them by name, but you can just keep the old order to minimize diff. E.g. something like this:\n\n  \u0027builders\u0027: [\n    # client.v8\n    \u0027V8 Fuchsia\u0027,\n    \u0027V8 Fuchsia - debug\u0027,\n    ...\n    \u0027V8 Linux - gc stress\u0027,\n    \u0027V8 Linux64 GC Stress - custom snapshot\u0027,\n\n    # client.v8.ports\n    \u0027V8 Arm - builder\u0027,\n    \u0027V8 Arm - debug builder\u0027,\n    ...\n    \u0027V8 Linux - arm64 - sim\u0027,\n    \u0027V8 Linux - arm64 - sim - debug\u0027,\n\n    # client.v8.fyi\n    \u0027V8-Blink Linux 64\u0027,\n    \u0027V8 Linux GN\u0027,\n  ]",
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7350a48_0019c8ff",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-06T00:21:06Z",
+      "side": 1,
+      "message": "Is this change intentional? Why does making it capitalized make a difference?",
+      "range": {
+        "startLine": 506,
+        "startChar": 6,
+        "endLine": 506,
+        "endChar": 12
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de99e256_88a82699",
+        "filename": "infra/services/lkgr_finder/status_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-06T00:21:06Z",
+      "side": 1,
+      "message": "What would be the new style?",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
