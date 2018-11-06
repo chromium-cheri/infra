@@ -7,6 +7,7 @@
 
 import unittest
 import webapp2
+from mock import Mock, patch
 
 import mox
 import time
@@ -230,7 +231,9 @@ class InboundEmailTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertIsNone(ret)
 
-  def testProcessAlert_NewIssue(self):
+  @patch('features.send_notifications.PrepareAndSendIssueBlockingNotification')
+  @patch('features.send_notifications.PrepareAndSendIssueChangeNotification')
+  def testProcessAlert_NewIssue(self, _fake_pasicn, _fake_pasibn):
     """When an alert for a new incident comes in, create a new issue."""
     self.mox.StubOutWithMock(tracker_helpers, 'LookupComponentIDs')
     tracker_helpers.LookupComponentIDs(
@@ -279,7 +282,9 @@ class InboundEmailTest(unittest.TestCase):
         'Filed by user@example.com on behalf of user@google.com\n\nissue body',
         actual_comments[0].content)
 
-  def testProcessAlert_NewIssue_Codesearch(self):
+  @patch('features.send_notifications.PrepareAndSendIssueBlockingNotification')
+  @patch('features.send_notifications.PrepareAndSendIssueChangeNotification')
+  def testProcessAlert_NewIssue_Codesearch(self, _fake_pasicn, _fake_pasibn):
     """When an alert for a new incident comes in, create a new issue.
 
     If the body contains the string 'codesearch' then we should auto-assign to

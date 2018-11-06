@@ -703,6 +703,13 @@ class WorkEnv(object):
       new_issue = self.services.issue.GetIssueByLocalID(
           self.mc.cnxn, project_id, new_local_id)
 
+    with self.mc.profiler.Phase('queueing notification tasks'):
+      hostport = framework_helpers.GetHostPort()
+      send_notifications.PrepareAndSendIssueChangeNotification(
+          new_issue.issue_id, hostport, reporter_id, comment_id=comment.id)
+      send_notifications.PrepareAndSendIssueBlockingNotification(
+          new_issue.issue_id, hostport, new_issue.blocked_on_iids, reporter_id)
+
     return new_issue, comment
 
   def ListIssues(self, query_string, query_project_names, me_user_id,
