@@ -140,6 +140,30 @@
       "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd12b9a8_5118a991",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-07T22:34:49Z",
+      "side": 1,
+      "message": "\u003e Yeah, I\u0027d like to clean this up as a follow-up (though this suggested cleanup seems harder to read, and not worth the code deduplication for only 2 copies.\n\nThere\u0027s more syntax for sure, but the intent is cleaner in the end, IMHO:\n\n  Service: \u0026QSchedulerServerImpl{},\n  Prelude: accessCheck(func(c context.Context, cfg *Auth) error {\n    return auth.IsMember(c, cfg.UserGroup)\n  })\n\n  Service: \u0026QSchedulerAdminServerImpl{},\n  Prelude: accessCheck(func(c context.Context, cfg *Auth) error {\n    return auth.IsMember(c, cfg.AdminGroup)\n  })\n\nWith big block of copy-pasta I was struggling to find what\u0027s different between the two functions.\n \nBut I\u0027m not insisting.\n\n\u003e Also, I adapted this from crosskylabadmin, but is there some better or other luci golang app that has a nice auth-checking pattern I should work from instead?\n\nNah, they are roughly all like this.",
+      "parentUuid": "1cc72e85_d1d2ce11",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
