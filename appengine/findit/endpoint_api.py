@@ -500,6 +500,11 @@ class FindItApi(remote.Service):
     else:
       try_job_key = failure_result_map.get(step_name)
 
+    if not isinstance(try_job_key, basestring):
+      # Mismatch between failure_info and failure_result_map, cannot trust the
+      # data.
+      return None, None, None
+
     # Gets the swarming task for the test.
     swarming_task = swarming_tasks.get(step_name, {}).get(try_job_key)
 
