@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68903e3_c3d1a0d7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-07T19:01:01Z",
+      "side": 1,
+      "message": "If code nor existing configs use it, better just to remove it right away, considering this service is in active development.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85e62f8_49293e73",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-07T19:01:01Z",
+      "side": 1,
+      "message": "maybe it would be clearer to name it \"swarming_group\"? Since there are no other users IIUC. (And casual reader may assume as a user is someone who wants to view some status page or something).",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbef339_4ed5d895",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-07T19:01:01Z",
+      "side": 1,
+      "message": "I have a feeling there\u0027s a way to remove copy-pasta. For example:\n\nfunc accessCheck(cb func(c context.Context, cfg *Auth) error) func(context.Context, string, proto.Message) (context.Context, error) {\n  return func(context.Context, string, proto.Message) (context.Context, error) {\n    // same code which calls cb instead of auth.IsMember\n  }\n}\n\nPrelude: accessCheck(func(c context.Context, cfg *Auth) error {\n  return auth.IsMember(c, cfg.UserGroup)\n})",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
