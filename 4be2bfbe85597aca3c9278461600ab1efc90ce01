@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "633d8ac3_7e9501c4",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: this can be const (here and below)",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0134bd_3a4a10fa",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: trailing comma",
+      "range": {
+        "startLine": 60,
+        "startChar": 75,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40989779_0ed9608e",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: this looks like it can fit on one line\n\n  assert.deepEqual(actualRun, [{content: str}]);\n\nAh I see it matches the one below. Your call",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d236803_e75e8f23",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: trailing comma",
+      "range": {
+        "startLine": 96,
+        "startChar": 75,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780035d6_4bf6cc5c",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: space here and on line below",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af418c41_e76314f1",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit trailing comma",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3263c31a_5c1d3705",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Is this from de-🐛?",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 56
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d95e68_65a6d81e",
+        "filename": "appengine/monorail/elements/test/autolink_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: trailing comma",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 37
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea68d084_98a72e2c",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-07T03:33:49Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 143,
+        "startChar": 43,
+        "endLine": 143,
+        "endChar": 45
+      },
+      "revId": "4be2bfbe85597aca3c9278461600ab1efc90ce01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
