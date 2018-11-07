@@ -46,6 +46,30 @@
       "revId": "19796a34820ccc50b42ba086098a9cb6861e9953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f662b373_50423e5f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-07T23:41:42Z",
+      "side": 1,
+      "message": "discussed in different channel. I indeed missed the flow, but this CL is still good.",
+      "parentUuid": "4ad1dbc6_4a08977a",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "19796a34820ccc50b42ba086098a9cb6861e9953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
