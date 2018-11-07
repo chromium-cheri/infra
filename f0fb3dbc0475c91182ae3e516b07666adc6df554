@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceb8ef87_7aad03f0",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-07T00:24:01Z",
+      "side": 1,
+      "message": "modifying this file will have no effect on CQ.\nBut, you can modify a corresponding file inside ENV/... locally on your machine and see if appengine app tests succeed locally for you. Then, upload a fix in https://chromium-review.googlesource.com/c/infra/infra/+/1321629 (and don\u0027t forget to bump the version again).",
+      "revId": "f0fb3dbc0475c91182ae3e516b07666adc6df554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
