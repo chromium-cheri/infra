@@ -22,6 +22,30 @@
       "revId": "19796a34820ccc50b42ba086098a9cb6861e9953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad1dbc6_4a08977a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-07T22:29:36Z",
+      "side": 1,
+      "message": "No, the request will be re-enqueued by a future call to reconciler.NotifyRequest from swarming.",
+      "parentUuid": "b0515b13_ef0ea061",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "19796a34820ccc50b42ba086098a9cb6861e9953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
