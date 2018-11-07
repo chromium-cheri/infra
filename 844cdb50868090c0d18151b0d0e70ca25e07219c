@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad3bd7a4_095e3587",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-07T22:27:05Z",
+      "side": 1,
+      "message": "There was a previous config that specified this. Leaving it in place for now, may remove it in a follow-up.",
+      "parentUuid": "d68903e3_c3d1a0d7",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a85e62f8_49293e73",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ac00bae3_85ab78c4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-07T22:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85e62f8_49293e73",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbbef339_4ed5d895",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-07T19:01:01Z",
       "side": 1,
       "message": "I have a feeling there\u0027s a way to remove copy-pasta. For example:\n\nfunc accessCheck(cb func(c context.Context, cfg *Auth) error) func(context.Context, string, proto.Message) (context.Context, error) {\n  return func(context.Context, string, proto.Message) (context.Context, error) {\n    // same code which calls cb instead of auth.IsMember\n  }\n}\n\nPrelude: accessCheck(func(c context.Context, cfg *Auth) error {\n  return auth.IsMember(c, cfg.UserGroup)\n})",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "844cdb50868090c0d18151b0d0e70ca25e07219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc72e85_d1d2ce11",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-07T22:27:05Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d like to clean this up as a follow-up (though this suggested cleanup seems harder to read, and not worth the code deduplication for only 2 copies.\n\nAlso, I adapted this from crosskylabadmin, but is there some better or other luci golang app that has a nice auth-checking pattern I should work from instead?",
+      "parentUuid": "bbbef339_4ed5d895",
       "range": {
         "startLine": 77,
         "startChar": 0,
