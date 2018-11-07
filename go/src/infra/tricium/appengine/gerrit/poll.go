@@ -34,15 +34,6 @@ import (
 // All timestamps are in UTC.
 const timeStampLayout = "2006-01-02 15:04:05.000000000"
 
-// Status field values in a Gerrit FileInfo struct.
-// See Gerrit API docs: https://goo.gl/ABFHDg
-// This list is not exhaustive.
-const (
-	fileStatusAdded    = "A"
-	fileStatusDeleted  = "D"
-	fileStatusModified = "M"
-)
-
 // Project tracks the last poll of a Gerrit project.
 //
 // Mutable entity.
@@ -352,12 +343,15 @@ func enqueueAnalyzeRequests(ctx context.Context, triciumProject string, repo *tr
 	for _, c := range changes {
 		var files []*tricium.Data_File
 		for k, v := range c.Revisions[c.CurrentRevision].Files {
-			if v.Status != fileStatusDeleted {
-				files = append(files, &tricium.Data_File{
-					Path:     k,
-					IsBinary: v.Binary,
-				})
+			status := tricium.StatusFromCode(v.Status)
+			if status == tricium.Data_DELETED {
+				continue // Never consider deleted files; they don't exist after the patch.
 			}
+			files = append(files, &tricium.Data_File{
+				Path:     k,
+				Status:   status,
+				IsBinary: v.Binary,
+			})
 		}
 		if len(files) == 0 {
 			logging.Fields{

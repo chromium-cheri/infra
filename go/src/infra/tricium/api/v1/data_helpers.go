@@ -11,6 +11,8 @@ import (
 	"path"
 	"path/filepath"
 
+	"go.chromium.org/luci/common/logging"
+
 	"github.com/golang/protobuf/jsonpb"
 	proto "github.com/golang/protobuf/proto"
 )
@@ -42,6 +44,30 @@ func GetPathForDataType(t interface{}) (string, error) {
 		return ResultsPath, nil
 	default:
 		return "", fmt.Errorf("unknown path for data type, type: %T", t)
+	}
+}
+
+// StatusFromCode returns a file status given a one character code.
+//
+// The input is one of the valid values for the status field in
+// Gerrit FileInfo; see https://goo.gl/ABFHDg.
+func StatusFromCode(status string) Data_Status {
+	switch status {
+	case "M":
+		return Data_MODIFIED
+	case "A":
+		return Data_ADDED
+	case "D":
+		return Data_DELETED
+	case "R":
+		return Data_RENAMED
+	case "C":
+		return Data_COPIED
+	case "W":
+		return Data_REWRITTEN
+	default:
+		logging.Warningf(c, "Received unrecognized status %q.", status)
+		return Data_MODIFIED
 	}
 }
 
