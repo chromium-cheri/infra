@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "903b0c01_7b44327d",
+        "filename": "recipes/recipes/depot_tools_builder.expected/basic.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-07T06:48:42Z",
+      "side": 1,
+      "message": "need better mock?",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "ca1a226c5cfe9def46bcc9fd6cda8436c2d1bef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
