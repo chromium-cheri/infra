@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35c1da39_47f1455c",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-08T00:39:01Z",
+      "side": 1,
+      "message": "If we start to accumulate special messages or error messages, I think we should keep them as reusable global constants somewhere. This would make coding more convenient and testing more robust.",
+      "revId": "fb783914aebe6e3b7cd9f28c24cd1f652c02ccb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
