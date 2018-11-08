@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "42125c60_ee15a257",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-08T22:59:35Z",
+      "side": 1,
+      "message": "I tried playing with the styles some more and ende3d up making the group section a fieldset so that the group name is emphasized a bit more and feels a bit more connected to the forms. \n\nUpdated demo: https://18862-0146cb7-tainted-zhangtiff-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d622468 \n\nLet me know if that helps!",
+      "parentUuid": "571b1874_dd16cf15",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd81903_563c9626",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-08T22:59:35Z",
+      "side": 1,
+      "message": "I named it _fieldGroupsWithDefs because the Array has group objects at the top level with FieldDefs added to them, but it does still sound confusing. Changed it to fieldDefsWithGroups",
+      "parentUuid": "fea1d14e_576a1964",
+      "range": {
+        "startLine": 185,
+        "startChar": 43,
+        "endLine": 185,
+        "endChar": 63
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b29a52b4_780435e1",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
         "patchSetId": 1
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0e6962bc_6ffbab3d",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-08T22:59:35Z",
+      "side": 1,
+      "message": "(Addressed in the style thread above)",
+      "parentUuid": "b29a52b4_780435e1",
+      "range": {
+        "startLine": 187,
+        "startChar": 35,
+        "endLine": 187,
+        "endChar": 54
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88930018_746fe8bc",
         "filename": "appengine/monorail/elements/flt/shared/metadata-mixin.html",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed2c2fe_bcd291a5",
+        "filename": "appengine/monorail/elements/flt/shared/metadata-mixin.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-08T22:59:35Z",
+      "side": 1,
+      "message": "Thanks for pointing that out! This is definitely hard to read, yup. I changed the reduce functions to forEaches instead because I think it\u0027s a bit more readable that way and also added more descriptive variable names.",
+      "parentUuid": "88930018_746fe8bc",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
