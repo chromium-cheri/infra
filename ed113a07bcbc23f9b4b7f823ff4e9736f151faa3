@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8467038e_0f509feb",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-08T00:45:03Z",
+      "side": 1,
+      "message": "This should be `labelElapsed`, will fix and add a test",
+      "range": {
+        "startLine": 197,
+        "startChar": 69,
+        "endLine": 197,
+        "endChar": 76
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
