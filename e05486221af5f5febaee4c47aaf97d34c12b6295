@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "571b1874_dd16cf15",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-08T03:05:16Z",
+      "side": 1,
+      "message": "Could we add a border above this? So that the first group name is separated from the fields above?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea1d14e_576a1964",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-08T03:05:16Z",
+      "side": 1,
+      "message": "Should this be fieldDefsWithGroups?",
+      "range": {
+        "startLine": 185,
+        "startChar": 43,
+        "endLine": 185,
+        "endChar": 63
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29a52b4_780435e1",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-08T03:05:16Z",
+      "side": 1,
+      "message": "It wasn\u0027t obvious to me that this was a name for the fields below, maybe make it a bit bigger, so it looks more like a header?",
+      "range": {
+        "startLine": 187,
+        "startChar": 35,
+        "endLine": 187,
+        "endChar": 54
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88930018_746fe8bc",
+        "filename": "appengine/monorail/elements/flt/shared/metadata-mixin.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-08T03:05:16Z",
+      "side": 1,
+      "message": "Could we unnest the reduce calls, or change the name of the acc variable?\nIt was a bit hard to read for me, though it might be because I\u0027m not used to it :)",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
