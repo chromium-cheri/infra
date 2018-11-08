@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8382c37_8ec14765",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-11-08T04:09:01Z",
+      "side": 1,
+      "message": "I believe this is the new naming format. Added a comment.",
+      "parentUuid": "93c2095b_2d69fd0e",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b4741eb_ab4bbc4b",
         "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d77faba_1cb62c6f",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-11-08T04:09:01Z",
+      "side": 1,
+      "message": "Split in sections + comments added.",
+      "parentUuid": "8b4741eb_ab4bbc4b",
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4d8877ff_1a8bab72",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-11-08T04:09:01Z",
+      "side": 1,
+      "message": "no, this was probably a vim mistake.",
+      "parentUuid": "f7350a48_0019c8ff",
+      "range": {
+        "startLine": 506,
+        "startChar": 6,
+        "endLine": 506,
+        "endChar": 12
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de99e256_88a82699",
         "filename": "infra/services/lkgr_finder/status_generator.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e71816_2dcaefe3",
+        "filename": "infra/services/lkgr_finder/status_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-11-08T04:09:01Z",
+      "side": 1,
+      "message": "What it\u0027s parsing, basically. As I understand it, buckets are now specific to a project and no longer need to be uniquely named globally?",
+      "parentUuid": "de99e256_88a82699",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
