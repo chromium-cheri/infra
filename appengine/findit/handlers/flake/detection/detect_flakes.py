@@ -9,7 +9,7 @@ from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
 from model.flake.flake_type import FlakeType
 from services.flake_detection import detect_flake_occurrences
-from services.flake_detection import flake_report_util
+from services.flake_reporting import flake_report_util
 
 
 class DetectCQFalseRejectionFlakesCronJob(BaseHandler):
