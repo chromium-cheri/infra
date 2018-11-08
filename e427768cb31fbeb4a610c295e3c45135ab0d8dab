@@ -22,6 +22,30 @@
       "revId": "e427768cb31fbeb4a610c295e3c45135ab0d8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9f5fd2_90893258",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-08T23:45:36Z",
+      "side": 0,
+      "message": "This is defined in master-header-shared, so I figured it was okay to delete for now.",
+      "parentUuid": "6c5204ae_e1d56780",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "e427768cb31fbeb4a610c295e3c45135ab0d8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
