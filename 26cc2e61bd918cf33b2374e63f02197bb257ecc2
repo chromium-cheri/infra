@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9904be6_c83683fa",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-08T00:41:49Z",
+      "side": 1,
+      "message": "That\u0027s correct, it replaces event-name.labels.event-label with the current time.",
+      "parentUuid": "f38179bd_fca2aef9",
+      "range": {
+        "startLine": 166,
+        "startChar": 43,
+        "endLine": 166,
+        "endChar": 64
+      },
+      "revId": "26cc2e61bd918cf33b2374e63f02197bb257ecc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "573531d4_e808ca74",
         "filename": "appengine/monorail/elements/test/client-logger_test.html",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-06T02:35:58Z",
       "side": 1,
       "message": "Once logEnd is called, what happens to sessionStorage[\u0027ClientLogger.rutabaga.started\u0027]?\nCan you add a test for whatever happens?\nCan you also add another test(s) for logEnd event with labels?\nAnd another where you check that the elapsed field added by logPause is taken into account correctly?",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "26cc2e61bd918cf33b2374e63f02197bb257ecc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293c4e8b_f3a13d57",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-08T00:41:49Z",
+      "side": 1,
+      "message": "- Added assertions for sessionStorage[\u0027ClientLogger.rutabaga.started\u0027]\n- Added a test for calling logEnd with labels\n- Added a test calling logPause and logResume\n\nAdding these tests uncovered a couple edge cases of undefined/unwanted behavior (thank you again). I fixed those in the next patch.",
+      "parentUuid": "573531d4_e808ca74",
       "range": {
         "startLine": 226,
         "startChar": 9,
