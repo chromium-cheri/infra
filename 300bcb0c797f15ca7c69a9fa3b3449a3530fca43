@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df0b644d_88174582",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-11-08T22:20:20Z",
+      "side": 1,
+      "message": "typo: \"are\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "300bcb0c797f15ca7c69a9fa3b3449a3530fca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aceec8a_43dafad5",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-11-08T22:20:20Z",
+      "side": 1,
+      "message": "I didn\u0027t closely review the CL, but this has caught my eyes. IMO, `uint64` would be a better choice here because (A) clang uses 64 bits unsigned numbers for the counters (B) I don\u0027t think there is any reason to support negative values.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "300bcb0c797f15ca7c69a9fa3b3449a3530fca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
