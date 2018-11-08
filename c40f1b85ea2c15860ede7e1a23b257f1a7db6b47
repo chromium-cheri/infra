@@ -175,6 +175,30 @@
       "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bcc919a_eb6bac46",
+        "filename": "infra/services/lkgr_finder/status_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-08T21:07:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11e71816_2dcaefe3",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "c40f1b85ea2c15860ede7e1a23b257f1a7db6b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
