@@ -105,9 +105,8 @@ export default class ClientLogger {
 
     let elapsed = new Date().getTime() - startEvent.time;
     if (!startEvent.elapsed) {
-      startEvent.elapsed = {
-        eventLabel: 0
-      };
+      startEvent.elapsed = {};
+      startEvent.elapsed[eventLabel] = 0;
     }
 
     // Save accumulated time.
@@ -145,9 +144,6 @@ export default class ClientLogger {
     }
 
     let elapsed = new Date().getTime() - startEvent.time;
-    if (startEvent.elapsed && startEvent.elapsed[eventLabel]) {
-      elapsed += startEvent.elapsed[eventLabel];
-    }
 
     if (maxThresholdMs !== null && elapsed > maxThresholdMs) {
       return;
@@ -156,20 +152,28 @@ export default class ClientLogger {
     // If they've specified a label, report the elapsed since the start
     // of that label.
     if (eventLabel) {
-      if (startEvent.labels[eventLabel]) {
-        elapsed = new Date().getTime() - startEvent.labels[eventLabel];
-
-        ga('send', 'timing', {
-          'timingCategory': this.category,
-          'timingVar': eventName,
-          'timingLabel': eventLabel,
-          'timingValue': elapsed
-        });
-
-        delete startEvent.labels[eventLabel];
-      } else {
+      if (!startEvent.labels.hasOwnProperty(eventLabel)) {
         throw `logEnd called for event + label with no logStart: ` +
           `${eventName}/${eventLabel}`;
+      }
+
+      let labelElapsed = new Date().getTime() - startEvent.labels[eventLabel];
+
+      if (startEvent.elapsed && startEvent.elapsed[eventLabel]) {
+        labelElapsed += startEvent.elapsed[eventLabel];
+      }
+
+      ga('send', 'timing', {
+        'timingCategory': this.category,
+        'timingVar': eventName,
+        'timingLabel': eventLabel,
+        'timingValue': labelElapsed,
+      });
+      this.tsMon.recordUserTiming(this.category, eventName, eventLabel, labelElapsed);
+
+      delete startEvent.labels[eventLabel];
+      if (startEvent.hasOwnProperty('elapsed')) {
+        delete startEvent.elapsed[eventLabel];
       }
     } else {
       // If no label is specified, report timing for the whole event.
@@ -178,22 +182,23 @@ export default class ClientLogger {
         'timingVar': eventName,
         'timingValue': elapsed
       });
+      this.tsMon.recordUserTiming(this.category, eventName, null, elapsed);
+
       // And also end and report any labels they had running.
       for (let label in startEvent.labels) {
-        elapsed = new Date().getTime() - startEvent.labels[label];
+        const labelElapsed = new Date().getTime() - startEvent.labels[label];
 
         ga('send', 'timing', {
           'timingCategory': this.category,
           'timingVar': eventName,
           'timingLabel': label,
-          'timingValue': elapsed
+          'timingValue': labelElapsed,
         });
+        this.tsMon.recordUserTiming(this.category, eventName, label, elapsed);
       }
 
       delete this.startedEvents[eventName];
     }
-
-    this.tsMon.recordUserTiming(this.category, eventName, elapsed);
 
     sessionStorage[`ClientLogger.${this.category}.started`] =
         JSON.stringify(this.startedEvents);
