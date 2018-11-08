@@ -11,6 +11,18 @@ from model.flake.flake import FlakeCountsByType
 from model.flake.flake_type import FlakeType
 from services import constants
 
+# Minimum number of distinct impacted CLs for a type if there are only
+# occurrences in that type for a flake.
+_MIN_DISTINCT_CL_NUMBER_FOR_SINGLE_TYPE = 3
+
+# Weights for each type of flakes.
+# The weights are picked by intuitive, after comparing with other set of weights
+# see goo.gl/y5awC5 for the comparison.
+_FLAKE_TYPE_WEIGHT = {
+    FlakeType.CQ_FALSE_REJECTION: 100,
+    FlakeType.RETRY_WITH_PATCH: 10
+}
+
 
 def _GetsTypedFlakeCounts(flake, start_date, flake_type, counted_gerrit_cl_ids):
   """Gets the counts of a type of occurrences for a flakes within a time range.
@@ -40,6 +52,9 @@ def _GetsTypedFlakeCounts(flake, start_date, flake_type, counted_gerrit_cl_ids):
   counted_gerrit_cl_ids = counted_gerrit_cl_ids | gerrit_cl_ids
 
   impacted_cl_count = len(gerrit_cl_ids)
+
+  if occurrence_count == 0:
+    return None, counted_gerrit_cl_ids
 
   return FlakeCountsByType(
       flake_type=flake_type,
@@ -81,6 +96,16 @@ def _UpdateFlakeCounts(flake, start_date):
     flake.false_rejection_count_last_week += typed_counts.occurrence_count
     flake.impacted_cl_count_last_week += typed_counts.impacted_cl_count
 
+  if len(counted_gerrit_cl_ids) < _MIN_DISTINCT_CL_NUMBER_FOR_SINGLE_TYPE:
+    # If there is not enough occurrences for the flake, bail out.
+    return
+
+  flake.flake_score_last_week = 0
+  for typed_counts in flake.flake_counts_last_week:
+    flake.flake_score_last_week += (
+        typed_counts.impacted_cl_count *
+        _FLAKE_TYPE_WEIGHT[typed_counts.flake_type])
+
 
 def _UpdateCountsForNewFlake(start_date):
   """Updates counts for new or re-occurred flakes.
@@ -89,7 +114,7 @@ def _UpdateCountsForNewFlake(start_date):
     start_date(datetime): Earliest time to check.
   """
   flakes = Flake.query().filter(Flake.last_occurred_time > start_date).filter(
-      Flake.false_rejection_count_last_week == 0).fetch()
+      Flake.flake_score_last_week == 0).fetch()
 
   for flake in flakes:
     _UpdateFlakeCounts(flake, start_date)
@@ -106,8 +131,7 @@ def _UpdateCountsForOldFlake(start_date):
   Args:
     start_date(datetime): Earliest time to check.
   """
-  flakes = Flake.query().filter(
-      Flake.false_rejection_count_last_week > 0).fetch()
+  flakes = Flake.query().filter(Flake.flake_score_last_week > 0).fetch()
 
   for flake in flakes:
     _UpdateFlakeCounts(flake, start_date)
