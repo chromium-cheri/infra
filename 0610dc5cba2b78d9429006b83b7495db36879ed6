@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53acd86d_c1f5171b",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-09T19:50:20Z",
+      "side": 1,
+      "message": "No, the dictionary is organized as {addr_perm: [reason, ...], ...}.  The addr_perm objects are in the dictionary keys.",
+      "parentUuid": "67d990e0_aa3b243a",
+      "range": {
+        "startLine": 130,
+        "startChar": 33,
+        "endLine": 130,
+        "endChar": 50
+      },
+      "revId": "0610dc5cba2b78d9429006b83b7495db36879ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91d96c00_5e62fc53",
         "filename": "appengine/monorail/features/notify_reasons.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-08T18:10:26Z",
       "side": 1,
       "message": "Not in this CL but would it be possible to parameterize this so it could say \u0027Your linked account jrobbins@chromium.org would have been notified`?",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "0610dc5cba2b78d9429006b83b7495db36879ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca43a62_82be0115",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-09T19:50:20Z",
+      "side": 1,
+      "message": "Let\u0027s see if users demand that.  It would complicate the code because there could be multiple child accounts involved.",
+      "parentUuid": "91d96c00_5e62fc53",
       "range": {
         "startLine": 46,
         "startChar": 25,
