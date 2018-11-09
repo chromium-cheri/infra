@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "395dec52_11c8d5ff",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-09T23:43:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df0b644d_88174582",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "300bcb0c797f15ca7c69a9fa3b3449a3530fca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aceec8a_43dafad5",
         "filename": "go/src/infra/appengine/code-coverage/models/code_coverage.proto",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "300bcb0c797f15ca7c69a9fa3b3449a3530fca43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad90c7da_b1713dc2",
+        "filename": "go/src/infra/appengine/code-coverage/models/code_coverage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-09T23:43:31Z",
+      "side": 1,
+      "message": "good catch on Clang using 64 bits unsigned. Right, negative value is not possible. I made it more clear.",
+      "parentUuid": "3aceec8a_43dafad5",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "300bcb0c797f15ca7c69a9fa3b3449a3530fca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
