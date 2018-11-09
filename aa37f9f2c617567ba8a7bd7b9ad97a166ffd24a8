@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23420380_71da8f43",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-09T00:04:39Z",
+      "side": 1,
+      "message": "I just tested this, and the status is still \"modified\", but there are no changed lines, so Tricium should still not post comments on such files, I believe.",
+      "parentUuid": "fada5f4c_801f8d34",
+      "revId": "aa37f9f2c617567ba8a7bd7b9ad97a166ffd24a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b95acd_ef493bcb",
         "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "aa37f9f2c617567ba8a7bd7b9ad97a166ffd24a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f3b52d_5e152121",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-09T00:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b95acd_ef493bcb",
+      "revId": "aa37f9f2c617567ba8a7bd7b9ad97a166ffd24a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
