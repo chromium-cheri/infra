@@ -6,6 +6,7 @@
 package app
 
 import (
+	"context"
 	"io/ioutil"
 	"log"
 	"net/http"
@@ -17,7 +18,6 @@ import (
 	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
 
-	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
@@ -162,14 +162,20 @@ func init() {
 	r.GET("/importshifts", protected, h.HandleShiftImport)
 	r.GET("/manageshifts", protected, h.HandleManageShifts)
 	r.GET("/legacy/:name", tmw, h.HandleLegacy)
+	r.GET("/oncall", protected, h.HandleOncall)
+	r.GET("/oncall/:name", protected, h.HandleOncall)
+	r.GET("/memberjson", protected, h.HandleMember)
 
+	r.POST("/oncalljson", protected, h.HandleOncallJSON)
 	r.POST("/shiftsupdate", protected, h.HandleShiftUpdate)
 	r.POST("/shiftsgenerate", protected, h.HandleShiftGenerate)
+	r.POST("/shiftswap", protected, h.HandleShiftSwap)
 	r.POST("/generate", protected, h.HandleGenerate)
 	r.POST("/modifyrota", protected, h.HandleUpdateRota)
 	r.POST("/createrota", protected, h.HandleCreateRota)
 	r.POST("/deleterota", protected, h.HandleDeleteRota)
 	r.POST("/upload", protected, h.HandleUpload)
+	r.POST("/memberjson", protected, h.HandleMember)
 
 	// Recurring jobs.
 	r.GET("/cron/joblegacy", tmw, h.JobLegacy)
