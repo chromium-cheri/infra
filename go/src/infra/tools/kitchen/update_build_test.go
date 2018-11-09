@@ -7,10 +7,13 @@ package main
 import (
 	"context"
 	"fmt"
+	"sort"
+	"strings"
 	"testing"
 
 	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/proto/milo"
@@ -21,10 +24,37 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func TestBuildUpdater(t *testing.T) {
+type contextWithOutgoingMetadataMatches metadata.MD
+
+func (m contextWithOutgoingMetadataMatches) Matches(x interface{}) bool {
+	ctx, ok := x.(context.Context)
+	if !ok {
+		return false
+	}
+
+	actual, ok := metadata.FromOutgoingContext(ctx)
+	return ok && metadataString(metadata.MD(m)) == metadataString(actual)
+}
+
+func (m contextWithOutgoingMetadataMatches) String() string {
+	return "outgiong context with metadata:\n" + metadataString(metadata.MD(m))
+}
+
+func metadataString(md metadata.MD) string {
+	var lines []string
+	for k, vs := range md {
+		for _, v := range vs {
+			lines = append(lines, fmt.Sprintf("%s: %s", k, v))
+		}
+	}
+	sort.Strings(lines)
+	return strings.Join(lines, "\n")
+}
+
+func TestRunBuildUpdater(t *testing.T) {
 	t.Parallel()
 
-	Convey(`BuildUpdater`, t, func(c C) {
+	Convey(`runBuildUpdater`, t, func(c C) {
 		ctx := context.Background()
 
 		run := func(err1, err2 error) error {
@@ -49,17 +79,18 @@ func TestBuildUpdater(t *testing.T) {
 				},
 			}
 			res := &buildbucketpb.Build{}
-			gomock.InOrder(
-				// non-last might be not called
-				client.EXPECT().UpdateBuild(ctx, req1).MinTimes(0).Return(res, err1),
-				// last one must be called exactly once
-				client.EXPECT().UpdateBuild(ctx, req2).Times(1).Return(res, err2),
-			)
+
+			ctxMatcher := contextWithOutgoingMetadataMatches(metadata.Pairs("x-build-token", "build token"))
+			// non-last might be not called
+			req1Call := client.EXPECT().UpdateBuild(ctxMatcher, req1).MinTimes(0).Return(res, err1)
+			// last one must be called exactly once
+			req2Call := client.EXPECT().UpdateBuild(ctxMatcher, req2).Times(1).Return(res, err2)
+			gomock.InOrder(req1Call, req2Call)
 
 			requests := make(chan *buildbucketpb.UpdateBuildRequest)
 			done := make(chan error)
 			go func() {
-				done <- runBuildUpdater(ctx, client, requests)
+				done <- runBuildUpdater(ctx, client, "build token", requests)
 			}()
 
 			requests <- req1

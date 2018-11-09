@@ -10,6 +10,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/proto"
@@ -26,7 +27,9 @@ import (
 // Assumes latest request overrides preceding ones.
 // Exits when requests is closed.
 // Logs transient errors and returns a fatal error, if any.
-func runBuildUpdater(ctx context.Context, client buildbucketpb.BuildsClient, requests <-chan *buildbucketpb.UpdateBuildRequest) error {
+func runBuildUpdater(ctx context.Context, client buildbucketpb.BuildsClient, buildToken string, requests <-chan *buildbucketpb.UpdateBuildRequest) error {
+	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildTokenHeader, buildToken))
+
 	var latest *buildbucketpb.UpdateBuildRequest
 	done := false
 	cond := sync.NewCond(&sync.Mutex{})
@@ -66,6 +69,8 @@ func runBuildUpdater(ctx context.Context, client buildbucketpb.BuildsClient, req
 			} else {
 				sent = localLatest
 			}
+
+			// TODO(nodir): record tsmon metrics
 		}
 
 		if localDone {
@@ -121,4 +126,52 @@ func readBuildSecrets(ctx context.Context) (*buildbucketpb.BuildSecrets, error) 
 		return nil, err
 	}
 	return secrets, nil
+}
+
+// buildUpdater implements an annotee callback for updated annotations
+// and makes buildbucket.v2.Builds.UpdateBuild RPCs
+// accordingly.
+// It is mostly a stateful wrapper of the functions above.
+type buildUpdater struct {
+	ctx        context.Context
+	annAddr    *types.StreamAddr
+	client     buildbucketpb.BuildsClient
+	buildToken string
+
+	requests chan *buildbucketpb.UpdateBuildRequest
+}
+
+// AnnotationUpdated is a annotee.Options.AnnotationUpdated callback
+// that enqueues an UpdateBuild RPC.
+func (b *buildUpdater) AnnotationUpdated(annBytes []byte) {
+	if err := b.annotationUpdated(annBytes); err != nil {
+		logging.WithError(err).Errorf(b.ctx, "failed to enqueue UpdateBuild request")
+	}
+}
+
+// annotationUpdated handles updated annotation steps.
+// Unmarshal milo.Proto, converts it to an UpdateBuild RPC
+// request, and sends to b.requests.
+// The request only attempts to update steps and output properties
+// and asks no build fields in response.
+func (b *buildUpdater) annotationUpdated(annBytes []byte) error {
+	ann := &milo.Step{}
+	if err := proto.Unmarshal(annBytes, ann); err != nil {
+		return errors.Annotate(err, "failed to parse annotation proto").Err()
+	}
+
+	req, err := parseUpdateBuildRequest(b.ctx, ann, b.annAddr)
+	if err != nil {
+		return errors.Annotate(err, "failed to convert an annotation proto into an UpdateBuild RPC").Err()
+	}
+
+	b.requests <- req
+	return nil
+}
+
+// run calls b.client.UpdateBuild for requests in b.requests.
+// Exits when b.requests is closed.
+// Logs transient errors and returns a fatal error, if any.
+func (b *buildUpdater) Run() error {
+	return runBuildUpdater(b.ctx, b.client, b.buildToken, b.requests)
 }
