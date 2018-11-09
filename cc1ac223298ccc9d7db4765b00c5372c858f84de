@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e35575e_a5f50034",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T02:25:00Z",
+      "side": 1,
+      "message": "this comment is better for Remaining field.",
+      "range": {
+        "startLine": 318,
+        "startChar": 42,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12bd1e3_2e97bb2b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T02:25:00Z",
+      "side": 1,
+      "message": "nit: it\u0027s better to keep first line as short sentence and all the other stuff keep in next paragraph:\n\n// Next returns...\n//\n// If there are no more items, ...",
+      "range": {
+        "startLine": 324,
+        "startChar": 47,
+        "endLine": 325,
+        "endChar": 31
+      },
+      "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
