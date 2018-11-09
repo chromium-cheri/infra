@@ -99,6 +99,10 @@ func JobSliceFromTaskSlice(ts *swarming.SwarmingRpcsTaskSlice) (*JobSlice, error
 
 				ret.U.RecipeProperties = ret.S.KitchenArgs.Properties
 				ret.S.KitchenArgs.Properties = nil
+
+				// We aren't going to be a real buildbucket job, so we won't have a way
+				// to upload build.proto's to buildbucket.
+				ret.S.KitchenArgs.CallUpdateBuild = false
 			}
 		}
 	}
