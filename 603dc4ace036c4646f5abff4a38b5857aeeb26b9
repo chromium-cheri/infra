@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c15e98c_8f474edf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T22:47:03Z",
+      "side": 1,
+      "message": "imo, dims is much better name.",
+      "range": {
+        "startLine": 346,
+        "startChar": 23,
+        "endLine": 346,
+        "endChar": 24
+      },
+      "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4fe848_127b3e67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T22:47:03Z",
+      "side": 1,
+      "message": "oh, that\u0027s a nice trick! TIL!",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f792fc8_eb245c68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T22:47:03Z",
+      "side": 1,
+      "message": "why is this needed? You\u0027ve got one in 26 already, and parallelizing individual cases brings will be more overhead than a win.",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
