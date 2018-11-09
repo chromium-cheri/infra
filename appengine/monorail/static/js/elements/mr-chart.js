@@ -5,8 +5,9 @@
 import '/deployed_node_modules/chart.js/dist/Chart.min.js';
 
 const DEFAULT_NUM_DAYS = 14;
+const LOAD_INTERVAL_MS = 100;
 
-class MrChart extends HTMLElement {
+export default class MrChart extends HTMLElement {
 
   static is() {
     return 'mr-chart';
@@ -14,8 +15,8 @@ class MrChart extends HTMLElement {
 
   constructor() {
     super();
-    this._animationFrameRequested = false;
 
+    this._animationFrameRequested = false;
     this.projectName = this.getAttribute('project-name');
     if (!this.projectName || !this.projectName.length) {
       throw new Error('Attribute `project-name` required.');
@@ -23,7 +24,11 @@ class MrChart extends HTMLElement {
 
     this.timestamps = this._makeTimestamps(DEFAULT_NUM_DAYS);
     const indices = this._makeIndices(this.timestamps);
-
+    this.timestampsToIndices = {};
+    this.timestamps.forEach((ts, index) => {
+      // This helps us re-order the timestamp data when we receive it async.
+      this.timestampsToIndices[ts] = index;
+    });
     this.values = [];
 
     // Attach DOM and initialize chart onto canvas.
@@ -39,10 +44,11 @@ class MrChart extends HTMLElement {
   _makeTimestamps(numDaysBack) {
     const endTimeSeconds = this._getEndTime();
     const secondsInDay = 24 * 60 * 60;
-    const timestamps = [];
+    let timestamps = [];
     for (let i = 0; i < numDaysBack; i++) {
       timestamps.unshift(endTimeSeconds - (secondsInDay * i));
     }
+    timestamps = MrChart.sortInBisectOrder(timestamps);
     return timestamps;
   }
 
@@ -62,7 +68,6 @@ class MrChart extends HTMLElement {
       month = today.getUTCMonth();
       day = today.getUTCDate();
     }
-
     // Align the date to EOD UTC.
     const timestampMs = Date.UTC(year, month, day, 23, 59, 59);
     // Return seconds since back-end expects seconds.
@@ -80,7 +85,6 @@ class MrChart extends HTMLElement {
     if (this._animationFrameRequested) {
       return;
     }
-
     this._animationFrameRequested = true;
     window.requestAnimationFrame(() => {
       this.chart.data.datasets[0].data = this.values;
@@ -90,22 +94,24 @@ class MrChart extends HTMLElement {
   }
 
   async _fetchData(timestamps) {
-    // TODO(jeffcarp, 4387): Load data points in bisect order.
-    const fetchPromises = timestamps.map(async (ts, index) => {
-      const data = await this._fetchDataAtTimestamp(ts);
-      this.values[index] = data.issues;
-      this._updateChartValues();
-      return data;
-    });
+    const fetchPromises = timestamps.map((ts) => (
+      this._fetchDataAtTimestamp(ts).then((data) => {
+        const index = this.timestampsToIndices[data.date / 1e3];
+        this.values[index] = data.issues;
+        this._updateChartValues();
+        return data;
+      })
+    ));
 
-    Promise.all(fetchPromises).then((chartData) => {
-      // TODO(jeffcarp): Reintroduce unsupported fields into UI.
-      const flatUnsupportedFields = chartData.reduce((acc, datum) => {
+    const chartData = await Promise.all(fetchPromises);
+    const flatUnsupportedFields = chartData.reduce((acc, datum) => {
+      if (datum.unsupportedField) {
         acc = acc.concat(datum.unsupportedField);
-        return acc;
-      }, []);
-      this.unsupportedFields = Array.from(new Set(flatUnsupportedFields));
-    });
+      }
+      return acc;
+    }, []);
+    this.unsupportedFields = Array.from(new Set(flatUnsupportedFields));
+    // TODO(jeffcarp): Re-introduce unsupported fields back into the UI.
   }
 
   _fetchDataAtTimestamp(timestamp) {
@@ -184,18 +190,30 @@ class MrChart extends HTMLElement {
     const div = document.createElement('div');
     div.style.maxWidth = '800px';
     div.style.margin = '0 auto';
-
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
-
     // TODO(jeffcarp, 4384): Add progress bar.
-
     div.appendChild(canvas);
     templateEl.content.appendChild(div);
-
     return templateEl;
   }
 
+  static sortInBisectOrder(timestamps) {
+    const arr = [];
+    if (timestamps.length === 0) {
+      return arr;
+    } else if (timestamps.length === 1) {
+      return timestamps;
+    } else if (timestamps.length === 2) {
+      return timestamps;
+    } else {
+      const beginTs = timestamps.shift();
+      const endTs = timestamps.pop();
+      const medianTs = timestamps.splice(timestamps.length / 2, 1)[0];
+      return [beginTs, endTs, medianTs].concat(
+        MrChart.sortInBisectOrder(timestamps));
+    }
+  }
 }
 
 customElements.define(MrChart.is(), MrChart);
