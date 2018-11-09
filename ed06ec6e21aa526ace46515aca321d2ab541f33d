@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09310c63_0c73d51b",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-09T17:12:57Z",
+      "side": 1,
+      "message": "comma or period after weights. If it\u0027s period, please capitalize the first letter of the setence below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 73,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2d1587_78902784",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-09T17:12:57Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1305119/3/appengine/findit/services/flake_detection/update_flake_counts_service.py#34 had similar lines, is this correctly rebased?",
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca664d7_eb4ced62",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-09T17:12:57Z",
+      "side": 1,
+      "message": "If a CL caused both a false rejection and retry with patch, how should this be handled?\n\nBased on line 50:\n  gerrit_cl_ids \u003d set([occurrence.gerrit_cl_id for occurrence in occurrences\n                      ]) - counted_gerrit_cl_ids\n\nIt seems that the calculation of impacted_cl_count of a flake type excludes cls that were already counted by other flake types, I\u0027m not saying it\u0027s wrong, but do want to make sure this is the behavior we want.",
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
