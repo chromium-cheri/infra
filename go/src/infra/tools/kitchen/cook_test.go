@@ -17,6 +17,7 @@ import (
 
 	"go.chromium.org/luci/auth/integration/authtest"
 	"go.chromium.org/luci/auth/integration/localauth"
+	"go.chromium.org/luci/buildbucket/proto"
 	log "go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/system/environ"
@@ -256,6 +257,29 @@ func TestCook(t *testing.T) {
 				env.Remove("SWARMING_TASK_ID")
 				env.Remove("SWARMING_BOT_ID")
 				tests()
+			})
+		})
+
+		Convey("readBuildSecrets", func() {
+			ctx := context.Background()
+
+			Convey("empty", func() {
+				err := cook.readBuildSecrets(ctx)
+				So(err, ShouldBeNil)
+				So(cook.buildSecrets, ShouldBeNil)
+			})
+
+			Convey("build token", func() {
+				secretBytes, err := proto.Marshal(&buildbucketpb.BuildSecrets{
+					BuildToken: []byte("build token"),
+				})
+				So(err, ShouldBeNil)
+
+				ctx2 := lucictx.SetSwarming(ctx, &lucictx.Swarming{SecretBytes: secretBytes})
+
+				err = cook.readBuildSecrets(ctx2)
+				So(err, ShouldBeNil)
+				So(string(cook.buildSecrets.BuildToken), ShouldEqual, "build token")
 			})
 		})
 	})
