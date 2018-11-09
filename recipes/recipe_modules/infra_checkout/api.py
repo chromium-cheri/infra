@@ -87,8 +87,14 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
       @staticmethod
       def ensure_go_env(infra_step=True):
         with self.m.context(cwd=path):
-          Checkout.go_env_step('go', 'version', name='init infra go env',
-                               infra_step=infra_step)
+          Checkout.go_env_step(
+              'go', 'version',
+              name='init infra go env',
+              infra_step=infra_step)
+          Checkout.go_env_step(
+              'go', 'clean', '-cache',
+              name='clean go hits/misses data',
+              infra_step=infra_step)
 
       @staticmethod
       def go_env_step(*args, **kwargs):

@@ -217,6 +217,19 @@
       "python",
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/go/env.py",
+      "go",
+      "clean",
+      "-cache"
+    ],
+    "cwd": "[CACHE]/infra_gclient_with_go",
+    "infra_step": true,
+    "name": "clean go hits/misses data"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
       "python",
       "[CACHE]/infra_gclient_with_go/infra/go/test.py"
     ],

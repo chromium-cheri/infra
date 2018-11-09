@@ -167,6 +167,19 @@
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/go/env.py",
       "go",
+      "clean",
+      "-cache"
+    ],
+    "cwd": "[CACHE]/infra_gclient_with_go",
+    "infra_step": true,
+    "name": "clean go hits/misses data"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
+      "go",
       "build",
       "go.chromium.org/luci/..."
     ],
