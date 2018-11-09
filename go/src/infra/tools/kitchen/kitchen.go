@@ -11,14 +11,17 @@ import (
 	"os/signal"
 	"strings"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
 
+	"go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	log "go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/lucictx"
 
 	"infra/tools/kitchen/build"
 )
@@ -111,4 +114,18 @@ func infraFailure(err error) *build.InfraFailure {
 	}
 
 	return failure
+}
+
+// readBuildSecrets populates c.buildSecrets from swarming secret bytes, if any.
+func readBuildSecrets(ctx context.Context) (*buildbucketpb.BuildSecrets, error) {
+	swarming := lucictx.GetSwarming(ctx)
+	if swarming == nil {
+		return nil, nil
+	}
+
+	secrets := &buildbucketpb.BuildSecrets{}
+	if err := proto.Unmarshal(swarming.SecretBytes, secrets); err != nil {
+		return nil, err
+	}
+	return secrets, nil
 }
