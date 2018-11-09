@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2505e80_41685021",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:30:35Z",
+      "side": 1,
+      "message": "This is incorrect (re: other discussion), it should be 6000 ((10000 - 5000) + 1000). Fixed in next patch.",
+      "range": {
+        "startLine": 341,
+        "startChar": 23,
+        "endLine": 341,
+        "endChar": 27
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf31d2b_d39f395e",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:30:35Z",
+      "side": 1,
+      "message": "This is also incorrect (re: other discussion), it should be 6000 ((10000 - 6000) + 2000). Fixed in next patch.",
+      "range": {
+        "startLine": 348,
+        "startChar": 23,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8baa7ead_187d9549",
         "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
         "patchSetId": 3
@@ -25,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "61c63745_c49a286e",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:30:35Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ll add this into the abstracted \"send measurements\" function.",
+      "parentUuid": "8baa7ead_187d9549",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4704a652_9a4dc22b",
         "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
         "patchSetId": 3
@@ -36,6 +106,30 @@
       "writtenOn": "2018-11-08T01:32:13Z",
       "side": 1,
       "message": "What about abstracting the code to record timing for labels into a function?",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 72
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1a026a_33402496",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:30:35Z",
+      "side": 1,
+      "message": "That is a great idea. I don\u0027t know why this code is so easy to mix up.",
+      "parentUuid": "4704a652_9a4dc22b",
       "range": {
         "startLine": 160,
         "startChar": 6,
@@ -83,6 +177,30 @@
       "side": 1,
       "message": "Ok. Should you also increment labelElapsed by startEvent.elapsed[eventLabel]?",
       "parentUuid": "8467038e_0f509feb",
+      "range": {
+        "startLine": 197,
+        "startChar": 69,
+        "endLine": 197,
+        "endChar": 76
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad856f5_8a4d8499",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:30:35Z",
+      "side": 1,
+      "message": "🐛🐞🐛🐞🐛🐞 Yes omg bugs everywhere 🐛🐞🐛🐞🐛🐞",
+      "parentUuid": "eb6cb935_2cc91ded",
       "range": {
         "startLine": 197,
         "startChar": 69,
