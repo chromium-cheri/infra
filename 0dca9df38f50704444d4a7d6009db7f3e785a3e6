@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db9f08a0_73ce12f3",
+        "filename": "crdx/chopsui/tsmon-client.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T18:07:16Z",
+      "side": 1,
+      "message": "Good catch, changed to //doc/front_end_monitoring.md",
+      "parentUuid": "fda87233_0c817371",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649fcf69_9516e1ad",
         "filename": "doc/front_end_monitoring.md",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-08T19:15:56Z",
       "side": 1,
       "message": "The example shows a _metric_ field named `host_name` which is suggested to be used for a GAE version. That\u0027s really confusing - metric fields are user-defined names, and should be named appropriately. Additionally, we normally set the _target_ field `host_name` to be the GAE version, since target has a fixed schema that we can\u0027t easily change (unlike metric fields).\n\nIdeally, a client ID would also be included as a target field (since target defines the source of the metric); e.g. task_num (integer) could be a good candidate. Target schema is not explicitly declared in tsmon, we always use the Task target by default. (This may change in the future.)\n\nIn this example, I\u0027d use a less controversial metric field, e.g. `result` or `status` that classify the collected events into various classes (e.g. loaded successfully or aborted with errors).",
+      "range": {
+        "startLine": 21,
+        "startChar": 73,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515e964b_428dac54",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T18:07:16Z",
+      "side": 1,
+      "message": "Thanks! I have questions:\n\n- What\u0027s the best way to handle target vs. metric host_name? Is it automatically appended to server-side ts_mon metrics? We could do the same thing for FE metrics if that makes sense.\n- Does that mean using task_num would be more appropriate than calculating client_id in Monorail?\n\nWill change to `status` - that seems like a good idea for Monorail too.",
+      "parentUuid": "649fcf69_9516e1ad",
       "range": {
         "startLine": 21,
         "startChar": 73,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a165e4f8_6c26e6cb",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T18:07:16Z",
+      "side": 1,
+      "message": "I should have caught that the second time lol, done",
+      "parentUuid": "5845cff0_b11a1f80",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d389327a_466c6780",
         "filename": "doc/front_end_monitoring.md",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e61d210_e4d453bc",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T18:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d389327a_466c6780",
+      "range": {
+        "startLine": 70,
+        "startChar": 35,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
