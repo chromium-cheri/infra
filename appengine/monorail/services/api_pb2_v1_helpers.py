@@ -309,7 +309,8 @@ def convert_issue(cls, issue, mar, services):
   return resp
 
 
-def convert_comment(issue, comment, mar, services, granted_perms):
+def convert_comment(
+    issue, comment, mar, services, granted_perms):
   """Convert Monorail IssueComment PB to API IssueCommentWrapper."""
 
   can_delete = permissions.CanDelete(

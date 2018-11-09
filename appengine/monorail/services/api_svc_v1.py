@@ -592,6 +592,24 @@ class MonorailApi(remote.Service):
         canDelete=can_delete)
 
   @monorail_api_method(
+      api_pb2_v1.APPROVALS_COMMMENTS_INSERT_REQUEST_RESOURCE_CONTAINER,
+      api_pb2_v1.IssuesCommentsInsertResponse,
+      path=("projects/{projectId}/issues/{issueId}/"
+            "approvals/{approvalName}/comments/"),
+      http_method='POST',
+      name='issues.approvals.comments.insert')
+  def approvals_comments_insert(self, mar, request):
+    """Add an approval comment."""
+    issue = self._services.issue.GetIssueByLocalID(
+        mar.cnxn, mar.project_id, request.issueId, use_cache=False)
+    if not permissions.CanCommentIssue(
+        mar.auth.effective_ids, mar.perms, mar.project, issue,
+        mar.granted_perms):
+      raise permissions.PermissionException(
+          'User is not allowed to comment on this issue (%s, %d)' %
+          (request.projectId, request.issueId))
+
+  @monorail_api_method(
       api_pb2_v1.ISSUES_COMMENTS_LIST_REQUEST_RESOURCE_CONTAINER,
       api_pb2_v1.IssuesCommentsListResponse,
       path='projects/{projectId}/issues/{issueId}/comments',
@@ -603,6 +621,7 @@ class MonorailApi(remote.Service):
         mar.cnxn, mar.project_id, request.issueId)
     comments = self._services.issue.GetCommentsForIssue(
         mar.cnxn, issue.issue_id)
+    comments = [comment for comment in comments if not comment.approval_id]
     visible_comments = []
     for comment in comments[
         request.startIndex:(request.startIndex + request.maxResults)]:
@@ -614,6 +633,32 @@ class MonorailApi(remote.Service):
         kind='monorail#issueCommentList',
         totalResults=len(comments),
         items=visible_comments)
+
+  @monorail_api_method(
+      api_pb2_v1.APPROVAL_COMMENTS_LIST_REQUEST_RESOURCE_CONTAINER,
+      api_pb2_v1.ApprovalsCommentsListResponse,
+      path=
+      'projects/{projectId}/issues/{issueId}/approvals/{approvalName}/comments',
+      http_method='GET',
+      name='approval.comments.list')
+  def approvals_comments_list(self, mar, request):
+    """List all comments for an issue approval."""
+    issue = self._services.issue.GetIssueByLocalID(
+        mar.cnxn, mar.project_id, request.issueId)
+    config = self._services.config.GetProjectConfig(mar.cnxn, issue.project_id)
+    fd = tracker_bizobj.FindFieldDef(request.approvalName, config)
+    if not approval_fd:
+      return None  # TODO(jojwang): error
+    comments = self._services.issue.GetCommentsForIssue(
+        mar.cnxn, issue.issue_id)
+    comments = [coment for comment in comments
+                if comment.approval_id == fd.field_id]
+    visible_comments = []
+    for comment in comments[
+        request.startIndex:(request.startindex + request.maxResults)]:
+      visible_comments.append(
+          api_pb2_v1_helpers.convert_comment(
+              issue, comment, mar, self._services, mar.granted_perms))
 
   @monorail_api_method(
       api_pb2_v1.ISSUES_COMMENTS_DELETE_REQUEST_RESOURCE_CONTAINER,
