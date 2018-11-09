@@ -46,6 +46,30 @@
       "revId": "e427768cb31fbeb4a610c295e3c45135ab0d8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f3bbf0d_ed8f4a4e",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-09T00:07:09Z",
+      "side": 0,
+      "message": "Ah right then this would have been a no-op, sgtm",
+      "parentUuid": "8c9f5fd2_90893258",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "e427768cb31fbeb4a610c295e3c45135ab0d8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
