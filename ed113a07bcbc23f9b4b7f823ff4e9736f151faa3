@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2faa9649_12ab409b",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2505e80_41685021",
+      "range": {
+        "startLine": 341,
+        "startChar": 23,
+        "endLine": 341,
+        "endChar": 27
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf31d2b_d39f395e",
         "filename": "appengine/monorail/elements/test/client-logger_test.html",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872b4766_60b35a32",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8bf31d2b_d39f395e",
+      "range": {
+        "startLine": 348,
+        "startChar": 23,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5027d669_fc3069e6",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Ack :)",
+      "parentUuid": "61c63745_c49a286e",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4704a652_9a4dc22b",
         "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
         "patchSetId": 3
@@ -139,6 +211,30 @@
       "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd501c5_7555f854",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f1a026a_33402496",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 72
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +306,30 @@
       "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2fb3e85_79ca9c9c",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ad856f5_8a4d8499",
+      "range": {
+        "startLine": 197,
+        "startChar": 69,
+        "endLine": 197,
+        "endChar": 76
+      },
+      "revId": "ed113a07bcbc23f9b4b7f823ff4e9736f151faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

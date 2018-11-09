@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6432aba_b2308c9c",
+        "filename": "appengine/monorail/elements/test/client-logger_test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-09T16:11:27Z",
+      "side": 1,
+      "message": "Can you add a test like this for only labels?\nAnd one for the whole event, with some labels over and some under threshold?",
+      "range": {
+        "startLine": 307,
+        "startChar": 35,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "revId": "b7e231ffaacc47584d2d345b81b790f2f5636094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
