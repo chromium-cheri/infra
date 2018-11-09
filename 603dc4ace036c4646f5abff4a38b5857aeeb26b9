@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bad5d4b_a1469206",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-09T23:51:16Z",
+      "side": 1,
+      "message": "Oops, missed this comment, will make separate CL if this one passes CQ",
+      "parentUuid": "7c15e98c_8f474edf",
+      "range": {
+        "startLine": 346,
+        "startChar": 23,
+        "endLine": 346,
+        "endChar": 24
+      },
+      "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c4fe848_127b3e67",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
         "patchSetId": 2
