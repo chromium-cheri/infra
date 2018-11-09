@@ -16,6 +16,9 @@
 package frontend
 
 import (
+	"os"
+	"strings"
+
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/appengine/qscheduler-swarming/app/config"
 	"infra/swarming"
@@ -63,6 +66,9 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 // checkAdminAccess verifies that the request is from an authorized admin.
 func checkAdminAccess(c context.Context, _ string, _ proto.Message) (context.Context, error) {
+	if isLocalDev() {
+		return c, nil
+	}
 	a := config.Get(c).Auth
 	if a == nil {
 		return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
@@ -79,6 +85,9 @@ func checkAdminAccess(c context.Context, _ string, _ proto.Message) (context.Con
 
 // checkUserAccess verifies that the request is from an authorized user.
 func checkUserAccess(c context.Context, _ string, _ proto.Message) (context.Context, error) {
+	if isLocalDev() {
+		return c, nil
+	}
 	a := config.Get(c).Auth
 	if a == nil {
 		return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
@@ -91,4 +100,10 @@ func checkUserAccess(c context.Context, _ string, _ proto.Message) (context.Cont
 		return c, status.Errorf(codes.PermissionDenied, "permission denied")
 	}
 	return c, nil
+}
+
+// isLocalDev returns True if and only if the server is running within a local
+// development environment.
+func isLocalDev() bool {
+	return strings.HasPrefix(os.Getenv("SERVER_SOFTWARE"), "Development")
 }
