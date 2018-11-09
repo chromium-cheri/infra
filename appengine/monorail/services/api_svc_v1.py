@@ -601,14 +601,19 @@ class MonorailApi(remote.Service):
     """List all comments for an issue."""
     issue = self._services.issue.GetIssueByLocalID(
         mar.cnxn, mar.project_id, request.issueId)
+    config = services.config.GetProjectConfig(mar.cnxn, issue.project_id)
     comments = self._services.issue.GetCommentsForIssue(
         mar.cnxn, issue.issue_id)
     visible_comments = []
+    approval_names_dict = {
+        fd.field_id: field_name for fd in config.field_defs if
+        fd.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE}
     for comment in comments[
         request.startIndex:(request.startIndex + request.maxResults)]:
       visible_comments.append(
           api_pb2_v1_helpers.convert_comment(
-              issue, comment, mar, self._services, mar.granted_perms))
+              issue, comment, mar, self._services, mar.granted_perms,
+              approval_names_dict))
 
     return api_pb2_v1.IssuesCommentsListResponse(
         kind='monorail#issueCommentList',

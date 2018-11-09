@@ -309,7 +309,8 @@ def convert_issue(cls, issue, mar, services):
   return resp
 
 
-def convert_comment(issue, comment, mar, services, granted_perms):
+def convert_comment(
+    issue, comment, mar, services, granted_perms, approval_names_dict):
   """Convert Monorail IssueComment PB to API IssueCommentWrapper."""
 
   can_delete = permissions.CanDelete(
@@ -329,6 +330,7 @@ def convert_comment(issue, comment, mar, services, granted_perms):
       published=datetime.datetime.fromtimestamp(comment.timestamp),
       updates=convert_amendments(issue, comment.amendments, mar, services),
       kind='monorail#issueComment',
+      approvalName = approval_names_dict.get(comment.approval_id, ''),
       is_description=comment.is_description)
 
 
