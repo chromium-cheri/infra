@@ -68,6 +68,30 @@
       "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d4876e_c9511a35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-09T23:36:35Z",
+      "side": 1,
+      "message": "This marks the case as parallelizable, whether it actually gets parallelized and how it affects performance is something I\u0027m content to let the compiler/test runner figure out.  For example, the -parallel flag can control how many tests can run simultaneously.\n\nIn my opinion, I\u0027ll keep it unless it\u0027s actually a performance issue, in which case it should be easy to identify and fix.",
+      "parentUuid": "8f792fc8_eb245c68",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "603dc4ace036c4646f5abff4a38b5857aeeb26b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
