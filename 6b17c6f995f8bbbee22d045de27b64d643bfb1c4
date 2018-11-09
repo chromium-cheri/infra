@@ -22,6 +22,30 @@
       "revId": "6b17c6f995f8bbbee22d045de27b64d643bfb1c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f60474_13ef1414",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-09T23:55:16Z",
+      "side": 1,
+      "message": "Filed bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d904007 and changed this line to point to that bug.",
+      "parentUuid": "965f9420_2a156b77",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 2
+      },
+      "revId": "6b17c6f995f8bbbee22d045de27b64d643bfb1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
