@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dd43c8_1bb924a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-09T20:43:25Z",
+      "side": 1,
+      "message": "I assume you renamed services/flake_failure/flake_report_util.py and move some logic around?\n\nIf you could you use \u0027git cp\u0027 instead so that we can keep the history on the file and easier to review?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 69
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0fb2b8_4b85124b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-09T20:43:25Z",
+      "side": 1,
+      "message": "flake_reporting/ dir is for flake_reports, not for auto_actions.\n\nHow about create a new dir for such logic? Like auto_actions/ ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 77
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690e758d_4b9116fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-09T20:43:25Z",
+      "side": 1,
+      "message": "Same for this one, use \u0027git cp\u0027 to rename a file",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 84
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808d3ee2_2923380d",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-09T20:43:25Z",
+      "side": 1,
+      "message": "Update?",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 50
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad010d1_4fbc3443",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-09T20:43:25Z",
+      "side": 1,
+      "message": "raise NotImplementedError()? Same for other methods.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 10
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
