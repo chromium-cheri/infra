@@ -18,6 +18,7 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
 
+	"go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	log "go.chromium.org/luci/common/logging"
@@ -63,8 +64,9 @@ type cookRun struct {
 	engine       recipeEngine
 	kitchenProps *kitchenProperties
 
-	systemAuth *AuthContext // used by kitchen itself for logdog, bigquery, git
-	recipeAuth *AuthContext // used by the recipe
+	systemAuth   *AuthContext // used by kitchen itself for logdog, bigquery, git
+	recipeAuth   *AuthContext // used by the recipe
+	buildSecrets *buildbucketpb.BuildSecrets
 }
 
 // kitchenProperties defines the structure of "$kitchen" build property.
@@ -537,6 +539,23 @@ func (c *cookRun) reportProperties(ctx context.Context, realm string, props inte
 		return errors.Annotate(err, "could not marshal properties to JSON").Err()
 	}
 	log.Infof(ctx, "using %s properties:\n%s", realm, propsJSON)
+	return nil
+}
+
+// readBuildSecrets populates c.buildSecrets from LUCI_CONTEXT.
+func (c *cookRun) readBuildSecrets(ctx context.Context) error {
+	c.buildSecrets = nil
+
+	swarming := lucictx.GetSwarming(ctx)
+	if swarming == nil {
+		return nil
+	}
+
+	secrets := &buildbucketpb.BuildSecrets{}
+	if err := proto.Unmarshal(swarming.SecretBytes, secrets); err != nil {
+		return err
+	}
+	c.buildSecrets = secrets
 	return nil
 }
 
