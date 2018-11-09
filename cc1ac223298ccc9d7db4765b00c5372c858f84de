@@ -93,6 +93,30 @@
       "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8463353_61d71d94",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-09T20:08:29Z",
+      "side": 1,
+      "message": "you are probably right! We\u0027ve probably most copied the style of docs from our pydocs.",
+      "parentUuid": "1e3479ff_194e55d5",
+      "range": {
+        "startLine": 324,
+        "startChar": 47,
+        "endLine": 325,
+        "endChar": 31
+      },
+      "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
