@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "796a6b77_dc64279a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-09T19:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e35575e_a5f50034",
+      "range": {
+        "startLine": 318,
+        "startChar": 42,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e12bd1e3_2e97bb2b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3479ff_194e55d5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-09T19:58:58Z",
+      "side": 1,
+      "message": "I don\u0027t think Golang has this convention, see for example https://godoc.org/os#Chmod or any/all things in the standard library.\n\nThis is mostly useful for languages with dynamic help lookup like Python or Emacs Lisp, where you can query for function help interactively and having a short first line makes it easier to print the description for a dozen functions.",
+      "parentUuid": "e12bd1e3_2e97bb2b",
+      "range": {
+        "startLine": 324,
+        "startChar": 47,
+        "endLine": 325,
+        "endChar": 31
+      },
+      "revId": "cc1ac223298ccc9d7db4765b00c5372c858f84de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
