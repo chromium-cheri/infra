@@ -6,7 +6,6 @@
 <link rel="import" href="../../../bower_components/app-route/app-route.html">
 <link rel="import" href="../../../bower_components/chopsui/chops-header.html">
 
-<link rel="import" href="../mr-approval-page/mr-issue-header.html">
 <link rel="import" href="../mr-issue-details/mr-issue-details.html">
 <link rel="import" href="../mr-metadata/mr-issue-metadata.html">
 <link rel="import" href="../mr-launch-overview/mr-launch-overview.html">
@@ -51,9 +50,9 @@
         min-height: 100%;
       }
       .metadata-container {
-        font-size: 85%;
-        background: hsl(120, 35%, 95%);
-        border: 1px solid hsl(120, 15%, 90%);
+        font-size: 0.85em;
+        background: var(--metadata-open-bg-color);
+        border-right: 1px solid var(--main-border-color);
         width: 17%;
         min-width: 256px;
         flex-grow: 0;
@@ -63,7 +62,7 @@
       }
       mr-issue-details {
         padding-right: 16px;
-        border-right: 1px dotted hsl(227, 10%, 87%);
+        border-right: 1px solid var(--main-border-color);
         width: 50%;
       }
       mr-launch-overview {
@@ -111,7 +110,9 @@
       login-url="[[loginUrl]]"
       logout-url="[[logoutUrl]]"
     >
-      <span slot="subheader">&gt; Feature Launch Issue</span>
+      <span slot="subheader">
+        &gt; Feature Launch Issue
+      </span>
     </mr-header>
     <main>
       <template is="dom-if" if="[[!issueLoaded]]">
@@ -125,7 +126,6 @@
         </div>
       </template>
       <template is="dom-if" if="[[issueLoaded]]">
-        <mr-issue-header></mr-issue-header>
         <div class="container-outside">
           <aside class="metadata-container">
             <mr-issue-metadata></mr-issue-metadata>

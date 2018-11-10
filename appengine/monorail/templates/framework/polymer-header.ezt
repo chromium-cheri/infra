@@ -1,6 +1,16 @@
 [include "master-header-shared.ezt"]
 
 <style>
+  :root {
+    /* For maintainability, we should try to define all of our colors in
+     * one place. Our palette is a subset of the 2014 Material Design colors.
+     */
+    --header-color: white;
+    --main-bg-color: white;
+    --metadata-open-bg-color: transparent;
+    --main-border-color: hsl(0, 0%, 88%);
+    --dark-border-color: hsl(0, 0%, 74%);
+  }
   body {
     box-sizing: border-box;
     margin: 0;
@@ -9,5 +19,6 @@
     line-height: 1.6;
     font-size: 15px;
     min-width: 300px;
+    background: var(--main-bg-color);
   }
 </style>
