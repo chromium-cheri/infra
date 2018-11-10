@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b36a6794_08b1a1b4",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-10T03:55:55Z",
+      "side": 1,
+      "message": "since nothing blocks on this function\u0027s completion, the golang runtime can opt not to schedule it. See https://golang.org/ref/mem#tmp_5, specifically:\n\n    calling hello will print \"hello, world\" at some point in the future (perhaps after hello has returned).\n\nand\n\n    the assignment to a is not followed by any synchronization event, so it is not guaranteed to be observed by any other goroutine. In fact, an aggressive compiler might delete the entire go statement.\n\nI think you probably should have a waitgroup and a defer which waits for the group completion to force the execution of this goroutine before this function exits.",
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb3ca4e_fe905b4c",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-10T03:55:55Z",
+      "side": 1,
+      "message": "why not just return `func() error`?",
+      "range": {
+        "startLine": 318,
+        "startChar": 18,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a849fb44_77f7d936",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-10T03:55:55Z",
+      "side": 1,
+      "message": "IIUC this blocks annotee while it runs; could we just push annBytes into b.requests and then return instead? Or does annBytes mutate after the callback?",
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef22a4c8_1ec6d6de",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-10T03:55:55Z",
+      "side": 1,
+      "message": "didn\u0027t we decide to do this on the server?",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
