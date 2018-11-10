@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "119c5374_03072150",
+        "filename": "go/src/infra/tools/led/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-10T00:01:35Z",
+      "side": 1,
+      "message": "why we are doing this only if\n\n  !ret.S.KitchenArgs.LogDogFlags.AnnotationURL.IsZero()\n\nabove\n\ni think we should do it unconditionally",
+      "revId": "7e2253c1eef0e6235cad7bb27c2d11984c7d5107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
