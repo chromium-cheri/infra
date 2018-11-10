@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d6652df_bbb1c6b7",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-10T08:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36a6794_08b1a1b4",
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb3ca4e_fe905b4c",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2018-11-10T03:55:55Z",
       "side": 1,
       "message": "why not just return `func() error`?",
+      "range": {
+        "startLine": 318,
+        "startChar": 18,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beab5e63_c0d0561c",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-10T08:43:11Z",
+      "side": 1,
+      "message": "i am not following. What is your suggestion?",
+      "parentUuid": "ceb3ca4e_fe905b4c",
       "range": {
         "startLine": 318,
         "startChar": 18,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "f71f2098_d90576cf",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-10T08:43:11Z",
+      "side": 1,
+      "message": "done. This caused a bit of rewrite, but things got simpler i believe",
+      "parentUuid": "a849fb44_77f7d936",
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef22a4c8_1ec6d6de",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 6
@@ -79,6 +139,30 @@
       "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd976ac0_fc22a866",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-10T08:43:11Z",
+      "side": 1,
+      "message": "server wouldn\u0027t se this since we failed to send a request\n\ni\u0027ve deleted todo for now",
+      "parentUuid": "ef22a4c8_1ec6d6de",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 38
+      },
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
