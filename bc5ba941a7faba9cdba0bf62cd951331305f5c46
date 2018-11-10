@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c647634_999f6b02",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-10T00:16:37Z",
+      "side": 1,
+      "message": "Remove #",
+      "range": {
+        "startLine": 152,
+        "startChar": 48,
+        "endLine": 152,
+        "endChar": 50
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00efa5c0_f7a67e23",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-10T00:16:37Z",
+      "side": 1,
+      "message": "Nit: In official documentation it\u0027s usually called ESLint rather than Eslint (https://eslint.org/). This is different than Pylint which is usually written as Pylint rather than PyLint for some reason.",
+      "range": {
+        "startLine": 153,
+        "startChar": 26,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fba732c_261045af",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-10T00:16:37Z",
+      "side": 1,
+      "message": "File level header:\n\n#!/usr/bin/env python\n# Copyright 2018 The Chromium Authors. All rights reserved.\n# Use of this source code is governed by a BSD-style license that can be\n# found in the LICENSE file.",
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d11b496_ee7d0c50",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-10T00:16:37Z",
+      "side": 1,
+      "message": "Optional/unimportant: the requests library may be slightly better (http://docs.python-requests.org/en/master/)",
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a31ea7_428945ba",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-10T00:16:37Z",
+      "side": 1,
+      "message": "While not strictly necessary, most of our scripts have a main() function and a\n\n  if __name__ \u003d\u003d \u0027__main__\u0027:\n    main()\n\nblock at the bottom. I slightly prefer this way since it means fewer things at the top level.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
