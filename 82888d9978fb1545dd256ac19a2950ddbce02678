@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "57169d76_15c70432",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-10T09:02:13Z",
+      "side": 1,
+      "message": "I was suggesting that you didn\u0027t actually need a struct, but I think you actually do need one (I thought I removed this comment, but I guess I didn\u0027t :/)",
+      "parentUuid": "beab5e63_c0d0561c",
+      "range": {
+        "startLine": 318,
+        "startChar": 18,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "82888d9978fb1545dd256ac19a2950ddbce02678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a849fb44_77f7d936",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 6
