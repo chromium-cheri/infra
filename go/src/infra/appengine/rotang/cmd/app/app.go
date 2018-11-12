@@ -6,6 +6,7 @@
 package app
 
 import (
+	"context"
 	"io/ioutil"
 	"log"
 	"net/http"
@@ -17,7 +18,6 @@ import (
 	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
 
-	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
@@ -165,6 +165,7 @@ func init() {
 
 	r.POST("/shiftsupdate", protected, h.HandleShiftUpdate)
 	r.POST("/shiftsgenerate", protected, h.HandleShiftGenerate)
+	r.POST("/shiftswap", protected, h.HandleShiftSwap)
 	r.POST("/generate", protected, h.HandleGenerate)
 	r.POST("/modifyrota", protected, h.HandleUpdateRota)
 	r.POST("/createrota", protected, h.HandleCreateRota)
