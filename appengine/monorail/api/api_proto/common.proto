@@ -50,7 +50,7 @@ enum FieldType {
 
 // Next available tag: 5
 message FieldRef {
-  // TODO(crbug.com/monorail/4062): Don't use field IDs to identify fields.
+  // TODO(crbug.com/monorail/4062): Don't use field IDs to identify fields. 
   uint64 field_id = 1;
   string field_name = 2;
   FieldType type = 3;
@@ -83,14 +83,14 @@ message IssueRef {
 // Next available tag: 4
 message UserRef {
   uint64 user_id = 1;
-  string display_name = 2;  // email, or obscured like "usern...@example.com".
+  string display_name = 2;  // email, or obsured lik "usern...@example.com". 
   bool is_derived = 3;
 }
 
 
 // Next available tag: 4
 message HotlistRef {
-  // TODO(4131): Don't use hotlist IDs to identify hotlists.
+  // TODO(4131): Don't use hotlist IDs to identify hotlsts.
   uint64 hotlist_id = 1;
   string name = 2;
   UserRef owner = 3;
