@@ -33,7 +33,7 @@ def GetComponent(http_client, master_name, builder_name, build_number,
   if 'layout' in step_name.lower():
     logging.info('Found layout test.')
     return GetNearestComponentForPath(
-        'third_party/WebKit/LayoutTests/' + test_name)
+        'third_party/blink/web_tests/' + test_name)
 
   # Look for the isolate data given the config.
   isolated_data = swarming.GetIsolatedDataForStep(
