@@ -1,0 +1,93 @@
+<link rel="import" href="/bower_components/google-chart/google-chart.html">
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-dialog/paper-dialog.html">
+
+
+<dom-module id="flake-score-chart">
+    <template>
+    <style>
+        #dialog {
+            width: 500px;
+        }
+
+        #selection-chart {
+            margin-left: 0 auto;
+            height: 220px;
+        }
+    </style>
+        <paper-dialog id="dialog" opened=[[opened]]>
+          <div id="chart-div">
+            <google-chart
+              id="selection-chart"
+              type="column"
+              options='{{_chartOptions}}'
+              data = '{{_chartData}}'>
+            </google-chart>
+          </div>
+          <div class="buttons">
+            <paper-button dialog-dismiss>Close</paper-button>
+          </div>
+      </paper-dialog>
+  </template>
+  <script type="text/javascript">
+    (function () {
+      "use strict";
+
+      Polymer({
+        is: "flake-score-chart",
+        properties: {
+          // A Flake objects to use this chart to show it's counts.
+          flake: {
+            type: Object
+          },
+          // Options to specify the chart's visualization.
+          _chartOptions: {
+            type: Object,
+            computed: '_generateChartOptions()'
+          },
+          _chartData: {
+            type: Object,
+            computed: '_getChartDataFromFlake(flake)'
+          }
+        },
+
+        toggleDialog: function () {
+          this.$.dialog.toggle();
+        },
+
+        _generateChartOptions: function () {
+          return {
+              title: 'Flake Occurrences in past week',
+              width: 400,
+              height: 200,
+              vAxis: {
+                  title: 'Counts',
+                  textPosition: 'in'
+              },
+              chartArea: {
+                  right: 110
+              }
+          }
+        },
+
+        _getChartDataFromFlake: function (flake) {
+            let data = [];
+
+            // Declares columns.
+            data.push(['Flake Type', 'Occurrences', { 'role': 'annotation' },
+                'CLs', { 'role': 'annotation'}]);
+
+            for (let i = 0; i< flake.flake_counts_last_week.length; i++) {
+                let count = flake.flake_counts_last_week[i];
+                let row = [
+                    count.flake_type,
+                    count.occurrence_count, 'Occ',
+                    count.impacted_cl_count, 'CL'];
+                data.push(row);
+            }
+            return data;
+        }
+      });
+    })();
+  </script>
+</dom-module>
