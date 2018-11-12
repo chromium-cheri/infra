@@ -105,9 +105,7 @@
         </template>
         <template is="dom-if" if="[[_isCustomizedMessage(_message)]]">
           <template is="dom-if" if="[[!_message.preFormat]]">
-            <div style="text-align: center">
               [[_message.content]]
-            </div>
           </template>
           <template is="dom-if" if="[[_message.preFormat]]">
             <pre>[[_message.content]]</pre>
