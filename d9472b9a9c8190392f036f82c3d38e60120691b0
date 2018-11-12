@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5c59c29_6f9845bc",
+        "filename": "appengine/monorail/static/js/elements/mr-chart.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-12T20:49:27Z",
+      "side": 1,
+      "message": "For more context: this CL initially included a queue+setInterval for enforcing that only a certain number of XHR requests were in-flight at any given time, however after talking with Jason it turns out the browser does this automatically, and at some point it was 6 requests per origin in Chrome (it might have changed).",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
