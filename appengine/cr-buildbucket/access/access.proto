@@ -57,13 +57,13 @@ message DescriptionResponse {
     // Kind must match regexp `^[a-z\-/]+$`.
     string kind = 1;
 
-    // Comment provides more info about the resource.
+    // Comment provides more info about the resource. 
     string comment = 2;
 
     // Actions defines all possible actions that can be performed on this type
     // of resource.
     //
-    // Map key is an action ID, unique within the resource.
+    // Map key is an action ID, uniqe within the resource.
     // It is referenced from Role.allowed_actions.
     //
     // For implementers:
@@ -89,7 +89,7 @@ message DescriptionResponse {
   repeated ResourceDescription resources = 1;
 }
 
-// PermittedActionsRequest is a request message to Access.PermittedActions.
+// PermittedActionsRequest is a reqest message to Access.PermittedActions.
 //
 // Besides explicit fields in the message, there is an implicit parameter: the
 // current identity which is defined by the "Authorization" OAuth 2.0 HTTP
@@ -99,7 +99,7 @@ message PermittedActionsRequest {
   // It identifies the type of the resource being checked.
   string resource_kind = 1;
 
-  // ResourceIds identifies the resources presented on this service.
+  // ResourceIds identifies the resorces presented on this service.
   // For example, for a buildbucket bucket it would be a bucket name
   // ("luci.chromium.try").
   // For a CIPD package it would be a full package name,
@@ -108,7 +108,7 @@ message PermittedActionsRequest {
 }
 
 
-// PermittedActionsResponse is the response message of the
+// PermittedActionsResponse is the reponse message of the
 // Accses.PermittedActions.
 message PermittedActionsResponse {
 
