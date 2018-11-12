@@ -37,7 +37,7 @@ enum AnalysisOutcome {
   // Findit could reproduce the results, and a regression range was found.
   REGRESSION_IDENTIFIED = 3;
 
-  // Findit could reproduce the results and suspects were identified.
+  // Findit could reproduce the results and suspects were identified. 
   SUSPECT = 4;
 
   // Findit could reproduce the results and a culprit was found.
@@ -71,7 +71,7 @@ message AnalysisTimestamp {
   google.protobuf.Timestamp completed = 2;
 }
 
-// Base information required for an analysis.
+// Base infomation required for an analysis.
 message Analysis {
   // Name of the master (doesn't include master. prefix).
   string master_name = 1;
@@ -82,10 +82,10 @@ message Analysis {
   // Name of the step as shown on Milo UI.
   string step_name = 3;
 
-  // Build number which Findit started the analysis at.
+  // Build number which Findit started the analysis at. 
   int32 detected_build_number = 4;
 
-  // Build number which broke the test.
+  // Build nuber which broke the test.
   int32 culprit_build_number = 5;
 
   // Suspects.

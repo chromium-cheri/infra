@@ -5,9 +5,8 @@ package monorail
 
 import (
 	fmt "fmt"
-	math "math"
-
 	proto "github.com/golang/protobuf/proto"
+	math "math"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -455,7 +454,7 @@ func (m *UserRef) GetIsDerived() bool {
 
 // Next available tag: 4
 type HotlistRef struct {
-	// TODO(4131): Don't use hotlist IDs to identify hotlists.
+	// TODO(4131): Don't use hotlist IDs to identify hotlsts.
 	HotlistId            uint64   `protobuf:"varint,1,opt,name=hotlist_id,json=hotlistId,proto3" json:"hotlist_id,omitempty"`
 	Name                 string   `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Owner                *UserRef `protobuf:"bytes,3,opt,name=owner,proto3" json:"owner,omitempty"`
