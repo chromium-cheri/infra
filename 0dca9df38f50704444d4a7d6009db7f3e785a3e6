@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7e85779b_db6992cc",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-11-12T18:18:46Z",
+      "side": 1,
+      "message": "\u003e - What\u0027s the best way to handle target vs. metric host_name? Is it automatically appended to server-side ts_mon metrics? We could do the same thing for FE metrics if that makes sense.\n\nNormally it would be added automatically by ts_mon server-side, but you don\u0027t want that - it\u0027ll add it for the current GAE instance, and you want it for the JS client. This is why global metrics often override job_name, host_name and task_num fields, since they are independent of the instance that computed them. Example: https://cs.chromium.org/chromium/infra/appengine_module/gae_ts_mon/config.py?l\u003d123\u0026rcl\u003d84ea61f5ae35ab1d514c8a1b421559cd600e4b03\n\nIn your case, you\u0027d need to set those target fields explicitly in the forwarding handler to identify the JS client.\n\n\u003e - Does that mean using task_num would be more appropriate than calculating client_id in Monorail?\n\nYes (and BTW it\u0027s also a _target_ field, not a metric field!), with a caveat that it must be an integer (not a string).\n\n\u003e Will change to `status` - that seems like a good idea for Monorail too.\n\n+1, thanks!",
+      "parentUuid": "515e964b_428dac54",
+      "range": {
+        "startLine": 21,
+        "startChar": 73,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "0dca9df38f50704444d4a7d6009db7f3e785a3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5845cff0_b11a1f80",
         "filename": "doc/front_end_monitoring.md",
         "patchSetId": 3

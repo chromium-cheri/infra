@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3a1b9f6_781803f4",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-11-12T18:18:46Z",
+      "side": 1,
+      "message": "task_num is a target field, not a metric field. I\u0027m not sure tsmon.js has a way to modify target fields yet, we might need to add that. But here you don\u0027t need to declare it, it\u0027s already in the target schema. TSMonClient() would ideally populate all the target fields automatically, so the end users of metrics wouldn\u0027t need to worry about those.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
