@@ -140,7 +140,7 @@ class ExtractTestSignalTest(wf_testcase.WaterfallTestCase):
     self.assertIsNotNone(step)
     self.assertIsNotNone(step.log_data)
     self.assertEqual({
-        'third_party/WebKit/LayoutTests/fast/test.html': []
+        'third_party/blink/web_tests/fast/test.html': []
     }, signals['webkit_layout_tests']['files'])
 
   @mock.patch.object(
