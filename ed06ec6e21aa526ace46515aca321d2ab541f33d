@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4147b53f_705d4a4c",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-12T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09310c63_0c73d51b",
+      "range": {
+        "startLine": 19,
+        "startChar": 73,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc2d1587_78902784",
         "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "339018ce_3d74bb8b",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-12T18:32:50Z",
+      "side": 1,
+      "message": "Good question. This CL should\u0027ve been corrected rebased but I don\u0027t know why these lines are high-lightened.",
+      "parentUuid": "cc2d1587_78902784",
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bca664d7_eb4ced62",
         "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2018-11-09T17:12:57Z",
       "side": 1,
       "message": "If a CL caused both a false rejection and retry with patch, how should this be handled?\n\nBased on line 50:\n  gerrit_cl_ids \u003d set([occurrence.gerrit_cl_id for occurrence in occurrences\n                      ]) - counted_gerrit_cl_ids\n\nIt seems that the calculation of impacted_cl_count of a flake type excludes cls that were already counted by other flake types, I\u0027m not saying it\u0027s wrong, but do want to make sure this is the behavior we want.",
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae71223_55f3fd11",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-12T18:32:50Z",
+      "side": 1,
+      "message": "In that case I\u0027ll count that CL towards to highest impacted type. So yes, when counting cls in a lower impacted type, the CL will not be counted again.",
+      "parentUuid": "bca664d7_eb4ced62",
       "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
