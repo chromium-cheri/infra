@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f93041fa_a5d03b4c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-12T00:43:08Z",
+      "side": 1,
+      "message": "maybe that\u0027s clear to skylab folks, but not to me this is cryptic.",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "b984bd99cea213d6139a01486c228cac75f33eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d810d2_89ffe1b5",
+        "filename": "go/src/infra/cmd/skylab/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-12T00:43:08Z",
+      "side": 1,
+      "message": "lol, yet another git wrapper :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "b984bd99cea213d6139a01486c228cac75f33eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6397f59b_c0ec201f",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-12T00:43:08Z",
+      "side": 1,
+      "message": "i\u0027m wondering, can\u0027t you use gitiles instead, like say download tar achive of the latest revision?\nThe advantage is that then your tool can use a single authentication token for talking to skylab, swarming, and gitiles,\nand as a bonus, won\u0027t depend on git.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "b984bd99cea213d6139a01486c228cac75f33eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7dd755_1fe873e2",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-12T00:43:08Z",
+      "side": 1,
+      "message": "consider declaring in advance (some of us like to use named return values for this, then you won\u0027t even need new error variable), and things will be shorter:\nif data.lab, err :\u003d ...; err !\u003d nil {\n   return data, errors.Annotate(..)\n}\nif data.infra :\u003d ...; err !\u003d nil {\n}\nreturn data, nil",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "b984bd99cea213d6139a01486c228cac75f33eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cc71fb_280eef54",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-12T00:43:08Z",
+      "side": 1,
+      "message": "did you mean \"repo\u0027s\" ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "b984bd99cea213d6139a01486c228cac75f33eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
