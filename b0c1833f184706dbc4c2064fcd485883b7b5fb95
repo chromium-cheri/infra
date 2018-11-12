@@ -22,6 +22,30 @@
       "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1939973_e24bf5e5",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-12T19:04:43Z",
+      "side": 1,
+      "message": "Got it, I\u0027ll:\n\n- Remove this line\n- Dig into whether setting target fields with tsmon.js works and get back to you\n- Make a bug for populating target fields automatically (and if target field settings isn\u0027t supported, another blocking bug)",
+      "parentUuid": "f3a1b9f6_781803f4",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
