@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac2ceee_cde0af64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-12T18:48:20Z",
+      "side": 1,
+      "message": "To make sure, this CL and the other one to add explanations should be in the same deployment, is that correct?",
+      "revId": "18e40fba74afe0c24ff4c5b838e9ed9e3430b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc57584d_a0da9a09",
+        "filename": "appengine/findit/handlers/flake/detection/test/rank_flakes_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-12T18:48:20Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "18e40fba74afe0c24ff4c5b838e9ed9e3430b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
