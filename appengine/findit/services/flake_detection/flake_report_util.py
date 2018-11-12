@@ -368,7 +368,5 @@ def ReportFlakesToFlakeAnalyzer(flake_tuples_to_report):
     return
 
   for flake, occurrences in flake_tuples_to_report:
-    flake_issue = _GetFlakeIssue(flake)
-    issue_id = flake_issue.issue_id if flake_issue else None
     for occurrence in occurrences:
-      AnalyzeDetectedFlakeOccurrence(occurrence, issue_id)
+      AnalyzeDetectedFlakeOccurrence(flake, occurrence)
