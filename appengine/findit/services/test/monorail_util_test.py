@@ -98,7 +98,7 @@ class MonorailHelperTest(unittest.TestCase):
                                                 build_number, step_name,
                                                 test_name))
     get_component_fn.assert_called_with(
-        'third_party/WebKit/LayoutTests/' + test_name)
+        'third_party/blink/web_tests/' + test_name)
 
   @mock.patch.object(
       test_results_util, 'GetTestResultObject', return_value=_GTEST_RESULTS)
