@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "66d5e0eb_937d0465",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-12T21:16:54Z",
+      "side": 1,
+      "message": "!!!! moduless yaay",
+      "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c59c29_6f9845bc",
         "filename": "appengine/monorail/static/js/elements/mr-chart.js",
         "patchSetId": 5
@@ -22,6 +39,76 @@
       "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a889f2ce_b2c340d4",
+        "filename": "appengine/monorail/static/js/elements/mr-chart.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-12T21:16:54Z",
+      "side": 1,
+      "message": "Neat! Good to know.",
+      "parentUuid": "f5c59c29_6f9845bc",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77731f98_50eb1646",
+        "filename": "appengine/monorail/static/js/elements/mr-chart.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-12T21:16:54Z",
+      "side": 1,
+      "message": "Nit: Can these two cases be combined?",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528222e4_62754478",
+        "filename": "appengine/monorail/static/js/elements/mr-chart.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-12T21:16:54Z",
+      "side": 1,
+      "message": "Totally random optional thought: If you want to be fancy, you could change this to be in-place, maybe. (I don\u0027t know if that would actually make this faster in practice though)",
+      "range": {
+        "startLine": 213,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 70
+      },
+      "revId": "d9472b9a9c8190392f036f82c3d38e60120691b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
