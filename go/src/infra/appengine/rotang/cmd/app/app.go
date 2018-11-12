@@ -6,6 +6,7 @@
 package app
 
 import (
+	"context"
 	"io/ioutil"
 	"log"
 	"net/http"
@@ -17,7 +18,6 @@ import (
 	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
 
-	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
@@ -162,7 +162,10 @@ func init() {
 	r.GET("/importshifts", protected, h.HandleShiftImport)
 	r.GET("/manageshifts", protected, h.HandleManageShifts)
 	r.GET("/legacy/:name", tmw, h.HandleLegacy)
+	r.GET("/oncall", protected, h.HandleOncall)
+	r.GET("/oncall/:name", protected, h.HandleOncall)
 
+	r.POST("/oncalljson", protected, h.HandleOncallJSON)
 	r.POST("/shiftsupdate", protected, h.HandleShiftUpdate)
 	r.POST("/shiftsgenerate", protected, h.HandleShiftGenerate)
 	r.POST("/generate", protected, h.HandleGenerate)
