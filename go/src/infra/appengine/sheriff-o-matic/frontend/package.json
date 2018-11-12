@@ -9,10 +9,14 @@
   "dependencies": {
     "bower-locker": "^1.0.7",
     "polylint": "^2.9.0",
+    "puppeteer": "^1.10.0",
+    "puppeteer-core": "^1.10.0",
+    "puppeteer-to-istanbul": "^1.2.2",
     "vulcanize": "~1.14.8"
   },
   "devDependencies": {
     "istanbul": "^0.4.4",
+    "nyc": "^13.1.0",
     "web-component-tester": "^5.0.0",
     "web-component-tester-istanbul": "https://github.com/t2ym/web-component-tester-istanbul/tarball/0.10.1"
   },
