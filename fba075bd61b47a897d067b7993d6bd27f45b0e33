@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "659973a6_20bb11bf",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973b1689_6142dc53",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e413884d_1235f1f4",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45808fe9_e731982b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e413884d_1235f1f4",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a3f284c_55e03a57",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad6c074_94527324",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eefe23d_a1b985f0",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10091834_bec18e5a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eefe23d_a1b985f0",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dec642a9_d32c4820",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Yeah , so do I .. Did install some package that supposedly did lit-html .. Does not seem to work though. :/",
+      "parentUuid": "7b863249_f6188eda",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a25347f_f6ff97b2",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a89da6_af1687d7",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-13T01:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a25347f_f6ff97b2",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
