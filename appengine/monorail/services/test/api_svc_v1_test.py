@@ -10,6 +10,7 @@ from mock import Mock, patch, ANY
 import os
 import unittest
 import webtest
+import logging
 
 from google.appengine.api import oauth
 from google.appengine.ext import testbed
@@ -22,6 +23,7 @@ from framework import exceptions
 from framework import permissions
 from framework import profiler
 from framework import template_helpers
+from proto import api_pb2_v1
 from proto import project_pb2
 from proto import tracker_pb2
 from search import frontendsearchpipeline
@@ -1056,7 +1058,6 @@ class MonorailApiTest(testing.EndpointsTestCase):
         comment_content=comment.content, is_description=None)
     self.assertEqual(response['author']['name'], 'requester@example.com')
     self.assertTrue(response['canDelete'])
-
 
   def testGroupsSettingsList_AllSettings(self):
     resp = self.call_api('groups_settings_list', self.request).json_body
