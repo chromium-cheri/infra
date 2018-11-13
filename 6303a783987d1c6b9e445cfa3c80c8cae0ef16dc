@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b420d1c7_93a5c7fc",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-13T13:48:58Z",
+      "side": 1,
+      "message": "Technically, it\u0027s possible for a cipd package to only be specified in a later task slice. Even more, different task slice could have different version! (That\u0027d be weird, but nothing is blocking this)\n\nI think this would warrant a comment, since it\u0027s not obvious.",
+      "revId": "6303a783987d1c6b9e445cfa3c80c8cae0ef16dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
