@@ -250,6 +250,7 @@ def update_build_async(req, ctx, _mask):
 
   For now, only update build steps.
   """
+  logging.debug('updating build %d', req.build.id)
   validate_build_token(req, ctx)
   if not (yield user.can_update_build_async()):
     raise StatusError(
