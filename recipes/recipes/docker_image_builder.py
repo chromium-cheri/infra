@@ -78,7 +78,7 @@ def RunSteps(api):
   api.step('Build image', ['/bin/bash', build_script])
 
   creds = api.service_account.from_credentials_json(
-      _CONTAINER_REGISTRY_CREDENTIAL_PATH)
+      _CONTAINER_REGISTRY_CREDENTIAL_PATH) if not api.runtime.is_luci else None
   api.docker.login(
       server='gcr.io', project='chromium-container-registry',
       service_account=creds)
