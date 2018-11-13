@@ -16,20 +16,47 @@ package frontend
 
 import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/clients"
 
+	"go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
 
+// GitilesFactory is a contsructor for a GerritClient
+type GitilesFactory func(c context.Context) (gitiles.GitilesClient, error)
+
 // PoolManagerServerImpl implements the fleet.PoolManagerServer interface.
-type PoolManagerServerImpl struct{}
+type PoolManagerServerImpl struct {
+	// GitilesFactory is an optional factory function for creating gitiles client.
+	//
+	// If GitilesFactory is nil, clients.NewGitilesClient is used.
+	GitilesFactory GitilesFactory
+}
+
+func (pms *PoolManagerServerImpl) newGitilesClient(c context.Context) (gitiles.GitilesClient, error) {
+	if pms.GitilesFactory != nil {
+		return pms.GitilesFactory(c)
+	}
+	return clients.NewGitilesClient(c)
+}
 
 // EnsurePoolHealthy implements the method from fleet.PoolManagerServer interface.
 func (pm *PoolManagerServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePoolHealthyRequest) (resp *fleet.EnsurePoolHealthyResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if !req.GetOptions().GetDryrun() {
+		return nil, status.Errorf(codes.Unimplemented, "Not implemented without options.dryrun")
+	}
+
+	// Get latest inventory file from gitiles
+	// Parse it into proto
+	// get DUTs filtered by selectors
+	// validate sanity requirements in the request about pool sizes
+	// pick DUTs to swap
+	// construct response with the plan
 	return nil, status.Errorf(codes.Unimplemented, "pool manager has no implementation yet")
 }
