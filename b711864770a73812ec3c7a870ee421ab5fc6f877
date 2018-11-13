@@ -16,6 +16,24 @@
       "revId": "b711864770a73812ec3c7a870ee421ab5fc6f877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0cab41_abfe6f84",
+        "filename": "appengine/monorail/search/test/searchpipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-13T18:05:42Z",
+      "side": 1,
+      "message": "Just one account would be the normal case, tested in testReplaceKeywordsWithUserIDs_Me().\nIf you meant to ask if one account does not exist, that should not affect this CL.  Each User object just has the IDs of linked accounts, and those IDs are passed through here, regardless of the account that the user ID refers to.  When the search is run, those IDs will match issues that specify those user IDs, again, regardless of whether the account exists or not.  When such results are finally displayed to the user, they should render as \"a deleted account\", which I believe already works.",
+      "parentUuid": "4cffc0eb_2b1ec5aa",
+      "revId": "b711864770a73812ec3c7a870ee421ab5fc6f877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
