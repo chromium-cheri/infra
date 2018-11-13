@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c18dd561_4099fbff",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-13T19:17:23Z",
+      "side": 1,
+      "message": "I\u0027d still prefer passing in issue_id for now: when deprecating FlakeAnalysisRequest, you\u0027ll need to update AnalyzeDetectedFlakeOccurrence anyway.\n\nEspecially if the change takes time or you are not going to working on it very soon.",
+      "parentUuid": "5d6d88c7_a0052c54",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "121ff3e1_11d8f370",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
         "patchSetId": 3
