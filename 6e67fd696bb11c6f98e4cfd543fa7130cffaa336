@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21d4d62a_70ddfcf2",
+        "filename": "appengine/findit/services/apis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T19:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa93d687_b297f0b9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8516bf5f_e80d427e",
         "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-13T00:43:48Z",
       "side": 1,
       "message": "Why not pass in issue_id as well? So that we only need to get each flake\u0027s issue once, instead multiple times",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6d88c7_a0052c54",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T19:05:43Z",
+      "side": 1,
+      "message": "Eventually, issue_id will have no place here, as it\u0027s stored in Flake\u0027s FlakeIssue. AnalyzeDetectedFlakeOCcurrence needs to make a FlakeAnalysisRequest which consumes bug_id/issue_id directly, but because we have Flake and FlakeOccurrence FlakeAnalysisRequest should actually be deprecated altogether (just not ready yet as that\u0027s a huge change)",
+      "parentUuid": "8516bf5f_e80d427e",
       "range": {
         "startLine": 372,
         "startChar": 6,
@@ -68,6 +116,30 @@
       "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e44efd_4f1857fc",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T19:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121ff3e1_11d8f370",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
