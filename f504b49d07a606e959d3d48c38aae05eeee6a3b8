@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82c655e5_d380264f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "I considered and rejected a wider service. atm, I don\u0027t see any other inventory management services related to *existing DUTs* being added except pool management.\n\nThere may be a bunch around deployment in the future that belong together. At that point, we can consider adding pool management to that service and deprecating this. But I don\u0027t think that\u0027s coming in a hurry, so don\u0027t want to design for unknown goals.",
+      "parentUuid": "e8a435db_f1210a13",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "956b3636_7bd2b998",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a693970_180d8862",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956b3636_7bd2b998",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5c4c91b7_07c96aef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "- we moved from using \u0027board\u0027 to \u0027model\u0027 for balance_pool, which is proof that we may not always use models.\n- we also have ad-hoc flags in balance_pool today that let us restrict the selected DUTs further (e.g. model:X AND phase:DVT). This selector is intended to filter for the whole set of DUTs to be used for pool balancing. Intent is not to balance all models / multiple models, but to allow restricting the allowed set of DUTs further. Hence dut_selector is not a repeated field, but it allows us to add more dimensions to filter on.\n\nIn what way is the response inadequate? The response tells us what DUTs were moved between pools. The response says nothing about how the set of DUTs under consideration was constructed -- that\u0027s specified via dut_selector here.",
+      "parentUuid": "82cce160_43371720",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecab8459_1df399af",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -64,6 +118,30 @@
       "writtenOn": "2018-10-31T19:42:57Z",
       "side": 1,
       "message": "I don\u0027t think a nested struct is worth it.  protobuf 3 defaults to optional so basically everything is an option/optional argument.\n\nThis makes the generated struct even more annoying to work with than protobuf structs already are vs native structs.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bddf10_47d8c3d7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Nack. It helps readability to keep the \"options\" that affect behaviour of the RPC (as opposed to the actual data arguments) together.",
+      "parentUuid": "ecab8459_1df399af",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "d1b83735_cb0265a2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35241a5_1a26f673",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6488182_b509d143",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -110,6 +212,24 @@
       "writtenOn": "2018-10-31T19:42:57Z",
       "side": 1,
       "message": "Since the request only allows 2 pools (target, spare), I think it makes more sense to say which two DUTs in the pools were swapped:\n\n message PoolSwap {\n  string swapped_out \u003d 1; // out of target pool\n  string swapped_in \u003d 1; // into target pool\n }",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ad5396_f422745f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Nack. There is no 1:1 correspondence between DUTs that were moved from target pool to spare pool and vice versa and I don\u0027t see why the API should claim there is.\n\nSome DUTs were moved in either direction and so the response says which were.\n\nAlso, this API response allows us to keep the response for a future method for resizing pools the same / similar. Currently balance_pool also has that functionality (via the -t flag), but I decided to not fold that into the same method here.",
+      "parentUuid": "c6488182_b509d143",
       "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "8a9c024e_a3aca845",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb57419c_8e9db13c",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e60862_1a5d7d60",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -153,6 +291,30 @@
       "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee0ed2d_dcf5a265",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-13T20:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e60862_1a5d7d60",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
