@@ -327,6 +327,7 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
   Returns a new `spec_pb2.Spec` with exactly one `create` message, or None if
   the original spec is not supported on the given platform.
   """
+  print "FLATTEN FOR %r" % platform
   spec = spec_pb2.Spec()
   spec.CopyFrom(orig_spec)
 
@@ -336,9 +337,11 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
   for create_msg in spec.create:
     plat_re = "^(%s)$" % (create_msg.platform_re or '.*')
     if not re.match(plat_re, platform):
+      print "NOT %r vs %r" % (plat_re, platform)
       continue
 
     if create_msg.unsupported:
+      print "UNSUPP"
       return None
 
     # We're going to apply this message to our resolved_create.
@@ -362,6 +365,8 @@ def _flatten_spec_pb_for_platform(orig_spec, platform):
 
   if not applied_any:
     return None
+
+  print "I GOT: %r", resolved_create
 
   # To make this create rule self-consistent instead of just having the last
   # platform_re to be applied.
