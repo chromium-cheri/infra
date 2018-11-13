@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dafeccdf_229c2cb2",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-11-13T00:35:04Z",
+      "side": 1,
+      "message": "Maybe even explicitly reference the style guide?\n\n\"\"\"\nNote that the style guide (https://chromium.googlesource.com/chromium/src/+/master/styleguide/styleguide.md#python and https://www.python.org/dev/peps/pep-0008/#id23) generally discourages wildcard imports.\n\"\"\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "7b9d47f5cdd0b54708d9c77ebdb6d5ac1129a38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
