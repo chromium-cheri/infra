@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "973b1689_6142dc53",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: It\u0027s usually more standard to have property names start with lowercase letters.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e413884d_1235f1f4",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: Remove?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad6c074_94527324",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: Maybe change this to console.error if this will stay.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eefe23d_a1b985f0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b863249_f6188eda",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: Consider indenting these past the ${ [I know: I wish lit-html had a linter too :(]",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a25347f_f6ff97b2",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotamember.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-13T01:39:22Z",
+      "side": 1,
+      "message": "Nit: I think these should be indented an extra level to be more readable.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "fba075bd61b47a897d067b7993d6bd27f45b0e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
