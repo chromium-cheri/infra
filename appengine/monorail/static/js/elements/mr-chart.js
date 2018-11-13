@@ -20,36 +20,51 @@ export default class MrChart extends HTMLElement {
     if (!this.projectName || !this.projectName.length) {
       throw new Error('Attribute `project-name` required.');
     }
-
-    const timestamps = this._makeTimestamps(DEFAULT_NUM_DAYS);
-    const indices = this._makeIndices(timestamps);
     this.values = [];
+    this.indices = [];
 
     // Attach DOM and initialize chart onto canvas.
     const shadowRoot = this.attachShadow({mode: 'open'});
-    shadowRoot.appendChild(this._makeTemplate().content.cloneNode(true));
+    shadowRoot.appendChild(this._template().content.cloneNode(true));
     const ctx = shadowRoot.getElementById('canvas').getContext('2d');
-    this.chart = new window.Chart(ctx, this._chartConfig(indices, this.values));
+    this.chart = new window.Chart(ctx, this._chartConfig(this.indices, this.values));
     this.progressBar = shadowRoot.querySelector('progress');
+    this.endDateInput = shadowRoot.getElementById('end-date');
 
-    this._fetchData(timestamps);
+    this.urlParams = new URLSearchParams(window.location.search);
+
+    const dateString = (new Date()).toISOString().substr(0, 10);
+    this.endDateInput.value = dateString;
+    this.endDateInput.addEventListener('change', () => {
+      this.values = [];
+      this._updateChartValues();
+      this._fetchData(this.endDateInput.value);
+      // TODO(CL): Change URL query param
+      // TODO(CL): Clean date by running it through a Date constructor
+      this.urlParams.set('end_date', this.endDateInput.value);
+      // IN THE MIDDLE OF DEBUGGING URL PARAM SETTING
+      const newUrl = `${location.protocol}//${location.host}${location.pathname}${this.urlParams.toString()}`
+      window.history.pushState({}, '', newUrl);
+    });
+
+    this._fetchData(dateString);
   }
 
   // Populate array of timestamps we want to fetch.
-  _makeTimestamps(numDaysBack) {
-    const endTimeSeconds = this._getEndTime();
+  _makeTimestamps(numDaysBack, endDateString) {
+    const endTimeSeconds = this._getEndTime(endDateString);
     const secondsInDay = 24 * 60 * 60;
     const timestampsChronological = [];
     for (let i = 0; i < numDaysBack; i++) {
       timestampsChronological.unshift(endTimeSeconds - (secondsInDay * i));
     }
-    return MrChart.sortInBisectOrder(timestampsChronological);
+    return timestampsChronological;
   }
 
   // Get the chart end time from either the URL or current time.
-  _getEndTime() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const endDateString = urlParams.get('end_date');
+  _getEndTime(endDateString=null) {
+    // TODO(CL): maybe do URL getting in construc
+    endDateString = endDateString || this.urlParams.get('end_date');
     let year, month, day;
     if (endDateString) {
       const splitEndDate = endDateString.split('-');
@@ -84,6 +99,7 @@ export default class MrChart extends HTMLElement {
     this._animationFrameRequested = true;
     window.requestAnimationFrame(() => {
       this.chart.data.datasets[0].data = this.values;
+      this.chart.data.labels = this.indices;
       this.chart.update();
 
       if (this.progressBar.value === 1) {
@@ -94,8 +110,13 @@ export default class MrChart extends HTMLElement {
     });
   }
 
-  async _fetchData(timestamps) {
+  // TODO(CL): Add unit tests for dateStr, other behavior
+  async _fetchData(endDateStr) {
     let numTimestampsLoaded = 0;
+    const timestampsChronological = this._makeTimestamps(DEFAULT_NUM_DAYS, endDateStr);
+    this.indices = this._makeIndices(timestampsChronological);
+    const timestamps = MrChart.sortInBisectOrder(timestampsChronological);
+
     const fetchPromises = timestamps.map(async (ts, index) => {
       const data = await this._fetchDataAtTimestamp(ts);
       this.values[index] = data.issues;
@@ -190,42 +211,40 @@ export default class MrChart extends HTMLElement {
     };
   }
 
-  _makeTemplate() {
-    const templateEl = document.createElement('template');
-    const div = document.createElement('div');
-    div.style.maxWidth = '800px';
-    div.style.margin = '0 auto';
+  _template() {
+    const tmpl = document.createElement('template');
+    // Warning: do not interpolate any variables into the below string.
+    // Also don't use innerHTML anywhere other than in this specific scenario.
+    tmpl.innerHTML = `
+      <style>
+        div {
+          max-width: 800px;
+          margin: 0 auto;
+        }
+        progress {
+          background-color: white;
+          border: 1px solid #666;
+        }
+        ::-webkit-progress-bar {
+          background-color: white;
+        }
+        progress::-webkit-progress-value {
+          transition: width 1s;
+          background-color: rgb(54, 162, 235);
+        }
+      </style>
+      <div>
+        <canvas id="canvas"></canvas>
 
-    const canvas = document.createElement('canvas');
-    canvas.id = 'canvas';
-
-    const progress = document.createElement('progress');
-    progress.value = 0.05;
-    progress.style.width = '100%';
-    progress.style.visibility = 'visible';
-
-    const styleSheet = document.createElement('style');
-    const css = `
-      progress {
-        background-color: white;
-        border: 1px solid #666;
-      }
-      ::-webkit-progress-bar {
-        background-color: white;
-      }
-      progress::-webkit-progress-value {
-        transition: width 1s;
-        background-color: rgb(54, 162, 235);
-      }
+        <label for="end-date">Choose end date:</label>
+        <progress value="0.05" style="width: 100%; visibility: visible;"></progress>
+        <input type="date"
+          id="end-date"
+          name="end-date"
+          value="">
+      </div>
     `;
-    styleSheet.appendChild(document.createTextNode(css));
-
-    div.appendChild(styleSheet);
-    div.appendChild(canvas);
-    div.appendChild(progress);
-    templateEl.content.appendChild(div);
-
-    return templateEl;
+    return tmpl;
   }
 
   static sortInBisectOrder(timestamps) {
