@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ee378a8_f86cae51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "There is no git cp... only git mv which this is the result of",
+      "parentUuid": "c4dd43c8_1bb924a2",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 69
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a0fb2b8_4b85124b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ca2b577941876b446ef3f23899a993498e04601c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1613c8c_8aa5089b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0fb2b8_4b85124b",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 77
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bdb7ea6c_68ce2a5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "There is no git cp",
+      "parentUuid": "690e758d_4b9116fb",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 84
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "808d3ee2_2923380d",
         "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
         "patchSetId": 3
@@ -94,6 +166,48 @@
     },
     {
       "key": {
+        "uuid": "c8c21135_16340f24",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "808d3ee2_2923380d",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 50
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306e2992_43e677dd",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11da3c6_7f533b45",
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ad010d1_4fbc3443",
         "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
         "patchSetId": 3
@@ -114,6 +228,30 @@
       "revId": "ca2b577941876b446ef3f23899a993498e04601c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3131dea_ae72e828",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T00:05:03Z",
+      "side": 1,
+      "message": "Not sure why this is the way it is from before, but I don\u0027t plan to change any functionality in this CL",
+      "parentUuid": "8ad010d1_4fbc3443",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 10
+      },
+      "revId": "ca2b577941876b446ef3f23899a993498e04601c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
