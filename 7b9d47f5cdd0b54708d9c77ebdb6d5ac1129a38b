@@ -22,6 +22,30 @@
       "revId": "7b9d47f5cdd0b54708d9c77ebdb6d5ac1129a38b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd225256_9e2d4cc2",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-13T14:01:16Z",
+      "side": 1,
+      "message": "That\u0027s a good point. The second link should be https://www.python.org/dev/peps/pep-0008/#imports",
+      "parentUuid": "dafeccdf_229c2cb2",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "7b9d47f5cdd0b54708d9c77ebdb6d5ac1129a38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
