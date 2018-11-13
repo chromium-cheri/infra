@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9fbc389_46047c54",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-13T20:56:19Z",
+      "side": 1,
+      "message": "Optionally this could just be `return [...]`",
+      "range": {
+        "startLine": 1077,
+        "startChar": 2,
+        "endLine": 1077,
+        "endChar": 15
+      },
+      "revId": "29bc1d455e668da056b97c4a16ed6c16846c21b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
