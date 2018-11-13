@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8466bbe_e9955949",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-11-13T14:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c647634_999f6b02",
+      "range": {
+        "startLine": 152,
+        "startChar": 48,
+        "endLine": 152,
+        "endChar": 50
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00efa5c0_f7a67e23",
         "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a0f6959_1e98be9e",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-11-13T14:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00efa5c0_f7a67e23",
+      "range": {
+        "startLine": 153,
+        "startChar": 26,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fba732c_261045af",
         "filename": "go/src/infra/tricium/functions/eslint/setup.py",
         "patchSetId": 3
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "171eacad_11d1fe1f",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-11-13T14:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fba732c_261045af",
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d11b496_ee7d0c50",
         "filename": "go/src/infra/tricium/functions/eslint/setup.py",
         "patchSetId": 3
@@ -76,6 +142,24 @@
       "writtenOn": "2018-11-10T00:16:37Z",
       "side": 1,
       "message": "Optional/unimportant: the requests library may be slightly better (http://docs.python-requests.org/en/master/)",
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0cc1607_808daac0",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-11-13T14:57:18Z",
+      "side": 1,
+      "message": "The code using either requests and urllib2 would be similar. I went with urllib2 as it comes packed with python so no worries to install requests as a dependency.",
+      "parentUuid": "6d11b496_ee7d0c50",
       "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -102,6 +186,30 @@
       "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50fe32b_792e6dc3",
+        "filename": "go/src/infra/tricium/functions/eslint/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-11-13T14:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a31ea7_428945ba",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "bc5ba941a7faba9cdba0bf62cd951331305f5c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
