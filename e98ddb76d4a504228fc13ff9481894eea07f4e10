@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc3f0f71_edffab7a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "odd uppercase y",
+      "range": {
+        "startLine": 59,
+        "startChar": 43,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae523ad7_17ebb473",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "Does it report the total number of DUTs or simply the number of DUTs respecting dut_selector?",
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1ef612_e6741146",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/pool_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "local imports after external libs",
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "95ea48cf_6944ae86",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82c655e5_d380264f",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "956b3636_7bd2b998",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "ab858ffb_efbe3f68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "Sorry, it also took me a long time to figure out what I was saying.\n\nThe current balance_pool allows you to say, balance_pool cq suites for example, which is equivalent to issuing multiple EnsurePoolHealthy RPC calls, for each model.  It is NOT equivalent to issuing a single EnsurePoolHealthy RPC call without a dut_selector.\n\nIt does not make sense to call EnsurePoolHealthy without at least a model dut_selector, because (assuming I understand the semantics correctly) that would cause use to balance pools indiscriminate of models.  e.g. if cq needs 100 DUTs total, we may well leave 100 coral DUTs in cq and move every other model DUTs into suites, as far as EnsurePoolHealthy is concerned, it did its job.\n\nSo the model dimension is \"privileged\" when it comes to pool balancing.\n\nThe current API is possibly sufficient, but it feels dangerous, or its semantics need to be clarified.  What exactly would an EnsurePoolHealthy call without dut_selector do?",
+      "parentUuid": "5c4c91b7_07c96aef",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecab8459_1df399af",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 2
@@ -151,6 +187,30 @@
       "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50310ec0_fc49bbaf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4bddf10_47d8c3d7",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +293,24 @@
       "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1181eb94_6569499c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-13T23:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3ad5396_f422745f",
+      "revId": "f504b49d07a606e959d3d48c38aae05eeee6a3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
