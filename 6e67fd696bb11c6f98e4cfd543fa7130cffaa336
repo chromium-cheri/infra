@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa93d687_b297f0b9",
+        "filename": "appengine/findit/services/apis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-13T00:43:48Z",
+      "side": 1,
+      "message": "Args need to update",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8516bf5f_e80d427e",
+        "filename": "appengine/findit/services/flake_detection/flake_report_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-13T00:43:48Z",
+      "side": 1,
+      "message": "Why not pass in issue_id as well? So that we only need to get each flake\u0027s issue once, instead multiple times",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121ff3e1_11d8f370",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-13T00:43:48Z",
+      "side": 1,
+      "message": "flake_key",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "6e67fd696bb11c6f98e4cfd543fa7130cffaa336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
