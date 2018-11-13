@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66b79366_9a7eb81e",
+        "filename": "appengine/findit/services/flake_failure/test/flake_bug_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T19:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d95af01_6ae8c95e",
+      "revId": "9248d5fb298a8968ad017b00f5e505c397ceb948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b07a8bd_d3141316",
+        "filename": "appengine/findit/services/flake_reporting/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-13T19:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb269470_4895f730",
+      "revId": "9248d5fb298a8968ad017b00f5e505c397ceb948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
