@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df287d33_f7026f6c",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-13T02:02:49Z",
+      "side": 1,
+      "message": "I agree this is starting to get unweildly. At the very least it will make sense over time to segment into different files based on what actions are being done.\n\nAlso... we might benefit from looking into async best practices. We could certainly write our own helpers to reduce boilerplate in this file but someone else may have good ideas we can learn from. Are we using Thunks at the moment?",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83e505e_72748a4d",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-13T02:02:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027d make a big difference here, but this doc shows a common pattern for reducing reducer boilerplate: https://redux.js.org/recipes/reducingboilerplate#generating-reducers. I\u0027ve liked it in the past.\n\nI think it would make each of these blocks look like\n\n[actionType.FETCH_COMMENT_REFERENCES_START]: (state, action) \u003d\u003e {\n   return {\n       ...state,\n       fetchCommentReferencesError: null,\n       fetchingCommentReferences: true,\n   }; \n}\n\nIt does move towards a more functional approach.\n\nI\u0027m not sure the shape of the data in this redux store, but certainly as we go towards a huge one for a SPA we\u0027ll want to combine reducers and not have them all in one file: https://redux.js.org/recipes/structuringreducers/usingcombinereducers",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
