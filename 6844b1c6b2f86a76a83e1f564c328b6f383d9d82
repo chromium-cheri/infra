@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcbefe5b_0f6df8ef",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-13T00:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a265182_90d0928f",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "6844b1c6b2f86a76a83e1f564c328b6f383d9d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e524726_4746982d",
         "filename": "appengine/monorail/static/js/elements/mr-chart.js",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "6844b1c6b2f86a76a83e1f564c328b6f383d9d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1230442_62698a1e",
+        "filename": "appengine/monorail/static/js/elements/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-13T00:26:40Z",
+      "side": 1,
+      "message": "I spent a bit on this previously but just tried again and got it working!",
+      "parentUuid": "0e524726_4746982d",
+      "revId": "6844b1c6b2f86a76a83e1f564c328b6f383d9d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
