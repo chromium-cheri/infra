@@ -71,6 +71,13 @@ var defaultGitRetryRegexpSource = []string{
 
 	// b/110032771
 	`Revision .* of patch set \d+ does not match refs/changes`,
+
+	// crbug.com/850130 & crbug.com/898208
+	`fatal: remote error: Git repository not found`,
+	`error: RPC failed; curl 18 transfer closed`,
+	`fatal: The remote end hung up upon initial contact`,
+	`fatal: unable to access`,
+	`fatal: remote error: Access denied to`,
 }
 
 // DefaultGitRetryRegexp is the set of default transient regular expressions to
