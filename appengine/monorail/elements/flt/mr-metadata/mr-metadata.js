@@ -46,6 +46,10 @@ class MrMetadata extends MetadataMixin(ReduxMixin(Polymer.Element)) {
         type: String,
         statePath: 'projectName',
       },
+      blockerReferences: {
+        type: Object,
+        statePath: 'blockerReferences',
+      },
       role: {
         type: String,
         value: 'table',
@@ -107,6 +111,22 @@ class MrMetadata extends MetadataMixin(ReduxMixin(Polymer.Element)) {
     return fieldDefs.filter((fd) => {
       return !(fd.fieldRef.fieldName in fieldGroupMap);
     });
+  }
+
+  _makeIssueStrKey(issueRef) {
+    return `${issueRef.projectName}:${issueRef.localId}`;
+  }
+
+  _getIssueForRef(blockerReferences, issueRef) {
+    const key = this._makeIssueStrKey(issueRef);
+    if (!blockerReferences || !blockerReferences.has(key)) return issueRef;
+    return blockerReferences.get(key).issue;
+  }
+
+  _getIsClosedForRef(blockerReferences, issueRef) {
+    const key = this._makeIssueStrKey(issueRef);
+    if (!blockerReferences || !blockerReferences.has(key)) return false;
+    return blockerReferences.get(key).isClosed;
   }
 
   _fieldIsHidden(fieldValueMap, fieldDef) {
