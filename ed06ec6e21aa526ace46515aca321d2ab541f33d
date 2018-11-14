@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b88bcf6d_785150d7",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T18:41:03Z",
+      "side": 0,
+      "message": "I plan to handle this when remove the fields from data model.",
+      "parentUuid": "1b05b71e_150111d8",
+      "revId": "ed06ec6e21aa526ace46515aca321d2ab541f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9194b48_a60c7133",
         "filename": "appengine/findit/index.yaml",
         "patchSetId": 6
