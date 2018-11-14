@@ -8,6 +8,7 @@ from gae_libs.handlers.base_handler import Permission
 from libs import time_util
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
+from services.flake_issue_util import GetFlakeIssue
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
@@ -17,8 +18,9 @@ _MIN_IMPACTED_CLS_WEEKLY = 3
 def _GetFlakesByTestFilter(test_name, luci_project):
   """Gets flakes by test name, then sorts them by occurrences."""
   test_suite_search = False
-  flakes = Flake.query(Flake.normalized_test_name == Flake.NormalizeTestName(
-      test_name)).filter(Flake.luci_project == luci_project).fetch()
+  flakes = Flake.query(
+      Flake.normalized_test_name == Flake.NormalizeTestName(test_name)).filter(
+          Flake.luci_project == luci_project).fetch()
 
   if not flakes:
     # It's possible that the test_name is actually test suite.
@@ -114,8 +116,8 @@ class RankFlakes(BaseHandler):
     for flake in flakes:
       flake_dict = flake.to_dict()
 
-      if flake.flake_issue_key:
-        flake_issue = flake.flake_issue_key.get()
+      flake_issue = GetFlakeIssue(flake)
+      if flake_issue:
         flake_dict['flake_issue'] = flake_issue.to_dict()
         flake_dict['flake_issue']['issue_link'] = FlakeIssue.GetLinkForIssue(
             flake_issue.monorail_project, flake_issue.issue_id)
@@ -134,8 +136,8 @@ class RankFlakes(BaseHandler):
             cursor,
         'n':
             page_size if page_size != _DEFAULT_PAGE_SIZE else '',
-        'luci_project': (luci_project
-                         if luci_project != _DEFAULT_LUCI_PROJECT else ''),
+        'luci_project': (
+            luci_project if luci_project != _DEFAULT_LUCI_PROJECT else ''),
         'test_filter':
             test_filter,
         'order_by':
