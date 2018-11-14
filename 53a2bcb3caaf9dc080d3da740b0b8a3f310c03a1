@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "adf560ce_0b135a23",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-14T02:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c5aa38_6607611e",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "53a2bcb3caaf9dc080d3da740b0b8a3f310c03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c0f255e_83ca9ce3",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "80c745dd_95ab6219",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-14T02:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0f255e_83ca9ce3",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "53a2bcb3caaf9dc080d3da740b0b8a3f310c03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796a8959_d803eb5f",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-13T22:17:27Z",
       "side": 1,
       "message": "Since it looks shiftOnCall only returns one table cell per user: Can this be simplified? You might be able to use divs (maybe with flexbox) to get the formating you want here.",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 20
+      },
+      "revId": "53a2bcb3caaf9dc080d3da740b0b8a3f310c03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bdce45_91a2f75b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-14T02:41:19Z",
+      "side": 1,
+      "message": "Yay, first I heard about flexbox .. :) .. Nice one, thx!.",
+      "parentUuid": "796a8959_d803eb5f",
       "range": {
         "startLine": 184,
         "startChar": 12,
