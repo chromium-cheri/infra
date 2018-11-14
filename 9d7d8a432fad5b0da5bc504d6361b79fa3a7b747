@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7af202e_478fe562",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-14T17:01:57Z",
+      "side": 1,
+      "message": "Are there clients that WANT full body back?\n\nMaybe UpdateBuildResponse should just have \u0027id\u0027 and nothing else, and no need for field masks. Because it looks like you\u0027ve found a problem for your FieldMask solution :)",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "9d7d8a432fad5b0da5bc504d6361b79fa3a7b747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
