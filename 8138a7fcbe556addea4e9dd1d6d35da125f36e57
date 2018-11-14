@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6abb9638_307a91ca",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-14T04:40:28Z",
+      "side": 1,
+      "message": "Updating this, since people have still been using the old templates and we will probably need to migrate some more issues.",
+      "revId": "8138a7fcbe556addea4e9dd1d6d35da125f36e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88af4c7c_859e89b9",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-14T04:40:28Z",
+      "side": 1,
+      "message": "This was not caught because the tests below were bad.",
+      "revId": "8138a7fcbe556addea4e9dd1d6d35da125f36e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de14ac9a_2f55b514",
+        "filename": "appengine/monorail/tracker/test/fltconversion_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-14T04:40:28Z",
+      "side": 1,
+      "message": "I used the wrong copy type.\ncopy.copy references original\u0027s nested values, keeping issue.field_values/labels synced.",
+      "revId": "8138a7fcbe556addea4e9dd1d6d35da125f36e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
