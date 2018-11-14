@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b2046797_78fd233e",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T02:50:09Z",
+      "side": 1,
+      "message": "Thanks for taking a look! I\u0027ll dig around to see if I can find some best practices. We\u0027re not currently using Thunks - at the time I set this up, I figured we could use plain functions to serve the purpose of async action creators until the time came that we felt like we needed Thunk. Perhaps now is that time?",
+      "parentUuid": "df287d33_f7026f6c",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f83e505e_72748a4d",
         "filename": "appengine/monorail/elements/redux/redux-mixin.html",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-13T02:02:49Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027d make a big difference here, but this doc shows a common pattern for reducing reducer boilerplate: https://redux.js.org/recipes/reducingboilerplate#generating-reducers. I\u0027ve liked it in the past.\n\nI think it would make each of these blocks look like\n\n[actionType.FETCH_COMMENT_REFERENCES_START]: (state, action) \u003d\u003e {\n   return {\n       ...state,\n       fetchCommentReferencesError: null,\n       fetchingCommentReferences: true,\n   }; \n}\n\nIt does move towards a more functional approach.\n\nI\u0027m not sure the shape of the data in this redux store, but certainly as we go towards a huge one for a SPA we\u0027ll want to combine reducers and not have them all in one file: https://redux.js.org/recipes/structuringreducers/usingcombinereducers",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e09376_59967ad3",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T02:50:09Z",
+      "side": 1,
+      "message": "Thanks! I like the generating reducers pattern and want to try that out soon. Agreed on splitting this into multiple files. I\u0027ll think a bit about which lines we\u0027ll want to split the reducers along.",
+      "parentUuid": "f83e505e_72748a4d",
       "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
