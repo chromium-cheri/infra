@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724f2183_1f0ed97d",
+        "filename": "appengine/monorail/elements/mr-bug-link/mr-bug-link.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-14T19:59:22Z",
+      "side": 1,
+      "message": "_hideProjectName is going to True for the monorail issues blockedon 43 and and blocking 13 for the chromium issue:\nhttps://18969-dbcee7f-tainted-zhangtiff-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d622468\n\nis that expected?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "868a7163fd1ba58f2be87b4e707f92353f8a13dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfeda6f1_a8173b5a",
+        "filename": "appengine/monorail/elements/mr-bug-link/mr-bug-link.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-11-14T19:59:22Z",
+      "side": 1,
+      "message": "nit: mainProjectName, issueProjectName?\nor anything that says these are project names.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "868a7163fd1ba58f2be87b4e707f92353f8a13dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
