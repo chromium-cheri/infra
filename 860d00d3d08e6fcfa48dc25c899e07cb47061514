@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b5f4e74_a4dbc58e",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "Wrong indent?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092aa6b3_15a76b37",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "Same here, should these have same indents as \u003cstyle\u003e?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a7f4cb_9e4dae60",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "Impacted CLs?",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bad13d_cdf6e4d4",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "From the legend, it\u0027s pretty clear that blue stands for occurrences and red stands for cls, maybe the labels here are unnecessary, wdyt?",
+      "range": {
+        "startLine": 84,
+        "startChar": 44,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5153ae_d6eacb4a",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank-flake-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "Should these be sorted alphabetically?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 75
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34417536_439b99f6",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-14T18:13:58Z",
+      "side": 1,
+      "message": "Is this newline still necessary?",
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
