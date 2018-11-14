@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3beebeb1_e7e95328",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T22:11:08Z",
+      "side": 1,
+      "message": "To my knowledge, Thunks is still pretty widely used. I\u0027m happy to use them for now and adjust our approach later if we need.",
+      "parentUuid": "7eee9dab_bf285d05",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f83e505e_72748a4d",
         "filename": "appengine/monorail/elements/redux/redux-mixin.html",
         "patchSetId": 2
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "The most common pattern I\u0027ve seen is that your state is an object and the reducers are split to have completely separate sub objects. So if you had a state like: \n\n{\n    auth: ...,\n    settings: ...,\n    query: ...,\n    foo: ...,\n}\n\nThen you\u0027d end up with a separate reducer / reducer file that you were combining for each of \"auth\", \"settings\", \"query\", and \"foo\". If you understand your state then it\u0027s easy to find reducers and this pattern makes it very easy to ensure that two reducers don\u0027t have weird interactions with the same part of the state tree. \n\nThough this then makes the big question... what\u0027s the best organization for our state.",
       "parentUuid": "d3e09376_59967ad3",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0df4a5db_c1660b62",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T22:11:08Z",
+      "side": 1,
+      "message": "I want to write a frontend architecture design doc for the Monorail SPA soon (after doing some rough tests of how Monorail will look with lit-element). That would be a good place to discuss the ideal shape of Monorail\u0027s Redux state, I think.",
+      "parentUuid": "57a110b8_31ec58de",
       "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

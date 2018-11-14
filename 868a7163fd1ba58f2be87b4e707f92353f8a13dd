@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d7b8744_1f0db445",
+        "filename": "appengine/monorail/elements/mr-bug-link/mr-bug-link.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T22:11:08Z",
+      "side": 1,
+      "message": "I misstyped projectName when passing it into this component, which caused this bug. Thanks for catching it! I updated it in this demo: https://19012-fd7a5e0-tainted-zhangtiff-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d622468",
+      "parentUuid": "724f2183_1f0ed97d",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "868a7163fd1ba58f2be87b4e707f92353f8a13dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfeda6f1_a8173b5a",
         "filename": "appengine/monorail/elements/mr-bug-link/mr-bug-link.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "868a7163fd1ba58f2be87b4e707f92353f8a13dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "735b8792_63f65b3d",
+        "filename": "appengine/monorail/elements/mr-bug-link/mr-bug-link.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-14T22:11:08Z",
+      "side": 1,
+      "message": "Changed this to be mainProjectName and issueProjectName",
+      "parentUuid": "cfeda6f1_a8173b5a",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "868a7163fd1ba58f2be87b4e707f92353f8a13dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
