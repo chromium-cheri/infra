@@ -12,7 +12,7 @@
 import MrChart from '../../static/js/elements/mr-chart.js';
 import '../../bower_components/chopsui/prpc-client.js';
 
-suite('basic tests', function() {
+suite('MrChart', function() {
   let element;
 
   setup(function() {
@@ -37,6 +37,7 @@ suite('basic tests', function() {
     });
     // Stub RAF to execute immediately.
     sinon.stub(window, 'requestAnimationFrame', (func) => func());
+    window.location.search = '';
 
     window.prpcClient = new window.chops.rpc.PrpcClient();
     element = fixture('basic');
@@ -47,31 +48,95 @@ suite('basic tests', function() {
     window.requestAnimationFrame.restore();
   });
 
-  test('sets this.projectname', () => {
-    assert.equal(element.projectName, 'rutabaga');
+  suite('constructor', function() {
+    test('sets this.projectname', () => {
+      assert.equal(element.projectName, 'rutabaga');
+    });
+
+    test('sends data request after instantiation', () => {
+      assert.equal(window.fetch.getCalls().length, 30);
+    });
+
+    /*
+    test('uses end_date URL param if available', () => {
+      sinon.stub(MrChart, 'getSearchParams');
+      const searchParams = new URLSearchParams();
+      searchParams.set('end_date', '2018-11-03');
+      MrChart.getSearchParams.returns(searchParams);
+
+      const expectedTimestamp = Math.round(new Date(
+        Date.UTC(2018, 10, 3, 23, 59, 59)).getTime() / 1e3);
+      assert.equal(expectedTimestamp, 1541289599, 'Time sanity check.');
+
+      window.fetch.reset();
+
+      element = fixture('basic');
+      let body = JSON.parse(window.fetch.getCall(0).args[1].body);
+
+      assert.equal(body.timestamp, 1541289599);
+
+      body = JSON.parse(window.fetch.getCall(29).args[1].body);
+      assert.equal(body.timestamp, 1541289599);
+
+      MrChart.getSearchParams.restore();
+    });
+    */
+
+    test('progress bar shown initially, updated after data', async () => {
+      assert.equal(element.progressBar.style.visibility, 'visible');
+      assert.equal(element.progressBar.value, 0.05);
+      /*
+      // TODO redo
+      await element._fetchData([12345678]);
+
+      assert.equal(element.progressBar.style.visibility, 'hidden');
+      assert.equal(element.progressBar.value, 1);
+      */
+    });
   });
 
-  test('sends data request after instantiation', () => {
-    assert.equal(window.fetch.getCalls().length, 14);
-  });
 
-  test('sortInBisectOrder orders first, last, median recursively', function() {
-    assert.deepEqual(MrChart.sortInBisectOrder([]), []);
-    assert.deepEqual(MrChart.sortInBisectOrder([9]), [9]);
-    assert.deepEqual(MrChart.sortInBisectOrder([8, 9]), [8, 9]);
-    assert.deepEqual(MrChart.sortInBisectOrder([7, 8, 9]), [7, 9, 8]);
-    assert.deepEqual(
-      MrChart.sortInBisectOrder([1, 2, 3, 4, 5]), [1, 5, 3, 2, 4]);
-  });
+  suite('static methods', () => {
 
-  test('progress bar shown initially, updated after data', async () => {
-    assert.equal(element.progressBar.style.visibility, 'visible');
-    assert.equal(element.progressBar.value, 0.05);
+    suite('getEndDate', () => {
 
-    await element._fetchData([12345678]);
+      setup(() => {
+        sinon.stub(MrChart, 'getSearchParams');
+      });
 
-    assert.equal(element.progressBar.style.visibility, 'hidden');
-    assert.equal(element.progressBar.value, 1);
+      teardown(() => {
+        MrChart.getSearchParams.restore();
+      });
+
+      test('returns end date if in URL params', function() {
+        const searchParams = new URLSearchParams();
+        searchParams.set('end_date', '2018-11-03');
+        MrChart.getSearchParams.returns(searchParams);
+
+        const expectedDate = new Date(Date.UTC(2018, 10, 3, 23, 59, 59));
+        // Time sanity check.
+        assert.equal(Math.round(expectedDate.getTime() / 1e3), 1541289599);
+
+        const actual = MrChart.getEndDate();
+        assert.equal(actual.getTime(), expectedDate.getTime())
+      });
+
+      test('returns current date if not in URL params', function() {
+        // TODO(CL) Mock time and write this
+      });
+    });
+
+    suite('sortInBisectOrder', () => {
+      test('orders first, last, median recursively', function() {
+        assert.deepEqual(MrChart.sortInBisectOrder([]), []);
+        assert.deepEqual(MrChart.sortInBisectOrder([9]), [9]);
+        assert.deepEqual(MrChart.sortInBisectOrder([8, 9]), [8, 9]);
+        assert.deepEqual(MrChart.sortInBisectOrder([7, 8, 9]), [7, 9, 8]);
+        assert.deepEqual(
+          MrChart.sortInBisectOrder([1, 2, 3, 4, 5]), [1, 5, 3, 2, 4]);
+      });
+    });
+
   });
 });
 </script>
