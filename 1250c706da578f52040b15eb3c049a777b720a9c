@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9126fda8_b3d264f5",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-14T23:38:27Z",
+      "side": 1,
+      "message": "why not empty.Empty?\n\nI think it is alright to modify *.proto at this point, since API hasn\u0027t been released yet.",
+      "range": {
+        "startLine": 302,
+        "startChar": 19,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "1250c706da578f52040b15eb3c049a777b720a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
