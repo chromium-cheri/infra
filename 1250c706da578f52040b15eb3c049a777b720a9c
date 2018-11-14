@@ -22,6 +22,30 @@
       "revId": "1250c706da578f52040b15eb3c049a777b720a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7cbc20_1eaf4c66",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-14T23:54:38Z",
+      "side": 1,
+      "message": "i just tried, it is a bit a PITA now. If it returns Empty, then UpdateBuildRequest.fields does not make sense, so it should go. This requires kitchen, otherwise buildbucket server will start rejecting those requests.\n\nlet\u0027s just leave it as is. Maybe one day we will want to return a build",
+      "parentUuid": "9126fda8_b3d264f5",
+      "range": {
+        "startLine": 302,
+        "startChar": 19,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "1250c706da578f52040b15eb3c049a777b720a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
