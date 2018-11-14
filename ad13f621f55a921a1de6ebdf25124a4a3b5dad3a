@@ -22,6 +22,30 @@
       "revId": "ad13f621f55a921a1de6ebdf25124a4a3b5dad3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e607550_e2ea742f",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-11-14T17:18:43Z",
+      "side": 1,
+      "message": "ok, not in this CL. There callsites that were not updated in this CL",
+      "parentUuid": "97f487df_3161ea25",
+      "range": {
+        "startLine": 368,
+        "startChar": 15,
+        "endLine": 368,
+        "endChar": 52
+      },
+      "revId": "ad13f621f55a921a1de6ebdf25124a4a3b5dad3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
