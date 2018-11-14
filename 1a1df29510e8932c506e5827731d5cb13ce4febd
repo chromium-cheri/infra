@@ -22,6 +22,30 @@
       "revId": "1a1df29510e8932c506e5827731d5cb13ce4febd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5623829_ec7e4662",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-14T21:39:19Z",
+      "side": 1,
+      "message": "After some investigation and discussion with liaoyuke@ it\u0027s better to leave this as is, as things will break due to the computed property in test_suite_name if we do it the same way as WfAnalysis etc.",
+      "parentUuid": "a7f37202_0acdf6fe",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 12
+      },
+      "revId": "1a1df29510e8932c506e5827731d5cb13ce4febd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
