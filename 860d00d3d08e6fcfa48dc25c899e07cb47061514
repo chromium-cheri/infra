@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d28bed5a_55cb6e15",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5f4e74_a4dbc58e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "092aa6b3_15a76b37",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145c8bfd_492f92af",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092aa6b3_15a76b37",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e564579_642c5d46",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a7f4cb_9e4dae60",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16bad13d_cdf6e4d4",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-14T18:13:58Z",
       "side": 1,
       "message": "From the legend, it\u0027s pretty clear that blue stands for occurrences and red stands for cls, maybe the labels here are unnecessary, wdyt?",
+      "range": {
+        "startLine": 84,
+        "startChar": 44,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92bf29d1_ce661fb1",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Added this for accessibility.",
+      "parentUuid": "16bad13d_cdf6e4d4",
       "range": {
         "startLine": 84,
         "startChar": 44,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "af217204_7c0bc7fd",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank-flake-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5153ae_d6eacb4a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 75
+      },
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34417536_439b99f6",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 2
@@ -131,6 +251,24 @@
       "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baa5675_a48cbf58",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-14T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34417536_439b99f6",
+      "revId": "860d00d3d08e6fcfa48dc25c899e07cb47061514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
