@@ -5,6 +5,7 @@
 DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
+  'recipe_engine/context',
   'recipe_engine/path',
   'recipe_engine/platform',
   'recipe_engine/step',
@@ -28,10 +29,18 @@ def RunSteps(api):
       'appengine', 'monorail')
   api.wct.run(monorail_test_path, 'elements/test', 'Monorail WCT Tests')
 
-  som_test_path = api.path['checkout'].join(
-      'go', 'src', 'infra', 'appengine', 'sheriff-o-matic', 'frontend')
-  api.wct.run(som_test_path, 'test/', 'SoM WCT Tests')
+  node_path = api.path['start_dir'].join('packages', 'bin')
+  env = {
+      'PATH': self.m.path.pathsep.join([str(node_path), '%(PATH)s'])
+  }
+  with api.context(env=env):
+    api.step('run-test.js', ['node', 'run-test.js'])
 
+  #som_test_path = api.path['checkout'].join(
+  #    'go', 'src', 'infra', 'appengine', 'sheriff-o-matic', 'frontend')
+  #api.wct.run(som_test_path, 'test/', 'SoM WCT Tests')
+
+  
 
 def GenTests(api):
   yield api.test('basic')
