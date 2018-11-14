@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7eee9dab_bf285d05",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-14T17:57:27Z",
+      "side": 1,
+      "message": "A year or two ago Thunks were for basic async and if you got complicated it was best to move to something like redux-saga or redux-observable. But I think the best practice is moving. Saga\u0027s are great, but basically their own mini language everyone has to learn. It\u0027s digging into what the community thinks is best these days. I haven\u0027t kept up, but I could ask some friends if you want later. Just let me know.",
+      "parentUuid": "b2046797_78fd233e",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f83e505e_72748a4d",
         "filename": "appengine/monorail/elements/redux/redux-mixin.html",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a110b8_31ec58de",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-14T17:57:27Z",
+      "side": 1,
+      "message": "The most common pattern I\u0027ve seen is that your state is an object and the reducers are split to have completely separate sub objects. So if you had a state like: \n\n{\n    auth: ...,\n    settings: ...,\n    query: ...,\n    foo: ...,\n}\n\nThen you\u0027d end up with a separate reducer / reducer file that you were combining for each of \"auth\", \"settings\", \"query\", and \"foo\". If you understand your state then it\u0027s easy to find reducers and this pattern makes it very easy to ensure that two reducers don\u0027t have weird interactions with the same part of the state tree. \n\nThough this then makes the big question... what\u0027s the best organization for our state.",
+      "parentUuid": "d3e09376_59967ad3",
+      "revId": "dd2a858ca5f91d5acca97abfe466284f6e02ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
