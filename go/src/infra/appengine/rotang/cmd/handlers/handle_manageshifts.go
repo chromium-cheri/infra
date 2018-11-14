@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
+	"context"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
