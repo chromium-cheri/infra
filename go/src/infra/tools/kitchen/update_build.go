@@ -113,7 +113,7 @@ func (b *buildUpdater) updateBuild(ctx context.Context, annBytes []byte) error {
 // parseRequest converts a binary-serialized annotation proto to an UpdateBuild
 // RPC request.
 // The returned request only attempts to update steps and output properties
-// and asks no build fields in response.
+// and asks almost no build fields in response.
 func (b *buildUpdater) parseRequest(ctx context.Context, annBytes []byte) (*buildbucketpb.UpdateBuildRequest, error) {
 	ann := &milo.Step{}
 	if err := proto.Unmarshal(annBytes, ann); err != nil {
@@ -144,8 +144,12 @@ func (b *buildUpdater) parseRequest(ctx context.Context, annBytes []byte) (*buil
 				"build.output.properties",
 			},
 		},
-		// minimize output by asking nothing back.
-		Fields: &field_mask.FieldMask{},
+		// Minimize output using field mask.
+		Fields: &field_mask.FieldMask{
+			// Empty Paths is interpreted as "include everything", so
+			// specify only id.
+			Paths: []string{"id"},
+		},
 	}, nil
 }
 
