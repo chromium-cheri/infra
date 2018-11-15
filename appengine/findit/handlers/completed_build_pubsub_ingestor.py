@@ -53,6 +53,27 @@ class CompletedBuildPubsubIngestor(BaseHandler):
     # notification by returning 200, and prevent pubsub from retrying it.
 
 
+def _HandleCodeCoverageBuilds(build, properties):  # pragma: no cover
+  """Schedules a taskqueue task to process the code coverage data."""
+  if (build.luci_project != 'chromium'
+      or not (build.builder.bucket == 'ci' and
+           build.builder.builder == 'linux-code-coverage')
+      or not (build.builder.bucket == 'try' and
+              build.builder.builder == 'linux-coverage-rel')):
+    return
+
+  coverage_metadata_gs = properties.get('coverage_metadata_gs')
+  if not coverage_metadata_gs:
+    logging.info('coverage_metadata_gs not available in %r', build.builder)
+    return
+
+  taskqueue.add(
+      url='/coverage/task/process-data',
+      payload=json.dumps({'build_id': build.id}),
+      target=appengine_util.GetTargetNameForModule('code-coverage'),
+      queue_name='code-coverage-process-data')
+
+
 def _DecodeSwarmingHashesPropertyName(prop):
   """Extracts ref, commit position and patch status from property name.
 
@@ -86,6 +107,9 @@ def _IngestProto(build_id):
 
   # Convert the Struct to standard dict, to use .get, .iteritems etc.
   properties = dict(properties_struct.items())
+
+  # TODO: revert.
+  _HandleCodeCoverageBuilds(build, properties)
 
   swarm_hashes_properties = {}
   for k, v in properties.iteritems():
