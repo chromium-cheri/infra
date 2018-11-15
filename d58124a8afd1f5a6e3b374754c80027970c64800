@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb23c61_ba17bfff",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-15T19:35:00Z",
+      "side": 1,
+      "message": "In this case, should we reset the score to zero?",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "d58124a8afd1f5a6e3b374754c80027970c64800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
