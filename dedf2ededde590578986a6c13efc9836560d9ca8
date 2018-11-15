@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8acf20ec_d8d046a6",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T21:59:11Z",
+      "side": 1,
+      "message": "I\u0027m fully convinced to go as is, thank you very much for good write up -- it\u0027s my pleasure to fix my mental bugs.",
+      "parentUuid": "4de9c53c_3aa0d32d",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5aaa810_358e1f19",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 3
