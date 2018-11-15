@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 """Logic for all confidence score-related operations."""
 
+from google.appengine.ext import ndb
+
 from libs.math import statistics
 from services import math_util
 from services.flake_failure import confidence
@@ -11,7 +13,7 @@ from services.flake_failure import data_point_util
 from services.flake_failure import pass_rate_util
 
 
-def CalculateCulpritConfidenceScore(analysis, culprit_commit_position):
+def CalculateCulpritConfidenceScore(analysis_urlsafe_key):
   """Gets a confidence score for a suspected commit position.
 
     Heuristics for confidence score:
@@ -22,30 +24,36 @@ def CalculateCulpritConfidenceScore(analysis, culprit_commit_position):
 
   Args:
     analysis (MasterFlakeAnalysis): The analysis to determine confidence for.
-    culprit_commit_position (int): The suspected commit position that flakiness
-      was determined to have started in. Can be None if not identified.
 
   Returns:
     Float between 0 and 1 representing confidence in the culprit commit
         position, or None if not found.
   """
-  if culprit_commit_position is None:
+  analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
+  assert analysis, 'Analysis unexpectedly missing!'
+
+  culprit = (
+      ndb.Key(urlsafe=analysis.culprit_urlsafe_key).get()
+      if analysis.culprit_urlsafe_key else None)
+
+  if culprit is None:
+    # No confidence score if no culprit.
     return None
 
   # If this build introduced a new flaky test, confidence should be 100%.
   previous_point = analysis.FindMatchingDataPointWithCommitPosition(
-      culprit_commit_position - 1)
+      culprit.commit_position - 1)
 
   assert previous_point, 'Data point preceding culprit unexpectedly missing!'
 
   culprit_data_point = analysis.FindMatchingDataPointWithCommitPosition(
-      culprit_commit_position)
+      culprit.commit_position)
 
   assert culprit_data_point, (
       'Data point containing culprit unexpectedly missing!')
 
   steppiness_confidence_score = confidence.SteppinessForCommitPosition(
-      analysis.data_points, culprit_commit_position)
+      analysis.data_points, culprit.commit_position)
 
   # Heuristics for obvious cases.
 
@@ -83,13 +91,11 @@ def CalculateCulpritConfidenceScore(analysis, culprit_commit_position):
   # flaky, the reuslt is likely to be correct. Set the confidence high enough to
   # perform an auto-action.
   if (data_point_util.HasSeriesOfFullyStablePointsPrecedingCommitPosition(
-      analysis.data_points, culprit_commit_position,
+      analysis.data_points, culprit.commit_position,
       flake_constants.REQUIRED_NUMBER_OF_STABLE_POINTS_BEFORE_CULPRIT) and
       not pass_rate_util.IsStableDefaultThresholds(
           culprit_data_point.pass_rate)):
     return max(steppiness_confidence_score,
                flake_constants.DEFAULT_MINIMUM_CONFIDENCE_SCORE_TO_UPDATE_CR)
 
-  # TODO(crbug.com/807947): Implement more heuristics for smarter confidence
-  # score before falling back to steppiness.
   return steppiness_confidence_score

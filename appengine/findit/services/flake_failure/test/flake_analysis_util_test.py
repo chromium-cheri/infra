@@ -2,26 +2,20 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import copy
 from datetime import datetime
 from datetime import timedelta
 import mock
 
-from google.appengine.ext import ndb
-
 from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
 from dto import swarming_task_error
-from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from infra_api_clients.swarming import swarming_util
 from infra_api_clients.swarming.swarming_bot_counts import SwarmingBotCounts
 from libs import time_util
-from libs.gitiles.change_log import ChangeLog
-from model.flake.analysis.flake_culprit import FlakeCulprit
 from model.flake.analysis.data_point import DataPoint
+from model.flake.analysis.flake_culprit import FlakeCulprit
 from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
 from services.flake_failure import flake_analysis_util
 from services.flake_failure import flake_constants
-from waterfall.test.wf_testcase import DEFAULT_CONFIG_DATA
 from waterfall.test.wf_testcase import WaterfallTestCase
 
 
@@ -98,86 +92,6 @@ class FlakeAnalysisUtilTest(WaterfallTestCase):
         config_property='check_flake_settings',
         override_data={'throttle_flake_analyses': False})
     self.assertFalse(flake_analysis_util.ShouldThrottleAnalysis())
-
-  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
-  def testUpdateCulpritNewCulprit(self, mocked_fn):
-    revision = 'a1b2c3d4'
-    commit_position = 12345
-    url = 'url'
-    repo_name = 'repo_name'
-    change_log = ChangeLog(None, None, revision, commit_position, None, None,
-                           url, None)
-    mocked_fn.return_value = change_log
-
-    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-
-    culprit = flake_analysis_util.UpdateCulprit(
-        analysis.key.urlsafe(), revision, commit_position, repo_name)
-
-    self.assertIsNotNone(culprit)
-    self.assertEqual([analysis.key.urlsafe()],
-                     culprit.flake_analysis_urlsafe_keys)
-    self.assertEqual(url, culprit.url)
-    self.assertEqual(repo_name, culprit.repo_name)
-    self.assertEqual(revision, culprit.revision)
-
-  def testUpdateCulpritExistingCulprit(self):
-    revision = 'a1b2c3d4'
-    commit_position = 12345
-    url = 'url'
-    repo_name = 'repo_name'
-    analysis_urlsafe_key = 'urlsafe_key'
-
-    culprit = FlakeCulprit.Create(repo_name, revision, commit_position)
-    culprit.flake_analysis_urlsafe_keys = ['another_analysis_urlsafe_key']
-    culprit.url = url
-    culprit.put()
-
-    culprit = flake_analysis_util.UpdateCulprit(analysis_urlsafe_key, revision,
-                                                commit_position, repo_name)
-
-    self.assertIsNotNone(culprit)
-    self.assertEqual(2, len(culprit.flake_analysis_urlsafe_keys))
-    self.assertIn(analysis_urlsafe_key, culprit.flake_analysis_urlsafe_keys)
-    self.assertEqual(url, culprit.url)
-    self.assertEqual(repo_name, culprit.repo_name)
-    self.assertEqual(revision, culprit.revision)
-
-  def testUpdateCulpritExistingCulpritAlreadyHasAnalyis(self):
-    revision = 'a1b2c3d4'
-    commit_position = 12345
-    url = 'url'
-    repo_name = 'repo_name'
-    analysis_urlsafe_key = 'urlsafe_key'
-    culprit = FlakeCulprit.Create(repo_name, revision, commit_position)
-    culprit.flake_analysis_urlsafe_keys = [analysis_urlsafe_key]
-    culprit.url = url
-    culprit.put()
-
-    culprit = flake_analysis_util.UpdateCulprit(analysis_urlsafe_key, revision,
-                                                commit_position, repo_name)
-
-    self.assertIsNotNone(culprit)
-    self.assertEqual(1, len(culprit.flake_analysis_urlsafe_keys))
-    self.assertIn(analysis_urlsafe_key, culprit.flake_analysis_urlsafe_keys)
-    self.assertEqual(url, culprit.url)
-    self.assertEqual(repo_name, culprit.repo_name)
-    self.assertEqual(revision, culprit.revision)
-
-  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog', return_value=None)
-  def testUpdateCulpritNoLogs(self, _):
-    revision = 'a1b2c3d4'
-    commit_position = 12345
-    repo_name = 'repo_name'
-    analysis_urlsafe_key = 'urlsfe_key'
-    culprit = flake_analysis_util.UpdateCulprit(analysis_urlsafe_key, revision,
-                                                commit_position, repo_name)
-
-    self.assertIn(analysis_urlsafe_key, culprit.flake_analysis_urlsafe_keys)
-    self.assertEqual(commit_position, culprit.commit_position)
-    self.assertEqual(revision, culprit.revision)
-    self.assertIsNone(culprit.url)
-    self.assertEqual(repo_name, culprit.repo_name)
 
   def testGetETAToStartAnalysisWhenManuallyTriggered(self):
     mocked_utcnow = datetime.utcnow()

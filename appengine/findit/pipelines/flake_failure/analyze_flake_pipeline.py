@@ -54,7 +54,7 @@ from pipelines.flake_failure.update_monorail_bug_pipeline import (
 from pipelines.report_event_pipeline import ReportAnalysisEventPipeline
 from pipelines.report_event_pipeline import ReportEventInput
 from services import swarmed_test_util
-from services.flake_failure import confidence_score_util
+from services.actions import flake_analysis_actions
 from services.flake_failure import flake_analysis_util
 
 
@@ -143,23 +143,15 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                 ReportEventInput, analysis_urlsafe_key=analysis_urlsafe_key))
         return
 
-      # Create a FlakeCulprit.
       commit_info = crrev.RedirectByCommitPosition(FinditHttpClient(),
                                                    culprit_commit_position)
       assert commit_info is not None, 'No info: r%d' % culprit_commit_position
       culprit_revision = commit_info['git_sha']
-      culprit = flake_analysis_util.UpdateCulprit(
+
+      # TODO(crbug.com/905754): Call auto actions as an async taskqueue task.
+      flake_analysis_actions.OnCulpritIdentified(
           analysis_urlsafe_key, culprit_revision, culprit_commit_position)
-      confidence_score = confidence_score_util.CalculateCulpritConfidenceScore(
-          analysis, culprit_commit_position)
 
-      # Update the analysis' culprit.
-      analysis.Update(
-          confidence_in_culprit=confidence_score,
-          culprit_urlsafe_key=culprit.key.urlsafe(),
-          result_status=result_status.FOUND_UNTRIAGED)
-
-      # TODO(crbug.com/893787): Auto actions to live outside of analysis.
       with pipeline.InOrder():
         if flake_analysis_util.ShouldTakeAutoAction(
             analysis, parameters.rerun):  # pragma: no branch

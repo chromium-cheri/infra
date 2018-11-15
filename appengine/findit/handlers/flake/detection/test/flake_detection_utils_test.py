@@ -138,6 +138,8 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             0,
         'flake_counts_last_week': [],
         'flake_issue': {
+            'flake_culprit_key':
+                None,
             'monorail_project':
                 'chromium',
             'issue_id':
