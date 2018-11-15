@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bc97bc1_15151d18",
+        "filename": "3pp/cpython/fetch.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:33:27Z",
+      "side": 1,
+      "message": "\u003e Trailing newlines.\n\u003e To disable, add: # pylint: disable\u003dtrailing-newlines\n\nPlease Fix",
+      "parentUuid": "a6b7199f_7a72920d",
+      "revId": "c3cdb1d877938ea350d85dba4ff162a2e7b1756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ebd2db_e11ad8ba",
+        "filename": "3pp/cpython/install_win.sh",
+        "patchSetId": 27
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:33:27Z",
+      "side": 1,
+      "message": "\u003e \"boostrap\" is a possible misspelling of \"bootstrap\".\n\nPlease Fix",
+      "parentUuid": "5933ad1f_74abe5ae",
+      "range": {
+        "startLine": 41,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "c3cdb1d877938ea350d85dba4ff162a2e7b1756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
