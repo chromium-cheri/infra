@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3e3941_70363b52",
+        "filename": "3pp/goldctl/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-15T23:14:23Z",
+      "side": 1,
+      "message": "I think this should be:\n\n   src/go.skia.org/infra\n\nThe `subdir` is what directory under the working directory (that install.sh starts in) should the git repo be checked out. In this case, we want to check it out into a place that will make `go build` happy.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "0ea636a3d3f11c862c86ae07c26a8983d3799a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
