@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c32be8_0b144e10",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "this implies you\u0027ll never have \u003e1 production swarming instance. I think this isn\u0027t a good assumption.\n\nI\u0027d recommend to use swarming host as an input, with today\u0027s production default. Then, use this as a key to load logdog URL and other necessary consts.\n\nWDYT?",
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f361b66_f45426a1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "nit: i know golang folks like super short vars, but \ns/c/cmd  (or maybe s/c/r, where r stands for repairRun)\ns/e/env\nwould be way more readable here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d019bfc_a9424ce2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "presumably, taksUrl will contain host already.",
+      "range": {
+        "startLine": 67,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411be960_978e27c0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "have you considered injecting it into into context? seems to like a great fit to me.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2259569e_e77e0b34",
+        "filename": "go/src/infra/cmd/skylab/internal/hive/hive.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "%q would be nicer",
+      "range": {
+        "startLine": 23,
+        "startChar": 70,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d31573e_8ce1d8f1",
+        "filename": "go/src/infra/cmd/skylab/internal/hive/hive.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T22:26:46Z",
+      "side": 1,
+      "message": "should \"for host\" be above too?\nalso, %q is also nicer.",
+      "range": {
+        "startLine": 27,
+        "startChar": 68,
+        "endLine": 27,
+        "endChar": 78
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
