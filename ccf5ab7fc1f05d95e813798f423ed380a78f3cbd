@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc4ec26_8dd26ef9",
+        "filename": "3pp/lessmsi/fetch_win.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:00:50Z",
+      "side": 1,
+      "message": "?",
+      "revId": "ccf5ab7fc1f05d95e813798f423ed380a78f3cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5296cce6_7617c2fe",
+        "filename": "3pp/lessmsi/install_win.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:00:50Z",
+      "side": 1,
+      "message": "an explanation why git is involved for lessmsi is in order.\nis the intent is to run bash from git?\ntbh, i\u0027m confused right now.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "ccf5ab7fc1f05d95e813798f423ed380a78f3cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3f197b_a43f5e67",
+        "filename": "3pp/lessmsi/install_win.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:00:50Z",
+      "side": 1,
+      "message": "why do you need these? or redundant copy-pasta?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "ccf5ab7fc1f05d95e813798f423ed380a78f3cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
