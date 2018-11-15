@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fadb8810_c7b227c2",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-15T17:05:01Z",
+      "side": 1,
+      "message": "The start time of a label might not be the start time of the event, right?\nSpecially if the label has been paused and resumed more than once.\n\nAlso, we\u0027re not checking that the label was ever started.",
+      "range": {
+        "startLine": 106,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 56
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b66169_d0d7cc76",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-15T17:05:01Z",
+      "side": 1,
+      "message": "Why do we reset the start time when we pause, and not when we resume?",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569c3ba6_ffd0307c",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-15T17:05:01Z",
+      "side": 1,
+      "message": "I don\u0027t see eventLabel being used here.\nShould it reset the time just for the label, instead of the whole event?",
+      "range": {
+        "startLine": 122,
+        "startChar": 23,
+        "endLine": 122,
+        "endChar": 33
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
