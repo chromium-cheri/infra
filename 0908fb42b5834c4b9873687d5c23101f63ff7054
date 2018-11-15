@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "191583d5_1a756cac",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-15T22:12:33Z",
+      "side": 1,
+      "message": "Changed to startEvent.labels[eventLabel], added tests.\n\nAdded check \u0026 test for checking if label has started.",
+      "parentUuid": "fadb8810_c7b227c2",
+      "range": {
+        "startLine": 106,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 56
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27b66169_d0d7cc76",
         "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0d2e4951_518c16df",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-15T22:12:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure why it was written this way. I changed logResume to reset the start time for eventLabel and removed this line.",
+      "parentUuid": "27b66169_d0d7cc76",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "569c3ba6_ffd0307c",
         "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9741a927_90f56e1e",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-15T22:12:33Z",
+      "side": 1,
+      "message": "Yes that would make sense...\n\nNow that you point it out, the unit test case meant to test this is actually wrong:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1318284/6/appengine/monorail/elements/test/client-logger_test.html#450\n\nIt should be expecting 2000ms, not 3000ms. Fixed the code and the test.",
+      "parentUuid": "569c3ba6_ffd0307c",
+      "range": {
+        "startLine": 122,
+        "startChar": 23,
+        "endLine": 122,
+        "endChar": 33
+      },
+      "revId": "0908fb42b5834c4b9873687d5c23101f63ff7054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
