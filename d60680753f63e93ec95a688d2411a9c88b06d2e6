@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1ec5ff_677f7189",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-15T23:32:54Z",
+      "side": 1,
+      "message": "Does it matter if we resume something we never paused?\nOr if we resume something twice?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "d60680753f63e93ec95a688d2411a9c88b06d2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
