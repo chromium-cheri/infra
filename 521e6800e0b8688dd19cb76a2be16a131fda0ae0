@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "939c128c_9c1fe2b1",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-15T23:22:22Z",
+      "side": 1,
+      "message": "If this isn\u0027t defined above this should be:\n\n  const commentRefs \u003d new Map();",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "521e6800e0b8688dd19cb76a2be16a131fda0ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
