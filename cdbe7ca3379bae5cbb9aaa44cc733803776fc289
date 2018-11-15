@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f77d3af_ae6d8c88",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-15T23:51:14Z",
+      "side": 1,
+      "message": "nit: how about\n\u0027Requested FlakeIssue {} unexpectedly not found\u0027.format(bug_key_urlsafe)",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "cdbe7ca3379bae5cbb9aaa44cc733803776fc289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae37084_00ff4771",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-15T23:51:14Z",
+      "side": 1,
+      "message": "nit: add a comment that these are expected to be few enough that we don\u0027t need paging (which has a max of 1200 IIRC)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 80
+      },
+      "revId": "cdbe7ca3379bae5cbb9aaa44cc733803776fc289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
