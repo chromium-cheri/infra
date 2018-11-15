@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "95f63ffa_3e866f77",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-15T16:47:04Z",
+      "side": 1,
+      "message": "It looks better, thanks :)",
+      "parentUuid": "42125c60_ee15a257",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "e05486221af5f5febaee4c47aaf97d34c12b6295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b29a52b4_780435e1",
         "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-metadata.html",
         "patchSetId": 1
