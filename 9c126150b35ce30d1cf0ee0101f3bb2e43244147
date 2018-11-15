@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "76f7d37d_62a81267",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-15T18:30:24Z",
+      "side": 1,
+      "message": "+1, and this is pretty hard to ready, please make it more readable.",
+      "parentUuid": "4cf0f3bc_fc7271c7",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72c2ed2b_fa8f19ed",
         "filename": "appengine/findit/handlers/compressed.json.gz",
         "patchSetId": 1
@@ -76,6 +100,47 @@
       "writtenOn": "2018-11-15T17:41:23Z",
       "side": 1,
       "message": "Is this datafile for unit-tests? If so, shouldn\u0027t it live under a \u0027test/\u0027 dir?",
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d3da9e_ed5b00f3",
+        "filename": "appengine/findit/handlers/compressed.json.gz",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-15T18:30:24Z",
+      "side": 1,
+      "message": "Looks like it was accidentally included, please remove.",
+      "parentUuid": "72c2ed2b_fa8f19ed",
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56638aca_4b8854a8",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-15T18:30:24Z",
+      "side": 1,
+      "message": "Either gs_url or gs_path is fine, but please make them consistent.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 9
+      },
       "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
