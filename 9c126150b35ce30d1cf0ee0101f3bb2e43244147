@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fedd4f_981556ca",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-15T17:41:23Z",
+      "side": 1,
+      "message": "Is this correct? Wouldn\u0027t the path for files also start with // ?",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a5f6e4_28cb60bb",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-15T17:41:23Z",
+      "side": 1,
+      "message": "Should this comment be placed elsewhere?",
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf0f3bc_fc7271c7",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-15T17:41:23Z",
+      "side": 1,
+      "message": "I think this is short-circuited, it will always return. For this to skip the return, the bucket would need to be equal to \u0027ci\u0027 and \u0027try\u0027 at the same time (and similarly for builder).",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c2ed2b_fa8f19ed",
+        "filename": "appengine/findit/handlers/compressed.json.gz",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-15T17:41:23Z",
+      "side": 1,
+      "message": "Is this datafile for unit-tests? If so, shouldn\u0027t it live under a \u0027test/\u0027 dir?",
+      "revId": "9c126150b35ce30d1cf0ee0101f3bb2e43244147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
