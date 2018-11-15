@@ -158,28 +158,8 @@ class FlakeReportUtilTest(WaterfallTestCase):
     flake_issue_util.ReportFlakesToMonorail(flakes_with_occurrences)
     self.assertFalse(mock_update_or_create_bug.called)
 
-  # This test tests that any issue can be created or updated at most once in any
-  # 24 hours window.
-  @mock.patch.object(flake_issue_util, 'CreateOrUpdateIssue')
-  def testIssuesCanBeCreatedOrUpdatedAtMostOncePerDay(
-      self, mock_update_or_create_bug):
-    flake = Flake.query().fetch()[0]
-    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
-    flake_issue.put()
-    flake.flake_issue_key = flake_issue.key
-    flake.put()
-
-    flakes_with_occurrences = flake_issue_util.GetFlakesWithEnoughOccurrences()
-    self.assertEqual(1, len(flakes_with_occurrences))
-    self.assertEqual(3, len(flakes_with_occurrences[0][1]))
-
-    flake_issue.last_updated_time_by_flake_detection = (
-        self._GetDatetimeHoursAgo(1))
-    flake_issue_util.ReportFlakesToMonorail(flakes_with_occurrences)
-    self.assertFalse(mock_update_or_create_bug.called)
-
-  # This test tests that occurrences that were already reported are ignored.
-  def testIgnoreAlreadyReportedOccurrencesToMonorail(self):
+  # This test tests that flakes that were updated within 24h are ignored.
+  def testIgnoreFlakesAlreadyUpdatedWith24h(self):
     flake = Flake.query().fetch()[0]
     flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
     flake_issue.last_updated_time_by_flake_detection = (
@@ -1096,3 +1076,24 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N)."""
     self.assertEqual(1, len(fetched_flake_issues))
     self.assertEqual(45678, fetched_flake_issues[0].issue_id)
     self.assertEqual(flake.flake_issue_key, fetched_flake_issues[0].key)
+
+  @mock.patch.object(
+      flake_issue_util, 'SearchOpenIssueIdForFlakyTest', return_value=True)
+  def testOpenIssueAlreadyExistsForFlakyTest(self, _):
+    self.assertTrue(flake_issue_util.OpenIssueAlreadyExistsForFlakyTest('t'))
+
+  def testGetFlakeIssueDataInconsistent(self):
+    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
+    flake_issue.put()
+    flake_issue_key = flake_issue.key
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='step',
+        normalized_test_name='suite.test',
+        test_label_name='*/suite.test/*')
+    flake.flake_issue_key = flake_issue_key
+    flake.put()
+
+    flake_issue_key.delete()
+
+    self.assertIsNone(flake_issue_util._GetFlakeIssue(flake))
