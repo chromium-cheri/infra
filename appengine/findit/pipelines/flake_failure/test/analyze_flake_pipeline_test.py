@@ -61,7 +61,7 @@ from pipelines.flake_failure.update_monorail_bug_pipeline import (
 from pipelines.report_event_pipeline import ReportAnalysisEventPipeline
 from pipelines.report_event_pipeline import ReportEventInput
 from services import swarmed_test_util
-from services.flake_failure import confidence_score_util
+from services.actions import flake_analysis_actions
 from services.flake_failure import flake_analysis_util
 from waterfall.test.wf_testcase import WaterfallTestCase
 
@@ -100,12 +100,11 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
   @mock.patch.object(
       flake_analysis_util, 'ShouldTakeAutoAction', return_value=True)
   @mock.patch.object(crrev, 'RedirectByCommitPosition')
-  @mock.patch.object(flake_analysis_util, 'UpdateCulprit')
-  @mock.patch.object(confidence_score_util, 'CalculateCulpritConfidenceScore')
+  @mock.patch.object(flake_analysis_actions, 'OnCulpritIdentified')
   @mock.patch.object(swarmed_test_util, 'GetTestLocation')
   def testAnalyzeFlakePipelineAnalysisFinishedWithCulprit(
-      self, mocked_test_location, mocked_confidence, mocked_culprit,
-      mocked_revision, _):
+      self, mocked_test_location, mocked_culprit_identified, mocked_revision,
+      _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
@@ -127,7 +126,6 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     analysis.Save()
 
     culprit_revision = 'r999'
-    confidence_score = 0.85
     culprit = FlakeCulprit.Create('chromium', culprit_revision,
                                   culprit_commit_position)
     culprit.put()
@@ -135,8 +133,6 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     test_location = TestLocation(file='f', line=123)
     mocked_test_location.return_value = test_location
     mocked_revision.return_value = {'git_sha': culprit_revision}
-    mocked_confidence.return_value = confidence_score
-    mocked_culprit.return_value = culprit
 
     analyze_flake_input = AnalyzeFlakeInput(
         analysis_urlsafe_key=analysis.key.urlsafe(),
@@ -178,22 +174,19 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     pipeline_job.start()
     self.execute_queued_tasks()
 
-    self.assertIsNotNone(analysis.culprit_urlsafe_key)
-    self.assertTrue(mocked_culprit.called)
-    self.assertEqual(confidence_score, analysis.confidence_in_culprit)
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
-    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
+    mocked_culprit_identified.assert_called_once_with(
+        analysis.key.urlsafe(), culprit_revision, culprit_commit_position)
     mocked_revision.assert_called_once_with(mock.ANY, 999)
 
   @mock.patch.object(
       flake_analysis_util, 'ShouldTakeAutoAction', return_value=False)
   @mock.patch.object(crrev, 'RedirectByCommitPosition')
-  @mock.patch.object(flake_analysis_util, 'UpdateCulprit')
-  @mock.patch.object(confidence_score_util, 'CalculateCulpritConfidenceScore')
+  @mock.patch.object(flake_analysis_actions, 'OnCulpritIdentified')
   @mock.patch.object(swarmed_test_util, 'GetTestLocation')
   def testAnalyzeFlakePipelineAnalysisFinishedWithCulpritNoAutoAction(
-      self, mocked_test_location, mocked_confidence, mocked_culprit,
-      mocked_revision, _):
+      self, mocked_test_location, mocked_identified_culprit, mocked_revision,
+      _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
@@ -214,7 +207,6 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     analysis.Save()
 
     culprit_revision = 'r999'
-    confidence_score = 0.85
     culprit = FlakeCulprit.Create('chromium', culprit_revision,
                                   culprit_commit_position)
     culprit.put()
@@ -222,8 +214,6 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     test_location = TestLocation(file='f', line=123)
     mocked_test_location.return_value = test_location
     mocked_revision.return_value = {'git_sha': culprit_revision}
-    mocked_confidence.return_value = confidence_score
-    mocked_culprit.return_value = culprit
 
     analyze_flake_input = AnalyzeFlakeInput(
         analysis_urlsafe_key=analysis.key.urlsafe(),
@@ -241,11 +231,9 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     pipeline_job.start()
     self.execute_queued_tasks()
 
-    self.assertIsNotNone(analysis.culprit_urlsafe_key)
-    self.assertTrue(mocked_culprit.called)
-    self.assertEqual(confidence_score, analysis.confidence_in_culprit)
+    mocked_identified_culprit.assert_called_once_with(
+        analysis.key.urlsafe(), culprit_revision, culprit_commit_position)
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
-    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
 
   @mock.patch.object(
       flake_analysis_util, 'CanStartAnalysisImmediately', return_value=True)

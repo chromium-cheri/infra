@@ -3,24 +3,17 @@
 # found in the LICENSE file.
 
 from datetime import timedelta
-import logging
 import random
 
 from google.appengine.ext import ndb
 
 from common.findit_http_client import FinditHttpClient
-from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from infra_api_clients.swarming import swarming_util
 from libs import time_util
-from model.flake.analysis.flake_culprit import FlakeCulprit
-from services import constants
 from services import swarming
 from services.flake_failure import flake_constants
 from services.flake_failure import pass_rate_util
 from waterfall import waterfall_config
-
-_GIT_REPO = CachedGitilesRepository(FinditHttpClient(),
-                                    constants.CHROMIUM_GIT_REPOSITORY_URL)
 
 
 def _BotsAvailableForTask(step_metadata):
@@ -198,42 +191,3 @@ def ShouldThrottleAnalysis():
   """Determines whether to throttle an analysis based on config."""
   flake_settings = waterfall_config.GetCheckFlakeSettings()
   return flake_settings.get('throttle_flake_analyses', True)
-
-
-@ndb.transactional
-def UpdateCulprit(analysis_urlsafe_key,
-                  revision,
-                  commit_position,
-                  repo_name='chromium'):
-  """Sets culprit information.
-
-  Args:
-    analysis_urlafe_key (str): The urlsafe-key to the MasterFlakeAnalysis to
-        update culprit information for.
-    revision (str): The culprit's chromium revision.
-    commit_position (int): The culprit's commit position.
-    repo_name (str): The name of the repo the culprit is in.
-  """
-  culprit = (
-      FlakeCulprit.Get(repo_name, revision) or
-      FlakeCulprit.Create(repo_name, revision, commit_position))
-
-  needs_updating = False
-
-  if culprit.url is None:
-    change_log = _GIT_REPO.GetChangeLog(revision)
-
-    if change_log:
-      culprit.url = change_log.code_review_url or change_log.commit_url
-      needs_updating = True
-    else:
-      logging.error('Unable to retrieve change logs for %s', revision)
-
-  if analysis_urlsafe_key not in culprit.flake_analysis_urlsafe_keys:
-    culprit.flake_analysis_urlsafe_keys.append(analysis_urlsafe_key)
-    needs_updating = True
-
-  if needs_updating:
-    culprit.put()
-
-  return culprit
