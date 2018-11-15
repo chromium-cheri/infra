@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb114819_3ebdd389",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:09:27Z",
+      "side": 1,
+      "message": "same comment for annotations as below",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 85
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71321d28_842c948b",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:09:27Z",
+      "side": 1,
+      "message": "you\u0027ve copy-pasted this everywhere -- defer instead would be better (you\u0027ll need to use named return)\n\nBUT, this isn\u0027t very useful annotation anyway:\n * caller knows that has been called -- WriteInfra method. If caller wants to, it can add such annotation itself.\n * what caller doesn\u0027t know, is what exact part failed, So annotating here with say \"failed to create tempfile\" would be OK.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5aaa810_358e1f19",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-15T07:09:27Z",
+      "side": 1,
+      "message": "ditto here -- if you really care about annotations, do smth like \"failed to marshal\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 30,
+        "endLine": 89,
+        "endChar": 65
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
