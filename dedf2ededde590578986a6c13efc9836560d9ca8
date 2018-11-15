@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea7d0d5d_76e7944e",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-15T21:23:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb114819_3ebdd389",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 85
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71321d28_842c948b",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-15T07:09:27Z",
       "side": 1,
       "message": "you\u0027ve copy-pasted this everywhere -- defer instead would be better (you\u0027ll need to use named return)\n\nBUT, this isn\u0027t very useful annotation anyway:\n * caller knows that has been called -- WriteInfra method. If caller wants to, it can add such annotation itself.\n * what caller doesn\u0027t know, is what exact part failed, So annotating here with say \"failed to create tempfile\" would be OK.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de9c53c_3aa0d32d",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-15T21:23:41Z",
+      "side": 1,
+      "message": "This is the same as above code, so I want to defer improvements to a separate CL, to handle all of the code here. Consistency is most important.\n\nOn topic:\n\n1. About defer, I\u0027m ambivalent on using defer for this case.  I have used defer and named return to do this in the past.\na. defer has significant runtime cost.  Premature optimization is bad, but lots of functions need to do error handling, adding unnecessary overhead to all of them is probably a bad idea https://medium.com/i0exception/runtime-overhead-of-using-defer-in-go-7140d5c40e32\nb. named return values should only be used when necessary, not to save a few lines of code https://go-review.googlesource.com/c/go/+/20024\nc. defer is hard to reason about/easy to abuse. You could write an entire function backwards using defer.  By adding return value post-processing, you\u0027re beginning to write the function backwards.  Consider:\n\n func foo() (x int) {\n    x \u003d doA(x)\n    x \u003d doB(x)\n    x \u003d doC(x)\n    x \u003d doD(x)\n    return\n }\n\n func foo() (x int) {\n    defer func() {\n      x \u003d doD(x)\n    }()\n    x \u003d doA(x)\n    x \u003d doB(x)\n    x \u003d doC(x)\n    return\n }\n\n func foo() (x int) {\n    defer func() {\n      x \u003d doD(x)\n    }()\n    defer func() {\n      x \u003d doC(x)\n    }()\n    x \u003d doA(x)\n    x \u003d doB(x)\n    return\n }\n\n func foo() (x int) {\n    defer func() {\n      x \u003d doD(x)\n    }()\n    defer func() {\n      x \u003d doC(x)\n    }()\n    defer func() {\n      x \u003d doB(x)\n    }()\n    x \u003d doA(x)\n    return\n }\n\nThus I prefer reserving defer for no-brainer cleanup/closing files that is not an important part of the function logic, i.e. the defers aren\u0027t important to understanding what the function is intended to do, merely making a mental note of resources to clean up.\n\nd. I\u0027m not against using defer here, I just don\u0027t think it\u0027s a serious issue.  Copy-paste within a function isn\u0027t bad, compared to copy-paste across functions.\n\n2. About how errors should be annotated.\na. Case example from the standard library: The error returned from Write() looks like\n\n  write /dev/stdin: Bad file number\n\nNote that the error includes context about the function itself, not relying on the caller to add it.\n\nb. Let us assume we want to add context about the function call for a potential error for the function Foo().  We can either add the context from the error returned from Foo, or have Foo\u0027s callers add that context.  Let\u0027s say Foo has five return statements and fifty callers.  It would be less work to add the annotation to the five return statements than to the fifty callers (which can grow arbitrarily).  We\u0027re sacrificing the typing time of one developer to save the typing time of fifty developers.\n\nc. It\u0027s better to add redundant annotations than to omit annotations.  The contract of whether the caller or the callee should annotate errors needs to be agreed upon, but erring on the side of redundancy the callee should annotate errors anyway.\n\nd. If you split your functions correctly (such that the function represent a clear logical step), there shouldn\u0027t be a situation where the caller would want to use an alternative annotation for the callee.  (Unexported helper functions are exempt since you can control how errors are annotated internal to a package.)",
+      "parentUuid": "71321d28_842c948b",
       "range": {
         "startLine": 79,
         "startChar": 9,
@@ -68,6 +116,30 @@
       "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191224a4_b837d0b6",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-15T21:23:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5aaa810_358e1f19",
+      "range": {
+        "startLine": 89,
+        "startChar": 30,
+        "endLine": 89,
+        "endChar": 65
+      },
+      "revId": "dedf2ededde590578986a6c13efc9836560d9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
