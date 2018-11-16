@@ -16,3 +16,13 @@ def ObscureEmails(emails, domains):
       parts[0] = 'x' * len(parts[0])
     obscured_emails.append('@'.join(parts))
   return obscured_emails
+
+
+class Test(object):
+  @classmethod
+  def ClassMethod(cls):
+    pass
+
+  @staticmethod
+  def StaticMethod():
+    pass
