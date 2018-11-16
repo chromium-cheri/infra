@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5bad409_1dcc1bf9",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T18:36:24Z",
+      "side": 1,
+      "message": "Optional: If you want, you can do \n\nfor (let i \u003d 0 \n\ninstead of having the let definition in a separate line.",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94fa82d_b59a77f2",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T18:36:24Z",
+      "side": 1,
+      "message": "Nit: Remove. (Usually we avoid console.log in JavaScript since users can see them in the console) Sometimes I think it can be okay to add them in cases like when there are exceptions that you want to add some extra context on. (though the ideal tends to be for exceptions that affect the user to show up in the UI somehow)",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627274ea_c0579d25",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T18:36:24Z",
+      "side": 1,
+      "message": "Nit: consider switching this to a template literal.",
+      "range": {
+        "startLine": 61,
+        "startChar": 41,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7810685a_5b211558",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T18:36:24Z",
+      "side": 1,
+      "message": "Optional nit: This is duplicated in fixComments above and might be easy to forget to to change in multiple places. If you think it would helpful, you could consider moving this into a function that generates this name.",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 69
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
