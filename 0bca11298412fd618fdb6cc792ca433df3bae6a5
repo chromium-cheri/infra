@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13759df3_c698767e",
+        "filename": "3pp/cpython3/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-16T09:12:05Z",
+      "side": 1,
+      "message": "Those are only used for running the 32bit infra builders... which we don\u0027t need to run any more, because we don\u0027t run 32bit windows any more...",
+      "parentUuid": "29e5daf6_bb04c8dd",
+      "revId": "0bca11298412fd618fdb6cc792ca433df3bae6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08e120a8_f3b1bb2e",
         "filename": "3pp/cpython3/fetch.py",
         "patchSetId": 9
