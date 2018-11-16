@@ -46,6 +46,30 @@
       "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637cad45_11d66259",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-16T21:29:41Z",
+      "side": 1,
+      "message": "\u003e Remove this line\n\nDone. I\u0027m also removing the sentence above referencing `task_num` for now.\n\n\u003e Dig into whether setting target fields with tsmon.js works and get back to you\n\nNeither the FE nor the BE ts-mon.js libraries currently handle setting target fields. However if I manually add a target field `ts_mon.IntegerField(\u0027task_num\u0027)` to the field_spec, the libraries seem to handle it with no error. I haven\u0027t verified that it shows up correctly in Monarch though.\n\n\u003e Make a bug for populating target fields automatically (and if target field settings isn\u0027t supported, another blocking bug)\n\nDone: \n- Populate target fields: crbug.com/906217\n- Support target field overrides: crbug.com/906216",
+      "parentUuid": "e1939973_e24bf5e5",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
