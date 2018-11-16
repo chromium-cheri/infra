@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "988d22dd_04ec847e",
+        "filename": "go/src/infra/tricium/functions/gosec/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de18cc28_562617a4",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19a90824_773dc815",
         "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880048ce_0ced36dc",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a90824_773dc815",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "591c12a1_8949d30e",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c510125e_846df0b8",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a25640e1_2d38c37b",
         "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58957d20_9001f841",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Addressed (2), but think we should wait with refactoring / splitting until we\u0027ve proven that the scanner actually provides value.",
+      "parentUuid": "a25640e1_2d38c37b",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "80b19ac7_5a487883",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Counting the lines in the code now :)",
+      "parentUuid": "fd18c8bd_7dc39c9d",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3de067_c1dfa36e",
         "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
         "patchSetId": 4
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "32135891_6a95e689",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3de067_c1dfa36e",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b9f9127_492e1d42",
         "filename": "go/src/infra/tricium/functions/gosec/test/example2.go",
         "patchSetId": 4
@@ -121,6 +235,24 @@
       "writtenOn": "2018-11-16T00:45:35Z",
       "side": 1,
       "message": "Are example2 and example3 meant to be the same as example1?",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217f9add_6e8c07c5",
+        "filename": "go/src/infra/tricium/functions/gosec/test/example2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-16T20:02:18Z",
+      "side": 1,
+      "message": "Yes they are because the findings don\u0027t need to be different. The point of having separate files is to make sure findings outside of what the CL touches are not displayed.",
+      "parentUuid": "3b9f9127_492e1d42",
       "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
