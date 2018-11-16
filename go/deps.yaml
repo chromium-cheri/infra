@@ -421,3 +421,10 @@ import:
 - package: gopkg.in/warnings.v0
   version: master
   repo: https://github.com/go-warnings/warnings.git
+
+- package: github.com/davecgh/go-spew/spew
+  version: master
+  repo: https://github.com/davecgh/go-spew/spew.git
+- package: github.com/spf13/cobra
+  version: master
+  repo: https://github.com/spf13/cobra.git
