@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0478ea_a658db35",
+        "filename": "3pp/cpython/fetch.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-16T01:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab28dcc_befcc8c8",
+      "revId": "14bb23081a7c3c617bc2c7fcf71104dbb8c64204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d8bef3d_eddbb1e7",
+        "filename": "3pp/cpython/install_win.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-11-16T01:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1a3cc8_46bd8d4e",
+      "range": {
+        "startLine": 41,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "14bb23081a7c3c617bc2c7fcf71104dbb8c64204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
