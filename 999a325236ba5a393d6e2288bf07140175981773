@@ -22,6 +22,30 @@
       "revId": "999a325236ba5a393d6e2288bf07140175981773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94dd8e6_405a4416",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-16T02:40:42Z",
+      "side": 1,
+      "message": "Please use \u0027cipd ensure\u0027, since it was designed specifically for scripts. \u0027install\u0027 has a ton of edge cases. \u0027ensure\u0027 is idempotent.\n\ncmd :\u003d exec.Command(\"cipd\", \"ensure\", \"-root\", p, \"-ensure-file\", \"-\")\ncmd.Stdin \u003d strings.NewReader(\"chromiumos/infra/skylab/${platform} latest\")\n...",
+      "parentUuid": "22e30c1b_4cb44f4a",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 100
+      },
+      "revId": "999a325236ba5a393d6e2288bf07140175981773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
