@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26693e34_c6165c22",
+        "filename": "appengine/findit/services/flake_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-16T21:19:43Z",
+      "side": 1,
+      "message": "Originally, only Flake detector deals with flakes, and there was only one task queue, so nothing is in transaction, now that both flake detector and flake analyzer touch flakes, I\u0027m a little concerned about that.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "d26221376f372af2ea0a94d1cec2ac79b5e3fe7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
