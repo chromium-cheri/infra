@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de18cc28_562617a4",
+        "filename": "go/src/infra/tricium/functions/gosec/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Extra newline, I think",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a90824_773dc815",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Optional: The file could also be called gosec_wrapper.go. In pylint there\u0027s \"pylint_parser.go\", currently.",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c510125e_846df0b8",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Nit: For consistency, the comments could be changed to all end with a period.",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25640e1_2d38c37b",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Note about code organization: \n\n 1. Would it be helpful to break this into multiple files? The shellcheck analyzer is split into two parts, with a \"runner\" part in its own package; would it make sense to do a similar thing with \"worker\" here?\n 2. Most of the other analyzers currently have the main function at the top.",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd18c8bd_7dc39c9d",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "We can just specify StartLine and not specify the rest, which will make it a line comment (no need to specify specific range if that information isn\u0027t available).",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3de067_c1dfa36e",
+        "filename": "go/src/infra/tricium/functions/gosec/gosecwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Nit: Extra blank line.",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9f9127_492e1d42",
+        "filename": "go/src/infra/tricium/functions/gosec/test/example2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-16T00:45:35Z",
+      "side": 1,
+      "message": "Are example2 and example3 meant to be the same as example1?",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
