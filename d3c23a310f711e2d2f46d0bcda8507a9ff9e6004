@@ -22,6 +22,30 @@
       "revId": "d3c23a310f711e2d2f46d0bcda8507a9ff9e6004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a59429_182508fa",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-16T20:36:14Z",
+      "side": 1,
+      "message": "Removed\n\nhttps://giphy.com/gifs/reaction-game-3d-pEjnnil9lLrUc",
+      "parentUuid": "f4089b3d_0ff3fb4b",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 16
+      },
+      "revId": "d3c23a310f711e2d2f46d0bcda8507a9ff9e6004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
