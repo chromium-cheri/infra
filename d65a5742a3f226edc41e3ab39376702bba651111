@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325ca7ba_f186879f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-16T23:05:27Z",
+      "side": 1,
+      "message": "Just use ${platform} instead of linux-amd64 in the ensure file and it would work just fine. See https://godoc.org/go.chromium.org/luci/cipd/client/cipd/ensure",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "d65a5742a3f226edc41e3ab39376702bba651111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
