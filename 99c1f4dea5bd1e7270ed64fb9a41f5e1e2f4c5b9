@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2244fd0e_b6a2c8b6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-16T19:45:48Z",
+      "side": 1,
+      "message": "We don\u0027t plan to add multiple prod or dev instances of swarming, so not investing in that work now when there\u0027s no foreseeable return.\n\nFor this command, it\u0027s also possible to infer whether the host is in prod or dev, but in general skylab management commands cannot do this (you can\u0027t infer whether a new host is intended to be added to prod or dev for example) and having an explicit prod/dev switch feels safer.",
+      "parentUuid": "412d927a_0d465b44",
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f361b66_f45426a1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
         "patchSetId": 2
