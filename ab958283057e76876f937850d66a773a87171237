@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cea8dc62_26478665",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-16T00:50:40Z",
+      "side": 1,
+      "message": "Done.\n\nUpdates sample: https://screenshot.googleplex.com/GP0JspYZ96N",
+      "parentUuid": "e1fd8dad_ef79d79a",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "ab958283057e76876f937850d66a773a87171237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39186dfb_4e2487be",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ab958283057e76876f937850d66a773a87171237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20be249_03618f9e",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-16T00:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39186dfb_4e2487be",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "ab958283057e76876f937850d66a773a87171237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "ab958283057e76876f937850d66a773a87171237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fefbd5_7161ee9e",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-16T00:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deeced54_a1efb628",
+      "range": {
+        "startLine": 42,
+        "startChar": 26,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "ab958283057e76876f937850d66a773a87171237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
