@@ -57,6 +57,30 @@
       "revId": "0bca11298412fd618fdb6cc792ca433df3bae6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06371c5_dcad9ba5",
+        "filename": "3pp/cpython3/fetch.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T23:43:41Z",
+      "side": 1,
+      "message": "discussed. This isn\u0027t adding new problem, so, this CL shouldn\u0027t be blocked.",
+      "parentUuid": "08e120a8_f3b1bb2e",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "0bca11298412fd618fdb6cc792ca433df3bae6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
