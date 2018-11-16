@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5425934_236cb02b",
+        "filename": "crdx/package.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T19:27:09Z",
+      "side": 1,
+      "message": "Should crdx be the root of our repo? chopsui is currently mirrored by Gsubtreed, and I wonder if there will be any issues with having a mirrored repo that\u0027s the child of another mirrored repo. \n\nWe could consider making a separate folder for the new ChopsUI (chopsui2, chopsui-ng, chopsui-npm). Or maybe making the new NPM folder \"chopsui\" and the old one \"chopsui-bower\", \"chopsui-deprecated\" or something similar. I\u0027m fine with whatever.",
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e54f91_978026cb",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T19:27:09Z",
+      "side": 1,
+      "message": "Perhaps consider moving this template string into it\u0027s own function or file to make things a bit easier to read.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5733f15c_13b9f67e",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-16T19:27:09Z",
+      "side": 1,
+      "message": "Is script injection a concern at all? Pretty iffy about building JavaScript code from strings. \n\nSince testFiles should be filenames of checked in code, I *think* it\u0027s not a huge risk, but it seems like something we should probably avoid if we can.",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
