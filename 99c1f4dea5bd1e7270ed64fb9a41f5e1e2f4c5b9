@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b767be2a_2fd62c32",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-16T02:14:35Z",
+      "side": 1,
+      "message": "This tool is intended for lab techs as well as other team-external users. Having to supply an explicit swarming instance (or even being aware of specific swarming instances) is undesirable.  Lab techs/users outside the test infra team don\u0027t need to know/care about the specifics of the test infra, like which swarming instances are used.\n\nIf we end up having multiple prod instances, the tool should determine automatically/internally which instance should be used based on the host in the prod environment (and similarly for dev).",
+      "parentUuid": "04c32be8_0b144e10",
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f361b66_f45426a1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2018-11-15T22:26:46Z",
       "side": 1,
       "message": "nit: i know golang folks like super short vars, but \ns/c/cmd  (or maybe s/c/r, where r stands for repairRun)\ns/e/env\nwould be way more readable here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8260fb_581a5a8d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-16T02:14:35Z",
+      "side": 1,
+      "message": "c is used elsewhere for subcommands so I\u0027d rather be consistent unless there\u0027s a strong reason\n\nhttps://chromium.googlesource.com/infra/infra/+/8fac632847b1ce0de3b57d16d0f2193625f4a4f0/go/src/infra/cmd/mac_toolchain/main.go#93\n\nenv is already taken for the parameter subcommands.Env \u003d( so I use e everywhere else to be consistent.  Otherwise I agree env could be better.\n\nAbout short var readability, partly it takes some getting used to, but I think short vars are fine when the variable name doesn\u0027t need much more information than its type, e.g.\n\n var f flag.FlagSet\n\nis fine\n\n var flagset flag.FlagSet\n\nis redundant\n\n var id string\n var host string\n\nis helpful to provide info beyond the type.",
+      "parentUuid": "0f361b66_f45426a1",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "48d96a3c_96e60449",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-16T02:14:35Z",
+      "side": 1,
+      "message": "Not sure what you mean?  A task URL looks like https://chromeos-swarming.appspot.com/task?id\u003d41330c0a9b00ac10\n\nThe host would be like chromeos4-row7-rack10-host1",
+      "parentUuid": "1d019bfc_a9424ce2",
+      "range": {
+        "startLine": 67,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "411be960_978e27c0",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2018-11-15T22:26:46Z",
       "side": 1,
       "message": "have you considered injecting it into into context? seems to like a great fit to me.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c6696d_fcc810ad",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-16T02:14:35Z",
+      "side": 1,
+      "message": "I briefly considered it.  I have not yet reach any conclusion about using context as a value carrier.  The general community consensus seems to be \"don\u0027t abuse context as a value carrier\", with some people more against any use of context to pass values.\n\nIt\u0027s convenient, but it makes it less clear what the dependencies of functions are.\n\nIt\u0027s easier to go from explicit passing to context than the other way around because of this, so I\u0027m erring on the side of explicit passing unless using context is clearly the right solution.\n\nAfterthought: one standard is that context should only be used for request-scoped values like the user who issued the request, for authorization purposes.  In this case the site.Environment is an argument of the request (I want to run this command against prod) and not a property of where this request originated (this request was run by a service in prod), so I don\u0027t think it belongs on context.",
+      "parentUuid": "411be960_978e27c0",
       "range": {
         "startLine": 72,
         "startChar": 0,
