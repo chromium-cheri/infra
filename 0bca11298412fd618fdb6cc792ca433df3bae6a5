@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e5daf6_bb04c8dd",
+        "filename": "3pp/cpython3/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:23:58Z",
+      "side": 1,
+      "message": "FYI https://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dcpu\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dos%3AWindows\u0026f\u003dcpu%3Ax86-32\u0026k\u003dcpu\u0026s\u003did\u0026v\u003dtrue",
+      "revId": "0bca11298412fd618fdb6cc792ca433df3bae6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e120a8_f3b1bb2e",
+        "filename": "3pp/cpython3/fetch.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:23:58Z",
+      "side": 1,
+      "message": "i have concerns about this as discussed in our chat.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "0bca11298412fd618fdb6cc792ca433df3bae6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
