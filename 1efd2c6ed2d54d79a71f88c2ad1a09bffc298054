@@ -104,6 +104,23 @@
       "revId": "1efd2c6ed2d54d79a71f88c2ad1a09bffc298054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386b73e8_8bda5d8d",
+        "filename": "go/deps.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-16T00:58:55Z",
+      "side": 1,
+      "message": "You\u0027ll also need to run \u0027deps.py update\u0027 to actually pick up these dependencies (and lock them). As as a side effect it will also update all other stuff to HEAD (and lock it). The result would be similar to https://chromium.googlesource.com/infra/infra/+/aba6d03bd6c57c6eb4169c9695da882711504977\n\nOnce you\u0027ve done it, run\n\n  cd infra/go\n  eval `./env.py`\n  go build go.skia.org/infra/gold-client/cmd/goldctl\n\nTo verify all can be built using pinned stuff.",
+      "revId": "1efd2c6ed2d54d79a71f88c2ad1a09bffc298054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
