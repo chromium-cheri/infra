@@ -421,3 +421,7 @@ import:
 - package: gopkg.in/warnings.v0
   version: master
   repo: https://github.com/go-warnings/warnings.git
+- package: go.skia.org/infra
+  repo: https://skia.googlesource.com/buildbot.git
+  subpackages:
+  - gold-client/cmd/goldctl
