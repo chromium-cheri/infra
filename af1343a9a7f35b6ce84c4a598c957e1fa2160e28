@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743b597e_1ec41180",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-16T19:19:04Z",
+      "side": 1,
+      "message": "how about return self instead of None, that way the caller doesn\u0027t have to do the checking?\n\nAlso, what are your thoughts on doing a traversal here, in case for whatever reason self.merge_destination_key is out of date and the destination FlakeIssue has been merged elsewhere?\n\ne.g.\n\ndef GetLatestMergeDestination(self):\n  merged_issue \u003d self.merge_destination_key.get() if self.merge_destination_key else None\n  while merged_issue:\n    destination \u003d merged_issue.GetLatestMergeDestination()  # (Careful of cycles)\n\n    if destination:\n      merged_issue \u003d destination\n    else:\n      return merged_issue\n\n  return merged_issue or self",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc250542_b3866505",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-16T19:19:04Z",
+      "side": 1,
+      "message": "So if I\u0027m understanding the design of this change correctly:\n\n1. Never change an existing flake\u0027s issue_id, instead if it\u0027s merged into another issue (say a manually created one by a developer), then create the corresponding FlakeIssue within Findit (if none already exists with that merged id) and point the original FlakeIssue to the newly created FlakeIssue\n1 a. Never update the relationship between Flake and FlakeIssue, since we now have destination\n2. In order to keep everything as in sync/up to date as possible with what\u0027s in Monorail, we still need a periodic cron job to do a pass over all FlakeIssues as discussed last week?\n3. When operating on any FlakeIssue\u0027s issue_id in Monorail, get the merged one first, whatever it may be, even if it\u0027s out of date in some cases with what\u0027s in Monorail? (expected to be few assuming 2. is implemented and reasonably frequently)",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
