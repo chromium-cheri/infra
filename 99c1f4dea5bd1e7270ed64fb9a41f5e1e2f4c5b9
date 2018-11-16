@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "412d927a_0d465b44",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:30:50Z",
+      "side": 1,
+      "message": "i see. up to you then.\n\n\u003e If we end up having multiple prod instances, the tool should determine automatically/internally which instance should be used based on the host\n\nGood idea! Actually, why not do it right now, or at least add TODO?",
+      "parentUuid": "b767be2a_2fd62c32",
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f361b66_f45426a1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
         "patchSetId": 2
@@ -81,6 +99,30 @@
       "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac30745_3746510a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:30:50Z",
+      "side": 1,
+      "message": "i think i\u0027m overloaded -- my brain LRU cache can\u0027t keep track of all type info associated with variables for more than ~10 lines :(",
+      "parentUuid": "0f8260fb_581a5a8d",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "b7639a8a_53d14a33",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:30:50Z",
+      "side": 1,
+      "message": "oops, you are right! I keep confusing host with service.",
+      "parentUuid": "48d96a3c_96e60449",
+      "range": {
+        "startLine": 67,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "411be960_978e27c0",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
         "patchSetId": 2
@@ -175,6 +241,30 @@
       "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2345a06b_6e4f3c8b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-16T02:30:50Z",
+      "side": 1,
+      "message": "makes sense.",
+      "parentUuid": "b0c6696d_fcc810ad",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "99c1f4dea5bd1e7270ed64fb9a41f5e1e2f4c5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
