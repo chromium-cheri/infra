@@ -354,8 +354,21 @@ def CommonChecks(input_api, output_api):  # pragma: no cover
 
   third_party_filter = lambda path: input_api.FilterSourceFile(
       path, black_list=THIRD_PARTY_DIRS)
-  output.extend( input_api.canned_checks.CheckGenderNeutral(
+  output.extend(input_api.canned_checks.CheckGenderNeutral(
       input_api, output_api, source_file_filter=third_party_filter))
+
+  for af in input_api.AffectedFiles(include_deletes=False):
+    if af.LocalPath() == 'DEPS':
+      # Epic hack: We need DoGoPackageImportsCheck from go/PRESUBMIT.py
+      # pylint: disable=import-self
+      import sys
+      sys.path.insert(0, input_api.os_path.join(
+        input_api.change.RepositoryRoot(), 'go'))
+      from PRESUBMIT import DoGoPackageImportsCheck
+      sys.path.pop(0)
+      output.extend(input_api.RunTests(
+        DoGoPackageImportsCheck(input_api, output_api)))
+      break
 
   return output
 
