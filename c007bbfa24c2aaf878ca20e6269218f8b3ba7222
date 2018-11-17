@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4d542fe_47695cfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-17T05:05:27Z",
+      "side": 1,
+      "message": "not sure what you mean here. Do you mean that foundation/LUCI team gets to restrict its imports, while infra repo contributors at large can add other random imports? but then you are checking essentially all go packages in infra, luci-go and gae...",
+      "range": {
+        "startLine": 10,
+        "startChar": 53,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "c007bbfa24c2aaf878ca20e6269218f8b3ba7222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4e46ff_bf45915c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-17T05:05:27Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "c007bbfa24c2aaf878ca20e6269218f8b3ba7222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b1eb21b_757cb84d",
+        "filename": "go/check_deps.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-17T05:05:27Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "c007bbfa24c2aaf878ca20e6269218f8b3ba7222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e77b5ee2_7890f596",
+        "filename": "go/check_deps.whitelist",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-17T05:05:27Z",
+      "side": 1,
+      "message": "i guess you need to add a lot more here...",
+      "revId": "c007bbfa24c2aaf878ca20e6269218f8b3ba7222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
