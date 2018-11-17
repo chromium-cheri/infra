@@ -2,8 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import collections
 import logging
 import os
+import re
 
 from google.appengine.ext import ndb
 
@@ -15,7 +17,7 @@ from model.flake.flake_type import FlakeType
 from services import bigquery_helper
 from services import monitoring
 
-MAP_FLAKY_TESTS_QUERY_PATH = {
+_MAP_FLAKY_TESTS_QUERY_PATH = {
     FlakeType.CQ_FALSE_REJECTION:
         os.path.realpath(
             os.path.join(__file__, os.path.pardir,
@@ -26,15 +28,51 @@ MAP_FLAKY_TESTS_QUERY_PATH = {
                          'flaky_tests.retry_with_patch.sql'))
 }
 
+# Regular expression used to match the normalized name of a gtest.
+_GTEST_REGEX = re.compile(r'^([a-zA-Z_]\w*)\.[a-zA-Z_]\w*$')
+_JAVA_TEST_REGEX = re.compile(r'(?:[a-zA-Z_]\w*\.)*([a-zA-Z_]\w*)#[a-zA-Z_]\w+')
+
+
+def _GetTestSuiteName(normalized_test_name, step_ui_name):
+  """Returns the test suite name of a given test name.
+
+  Assumption: all gtests are in suite.test format, while other tests are not.
+  Currently, only supports gtests, for other type of tests, returns None.
+
+  Args:
+    normalized_test_name: A normalized test name.
+
+  Returns:
+    The test suite name if it's gtest, otherwise None.
+  """
+  # For Webkit layout tests, the suite name is the immediate directory.
+  if 'webkit_layout_tests' in step_ui_name:
+    index = normalized_test_name.rfind('/')
+    if index > 0:
+      return normalized_test_name[:index]
+    return None
+
+  # For gtests, the suite name is the class name.
+  gtest_match = _GTEST_REGEX.match(normalized_test_name)
+  if gtest_match:
+    return gtest_match.group(1)
+
+  # For Java tests, the suite name is the class name.
+  java_match = _JAVA_TEST_REGEX.match(normalized_test_name)
+  if java_match:
+    return java_match.group(1)
+
+  return None
+
 
 def _CreateFlakeFromRow(row):
   """Creates a Flake entity from a row fetched from BigQuery."""
   luci_project = row['luci_project']
-  step_ui_name = row['step_ui_name']
-  test_name = row['test_name']
   luci_builder = row['luci_builder']
   legacy_master_name = row['legacy_master_name']
   legacy_build_number = row['legacy_build_number']
+  step_ui_name = row['step_ui_name']
+  test_name = row['test_name']
 
   normalized_step_name = Flake.NormalizeStepName(
       step_name=step_ui_name,
@@ -54,9 +92,10 @@ def _CreateFlakeFromRow(row):
 def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
   """Creates a FlakeOccurrence from a row fetched from BigQuery."""
   luci_project = row['luci_project']
+  luci_bucket = row['luci_bucket']
+  luci_builder = row['luci_builder']
   step_ui_name = row['step_ui_name']
   test_name = row['test_name']
-  luci_builder = row['luci_builder']
   legacy_master_name = row['legacy_master_name']
   legacy_build_number = row['legacy_build_number']
 
@@ -77,6 +116,20 @@ def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
   luci_bucket = row['luci_bucket']
   time_happened = row['test_start_msec']
   gerrit_cl_id = row['gerrit_cl_id']
+
+  tags = [
+      'luci_project:%s' % luci_project,
+      'bucket:%s' % luci_bucket,
+      'master:%s' % legacy_master_name,
+      'builder:%s' % luci_builder,
+      'target:%s' % normalized_step_name,
+      'step:%s' % step_ui_name,
+      'flake:%s' % normalized_test_name,
+  ]
+  suite = _GetTestSuiteName(normalized_test_name, step_ui_name)
+  if suite:
+    tags.append('suite:%s' % suite)
+
   flake_occurrence = FlakeOccurrence.Create(
       flake_type=flake_type_enum,
       build_id=build_id,
@@ -89,7 +142,8 @@ def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
       legacy_build_number=legacy_build_number,
       time_happened=time_happened,
       gerrit_cl_id=gerrit_cl_id,
-      parent_flake_key=flake_key)
+      parent_flake_key=flake_key,
+      tags=tags)
 
   return flake_occurrence
 
@@ -128,14 +182,14 @@ def _StoreMultipleLocalEntities(local_entities):
   return non_existent_local_entities
 
 
-def _UpdateLastFlakeHappenedTimeForFlakes(occurrences):
+def _UpdateFlakeMetadata(occurrences):
   """Updates flakes' last_occurred_time.
 
   Args:
     occurrences(list): A list of FlakeOccurrence entities.
   """
-
   flake_key_to_latest_false_rejection_time = {}
+  flake_key_to_tags = collections.defaultdict(set)
   for occurrence in occurrences:
     flake_key = occurrence.key.parent()
     if (not flake_key_to_latest_false_rejection_time.get(flake_key) or
@@ -143,17 +197,25 @@ def _UpdateLastFlakeHappenedTimeForFlakes(occurrences):
         occurrence.time_happened):
       flake_key_to_latest_false_rejection_time[
           flake_key] = occurrence.time_happened
+    flake_key_to_tags[flake_key].update(occurrence.tags or [])
 
   for flake_key, latest in flake_key_to_latest_false_rejection_time.iteritems():
     flake = flake_key.get()
+    changed = False
     if (not flake.last_occurred_time or flake.last_occurred_time < latest):
       flake.last_occurred_time = latest
-    flake.put()
+      changed = True
+    if not flake_key_to_tags[flake_key].issubset(flake.tags):
+      flake.tags = list(flake_key_to_tags[flake_key].union(
+          flake_key_to_tags[flake_key]))
+      changed = True
+    if changed:  # Avoid io if there was no update.
+      flake.put()
 
 
 def QueryAndStoreFlakes(flake_type_enum):
   """Runs the query to fetch flake occurrences and store them."""
-  path = MAP_FLAKY_TESTS_QUERY_PATH[flake_type_enum]
+  path = _MAP_FLAKY_TESTS_QUERY_PATH[flake_type_enum]
   flake_type_desc = flake_type.FLAKE_TYPE_DESCRIPTIONS.get(
       flake_type_enum, 'N/A')
   with open(path) as f:
@@ -178,6 +240,6 @@ def QueryAndStoreFlakes(flake_type_enum):
       _CreateFlakeOccurrenceFromRow(row, flake_type_enum) for row in rows
   ]
   new_occurrences = _StoreMultipleLocalEntities(local_flake_occurrences)
-  _UpdateLastFlakeHappenedTimeForFlakes(new_occurrences)
+  _UpdateFlakeMetadata(new_occurrences)
   monitoring.OnFlakeDetectionDetectNewOccurrences(
       flake_type=flake_type_desc, num_occurrences=len(new_occurrences))

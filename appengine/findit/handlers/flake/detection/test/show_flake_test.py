@@ -122,8 +122,6 @@ class ShowFlakeTest(WaterfallTestCase):
             'normalized_step_name',
         'normalized_test_name':
             'normalized_test_name',
-        'test_suite_name':
-            None,
         'test_label_name':
             'test_label',
         'false_rejection_count_last_week':
@@ -133,6 +131,7 @@ class ShowFlakeTest(WaterfallTestCase):
         'flake_counts_last_week': [],
         'component':
             'Mock>Component',
+        'tags': [],
         'test_location': {
             'file_path': '../../some/test/path/a.cc',
             'line_number': 42,
@@ -151,6 +150,7 @@ class ShowFlakeTest(WaterfallTestCase):
                     'luci_builder': 'luci builder',
                     'luci_project': 'chromium'
                 },
+                'tags': [],
                 'build_id': '123',
                 'flake_type': 'cq false rejection',
                 'gerrit_cl_id': 98765,

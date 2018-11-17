@@ -13,7 +13,9 @@ from services import bigquery_helper
 from services.flake_detection.detect_flake_occurrences import (
     QueryAndStoreFlakes)
 from services.flake_detection.detect_flake_occurrences import (
-    _UpdateLastFlakeHappenedTimeForFlakes)
+    _UpdateFlakeMetadata)
+from services.flake_detection.detect_flake_occurrences import (
+    _GetTestSuiteName)
 
 
 class DetectFlakesOccurrencesTest(WaterfallTestCase):
@@ -147,6 +149,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         Flake, 'NormalizeStepName', return_value='normalized_step_name')
     self.addCleanup(patcher.stop)
     patcher.start()
+
+  def testGetTestSuiteName(self):
+    self.assertEqual(
+        'a/b/c', _GetTestSuiteName('a/b/c/page.html', 'webkit_layout_tests'))
+    self.assertIsNone(_GetTestSuiteName('page.html', 'webkit_layout_tests'))
+    self.assertEqual('suite', _GetTestSuiteName('suite.test', 'browser_tests'))
+    self.assertEqual(
+        'ClassName',
+        _GetTestSuiteName('org.chromium.package.ClassName#testA',
+                          'base_junittests'))
+    self.assertIsNone(
+        _GetTestSuiteName('__main__.ChromeDriver.testA',
+                          'chromedriver_py_tests'))
 
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   def testOneFlakeOccurrence(self, mocked_get_client):
@@ -322,7 +337,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key)
     occurrence_1.put()
-    _UpdateLastFlakeHappenedTimeForFlakes([occurrence_1])
+    _UpdateFlakeMetadata([occurrence_1])
     flake = flake_key.get()
     self.assertEqual(flake.last_occurred_time, datetime(2018, 1, 1, 1))
 
@@ -341,7 +356,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key)
     occurrence_2.put()
-    _UpdateLastFlakeHappenedTimeForFlakes([occurrence_2])
+    _UpdateFlakeMetadata([occurrence_2])
     flake = flake_key.get()
     self.assertEqual(flake.last_occurred_time, datetime(2018, 1, 1, 2))
 
@@ -360,6 +375,6 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key)
     occurrence_3.put()
-    _UpdateLastFlakeHappenedTimeForFlakes([occurrence_3])
+    _UpdateFlakeMetadata([occurrence_3])
     flake = flake_key.get()
     self.assertEqual(flake.last_occurred_time, datetime(2018, 1, 1, 2))
