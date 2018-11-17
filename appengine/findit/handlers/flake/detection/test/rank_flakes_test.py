@@ -56,6 +56,7 @@ class RankFlakesTest(WaterfallTestCase):
     self.flake3.false_rejection_count_last_week = 5
     self.flake3.impacted_cl_count_last_week = 3
     self.flake3.last_occurred_time = datetime.datetime(2018, 10, 1)
+    self.flake3.tags = ['suite:suite']
     self.flake3.put()
 
     self.flake1_dict = self.flake1.to_dict()

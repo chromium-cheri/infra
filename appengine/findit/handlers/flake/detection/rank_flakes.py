@@ -22,7 +22,7 @@ def _GetFlakesByTestFilter(test_name, luci_project):
 
   if not flakes:
     # It's possible that the test_name is actually test suite.
-    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
+    flakes = Flake.query(Flake.tags == ('suite:%s' % test_name)).filter(
         Flake.luci_project == luci_project).fetch()
     test_suite_search = True
 

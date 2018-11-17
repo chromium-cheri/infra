@@ -124,8 +124,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             'normalized_step_name',
         'normalized_test_name':
             'normalized_test_name',
-        'test_suite_name':
-            None,
         'test_label_name':
             'test_label',
         'flake_issue_key':
@@ -153,6 +151,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             'file_path': '../../some/test/path/a.cc',
             'line_number': 42,
         },
+        'tags': [],
         'culprits': [{
             'revision': 'rev',
             'commit_position': 123456,
@@ -169,6 +168,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'build_id': '124',
                     'step_ui_name': step_ui_name,
                     'test_name': test_name,
+                    'tags': [],
                     'build_configuration': {
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
@@ -185,6 +185,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'build_id': '125',
                     'step_ui_name': step_ui_name,
                     'test_name': test_name,
+                    'tags': [],
                     'build_configuration': {
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
@@ -206,6 +207,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                                 'build_id': '123',
                                 'step_ui_name': step_ui_name,
                                 'test_name': test_name,
+                                'tags': [],
                                 'build_configuration': {
                                     'luci_project': 'chromium',
                                     'luci_bucket': 'try',
@@ -283,8 +285,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             normalized_step_name,
         'normalized_test_name':
             normalized_test_name,
-        'test_suite_name':
-            None,
         'test_label_name':
             test_label_name,
         'flake_issue_key':
@@ -300,6 +300,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
             None,
         'test_location':
             None,
+        'tags': [],
         'occurrences': [{
             'group_by_field':
                 'luci builder',
@@ -308,6 +309,7 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                 'build_id': '123',
                 'step_ui_name': step_ui_name,
                 'test_name': test_name,
+                'tags': [],
                 'build_configuration': {
                     'luci_project': 'chromium',
                     'luci_bucket': 'try',
