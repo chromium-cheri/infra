@@ -26,11 +26,18 @@ class SitewideServicerTest(unittest.TestCase):
   def setUp(self):
     self.cnxn = fake.MonorailConnection()
     self.services = service_manager.Services(
+        config=fake.ConfigService(),
+        issue=fake.IssueService(),
+        project=fake.ProjectService(),
         usergroup=fake.UserGroupService(),
         user=fake.UserService())
-    self.user_1 = self.services.user.TestAddUser('owner@example.com', 111L)
     self.sitewide_svcr = sitewide_servicer.SitewideServicer(
         self.services, make_rate_limiter=False)
+
+    self.user_1 = self.services.user.TestAddUser('owner@example.com', 111L)
+    self.project = self.services.project.TestAddProject(
+        'proj', project_id=789)
+    self.project.owner_ids.extend([111L])
 
   def CallWrapped(self, wrapped_handler, *args, **kwargs):
     return wrapped_handler.wrapped(self.sitewide_svcr, *args, **kwargs)
@@ -94,3 +101,123 @@ class SitewideServicerTest(unittest.TestCase):
     with self.assertRaises(xsrf.TokenIncorrect):
       self.CallWrapped(self.sitewide_svcr.RefreshToken, mc, request)
 
+  def testListPermissions_Owner(self):
+    request = sitewide_pb2.ListPermissionsRequest(
+        project_name='proj')
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+
+    response = self.CallWrapped(self.sitewide_svcr.ListPermissions, mc, request)
+    self.assertEqual(
+        sitewide_pb2.ListPermissionsResponse(
+            permissions=[
+               'addissuecomment',
+               'commit',
+               'createissue',
+               'deleteany',
+               'deleteissue',
+               'editanymembernotes',
+               'editissue',
+               'editproject',
+               'flagspam',
+               'setstar',
+               'verdictspam',
+               'view',
+               'viewcontributorlist',
+               'viewinboundmessages',
+               'viewquota']),
+        response)
+
+  def testListPermissions_User(self):
+    request = sitewide_pb2.ListPermissionsRequest(
+        project_name='proj')
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='user@example.com')
+
+    response = self.CallWrapped(self.sitewide_svcr.ListPermissions, mc, request)
+    self.assertEqual(
+        sitewide_pb2.ListPermissionsResponse(
+            permissions=[
+               'addissuecomment',
+               'createissue',
+               'deleteown',
+               'flagspam',
+               'setstar',
+               'view']),
+        response)
+
+  def testListPermissions_Issue(self):
+    issue_1 = fake.MakeTestIssue(
+        789, 1, 'sum', 'New', 111L, project_name='proj', issue_id=1001)
+    self.services.issue.TestAddIssue(issue_1)
+
+    request = sitewide_pb2.ListPermissionsRequest(
+        project_name='proj',
+        issue_ref=common_pb2.IssueRef(
+            project_name='proj',
+            local_id=1))
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='user@example.com')
+
+    response = self.CallWrapped(self.sitewide_svcr.ListPermissions, mc, request)
+    self.assertEqual(
+        sitewide_pb2.ListPermissionsResponse(
+            permissions=[
+               'addissuecomment',
+               'createissue',
+               'deleteown',
+               'flagspam',
+               'setstar',
+               'view']),
+        response)
+
+  def testListPermissions_IssueRestrictions(self):
+    issue_1 = fake.MakeTestIssue(
+        789, 1, 'sum', 'New', 111L, project_name='proj', issue_id=1001)
+    issue_1.labels = ['Restrict-SetStar-CustomPerm']
+    self.services.issue.TestAddIssue(issue_1)
+
+    request = sitewide_pb2.ListPermissionsRequest(
+        project_name='proj',
+        issue_ref=common_pb2.IssueRef(
+            project_name='proj',
+            local_id=1))
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='user@example.com')
+
+    response = self.CallWrapped(self.sitewide_svcr.ListPermissions, mc, request)
+    self.assertEqual(
+        sitewide_pb2.ListPermissionsResponse(
+            permissions=[
+               'addissuecomment',
+               'createissue',
+               'deleteown',
+               'flagspam',
+               'view']),
+        response)
+
+  def testListPermissions_IssueGrantedPerms(self):
+    # TODO
+    issue_1 = fake.MakeTestIssue(
+        789, 1, 'sum', 'New', 111L, project_name='proj', issue_id=1001)
+    issue_1.labels = ['Restrict-SetStar-CustomPerm']
+    self.services.issue.TestAddIssue(issue_1)
+
+    request = sitewide_pb2.ListPermissionsRequest(
+        project_name='proj',
+        issue_ref=common_pb2.IssueRef(
+            project_name='proj',
+            local_id=1))
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='user@example.com')
+
+    response = self.CallWrapped(self.sitewide_svcr.ListPermissions, mc, request)
+    self.assertEqual(
+        sitewide_pb2.ListPermissionsResponse(
+            permissions=[
+               'addissuecomment',
+               'createissue',
+               'deleteown',
+               'flagspam',
+               'view']),
+        response)

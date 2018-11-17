@@ -11,6 +11,7 @@ import "api/api_proto/common.proto";
 
 service Sitewide {
   rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse) {}
+  rpc ListPermissions (ListPermissionsRequest) returns (ListPermissionsResponse) {}
 }
 
 
@@ -26,4 +27,18 @@ message RefreshTokenRequest {
 message RefreshTokenResponse {
   string token = 1;
   uint32 token_expires_sec = 2;
+}
+
+
+// Next available tag: 3
+message ListPermissionsRequest {
+  RequestTrace trace = 1;
+  string project_name = 2;
+  IssueRef issue_ref = 3;
+}
+
+
+// Next available tag: 2
+message ListPermissionsResponse {
+  repeated string permissions = 1;
 }

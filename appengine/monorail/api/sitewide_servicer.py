@@ -8,7 +8,10 @@ import logging
 from api import monorail_servicer
 from api.api_proto import sitewide_pb2
 from api.api_proto import sitewide_prpc_pb2
+from businesslogic import work_env
+from framework import permissions
 from framework import xsrf
+from tracker import tracker_bizobj
 
 
 class SitewideServicer(monorail_servicer.MonorailServicer):
@@ -41,3 +44,38 @@ class SitewideServicer(monorail_servicer.MonorailServicer):
         token=xsrf.GenerateToken(mc.auth.user_id, request.token_path),
         token_expires_sec=xsrf.TokenExpiresSec())
     return result
+
+  @monorail_servicer.PRPCMethod
+  def ListPermissions(self, mc, request):
+    """List the permissions for the current user in the given project."""
+    if (request.issue_ref.project_name
+        and request.issue_ref.project_name != request.project_name):
+      raise exceptions.InputException(
+          'project_name and issue_ref.project_name must be the same')
+
+    issue = None
+    with work_env.WorkEnv(mc, self.services, phase='getting P, I, C') as we:
+      project = we.GetProjectByName(request.project_name)
+      config = we.GetProjectConfig(project.project_id)
+      mc.LookupLoggedInUserPerms(project)
+      if request.issue_ref.local_id:
+        issue = we.GetIssueByLocalID(
+            project.project_id, request.issue_ref.local_id,
+            allow_viewing_deleted=True)
+
+    perms = mc.perms.perm_names
+
+    if issue is not None:
+      granted_permissions = tracker_bizobj.GetGrantedPerms(
+          issue, mc.auth.effective_ids, config)
+      restrictions = permissions.GetRestrictions(issue)
+      perms = [
+          perm for perm in perms
+          if mc.perms.CanUsePerm(
+              perm, mc.auth.effective_ids, project, restrictions,
+              granted_permissions)]
+      perms.extend(perm.lower() for perm in granted_permissions)
+
+    perms = sorted(perms)
+
+    return sitewide_pb2.ListPermissionsResponse(permissions=perms)
