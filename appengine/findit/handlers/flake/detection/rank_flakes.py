@@ -17,12 +17,13 @@ _MIN_IMPACTED_CLS_WEEKLY = 3
 def _GetFlakesByTestFilter(test_name, luci_project):
   """Gets flakes by test name, then sorts them by occurrences."""
   test_suite_search = False
-  flakes = Flake.query(Flake.normalized_test_name == Flake.NormalizeTestName(
-      test_name)).filter(Flake.luci_project == luci_project).fetch()
+  flakes = Flake.query(
+      Flake.normalized_test_name == Flake.NormalizeTestName(test_name)).filter(
+          Flake.luci_project == luci_project).fetch()
 
   if not flakes:
     # It's possible that the test_name is actually test suite.
-    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
+    flakes = Flake.query(Flake.tags == ('suite:%s' % test_name)).filter(
         Flake.luci_project == luci_project).fetch()
     test_suite_search = True
 
@@ -134,8 +135,8 @@ class RankFlakes(BaseHandler):
             cursor,
         'n':
             page_size if page_size != _DEFAULT_PAGE_SIZE else '',
-        'luci_project': (luci_project
-                         if luci_project != _DEFAULT_LUCI_PROJECT else ''),
+        'luci_project': (
+            luci_project if luci_project != _DEFAULT_LUCI_PROJECT else ''),
         'test_filter':
             test_filter,
         'order_by':
