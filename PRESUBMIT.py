@@ -346,6 +346,31 @@ def NoTypescriptCheck(input_api, output_api):  # pragma: no cover
   return output
 
 
+def GoPackageImportsCheck(input_api, output_api):  # pragma: no cover
+  output = []
+
+  trigger_on = [
+    'DEPS',
+    'go/check_deps.py',
+    'go/check_deps.whitelist',
+    'go/deps.lock',
+    'go/deps.yaml',
+  ]
+  for f in input_api.AffectedFiles(include_deletes=False):
+    if f.LocalPath() in trigger_on:
+      check_script = input_api.os_path.join(
+        input_api.PresubmitLocalPath(), 'go', 'check_deps.py')
+      output.extend(input_api.RunTests([input_api.Command(
+        name='Check Go Imports',
+        cmd=[input_api.python_executable, check_script],
+        kwargs={},
+        message=output_api.PresubmitError,
+      )]))
+      break
+
+  return output
+
+
 def CommonChecks(input_api, output_api):  # pragma: no cover
   output = []
   output.extend(NoTypescriptCheck(input_api, output_api))
@@ -357,6 +382,7 @@ def CommonChecks(input_api, output_api):  # pragma: no cover
   output.extend( input_api.canned_checks.CheckGenderNeutral(
       input_api, output_api, source_file_filter=third_party_filter))
 
+  output.extend(GoPackageImportsCheck(input_api, output_api))
   return output
 
 
