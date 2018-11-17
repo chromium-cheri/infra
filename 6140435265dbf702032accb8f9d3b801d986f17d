@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "271294d8_862f0c43",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-11-17T00:49:54Z",
+      "side": 1,
+      "message": "You should be able to do {{_getChartDataFromFlake(flake)}} directly here, no need for the properties.",
+      "revId": "6140435265dbf702032accb8f9d3b801d986f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1640d1_f51cf101",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-11-17T00:49:54Z",
+      "side": 1,
+      "message": "ES6 shortcut:\nfor (let count of flake.flake_counts_last_week) {",
+      "revId": "6140435265dbf702032accb8f9d3b801d986f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22455af_1c76ce72",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank-flake-item.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-11-17T00:49:54Z",
+      "side": 1,
+      "message": "Can just call [[_getRank(index)]] directly here.",
+      "revId": "6140435265dbf702032accb8f9d3b801d986f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8741341_2f8d5cad",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-11-17T00:49:54Z",
+      "side": 1,
+      "message": "The align attribute is deprecated in HTML 5, use CSS text-align instead.",
+      "revId": "6140435265dbf702032accb8f9d3b801d986f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

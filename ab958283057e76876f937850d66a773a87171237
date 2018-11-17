@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d8e0040_bb8b3603",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank-flake-item.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2018-11-17T00:49:54Z",
+      "side": 1,
+      "message": "querySelector() is pretty standard Polymer 2. Though in this case I would use id\u003d\"flake_dialog\" and \u0027#flake_dialog\u0027 rather than classes, since there will only be one flake dialog (whereas classes are meant for multiple elements).",
+      "parentUuid": "32e95505_941dedbd",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "ab958283057e76876f937850d66a773a87171237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "deeced54_a1efb628",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 3
