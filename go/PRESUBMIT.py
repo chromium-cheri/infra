@@ -52,11 +52,32 @@ def Checker(tool_name, input_api, output_api):
   ]
 
 
+def GoPackageImportsCheck(input_api, output_api):  # pragma: no cover
+  trigger_on = [
+    'go/check_deps.py',
+    'go/check_deps.whitelist',
+    'go/deps.lock',
+    'go/deps.yaml',
+  ]
+  for f in input_api.AffectedFiles(include_deletes=False):
+    if f.LocalPath() in trigger_on:
+      check_script = input_api.os_path.join(
+        input_api.PresubmitLocalPath(), 'check_deps.py')
+      return [
+        CommandInEnv(
+          input_api, output_api,
+          name='Check Go Imports',
+          cmd=[input_api.python_executable, check_script],
+          kwargs={}),
+      ]
+
+
 def CommonChecks(input_api, output_api):  # pragma: no cover
   tests = []
   tests.extend(Checker("gofmt", input_api, output_api))
   tests.extend(Checker("govet", input_api, output_api))
   tests.extend(Checker("golint", input_api, output_api))
+  tests.extend(GoPackageImportsCheck(input_api, output_api))
 
   # depot_tools runs tests in parallel. If go env is not setup, each test will
   # attempt to setup it, and concurrent go env bootstrap currently doesn't work.
