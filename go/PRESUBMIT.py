@@ -17,7 +17,7 @@ def CommandInEnv(input_api, output_api, name, cmd, kwargs):  # pragma: no cover
     error_type = output_api.PresubmitPromptWarning
   full_cmd = [
     input_api.python_executable,
-    input_api.os_path.join(input_api.PresubmitLocalPath(), 'env.py'),
+    input_api.os_path.join(input_api.change.RepositoryRoot(), 'go', 'env.py'),
   ]
   full_cmd.extend(cmd)
   return input_api.Command(
@@ -52,29 +52,62 @@ def Checker(tool_name, input_api, output_api):
   ]
 
 
+def MaybeGoPackageImportsCheck(input_api, output_api):  # pragma: no cover
+  all_files = input_api.change.AffectedFiles(include_deletes=False)
+  # The root PRESUBMIT.py has already run this check once, if DEPS was touched.
+  if 'DEPS' in all_files:
+    return []
+
+  trigger_on = [
+    'go/check_deps.py',
+    'go/check_deps.whitelist',
+    'go/deps.lock',
+    'go/deps.yaml',
+  ]
+  for f in all_files:
+    lp = f.LocalPath()
+    if lp.endswith('.go') or lp in trigger_on:
+      return DoGoPackageImportsCheck(input_api, output_api)
+  return []
+
+
+def DoGoPackageImportsCheck(input_api, output_api):
+  check_script = input_api.os_path.join(
+    input_api.change.RepositoryRoot(), 'go', 'check_deps.py')
+  return [
+    CommandInEnv(
+      input_api, output_api,
+      name='Check Go Imports',
+      cmd=[input_api.python_executable, check_script],
+      kwargs={}),
+  ]
+
+
 def CommonChecks(input_api, output_api):  # pragma: no cover
   tests = []
   tests.extend(Checker("gofmt", input_api, output_api))
   tests.extend(Checker("govet", input_api, output_api))
   tests.extend(Checker("golint", input_api, output_api))
+  tests.extend(MaybeGoPackageImportsCheck(input_api, output_api))
+
+  if not tests:
+    return []
 
   # depot_tools runs tests in parallel. If go env is not setup, each test will
   # attempt to setup it, and concurrent go env bootstrap currently doesn't work.
-  if tests:
-    out = input_api.RunTests([
-      input_api.Command(
-        name='bootstrap go env',
-        cmd=[
-          input_api.python_executable,
-          input_api.os_path.join(input_api.PresubmitLocalPath(), 'bootstrap.py')
-        ],
-        kwargs={},
-        message=output_api.PresubmitError)
-    ])
-    if out:
-      return out
-
-  return input_api.RunTests(tests)
+  out = input_api.RunTests([
+    input_api.Command(
+      name='bootstrap go env',
+      cmd=[
+        input_api.python_executable,
+        input_api.os_path.join(input_api.PresubmitLocalPath(), 'bootstrap.py')
+      ],
+      kwargs={},
+      message=output_api.PresubmitError)
+  ])
+  if any(x.fatal for x in out):
+    return out
+  return out + input_api.RunTests(tests)
 
 
 def CheckChangeOnUpload(input_api, output_api):  # pragma: no cover
