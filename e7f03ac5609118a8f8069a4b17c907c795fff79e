@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7491631d_031b6c7f",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "Any reason not using normalized step name?",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568b9092_3b7d5ff7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "Assumption needs update",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da60668_1e7c5e82",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "Not sure how useful that could be for webkit_layout_tests. Have you confirmed with robertma@?\n\nAnd (out of topic) as we talked on grouping flakes, we were saying to use the first 1 or 2 layers to group them, I\u0027m wondering we should use the same standard here and there, so that I can directly use the suite tag to group flakes.",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f43fbd1_4920f2c7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "You may need to talk with robertma@, but I think for virtual tests, it seems better to remove the \u0027virtual/xxx/\u0027 layers (use test_name_util. RemoveVirtualLayersFromWebkitLayoutTestName).",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5280e400_fc48bb88",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "How about just use \u0027test\u0027 here?",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b816bed_dee70276",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "docstring needs update",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 39
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314a85b5_9a1057da",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-18T06:53:08Z",
+      "side": 1,
+      "message": "Also check for tags? Or just create some new tests just for testing tags?",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 24
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
