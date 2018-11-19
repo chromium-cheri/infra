@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e875a_ed648aa4",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-19T19:16:52Z",
+      "side": 1,
+      "message": "Should you document what this null is in place of? No context here. I\u0027ve often seen code like\n\nnull /* param name or other explanation */,\n\ncould be helpful for people following your instructions if this shouldn\u0027t always be null. And if it should, well, that\u0027s a different issue.",
+      "revId": "a2752afbb09262f815af60353e34770aeff8fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da16c3e_198a5aac",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2018-11-19T19:16:52Z",
+      "side": 1,
+      "message": "OOC - Is there a plan to improve this?",
+      "revId": "a2752afbb09262f815af60353e34770aeff8fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
