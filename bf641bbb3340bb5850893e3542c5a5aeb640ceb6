@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca053cc_d31307fe",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-11-19T20:13:12Z",
+      "side": 1,
+      "message": "Is this namespace necessary? Why isn\u0027t loaderPage in it?",
+      "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ad6662_2ef2d227",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-11-19T20:13:12Z",
+      "side": 1,
+      "message": "cruft?",
+      "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
