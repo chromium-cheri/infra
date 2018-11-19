@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d7403c8_131a2a47",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-19T23:23:12Z",
+      "side": 1,
+      "message": "(Not important for now, but maybe worth noting)\nIf the html plugin (https://www.npmjs.com/package/eslint-plugin-html) is included, then eslint can also check html files, so later we might want to change this.",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b641234_65c6e116",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-19T23:23:12Z",
+      "side": 1,
+      "message": "eslint also has a json output format, which might make parsing simpler, although it would change the way we run eslint and collect the output -- instead of parsing line by line, we\u0027d wait for the whole output before parsing. What do you think?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 43
+      },
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3551b0c9_8eb52c32",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-19T23:23:12Z",
+      "side": 1,
+      "message": "When StartChar is specified, all of the range fields should be specified; in this case, I would probably use EndLine \u003d StartLine and EndChar \u003d StartChar + 1 (since the eslint output just tells us the start line/char.",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1903cc2_efb25573",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-19T23:23:12Z",
+      "side": 1,
+      "message": "Optional: The example line here could also be changed to something like \"✖ 3 problems (3 errors, 0 warnings)\"",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
