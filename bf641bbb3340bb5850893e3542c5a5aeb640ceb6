@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cc2e9178_bb0bd140",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-11-19T21:38:09Z",
+      "side": 1,
+      "message": "Ah, maybe define and call an async function main() instead so you can reduce indentation?",
+      "parentUuid": "eff82b9f_7558d8dc",
+      "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03ad6662_2ef2d227",
         "filename": "crdx/packages/wct-runner/src/run-wct.js",
         "patchSetId": 4
