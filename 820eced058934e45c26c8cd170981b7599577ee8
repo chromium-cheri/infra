@@ -152,6 +152,30 @@
       "revId": "820eced058934e45c26c8cd170981b7599577ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc96b78a_0c36f99e",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T18:43:19Z",
+      "side": 1,
+      "message": "I think of this as more a matter of hygiene than a response to a specific threat scenario.  The cost to implement it is very small, and it sets a better example than string concatenation.",
+      "parentUuid": "a18e3d37_fe085a3f",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
