@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6b91b2b_eaab21be",
+        "filename": "appengine/monorail/api/api_proto/sitewide.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-19T23:50:31Z",
+      "side": 1,
+      "message": "Next tag should be 4.",
+      "revId": "44984cada304e336f348a4d5b3c10fefaf379bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50ea120_0e0874ff",
+        "filename": "appengine/monorail/api/sitewide_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-19T23:50:31Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027exceptions\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "5bbc0e58_89083795",
+      "revId": "44984cada304e336f348a4d5b3c10fefaf379bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c059eedc_8a914481",
+        "filename": "appengine/monorail/api/sitewide_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-19T23:50:31Z",
+      "side": 1,
+      "message": "This is good, but I don\u0027t think it captures all the semantics of the VIEW and ISSUE_EDIT permissions.  For those, we need to call CanViewIssue() and CanEditIssue().  \n\nAs I look at all the other permissions.Can*() methods, I think that we\u0027ll probably need to expand this API request in the future to specify various business objects, such as templates and hotlists, and call individual Can*() methods.  \n\nAlternatively, we could move a lot of the logic in the Can*() methods into GetGrantedPerms so that, e.g., the issue owner, reporter, and CC\u0027d users always have the VIEW permission as a granted perm. That would make this code a bit cleaner, but it would be a bigger change.",
+      "revId": "44984cada304e336f348a4d5b3c10fefaf379bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
