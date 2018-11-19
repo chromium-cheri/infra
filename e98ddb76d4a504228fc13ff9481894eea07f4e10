@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0db56dff_5cc08578",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-19T22:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3f0f71_edffab7a",
+      "range": {
+        "startLine": 59,
+        "startChar": 43,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae523ad7_17ebb473",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ae42de8f_b7b6fdd9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/pool_manager.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-19T22:44:47Z",
+      "side": 1,
+      "message": "Only those selected. Added a clarifying comment above.",
+      "parentUuid": "ae523ad7_17ebb473",
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da1ef612_e6741146",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/pool_manager.go",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03695a1_bcdae993",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/pool_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-19T22:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1ef612_e6741146",
+      "revId": "e98ddb76d4a504228fc13ff9481894eea07f4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
