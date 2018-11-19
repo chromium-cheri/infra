@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eff82b9f_7558d8dc",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T20:30:31Z",
+      "side": 1,
+      "message": "It\u0027s just so we can use await in the code below.  I added a comment and moved loaderPage inside it.",
+      "parentUuid": "0ca053cc_d31307fe",
+      "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03ad6662_2ef2d227",
         "filename": "crdx/packages/wct-runner/src/run-wct.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95bcffd_ab3508da",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ad6662_2ef2d227",
+      "revId": "bf641bbb3340bb5850893e3542c5a5aeb640ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
