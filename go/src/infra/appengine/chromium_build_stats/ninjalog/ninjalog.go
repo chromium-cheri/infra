@@ -90,6 +90,7 @@ func (s ByWeightedTime) Less(i, j int) bool {
 // Metadata is data added by compile.py.
 type Metadata struct {
 	// BuildID is identifier of build used in buildbucket api v2 (go/buildbucket-api-v2)
+	// Or UUID when ninja log is uploaded from autoninja.
 	BuildID int64 `json:"build_id"`
 
 	// Platform is platform of buildbot.
@@ -112,6 +113,12 @@ type Metadata struct {
 
 	// StepName is stepname to distinguish multiple compile steps in a build.
 	StepName string `json:"step_name"`
+
+	// CPUCore is the number cpu cores.
+	CPUCore int64 `json:"cpu_core"`
+
+	// BuildConfig is content of args.gn.
+	BuildConfig map[string]string `json:"build_config"`
 
 	// Env is environment variables.
 	Env map[string]string `json:"env"`

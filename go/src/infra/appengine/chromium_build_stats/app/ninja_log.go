@@ -183,6 +183,7 @@ func uploadNinjaLogHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// TODO(tikuta): Take metadata from query parameter.
+	query := r.URL.Query()
 
 	if err := SendToBigquery(ctx, ninjalog, "user"); err != nil {
 		http.Error(w, "failed to send BigQuery", http.StatusInternalServerError)
