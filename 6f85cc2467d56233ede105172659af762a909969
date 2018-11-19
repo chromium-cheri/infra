@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb68c837_70d36973",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-19T19:47:47Z",
+      "side": 1,
+      "message": "ugh... I\u0027m not sure how I feel about this.\n\nMaybe presubmit is bad place? Maybe we should run the check as a step in a try builder? But ideally I still see it as a Tricium linter, since it would naturally provide a place for discussion in a CL. I can imagine each repo can have a magical file with a whitelist of packages it allows, and a tricium analyzer can understand it.\n\nIf we continue with the current approach, I think it would be saner to lift go presubmits from go/PRESUBMIT.py to the root presubmit. It should work, right? There are only ~100 lines of code, some are boilerplate.",
+      "range": {
+        "startLine": 364,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 55
+      },
+      "revId": "6f85cc2467d56233ede105172659af762a909969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0b7ad7_ec3befac",
+        "filename": "go/check_deps.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-19T19:47:47Z",
+      "side": 1,
+      "message": "nit: \u0027Not whitelisted\u0027\n\n\u0027invalid\u0027 sounds too harsh and gives no clues to why they are invalid.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "6f85cc2467d56233ede105172659af762a909969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78a2818_06d8c46c",
+        "filename": "go/check_deps.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-19T19:47:47Z",
+      "side": 1,
+      "message": "so much space",
+      "revId": "6f85cc2467d56233ede105172659af762a909969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2cf45e_90384c04",
+        "filename": "go/check_deps.whitelist",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-19T19:47:47Z",
+      "side": 1,
+      "message": "Please add a header with explanation of the purpose of this file and some guidance when it\u0027s OK to add a library. Otherwise people will just blindly add more stuff here and the situation is no different than before.\n\nIn particular, it would be nice if we can express that maintaining 3rd party libraries is a ongoing maintenance. Each new library is a security risk. Each new library increases chances of stuff breaking when we update, etc. \n\nWe should encourage people to use reuse what existing libraries we already import, or just don\u0027t do stupid left-pad-like things.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "6f85cc2467d56233ede105172659af762a909969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
