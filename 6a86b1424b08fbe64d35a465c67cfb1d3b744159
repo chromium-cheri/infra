@@ -46,6 +46,46 @@
       "revId": "6a86b1424b08fbe64d35a465c67cfb1d3b744159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66824dd8_55a330e8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-19T07:51:07Z",
+      "side": 1,
+      "message": "Why not \u0027POST\u0027 to avoid mix of double-quote and single-quote?",
+      "range": {
+        "startLine": 29,
+        "startChar": 63,
+        "endLine": 29,
+        "endChar": 69
+      },
+      "revId": "6a86b1424b08fbe64d35a465c67cfb1d3b744159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17373cea_f370509b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-19T07:51:07Z",
+      "side": 1,
+      "message": "nit but why do you need large scope for h and f?\n\nIf you do something like:\nwith open(...) with f:\n  gzip...\nf\u0027s scope might be more minimized.\n\nSo do h.  h is initialized in L24 but used in L29.  Why not initialize h before L29?",
+      "revId": "6a86b1424b08fbe64d35a465c67cfb1d3b744159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
