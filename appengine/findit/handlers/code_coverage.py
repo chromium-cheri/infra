@@ -174,7 +174,7 @@ class ServeCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
-    host = self.request.get('host', 'chromium.googlesource.com')
+    host = self.request.get('host', 'chromium-review.googlesource.com')
     project = self.request.get('project', 'chromium/src')
 
     change = self.request.get('change')
