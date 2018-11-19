@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b58368e6_2d14b749",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-19T20:38:31Z",
+      "side": 1,
+      "message": "Yes, thanks that would def improve this. I\u0027ll move these two last params into named variables to make their usage clearer.\n\nDone",
+      "parentUuid": "218e875a_ed648aa4",
+      "revId": "a2752afbb09262f815af60353e34770aeff8fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da16c3e_198a5aac",
         "filename": "doc/front_end_monitoring.md",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-19T19:16:52Z",
       "side": 1,
       "message": "OOC - Is there a plan to improve this?",
+      "revId": "a2752afbb09262f815af60353e34770aeff8fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8935c5aa_c5a27481",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-19T20:38:31Z",
+      "side": 1,
+      "message": "Yes: https://bugs.chromium.org/p/monorail/issues/detail?id\u003d4415\n\nI\u0027ll also make a blocking bug in the Chromium project under Infra\u003eMonitoring.",
+      "parentUuid": "5da16c3e_198a5aac",
       "revId": "a2752afbb09262f815af60353e34770aeff8fac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
