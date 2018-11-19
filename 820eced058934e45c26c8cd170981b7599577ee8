@@ -128,6 +128,30 @@
       "revId": "820eced058934e45c26c8cd170981b7599577ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a18e3d37_fe085a3f",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-19T18:32:17Z",
+      "side": 1,
+      "message": "Some possibly dumb security-related questions:\n\nWhat\u0027s the attack vector for this? How would it be exploited? Why would it be exploited?\n\nOr from a different perspective, what extra capabilities would an attacker have if they could insert extra code in our tests? I don\u0027t think an attacker could gain anything by adding more JavaScript to our tests, which are already executing in an untrusted environment (the browser). (Except potentially making them pass when they\u0027re really failing, in which case... hack away imho)\n\nIf the risk is that there\u0027s a file named -test.html somewhere in node_modules or bower_components with malicious intent - we already serve bower_components from our origin, so I think if we\u0027re considering the \"malicious 3rd party code downloaded from npm/bower\" class of vulnerabilities, doing security reviews of the files we serve there seems like a high priority attack surface to audit.",
+      "parentUuid": "1943949a_0901fade",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
