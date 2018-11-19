@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39d93e75_02d6cecd",
+        "filename": "crdx/package.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T17:58:30Z",
+      "side": 1,
+      "message": "I removed this from the CL (isn\u0027t needed anyways) so we can discuss lerna for crdx in more detail elsewhere.",
+      "parentUuid": "f5425934_236cb02b",
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0e54f91_978026cb",
         "filename": "crdx/packages/wct-runner/src/run-wct.js",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "931a26a9_22ba1fa1",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T17:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e54f91_978026cb",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5733f15c_13b9f67e",
         "filename": "crdx/packages/wct-runner/src/run-wct.js",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-16T19:27:09Z",
       "side": 1,
       "message": "Is script injection a concern at all? Pretty iffy about building JavaScript code from strings. \n\nSince testFiles should be filenames of checked in code, I *think* it\u0027s not a huge risk, but it seems like something we should probably avoid if we can.",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "820eced058934e45c26c8cd170981b7599577ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1943949a_0901fade",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-11-19T17:58:30Z",
+      "side": 1,
+      "message": "Great point! I\u0027ve applied lit-html server side for this case. \n\nResearching how to use lit-html from node, I found this: https://github.com/Polymer/lit-html/issues/461 which led me to this project: https://github.com/popeindustries/lit-html-server - Not clear to me if lit-html\u0027s long-term plans include server-side rendering though.",
+      "parentUuid": "5733f15c_13b9f67e",
       "range": {
         "startLine": 113,
         "startChar": 16,
