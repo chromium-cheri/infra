@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb84f636_68a88915",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-11-19T06:59:50Z",
+      "side": 1,
+      "message": "better to say `X-AppEngine-Trusted-IP-Request` clearly",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "2ea7a9accce2be375e2698b9a9503a1a20812e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
