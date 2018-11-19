@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "42a690a5_0d344621",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-11-19T09:11:15Z",
+      "side": 1,
+      "message": "I recommend you extract this to another function `IsGoogler` or `CheckGoogler` (or consider another good name) to make the intention of this code clearer.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "a26c0c5d9372eef0f72191702f958fbbf79172af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d69aa37_82ca2b19",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
         "patchSetId": 2
