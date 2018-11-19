@@ -46,6 +46,10 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 		Service: &TaskerServerImpl{},
 		Prelude: checkAccess,
 	})
+	fleet.RegisterPoolManagerServer(&api, &fleet.DecoratedPoolManager{
+		Service: &PoolManagerServerImpl{},
+		Prelude: checkAccess,
+	})
 
 	discovery.Enable(&api)
 
