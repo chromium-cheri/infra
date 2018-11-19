@@ -21,13 +21,18 @@ def main():
                         help='ninjalog file to upload.')
     args = parser.parse_args()
 
+    h = httplib2.Http()
+    _, content = h.request('https://'+args.server+'/should-upload', 'GET')
+    if content != 'Success':
+        # log uploader may not googler.
+        return 0
+
     output = cStringIO.StringIO()
 
     with open(args.ninjalog) as f:
         with gzip.GzipFile(fileobj=output, mode='wb') as g:
             g.write(f.read())
 
-    h = httplib2.Http()
     h.request('https://'+args.server+'/upload_ninja_log/', 'POST',
               body=output.getvalue(),
               headers={'Content-Encoding': 'gzip'})
