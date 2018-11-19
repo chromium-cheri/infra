@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "1342a222_ef2cb60b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-19T07:05:59Z",
+      "side": 1,
+      "message": "no need to compress?",
+      "revId": "8fe6ec288c1f60e31634dafe80d9786c4c391862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecf581dc_b2124eeb",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
         "patchSetId": 3
