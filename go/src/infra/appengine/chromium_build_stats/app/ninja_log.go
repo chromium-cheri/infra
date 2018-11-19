@@ -155,6 +155,33 @@ ninja end: {{ .EndTime }} <br />
 
 func init() {
 	http.Handle("/ninja_log/", http.StripPrefix("/ninja_log/", http.HandlerFunc(ninjaLogHandler)))
+	http.Handle("/upload_ninja_log/", http.HandlerFunc(uploadNinjaLogHandler))
+}
+
+func uploadNinjaLogHandler(w http.ResponseWriter, r *http.Request) {
+	// TRUSTED_IP_REQUEST=1 means the request is coming from a corp machine.
+	if r.Header.Get("X-AppEngine-Trusted-IP-Request") != "1" {
+		http.Error(w, "Access Denied: You're not on corp.", http.StatusForbidden)
+		return
+	}
+	ctx := appengine.NewContext(r)
+
+	defer r.Body.Close()
+	ninjalog, err := ninjalog.Parse("ninjalog", r.Body)
+	if err != nil {
+		log.Errorf(ctx, "failed to parse ninjalog: %v", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	// TODO(tikuta): Take metadata from headers.
+
+	if err := SendToBigquery(ctx, ninjalog, "user"); err != nil {
+		http.Error(w, "failed to send BigQuery", http.StatusInternalServerError)
+		log.Errorf(ctx, "failed to send BigQuery: %v", err)
+		return
+	}
+	fmt.Fprintln(w, "OK")
 }
 
 // ninjaLogHandler handles /<path>/<format> for ninja_log file in gs://chrome-goma-log/<path>
