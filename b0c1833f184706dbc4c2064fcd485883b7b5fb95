@@ -70,6 +70,30 @@
       "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c160f145_c37a0760",
+        "filename": "doc/front_end_monitoring.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-11-19T18:59:07Z",
+      "side": 1,
+      "message": "\u003e However if I manually add a target field `ts_mon.IntegerField(\u0027task_num\u0027)` to the field_spec, the libraries seem to handle it with no error. I haven\u0027t verified that it shows up correctly in Monarch though.\n\nIt would show up as a metric field named \"task_num\". I\u0027m pretty sure nothing in ts_mon will merge it with the existing target field \"task_num\".\n\n\u003e - Populate target fields: crbug.com/906217\n\u003e - Support target field overrides: crbug.com/906216\n\nGreat, thanks!",
+      "parentUuid": "637cad45_11d66259",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "b0c1833f184706dbc4c2064fcd485883b7b5fb95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
