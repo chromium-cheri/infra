@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78c2b4e1_facfb169",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-19T07:45:29Z",
+      "side": 1,
+      "message": "just question but don\u0027t we need to close GzipFile?\nOr, destructor will flush the data in gzip object internal buffer?",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 64
+      },
+      "revId": "6a86b1424b08fbe64d35a465c67cfb1d3b744159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
