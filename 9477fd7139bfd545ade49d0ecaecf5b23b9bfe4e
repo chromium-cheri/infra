@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4490a054_70cedda7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-20T20:32:31Z",
+      "side": 1,
+      "message": "So far, I\u0027ve kept all paging logic within clients (just for colocation).\nIs there a reason you want this outside? I don\u0027t see the for loop iterations being dependent on |p|, so pushing the paging logic into a helper inside client would work.\n\nThat allows for simpler mock / fake interface for unittests (right now, you have to mock an interface with a Next() method which is less intuitive than a function that returns a complete list)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0f46f5_c404d2b6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-20T20:32:31Z",
+      "side": 1,
+      "message": "nitty nit: diagnosisBuilder.feed() sounds like it should feed the task to something. diagnosisBuilder.consume() sounds like it should consume the given task.\n\nI\u0027ve seen consume() used more often in similar contexts.",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d811d7_36f45c40",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-20T20:32:31Z",
+      "side": 1,
+      "message": "Why is MockBotTasksCursor an attribute of tf? It\u0027s the return value of a constructor argument for the object under test. So it should just be instantiated where the expectation is setup (i.e. here)",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
