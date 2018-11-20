@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cd5fc58_8cef1e8a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-20T20:56:44Z",
+      "side": 1,
+      "message": "We conditionally break out of this, so the paging must be handled external to the client.",
+      "parentUuid": "4490a054_70cedda7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c0f46f5_c404d2b6",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4fac06bd_10eb8408",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-20T20:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0f46f5_c404d2b6",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3d811d7_36f45c40",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8413163_f4416b82",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-11-20T20:56:44Z",
+      "side": 1,
+      "message": "Because it needs the gomock controller which isn\u0027t returned out of the text fixture creation function through the tests, and I didn\u0027t feel like refactoring it to do so.",
+      "parentUuid": "c3d811d7_36f45c40",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "9477fd7139bfd545ade49d0ecaecf5b23b9bfe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
