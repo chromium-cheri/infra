@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abec36f3_7545c1c2",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T17:47:35Z",
+      "side": 1,
+      "message": "# of impacted CLs",
+      "range": {
+        "startLine": 50,
+        "startChar": 107,
+        "endLine": 50,
+        "endChar": 115
+      },
+      "revId": "17715e601faf286bf882562d382c26fa9af3bf95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef82add2_69c432ad",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T17:47:35Z",
+      "side": 1,
+      "message": "parameterized tests",
+      "range": {
+        "startLine": 52,
+        "startChar": 116,
+        "endLine": 52,
+        "endChar": 173
+      },
+      "revId": "17715e601faf286bf882562d382c26fa9af3bf95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
