@@ -17,6 +17,41 @@
       "revId": "68978cc6fbbf1a5366a3f85746444afb2652ab99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09fbcde5_2dafd9af",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-20T06:35:42Z",
+      "side": 1,
+      "message": "\u003e Unused import urllib.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "a7361fdc_f37a6145",
+      "revId": "68978cc6fbbf1a5366a3f85746444afb2652ab99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96930db3_74636a5a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-20T06:35:42Z",
+      "side": 1,
+      "message": "return non-zero if response code is not 200?",
+      "revId": "68978cc6fbbf1a5366a3f85746444afb2652ab99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
