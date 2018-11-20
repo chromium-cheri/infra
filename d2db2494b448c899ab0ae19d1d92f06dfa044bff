@@ -22,6 +22,46 @@
       "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f025e97d_d19b0264",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-20T06:45:31Z",
+      "side": 1,
+      "message": "--verbose might be missing?\nhttps://github.com/ninja-build/ninja/blob/master/src/ninja.cc\n\nBy the way, how did you decide the order of flags?  Can you re-order based on ninja.cc order?",
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c6ea40_e6d94301",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-20T06:45:31Z",
+      "side": 1,
+      "message": "nit but why not write this inside switch?",
+      "range": {
+        "startLine": 534,
+        "startChar": 2,
+        "endLine": 534,
+        "endChar": 4
+      },
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
