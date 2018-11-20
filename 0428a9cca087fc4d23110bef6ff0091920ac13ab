@@ -22,6 +22,30 @@
       "revId": "0428a9cca087fc4d23110bef6ff0091920ac13ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93b76dba_d6fcb79a",
+        "filename": "appengine/findit/services/test/monorail_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T20:26:12Z",
+      "side": 1,
+      "message": "getIssue is a method of IssueTrackerAPI, and in the code undertesting, an IssueTrackerAPI instance is initiated and then call this getIssue method.\n\nThe Failures I see are because of the initiating part.",
+      "parentUuid": "d3b4c942_b8eebcb8",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 53
+      },
+      "revId": "0428a9cca087fc4d23110bef6ff0091920ac13ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
