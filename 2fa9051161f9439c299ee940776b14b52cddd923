@@ -70,6 +70,30 @@
       "revId": "2fa9051161f9439c299ee940776b14b52cddd923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b052d61_d5f16f97",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-11-20T08:24:09Z",
+      "side": 1,
+      "message": "As far as I checked, ^ is processed correctly if it is passed in cmd and quoted.\nBut could not find the way to do that in powershell.\n\nAnyway autoninja is bat script, so it will work as expected.",
+      "parentUuid": "3f85a777_657c3dab",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "2fa9051161f9439c299ee940776b14b52cddd923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
