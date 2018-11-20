@@ -256,6 +256,24 @@
       "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7074ca3_b04d6951",
+        "filename": "go/src/infra/tricium/functions/gosec/test/example2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T00:01:09Z",
+      "side": 1,
+      "message": "In other analyzers, we\u0027re actually assuming that no files outside of what\u0027s in the files.json list should even be present -- if we can assume that, then we don\u0027t need to filter issues that are outside of the files, right?\n\nWhich brings up the question: Does gosec require files in imported packages in the same project to be present, or can it operate on individual files with all other files absent?",
+      "parentUuid": "217f9add_6e8c07c5",
+      "revId": "a3413990f9d12d99f01fd6be4c7452226b4f93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
