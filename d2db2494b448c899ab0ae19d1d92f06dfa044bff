@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfcf3561_a56d4596",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-11-20T06:37:15Z",
+      "side": 1,
+      "message": "uuid is 128bit, but BuildID is 64bit. Isn\u0027t type wrong, then?\nOr do you convert uuid to 64bit somehow?",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
