@@ -213,6 +213,30 @@
       "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2823b40a_128a19b7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-20T23:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "594671bc_58a2ab39",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 52
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
