@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1a3591c_855117f7",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "Naming nit: last_test_location_based_tag_update_time?",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d442ed_43786d3a",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "Please fix import grouping and ordering.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e98d613_d09d8aa2",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "Should move this function to libs/test_name_util.py?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26d699f_b192f787",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "canonical step name? We have a more reliable way to get it from step_metadata.",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 52
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef9474b_1d93e9b9",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "Does this docstring match the logic?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 5
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef31cf9b_c74984ba",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "nit: within 7 days?",
+      "range": {
+        "startLine": 291,
+        "startChar": 69,
+        "endLine": 291,
+        "endChar": 70
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1dfe3a8_7ee24fb9",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "There is a pending CL(https://chromium-review.googlesource.com/c/infra/infra/+/1331192) about using \u0027third_party/blink/web_tests\u0027 instead after the code moving. Though the tests have not been moved yet.\n\nI\u0027d suggest a TODO here (bug 835960)",
+      "range": {
+        "startLine": 304,
+        "startChar": 33,
+        "endLine": 304,
+        "endChar": 64
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfa159b_9dd35aad",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T21:28:20Z",
+      "side": 1,
+      "message": "To double check, I remembered you mentioned that you want to update flakes\u0027 tags when updating counts?",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 24
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
