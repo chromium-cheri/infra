@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bda6772f_322e6921",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "1b182dba_302d48a5",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b641234_65c6e116",
         "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
         "patchSetId": 5
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "9162a641_7452d704",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "Alright, I think that the current version with JSON output is good :-)",
+      "parentUuid": "6e22f5ed_2de92d6b",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 43
+      },
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3551b0c9_8eb52c32",
         "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
         "patchSetId": 5
@@ -119,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "270a13c8_5fc85330",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8bdf8ad_3c7ab3a0",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1903cc2_efb25573",
         "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
         "patchSetId": 5
@@ -151,6 +211,24 @@
       "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ad719d_d0a805cd",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41e9b557_a9112877",
+      "revId": "7486aa2f694e130b8529f9ca3cd804b40682c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

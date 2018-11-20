@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c78fb24e_7da519f6",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "Style nits:\n - \"is structure\" -\u003e \"is the structure\"\n - A period could be added at the end.",
+      "revId": "c485f8954749b9f19b6383bd94481ea2f46bebe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3e6ba0_1a069aa7",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-20T19:19:29Z",
+      "side": 1,
+      "message": "this can be removed now since it\u0027s no longer true.",
+      "range": {
+        "startLine": 125,
+        "startChar": 39,
+        "endLine": 125,
+        "endChar": 52
+      },
+      "revId": "c485f8954749b9f19b6383bd94481ea2f46bebe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
