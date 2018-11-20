@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ea5867d_bca7e1f7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-20T07:54:58Z",
+      "side": 1,
+      "message": "I agree with the reasoning, but unfortunately, we can\u0027t use key here because build_id is part of the key, but the request doesn\u0027t have it.\n\nI plan to work on consolidating the data format after the Gerrit plugin lands, so this is only temporary for the next few weeks.",
+      "parentUuid": "42437e13_dcf832c3",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 60
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22a957de_dfa2614f",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-20T00:13:47Z",
       "side": 1,
       "message": "I\u0027d prefer us loading the data into our ndb instead. But this is fine for prototyping.\n\nNdb has built-in cache automatically. But with GS bucket, we don\u0027t have that.\n\nA workaround is to use the Cache annotation to explicitly cache it. https://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/caches.py",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 52
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4feb6e06_3112060d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-20T07:54:58Z",
+      "side": 1,
+      "message": "Yes, I agree. As I wrote in the CL description, this is only temporary to get things working from end to end, so I want to land this as it is, and I\u0027ll work on consolidating data format and switching to load data from ndb next.",
+      "parentUuid": "22a957de_dfa2614f",
       "range": {
         "startLine": 218,
         "startChar": 6,
