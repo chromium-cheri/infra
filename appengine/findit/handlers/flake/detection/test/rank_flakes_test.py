@@ -82,11 +82,18 @@ class RankFlakesTest(WaterfallTestCase):
     self.assertEqual(
         json.dumps({
             'flakes_data': [self.flake3_dict],
-            'prev_cursor': '',
-            'cursor': '',
-            'n': '',
-            'luci_project': '',
-            'test_filter': ''
+            'prev_cursor':
+                '',
+            'cursor':
+                '',
+            'n':
+                '',
+            'luci_project':
+                '',
+            'test_filter':
+                '',
+            'flake_weights': [('cq false rejection', 100),
+                              ('cq retry with patch', 10)]
         },
                    default=str), response.body)
 
@@ -119,10 +126,17 @@ class RankFlakesTest(WaterfallTestCase):
     self.assertEqual(
         json.dumps({
             'flakes_data': [self.flake3_dict],
-            'prev_cursor': '',
-            'cursor': '',
-            'n': '',
-            'luci_project': '',
-            'test_filter': 'suite'
+            'prev_cursor':
+                '',
+            'cursor':
+                '',
+            'n':
+                '',
+            'luci_project':
+                '',
+            'test_filter':
+                'suite',
+            'flake_weights': [('cq false rejection', 100),
+                              ('cq retry with patch', 10)]
         },
                    default=str), response.body)

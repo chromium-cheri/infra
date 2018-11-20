@@ -9,6 +9,7 @@ from libs import time_util
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
 from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
+from model.flake.flake_type import FLAKE_TYPE_WEIGHT
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
@@ -134,6 +135,9 @@ class RankFlakes(BaseHandler):
         'luci_project': (
             luci_project if luci_project != _DEFAULT_LUCI_PROJECT else ''),
         'test_filter':
-            test_filter
+            test_filter,
+        'flake_weights': [[
+            FLAKE_TYPE_DESCRIPTIONS[flake_type], FLAKE_TYPE_WEIGHT[flake_type]
+        ] for flake_type in sorted(FLAKE_TYPE_DESCRIPTIONS)]
     }
     return {'template': 'flake/detection/rank_flakes.html', 'data': data}
