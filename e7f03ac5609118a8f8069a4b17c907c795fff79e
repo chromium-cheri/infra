@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2b76a27_e18a2e6d",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "that also works for now, but normalized_step_name will be the binary name eventually which will require a change since the binary name for layout test is not webkit_layout_tests.\n\nSo I\u0027d leave it as is.",
+      "parentUuid": "7491631d_031b6c7f",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "568b9092_3b7d5ff7",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df70cb1a_72fd1d0c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568b9092_3b7d5ff7",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3d19df4c_4e3c2ce7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "For gtest and java tests, the suite name is obvious. For layout test, the immediate directory is the best option. Since we support suite name grouping for gtest and java tests, we should also support layout test as well.\n\nWe got feedback to group all layout tests by arbitrary level of directory, and that will be handled as well, but in a separate logic.",
+      "parentUuid": "4da60668_1e7c5e82",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f43fbd1_4920f2c7",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df187fc0_752b5eb0",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "For virtual tests, I believe it should be handled by the normalization of the test name instead if not yet. But it is a separate problem from the purpose of this CL.",
+      "parentUuid": "9f43fbd1_4920f2c7",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "38dae4fd_07d954a1",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "If we are gonna to add \u0027test\u0027, it should be the original test name instead of the normalized test name though. So \u0027flake\u0027 is more appropriate here to be consistent with our data model Flake v.s. FlakeOccurrence.",
+      "parentUuid": "5280e400_fc48bb88",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b816bed_dee70276",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "33bbe38f_17310768",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b816bed_dee70276",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 39
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "314a85b5_9a1057da",
         "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1028e1e7_1be073e9",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314a85b5_9a1057da",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 24
+      },
+      "revId": "e7f03ac5609118a8f8069a4b17c907c795fff79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
