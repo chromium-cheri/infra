@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac852500_fe4a37a2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T00:05:07Z",
+      "side": 1,
+      "message": "This is fine too. Originally I was thinking about the full-repo code coverage, and for Gitiles it is chromium.googlesource.com.",
+      "range": {
+        "startLine": 177,
+        "startChar": 37,
+        "endLine": 177,
+        "endChar": 52
+      },
+      "revId": "a90ddc3e2be100dda573d6750ae72e102d1eeb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
