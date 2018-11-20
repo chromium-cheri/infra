@@ -15,21 +15,55 @@
 package frontend
 
 import (
+	"go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/clients"
 )
 
-// InventoryServerImpl implements the fleet.InventoryServer interface.
-type InventoryServerImpl struct{}
+// TODO(pprabhu) All these come from luci-config
+const (
+	inventoryGitilesHost = "chrome-internal.googlesource.com"
+	inventoryProject     = "chromeos/infra_internal/skylab_inventory"
+	labInventoryPath     = "data/skylab/lab.textpb"
+)
 
-// EnsurePoolHealthy implements the method from fleet.PoolManagerServer interface.
+// GitilesFactory is a contsructor for a GerritClient
+type GitilesFactory func(c context.Context, host string) (gitiles.GitilesClient, error)
+
+// InventoryServerImpl implements the fleet.InventoryServer interface.
+type InventoryServerImpl struct {
+	// GitilesFactory is an optional factory function for creating gitiles client.
+	//
+	// If GitilesFactory is nil, clients.NewGitilesClient is used.
+	GitilesFactory GitilesFactory
+}
+
+func (pms *InventoryServerImpl) newGitilesClient(c context.Context, host string) (gitiles.GitilesClient, error) {
+	if pms.GitilesFactory != nil {
+		return pms.GitilesFactory(c, host)
+	}
+	return clients.NewGitilesClient(c, host)
+}
+
+// EnsurePoolHealthy implements the method from fleet.InventoryServer interface.
 func (pm *InventoryServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePoolHealthyRequest) (resp *fleet.EnsurePoolHealthyResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if !req.GetOptions().GetDryrun() {
+		return nil, status.Errorf(codes.Unimplemented, "Not implemented without options.dryrun")
+	}
+
+	// Get latest inventory file from gitiles
+	// Parse it into proto
+	// get DUTs filtered by selectors
+	// validate sanity requirements in the request about pool sizes
+	// pick DUTs to swap
+	// construct response with the plan
 	return nil, status.Errorf(codes.Unimplemented, "inventory has no implementation yet")
 }
