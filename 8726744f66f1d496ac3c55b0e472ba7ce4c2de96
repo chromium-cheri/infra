@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f254d709_f524f58d",
+        "filename": "recipes/recipes/docker_image_builder.expected/full_build.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-20T09:22:52Z",
+      "side": 1,
+      "message": "This is the key change. We now specify path to the same config as used during docker-login above. This ensures that we are able to push using the obtained credentials.",
+      "revId": "8726744f66f1d496ac3c55b0e472ba7ce4c2de96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
