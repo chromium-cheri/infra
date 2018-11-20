@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "22e69ca7_9112eaa2",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T22:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1290376a_db1a0987",
+      "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab61b29_50cd7205",
         "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea87db87_22fe34a4",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T22:13:48Z",
+      "side": 1,
+      "message": "Oh, yes. Debug leftover.",
+      "parentUuid": "6ab61b29_50cd7205",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f0302b40_ccc38adb",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T22:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bddc1b_37a97b81",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a1e6eed_36f0cd07",
         "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
         "patchSetId": 1
@@ -85,6 +151,48 @@
       "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139ef790_c0cdc10c",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T22:13:48Z",
+      "side": 1,
+      "message": "This is also debug leftover... Since the model change has not merged. I passed in Nones to make sure I didn\u0027t run the function accidentally.",
+      "parentUuid": "6a1e6eed_36f0cd07",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda815f6_9c40e48a",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T22:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d7075e_f0ce9d52",
+      "revId": "823819270cf78ac6b8c6ae05b9d573e7b766b05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
