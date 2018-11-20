@@ -22,6 +22,30 @@
       "revId": "b3e48529677f24bf52bdc87d1bffeb7add680167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19297bc2_c927e710",
+        "filename": "infra/services/lkgr_finder/config/chromium_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-20T08:57:17Z",
+      "side": 1,
+      "message": "missed it. will revert the cl anyways when this is resolved.",
+      "parentUuid": "43646931_0ffe465d",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "b3e48529677f24bf52bdc87d1bffeb7add680167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
