@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42437e13_dcf832c3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T00:13:47Z",
+      "side": 1,
+      "message": "I\u0027d query by key (strongly consistent) instead of this searching (which is eventually consistent).",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 60
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a957de_dfa2614f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T00:13:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer us loading the data into our ndb instead. But this is fine for prototyping.\n\nNdb has built-in cache automatically. But with GS bucket, we don\u0027t have that.\n\nA workaround is to use the Cache annotation to explicitly cache it. https://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/caches.py",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 52
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
