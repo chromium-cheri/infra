@@ -15,7 +15,12 @@
 package frontend
 
 import (
+	"archive/tar"
+	"bytes"
 	"fmt"
+	"io/ioutil"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -25,8 +30,10 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
+	"go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/google"
 	"golang.org/x/net/context"
+	"google.golang.org/grpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
@@ -38,9 +45,11 @@ type testFixture struct {
 	T *testing.T
 	C context.Context
 
-	Tracker fleet.TrackerServer
-	Tasker  fleet.TaskerServer
+	Inventory fleet.InventoryServer
+	Tracker   fleet.TrackerServer
+	Tasker    fleet.TaskerServer
 
+	FakeGitiles  *FakeGitilesClient
 	MockSwarming *mock.MockSwarmingClient
 }
 
@@ -65,6 +74,14 @@ func newTestFixtureWithContext(c context.Context, t *testing.T) (testFixture, fu
 	tf := testFixture{T: t, C: c}
 
 	mc := gomock.NewController(t)
+
+	tf.FakeGitiles = &FakeGitilesClient{"testdata"}
+	tf.Inventory = &InventoryServerImpl{
+		GitilesFactory: func(context.Context, string) (gitiles.GitilesClient, error) {
+			return tf.FakeGitiles, nil
+		},
+	}
+
 	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
 	tf.Tracker = &TrackerServerImpl{
 		SwarmingFactory: func(context.Context, string) (clients.SwarmingClient, error) {
@@ -260,4 +277,67 @@ func (m *createTaskArgsMatcher) String() string {
 		s = fmt.Sprintf("%s CmdSubString: %s", s, m.CmdSubString)
 	}
 	return s
+}
+
+type FakeGitilesClient struct {
+	ArchiveDir string
+}
+
+// Implementes gitiles.GitilesClient interface.
+func (g *FakeGitilesClient) Log(context.Context, *gitiles.LogRequest, ...grpc.CallOption) (*gitiles.LogResponse, error) {
+	return nil, fmt.Errorf("FakeGitilesClient does not support Log")
+}
+
+// Implementes gitiles.GitilesClient interface.
+func (g *FakeGitilesClient) Refs(context.Context, *gitiles.RefsRequest, ...grpc.CallOption) (*gitiles.RefsResponse, error) {
+	return nil, fmt.Errorf("FakeGitilesClient does not support Refs")
+}
+
+// Implementes gitiles.GitilesClient interface.
+func (g *FakeGitilesClient) Archive(ctx context.Context, in *gitiles.ArchiveRequest, opts ...grpc.CallOption) (*gitiles.ArchiveResponse, error) {
+	b, err := tarDir(filepath.Join(g.ArchiveDir, in.Project, in.Ref))
+	if err != nil {
+		return nil, err
+	}
+	return &gitiles.ArchiveResponse{
+		Filename: fmt.Sprintf("fake_gitiles_archive"),
+		Contents: b.Bytes(),
+	}, nil
+}
+
+func tarDir(root string) (bytes.Buffer, error) {
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	defer tw.Close()
+
+	return buf, filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		if info.IsDir() {
+			// Will add the leaf files only.
+			return nil
+		}
+
+		d, err := ioutil.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		if err := tw.WriteHeader(&tar.Header{
+			Name: path,
+			Mode: int64(info.Mode()),
+			Size: int64(len(d)),
+		}); err != nil {
+			return err
+		}
+		if _, err := tw.Write(d); err != nil {
+			return err
+		}
+		return nil
+	})
+}
+
+func ArchiveDirForTest(testName string) string {
+	return filepath.Join("testdata", "fake_gitiles", testName)
 }
