@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21f8aabd_bff7da95",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T06:17:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e50a2d7_751354c2",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89c442d0_5b421a08",
         "filename": "appengine/findit/model/flake/flake_issue.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c04bff4_ed7c02c5",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T06:17:10Z",
+      "side": 1,
+      "message": "Either one should work, changed.",
+      "parentUuid": "89c442d0_5b421a08",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +164,30 @@
       "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4dd5b53_2ff38962",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-20T06:17:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e81a117_dca1aace",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
