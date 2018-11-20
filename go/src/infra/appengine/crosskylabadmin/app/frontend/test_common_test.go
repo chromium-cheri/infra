@@ -21,6 +21,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
+	"go.chromium.org/luci/common/proto/gitiles"
 )
 
 func TestBotContainsDims(t *testing.T) {
@@ -222,5 +223,30 @@ func TestCreateTaskArgsMatcher(t *testing.T) {
 				CmdSubString: "-x z",
 			}).Matches(arg), ShouldBeFalse)
 		})
+	})
+}
+
+func TestFakeGitilesArchive(t *testing.T) {
+	Convey("FakeGitilesClient.Archive errors on missing testdata", t, func() {
+		tf, validate := newTestFixture(t)
+		defer validate()
+
+		_, err := tf.FakeGitiles.Archive(tf.C, &gitiles.ArchiveRequest{
+			Project: "fakeproject",
+			Ref:     "master",
+		})
+		So(err, ShouldNotBeNil)
+	})
+
+	Convey("FakeGitilesClient.Archive does not return error with correct testdata", t, func() {
+		tf, validate := newTestFixture(t)
+		defer validate()
+
+		So(tf.FakeGitiles.AddArchive("fakeproject", "master", "some/dir", []byte("some test data")), ShouldBeNil)
+		_, err := tf.FakeGitiles.Archive(tf.C, &gitiles.ArchiveRequest{
+			Project: "fakeproject",
+			Ref:     "master",
+		})
+		So(err, ShouldBeNil)
 	})
 }
