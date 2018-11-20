@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b4c942_b8eebcb8",
+        "filename": "appengine/findit/services/test/monorail_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-20T19:31:14Z",
+      "side": 1,
+      "message": "Does the code under testing import the function getIssue directly?\n\nIf not, I can\u0027t imagine how this could fail the test.",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 53
+      },
+      "revId": "0428a9cca087fc4d23110bef6ff0091920ac13ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
