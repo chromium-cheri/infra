@@ -201,10 +201,28 @@ class ServeCodeCoverageData(BaseHandler):
 
     if change and patchset:
       logging.info('Servicing coverage data for presubmit')
+      presubmit_reports = PresubmitReport.query(
+          PresubmitReport.server_host == host,
+          PresubmitReport.change == int(change),
+          PresubmitReport.patchset == int(patchset)).fetch()
+      if not presubmit_reports:
+        return BaseHandler.CreateError('Requested coverage data is not found.',
+                                       404)
 
-      code_revision_index = '%s-%s' % (change, patchset)
-      entity = CoverageData.Get(host, code_revision_index, 'patch', 'ALL')
-      data = entity.data  # TODO: change data format as needed.
+      compressed_data_gs_url = presubmit_reports[0].gs_url
+      if not compressed_data_gs_url.endswith('compressed.json.gz'):
+        return BaseHandler.CreateError(
+            'Gs url: "%s" for compressed data is not in expected format.' %
+            compressed_data_gs_url, 500)
+
+      rebased_data_gs_url = compressed_data_gs_url.replace(
+          'compressed.json.gz', 'rebased_flat.json')
+      status, content, _ = FinditHttpClient().Get(rebased_data_gs_url)
+      if status != 200:
+        return BaseHandler.CreateError(
+            'Can not retrieve the coverage data: %s' % rebased_data_gs_url, 500)
+
+      data = json.loads(content)
       return {
           'data': {
               'host': host,
