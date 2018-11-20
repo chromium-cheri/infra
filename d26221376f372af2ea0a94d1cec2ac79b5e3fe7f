@@ -22,6 +22,30 @@
       "revId": "d26221376f372af2ea0a94d1cec2ac79b5e3fe7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a51085a_5e23b18b",
+        "filename": "appengine/findit/services/flake_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-20T22:03:20Z",
+      "side": 1,
+      "message": "I believe putting this in @transactional should make it safe, in the code for _StoreMultipleLocalEntitiies in detect_flake_occurrences.py it says it\u0027s safe if there are duplicates already, so no change on that end?",
+      "parentUuid": "26693e34_c6165c22",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "d26221376f372af2ea0a94d1cec2ac79b5e3fe7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
