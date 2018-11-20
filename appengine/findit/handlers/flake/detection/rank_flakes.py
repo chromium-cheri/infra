@@ -13,7 +13,6 @@ from model.flake.flake_type import FLAKE_TYPE_WEIGHT
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
-_MIN_IMPACTED_CLS_WEEKLY = 3
 
 
 def _GetFlakesByTestFilter(test_name, luci_project):
@@ -25,7 +24,7 @@ def _GetFlakesByTestFilter(test_name, luci_project):
 
   if not flakes:
     # It's possible that the test_name is actually test suite.
-    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
+    flakes = Flake.query(Flake.tags == ('suite:%s' % test_name)).filter(
         Flake.luci_project == luci_project).fetch()
     test_suite_search = True
 
