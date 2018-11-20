@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80afb3d4_317ba6d0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-20T07:49:02Z",
+      "side": 1,
+      "message": "Can we disable this feature or omit logs without buildID if the ToProto come from bots?",
+      "range": {
+        "startLine": 499,
+        "startChar": 5,
+        "endLine": 499,
+        "endChar": 57
+      },
+      "revId": "6997fbc1398a7e3d91e3fc12b7754ec35858e251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abbed0d_b706faa0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-20T07:49:02Z",
+      "side": 1,
+      "message": "How many builds are expected?  Is it expected to be much less than pow(2, 32)?\nmaybe ok?",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 63
+      },
+      "revId": "6997fbc1398a7e3d91e3fc12b7754ec35858e251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
