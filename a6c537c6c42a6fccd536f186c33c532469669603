@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "60f60f88_b051e4ef",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-20T17:32:59Z",
+      "side": 1,
+      "message": "Not sure if I missed something, but I think I need to query PresubmitReport instead of CoverageData here because I need the url to the gcs.",
+      "parentUuid": "abfabbb4_4e550370",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 60
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22a957de_dfa2614f",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Going this way is fine to me, but I\u0027d still suggest explicitly adding the cache annotation by extracting the code here to a separate function.\n\nWith cache, we will get a boost on speed for 2+ requests of the same patch which would happen quite often: all reviewers and owner would open the same patchset for discussion or review.",
       "parentUuid": "4feb6e06_3112060d",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 52
+      },
+      "revId": "a6c537c6c42a6fccd536f186c33c532469669603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "594671bc_58a2ab39",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-20T17:32:59Z",
+      "side": 1,
+      "message": "sg, will upload a patch to add cache.",
+      "parentUuid": "45b87325_586af4e3",
       "range": {
         "startLine": 218,
         "startChar": 6,
