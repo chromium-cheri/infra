@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64f81b2c_ffd846eb",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-11-20T07:14:26Z",
+      "side": 1,
+      "message": "I didn\u0027t notice that.\nLet me change the way to treat build id of users.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1343630",
+      "parentUuid": "dfcf3561_a56d4596",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f025e97d_d19b0264",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 12
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1aa77a6c_456e8f2d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-11-20T07:14:26Z",
+      "side": 1,
+      "message": "I sorted the flag by order of output of `ninja -h`.",
+      "parentUuid": "f025e97d_d19b0264",
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24c6ea40_e6d94301",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 12
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-20T06:45:31Z",
       "side": 1,
       "message": "nit but why not write this inside switch?",
+      "range": {
+        "startLine": 534,
+        "startChar": 2,
+        "endLine": 534,
+        "endChar": 4
+      },
+      "revId": "d2db2494b448c899ab0ae19d1d92f06dfa044bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc714fb_6f713720",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-11-20T07:14:26Z",
+      "side": 1,
+      "message": "If I use switch here, it will be like below.\n```\nswitch {\ncase strings.HasPrefix(arg, \"-C\") ||\n\tstrings.HasPrefix(arg, \"-f\") ||\n\tstrings.HasPrefix(arg, \"-j\") ||\n\tstrings.HasPrefix(arg, \"-k\") ||\n\tstrings.HasPrefix(arg, \"-l\") ||\n\tstrings.HasPrefix(arg, \"-d\") ||\n\tstrings.HasPrefix(arg, \"-t\") ||\n\tstrings.HasPrefix(arg, \"-w\"):\n\t...\n}\n```",
+      "parentUuid": "24c6ea40_e6d94301",
       "range": {
         "startLine": 534,
         "startChar": 2,
