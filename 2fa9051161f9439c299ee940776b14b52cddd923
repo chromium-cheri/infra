@@ -46,6 +46,30 @@
       "revId": "2fa9051161f9439c299ee940776b14b52cddd923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f85a777_657c3dab",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2018-11-20T08:01:10Z",
+      "side": 1,
+      "message": "It is special for both ninja and Windows, sigh.\nAs far as I know, it represents all targets using the file on ninja.\nhttps://github.com/ninja-build/ninja/blob/master/src/ninja.cc#L276\n\nAt the same time, it is escape Character on Windows.\nhttps://ss64.com/nt/syntax-esc.html\n\nAnd, brought me the issue I do not know the way to fix.\nhttps://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/1337049",
+      "parentUuid": "62a4844d_9050b9c8",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "2fa9051161f9439c299ee940776b14b52cddd923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
