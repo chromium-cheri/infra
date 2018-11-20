@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e50a2d7_751354c2",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-20T02:05:21Z",
+      "side": 1,
+      "message": "nit: will --\u003e should. The comment sounds like it\u0027s automatically taken care of, but it actually needs to be updated when a merge happens.",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c442d0_5b421a08",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-20T02:05:21Z",
+      "side": 1,
+      "message": "nit: does just passing FlakeIssue instead of \u0027FlakeIssue\u0027 not work? if not feel free to ignore.",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "743b597e_1ec41180",
         "filename": "appengine/findit/model/flake/flake_issue.py",
         "patchSetId": 4
@@ -37,6 +83,30 @@
       "side": 1,
       "message": "I think the sole purpose of this method is to get the merge destination of a flakeIssue, if it\u0027s not merged anywhere, this function should just show that. \n\nthe merge_destination_key is the FINAL destination just so that we can avoid traverse.\n\nIn my opinion, if the data is broken, we should find the root cause which breaks the data.",
       "parentUuid": "743b597e_1ec41180",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e81a117_dca1aace",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-20T02:05:21Z",
+      "side": 1,
+      "message": "How about a second function then, one that wraps this one and does the checking? In the end i think it makes the calling code cleaner not to have to wrap if/else (and thus code coverage needing tests or # pragma no branch etc.\n\ndef GetMergeDestination(self):\n  ... # what you already have\n\ndef GetMostUpdatedIssue(self):  # Or some better name.\n  return self.GetMergeDestination() or self",
+      "parentUuid": "85752b34_5575ea27",
       "range": {
         "startLine": 84,
         "startChar": 2,
@@ -93,6 +163,30 @@
       "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c258807_d2f565c7",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-20T02:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c18940_d58e193c",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "revId": "af1343a9a7f35b6ce84c4a598c957e1fa2160e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
