@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41fd3a0_262fe8fb",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:01:20Z",
+      "side": 1,
+      "message": "Since the data volume is small, the normal one would be enough since the cap is 1M.",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2339cc03_72293099",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:01:20Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 18,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 78
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42ae8b2_375afadc",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:01:20Z",
+      "side": 1,
+      "message": "you only want to cache if the status \u003d\u003d 200.",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
