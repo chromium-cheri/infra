@@ -10,28 +10,48 @@ from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
 from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
 from model.flake.flake_type import FLAKE_TYPE_WEIGHT
+from services.flake_detection.detect_flake_occurrences import SUPPORTED_TAGS
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
-_MIN_IMPACTED_CLS_WEEKLY = 3
 
 
-def _GetFlakesByTestFilter(test_name, luci_project):
+def _GetFlakesByTestFilter(flake_filter, luci_project):
   """Gets flakes by test name, then sorts them by occurrences."""
-  test_suite_search = False
-  flakes = Flake.query(
-      Flake.normalized_test_name == Flake.NormalizeTestName(test_name)).filter(
-          Flake.luci_project == luci_project).fetch()
+  filters = flake_filter.split('::')
 
-  if not flakes:
-    # It's possible that the test_name is actually test suite.
-    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
-        Flake.luci_project == luci_project).fetch()
-    test_suite_search = True
+  grouping_search = False
+  if len(filters) == 1 and not flake_filter.startswith(SUPPORTED_TAGS):
+    flakes = Flake.query(Flake.normalized_test_name == Flake.NormalizeTestName(
+        flake_filter)).filter(Flake.luci_project == luci_project).fetch()
+  elif all(f.startswith(SUPPORTED_TAGS) for f in filters):
+    # The resulted flakes are those:
+    # * Match all of positive filters
+    # * Not match any of negative filters
+    positive_filters = []
+    negative_filters = []
+    for f in filters:
+      if f[0] == '-':
+        negative_filters.append(f)
+      else:
+        positive_filters.append(f)
+
+    query = Flake.query()
+    for tag in positive_filters:
+      query = query.filter(Flake.tags == tag)
+    query = query.filter(Flake.luci_project == luci_project)
+
+    flakes = []
+    for flake in query.fetch():
+      if all(tag not in flake.tags for tag in negative_filters):
+        flakes.append(flake)
+    grouping_search = True
+  else:
+    flakes = []
 
   flakes = [f for f in flakes if f.false_rejection_count_last_week > 0]
   flakes.sort(key=lambda flake: flake.flake_score_last_week, reverse=True)
-  return flakes, test_suite_search
+  return flakes, grouping_search
 
 
 def _GetFlakeQueryResults(luci_project, cursor, direction, page_size):
@@ -105,18 +125,18 @@ class RankFlakes(BaseHandler):
   def HandleGet(self):
     luci_project = self.request.get(
         'luci_project').strip() or _DEFAULT_LUCI_PROJECT
-    test_filter = self.request.get('test_filter').strip()
+    flake_filter = self.request.get('flake_filter').strip()
     page_size = int(self.request.get('n').strip()) if self.request.get(
         'n') else _DEFAULT_PAGE_SIZE
 
-    if test_filter:
+    if flake_filter:
       # No paging if search for a test name.
-      flakes, test_suite_search = _GetFlakesByTestFilter(
-          test_filter, luci_project)
+      flakes, grouping_search = _GetFlakesByTestFilter(flake_filter,
+                                                       luci_project)
       prev_cursor = ''
       cursor = ''
 
-      if len(flakes) == 1 and not test_suite_search:
+      if len(flakes) == 1 and not grouping_search:
         # Only one flake is retrieved when searching a test by full name,
         # redirects to the flake's page.
         # In the case when searching by test suite name, should not redirect
@@ -160,8 +180,8 @@ class RankFlakes(BaseHandler):
             page_size if page_size != _DEFAULT_PAGE_SIZE else '',
         'luci_project': (
             luci_project if luci_project != _DEFAULT_LUCI_PROJECT else ''),
-        'test_filter':
-            test_filter,
+        'flake_filter':
+            flake_filter,
         'flake_weights': [[
             FLAKE_TYPE_DESCRIPTIONS[flake_type], FLAKE_TYPE_WEIGHT[flake_type]
         ] for flake_type in sorted(FLAKE_TYPE_DESCRIPTIONS)]
