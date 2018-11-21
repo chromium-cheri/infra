@@ -165,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "bb97cefd_656375bd",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T19:17:46Z",
+      "side": 1,
+      "message": "Done - I just renamed all Polymer invocations of window.prpcClient.call to window.prpcCall to make things clearer.",
+      "parentUuid": "96049fc9_dc6f73b8",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e11875_88440ded",
         "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
         "patchSetId": 4
