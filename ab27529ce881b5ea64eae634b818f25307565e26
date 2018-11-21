@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "53146894_f1964b84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-11-21T08:16:42Z",
+      "side": 1,
+      "message": "`a bit`",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "ab27529ce881b5ea64eae634b818f25307565e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2efc06b6_fcf0f3b6",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog_uploader.py",
         "patchSetId": 5
