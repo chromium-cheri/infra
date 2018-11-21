@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faad7a5b_bfa38c02",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T01:48:14Z",
+      "side": 1,
+      "message": "Inline modules are automatically deferred, so as long as the scripts below that require window.prpcClient are also deferred, we\u0027re all good.",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca6d273c_8dc056fe",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T01:48:14Z",
+      "side": 1,
+      "message": "I admit this code is on the verge of hacky. Open to ideas. The problem this works around is that the HTML import loading system executes JS immediately, but all JS module code is deffered by default. We have to wait for the JS module code to load somehow, and integrating that at a point where we were already waiting for promises to resolve (i.e. window.prpcClient.call) looked like the best way to do that with the least number of code changes.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96049fc9_dc6f73b8",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T01:48:14Z",
+      "side": 1,
+      "message": "The only method used by window.prpcClient in elements/ is window.prpcClient.call.\n\nA potentially less hacky way of doing this that would increase the CL size would be to rename all usages of window.prpcClient.call in elements/ to something else, like window.prpcCall.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
