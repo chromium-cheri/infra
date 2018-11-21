@@ -43,9 +43,8 @@ class IssueGeneratorTest(WaterfallTestCase):
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.confidence_in_culprit = 0.6713
     comment = issue_generator._GenerateMessageText(analysis)
-    self.assertIn('67.1% confidence', comment)
     self.assertIn('r123', comment)
-    self.assertIn(task_id, comment)
+    self.assertIn(culprit.key.urlsafe(), comment)
 
   @mock.patch.object(
       MasterFlakeAnalysis,
