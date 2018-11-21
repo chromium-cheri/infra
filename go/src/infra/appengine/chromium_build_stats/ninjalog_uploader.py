@@ -40,16 +40,41 @@ def GetMetadata(args):
 
     return metadata
 
+def GetNinjalog(cmdline):
+    """GetNinjalog returns the path to ninjalog from cmdline.
+
+    >>> GetNinjalog(['ninja'])
+    './.ninja_log'
+    >>> GetNinjalog(['ninja', '-C', 'out/Release'])
+    'out/Release/.ninja_log'
+    >>> GetNinjalog(['ninja', '-Cout/Release'])
+    'out/Release/.ninja_log'
+    >>> GetNinjalog(['ninja', '-C'])
+    './.ninja_log'
+    """
+    # ninjalog is in current working directory by default.
+    ninjalog_dir = '.'
+
+    for i, cmd in enumerate(cmdline):
+        if cmd == '-C' and i + 1 < len(cmdline):
+            ninjalog_dir = cmdline[i+1]
+            break
+
+        if cmd.startswith('-C') and len(cmd) > len('-C'):
+            ninjalog_dir = cmd[len('-C'):]
+            break
+
+    return os.path.join(ninjalog_dir, '.ninja_log')
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--server',
                         default='chromium-build-stats.appspot.com',
                         help='server to upload ninjalog file.')
-    parser.add_argument('--ninjalog', required=True,
-                        help='ninjalog file to upload.')
+    parser.add_argument('--ninjalog', help='ninjalog file to upload.')
     parser.add_argument('--verbose', action='store_true',
                         help='Enable verbose logging.')
-    parser.add_argument('--cmdline', nargs=argparse.REMAINDER,
+    parser.add_argument('--cmdline', required=True, nargs=argparse.REMAINDER,
                         help='command line args passed to ninja.')
 
     args = parser.parse_args()
@@ -63,9 +88,15 @@ def main():
     if not IsGoogler(args.server):
         return 0
 
+
+    ninjalog = args.ninjalog or GetNinjalog(args.cmdline)
+    if not os.path.isfile(ninjalog):
+        logging.warn("ninjalog is not found in %s", ninjalog)
+        return 1
+
     output = cStringIO.StringIO()
 
-    with open(args.ninjalog) as f:
+    with open(ninjalog) as f:
         with gzip.GzipFile(fileobj=output, mode='wb') as g:
             g.write(f.read())
             g.write('# end of ninja log\n')
