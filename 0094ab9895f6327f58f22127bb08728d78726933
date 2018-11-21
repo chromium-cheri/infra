@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "056f09dc_f9ad21d1",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-21T22:04:11Z",
+      "side": 1,
+      "message": "Eventually we will want a link shortener and FlakeCulprit and WfCulprit will be merged, so I think it\u0027ll be slightly easier to do it this way when we change it later.",
+      "parentUuid": "fa9438b0_47996172",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29366262_9feb01f4",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c2d1920c_0cb60302",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-21T22:04:11Z",
+      "side": 1,
+      "message": "I believe we want it to say \u0027r12345\u0027 which monorail IIRC turns into a link",
+      "parentUuid": "29366262_9feb01f4",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74b4a25a_9907b6d5",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-21T03:08:45Z",
       "side": 1,
       "message": "Should the wrong result link be updated? Since now the culprit and the bug may be for multiple analyses",
+      "range": {
+        "startLine": 159,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 48
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90b2b6b_16043386",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-21T22:04:11Z",
+      "side": 1,
+      "message": "I\u0027m thinking of leaving this as it is, as it\u0027s expected to be rare that a culprit\u0027s correct for 1 analysis but not another: if it\u0027s wrong they\u0027re usually all wrong (e.g. deps roll, low-flakiness will have low confidence). I\u0027ve updated it for the link to the culprit",
+      "parentUuid": "74b4a25a_9907b6d5",
       "range": {
         "startLine": 159,
         "startChar": 24,
