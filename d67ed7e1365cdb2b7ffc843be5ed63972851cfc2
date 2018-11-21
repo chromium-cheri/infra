@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a25b4ba_b6f939b4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-21T04:38:52Z",
+      "side": 1,
+      "message": "var buildConfigs []*npb.NinjaTask_KeyValue",
+      "revId": "d67ed7e1365cdb2b7ffc843be5ed63972851cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7a2e47_34c3867a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-21T04:38:52Z",
+      "side": 1,
+      "message": "no need to care about order?",
+      "revId": "d67ed7e1365cdb2b7ffc843be5ed63972851cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7618bcf_9ebea3fc",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-21T04:38:52Z",
+      "side": 1,
+      "message": "var targets []string",
+      "revId": "d67ed7e1365cdb2b7ffc843be5ed63972851cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27cc57f_50855eb1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-21T04:38:52Z",
+      "side": 1,
+      "message": "comment why ignores info.Metadata.Cmdline[0] ?",
+      "revId": "d67ed7e1365cdb2b7ffc843be5ed63972851cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
