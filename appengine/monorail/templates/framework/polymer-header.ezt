@@ -11,3 +11,34 @@
     min-width: 300px;
   }
 </style>
+
+<!--
+Using a Promise below is necessary because JS module code executes after HTML
+imports are resolved.
+
+TODO(jeffcarp): Remove after transition to JS modules.
+-->
+<script id="prpc-js-script"
+  type="module"
+  nonce="[nonce]">
+import AutoRefreshPrpcClient from '/[script_prefix_dir]/static/js/prpc.js';
+
+window.prpcClient = new AutoRefreshPrpcClient(
+  CS_env.token, CS_env.tokenExpiresSec);
+window.__prpcClientOnLoad();
+</script>
+<script type="text/javascript" nonce="[nonce]">
+window.__waitForPrpcLoading = new Promise((resolve) => {
+  window.__prpcClientOnLoad = resolve;
+});
+
+// For the time being, wrap prpcClient on Polymer pages.
+window.prpcClient = {
+  call: function(service, method, message) {
+    return new Promise(async (resolve) => {
+      await window.__waitForPrpcLoading;
+      window.prpcClient.call(service, method, message).then(resolve);
+    });
+  },
+};
+</script>
