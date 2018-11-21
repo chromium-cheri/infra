@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "90f38272_8eaf250d",
+        "filename": "appengine/monorail/static/js/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-21T04:34:49Z",
+      "side": 1,
+      "message": "Please delete this, it is not needed.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faad7a5b_bfa38c02",
         "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
         "patchSetId": 4
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "2f216622_e399c927",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-21T04:34:49Z",
+      "side": 1,
+      "message": "How will that help?",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96049fc9_dc6f73b8",
         "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
         "patchSetId": 4
@@ -64,6 +110,29 @@
         "startChar": 0,
         "endLine": 37,
         "endChar": 6
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e11875_88440ded",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-21T04:34:49Z",
+      "side": 1,
+      "message": "How much overhead does awaiting for that promise have?\nAnd which window.prpcClient is this going to call?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 23
       },
       "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
