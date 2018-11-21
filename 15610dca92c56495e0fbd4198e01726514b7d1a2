@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b43382ba_ffc82ca2",
+        "filename": "appengine/monorail/static/js/prpc.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T18:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f38272_8eaf250d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faad7a5b_bfa38c02",
         "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
         "patchSetId": 4
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "53a87895_8fd04fb1",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T18:33:20Z",
+      "side": 1,
+      "message": "After our Polymer components are loaded with JS modules, they can pull in the pRPC library using `import` statements where needed. Then we can delete all of the code below in this file.",
+      "parentUuid": "2f216622_e399c927",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96049fc9_dc6f73b8",
         "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
         "patchSetId": 4
@@ -128,6 +176,30 @@
       "writtenOn": "2018-11-21T04:34:49Z",
       "side": 1,
       "message": "How much overhead does awaiting for that promise have?\nAnd which window.prpcClient is this going to call?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "15610dca92c56495e0fbd4198e01726514b7d1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de63071f_a6fbfa16",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-11-21T18:33:20Z",
+      "side": 1,
+      "message": "\u003e How much overhead does awaiting for that promise have?\n\nThe same amount of overhead it took to wait for the \u003cscript\u003e tag to load, so the Polymer pages do not fully reap the benefit of the performance improvements of this CL (the page itself still loads faster, but Polymer components have to wait for prpc.js to load for now until they\u0027re on JS modules).\n\n\u003e And which window.prpcClient is this going to call?\n\nThe real one, however this is currently super confusing, I\u0027ll rename the original to be less confusing.",
+      "parentUuid": "e4e11875_88440ded",
       "range": {
         "startLine": 40,
         "startChar": 6,
