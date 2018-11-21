@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f64992bf_7f06eff6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41fd3a0_262fe8fb",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2339cc03_72293099",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71379366_b7432dfd",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T00:42:55Z",
+      "side": 1,
+      "message": "I think it is used by ProcessCodeCoverageData.",
+      "parentUuid": "2339cc03_72293099",
+      "range": {
+        "startLine": 18,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 78
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42ae8b2_375afadc",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900d4af0_f7a9822a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42ae8b2_375afadc",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "revId": "69e4ee848545bbacecf4bcd999a4a337ed40b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
