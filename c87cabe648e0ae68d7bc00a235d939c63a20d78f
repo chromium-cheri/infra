@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6231cebd_4d69b7e0",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b89d9c_ba74d536",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78d29aec_f29d1f11",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 12
@@ -68,6 +92,54 @@
       "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b30b48_d2673b10",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d29aec_f29d1f11",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "897f8b80_04bab0dd",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Yes, it could be. But I switched to \"@\" as the separator.",
+      "parentUuid": "e789fef0_10ee00af",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "47eb6bd3_5e1493f0",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Good catch. We should enforce at least one positive filter.",
+      "parentUuid": "44db18c5_5aa3959d",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4c8803f_e967257c",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5638e05a_22d4198f",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fa80d15_f437a85f",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3aaa05e_29e5f36c",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "4fa80d15_f437a85f",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "67bca886_e5fcc7b5",
+        "filename": "appengine/findit/handlers/flake/detection/test/rank_flakes_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6b1c0d_c0de9b45",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 48
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41e0a406_afdd3c36",
         "filename": "appengine/findit/libs/floating_point_util.py",
         "patchSetId": 12
@@ -183,6 +351,48 @@
       "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ff1c4c_a8499a60",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Yes, otherwise I can\u0027t run Findit locally for testing. I could separate it out if that is preferred.",
+      "parentUuid": "41e0a406_afdd3c36",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a5f88c_911f5154",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0811ff3c_ba16d5fb",
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +439,54 @@
       "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fa4df4_bfd986d7",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Good point. Added examples like before.",
+      "parentUuid": "10b8a17a_b23b5ab1",
+      "range": {
+        "startLine": 126,
+        "startChar": 87,
+        "endLine": 126,
+        "endChar": 121
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06303498_bad90b67",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T19:18:15Z",
+      "side": 1,
+      "message": "Yes, you could try it out on staging.",
+      "parentUuid": "c2f98e34_8123ae4a",
+      "range": {
+        "startLine": 126,
+        "startChar": 123,
+        "endLine": 126,
+        "endChar": 156
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
