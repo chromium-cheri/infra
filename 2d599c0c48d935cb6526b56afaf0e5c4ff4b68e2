@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e919ae92_51767964",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T00:44:01Z",
+      "side": 1,
+      "message": "The remaining logic is still for updating data store entities. I don\u0027t think they belong to action. We can include others to the discussion.",
+      "parentUuid": "953671e2_0b15c15d",
+      "revId": "2d599c0c48d935cb6526b56afaf0e5c4ff4b68e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de96e057_92c5f457",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 2

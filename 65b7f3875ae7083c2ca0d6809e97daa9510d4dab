@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a92762_521e5a87",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T00:44:01Z",
+      "side": 1,
+      "message": "what if flake_issue.flake_culprit_key is not empty?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "65b7f3875ae7083c2ca0d6809e97daa9510d4dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a92c1bd_50a67852",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T00:44:01Z",
+      "side": 1,
+      "message": "git_repo is only used in this function, no need to declare it out?",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 26
+      },
+      "revId": "65b7f3875ae7083c2ca0d6809e97daa9510d4dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
