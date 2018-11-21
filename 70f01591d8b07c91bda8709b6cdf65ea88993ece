@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43625e6d_118658f1",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T16:46:39Z",
+      "side": 1,
+      "message": "Add file header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "70f01591d8b07c91bda8709b6cdf65ea88993ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e483027f_32533ace",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T16:46:39Z",
+      "side": 1,
+      "message": "ndb.multi_put(flakes) outside the for loop",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "70f01591d8b07c91bda8709b6cdf65ea88993ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0406053c_8e7e0abb",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_issue_clean_up.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T16:46:39Z",
+      "side": 1,
+      "message": "mind adding a comment to explain what\u0027s the goal?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "70f01591d8b07c91bda8709b6cdf65ea88993ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
