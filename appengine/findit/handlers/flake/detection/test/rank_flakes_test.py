@@ -45,19 +45,20 @@ class RankFlakesTest(WaterfallTestCase):
     self.flake2 = Flake.Create(
         luci_project=self.luci_project,
         normalized_step_name=self.normalized_step_name,
-        normalized_test_name='suite.test',
-        test_label_name='suite.test')
+        normalized_test_name='suite.test1',
+        test_label_name='suite.test1')
     self.flake2.put()
 
     self.flake3 = Flake.Create(
         luci_project=self.luci_project,
         normalized_step_name=self.normalized_step_name,
-        normalized_test_name='suite.test',
-        test_label_name='suite.test')
+        normalized_test_name='suite.test2',
+        test_label_name='suite.test2')
     self.flake3.false_rejection_count_last_week = 5
     self.flake3.impacted_cl_count_last_week = 3
     self.flake3.flake_score_last_week = 10800
     self.flake3.last_occurred_time = datetime.datetime(2018, 10, 1)
+    self.flake3.tags = ['suite:suite']
     self.flake3.put()
 
     self.flake3_dict = self.flake3.to_dict()
@@ -95,25 +96,24 @@ class RankFlakesTest(WaterfallTestCase):
                 '',
             'luci_project':
                 '',
-            'test_filter':
+            'flake_filter':
                 '',
             'flake_weights': [('cq false rejection', 100),
                               ('cq retry with patch', 10)]
         },
                    default=str), response.body)
 
-  @mock.patch.object(
-      Flake, 'NormalizeTestName', return_value='normalized_test_name')
+  @mock.patch.object(Flake, 'NormalizeTestName', return_value='suite.test2')
   def testSearchRedirect(self, _):
     response = self.test_app.get(
-        '/ranked-flakes?test_filter=test_name',
+        '/ranked-flakes?flake_filter=test_name',
         params={
             'format': 'json',
         },
         status=302)
 
     expected_url_suffix = (
-        '/flake/occurrences?key=%s' % self.flake1.key.urlsafe())
+        '/flake/occurrences?key=%s' % self.flake3.key.urlsafe())
 
     self.assertTrue(
         response.headers.get('Location', '').endswith(expected_url_suffix))
@@ -122,7 +122,7 @@ class RankFlakesTest(WaterfallTestCase):
       time_util, 'GetUTCNow', return_value=datetime.datetime(2018, 10, 2, 1))
   def testGetFlakesByTestSuiteName(self, _):
     response = self.test_app.get(
-        '/ranked-flakes?test_filter=suite',
+        '/ranked-flakes?flake_filter=suite:suite',
         params={
             'format': 'json',
         },
@@ -139,8 +139,8 @@ class RankFlakesTest(WaterfallTestCase):
                 '',
             'luci_project':
                 '',
-            'test_filter':
-                'suite',
+            'flake_filter':
+                'suite:suite',
             'flake_weights': [('cq false rejection', 100),
                               ('cq retry with patch', 10)]
         },
