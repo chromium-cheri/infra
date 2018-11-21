@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5989823_fdd6b664",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T21:49:57Z",
+      "side": 1,
+      "message": "Done. Added paging to go through all entities matching the positive filters.",
+      "parentUuid": "db35cbab_a9e6a431",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a045bd2d_8bb5f734",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc7c1ece_94399ad4",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T21:49:57Z",
+      "side": 1,
+      "message": "That works, but it is not necessary to compute the overlap. As long as there is an element existing there, the condition should be False.",
+      "parentUuid": "a045bd2d_8bb5f734",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "08704c37_8dce92cc",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T21:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e232208_d9ea1721",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1241335d_961553c9",
         "filename": "appengine/findit/ui/elements/app-messages.html",
         "patchSetId": 14
@@ -85,6 +157,24 @@
       "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52deece2_8542ce0d",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T21:49:57Z",
+      "side": 1,
+      "message": "Per discussion offline, change to default white background color.",
+      "parentUuid": "1241335d_961553c9",
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "481bf219_049a80bc",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T21:49:57Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "cdfb11f0_4e551d1d",
+      "range": {
+        "startLine": 173,
+        "startChar": 20,
+        "endLine": 173,
+        "endChar": 139
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
