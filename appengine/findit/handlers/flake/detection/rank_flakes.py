@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
+
 from gae_libs import dashboard_util
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
@@ -11,29 +13,74 @@ from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
 from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
 from model.flake.flake_type import FLAKE_TYPE_WEIGHT
+from services.flake_detection.detect_flake_occurrences import SUPPORTED_TAGS
 from services.flake_issue_util import GetFlakeIssue
 
 _DEFAULT_PAGE_SIZE = 100
 _DEFAULT_LUCI_PROJECT = 'chromium'
-_MIN_IMPACTED_CLS_WEEKLY = 3
 
 
-def _GetFlakesByTestFilter(test_name, luci_project):
-  """Gets flakes by test name, then sorts them by occurrences."""
-  test_suite_search = False
-  flakes = Flake.query(
-      Flake.normalized_test_name == Flake.NormalizeTestName(test_name)).filter(
-          Flake.luci_project == luci_project).fetch()
+def _GetFlakesByFilter(flake_filter, luci_project):
+  """Gets flakes by the given filter, then sorts them by the flake score.
 
-  if not flakes:
-    # It's possible that the test_name is actually test suite.
-    flakes = Flake.query(Flake.test_suite_name == test_name).filter(
-        Flake.luci_project == luci_project).fetch()
-    test_suite_search = True
+  Args:
+    flake_filter (str): It could be a test name, or a tag-based filter in the
+      following forms:
+      * tag:value
+      * tag1:value1@tag2:value2
+      * tag1:value1@-tag2:value2
+    luci_project (str): The Luci project that the flakes are for.
 
-  flakes = [f for f in flakes if f.false_rejection_count_last_week > 0]
+  Returns:
+    A list of Flake that are in descending order of flake score.
+  """
+  filters = [f.strip() for f in flake_filter.split('@') if f.strip()]
+
+  flakes = []
+  grouping_search = False
+  if len(filters) == 1 and not flake_filter.startswith(SUPPORTED_TAGS):
+    logging.info('Specific test searching: %s', flake_filter)
+    flakes = Flake.query(Flake.normalized_test_name == Flake.NormalizeTestName(
+        flake_filter)).filter(Flake.luci_project == luci_project).fetch()
+  else:
+    logging.info('Tag-based searching: %s', flake_filter)
+    # The resulted flakes are those:
+    # * Match all of positive filters
+    # * Not match any of negative filters
+    positive_filters = []
+    negative_filters = []
+    for f in filters:
+      if f[0] == '-':
+        negative_filters.append(f[1:])
+      else:
+        positive_filters.append(f)
+
+    if (positive_filters and
+        all(f.startswith(SUPPORTED_TAGS) for f in positive_filters) and
+        all(f.startswith(SUPPORTED_TAGS) for f in negative_filters)):
+      grouping_search = True
+
+      query = Flake.query(Flake.luci_project == luci_project)
+      for tag in positive_filters:
+        query = query.filter(Flake.tags == tag)
+
+      flakes = query.fetch()
+      logging.info('Positive filters got %d flakes', len(flakes))
+
+      if negative_filters:
+        flakes = [
+            f for f in flakes
+            if all(tag not in f.tags for tag in negative_filters)
+        ]
+        logging.info('Applying negative filters got %d flakes', len(flakes))
+
+  flakes = [
+      f for f in flakes
+      if f.flake_score_last_week and f.flake_score_last_week > 0
+  ]
+  logging.info('Filtering by flake score got %d flakes', len(flakes))
   flakes.sort(key=lambda flake: flake.flake_score_last_week, reverse=True)
-  return flakes, test_suite_search
+  return flakes, grouping_search
 
 
 def _GetFlakesByBug(bug_key_urlsafe):
@@ -133,19 +180,18 @@ class RankFlakes(BaseHandler):
   def HandleGet(self):
     luci_project = self.request.get(
         'luci_project').strip() or _DEFAULT_LUCI_PROJECT
-    test_filter = self.request.get('test_filter').strip()
+    flake_filter = self.request.get('flake_filter').strip()
     page_size = int(self.request.get('n').strip()) if self.request.get(
         'n') else _DEFAULT_PAGE_SIZE
     bug_key_urlsafe = self.request.get('bug_key').strip()
     prev_cursor = ''
     cursor = ''
 
-    if test_filter:
+    if flake_filter:
       # No paging if search for a test name.
-      flakes, test_suite_search = _GetFlakesByTestFilter(
-          test_filter, luci_project)
+      flakes, grouping_search = _GetFlakesByFilter(flake_filter, luci_project)
 
-      if len(flakes) == 1 and not test_suite_search:
+      if len(flakes) == 1 and not grouping_search:
         # Only one flake is retrieved when searching a test by full name,
         # redirects to the flake's page.
         # In the case when searching by test suite name, should not redirect
@@ -153,9 +199,8 @@ class RankFlakes(BaseHandler):
         flake = flakes[0]
         return self.CreateRedirect(
             '/flake/occurrences?key=%s' % flake.key.urlsafe())
-    if bug_key_urlsafe:
+    elif bug_key_urlsafe:
       flakes = _GetFlakesByBug(bug_key_urlsafe)
-
     else:
       flakes, prev_cursor, cursor = _GetFlakeQueryResults(
           luci_project, self.request.get('cursor'),
@@ -193,8 +238,8 @@ class RankFlakes(BaseHandler):
             page_size if page_size != _DEFAULT_PAGE_SIZE else '',
         'luci_project': (
             luci_project if luci_project != _DEFAULT_LUCI_PROJECT else ''),
-        'test_filter':
-            test_filter,
+        'flake_filter':
+            flake_filter,
         'bug_key':
             bug_key_urlsafe,
         'flake_weights': [[
