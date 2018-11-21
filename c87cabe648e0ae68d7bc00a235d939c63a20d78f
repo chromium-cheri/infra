@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "f5bea9e6_9c478b93",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "Line 56 will prevent multiple negative tags case, but if I search for a single negative tag, it will still be treated as a \u0027Specific test searching\u0027 case.",
+      "parentUuid": "47eb6bd3_5e1493f0",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fa80d15_f437a85f",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 12

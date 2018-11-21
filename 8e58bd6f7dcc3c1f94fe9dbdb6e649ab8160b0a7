@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db35cbab_a9e6a431",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "We may need paging here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a045bd2d_8bb5f734",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "Use set intersection?",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e232208_d9ea1721",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "f.flake_score_last_week should be enough?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1241335d_961553c9",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "The blue background makes this message hard to read. Can we change the background color or change the background color of the div?",
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfb11f0_4e551d1d",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T20:01:13Z",
+      "side": 1,
+      "message": "Should we explain we are using the immediately layer as the suite here? Otherwise people might think arbitrary layer is supported.",
+      "range": {
+        "startLine": 173,
+        "startChar": 20,
+        "endLine": 173,
+        "endChar": 139
+      },
+      "revId": "8e58bd6f7dcc3c1f94fe9dbdb6e649ab8160b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
