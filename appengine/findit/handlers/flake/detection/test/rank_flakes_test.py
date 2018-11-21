@@ -58,6 +58,7 @@ class RankFlakesTest(WaterfallTestCase):
     self.flake3.impacted_cl_count_last_week = 3
     self.flake3.flake_score_last_week = 10800
     self.flake3.last_occurred_time = datetime.datetime(2018, 10, 1)
+    self.flake3.tags = ['suite:suite']
     self.flake3.put()
 
     self.flake3_dict = self.flake3.to_dict()
@@ -95,7 +96,7 @@ class RankFlakesTest(WaterfallTestCase):
                 '',
             'luci_project':
                 '',
-            'test_filter':
+            'flake_filter':
                 '',
             'flake_weights': [('cq false rejection', 100),
                               ('cq retry with patch', 10)]
@@ -106,7 +107,7 @@ class RankFlakesTest(WaterfallTestCase):
       Flake, 'NormalizeTestName', return_value='normalized_test_name')
   def testSearchRedirect(self, _):
     response = self.test_app.get(
-        '/ranked-flakes?test_filter=test_name',
+        '/ranked-flakes?flake_filter=test_name',
         params={
             'format': 'json',
         },
@@ -122,7 +123,7 @@ class RankFlakesTest(WaterfallTestCase):
       time_util, 'GetUTCNow', return_value=datetime.datetime(2018, 10, 2, 1))
   def testGetFlakesByTestSuiteName(self, _):
     response = self.test_app.get(
-        '/ranked-flakes?test_filter=suite',
+        '/ranked-flakes?flake_filter=suite:suite',
         params={
             'format': 'json',
         },
@@ -139,8 +140,8 @@ class RankFlakesTest(WaterfallTestCase):
                 '',
             'luci_project':
                 '',
-            'test_filter':
-                'suite',
+            'flake_filter':
+                'suite:suite',
             'flake_weights': [('cq false rejection', 100),
                               ('cq retry with patch', 10)]
         },
