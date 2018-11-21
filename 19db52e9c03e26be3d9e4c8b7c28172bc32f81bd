@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9eb7a6c_914002f2",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a3591c_855117f7",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3d442ed_43786d3a",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8d7150_d0499e17",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d442ed_43786d3a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1a28ff14_1fc47718",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e98d613_d09d8aa2",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82f4b04b_f0360db0",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-20T21:53:00Z",
       "side": 1,
       "message": "Need double-check, but I believe we already normalizes the test name from user input before searching it, so parameterized test shouldn\u0027t be concern.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 65
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68c8240b_28280e39",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "we already add the normalized test name below as \u0027flake:\u0027, but we don\u0027t want to add the original test name like \"suite/a.test/0\" and \"suite/a.test/200\" with a tag \u0027test:\u0027.",
+      "parentUuid": "82f4b04b_f0360db0",
       "range": {
         "startLine": 140,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a6ff5f21_0ea6fd7c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "To be consistent with test-results, I\u0027d leave as is.\n\nI\u0027d prefer this field to be populated into the test-results table instead of reading from step_metadata, because there are too many flake occurrences to retrieve the name for performance. Maybe cache for the same step name would help, but I\u0027d leave it out from this CL for now.",
+      "parentUuid": "c26d699f_b192f787",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 52
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30523c95_caf87817",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -131,6 +251,24 @@
       "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7077a8d_6a65f579",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30523c95_caf87817",
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4f0fc473_c3e7133f",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef9474b_1d93e9b9",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 5
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3823aab5_f6fa4c18",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "ea39d512_1d150aa2",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "None result is not cached intentionally\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/libs/cache_decorator.py?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d188",
+      "parentUuid": "3823aab5_f6fa4c18",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 15
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2502b166_97db0205",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -194,6 +380,24 @@
       "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77a65a8_5b684eed",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2502b166_97db0205",
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "310cece4_b5310b5e",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef31cf9b_c74984ba",
+      "range": {
+        "startLine": 291,
+        "startChar": 69,
+        "endLine": 291,
+        "endChar": 70
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1dfe3a8_7ee24fb9",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -240,6 +468,30 @@
       "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a3e170_ee8394f4",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1dfe3a8_7ee24fb9",
+      "range": {
+        "startLine": 304,
+        "startChar": 33,
+        "endLine": 304,
+        "endChar": 64
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "42be79c7_575725d1",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Good point. Let\u0027s use \u0027watchlist:\u0027 instead.",
+      "parentUuid": "6e1237b9_999f85fa",
+      "range": {
+        "startLine": 324,
+        "startChar": 22,
+        "endLine": 324,
+        "endChar": 29
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecfa159b_9dd35aad",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -286,6 +562,30 @@
       "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb232a65_0fc38a65",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-21T00:26:25Z",
+      "side": 1,
+      "message": "Per our latest discussion, we won\u0027t do that. We add the tags here, and filter by the score\u003e0. Otherwise, we need to add another tag list if we have a tracking for 30-day data.\n\nBut that is doable too if we prefer to.",
+      "parentUuid": "ecfa159b_9dd35aad",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 24
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
