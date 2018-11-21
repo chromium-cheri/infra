@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73e0a48d_550b70d0",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "Can it be that, from the users\u0027 perspective, they\u0027re expecting that everything except for those match negative filters should be returned?\n\nIf the above assumption is valid for some users, I\u0027m a little bit worries about the confusions this might cause, is it better to move this check to the client side and explicitly alert the users if no positive filters are specified?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b0430e_28a1a81c",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "How about else branch?\n\nRelated to the above comments, if there is something wrong with the filters, should we let the users know so that they are refine their filters instead of just returning nothing silently?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391fe4b6_95e5c932",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "Use _DEFAULT_PAGE_SIZE?",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9f71c5_f0ac4f45",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "Given that this one alone is public, maybe move it to the top?",
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4c9bf1_b16669b9",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "I\u0027m a little bit concerned with the consistency of this list, it\u0027s fine, but it would be great if there is a way to automatically update this list or to check that this list is update to date in a test.",
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e8dbbd_3085bd8f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "When could this be NULL or empty?",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e3f7e0_f5417ceb",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 17
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-21T23:02:46Z",
+      "side": 1,
+      "message": "Please make w/wo \"period\" consistent across all sections.",
+      "range": {
+        "startLine": 141,
+        "startChar": 250,
+        "endLine": 141,
+        "endChar": 251
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
