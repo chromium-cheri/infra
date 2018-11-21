@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13c500d6_57d491ae",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-21T22:32:52Z",
+      "side": 1,
+      "message": "Nit: Could this use JSON.stringify(testFiles) instead?",
+      "range": {
+        "startLine": 188,
+        "startChar": 16,
+        "endLine": 188,
+        "endChar": 68
+      },
+      "revId": "aebf593101647c4c06d50012fd9c63f80c79004e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
