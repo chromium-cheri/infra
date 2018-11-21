@@ -44,7 +44,6 @@ export default class MrChart extends HTMLElement {
       const newUrl = `${location.protocol}//${location.host}${location.pathname}?${urlParams.toString()}`;
       window.history.pushState({}, '', newUrl);
     });
-
     this._fetchData(endDate);
   }
 

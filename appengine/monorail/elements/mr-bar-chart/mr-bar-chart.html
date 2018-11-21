@@ -142,7 +142,7 @@
             projectName: this.projectName,
             query: query,
           };
-          const callPromise = window.prpcClient.call('monorail.Issues',
+          const callPromise = window.prpcCall('monorail.Issues',
               'IssueSnapshot', message);
           return callPromise.then(response => {
             resolve({
