@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b89d9c_ba74d536",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Update docstring",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d29aec_f29d1f11",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Do we need to remove white spaces surround each filter?",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e789fef0_10ee00af",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "So the search will look like\ntag1:content1::-tag2:content2...?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44db18c5_5aa3959d",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Though not practical/meaningful, what if I search for \u0027-tag:content\u0027 only? it will unfortunately fall into this case as well.",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5638e05a_22d4198f",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Judging by code, except for any format of test name, all other search options should be \"tag:content\"?\n\nCould you include the expected inputs and outputs to docstring?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa80d15_f437a85f",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Will negative_filters start with any SUPPORTED_TAGS?",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6b1c0d_c0de9b45",
+        "filename": "appengine/findit/handlers/flake/detection/test/rank_flakes_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Can we have more complex test cases here? E.G. a mix of positive_filters and negative_filters.",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 48
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e0a406_afdd3c36",
+        "filename": "appengine/findit/libs/floating_point_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Do you intend to include this change in this CL?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b8a17a_b23b5ab1",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "The explanation is not clear.\n\nSearching by test name can be tag free, while searching for step/binary etc. should be tag:content.",
+      "range": {
+        "startLine": 126,
+        "startChar": 87,
+        "endLine": 126,
+        "endChar": 121
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f98e34_8123ae4a",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Is this part implemented?",
+      "range": {
+        "startLine": 126,
+        "startChar": 123,
+        "endLine": 126,
+        "endChar": 156
+      },
+      "revId": "c87cabe648e0ae68d7bc00a235d939c63a20d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

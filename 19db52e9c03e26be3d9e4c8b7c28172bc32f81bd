@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "ae48eee1_61926edf",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "SG. And yes canonical_step_name is cached by step names",
+      "parentUuid": "a6ff5f21_0ea6fd7c",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 52
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30523c95_caf87817",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 10
@@ -577,6 +601,30 @@
       "side": 1,
       "message": "Per our latest discussion, we won\u0027t do that. We add the tags here, and filter by the score\u003e0. Otherwise, we need to add another tag list if we have a tracking for 30-day data.\n\nBut that is doable too if we prefer to.",
       "parentUuid": "ecfa159b_9dd35aad",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 24
+      },
+      "revId": "19db52e9c03e26be3d9e4c8b7c28172bc32f81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ff4c1df_15cde284",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-21T03:45:33Z",
+      "side": 1,
+      "message": "Oh, right. Thanks for reminding me.",
+      "parentUuid": "eb232a65_0fc38a65",
       "range": {
         "startLine": 352,
         "startChar": 4,
