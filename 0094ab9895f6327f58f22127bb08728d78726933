@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fc04e409_20289233",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-21T22:05:42Z",
+      "side": 1,
+      "message": "Sorry what I meant was the WfCulprit and FlakeCulprit pages will be merged, not necessarily the models since WfCulprit doesn\u0027t know about FlakeIssue",
+      "parentUuid": "056f09dc_f9ad21d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29366262_9feb01f4",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 2
