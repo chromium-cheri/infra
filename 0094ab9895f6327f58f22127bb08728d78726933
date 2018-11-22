@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9137e960_88d8d767",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-22T00:41:21Z",
+      "side": 1,
+      "message": "What I meant was what\u0027s wrong with \n_CULPRIT_LINK_TEMPLATE \u003d \u0027https://findit-for-me.appspot.com/waterfall/flake/flake-culprit?key\u003d{}\u0027",
+      "parentUuid": "fc04e409_20289233",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29366262_9feb01f4",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 2
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "I\u0027m thinking of leaving this as it is, as it\u0027s expected to be rare that a culprit\u0027s correct for 1 analysis but not another: if it\u0027s wrong they\u0027re usually all wrong (e.g. deps roll, low-flakiness will have low confidence). I\u0027ve updated it for the link to the culprit",
       "parentUuid": "74b4a25a_9907b6d5",
+      "range": {
+        "startLine": 159,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 48
+      },
+      "revId": "0094ab9895f6327f58f22127bb08728d78726933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b1c4c5_db95fc78",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-22T00:41:21Z",
+      "side": 1,
+      "message": "\u003e I\u0027m thinking of leaving this as it is, as it\u0027s expected to be rare that a culprit\u0027s correct for 1 analysis but not another: if it\u0027s wrong they\u0027re usually all wrong (e.g. deps roll, low-flakiness will have low confidence). I\u0027ve updated it for the link to the culprit\n\nThat\u0027s exactly why I suggest to update this since if the culprit is wrong for all the analyses, just mentioning result of one analysis is wrong is weird.\n\nAnd looking at _GenerateWrongResultLink it\u0027s still link to an analysis not a culprit, right?",
+      "parentUuid": "b90b2b6b_16043386",
       "range": {
         "startLine": 159,
         "startChar": 24,
