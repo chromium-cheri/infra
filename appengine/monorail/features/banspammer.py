@@ -33,7 +33,7 @@ class BanSpammer(servlet.Servlet):
       mr: commonly used info parsed from the request.
     """
     super(BanSpammer, self).AssertBasePermission(mr)
-    if not permissions.CanBan(mr, self.services):
+    if not mr.perms.HasPerm(permissions.BAN_USER, None, None):
       raise permissions.PermissionException(
           'User is not allowed to ban users.')
 

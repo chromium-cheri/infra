@@ -94,6 +94,7 @@ EDIT_ANY_MEMBER_NOTES = 'EditAnyMemberNotes'
 SET_STAR = 'SetStar'
 
 # Permission to flag any artifact as spam.
+BAN_USER = 'BanUser'
 FLAG_SPAM = 'FlagSpam'
 VERDICT_SPAM = 'VerdictSpam'
 MODERATE_SPAM = 'ModerateSpam'
@@ -154,6 +155,12 @@ class PermissionSet(object):
     """
     self.perm_names = frozenset(p.lower() for p in perm_names)
     self.consider_restrictions = consider_restrictions
+
+  def __eq__(self, other):
+    if not isinstance(other, PermissionSet):
+      return False
+    return (self.perm_names == other.perm_names
+            and self.consider_restrictions == other.consider_restrictions)
 
   def __getattr__(self, perm_name):
     """Easy permission testing in EZT.  E.g., [if-any perms.format_drive]."""
@@ -298,7 +305,7 @@ OWNER_INACTIVE_PERMISSIONSET = PermissionSet(
     consider_restrictions=False)
 
 ADMIN_PERMISSIONSET = PermissionSet(
-    [VIEW, VIEW_CONTRIBUTOR_LIST,
+    [VIEW, VIEW_CONTRIBUTOR_LIST, BAN_USER,
      CREATE_PROJECT, EDIT_PROJECT, PUBLISH_PROJECT, VIEW_DEBUG,
      COMMIT, CUSTOMIZE_PROCESS, FLAG_SPAM, VERDICT_SPAM, SET_STAR,
      ADMINISTER_SITE, VIEW_EXPIRED_PROJECT, EDIT_OTHER_USERS,
@@ -353,6 +360,7 @@ _PERMISSIONS_TABLE = {
     (USER_ROLE, UNDEFINED_STATUS, UNDEFINED_ACCESS):
       PermissionSet([CREATE_PROJECT, CREATE_GROUP, CREATE_HOTLIST]),
     }
+
 
 def GetPermissions(user, effective_ids, project):
   """Return a permission set appropriate for the user and project.
@@ -410,6 +418,22 @@ def GetPermissions(user, effective_ids, project):
 
   return PermissionSet(
       effective_perms, consider_restrictions=consider_restrictions)
+
+
+def GetProjectPermissions(user, effective_ids, project, services, cnxn):
+  role_permset = GetPermissions(user, effective_ids, project)
+  perms = set(role_permset.perm_names)
+
+  # TODO(ehmaldonado): CREATE_GROUP, CREATE_HOTLIST, CREATE_PROJECT, VIEW and
+  # VIEW_CONTRIBUTOR_LIST
+  if not role_permset.HasPerm(BAN_USER, None, None):
+    owned, _, _ = services.project.GetUserRolesInAllProjects(
+        cnxn, effective_ids)
+    if owned:
+      perms.add(BAN_USER)
+
+  return PermissionSet(
+      perms, consider_restrictions=role_permset.consider_restrictions)
 
 
 def _LookupPermset(role, status, access):
@@ -734,15 +758,6 @@ def IsBanned(user, user_view):
 
   return False
 
-
-def CanBan(mr, services):
-  """Return True if the user is allowed to ban other users, site-wide."""
-  if mr.perms.HasPerm(ADMINISTER_SITE, None, None):
-    return True
-
-  owned, _, _ = services.project.GetUserRolesInAllProjects(mr.cnxn,
-      mr.auth.effective_ids)
-  return len(owned) > 0
 
 def CanViewContributorList(mr, project):
   """Return True if we should display the list project contributors.

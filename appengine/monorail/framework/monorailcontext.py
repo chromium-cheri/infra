@@ -42,6 +42,7 @@ class MonorailContext(object):
       auth: AuthData object used during testing.
       perms: PermissionSet used during testing.
     """
+    self.services = services
     self.cnxn = cnxn or sql.MonorailConnection()
     self.auth = auth or authdata.AuthData.FromEmail(
         self.cnxn, requester, services, autocreate=True)
@@ -55,8 +56,9 @@ class MonorailContext(object):
   def LookupLoggedInUserPerms(self, project):
     """Look up perms for user making a request in project (can be None)."""
     with self.profiler.Phase('looking up signed in user permissions'):
-      self.perms = permissions.GetPermissions(
-          self.auth.user_pb, self.auth.effective_ids, project)
+      self.perms = permissions.GetProjectPermissions(
+          self.auth.user_pb, self.auth.effective_ids, project,
+          self.services, self.cnxn)
 
   def CleanUp(self):
     """Close the DB cnxn and any other clean up."""
