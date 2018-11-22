@@ -21,6 +21,7 @@ from proto import site_pb2
 from proto import tracker_pb2
 from proto import user_pb2
 from proto import usergroup_pb2
+from services import service_manager
 from testing import fake
 from testing import testing_helpers
 from tracker import tracker_bizobj
@@ -169,18 +170,21 @@ class PermissionsTest(unittest.TestCase):
   SITE_ADMIN_USER_ID = 444L
 
   def MakeProject(self, project_name, state, add_members=True, access=None):
-    args = dict(project_name=project_name, state=state)
+    args = dict(name=project_name, state=state)
     if add_members:
       args.update(owner_ids=[self.OWNER_USER_ID],
                   committer_ids=[self.COMMITTER_USER_ID],
-                  contributor_ids=[self.CONTRIB_USER_ID])
+                  contrib_ids=[self.CONTRIB_USER_ID])
 
     if access:
       args.update(access=access)
 
-    return fake.Project(**args)
+    return self.services.project.TestAddProject(**args)
 
   def setUp(self):
+    self.cnxn = fake.MonorailConnection()
+    self.services = service_manager.Services(
+        project=fake.ProjectService())
     self.live_project = self.MakeProject('live', project_pb2.ProjectState.LIVE)
     self.archived_project = self.MakeProject(
         'archived', project_pb2.ProjectState.ARCHIVED)
@@ -213,6 +217,22 @@ class PermissionsTest(unittest.TestCase):
 
   def tearDown(self):
     self.mox.UnsetStubs()
+
+  def testGetProjectPermissions_AdminCanBan(self):
+    perms = permissions.GetProjectPermissions(
+        self.site_admin, None, None, self.services, self.cnxn)
+    self.assertTrue(perms.HasPerm(permissions.BAN_USER, None, None))
+
+  def testGetProjectPermissions_ProjectOwnersCanBan(self):
+    perms = permissions.GetProjectPermissions(
+        self.owner, {self.OWNER_USER_ID}, None, self.services, self.cnxn)
+    self.assertTrue(perms.HasPerm(permissions.BAN_USER, None, None))
+
+  def testGetProjectPermissions_NonOwnersCannotBan(self):
+    perms = permissions.GetProjectPermissions(
+        self.contrib, {self.COMMITTER_USER_ID, self.CONTRIB_USER_ID},
+        None, self.services, self.cnxn)
+    self.assertFalse(perms.HasPerm(permissions.BAN_USER, None, None))
 
   def testGetPermissions_Admin(self):
     self.assertEqual(

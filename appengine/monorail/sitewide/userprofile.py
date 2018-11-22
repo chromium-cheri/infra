@@ -93,7 +93,7 @@ class UserProfile(servlet.Servlet):
     else:
       last_bounce_str = None
 
-    can_ban = permissions.CanBan(mr, self.services)
+    can_ban = mr.perms.HasPerm(permissions.BAN_USER, None, None)
     viewed_user_is_spammer = viewed_user.banned.lower() == 'spam'
     viewed_user_may_be_spammer = not viewed_user_is_spammer
     all_projects = self.services.project.GetAllProjects(mr.cnxn)
@@ -189,7 +189,7 @@ class BanUser(servlet.Servlet):
 
   def ProcessFormData(self, mr, post_data):
     """Process the posted form."""
-    if not permissions.CanBan(mr, self.services):
+    if not mr.perms.HasPerm(permissions.BAN_USER, None, None):
       raise permissions.PermissionException(
           "You do not have permission to ban users.")
 
