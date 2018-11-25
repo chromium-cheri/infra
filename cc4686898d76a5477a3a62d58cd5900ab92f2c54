@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32a904f_f4f5e40b",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2018-11-25T23:27:56Z",
+      "side": 1,
+      "message": "FYI this is deprecated. You should depend on recipe_engine/buildbucket and use api.buildbucket.builder_name instead.\n\nSee http://g/luci-announce/VcEL69RH-aE/W5OBLS35AQAJ for more details.",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "cc4686898d76a5477a3a62d58cd5900ab92f2c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533bf02b_296360b6",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2018-11-25T23:27:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be target_repo?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "cc4686898d76a5477a3a62d58cd5900ab92f2c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
