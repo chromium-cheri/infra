@@ -22,6 +22,9 @@ from model.code_coverage import CoverageData
 from model.code_coverage import PostsubmitReport
 from model.code_coverage import PresubmitReport
 
+# List of Gerrit projects that Findit supports for presubmit per-cl coverage.
+_PRESUBMIT_PROJECTS_WHITELIST = set(['chromium/src'])
+
 
 class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
   PERMISSION_LEVEL = Permission.APP_SELF
@@ -190,6 +193,10 @@ class ServeCodeCoverageData(BaseHandler):
 
     if change and patchset:
       logging.info('Servicing coverage data for presubmit')
+      if project not in _PRESUBMIT_PROJECTS_WHITELIST:
+        return BaseHandler.CreateError(
+            'Project "%s" is not supported.' % project, 404, allowed_origin='*')
+
       presubmit_reports = PresubmitReport.query(
           PresubmitReport.server_host == host,
           PresubmitReport.change == int(change),
