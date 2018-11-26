@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad022ac4_649ef9d2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-26T19:45:04Z",
+      "side": 1,
+      "message": "I wonder if 404 is semantically appropriate. 204 seems to make more sense to me.",
+      "range": {
+        "startLine": 200,
+        "startChar": 24,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "ab2da3e3f99445eda1e21feff309e3997caf5aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
