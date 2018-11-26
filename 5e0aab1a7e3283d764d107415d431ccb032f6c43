@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34b001bc_3ffad6ce",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: are these normalized? if so use normalized_step_name, normalized_test_name, if not feel free to ignore.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d96d9b_71a0a401",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: flake occurrence(s)",
+      "range": {
+        "startLine": 100,
+        "startChar": 37,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84126336_de7cc115",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: add an extra line before/after?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a8a5ba_bebb9a5d",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: back on to",
+      "range": {
+        "startLine": 126,
+        "startChar": 60,
+        "endLine": 126,
+        "endChar": 67
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24138d29_3d9bc151",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: Bug Queue if it hasn\u0027t already.",
+      "range": {
+        "startLine": 127,
+        "startChar": 13,
+        "endLine": 127,
+        "endChar": 35
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ddf1b3_1d6f55fb",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: separate with some extra lines?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 8
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98dd848e_7f69e5ba",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T21:54:49Z",
+      "side": 1,
+      "message": "nit: instead of \\ use\n\nassert self._flake_issue, (\n    \u0027FlakeIssue required to generate a comment on a grouped bug.\u0027)",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 655,
+        "endChar": 42
+      },
+      "revId": "5e0aab1a7e3283d764d107415d431ccb032f6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
