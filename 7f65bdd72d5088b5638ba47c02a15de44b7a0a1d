@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c3ed10c_c9e98dc0",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-26T21:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28146a2_d0019e56",
+      "range": {
+        "startLine": 166,
+        "startChar": 21,
+        "endLine": 166,
+        "endChar": 27
+      },
+      "revId": "7f65bdd72d5088b5638ba47c02a15de44b7a0a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e60d3e_3c04007d",
         "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2018-11-20T00:01:09Z",
       "side": 1,
       "message": "Optional formatting nit, no need for blank line here.",
+      "revId": "7f65bdd72d5088b5638ba47c02a15de44b7a0a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cff9b19_812f404c",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-26T21:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e60d3e_3c04007d",
       "revId": "7f65bdd72d5088b5638ba47c02a15de44b7a0a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
