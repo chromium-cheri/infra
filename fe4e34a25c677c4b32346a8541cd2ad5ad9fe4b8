@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4ee028e_2c48b21b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-26T22:50:19Z",
+      "side": 1,
+      "message": "Agree with the concern. The main reason of reusing \u0027is_project_supported\u0027 instead of adding a new flag is that a new flag requires changing the plugin, but the plugin change won\u0027t take effect until next deployment.\n\nI\u0027ve filed a bug and added a TODO to add the new flag.",
+      "parentUuid": "144eaceb_c29e96b6",
+      "range": {
+        "startLine": 217,
+        "startChar": 19,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "fe4e34a25c677c4b32346a8541cd2ad5ad9fe4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba889d65_74ac4738",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "fe4e34a25c677c4b32346a8541cd2ad5ad9fe4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c8424b_a582466f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-26T22:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba889d65_74ac4738",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 53
+      },
+      "revId": "fe4e34a25c677c4b32346a8541cd2ad5ad9fe4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
