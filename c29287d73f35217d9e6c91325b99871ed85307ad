@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ae6e41a_c12bfbfa",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Added error message to surface this requirement on UI.",
+      "parentUuid": "73e0a48d_550b70d0",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b0430e_28a1a81c",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f21eb7c_e1a98892",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Added error message.",
+      "parentUuid": "38b0430e_28a1a81c",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf171912_e8f55b93",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391fe4b6_95e5c932",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b9f71c5_f0ac4f45",
         "filename": "appengine/findit/libs/test_name_util.py",
         "patchSetId": 17
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "0758ecff_4047861b",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b9f71c5_f0ac4f45",
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc4c9bf1_b16669b9",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 17
@@ -102,6 +192,24 @@
       "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b48345a_93ed71e0",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Added a TODO.\n\nAlso added a checking in one test.",
+      "parentUuid": "cc4c9bf1_b16669b9",
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "71f77752_f4a1a006",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Now it is empty, because it is not populated. Checking for NULL is to be future-proof.",
+      "parentUuid": "83e8dbbd_3085bd8f",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e3f7e0_f5417ceb",
         "filename": "appengine/findit/ui/elements/app-messages.html",
         "patchSetId": 17
@@ -148,6 +280,30 @@
       "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6f864d_5ae92c4c",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 17
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T22:20:33Z",
+      "side": 1,
+      "message": "Remove all tailing period since adding it is confusing in some cases.",
+      "parentUuid": "e5e3f7e0_f5417ceb",
+      "range": {
+        "startLine": 141,
+        "startChar": 250,
+        "endLine": 141,
+        "endChar": 251
+      },
+      "revId": "c29287d73f35217d9e6c91325b99871ed85307ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
