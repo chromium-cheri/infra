@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41760bb1_ef695d29",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T23:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ed4588_1e136c0e",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7061793_d6480ba0",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-22T00:33:50Z",
       "side": 1,
       "message": "Why not return urlsafe\u003danalysis.culprit_urlsafe_key directly? We need to get the culprit in MergeOrSplitFlakeIssueByCulprit anyway",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f79ef5_7c8adbd0",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T23:40:13Z",
+      "side": 1,
+      "message": "MergeOrSplitFlakeIssueByCulprit is a cross-group transactional operation, so we need both keys. For readability I\u0027d prefer to keep MergeOrSplitFlakeIssueByCulprit consume the respective flake issue/flake culprit keys, as they are the two that are associated as the end result of the operation",
+      "parentUuid": "e7061793_d6480ba0",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "532ae9cd_5907d70d",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T23:40:13Z",
+      "side": 1,
+      "message": "Correct, this functionality hasn\u0027t been implemented yet.\n\n1st analysis (with flake issue) to identify a culprit gets assigned to that flake issue. Subsequent analyses with different issues will be merged into the first issue.\n\nIf the original flakeissue gets merged, the cron job should pick up on it.",
+      "parentUuid": "97b40db8_56dbcbe6",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13d6663f_3efaaae8",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55173828_e694fafd",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-26T23:40:13Z",
+      "side": 1,
+      "message": "Not yet implemented",
+      "parentUuid": "13d6663f_3efaaae8",
+      "range": {
+        "startLine": 49,
+        "startChar": 67,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
