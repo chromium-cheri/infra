@@ -22,6 +22,30 @@
       "revId": "432e5786c2ae250d9e82b61f96c6913d0de83b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a08358b_ee955ab1",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-26T23:39:19Z",
+      "side": 1,
+      "message": "I think that one could be deleted later on.\nWould you mind deleting it when you work on the reporting?",
+      "parentUuid": "8c89150e_ae78acee",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "432e5786c2ae250d9e82b61f96c6913d0de83b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
