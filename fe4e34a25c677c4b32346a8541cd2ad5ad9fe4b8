@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "144eaceb_c29e96b6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-26T22:19:43Z",
+      "side": 1,
+      "message": "I am a little concerned about maintaining this message. Saying that a project is not supported only because the coverage data is disabled, doesn\u0027t seem accurate, and should be distinct (programmatically, not only on error message text) from the case when a project is actually absent from the whitelist.",
+      "range": {
+        "startLine": 217,
+        "startChar": 19,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "fe4e34a25c677c4b32346a8541cd2ad5ad9fe4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba889d65_74ac4738",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-26T22:19:43Z",
+      "side": 1,
+      "message": "Maybe omit this part. (One could conceivably disable this for schedule maintenance instead of unexpected issues)",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 53
+      },
+      "revId": "fe4e34a25c677c4b32346a8541cd2ad5ad9fe4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
