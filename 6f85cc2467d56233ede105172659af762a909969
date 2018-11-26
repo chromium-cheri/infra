@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12c67bc5_efdb498d",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-26T23:58:56Z",
+      "side": 1,
+      "message": "Ping. I think we shouldn\u0027t do \"epic hack\" and should move Go stuff into the top-level PRESUBMIT.py.",
+      "parentUuid": "cb68c837_70d36973",
+      "range": {
+        "startLine": 364,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 55
+      },
+      "revId": "6f85cc2467d56233ede105172659af762a909969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb0b7ad7_ec3befac",
         "filename": "go/check_deps.py",
         "patchSetId": 15
