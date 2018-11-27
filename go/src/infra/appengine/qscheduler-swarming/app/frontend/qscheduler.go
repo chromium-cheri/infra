@@ -60,11 +60,12 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
+			if !isSubsetOf(sp.config.Labels, v.Dimensions) {
+				return errors.Errorf("Bot does not contain all required dimensions for this scheduler.")
+			}
 			idles[i] = &reconciler.IdleWorker{
 				ID: v.BotId,
-				// TODO(akeshet): Compute provisionable labels properly. This should actually
-				// be the workers label set minus the scheduler pool's label set.
-				ProvisionableLabels: v.Dimensions,
+				ProvisionableLabels: differenceOf(v.Dimensions, sp.config.Labels),
 			}
 		}
 
@@ -131,17 +132,25 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 				continue
 			}
 
+			// ProvisionableLabels attribute is only relevant for Taskupdate_New type updates,
+			// in which case it is computed below.
 			var provisionableLabels []string
-			// ProvisionableLabels attribute only matters for TaskUpdate_NEW type
-			// updates, becasue these are tasks that in the queue.
+
+			// Validations and computations for new tasks.
 			if t == reconciler.TaskUpdate_NEW {
+				if n.Task == nil {
+					return errors.Errorf("Received new-task notification that was missing task spec.")
+				}
+
+				if err = ensureEligible(n, sp.config); err != nil {
+					return err
+				}
+
 				if provisionableLabels, err = getProvisionableLabels(n); err != nil {
 					return err
 				}
 			}
 
-			// TODO(akeshet): Validate that new tasks have dimensions that match the
-			// worker pool dimensions for this scheduler pool.
 			update := &reconciler.TaskUpdate{
 				// TODO(akeshet): implement me. This will be based upon task tags.
 				AccountId: "",
@@ -169,6 +178,22 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 	return &swarming.NotifyTasksResponse{}, nil
 }
 
+// ensureEligible ensures that a new task is eligible to run in the given scheduler pool, and returns
+// an error otherwise.
+func ensureEligible(n *swarming.NotifyTasksItem, c *qscheduler.SchedulerPoolConfig) error {
+	nSlices := len(n.Task.Slices)
+	if nSlices == 0 {
+		return errors.Errorf("Ineligible task: 0 slices; at least 1 slice is required.")
+	}
+	// Note: We use the dimensions from the last slice, which will be the smallest dimension set of
+	// any of the slices, to ensure that the pool dimensions are still a subset of the task dimensions.
+	diff := differenceOf(c.Labels, n.Task.Slices[nSlices-1].Dimensions)
+	if len(diff) != 0 {
+		return errors.Errorf("Ineligible task, final slice is missing required dimensions for this scheduler: %v", diff)
+	}
+	return nil
+}
+
 // getProvisionableLabels determines the provisionable labels for a given task,
 // based on the dimensions of its slices.
 func getProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
@@ -176,17 +201,16 @@ func getProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
 	case 1:
 		return []string{}, nil
 	case 2:
-		s1 := stringset.NewFromSlice(n.Task.Slices[0].Dimensions...)
-		s2 := stringset.NewFromSlice(n.Task.Slices[1].Dimensions...)
-		// s2 must be a subset of s1 (i.e. the first slice must be more specific about dimensions than the second one)
-		// otherwise this is an error.
-		flaws := s2.Difference(s1)
-		if flaws.Len() != 0 {
+		dims0 := n.Task.Slices[0].Dimensions
+		dims1 := n.Task.Slices[1].Dimensions
+		if !isSubsetOf(dims1, dims0) {
 			return nil, errors.Errorf("Invalid slice dimensions; task's 2nd slice dimensions are not a subset of 1st slice dimensions.")
 		}
 
+		set0 := stringset.NewFromSlice(dims0...)
+		set1 := stringset.NewFromSlice(dims1...)
 		var provisionable sort.StringSlice
-		provisionable = s1.Difference(s2).ToSlice()
+		provisionable = set0.Difference(set1).ToSlice()
 		provisionable.Sort()
 		return provisionable, nil
 	default:
@@ -227,4 +251,19 @@ func toTaskState(s swarming.TaskState) (reconciler.TaskUpdate_Type, bool) {
 
 func logState(ctx context.Context, s *scheduler.State) {
 	logging.Debugf(ctx, "Scheduler has %d queued tasks, %d workers.", len(s.QueuedRequests), len(s.Workers))
+}
+
+// Returns true iff all elements of first argument are elements of second argument.
+func isSubsetOf(a []string, b []string) bool {
+	set1 := stringset.NewFromSlice(a...)
+	set2 := stringset.NewFromSlice(b...)
+	flaws := set1.Difference(set2)
+	return flaws.Len() == 0
+}
+
+// Returns a slice containing all elements of first argument that were not present in second argument.
+func differenceOf(a []string, b []string) []string {
+	set1 := stringset.NewFromSlice(a...)
+	set2 := stringset.NewFromSlice(b...)
+	return set1.Difference(set2).ToSlice()
 }
