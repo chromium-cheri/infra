@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ef3829c_a55d6d3f",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-27T22:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b99468_f3661c0a",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "097259227b7e688d2e2d7ad04fd4b2d1b4e2885e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40ebe0ff_a2b03f80",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-27T22:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a8829b_2c584ba5",
+      "range": {
+        "startLine": 83,
+        "startChar": 45,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "097259227b7e688d2e2d7ad04fd4b2d1b4e2885e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
