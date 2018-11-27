@@ -131,17 +131,25 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 				continue
 			}
 
+			// ProvisionableLabels attribute is only relevant for Taskupdate_New type updates,
+			// in which case it is computed below.
 			var provisionableLabels []string
-			// ProvisionableLabels attribute only matters for TaskUpdate_NEW type
-			// updates, becasue these are tasks that in the queue.
+
+			// Validations and computations for new tasks.
 			if t == reconciler.TaskUpdate_NEW {
+				if n.Task == nil {
+					return errors.Errorf("Received new-task notification that was missing task spec.")
+				}
+
+				if err = ensureEligible(n, sp.config); err != nil {
+					return err
+				}
+
 				if provisionableLabels, err = getProvisionableLabels(n); err != nil {
 					return err
 				}
 			}
 
-			// TODO(akeshet): Validate that new tasks have dimensions that match the
-			// worker pool dimensions for this scheduler pool.
 			update := &reconciler.TaskUpdate{
 				// TODO(akeshet): implement me. This will be based upon task tags.
 				AccountId: "",
@@ -167,6 +175,24 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 		return nil, err
 	}
 	return &swarming.NotifyTasksResponse{}, nil
+}
+
+// ensureEligible ensures that a new task is eligible to run in the given scheduler pool, and returns
+// an error otherwise.
+func ensureEligible(n *swarming.NotifyTasksItem, c *qscheduler.SchedulerPoolConfig) error {
+	nSlices := len(n.Task.Slices)
+	if nSlices == 0 {
+		return errors.Errorf("Ineligible task: 0 slices; at least 1 slice is required.")
+	}
+	// Note: We use the dimensions from the last slice, which will be the smallest dimension set of
+	// any of the slices.
+	taskDims := stringset.NewFromSlice(n.Task.Slices[nSlices-1].Dimensions...)
+	poolDims := stringset.NewFromSlice(c.Labels...)
+	diff := poolDims.Difference(taskDims)
+	if diff.Len() != 0 {
+		return errors.Errorf("Ineligible task, final slice is missing required dimensions for this scheduler: %v", diff.ToSlice())
+	}
+	return nil
 }
 
 // getProvisionableLabels determines the provisionable labels for a given task,
