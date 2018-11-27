@@ -237,6 +237,68 @@ class FLTConvertTask(jsonfeed.InternalTask):
         'num': len(pipeline.allowed_results),
     }
 
+  def UpdateTestApprovers(self, mr):
+    """Update Chrome-Test approvers to the new approver group."""
+    old_group = 'chrome-te@google.com'
+    new_group = 'chrome-test-approver@google.com'
+    approval_name = 'Chrome-Test'
+
+    with work_env.WorkEnv(mr, self.services) as we:
+      pipeline = we.ListIssues(
+          'Type=FLT-Launch %s-approver=%s' % (approval_name, old_group),
+          ['chromium'], mr.auth.user_id, CONVERT_NUM, CONVERT_START, [],
+          2, GROUP_BY_SPEC, SORT_SPEC, False)
+
+    project = self.services.project.GetProjectByName(mr.cnxn, 'chromium')
+    config = self.services.config.GetProjectConfig(mr.cnxn, project.project_id)
+
+    approval_fd = tracker_bizobj.FindApprovalDef(approval_name, config)
+    assert approval_fd, 'Approval %s, not found in %r' % (approval_name, config)
+    approval_id = approval_fd.field_id
+
+    # LookupUserIDs will throw exception if either groups are not found.
+    groups_by_id = self.services.user.LookupUserIDs(
+        mr.cnxn, [old_group, new_group])
+
+    problems = []
+    for possible_stale_issue in pipeline.visible_results:
+      issue = self.services.issue.GetIssue(
+          mr.cnxn, possible_stale_issue.issue_id, use_cache=False)
+      av = tracker_bizobj.FindApprovalValueByID(
+          approval_id, issue.approval_values)
+
+      # Check for approval value in issue
+      if not av:
+        logging.info('approval_id: %d, issue approvals: %r' % (
+            approval_id, issue.approval_values))
+        problems.append((
+            issue.local_id, '%s not found in %r' % (approval_name, issue)))
+        continue
+
+      # Confirm old_group still needs to be replaced.
+      if groups_by_id[old_group] not in av.approver_ids:
+        logging.info('recent approver changes observed in issue:'
+                     '%d, not updated.' % issue.local_id)
+        continue
+
+      delta = tracker_bizobj.MakeApprovalDelta(
+          None, mr.auth.user_id, [groups_by_id[new_group]],
+          [groups_by_id[old_group]], [], [], [])
+      self.services.issue.DeltaUpdateIssueApproval(
+          mr.cnxn, mr.auth.user_id, config, issue, av, delta,
+          comment_content='Updating approvers group. Make sure you are part of'
+          ' %s if you feel you should have approver privileges for %s' % (
+              new_group, approval_name))
+      # No email is sent
+
+    return {
+        'problems': ['issue %d: %s' % problem for problem in problems],
+        'issues updated': ['issue %d' % issue.local_id for issue in
+                           pipeline.visible_results],
+        'num': len(pipeline.visible_results),
+        }
+
+
   def HandleRequest(self, mr):
     """Convert Type=Launch issues to new Type=FLT-Launch issues."""
     launch = mr.GetParam('launch')
@@ -244,6 +306,8 @@ class FLTConvertTask(jsonfeed.InternalTask):
       return self.UndoConversion(mr)
     if launch == 'verify':
       return self.VerifyConversion(mr)
+    if launch == 'update-approvers':
+      return self.UpdateTestApprovers(mr)
     project_info = self.FetchAndAssertProjectInfo(mr)
 
     # Search for issues:
