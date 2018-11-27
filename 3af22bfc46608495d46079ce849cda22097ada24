@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ee2c272_d6afe918",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-27T14:21:32Z",
+      "side": 1,
+      "message": "Remove the spurious +\n\nYou may want to use ASCII Flow to help with creating the graphs. https://asciiflow.googleplex.com/",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351a0ba7_29dfbc82",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-27T14:21:32Z",
+      "side": 1,
+      "message": "whetherhangeInfo?",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01122c46_5c017e1a",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-27T14:21:32Z",
+      "side": 1,
+      "message": "That\u0027s weird? When does this happen?",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
