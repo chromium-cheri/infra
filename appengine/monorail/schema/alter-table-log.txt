@@ -1607,3 +1607,10 @@ CREATE TABLE LinkedAccount (
   FOREIGN KEY (parent_id) REFERENCES User(user_id),
   FOREIGN KEY (child_id) REFERENCES User(user_id)
 ) ENGINE=INNODB;
+
+============================================================================
+2018-11-72: Replace Chrome-Test approver chrome-te@google.com => chrome-test-approver@google.com
+
+SET @old := (SELECT user_id FROM User WHERE email='chrome-te@google.com');
+SET @new := (SELECT user_id FROM User WHERE email='chrome-test-approver@google.com');
+UPDATE IssueApproval2Approver SET approver_id = REPLACE(approver_id, @old, @new);
