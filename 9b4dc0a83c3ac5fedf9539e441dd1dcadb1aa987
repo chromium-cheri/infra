@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7c83419_c2b34d81",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "Could makeUnique and filterFiles be made into separate top-level functions? Do you think that would make it more readable or not?",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf1e183_962a5bdd",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "If gosec only depends on the files in the change, then this would be unnecessary. Does gosec depend on files outside the change being present?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 63
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6ee578_8457ce5b",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "Looks like we\u0027re using this as a set of strings; could we use https://godoc.org/go.chromium.org/luci/common/data/stringset?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 35
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc9c6b5_8a348564",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "This variable could potentially also be called `file`.",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f797babb_5f81ce15",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "I wonder whether this will be more verbose than necessary... hard to tell until we look the printed logs for some runs.",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "176e36ab_f9478ca9",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "Although it\u0027s not always easy to phrase it this way, each `Convey` description should ideally be an English statement about behavior, e.g.\n\nmin returns the smaller of the two inputs\nhashIssue is deterministic\nhashIssue gives equal output for equal input\npostProcess returns only unique results from files in the change",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3856417f_4497e777",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T20:05:58Z",
+      "side": 1,
+      "message": "This comment is probably unnecessary.",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
