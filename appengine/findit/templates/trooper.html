@@ -18,11 +18,21 @@
       <h1>Auto-commit of reverts: On.</h1>
     {% else %}
       <h1>Auto-commit of revert: Off.</h1>
-      <b>Only Findit admin could turn auto-commit back on.</b>
     {% endif %}
-    {% if auto_commit_revert_on or is_admin %}
+
+    {% if code_coverage_on %}
+      <h1>Code coverage: On.</h1>
+    {% else %}
+      <h1>Code coverage: Off.</h1>
+    {% endif %}
+
+    {% if not auto_commit_revert_on or not code_coverage_on %}
+      <b>Only Findit admin could turn the features back on.</b>
+    {% endif %}
+
+    {% if auto_commit_revert_on or code_coverage_on or is_admin %}
       <br><br>
-      <form id="change-auto-revert-setting-form" action="/waterfall/change-auto-revert-setting" method="post">
+      <form id="trooper-form" action="/trooper" method="post">
         <input type="hidden" name="xsrf_token" value="{{xsrf_token}}"/>
         Please enter update reason (<font color="red">*required</font>).<br>
         <textarea id="update_reason" name="update_reason" rows="4" cols="80" required></textarea>
@@ -32,9 +42,15 @@
         {% else %}
           <button type="submit" name="auto_commit_revert" value="true">Enable Auto Commit</button>
         {% endif %}
+
+        {% if code_coverage_on %}
+          <button type="submit" name="code_coverage" value="false">Disable Code Coverage</button>
+        {% else %}
+          <button type="submit" name="code_coverage" value="true">Enable Code Coverage</button>
+        {% endif %}
       </form>
       <br>
-      Note: By clicking this button, it's expected to change auto-commit setting for all failures types that Findit supports(currently compile failures and consistent test failures).<br>
+      Note: By clicking the 'Disable Auto Commit' button, it's expected to change auto-commit setting for all failures types that Findit supports (currently compile failures and consistent test failures).<br>
       Admins: Use config page if you want to change auto-commit setting for a specific failure type.
     {% endif %}
   </findit-app>
