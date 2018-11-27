@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f1388b57_5bdc7c35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-27T21:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d52b496_e6c37f54",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c90757d_e60c04d6",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 8
@@ -50,6 +68,24 @@
       "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a00598a_7c63c73f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-27T21:16:01Z",
+      "side": 1,
+      "message": "Best practice is to keep Options separate from actual arguments.",
+      "parentUuid": "5c90757d_e60c04d6",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "8fc70feb_e470a1f6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-27T21:16:01Z",
+      "side": 1,
+      "message": "Done.\n\nThere used to be something here ;)",
+      "parentUuid": "ed11e016_01e2aeca",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "939a5a81_109f6f23",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 8
@@ -84,6 +138,24 @@
       "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65327c39_5c4b95f6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-27T21:16:01Z",
+      "side": 1,
+      "message": "Done\n\nThere used to be something else here ;)",
+      "parentUuid": "939a5a81_109f6f23",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
