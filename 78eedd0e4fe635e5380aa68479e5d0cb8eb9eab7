@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9d8fb708_ceeb91c7",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-27T22:28:43Z",
+      "side": 1,
+      "message": "What I meant was we don\u0027t really need to get culprit and test its existence here. Rather we can pass analysis.culprit_urlsafe_key to MergeOrSplitFlakeIssueByCulprit directly since we get the culprit in that function and test its existence as well.",
+      "parentUuid": "67f79ef5_7c8adbd0",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "78eedd0e4fe635e5380aa68479e5d0cb8eb9eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97b40db8_56dbcbe6",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 7
