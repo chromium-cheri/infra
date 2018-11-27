@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e75b4fd_ff0e6f3c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-27T02:51:15Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "c9963261_fde0b8f6",
+      "range": {
+        "startLine": 173,
+        "startChar": 26,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "7f476adfddea01752720f2feefe72e8708f13a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35533f40_ded45852",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7f476adfddea01752720f2feefe72e8708f13a82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d652ce75_29db549d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-27T02:51:15Z",
+      "side": 1,
+      "message": "Though the client side change is committed, it may not go into the next Gerrit deployment, so I\u0027d keep this just to be safe, and make a separate change later.",
+      "parentUuid": "35533f40_ded45852",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 65
+      },
+      "revId": "7f476adfddea01752720f2feefe72e8708f13a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
