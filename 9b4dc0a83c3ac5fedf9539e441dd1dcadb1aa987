@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f14aa22c_b055b228",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-27T21:03:33Z",
+      "side": 1,
+      "message": "My intention was to make the code most readable with this structure since the makeUnique and filterFiles functionality is considered more a code block than its own standing piece of functionality. Is there a guideline that says we shouldn\u0027t do this?\n\nAlternative options:\na) Separate them out into top-level functions\n  -\u003e Downside of having top-level functions that serve no purpose on their own\nb) Have postProcess do all the functionality without further factoring\n  -\u003e Less readable, since code blocks are not labeled.",
+      "parentUuid": "e7c83419_c2b34d81",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecf1e183_962a5bdd",
         "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c484b4ba_41c4adeb",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-27T21:03:33Z",
+      "side": 1,
+      "message": "Yes, Gosec scans whole packages and it will pull files in which are not part of the change and create reports. Hence the filtering.",
+      "parentUuid": "ecf1e183_962a5bdd",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 63
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d9acfded_94721011",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-27T21:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6ee578_8457ce5b",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 35
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc9c6b5_8a348564",
         "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa4afe7_326f7848",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-27T21:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc9c6b5_8a348564",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
