@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c539d50_5eacd882",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-27T20:51:40Z",
+      "side": 1,
+      "message": "of form \"pool:foo\" or \"foo\"?",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d52b496_e6c37f54",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-27T20:51:40Z",
+      "side": 1,
+      "message": "prior to swap",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c90757d_e60c04d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-27T20:51:40Z",
+      "side": 1,
+      "message": "Any particular reason for this wrapped struct within the request, rather than just including its fields in the request struct?",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed11e016_01e2aeca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-27T20:51:40Z",
+      "side": 1,
+      "message": "is 1 reserved? if so, a comment or annotation would be helpful for posterity",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939a5a81_109f6f23",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-27T20:51:40Z",
+      "side": 1,
+      "message": "is 2 reserved?",
+      "revId": "1859a3760ba3b365de7d0f67d7a2d6451eaeb81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
