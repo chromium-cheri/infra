@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "68d7c737_b30c5a62",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T21:11:26Z",
+      "side": 1,
+      "message": "Nope, there\u0027s no guideline that says we shouldn\u0027t do this.\n\nI personally feel that having private top-level functions that are only used in one place is OK, assuming they\u0027re kept close to where they\u0027re used, and each function clearly does one thing. One advantage, I think, is that it\u0027s clear whether the subfunction depends on some other variable in the outer function scope.\n\nAnyway, I think that this way is good too, and I\u0027m happy for it to be kept as-is.",
+      "parentUuid": "f14aa22c_b055b228",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecf1e183_962a5bdd",
         "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
         "patchSetId": 7
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yes, Gosec scans whole packages and it will pull files in which are not part of the change and create reports. Hence the filtering.",
       "parentUuid": "ecf1e183_962a5bdd",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 63
+      },
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "755a1110_7c63414e",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T21:11:26Z",
+      "side": 1,
+      "message": "Alright - note that for most of the analyzers so far, the input type is FILES, which means that only the files in the change are provided. If other files are required, the analyzer might have to check out or fetch those files itself.",
+      "parentUuid": "c484b4ba_41c4adeb",
       "range": {
         "startLine": 208,
         "startChar": 0,
@@ -192,6 +234,23 @@
       "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b86ad6e_085e3b26",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-27T21:11:26Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "revId": "9b4dc0a83c3ac5fedf9539e441dd1dcadb1aa987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
