@@ -30,12 +30,14 @@ func TestAssignTasks(t *testing.T) {
 	Convey("Given a testing context with a scheduler pool", t, func() {
 		ctx := gaetesting.TestingContext()
 		poolID := "Pool1"
+		requiredLabel := "Required Label"
 		admin := &QSchedulerAdminServerImpl{}
 		sch := &QSchedulerServerImpl{}
-		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{PoolId: poolID, Config: &qscheduler.SchedulerPoolConfig{}})
+		config := &qscheduler.SchedulerPoolConfig{Labels: []string{requiredLabel}}
+		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{PoolId: poolID, Config: config})
 		So(err, ShouldBeNil)
 
-		Convey("with an idle task that has been notified", func() {
+		Convey("with an idle task (matching label requirements) that has been notified", func() {
 			taskID := "Task1"
 			req := swarming.NotifyTasksRequest{
 				SchedulerId: poolID,
@@ -46,7 +48,7 @@ func TestAssignTasks(t *testing.T) {
 							Id:    taskID,
 							State: swarming.TaskState_PENDING,
 							Slices: []*swarming.SliceSpec{
-								&swarming.SliceSpec{},
+								&swarming.SliceSpec{Dimensions: []string{requiredLabel}},
 							},
 						},
 					},
@@ -55,7 +57,7 @@ func TestAssignTasks(t *testing.T) {
 			_, err := sch.NotifyTasks(ctx, &req)
 			So(err, ShouldBeNil)
 
-			Convey("when AssignTasks is called with an idle bot", func() {
+			Convey("when AssignTasks is called with an idle bot without required label", func() {
 				botID := "Bot1"
 				req := swarming.AssignTasksRequest{
 					SchedulerId: poolID,
@@ -65,12 +67,64 @@ func TestAssignTasks(t *testing.T) {
 					},
 				}
 				resp, err := sch.AssignTasks(ctx, &req)
+				Convey("then an error is returned.", func() {
+					So(resp, ShouldBeNil)
+					So(err, ShouldNotBeNil)
+				})
+			})
+
+			Convey("when AssignTasks is called with an idle bot with required label", func() {
+				botID := "Bot1"
+				req := swarming.AssignTasksRequest{
+					SchedulerId: poolID,
+					Time:        tutils.TimestampProto(time.Now()),
+					IdleBots: []*swarming.IdleBot{
+						&swarming.IdleBot{BotId: botID, Dimensions: []string{requiredLabel}},
+					},
+				}
+				resp, err := sch.AssignTasks(ctx, &req)
 				Convey("then the task is assigned to the bot.", func() {
 					So(err, ShouldBeNil)
 					So(resp.Assignments, ShouldHaveLength, 1)
 					So(resp.Assignments[0].BotId, ShouldEqual, botID)
 					So(resp.Assignments[0].TaskId, ShouldEqual, taskID)
 				})
+			})
+		})
+	})
+}
+
+func TestNotifyTasks(t *testing.T) {
+	Convey("Given a testing context with a scheduler pool", t, func() {
+		ctx := gaetesting.TestingContext()
+		poolID := "Pool1"
+		requiredLabel := "Required label"
+		config := &qscheduler.SchedulerPoolConfig{Labels: []string{requiredLabel}}
+		admin := &QSchedulerAdminServerImpl{}
+		sch := &QSchedulerServerImpl{}
+		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{PoolId: poolID, Config: config})
+		So(err, ShouldBeNil)
+
+		Convey("when NotifyTasks is called with a task that doesn't have required labels", func() {
+			req := swarming.NotifyTasksRequest{
+				SchedulerId: poolID,
+				Notifications: []*swarming.NotifyTasksItem{
+					&swarming.NotifyTasksItem{
+						Time: tutils.TimestampProto(time.Now()),
+						Task: &swarming.TaskSpec{
+							Id:    "Task 1",
+							State: swarming.TaskState_PENDING,
+							Slices: []*swarming.SliceSpec{
+								&swarming.SliceSpec{},
+							},
+						},
+					},
+				},
+			}
+			resp, err := sch.NotifyTasks(ctx, &req)
+			Convey("then an error is returned.", func() {
+				So(resp, ShouldBeNil)
+				So(err, ShouldNotBeNil)
 			})
 		})
 	})
