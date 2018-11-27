@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf75b06_df21cb21",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-27T23:52:37Z",
+      "side": 1,
+      "message": "Parses",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7da2da8_33fa3e88",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-27T23:52:37Z",
+      "side": 1,
+      "message": "Should be an xor instead of or",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b59b64d_c38f59e4",
+        "filename": "appengine/findit/templates/trooper.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-27T23:52:37Z",
+      "side": 1,
+      "message": "Maybe use a table with headers Feature and Status?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12747f9f_d2e5efa9",
+        "filename": "appengine/findit/templates/trooper.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-27T23:52:37Z",
+      "side": 1,
+      "message": "If we have the table, this could be in a column with header Available Action.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e88e5fe_2d037305",
+        "filename": "appengine/findit/templates/trooper.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-27T23:52:37Z",
+      "side": 1,
+      "message": "Add the same for code coverage?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
