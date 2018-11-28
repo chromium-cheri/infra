@@ -22,6 +22,30 @@
       "revId": "ce7ec47dcad641a3f6012829ffd4dcf2186db0b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9326e80f_5ee3e655",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-28T22:19:02Z",
+      "side": 1,
+      "message": "That sounds like it would be a PermissionSetDict, or maybe that should just be the response proto that holds a list of refs and individual permission sets.",
+      "parentUuid": "8d2bca42_a0a749ca",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 27
+      },
+      "revId": "ce7ec47dcad641a3f6012829ffd4dcf2186db0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

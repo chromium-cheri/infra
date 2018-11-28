@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56889fd5_28bc5989",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-28T22:19:02Z",
+      "side": 1,
+      "message": "granted_perms and restrictions should be passed by keyword.",
+      "revId": "3fa4318b93751f1499c939120df7a26925669bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ec3c95_bb25e0d2",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-28T22:19:02Z",
+      "side": 1,
+      "message": "New argument needs a docstring.",
+      "revId": "3fa4318b93751f1499c939120df7a26925669bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d569b1_074a7537",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-28T22:19:02Z",
+      "side": 1,
+      "message": "Keyword parameters should pass args by keyword.  That was already a problem for the granted_perms parameter.",
+      "revId": "3fa4318b93751f1499c939120df7a26925669bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
