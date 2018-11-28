@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5489a982_0ed950e1",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-28T23:46:42Z",
+      "side": 1,
+      "message": "how about just \"fmt\" ?",
+      "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53fe8e40_4e3ff93b",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-28T23:46:42Z",
+      "side": 1,
+      "message": "I believe you... but this is still scary.\n\nHow often are we calling this, and does it need to be very performant? If the answer is no, how about we validate prior to returning the rewritten bytestream that we can in fact unmarshal it with the go parser. This protects us from some subtle bug creeping in that causes us to start writing corrupted protos to disk.",
+      "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
