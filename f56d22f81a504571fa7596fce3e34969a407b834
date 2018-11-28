@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "94a088d4_72aad045",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-28T19:01:43Z",
+      "side": 1,
+      "message": "Nit: Not necessarily just variables; instead of \"variables\" you could say \"words\".",
+      "range": {
+        "startLine": 232,
+        "startChar": 54,
+        "endLine": 232,
+        "endChar": 63
+      },
+      "revId": "f56d22f81a504571fa7596fce3e34969a407b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37476ad1_8870d9ff",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -13,6 +36,29 @@
       "writtenOn": "2018-11-28T12:56:01Z",
       "side": 1,
       "message": "I\u0027d prefer a separate function for readability and testability:\n\nfunc splitCamelCase(word string) []string {\n}\n\nAlso, you need to iterate over utf8 runes, not ascii character, you should use unicode.IsUpper() and unicode.IsLower().",
+      "revId": "f56d22f81a504571fa7596fce3e34969a407b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c202b1ab_82bf6a01",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-28T19:01:43Z",
+      "side": 1,
+      "message": "You could use something like https://golang.org/pkg/unicode/#IsUpper to check for uppercase; apart from improving readability, would also cover non-ASCII capital letters (e.g. Å Æ Ç).",
+      "range": {
+        "startLine": 234,
+        "startChar": 38,
+        "endLine": 234,
+        "endChar": 96
+      },
       "revId": "f56d22f81a504571fa7596fce3e34969a407b834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
