@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13439663_d221613b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-28T00:08:42Z",
+      "side": 1,
+      "message": "Done. Good resource to remember for next time.",
+      "parentUuid": "5ee2c272_d6afe918",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351a0ba7_29dfbc82",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a69e65e3_802a8517",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-28T00:08:42Z",
+      "side": 1,
+      "message": "This was going to say \"whether the change is open or closed\", but then I thought that this comment doesn\u0027t add much, so I removed it.",
+      "parentUuid": "351a0ba7_29dfbc82",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01122c46_5c017e1a",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "3af22bfc46608495d46079ce849cda22097ada24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21591750_14f673e6",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-28T00:08:42Z",
+      "side": 1,
+      "message": "It actually occurs most of the time, since in the data returned by Gerrit, the Status field of FileInfo is left empty for modified files. Added a comment and moved to the top of the switch.",
+      "parentUuid": "01122c46_5c017e1a",
+      "revId": "3af22bfc46608495d46079ce849cda22097ada24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
