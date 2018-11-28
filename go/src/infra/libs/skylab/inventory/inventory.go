@@ -40,29 +40,7 @@ func WriteLab(lab *Lab, dataDir string) error {
 	if err := m.Marshal(&b, lab); err != nil {
 		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
 	}
-
-	f, err := ioutil.TempFile(dataDir, labFilename)
-	if err != nil {
-		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
-	}
-	defer func() {
-		if f != nil {
-			_ = os.Remove(f.Name())
-		}
-	}()
-	defer f.Close()
-
-	if err := ioutil.WriteFile(f.Name(), rewriteMarshaledTextProtoForPython(b.Bytes()), 0600); err != nil {
-		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
-	}
-	if err := f.Close(); err != nil {
-		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
-	}
-	if err := os.Rename(f.Name(), filepath.Join(dataDir, labFilename)); err != nil {
-		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
-	}
-	f = nil
-	return nil
+	return oneShotWriteFile(dataDir, labFilename, rewriteMarshaledTextProtoForPython(b.Bytes()))
 }
 
 const infraFilename = "server_db.textpb"
@@ -88,28 +66,7 @@ func WriteInfrastructure(infrastructure *Infrastructure, dataDir string) error {
 	if err := m.Marshal(&b, infrastructure); err != nil {
 		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
 	}
-
-	f, err := ioutil.TempFile(dataDir, infraFilename)
-	if err != nil {
-		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
-	}
-	defer func() {
-		if f != nil {
-			_ = os.Remove(f.Name())
-		}
-	}()
-	defer f.Close()
-	if err := ioutil.WriteFile(f.Name(), rewriteMarshaledTextProtoForPython(b.Bytes()), 0600); err != nil {
-		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
-	}
-	if err := f.Close(); err != nil {
-		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
-	}
-	if err := os.Rename(f.Name(), filepath.Join(dataDir, infraFilename)); err != nil {
-		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
-	}
-	f = nil
-	return nil
+	return oneShotWriteFile(dataDir, infraFilename, rewriteMarshaledTextProtoForPython(b.Bytes()))
 }
 
 var suffixReplacements = map[string]string{
@@ -140,4 +97,33 @@ func rewriteMarshaledTextProtoForPython(data []byte) []byte {
 		rls = append(rls, l)
 	}
 	return []byte(strings.Join(rls, "\n"))
+}
+
+// oneShotWriteFile writes data to dataDir/fileName.
+//
+// This function ensures that the original file is left unmodified in case of
+// write errors.
+func oneShotWriteFile(dataDir, fileName string, data []byte) error {
+	fp := filepath.Join(dataDir, fileName)
+	f, err := ioutil.TempFile(dataDir, fileName)
+	if err != nil {
+		return errors.Annotate(err, "write inventory %s", fp).Err()
+	}
+	defer func() {
+		if f != nil {
+			_ = os.Remove(f.Name())
+		}
+	}()
+	defer f.Close()
+	if err := ioutil.WriteFile(f.Name(), data, 0600); err != nil {
+		return errors.Annotate(err, "write inventory %s", fp).Err()
+	}
+	if err := f.Close(); err != nil {
+		return errors.Annotate(err, "write inventory %s", fp).Err()
+	}
+	if err := os.Rename(f.Name(), fp); err != nil {
+		return errors.Annotate(err, "write inventory %s", fp).Err()
+	}
+	f = nil
+	return nil
 }
