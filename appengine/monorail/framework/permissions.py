@@ -207,14 +207,12 @@ class PermissionSet(object):
     if not effective_ids:
       effective_ids = {framework_constants.NO_USER_SPECIFIED}
 
-    # TODO(ehmaldonado): Consider accumulating perms (using set.add) instead of
-    # constructing and merging sets.
     # Get all extra perms for all effective ids.
     # Id X might have perm A and Y might have B, if both A and B are needed
     # True should be returned.
-    extra_perms = set().union(*(
-        (p.lower() for p in GetExtraPerms(project, user_id))
-        for user_id in effective_ids))
+    extra_perms = set()
+    for user_id in effective_ids:
+      extra_perms.update(p.lower() for p in GetExtraPerms(project, user_id))
     return all(self.HasPerm(perm, None, None, extra_perms)
                for perm in needed_perms)
 
@@ -410,6 +408,54 @@ def GetPermissions(user, effective_ids, project):
 
   return PermissionSet(
       effective_perms, consider_restrictions=consider_restrictions)
+
+
+def UpdateIssuePermissions(
+    perms, project, issue, config, effective_ids, view_deleted):
+  """Update the PermissionSet for an specific issue.
+
+  Take into account granted permissions and label restrictions to filter the
+  permissions, and updates VIEW and EDIT_ISSUE depending on the return value of
+  CanViewIssue and CanEditIssue.
+
+  Args:
+    perms: The PermissionSet to update.
+    project: The Project PB for the issue project.
+    issue: The Issue PB.
+    config: The Config PB for the project.
+    effective_ids: Set of int user IDs for the current user and all user
+        groups that s/he is a member of.  This will be an empty set for
+        anonymous users.
+    view_deleted: A bool specifying if we allow the user to view deleted issues.
+  """
+  granted_perms = tracker_bizobj.GetGrantedPerms(issue, effective_ids, config)
+  restrictions = GetRestrictions(issue)
+
+  # Apply the issue restriction labels.
+  new_perms = set(
+      p for p in perms.perm_names
+      if perms.CanUsePerm(
+          p, effective_ids, project, restrictions, granted_perms))
+
+  # Add any granted permissions.
+  new_perms.update(p.lower() for p in granted_perms)
+
+  # Update the VIEW permission depending on what CanViewIssue returns.
+  if CanViewIssue(
+      effective_ids, perms, project, issue, view_deleted, granted_perms,
+      restrictions):
+    new_perms.add(VIEW.lower())
+  elif VIEW.lower() in new_perms:
+    new_perms.remove(VIEW.lower())
+
+  # Update the EDIT_ISSUE permission depending on what CanEditIssue returns.
+  if CanEditIssue(
+      effective_ids, perms, project, issue, granted_perms, restrictions):
+    new_perms.add(EDIT_ISSUE.lower())
+  elif EDIT_ISSUE.lower() in new_perms:
+    new_perms.remove(EDIT_ISSUE.lower())
+
+  return PermissionSet(new_perms, perms.consider_restrictions)
 
 
 def _LookupPermset(role, status, access):
@@ -840,7 +886,7 @@ def GetRestrictions(issue):
 
 def CanViewIssue(
     effective_ids, perms, project, issue, allow_viewing_deleted=False,
-    granted_perms=None):
+    granted_perms=None, restrictions=None):
   """Checks if user has permission to view an artifact.
 
   Args:
@@ -871,11 +917,12 @@ def CanViewIssue(
     return True
 
   return CanViewRestrictedIssueInVisibleProject(
-      effective_ids, perms, project, issue, granted_perms=granted_perms)
+      effective_ids, perms, project, issue, granted_perms, restrictions)
 
 
 def CanViewRestrictedIssueInVisibleProject(
-    effective_ids, perms, project, issue, granted_perms=None):
+    effective_ids, perms, project, issue, granted_perms=None,
+    restrictions=None):
   """Return True if the user can view this issue. Assumes project is OK."""
   # The reporter, owner, and CC'd users can always see the issue.
   # In effect, these fields override artifact restriction labels.
@@ -888,12 +935,13 @@ def CanViewRestrictedIssueInVisibleProject(
       return True
 
   # Otherwise, apply the usual permission checking.
+  restrictions = restrictions or GetRestrictions(issue)
   return CanView(
-      effective_ids, perms, project, GetRestrictions(issue),
-      granted_perms=granted_perms)
+      effective_ids, perms, project, restrictions, granted_perms=granted_perms)
 
 
-def CanEditIssue(effective_ids, perms, project, issue, granted_perms=None):
+def CanEditIssue(effective_ids, perms, project, issue, granted_perms=None,
+                 restrictions=None):
   """Return True if a user can edit an issue.
 
   Args:
@@ -921,9 +969,9 @@ def CanEditIssue(effective_ids, perms, project, issue, granted_perms=None):
       return True
 
   # Otherwise, apply the usual permission checking.
+  restrictions = restrictions or GetRestrictions(issue)
   return perms.CanUsePerm(
-      EDIT_ISSUE, effective_ids, project, GetRestrictions(issue),
-      granted_perms=granted_perms)
+      EDIT_ISSUE, effective_ids, project, restrictions, granted_perms)
 
 
 def CanCommentIssue(effective_ids, perms, project, issue, granted_perms=None):

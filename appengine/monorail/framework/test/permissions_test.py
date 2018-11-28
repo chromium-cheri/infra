@@ -892,6 +892,88 @@ class IssuePermissionsTest(unittest.TestCase):
   RESTRICTED_ISSUE3.labels.append('Restrict-EditIssue-Foo')
 
   PROJECT = project_pb2.Project()
+  CONFIG = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+
+  def testUpdateIssuePermissions_Normal(self):
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.REGULAR_ISSUE, self.CONFIG, {}, False)
+
+    self.assertEqual(
+        ['addissuecomment',
+         'commit',
+         'createissue',
+         'deleteown',
+         'editissue',
+         'flagspam',
+         'setstar',
+         'verdictspam',
+         'view',
+         'viewcontributorlist',
+         'viewinboundmessages',
+         'viewquota'],
+        sorted(perms.perm_names))
+
+  def testUpdateIssuePermissions_Deleted(self):
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.DELETED_ISSUE, self.CONFIG, {}, False)
+    self.assertNotIn('view', perms.perm_names)
+    self.assertNotIn('editissue', perms.perm_names)
+
+  def testUpdateIssuePermissions_ViewDeleted(self):
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.DELETED_ISSUE, self.CONFIG, {}, True)
+    self.assertIn('view', perms.perm_names)
+    self.assertNotIn('editissue', perms.perm_names)
+
+  def testUpdateIssuePermissions_ViewRestrictions(self):
+    perms = permissions.USER_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.RESTRICTED_ISSUE, self.CONFIG, {}, False)
+    self.assertNotIn('view', perms.perm_names)
+
+  def testUpdateIssuePermissions_RolesBypassViewRestrictions(self):
+    for role in {OWNER_ID, REPORTER_ID, CC_ID, APPROVER_ID}:
+      perms = permissions.USER_PERMISSIONSET
+      perms = permissions.UpdateIssuePermissions(
+          perms, self.PROJECT, self.RESTRICTED_ISSUE, self.CONFIG, {role}, True)
+      self.assertIn('view', perms.perm_names)
+
+  def testUpdateIssuePermissions_EditRestrictions(self):
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.RESTRICTED_ISSUE3, self.CONFIG,
+        {REPORTER_ID, CC_ID, APPROVER_ID}, False)
+    self.assertNotIn('editissue', perms.perm_names)
+
+  def testUpdateIssuePermissions_OwnerBypassEditRestrictions(self):
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.RESTRICTED_ISSUE3, self.CONFIG, {OWNER_ID},
+        True)
+    self.assertIn('editissue', perms.perm_names)
+
+  def testUpdateIssuePermissions_CustomPermissionGrantsEditPermission(self):
+    self.PROJECT.committer_ids.append(111L)
+    self.PROJECT.extra_perms.append(
+        project_pb2.Project.ExtraPerms(member_id=111L, perms=['Foo']))
+    perms = permissions.COMMITTER_ACTIVE_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.RESTRICTED_ISSUE3, self.CONFIG, {111L},
+        True)
+    self.assertIn('editissue', perms.perm_names)
+
+  def testUpdateIssuePermissions_GrantedViewPermission(self):
+    self.CONFIG.field_defs.append(
+        tracker_pb2.FieldDef(field_id=123, grants_perm='Commit'))
+    self.RESTRICTED_ISSUE.field_values.append(
+        tracker_pb2.FieldValue(user_id=111L, field_id=123))
+    perms = permissions.USER_PERMISSIONSET
+    perms = permissions.UpdateIssuePermissions(
+        perms, self.PROJECT, self.RESTRICTED_ISSUE, self.CONFIG, {111L}, False)
+    self.assertIn('view', perms.perm_names)
 
   def testCanViewIssue_Deleted(self):
     self.assertFalse(permissions.CanViewIssue(
