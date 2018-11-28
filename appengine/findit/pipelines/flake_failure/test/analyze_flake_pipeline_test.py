@@ -117,7 +117,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=culprit_commit_position)
+        DataPoint.CreateInMemory(commit_position=culprit_commit_position)
     ]
     analysis.original_master_name = master_name
     analysis.original_builder_name = builder_name
@@ -204,7 +204,7 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=culprit_commit_position)
+        DataPoint.CreateInMemory(commit_position=culprit_commit_position)
     ]
     analysis.original_master_name = master_name
     analysis.original_builder_name = builder_name

@@ -217,7 +217,7 @@ def UpdateAnalysisDataPointsWithTryJobResult(analysis, try_job, commit_position,
 
   assert task_id
 
-  data_point = DataPoint.Create(
+  data_point = DataPoint.CreateInMemory(
       commit_position=commit_position,
       git_hash=revision,
       pass_rate=pass_rate,

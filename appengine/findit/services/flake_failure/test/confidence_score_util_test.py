@@ -19,8 +19,10 @@ class ConfidenceScoreUtilTest(WaterfallTestCase):
   def testCalculateCulpritConfidenceScore(self, _):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(pass_rate=0.7, iterations=10, commit_position=1000),
-        DataPoint.Create(pass_rate=1.0, iterations=400, commit_position=999)
+        DataPoint.CreateInMemory(
+            pass_rate=0.7, iterations=10, commit_position=1000),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, iterations=400, commit_position=999)
     ]
     self.assertIsNone(
         confidence_score_util.CalculateCulpritConfidenceScore(analysis, None))
@@ -31,8 +33,8 @@ class ConfidenceScoreUtilTest(WaterfallTestCase):
   def testCalculateCulpritConfidenceScoreIntroducedNewFlakyTest(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(pass_rate=0.7, commit_position=1000),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(pass_rate=0.7, commit_position=1000),
+        DataPoint.CreateInMemory(
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND,
             commit_position=999)
     ]
@@ -43,9 +45,12 @@ class ConfidenceScoreUtilTest(WaterfallTestCase):
   def testCalculateCulpritConfidenceScoreIntroducedStableToFlaky(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(pass_rate=0.7, iterations=10, commit_position=1000),
-        DataPoint.Create(pass_rate=1.0, iterations=400, commit_position=999),
-        DataPoint.Create(pass_rate=1.0, iterations=400, commit_position=996)
+        DataPoint.CreateInMemory(
+            pass_rate=0.7, iterations=10, commit_position=1000),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, iterations=400, commit_position=999),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, iterations=400, commit_position=996)
     ]
     self.assertEqual(
         .7, confidence_score_util.CalculateCulpritConfidenceScore(
@@ -54,9 +59,10 @@ class ConfidenceScoreUtilTest(WaterfallTestCase):
   def testCalculateCulpritConfidenceScoreLowFlakiness(self, *_):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             pass_rate=0.9975, iterations=400, commit_position=1000),
-        DataPoint.Create(pass_rate=1.0, iterations=400, commit_position=999)
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, iterations=400, commit_position=999)
     ]
     self.assertIsNone(
         confidence_score_util.CalculateCulpritConfidenceScore(analysis, None))
@@ -69,8 +75,10 @@ class ConfidenceScoreUtilTest(WaterfallTestCase):
   def testCalculateCulpritConfidenceScoreFallbackToSteppiness(self, _):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(pass_rate=0.7, iterations=20, commit_position=1000),
-        DataPoint.Create(pass_rate=1.0, iterations=400, commit_position=999),
+        DataPoint.CreateInMemory(
+            pass_rate=0.7, iterations=20, commit_position=1000),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, iterations=400, commit_position=999),
     ]
     self.assertEqual(
         .6, confidence_score_util.CalculateCulpritConfidenceScore(

@@ -47,7 +47,7 @@ class AnalyzeRecentFlakinessPipelineTest(WaterfallTestCase):
     test_name = 't'
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
-    analysis.data_points = [DataPoint.Create(commit_position=999)]
+    analysis.data_points = [DataPoint.CreateInMemory(commit_position=999)]
     analysis.Save()
     isolate_sha = 'sha'
     latest_revision = 'r'
@@ -133,7 +133,7 @@ class AnalyzeRecentFlakinessPipelineTest(WaterfallTestCase):
     test_name = 't'
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
-    analysis.data_points = [DataPoint.Create(commit_position=1001)]
+    analysis.data_points = [DataPoint.CreateInMemory(commit_position=1001)]
     analysis.Save()
     latest_revision = 'r'
     latest_commit_position = 1000

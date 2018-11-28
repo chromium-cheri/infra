@@ -50,7 +50,7 @@ class SaveFlakinessVerificationPipelineTest(WaterfallTestCase):
         try_job_url=None,
         task_ids=ListOfBasestring.FromSerializable(['task_id']))
 
-    expected_data_point = DataPoint.Create(
+    expected_data_point = DataPoint.CreateInMemory(
         build_number=None,
         build_url='url',
         commit_position=commit_position,

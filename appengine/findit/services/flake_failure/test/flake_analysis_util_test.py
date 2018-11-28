@@ -244,9 +244,9 @@ class FlakeAnalysisUtilTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=culprit_commit_position, pass_rate=0.5),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=culprit_commit_position - 1, pass_rate=0.0)
     ]
     self.assertFalse(flake_analysis_util.ShouldTakeAutoAction(analysis, False))
@@ -258,9 +258,9 @@ class FlakeAnalysisUtilTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=culprit_commit_position, pass_rate=0.5),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=culprit_commit_position - 1, pass_rate=1.0)
     ]
     self.assertTrue(flake_analysis_util.ShouldTakeAutoAction(analysis, False))

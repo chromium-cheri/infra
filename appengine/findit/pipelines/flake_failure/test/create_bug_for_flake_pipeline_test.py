@@ -74,9 +74,9 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=100, task_ids=['task_id'], pass_rate=0.9),
-        DataPoint.Create(commit_position=99, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=1.0)
     ]
     analysis.Save()
 
@@ -175,11 +175,11 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=most_recent_commit_position,
             task_ids=['task_id'],
             pass_rate=0.9),
-        DataPoint.Create(commit_position=99, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=1.0)
     ]
     analysis.Save()
 
@@ -223,7 +223,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(build_number=100, task_ids=['task_id'])
+        DataPoint.CreateInMemory(build_number=100, task_ids=['task_id'])
     ]
     analysis.suspected_flake_build_number = 100
     analysis.Save()
@@ -261,7 +261,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(build_number=100, task_ids=['task_id'])
+        DataPoint.CreateInMemory(build_number=100, task_ids=['task_id'])
     ]
     analysis.suspected_flake_build_number = 100
     analysis.Save()
@@ -363,7 +363,8 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(build_number=100, pass_rate=.5, task_ids=['task_id'])
+        DataPoint.CreateInMemory(
+            build_number=100, pass_rate=.5, task_ids=['task_id'])
     ]
     analysis.suspected_flake_build_number = 100
     analysis.Save()
@@ -400,7 +401,8 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(build_number=100, pass_rate=.5, task_ids=['task_id'])
+        DataPoint.CreateInMemory(
+            build_number=100, pass_rate=.5, task_ids=['task_id'])
     ]
     analysis.suspected_flake_build_number = 100
     analysis.Save()
@@ -465,7 +467,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.flakiness_verification_data_points = [
-        DataPoint.Create(commit_position=1000, pass_rate=.5)
+        DataPoint.CreateInMemory(commit_position=1000, pass_rate=.5)
     ]
     analysis.confidence_in_culprit = 1.0
     analysis.Save()
@@ -497,7 +499,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.flakiness_verification_data_points = [
-        DataPoint.Create(commit_position=1000, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=1000, pass_rate=1.0)
     ]
     analysis.Save()
 

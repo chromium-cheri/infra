@@ -46,7 +46,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.suspect_urlsafe_keys.append(suspect.key.urlsafe())
     analysis.data_points = [
-        DataPoint.Create(commit_position=999, pass_rate=0.5)
+        DataPoint.CreateInMemory(commit_position=999, pass_rate=0.5)
     ]
     analysis.put()
 
@@ -60,8 +60,8 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.suspect_urlsafe_keys.append(suspect.key.urlsafe())
     analysis.data_points = [
-        DataPoint.Create(commit_position=999, pass_rate=1.0),
-        DataPoint.Create(commit_position=1000, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=999, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=1000, pass_rate=1.0)
     ]
     analysis.put()
 
@@ -75,7 +75,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.suspect_urlsafe_keys.append(suspect.key.urlsafe())
     analysis.data_points = [
-        DataPoint.Create(commit_position=999, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=999, pass_rate=1.0)
     ]
     analysis.put()
 
@@ -90,7 +90,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1020),  # Doesn't have either.
+        DataPoint.CreateInMemory(commit_position=1020),  # Doesn't have either.
     ]
 
     self.assertEqual(
@@ -104,7 +104,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1020),  # Doesn't have either.
+        DataPoint.CreateInMemory(commit_position=1020),  # Doesn't have either.
     ]
 
     self.assertEqual(
@@ -118,7 +118,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1010),  # Already has upper bound.
+        DataPoint.CreateInMemory(commit_position=1010),  # Has upper bound.
     ]
 
     self.assertEqual(
@@ -132,7 +132,7 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000),  # Already has lower bound.
+        DataPoint.CreateInMemory(commit_position=1000),  # Has lower bound.
     ]
 
     self.assertEqual(
@@ -146,8 +146,8 @@ class NextCommitPositionUtilsTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1010),  # Already has both.
-        DataPoint.Create(commit_position=1000),
+        DataPoint.CreateInMemory(commit_position=1010),  # Has both.
+        DataPoint.CreateInMemory(commit_position=1000),
     ]
 
     self.assertEqual(

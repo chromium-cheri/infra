@@ -12,15 +12,15 @@ from services.flake_failure import lookback_algorithm
 class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmSingleFlakyDataPoint(self):
-    data_points = [DataPoint.Create(commit_position=100, pass_rate=0.5)]
+    data_points = [DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5)]
     self.assertEqual(
         (99, None),  # Begins with step size 1.
         lookback_algorithm._DetermineNextCommitPosition(data_points))
 
   def testLookbackAlgorithmExponentialLookback(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=0.5),
     ]
 
     self.assertEqual(
@@ -29,9 +29,9 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmExponentialLookbackManyDataPoints(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=0.5),
-        DataPoint.Create(commit_position=70, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=70, pass_rate=0.5),
     ]
 
     self.assertEqual(
@@ -40,8 +40,8 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmWithRegressionRangeRestartExponential(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
 
     self.assertEqual(
@@ -50,9 +50,9 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmWithRegressionRangeContinueExponential(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=0.5),
-        DataPoint.Create(commit_position=70, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=70, pass_rate=1.0),
     ]
 
     self.assertEqual(
@@ -61,10 +61,10 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmWithRegressionRangeRestartExponentialLargeStep(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=0.5),
-        DataPoint.Create(commit_position=20, pass_rate=0.5),
-        DataPoint.Create(commit_position=10, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=20, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=10, pass_rate=1.0),
     ]
 
     self.assertEqual(
@@ -73,10 +73,10 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmRestartExponentialLandsOnExistingDataPoint(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=32, pass_rate=0.5),
-        DataPoint.Create(commit_position=20, pass_rate=0.5),
-        DataPoint.Create(commit_position=4, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=32, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=20, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=4, pass_rate=1.0),
     ]
 
     self.assertEqual(
@@ -85,8 +85,8 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmBisectWhenTestDoesNotExist(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(
             commit_position=50,
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND),
     ]
@@ -97,7 +97,7 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmNoCulpritWhenTestDoesNotExist(self):
     data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=100,
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND),
     ]
@@ -107,16 +107,16 @@ class LookbackAlgorithmTest(TestCase):
         lookback_algorithm._DetermineNextCommitPosition(data_points))
 
   def testLookbackAlgorithmNoCulpritWhenNotReproducible(self):
-    data_points = [DataPoint.Create(commit_position=100, pass_rate=1.0)]
+    data_points = [DataPoint.CreateInMemory(commit_position=100, pass_rate=1.0)]
     self.assertEqual(
         (None, None),  # Flakiness not reproducible from the beginning.
         lookback_algorithm._DetermineNextCommitPosition(data_points))
 
   def testLookbackAlgorithmCulpritFoundExistingTest(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=71, pass_rate=0.5),
-        DataPoint.Create(commit_position=70, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=71, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=70, pass_rate=1.0),
     ]
 
     self.assertEqual(
@@ -125,9 +125,9 @@ class LookbackAlgorithmTest(TestCase):
 
   def testLookbackAlgorithmCulpritFoundNewlyAddedTest(self):
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=71, pass_rate=0.5),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=71, pass_rate=0.5),
+        DataPoint.CreateInMemory(
             commit_position=70,
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND)
     ]
@@ -153,8 +153,8 @@ class LookbackAlgorithmTest(TestCase):
   def testGetNextCommitPositionBisect(self):
     regression_range = IntRange(lower=90, upper=100)
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
 
     self.assertEqual((95, None),
@@ -164,8 +164,8 @@ class LookbackAlgorithmTest(TestCase):
   def testGetNextCommitPositionExponentialSearch(self):
     regression_range = IntRange(lower=90, upper=100)
     data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
 
     self.assertEqual((99, None),

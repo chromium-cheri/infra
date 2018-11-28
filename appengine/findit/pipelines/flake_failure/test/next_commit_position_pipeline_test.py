@@ -209,7 +209,7 @@ class NextCommitPositionPipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=start_commit_position)
+        DataPoint.CreateInMemory(commit_position=start_commit_position)
     ]
     analysis.put()
 
@@ -376,7 +376,7 @@ class NextCommitPositionPipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=start_commit_position)
+        DataPoint.CreateInMemory(commit_position=start_commit_position)
     ]
     analysis.Save()
 
@@ -447,7 +447,7 @@ class NextCommitPositionPipelineTest(WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=start_commit_position)
+        DataPoint.CreateInMemory(commit_position=start_commit_position)
     ]
     analysis.Save()
 
