@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1f3813_b93487cd",
+        "filename": "go/src/infra/tricium/functions/eslint/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-28T19:35:19Z",
+      "side": 1,
+      "message": "Keep sorted.",
+      "revId": "7460babbf4423914575ea372be3ca1fda87351cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02db7b5_89128228",
+        "filename": "go/src/infra/tricium/functions/eslint/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-28T19:35:19Z",
+      "side": 1,
+      "message": "I\u0027d prefer an explicit enumeration.",
+      "revId": "7460babbf4423914575ea372be3ca1fda87351cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
