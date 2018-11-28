@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf28520b_c605d5d6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-28T22:14:40Z",
+      "side": 1,
+      "message": "for readability change this to data_type",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11a2f9b_88a60e20",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-28T22:14:40Z",
+      "side": 1,
+      "message": "This seems like a very useful pattern that we could leverage elsewhere.\n\nI\u0027d like to see something like:\n\nwith ndb_utils.PutBatcher(batch_size\u003d100) as batcher:\n  for entities in some_generation_routine():\n    batcher.put(entities)\n\nand have this context manager do a put_multi when the entities exceed the batch_size, or when the context exits.",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
