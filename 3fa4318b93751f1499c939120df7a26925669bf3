@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "658072a4_e1125b85",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-28T23:19:09Z",
+      "side": 1,
+      "message": "Why do we need view_deleted?  I think this should be all decide by the server rather than being part of the request.  To get the issue object, always assume view_deleted \u003d\u003d True.  Then, when returning permissions, if issue.deleted then check whether the user has permission to have deleted the issue, if so they can undelete it, so the result should only be [\u0027IssueDelete\u0027].  In the other case where the user is attempting to view a deleted issue and they do not have permission to delete, then they do not have permission to undelete either or do anything else, so the result permissions should be an empty list.",
+      "revId": "3fa4318b93751f1499c939120df7a26925669bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56889fd5_28bc5989",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 8
