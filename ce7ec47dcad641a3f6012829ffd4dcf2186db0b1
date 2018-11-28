@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2bca42_a0a749ca",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-11-28T02:53:28Z",
+      "side": 1,
+      "message": "I was thinking for PermissionSets to be capable of storing permissions for several projects and issues.\nYou\u0027d then need to ask for a permission in a project, an issue or site wide.\n\nI\u0027m not doing any of that yet, just thought I\u0027d explain the name :)",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 27
+      },
+      "revId": "ce7ec47dcad641a3f6012829ffd4dcf2186db0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
