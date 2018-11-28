@@ -11,6 +11,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -35,6 +36,9 @@ func LoadLab(dataDir string) (*Lab, error) {
 
 // WriteLab writes lab inventory information to the inventory data directory.
 func WriteLab(lab *Lab, dataDir string) error {
+	// TODO(add test for nil lab)
+	lab = proto.Clone(lab).(*Lab)
+	sortLab(lab)
 	m := proto.TextMarshaler{}
 	var b bytes.Buffer
 	if err := m.Marshal(&b, lab); err != nil {
@@ -126,4 +130,78 @@ func oneShotWriteFile(dataDir, fileName string, data []byte) error {
 	}
 	f = nil
 	return nil
+}
+
+// sortLab deep sorts lab in place.
+func sortLab(lab *Lab) {
+	for _, d := range lab.Duts {
+		sortCommonDeviceSpecs(d.GetCommon())
+	}
+	sort.SliceStable(lab.Duts, func(i, j int) bool {
+		return strings.ToLower(lab.Duts[i].GetCommon().GetHostname()) <
+			strings.ToLower(lab.Duts[j].GetCommon().GetHostname())
+	})
+
+	for _, d := range lab.ServoHosts {
+		sortCommonDeviceSpecs(d.GetCommon())
+	}
+	sort.SliceStable(lab.ServoHosts, func(i, j int) bool {
+		return strings.ToLower(lab.ServoHosts[i].GetCommon().GetHostname()) <
+			strings.ToLower(lab.ServoHosts[j].GetCommon().GetHostname())
+	})
+
+	for _, d := range lab.Chamelons {
+		sortCommonDeviceSpecs(d.GetCommon())
+	}
+	sort.SliceStable(lab.Chamelons, func(i, j int) bool {
+		return strings.ToLower(lab.Chamelons[i].GetCommon().GetHostname()) <
+			strings.ToLower(lab.Chamelons[j].GetCommon().GetHostname())
+	})
+
+	sort.SliceStable(lab.ServoHostConnections, func(i, j int) bool {
+		x := lab.ServoHostConnections[i]
+		y := lab.ServoHostConnections[j]
+		switch {
+		case x.GetServoHostId() < y.GetServoHostId():
+			return true
+		case x.GetServoHostId() > y.GetServoHostId():
+			return false
+		default:
+			// Check next key
+		}
+		switch {
+		case x.GetDutId() < y.GetDutId():
+			return true
+		case x.GetDutId() > y.GetDutId():
+			return false
+		default:
+			// Check next key
+		}
+		return x.GetServoPort() < y.GetServoPort()
+	})
+
+	// ChamelwonConnections are unused and schema is untenable.
+	// Sort not implemented yet.
+}
+
+func sortCommonDeviceSpecs(c *CommonDeviceSpecs) {
+	if c == nil {
+		return
+	}
+
+	sort.SliceStable(c.DeviceLocks, func(i, j int) bool {
+		return c.DeviceLocks[i].GetId() < c.DeviceLocks[j].GetId()
+	})
+	sort.SliceStable(c.Attributes, func(i, j int) bool {
+		return strings.ToLower(c.Attributes[i].GetKey()) < strings.ToLower(c.Attributes[j].GetKey())
+	})
+
+	sl := c.Labels
+	if sl != nil {
+		fmt.Printf("\n[xkcd] %+v", sl)
+		sort.SliceStable(sl.CriticalPools, func(i, j int) bool {
+			return sl.CriticalPools[i] < sl.CriticalPools[j]
+		})
+		sort.Strings(sl.SelfServePools)
+	}
 }
