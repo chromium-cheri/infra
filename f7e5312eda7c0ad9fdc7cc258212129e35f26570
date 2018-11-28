@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "34b11200_0dbcccce",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-28T23:07:28Z",
+      "side": 1,
+      "message": "Unnecessary empty lines on 90 and 92?",
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d11a2f9b_88a60e20",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -93,6 +110,29 @@
       "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88057ce2_03d0746f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-28T23:07:28Z",
+      "side": 1,
+      "message": "Now that actual_data_type is available, it\u0027s better to stop using data_type to avoid confusions.",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
