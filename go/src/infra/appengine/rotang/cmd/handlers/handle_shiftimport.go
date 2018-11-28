@@ -14,6 +14,7 @@ const (
 	// importDuration specifies how far back to go
 	// when importing calendar events.
 	importDuration = 365 * 24 * time.Hour
+	importComment  = "imported from legacy calendar entry"
 )
 
 // HandleShiftImport saves rotation to backend storage.
@@ -44,7 +45,7 @@ func (h *State) HandleShiftImport(ctx *router.Context) {
 	}
 
 	// Adding in a year to the end just to make sure we get all events.
-	// Presuming nobody would schedule for longar than that.
+	// Presuming nobody would schedule for longer than that.
 	shifts, err := h.calendar.Events(ctx, rota[0], time.Now().Add(-importDuration), time.Now().Add(importDuration))
 	if err != nil {
 		http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
@@ -67,6 +68,7 @@ func (h *State) HandleShiftImport(ctx *router.Context) {
 				newOncall = append(newOncall, o)
 			}
 			shifts[i].OnCall = newOncall
+			shifts[i].Comment = importComment
 		}
 		if err := h.shiftStore(ctx.Context).AddShifts(ctx.Context, rota[0].Config.Name, shifts); err != nil {
 			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)

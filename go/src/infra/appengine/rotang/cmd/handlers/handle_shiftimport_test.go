@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"context"
+
 	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/server/auth"
@@ -157,6 +158,7 @@ func TestHandleShiftImport(t *testing.T) {
 						Email:     "test@test.com",
 					},
 				},
+				Comment: importComment,
 			},
 		},
 	}, {
@@ -423,11 +425,13 @@ func TestHandleShiftImport(t *testing.T) {
 						Email:     "test@test.com",
 					},
 				},
+				Comment: importComment,
 			}, {
 				Name:      "MTV All Day",
 				StartTime: midnight.Add(2 * 24 * time.Hour),
 				EndTime:   midnight.Add(4 * 24 * time.Hour),
 				OnCall:    []rotang.ShiftMember{},
+				Comment:   importComment,
 			},
 		},
 	},
@@ -476,7 +480,7 @@ func TestHandleShiftImport(t *testing.T) {
 			if err != nil && status.Code(err) != codes.NotFound {
 				t.Fatalf("%s: AllShifts(ctx, %q) failed: %v", tst.name, tst.rotaName, err)
 			}
-			if diff := pretty.Compare(shifts, tst.want); diff != "" {
+			if diff := pretty.Compare(tst.want, shifts); diff != "" {
 				t.Fatalf("%s: HandleShiftImport(ctx) differ -want +got, %s", tst.name, diff)
 			}
 		})

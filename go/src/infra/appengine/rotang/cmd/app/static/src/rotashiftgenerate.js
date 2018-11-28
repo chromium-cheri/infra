@@ -7,6 +7,7 @@ class RotaShiftGenerate extends LitElement {
     return {
       shifts: {type: constants.Shifts},
       rota: {type: String},
+      generators: {type: constants.Shifts},
       updateState: {},
     };
   }
@@ -64,10 +65,10 @@ class RotaShiftGenerate extends LitElement {
           'Content-Type': 'application/json',
         },
       });
-      if (res.ok) {
-        window.location.reload(true);
-        return;
+      if (!res.ok) {
+        throw res;
       }
+      window.location.reload(true);
       this.updateState = html`<small class="fail">res.statusText</small>`;
     } catch (err) {
       console.log(err);
@@ -76,6 +77,9 @@ class RotaShiftGenerate extends LitElement {
   }
 
   selectOnCallers(ss, shift) {
+    if (!shift.OnCall) {
+      return;
+    }
     return shift.OnCall.map((oncall, oncallIdx) => html`
      <select name="shiftMember">
        <option value="${oncall.Email}">${oncall.Email}</option>
@@ -100,6 +104,19 @@ class RotaShiftGenerate extends LitElement {
         ${this.shiftsTemplate(s)}
       </tbody>
       </table>`);
+  }
+
+  fillGenerators() {
+    if (!this.generators) {
+      return;
+    }
+    return html`
+      <select name="generator" id="generator">
+        ${this.generators.map((g) => html`
+          <option value=${g}>${g}</option>
+        `)};
+      </select>
+    `;
   }
 
   shiftsTemplate(ss) {
@@ -165,7 +182,9 @@ class RotaShiftGenerate extends LitElement {
             <tr>
               <td>StartDate:<input type="date" id="start"></td>
               <td>ShiftsToSchedule:<input type="number" id="nrToSchedule"></td>
-              <td>Generator:<input type="text" id="generator" value="Fair"></td>
+              <td>Generator:
+                ${this.fillGenerators()}
+              </td>
             </tr>
           </tbody>
         </table>
