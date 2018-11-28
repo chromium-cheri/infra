@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "34845582_aaf38c3e",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-28T00:55:35Z",
+      "side": 1,
+      "message": "Should add control for flakes?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdf75b06_df21cb21",
         "filename": "appengine/findit/handlers/trooper.py",
         "patchSetId": 2
@@ -18,6 +41,52 @@
         "startChar": 7,
         "endLine": 100,
         "endChar": 12
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d93bcc_45c9e188",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-28T00:55:35Z",
+      "side": 1,
+      "message": "I\u0027m a little confused. Does True means the feature is on and user wants to turn it off, or the feature is off and user wants to turn it on?",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 62
+      },
+      "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127aa292_4bc51acf",
+        "filename": "appengine/findit/handlers/trooper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-11-28T00:55:35Z",
+      "side": 1,
+      "message": "the parameter name is confusing to me. \u0027is_on\u0027 or \u0027to_turn_on\u0027?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 28
       },
       "revId": "74343b5bf89fcba0a6085ee24731c682e90543e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
