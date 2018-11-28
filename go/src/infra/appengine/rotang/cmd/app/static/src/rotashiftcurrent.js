@@ -60,10 +60,6 @@ class RotaShiftCurrent extends LitElement {
     }
   }
 
-  commentID(splitIDX, shiftIDX) {
-    return `shiftComment_${splitIDX}-${shiftIDX}`;
-  }
-
   async sendJSON() {
     fixComments();
     try {
