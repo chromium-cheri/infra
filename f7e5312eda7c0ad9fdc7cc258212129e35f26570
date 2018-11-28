@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b598b70_adbadcc0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-28T22:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf28520b_c605d5d6",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d11a2f9b_88a60e20",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc00393_caafb256",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-28T22:32:45Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, but it\u0027s better to do that in a separate CL.",
+      "parentUuid": "d11a2f9b_88a60e20",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
