@@ -412,6 +412,52 @@ def GetPermissions(user, effective_ids, project):
       effective_perms, consider_restrictions=consider_restrictions)
 
 
+def UpdateIssuePermissions(
+    perms, project, issue, config, effective_ids, view_deleted):
+  """Update the PermissionSet for an specific issue.
+
+  Take into account granted permissions and label restrictions to filter the
+  permissions, and updates VIEW and EDIT_ISSUE depending on the return value of
+  CanViewIssue and CanEditIssue.
+
+  Args:
+    perms: The PermissionSet to update.
+    project: The Project PB for the issue project.
+    issue: The Issue PB.
+    config: The Config PB for the project.
+    effective_ids: Set of int user IDs for the current user and all user
+        groups that s/he is a member of.  This will be an empty set for
+        anonymous users.
+    view_deleted: A bool specifying if we allow the user to view deleted issues.
+  """
+  granted_perms = tracker_bizobj.GetGrantedPerms(issue, effective_ids, config)
+  restrictions = GetRestrictions(issue)
+
+  # Apply the issue restriction labels.
+  new_perms = set(
+      p for p in perms.perm_names
+      if perms.CanUsePerm(
+          p, effective_ids, project, restrictions, granted_perms))
+
+  # Add any granted permissions.
+  new_perms.update(p.lower() for p in granted_perms)
+
+  # Update the VIEW permission depending on what CanViewIssue returns.
+  if CanViewIssue(
+      effective_ids, perms, project, issue, view_deleted, granted_perms):
+    new_perms.add(VIEW)
+  elif VIEW in new_perms:
+    new_perms.remove(VIEW)
+
+  # Update the EDIT_ISSUE permission depending on what CanViewIssue returns.
+  if CanEditIssue(effective_ids, perms, project, issue, granted_perms):
+    new_perms.add(EDIT_ISSUE)
+  elif EDIT_ISSUE in new_perms:
+    new_perms.remove(EDIT_ISSUE)
+
+  return PermissionSet(new_perms, perms.consider_restrictions)
+
+
 def _LookupPermset(role, status, access):
   """Lookup the appropriate PermissionSet in _PERMISSIONS_TABLE.
 
