@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37476ad1_8870d9ff",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-28T12:56:01Z",
+      "side": 1,
+      "message": "I\u0027d prefer a separate function for readability and testability:\n\nfunc splitCamelCase(word string) []string {\n}\n\nAlso, you need to iterate over utf8 runes, not ascii character, you should use unicode.IsUpper() and unicode.IsLower().",
+      "revId": "f56d22f81a504571fa7596fce3e34969a407b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
