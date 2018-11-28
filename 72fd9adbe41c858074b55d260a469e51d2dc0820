@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463d8816_c76f2be3",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-28T17:57:57Z",
+      "side": 1,
+      "message": "Is checkout_dir (returned from the `path` recipe module) simply a Python string, or is it an os.path?  If the latter, then it seems quite weird to me to join it with a string that ends with a \u0027/\u0027.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddceff65_c2a35580",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-28T17:57:57Z",
+      "side": 1,
+      "message": "IINM Python readability standards say never compare to [].  Rather, just say `if not glob:`",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa1dc94_bb49e09f",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-28T17:57:57Z",
+      "side": 1,
+      "message": "is there more than one remote?  Why do we need \"--all\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd79591f_fb566b32",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-28T17:57:57Z",
+      "side": 1,
+      "message": "Again to the readability convention: `if commits and ...`",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a463a10b_cd5c7a41",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-28T17:57:57Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
