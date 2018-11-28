@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "583b140b_318edc23",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-28T23:29:31Z",
+      "side": 1,
+      "message": "You could use `set -e` instead and no need these.\n\nI\u0027d recommend `set -u` too.",
+      "revId": "f13c71d836c92e97065c8423cacb4bb63b746d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
