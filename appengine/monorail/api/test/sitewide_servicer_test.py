@@ -26,11 +26,18 @@ class SitewideServicerTest(unittest.TestCase):
   def setUp(self):
     self.cnxn = fake.MonorailConnection()
     self.services = service_manager.Services(
+        config=fake.ConfigService(),
+        issue=fake.IssueService(),
+        project=fake.ProjectService(),
         usergroup=fake.UserGroupService(),
         user=fake.UserService())
-    self.user_1 = self.services.user.TestAddUser('owner@example.com', 111L)
     self.sitewide_svcr = sitewide_servicer.SitewideServicer(
         self.services, make_rate_limiter=False)
+
+    self.user_1 = self.services.user.TestAddUser('owner@example.com', 111L)
+    self.project = self.services.project.TestAddProject(
+        'proj', project_id=789)
+    self.project.owner_ids.extend([111L])
 
   def CallWrapped(self, wrapped_handler, *args, **kwargs):
     return wrapped_handler.wrapped(self.sitewide_svcr, *args, **kwargs)
@@ -93,4 +100,3 @@ class SitewideServicerTest(unittest.TestCase):
 
     with self.assertRaises(xsrf.TokenIncorrect):
       self.CallWrapped(self.sitewide_svcr.RefreshToken, mc, request)
-
