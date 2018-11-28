@@ -220,10 +220,10 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetDataPointsWithinCommitPositionRange(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000),
-        DataPoint.Create(commit_position=1005),
-        DataPoint.Create(commit_position=1007),
-        DataPoint.Create(commit_position=1010)
+        DataPoint.CreateInMemory(commit_position=1000),
+        DataPoint.CreateInMemory(commit_position=1005),
+        DataPoint.CreateInMemory(commit_position=1007),
+        DataPoint.CreateInMemory(commit_position=1010)
     ]
     self.assertEqual(
         analysis.data_points[-2:],
@@ -249,7 +249,7 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeRangeNoUpperBound(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5)
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5)
     ]
 
     self.assertEqual(
@@ -258,7 +258,7 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeRangeNoLowerBound(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=1.0)
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=1.0)
     ]
     self.assertEqual(
         IntRange(lower=100, upper=None), analysis.GetLatestRegressionRange())
@@ -266,8 +266,8 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeNoUpperBoundMultipleDataPoints(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.5),
-        DataPoint.Create(commit_position=90, pass_rate=0.5)
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.5),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=0.5)
     ]
     self.assertEqual(
         IntRange(lower=None, upper=90), analysis.GetLatestRegressionRange())
@@ -275,8 +275,8 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRange(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=91, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=91, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
     self.assertEqual(
         IntRange(lower=90, upper=91), analysis.GetLatestRegressionRange())
@@ -284,9 +284,9 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeIgnoreRecentStable(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=1.0),
-        DataPoint.Create(commit_position=91, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=91, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
     self.assertEqual(
         IntRange(lower=90, upper=91), analysis.GetLatestRegressionRange())
@@ -294,10 +294,10 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeMultipleRanges(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=95, pass_rate=0.6),
-        DataPoint.Create(commit_position=92, pass_rate=1.0),
-        DataPoint.Create(commit_position=91, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=95, pass_rate=0.6),
+        DataPoint.CreateInMemory(commit_position=92, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=91, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
     self.assertEqual(
         IntRange(lower=92, upper=95), analysis.GetLatestRegressionRange())
@@ -305,13 +305,13 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLatestRegressionRangeMultipleDataPoints(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=96, pass_rate=0.8),
-        DataPoint.Create(commit_position=95, pass_rate=0.9),
-        DataPoint.Create(commit_position=94, pass_rate=0.0),
-        DataPoint.Create(commit_position=93, pass_rate=0.6),
-        DataPoint.Create(commit_position=92, pass_rate=1.0),
-        DataPoint.Create(commit_position=91, pass_rate=0.9),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=96, pass_rate=0.8),
+        DataPoint.CreateInMemory(commit_position=95, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=94, pass_rate=0.0),
+        DataPoint.CreateInMemory(commit_position=93, pass_rate=0.6),
+        DataPoint.CreateInMemory(commit_position=92, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=91, pass_rate=0.9),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
     self.assertEqual(
         IntRange(lower=94, upper=95), analysis.GetLatestRegressionRange())
@@ -341,8 +341,8 @@ class MasterFlakeAnalysisTest(TestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=upper_bound_commit_position),
-        DataPoint.Create(commit_position=lower_bound_commit_position),
+        DataPoint.CreateInMemory(commit_position=upper_bound_commit_position),
+        DataPoint.CreateInMemory(commit_position=lower_bound_commit_position),
     ]
     analysis.suspected_flake_build_number = 123
     analysis.Save()
@@ -361,8 +361,8 @@ class MasterFlakeAnalysisTest(TestCase):
   def testUpdateSuspectedBuildRegressionRangeTooWide(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100),
-        DataPoint.Create(commit_position=80),
+        DataPoint.CreateInMemory(commit_position=100),
+        DataPoint.CreateInMemory(commit_position=80),
     ]
     analysis.Save()
 
@@ -385,9 +385,9 @@ class MasterFlakeAnalysisTest(TestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=upper_bound_commit_position, pass_rate=0.4),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=lower_bound_commit_position, pass_rate=1.0),
     ]
     analysis.Save()
@@ -407,8 +407,8 @@ class MasterFlakeAnalysisTest(TestCase):
   def testUpdateSuspectedBuildUsingBuildInfo(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=100, pass_rate=0.4),
-        DataPoint.Create(commit_position=90, pass_rate=1.0),
+        DataPoint.CreateInMemory(commit_position=100, pass_rate=0.4),
+        DataPoint.CreateInMemory(commit_position=90, pass_rate=1.0),
     ]
     analysis.Save()
 
@@ -424,9 +424,9 @@ class MasterFlakeAnalysisTest(TestCase):
 
   def testRemoveDataPointWithCommitPosition(self):
     data_points = [
-        DataPoint.Create(build_number=100, commit_position=1000),
-        DataPoint.Create(build_number=101, commit_position=1100),
-        DataPoint.Create(build_number=110, commit_position=2000)
+        DataPoint.CreateInMemory(build_number=100, commit_position=1000),
+        DataPoint.CreateInMemory(build_number=101, commit_position=1100),
+        DataPoint.CreateInMemory(build_number=110, commit_position=2000)
     ]
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = data_points
@@ -452,9 +452,9 @@ class MasterFlakeAnalysisTest(TestCase):
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
   def testFindMatchingDataPoint(self):
-    old_data_point = DataPoint.Create(
+    old_data_point = DataPoint.CreateInMemory(
         commit_position=1, pass_rate=1.0, iterations=10)
-    new_data_point = DataPoint.Create(
+    new_data_point = DataPoint.CreateInMemory(
         commit_position=2, pass_rate=0.5, iterations=10)
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
@@ -513,8 +513,8 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetLowestUpperBoundBuildNumber(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(build_number=123, commit_position=1000),
-        DataPoint.Create(build_number=122, commit_position=990)
+        DataPoint.CreateInMemory(build_number=123, commit_position=1000),
+        DataPoint.CreateInMemory(build_number=122, commit_position=990)
     ]
     self.assertEqual(122, analysis.GetLowestUpperBoundBuildNumber(900))
 
@@ -525,28 +525,28 @@ class MasterFlakeAnalysisTest(TestCase):
   def testGetRepresentativeSwarmingTaskId(self):
     task_id = 'task_id'
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-    analysis.data_points = [DataPoint.Create(task_ids=[task_id])]
+    analysis.data_points = [DataPoint.CreateInMemory(task_ids=[task_id])]
     self.assertEqual(task_id, analysis.GetRepresentativeSwarmingTaskId())
 
   def testGetLatestDataPointNoRecentFlakinessPoints(self):
-    expected_data_point = DataPoint.Create(commit_position=1000)
+    expected_data_point = DataPoint.CreateInMemory(commit_position=1000)
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
         expected_data_point,
-        DataPoint.Create(commit_position=990)
+        DataPoint.CreateInMemory(commit_position=990)
     ]
     self.assertEqual(expected_data_point, analysis.GetLatestDataPoint())
 
   def testGetLatestDataPointWithRecentFlakinessPoints(self):
-    expected_data_point = DataPoint.Create(commit_position=1000)
+    expected_data_point = DataPoint.CreateInMemory(commit_position=1000)
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=990),
-        DataPoint.Create(commit_position=980)
+        DataPoint.CreateInMemory(commit_position=990),
+        DataPoint.CreateInMemory(commit_position=980)
     ]
     analysis.flakiness_verification_data_points = [
         expected_data_point,
-        DataPoint.Create(commit_position=995)
+        DataPoint.CreateInMemory(commit_position=995)
     ]
     self.assertEqual(expected_data_point, analysis.GetLatestDataPoint())
 

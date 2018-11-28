@@ -9,7 +9,7 @@ from services.flake_failure import pass_rate_util
 
 def ConvertFlakinessToDataPoint(flakiness):
   """Converts Flakiness to DataPoint."""
-  return DataPoint.Create(
+  return DataPoint.CreateInMemory(
       build_number=flakiness.build_number,
       build_url=flakiness.build_url,
       commit_position=flakiness.commit_position,

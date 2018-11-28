@@ -246,7 +246,9 @@ class FlakeTryJobServiceTest(TestCase):
     commit_position = 1000
     revision = 'r1000'
 
-    existing_data_points = [DataPoint.Create(commit_position=commit_position)]
+    existing_data_points = [
+        DataPoint.CreateInMemory(commit_position=commit_position)
+    ]
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = existing_data_points
@@ -312,7 +314,7 @@ class FlakeTryJobServiceTest(TestCase):
         analysis, try_job, commit_position, revision)
 
     expected_data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             commit_position=commit_position,
             git_hash=revision,
             iterations=100,

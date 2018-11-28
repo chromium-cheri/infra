@@ -159,9 +159,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master, builder, build_number, step,
                                           test)
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.start_time = datetime.datetime(2017, 1, 1)
     analysis.end_time = datetime.datetime(2017, 1, 2)
@@ -211,9 +211,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
                                           test)
     analysis.has_commented_on_cl = True
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.suspected_flake_build_number = 5
     analysis.start_time = datetime.datetime(2017, 1, 1)
@@ -287,9 +287,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
                                           test)
     analysis.has_filed_bug = True
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.suspected_flake_build_number = 5
     analysis.start_time = datetime.datetime(2017, 1, 1)
@@ -360,9 +360,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
                                           test)
     analysis.has_commented_on_bug = True
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.suspected_flake_build_number = 5
     analysis.start_time = datetime.datetime(2017, 1, 1)
@@ -436,9 +436,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
     analysis.has_submitted_autorevert = True
     analysis.has_created_autorevert = True
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.suspected_flake_build_number = 5
     analysis.start_time = datetime.datetime(2017, 1, 1)
@@ -509,9 +509,9 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master, builder, build_number, step,
                                           test)
     analysis.data_points = [
-        DataPoint.Create(),
-        DataPoint.Create(),
-        DataPoint.Create()
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory(),
+        DataPoint.CreateInMemory()
     ]
     analysis.suspected_flake_build_number = 5
     analysis.start_time = datetime.datetime(2017, 1, 1)
@@ -563,7 +563,7 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create(master, builder, build_number, step,
                                           test)
-    analysis.data_points = [DataPoint.Create(pass_rate=1)]
+    analysis.data_points = [DataPoint.CreateInMemory(pass_rate=1)]
     analysis.start_time = datetime.datetime(2017, 1, 1)
     analysis.end_time = datetime.datetime(2017, 1, 2)
     analysis.put()

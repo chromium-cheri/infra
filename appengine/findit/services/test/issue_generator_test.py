@@ -38,7 +38,7 @@ class IssueGeneratorTest(WaterfallTestCase):
     analysis.original_builder_name = builder_name
     analysis.original_build_number = build_number
     analysis.status = analysis_status.COMPLETED
-    analysis.data_points = [DataPoint.Create(task_ids=[task_id])]
+    analysis.data_points = [DataPoint.CreateInMemory(task_ids=[task_id])]
     culprit = FlakeCulprit.Create('c', 'r', 123, 'http://')
     culprit.flake_analysis_urlsafe_keys.append(analysis.key.urlsafe())
     culprit.put()

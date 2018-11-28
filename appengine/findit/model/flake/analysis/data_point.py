@@ -50,18 +50,18 @@ class DataPoint(ndb.Model):
   failed_swarming_task_attempts = ndb.IntegerProperty(indexed=False, default=0)
 
   @staticmethod
-  def Create(build_number=None,
-             build_url=None,
-             pass_rate=None,
-             task_ids=None,
-             commit_position=None,
-             git_hash=None,
-             try_job_url=None,
-             iterations=None,
-             elapsed_seconds=0,
-             error=None,
-             commit_position_landed_time=None,
-             failed_swarming_task_attempts=0):
+  def CreateInMemory(build_number=None,
+                     build_url=None,
+                     pass_rate=None,
+                     task_ids=None,
+                     commit_position=None,
+                     git_hash=None,
+                     try_job_url=None,
+                     iterations=None,
+                     elapsed_seconds=0,
+                     error=None,
+                     commit_position_landed_time=None,
+                     failed_swarming_task_attempts=0):
     data_point = DataPoint()
     data_point.build_url = build_url
     data_point.build_number = build_number

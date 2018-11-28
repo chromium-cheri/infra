@@ -808,7 +808,8 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N)."""
     analysis.original_builder_name = builder_name
     analysis.original_build_number = build_number
     analysis.data_points = [
-        DataPoint.Create(commit_position=200, pass_rate=.5, git_hash='hash')
+        DataPoint.CreateInMemory(
+            commit_position=200, pass_rate=.5, git_hash='hash')
     ]
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.confidence_in_culprit = .5

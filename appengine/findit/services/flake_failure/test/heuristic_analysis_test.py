@@ -110,7 +110,8 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash=suspected_revision)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash=suspected_revision)
     ]
     analysis.Save()
 
@@ -152,7 +153,8 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
                                           build_number, step_name, test_name)
 
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash=suspected_revision)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash=suspected_revision)
     ]
     analysis.Save()
 
@@ -182,7 +184,8 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash=suspected_revision)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash=suspected_revision)
     ]
 
     suspect = FlakeCulprit.Create('chromium', suspected_revision,
@@ -214,8 +217,10 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
     suspected_revision = 'r1000'
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash='r1000', pass_rate=0.5),
-        DataPoint.Create(commit_position=997, git_hash='r997', pass_rate=1.0)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash='r1000', pass_rate=0.5),
+        DataPoint.CreateInMemory(
+            commit_position=997, git_hash='r997', pass_rate=1.0)
     ]
 
     analysis.Save()
@@ -227,7 +232,7 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
   def testIdentifysuspectedRangesNoTestLocation(self, _):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash='r1000')
+        DataPoint.CreateInMemory(commit_position=1000, git_hash='r1000')
     ]
     analysis.Save()
 
@@ -241,8 +246,10 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash='r1000', pass_rate=0.5),
-        DataPoint.Create(commit_position=997, git_hash='r997', pass_rate=1.0)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash='r1000', pass_rate=0.5),
+        DataPoint.CreateInMemory(
+            commit_position=997, git_hash='r997', pass_rate=1.0)
     ]
 
     analysis.Save()
@@ -260,8 +267,10 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=1000, git_hash='r1000', pass_rate=0.5),
-        DataPoint.Create(commit_position=997, git_hash='r997', pass_rate=1.0)
+        DataPoint.CreateInMemory(
+            commit_position=1000, git_hash='r1000', pass_rate=0.5),
+        DataPoint.CreateInMemory(
+            commit_position=997, git_hash='r997', pass_rate=1.0)
     ]
 
     analysis.Save()
@@ -277,7 +286,8 @@ class HeuristicAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 321, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(pass_rate=0.5, commit_position=1000, build_number=100)
+        DataPoint.CreateInMemory(
+            pass_rate=0.5, commit_position=1000, build_number=100)
     ]
     analysis.Save()
 

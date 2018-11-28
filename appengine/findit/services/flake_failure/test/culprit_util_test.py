@@ -328,7 +328,7 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=99, pass_rate=-1.0)
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=-1.0)
     ]
     analysis.Update(
         confidence_in_culprit=1.0, culprit_urlsafe_key=culprit.key.urlsafe())
@@ -341,7 +341,7 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=99, pass_rate=-1.0)
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=-1.0)
     ]
     analysis.Update(
         confidence_in_culprit=0.1, culprit_urlsafe_key=culprit.key.urlsafe())
@@ -353,7 +353,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit.put()
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
-    analysis.data_points = [DataPoint.Create(commit_position=99, pass_rate=1.0)]
+    analysis.data_points = [
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=1.0)
+    ]
     analysis.Update(
         confidence_in_culprit=1.0, culprit_urlsafe_key=culprit.key.urlsafe())
 
@@ -366,7 +368,7 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(commit_position=99, pass_rate=-1.0)
+        DataPoint.CreateInMemory(commit_position=99, pass_rate=-1.0)
     ]
     analysis.Update(
         confidence_in_culprit=1.0, culprit_urlsafe_key=culprit.key.urlsafe())
@@ -378,10 +380,10 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit_commit_position = 11
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND,
             commit_position=culprit_commit_position - 1),
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             pass_rate=0.5, commit_position=culprit_commit_position),
     ]
     self.assertTrue(
@@ -492,10 +494,11 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit.put()
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.data_points = [
-        DataPoint.Create(
+        DataPoint.CreateInMemory(
             pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND,
             commit_position=commit_position - 1),
-        DataPoint.Create(pass_rate=0.4, commit_position=commit_position),
+        DataPoint.CreateInMemory(
+            pass_rate=0.4, commit_position=commit_position),
     ]
     analysis.put()
 
@@ -520,8 +523,10 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit.put()
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.data_points = [
-        DataPoint.Create(pass_rate=1.0, commit_position=commit_position - 1),
-        DataPoint.Create(pass_rate=0.4, commit_position=commit_position),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, commit_position=commit_position - 1),
+        DataPoint.CreateInMemory(
+            pass_rate=0.4, commit_position=commit_position),
     ]
     analysis.confidence_in_culprit = 0.0
     analysis.put()
@@ -547,8 +552,10 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit.put()
     analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.data_points = [
-        DataPoint.Create(pass_rate=1.0, commit_position=commit_position - 1),
-        DataPoint.Create(pass_rate=0.4, commit_position=commit_position),
+        DataPoint.CreateInMemory(
+            pass_rate=1.0, commit_position=commit_position - 1),
+        DataPoint.CreateInMemory(
+            pass_rate=0.4, commit_position=commit_position),
     ]
     analysis.confidence_in_culprit = 0.6
     analysis.put()
