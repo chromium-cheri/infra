@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2f35512_ab1f4cc7",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-11-28T14:06:06Z",
+      "side": 1,
+      "message": "Then:\n\n  case \"\", \"M\":\n    // An empty or missing Status field indicates \"MODIFIED\". Gerrit does that.\n    return tricium.Data_MODIFIED",
+      "revId": "8217139c0abb35119c66b8bd738c21fe9b26cefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
