@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d9ce511_59e70664",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-28T06:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bad409_1dcc1bf9",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e94fa82d_b59a77f2",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952b00bf_afdb2948",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-28T06:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94fa82d_b59a77f2",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "02d518dd_79d00a30",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-28T06:24:34Z",
+      "side": 1,
+      "message": "Ahh, misunderstood you in the last CL .. Had to look the template literals up and yes ,makes a lot more sense.",
+      "parentUuid": "627274ea_c0579d25",
+      "range": {
+        "startLine": 61,
+        "startChar": 41,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7810685a_5b211558",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2da120_f0b9f89b",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftcurrent.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-28T06:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7810685a_5b211558",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 69
+      },
+      "revId": "956bdd2d31e0d06727d9bfc55310c98f1b0b826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
