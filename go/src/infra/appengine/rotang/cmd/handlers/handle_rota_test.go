@@ -44,7 +44,7 @@ func TestHandleRotaCreateGET(t *testing.T) {
 			Loader: templates.FileSystemLoader(templatesLocation),
 		}, nil)
 
-		h.HandleRotaCreate(tst.ctx)
+		h.HandlePlayCreate(tst.ctx)
 
 		recorder := tst.ctx.Writer.(*httptest.ResponseRecorder)
 		if got, want := (recorder.Code != http.StatusOK), tst.fail; got != want {
@@ -131,7 +131,7 @@ func TestHandleRotaModifyGET(t *testing.T) {
 
 			tst.ctx.Request.Form = url.Values{"name": []string{tst.rota}}
 
-			h.HandleRotaModify(tst.ctx)
+			h.HandlePlayModify(tst.ctx)
 
 			recorder := tst.ctx.Writer.(*httptest.ResponseRecorder)
 			if got, want := (recorder.Code != http.StatusOK), tst.fail; got != want {
@@ -493,7 +493,7 @@ func TestHandleRotaCreatePOST(t *testing.T) {
 			}
 			tst.ctx.Request = httptest.NewRequest("POST", "/createrota", &jsonRota)
 
-			h.HandleRotaCreate(tst.ctx)
+			h.HandlePlayCreate(tst.ctx)
 
 			recorder := tst.ctx.Writer.(*httptest.ResponseRecorder)
 			if got, want := (recorder.Code != http.StatusOK), tst.fail; got != want {
@@ -1015,7 +1015,7 @@ func TestHandleRotaModify(t *testing.T) {
 			}
 			tst.ctx.Request = httptest.NewRequest("POST", "/createrota", &jsonRota)
 
-			h.HandleRotaModify(tst.ctx)
+			h.HandlePlayModify(tst.ctx)
 
 			recorder := tst.ctx.Writer.(*httptest.ResponseRecorder)
 			if got, want := (recorder.Code != http.StatusOK), tst.fail; got != want {
