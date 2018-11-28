@@ -228,10 +228,18 @@ func analyzeWords(commentWord, stopPattern string,
 		if wordToCheck == strings.ToUpper(wordToCheck) {
 			continue
 		}
-		if fixes, ok := dict[strings.ToLower(wordToCheck)]; ok && !inSlice(wordToCheck, ignoredWords) {
-			if c := buildMisspellingComment(wordToCheck, fixes, startChar+wordToCheckRange[0],
-				lineno, filePath); c != nil {
-				*comments = append(*comments, c)
+
+		// Break at Uppercase letters to handle camel cased variables
+		for wordStart, wordEnd := 0, 1; wordEnd <= len(wordToCheck); wordEnd++ {
+			if wordEnd == len(wordToCheck) || (wordToCheck[wordEnd] >= 'A' && wordToCheck[wordEnd] <= 'Z') {
+				wordSlice := wordToCheck[wordStart:wordEnd]
+				if fixes, ok := dict[strings.ToLower(wordSlice)]; ok && !inSlice(wordSlice, ignoredWords) {
+					if c := buildMisspellingComment(wordSlice, fixes, startChar+wordToCheckRange[0]+wordStart,
+						lineno, filePath); c != nil {
+						*comments = append(*comments, c)
+					}
+				}
+				wordStart = wordEnd
 			}
 		}
 	}
