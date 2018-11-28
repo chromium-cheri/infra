@@ -51,13 +51,13 @@ class RotaShiftSwap extends LitElement {
       let j = 0;
       for (j = 0; j < this.shifts.SplitShifts[i].Shifts.length; j++) {
         this.shifts.SplitShifts[i].Shifts[j].Comment =
-          this.shadowRoot.getElementById('shiftComment_'+$(i)+'-'+$(j)).value;
+          this.shadowRoot.getElementById('shiftComment_'+i+'-'+j).value;
       }
     }
   }
 
   async sendJSON() {
-    fixComments();
+    this.fixComments();
     try {
       const res = await fetch('/shiftswap', {
         method: 'POST',
@@ -114,17 +114,11 @@ class RotaShiftSwap extends LitElement {
         <th>Oncallers</th>
         <th>Start</th>
         <th>End</th>
-        <th>Comment</th>
+       <th>Comment</th>
       <thead>
       <tbody>
         ${this.shiftTemplate(s, splitIdx)}
       </tbody>
-        <br>
-          <button type="button" @click=${() => this.sendJSON()}>
-          Swap Shifts</button>
-          <small>${this.updateState && this.updateState}</small>
-      </table>
-
       `);
   }
 
@@ -135,8 +129,8 @@ class RotaShiftSwap extends LitElement {
           ${this.selectOnCallers(splitIdx, shiftIdx, i, ss.Members)}
           <button type="button" @click=
             ${() => this.addMember(splitIdx, shiftIdx)}>
-            <small>+</small>
-          </button>
+        <small>+</small>
+        </button>
         </td>
         <td>
           <input type="text" name="shiftStart" class="roInput"
@@ -201,6 +195,11 @@ class RotaShiftSwap extends LitElement {
         <fieldset>
           <legend>Current shifts</legend>
           ${this.currentShifts()}
+            <br>
+              <button type="button" @click=${() => this.sendJSON()}>
+              Swap Shifts</button>
+              <small>${this.updateState && this.updateState}</small>
+          </table>
         </fieldset>
       </form>
       `;

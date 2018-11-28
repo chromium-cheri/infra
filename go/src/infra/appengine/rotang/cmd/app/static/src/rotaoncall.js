@@ -3,7 +3,7 @@ import {DateTime} from 'luxon';
 import * as constants from './constants';
 import humanizeDuration from 'humanize-duration';
 
-const ShiftonCall = {
+const ShiftOnCall = {
   fromAttribute: (value) => {
     let result;
     try {
@@ -30,10 +30,10 @@ const Rotas = {
 };
 
 
-class RotaonCall extends LitElement {
+class RotaOnCall extends LitElement {
   static get properties() {
     return {
-      onCall: {type: ShiftonCall},
+      onCall: {type: ShiftOnCall},
       rotas: {type: Rotas},
       user: {},
       now: {},
@@ -96,18 +96,20 @@ class RotaonCall extends LitElement {
   }
 
   shiftonCall(s) {
-    if (!s.Shift.onCall) {
+    console.log(s);
+    if (!s.Shift.OnCall) {
       return;
     }
-    return s.Shift.onCall.map((o) => html`
-      <div>
+    return s.Shift.OnCall.map((o) => html`
+      <div class='item'>
         ${this.handleUser(o)}
       </div>
     `);
   }
 
   onCallEntries(s) {
-    if (!s.Shift.onCall) {
+    console.log('Entries:' + s);
+    if (!s.Shift.OnCall) {
       return html`
       <td>
       </td>
@@ -151,6 +153,11 @@ class RotaonCall extends LitElement {
     <style>
       .flex-container {
         display: flex;
+        margin: 0 -4px;
+      }
+
+      .item {
+        margin: 0 4px;
       }
 
       .oncallers {
@@ -198,4 +205,4 @@ class RotaonCall extends LitElement {
   }
 }
 
-customElements.define('rota-oncall', RotaonCall);
+customElements.define('rota-oncall', RotaOnCall);
