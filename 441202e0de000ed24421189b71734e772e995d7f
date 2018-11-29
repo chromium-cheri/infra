@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a69662d_1d458fdd",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-29T20:09:07Z",
+      "side": 1,
+      "message": "I like how cleanly this series of changes has made this method.   This is similar to what I was thinking about moving more business logic into the generation of granted_perms, but I think your idea handles reducing perms better in the case of deleted issues or non-viewable issues.",
+      "revId": "441202e0de000ed24421189b71734e772e995d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
