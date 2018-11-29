@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fe718405_c9e468ac",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-29T23:19:03Z",
+      "side": 1,
+      "message": "Ah, even better, then.  So, then, does my complaint make sense?  (i.e., I\u0027m imagining that Path.join() doesn\u0027t do one thing versus another depending upon whether its argument has a trailing slash or not?)",
+      "parentUuid": "03917e01_a3e49781",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddceff65_c2a35580",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 7
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Ah, because json.loads returns unicode, not str, but the recipe framework can\u0027t handle unicode. When is it we\u0027re moving to Python 3 again? :)",
       "parentUuid": "a463a10b_cd5c7a41",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f63592c3_e9700425",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-11-29T23:19:03Z",
+      "side": 1,
+      "message": "Ah, got it!  Thanks.\n\nDo you think that\u0027s fairly obvious to a competent Python programmer (which I guess I\u0027m not, yet)? or would it be worth a comment?  Your judgement.",
+      "parentUuid": "f13f5825_c6d35983",
       "range": {
         "startLine": 102,
         "startChar": 13,
