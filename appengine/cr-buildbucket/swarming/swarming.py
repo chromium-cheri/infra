@@ -1062,6 +1062,8 @@ def _load_build_run_result_async(task_result, bucket_id, builder):
   def fetch_json_async(loc):
     try:
       raw = yield isolate.fetch_async(loc)
+      if raw is None:
+        raise ndb.Return(None)
       raise ndb.Return(json.loads(raw))
     except ValueError:
       logging.exception('could not load %s', isolated_loc.human_url)
