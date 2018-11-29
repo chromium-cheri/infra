@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a746856f_bff5051c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-29T00:53:31Z",
+      "side": 1,
+      "message": "Nit: Remove console.log",
+      "revId": "e0fd70e27c407ae51fb7c0cd7cb243b746bd3d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1976e71d_50675768",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-11-29T00:53:31Z",
+      "side": 1,
+      "message": "Nit: Here as well.",
+      "revId": "e0fd70e27c407ae51fb7c0cd7cb243b746bd3d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
