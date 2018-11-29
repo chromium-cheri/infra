@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1204b28b_6f3c6f0c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-11-29T23:14:56Z",
+      "side": 1,
+      "message": "I wonder if we should do a sanity check here. if line_section[\u0027last\u0027] is somehow corrupted to be a very large number, we may blow up memory usage.",
+      "range": {
+        "startLine": 93,
+        "startChar": 20,
+        "endLine": 93,
+        "endChar": 75
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
