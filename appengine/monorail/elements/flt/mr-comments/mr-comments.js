@@ -26,6 +26,14 @@ class MrComments extends Polymer.Element {
         type: Number,
         value: 4,
       },
+      issuePermissions: {
+        type: Array,
+        statePath: 'issuePermissions',
+      },
+      user: {
+        type: String,
+        statePath: 'user',
+      },
       _commentsHidden: {
         type: Boolean,
         value: true,
@@ -60,6 +68,17 @@ class MrComments extends Polymer.Element {
 
   _computeCommentToggleVerb(commentsHidden) {
     return commentsHidden ? 'Show' : 'Hide';
+  }
+
+  _offerDelete(issuePermissions, comment) {
+    if (issuePermissions.includes('deleteany')) {
+      return true;
+    }
+    if (issuePermissions.includes('deleteown')
+        && comment.commenter.display_name === user) {
+      return true;
+    }
+    return false;
   }
 
   _pluralize(count, baseWord, pluralWord) {
