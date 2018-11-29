@@ -27,11 +27,10 @@ class MalformedBuild(Exception):
   """A build has unexpected format."""
 
 
-def build_to_v2(build, build_steps=None):
+def build_to_v2(build, steps=None):
   """Converts a model.Build to an incomplete build_pb2.Build.
 
-  build_steps is model.BuildSteps. If provided, the the returned build includes
-  steps.
+  steps is a list of build_pb2.Step.
 
   May raise MalformedBuild.
   """
@@ -71,6 +70,7 @@ def build_to_v2(build, build_steps=None):
               prefix=build.logdog_prefix,
           ),
       ),
+      steps=steps or [],
   )
   status_to_v2(build, ret)
 
@@ -90,8 +90,6 @@ def build_to_v2(build, build_steps=None):
 
   _parse_tags(ret, build.tags)
 
-  if build_steps:
-    ret.steps.extend(build_steps.step_container.steps)
   return ret
 
 

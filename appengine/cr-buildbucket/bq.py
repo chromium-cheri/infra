@@ -105,16 +105,16 @@ def _process_pull_task_batch(queue_name, dataset):
   ids_to_retry = set()
 
   # Fetch builds and steps for the tasks and convert them to v2 format.
-  build_keys = [ndb.Key(model.Build, bid) for bid in build_ids]
   futs = zip(
       build_ids,
-      ndb.get_multi_async(build_keys),
-      ndb.get_multi_async(map(model.BuildSteps.key_for, build_keys)),
+      ndb.get_multi_async(ndb.Key(model.Build, bid) for bid in build_ids),
+      model.BuildSteps.get_multi_async(build_ids)
   )
   v2_builds = []
   for bid, build_fut, build_steps_fut in futs:
+    build_steps = build_steps_fut.get_result()
     v2_build, retry = _build_to_v2(
-        bid, build_fut.get_result(), build_steps_fut.get_result()
+        bid, build_fut.get_result(), build_steps.steps if build_steps else None
     )
     if retry:
       ids_to_retry.add(bid)
@@ -139,7 +139,7 @@ def _process_pull_task_batch(queue_name, dataset):
   )
 
 
-def _build_to_v2(bid, build, build_steps):
+def _build_to_v2(bid, build, steps):
   """Returns (v2_build, should_retry) tuple.
 
   Logs reasons for returning v2_build=None or retry=True.
@@ -153,7 +153,7 @@ def _build_to_v2(bid, build, build_steps):
     return None, True
 
   try:
-    build_v2 = v2.build_to_v2(build, build_steps)
+    build_v2 = v2.build_to_v2(build, steps)
     for s in build_v2.steps:
       s.summary_markdown = ''
       s.ClearField('logs')

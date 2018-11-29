@@ -282,35 +282,72 @@ class Build(ndb.Model):
     self.leasee = None
 
 
-class BuildDetailEntity(ndb.Model):
-  """A base class for a Datastore entity that stores some details of one Build.
+class BuildDetailProtoStorage(object):
+  """Stores a part of a build as a proto message.
 
-  Entity key: Parent is Build entity key. ID is 1.
+  Stored as a child entity of the Build entity.
   """
 
-  @classmethod
-  def key_for(cls, build_key):  # pragma: no cover
-    return ndb.Key(cls, 1, parent=build_key)
+  def __init__(
+      self,
+      entity_kind,
+      message_type,
+      field_name='message',
+      max_len=None,
+      compressed=False
+  ):
+    self.message_type = message_type
+    self.max_len = max_len
+
+    message_prop = datastore_utils.ProtobufProperty(
+        message_type,
+        name=field_name,
+        max_length=max_len,
+        compressed=compressed,
+    )
+
+    class Entity(ndb.Model):
+      message = message_prop
+
+      @classmethod
+      def _get_kind(cls):
+        return entity_kind
+
+    self._entity_class = Entity
+
+  @ndb.tasklet
+  def get_async(self, build_id):
+    """Loads a message by build id."""
+    entity = yield self._key_for(build_id).get_async()
+    assert entity is None or entity.message is not None
+    raise ndb.Return(entity.message if entity else None)
+
+  def get_multi_async(self, build_ids):
+    """Loads messages by build ids. If a message does not exist, it is None."""
+    return [self.get_async(bid) for bid in build_ids]
+
+  def put_async(self, build_id, message):
+    """Saves a message by build id."""
+    key = self._key_for(build_id)
+    if message is None:
+      return key.delete_async()
+    else:
+      entity = self._entity_class(key=key, message=message)
+      return entity.put_async()
+
+  def _key_for(self, build_id):  # pragma: no cover
+    """Returns an entity key given a build id."""
+    return ndb.Key(self._entity_class, 1, parent=ndb.Key(Build, build_id))
 
 
-class BuildSteps(BuildDetailEntity):
-  """Stores buildbucket.v2.Steps of a build, if available."""
-
-  # max length of steps attribute, uncompressed.
-  MAX_STEPS_LEN = 1024 * 1024
-
-  # buildbucket.v2.Build binary protobuf message with only "steps" field set.
-  step_container = datastore_utils.ProtobufProperty(
-      build_pb2.Build,
-      name='steps',
-      max_length=MAX_STEPS_LEN,
-      compressed=True,
-  )
-
-  def _pre_put_hook(self):
-    """Checks BuildSteps invariants before putting."""
-    super(BuildSteps, self)._pre_put_hook()
-    assert self.step_container is not None
+# Stores build steps.
+BuildSteps = BuildDetailProtoStorage(
+    entity_kind='BuildSteps',
+    message_type=build_pb2.Build,  # Only "steps" field is set.
+    field_name='steps',
+    max_len=1024 * 1024,
+    compressed=True,
+)
 
 
 class Builder(ndb.Model):

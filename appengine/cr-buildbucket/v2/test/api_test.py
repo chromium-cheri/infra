@@ -165,10 +165,10 @@ class ToBuildMessagesTests(BaseTestCase):
         step_pb2.Step(name='a', status=common_pb2.SUCCESS),
         step_pb2.Step(name='b', status=common_pb2.STARTED),
     ]
-    model.BuildSteps(
-        key=model.BuildSteps.key_for(build_v1.key),
-        step_container=build_pb2.Build(steps=steps),
-    ).put()
+    model.BuildSteps.put_async(
+        build_v1.key.id(),
+        build_pb2.Build(steps=steps),
+    ).get_result()
 
     mask = protoutil.Mask.from_field_mask(
         field_mask_pb2.FieldMask(paths=['steps']),
@@ -315,7 +315,7 @@ class UpdateBuildTests(BaseTestCase):
     yield build
 
   def test_update_steps(self):
-    with self.mock_build(build_id=123) as build:
+    with self.mock_build(build_id=123):
       build_proto = build_pb2.Build(id=123)
       with open(os.path.join(THIS_DIR, 'steps.pb.txt')) as f:
         text = protoutil.parse_multiline(f.read())
@@ -325,19 +325,16 @@ class UpdateBuildTests(BaseTestCase):
       req.fields.paths[:] = ['id', 'steps']
       self.call(self.api.UpdateBuild, req, ctx=ctx)
 
-      persisted = model.BuildSteps.key_for(build.key).get()
-      self.assertEqual(persisted.step_container.steps, build_proto.steps)
+      persisted = model.BuildSteps.get_async(123).get_result()
+      self.assertEqual(persisted.steps, build_proto.steps)
 
   def test_update_properties(self):
     with self.mock_build(build_id=123) as build:
       expected_props = {'a': 1}
-      build_steps = model.BuildSteps(
-          key=model.BuildSteps.key_for(build.key),
-          step_container=build_pb2.Build(
-              steps=[step_pb2.Step(name='bot_update')],
-          ),
+      step_container = build_pb2.Build(
+          steps=[step_pb2.Step(name='bot_update')],
       )
-      build_steps.put()
+      model.BuildSteps.put_async(123, step_container).get_result()
 
       build_proto = build_pb2.Build(id=123)
       build_proto.output.properties.update(expected_props)
@@ -348,7 +345,7 @@ class UpdateBuildTests(BaseTestCase):
       self.call(self.api.UpdateBuild, req, ctx=ctx)
 
       expected = copy.deepcopy(build_proto)
-      expected.MergeFrom(build_steps.step_container)
+      expected.MergeFrom(step_container)
 
       build = build.key.get()
       self.assertEqual(
