@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca23ad0_a03c5653",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T23:38:05Z",
+      "side": 1,
+      "message": "To be more precise, it returns a two-item slice of their start (inclusive) and end (exclusive) indexes.\n\nThere are some other possible ways that this could have been written -- for example, instead of a two-item slice you could have a struct:\n\n  type range struct {\n      Start int  // inclusve\n      End   int  // exclusive\n  }\n  ... \n  \tvar wordRanges []range\n  ... \n  \twordRanges \u003d append(wordRanges, range{wordStart, wordEnd})\n          return wordRanges\n\nAnother possible option, since buildMisspellingComment uses the word itself and the start rather than the start and end, would be something else, like a map of word to word start index, e.g.:\n\n  \twordIndexes :\u003d make(map[string]int)\n  ... \n  \twordIndexes[word[wordStart:wordEnd]] \u003d wordStart\n\nOr, of course, a struct with words and their starts would be possible too.",
+      "range": {
+        "startLine": 405,
+        "startChar": 52,
+        "endLine": 405,
+        "endChar": 72
+      },
+      "revId": "21fe9405bb9a22d00e898d468fe3c8f74efdcd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
