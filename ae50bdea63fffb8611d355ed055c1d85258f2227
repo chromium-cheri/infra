@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17f774cf_de181603",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T23:55:02Z",
+      "side": 1,
+      "message": "Rephrased to suggest aiming at a \"false positive rate\" of less than 10%.\n\nIf an analyzer is too noisy (too many people click \"not useful\"), then the analyzer should be disabled. Eventually we\u0027d like to automatically put analyzers on probation, like how Tricorder does it. But even if that\u0027s not automatic, it\u0027s expected that if many users find the message to be not useful, then that message category should be disabled by the analyzer owner.\n\n(Added a brief note about this.)",
+      "parentUuid": "918eb6ff_233065a8",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "ae50bdea63fffb8611d355ed055c1d85258f2227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d86bf168_0c15c1ee",
         "filename": "go/src/infra/tricium/docs/contribute.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ae50bdea63fffb8611d355ed055c1d85258f2227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb937c36_0f694c14",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T23:55:02Z",
+      "side": 1,
+      "message": "Done, thanks :-)",
+      "parentUuid": "d86bf168_0c15c1ee",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "ae50bdea63fffb8611d355ed055c1d85258f2227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
