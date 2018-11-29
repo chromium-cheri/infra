@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "9972d94e_50f57ee2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T00:11:58Z",
+      "side": 1,
+      "message": "I will clean up in a later CL.",
+      "parentUuid": "34b11200_0dbcccce",
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d11a2f9b_88a60e20",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -133,6 +151,30 @@
       "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb421c9_6d1aaa75",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T00:11:58Z",
+      "side": 1,
+      "message": "We still need to use `data_type` here, because actual_data_type is set to \"files\" already.",
+      "parentUuid": "88057ce2_03d0746f",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "f7e5312eda7c0ad9fdc7cc258212129e35f26570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
