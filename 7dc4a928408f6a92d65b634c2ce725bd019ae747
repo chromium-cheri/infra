@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "263403c0_a103ad08",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T22:27:10Z",
+      "side": 1,
+      "message": "Optional: period at end of line.",
+      "range": {
+        "startLine": 103,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "7dc4a928408f6a92d65b634c2ce725bd019ae747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b77f67a_1377fe4f",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T22:27:10Z",
+      "side": 1,
+      "message": "Bikeshedding: I personally usually prefer variable names like `absInputDir` and `relPath`, although I admit that being very terse is part of the Go convention :-P",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "7dc4a928408f6a92d65b634c2ce725bd019ae747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80133fdc_5f4731ce",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T22:27:10Z",
+      "side": 1,
+      "message": "The absolute input dir path could also be computed once above the loop.",
+      "revId": "7dc4a928408f6a92d65b634c2ce725bd019ae747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
