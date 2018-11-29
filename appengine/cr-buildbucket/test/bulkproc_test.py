@@ -258,18 +258,17 @@ class SegmentTest(TestBase):
 
   @mock.patch('bulkproc.enqueue_tasks', autospec=True)
   def test_build_steps_keys_only(self, enqueue_tasks):
-    build_steps = [
-        model.BuildSteps(
-            parent=ndb.Key(model.Build, i),
-            step_container=build_pb2.Build(),
-        ) for i in xrange(50, 60)
+    futures = [
+        model.BuildSteps.put_async(i, build_pb2.Build())
+        for i in xrange(50, 60)
     ]
-    ndb.put_multi(build_steps)
+    for f in futures:
+      f.check_success()
 
     def processor(results, payload):
       # Take 5
       page = list(itertools.islice(results, 5))
-      self.assertEqual(page, [b.key for b in build_steps[:5]])
+      self.assertEqual([k.parent().id() for k in page], range(50, 55))
       self.assertEqual(payload, 'bar')
 
     self.proc = {

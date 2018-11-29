@@ -106,10 +106,6 @@ class V2BuildsTest(unittest.TestCase):
         step_pb2.Step(name='step_a', status=common_pb2.SUCCESS),
         step_pb2.Step(name='step_b', status=common_pb2.STARTED),
     ]
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(build.key),
-        step_container=build_pb2.Build(steps=steps),
-    )
 
     expected = build_pb2.Build(
         id=1,
@@ -163,7 +159,7 @@ class V2BuildsTest(unittest.TestCase):
     # assertEqual has better support for dicts.
     self.assertEqual(
         test_util.msg_to_dict(expected),
-        test_util.msg_to_dict(builds.build_to_v2(build, build_steps))
+        test_util.msg_to_dict(builds.build_to_v2(build, steps))
     )
 
   def test_build_to_v2_number_in_result_details(self):

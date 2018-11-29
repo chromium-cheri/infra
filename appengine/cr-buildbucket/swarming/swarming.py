@@ -77,8 +77,8 @@ _BUILD_RUN_RESULT_FILENAME = 'build-run-result.json'
 _BUILD_RUN_RESULT_CORRUPTED = 'corrupted'
 
 # Note: we do not store build-run-result.json as is.
-# Instead we convert it to a list of buildbucket.v2.Step and store
-# in binary form in model.BuildSteps, which has its own limit.
+# Instead we convert it to a buildbucket.v2.Build.steps and store
+# it using model.BuildSteps, which has its own limit.
 # A limit is still needed to avoid OOMs.
 _BUILD_RUN_RESULT_MAX_SIZE_MB = 2
 _BUILD_RUN_RESULT_MAX_SIZE = _BUILD_RUN_RESULT_MAX_SIZE_MB * (1e6)
@@ -1269,8 +1269,8 @@ def _sync_build_async(build_id, task_result, bucket_id, builder):
   build_key = ndb.Key(model.Build, build_id)
 
   # TODO(nodir): accept build steps via a separate RPC.
-  step_container = build_pb2.Build(steps=_extract_build_steps(build_run_result))
-  step_byte_size = step_container.ByteSize()
+  build_steps = build_pb2.Build(steps=_extract_build_steps(build_run_result))
+  step_byte_size = build_steps.ByteSize()
   _BUILD_STEPS_SIZE_METRIC.add(
       step_byte_size / 1000,  # convert to Kb
       {
@@ -1278,23 +1278,17 @@ def _sync_build_async(build_id, task_result, bucket_id, builder):
           'builder': builder,
       },
   )
-  too_large = step_byte_size > model.BuildSteps.MAX_STEPS_LEN
-  build_steps = None
+  too_large = step_byte_size > model.BuildSteps.max_len
   if too_large:  # pragma: no cover
     # piggy back on the existing error handling mechanism
     build_run_result = None
     build_run_result_error = (
         'build steps are %d bytes which is more than %d' %
-        (step_byte_size, model.BuildSteps.MAX_STEPS_LEN)
+        (step_byte_size, model.BuildSteps.max_len)
     )
     build_run_result_error = _BUILD_RUN_RESULT_TOO_LARGE
-  else:
-    # Do not set build_steps.step_container unless we are sure it is under the
-    # size limit.
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(build_key),
-        step_container=step_container,
-    )
+    # Do not save steps if it is above the size limit.
+    build_steps = None
 
   @ndb.transactional_tasklet
   def txn_async():
@@ -1315,7 +1309,7 @@ def _sync_build_async(build_id, task_result, bucket_id, builder):
       # This code is coverd by tests, but pycover reports coverage incorrectly!
       futures.append(events.on_build_completing_async(build))
       if build_steps:
-        futures.append(build_steps.put_async())
+        futures.append(model.BuildSteps.put_async(build_id, build_steps))
 
     yield futures
     raise ndb.Return(build)
