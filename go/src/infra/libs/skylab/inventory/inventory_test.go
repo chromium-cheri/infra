@@ -17,26 +17,37 @@ import (
 
 func TestWriteAndLoadLab(t *testing.T) {
 	t.Parallel()
-	d, err := ioutil.TempDir("", "test")
-	if err != nil {
-		t.Fatalf("Error creating temporary directory: %s", err)
-	}
-	defer os.RemoveAll(d)
-	id := "some-dut"
-	want := &Lab{
-		Duts: []*DeviceUnderTest{
-			{Common: &CommonDeviceSpecs{Id: &id, Hostname: &id}},
+	id := "some_dut"
+	cases := map[string]*Lab{
+		"empty": &Lab{},
+		id: &Lab{
+			Duts: []*DeviceUnderTest{
+				{Common: &CommonDeviceSpecs{Id: &id, Hostname: &id}},
+			},
 		},
 	}
-	if err := WriteLab(want, d); err != nil {
-		t.Fatal(err)
-	}
-	got, err := LoadLab(d)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if diff := pretty.Compare(want, got); diff != "" {
-		t.Errorf("Loaded Lab differs -want +got, %s", diff)
+
+	for n, tc := range cases {
+		name := n  // Capture range variable
+		want := tc // Capture range variable
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			d, err := ioutil.TempDir("", "test")
+			if err != nil {
+				t.Fatalf("Error creating temporary directory: %s", err)
+			}
+			defer os.RemoveAll(d)
+			if err := WriteLab(want, d); err != nil {
+				t.Fatal(err)
+			}
+			got, err := LoadLab(d)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if diff := pretty.Compare(want, got); diff != "" {
+				t.Errorf("Loaded Lab differs -want +got, %s", diff)
+			}
+		})
 	}
 }
 
