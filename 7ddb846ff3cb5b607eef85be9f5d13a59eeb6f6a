@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "496dab1f_bfa9c407",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "duplicate?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149c0d1d_1c6176f4",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "this could be confusing to developers\n\nHow about \"Tests testsuite.* in browser_tests is flaky\" and \"Tests path/to/layouttsts/* in webkit_layout_tests is flaky\"?",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 23
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0727e00c_7086a739",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "This is fine for now. Later we could try to make it more smarter to deal with minor diff: e.g. 50% of failed builds are the same.",
+      "range": {
+        "startLine": 549,
+        "startChar": 42,
+        "endLine": 549,
+        "endChar": 79
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb54685_d2ce2d03",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "same binary name?",
+      "range": {
+        "startLine": 548,
+        "startChar": 73,
+        "endLine": 549,
+        "endChar": 10
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80445ae9_7953b971",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "binary name or base test target which is more precise",
+      "range": {
+        "startLine": 572,
+        "startChar": 73,
+        "endLine": 573,
+        "endChar": 12
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bddb49_cc294a4d",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "Should we add the monorail project here too? Or at least add a todo",
+      "range": {
+        "startLine": 610,
+        "startChar": 59,
+        "endLine": 610,
+        "endChar": 68
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93385a26_fc10492c",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "See above comment",
+      "range": {
+        "startLine": 616,
+        "startChar": 14,
+        "endLine": 616,
+        "endChar": 20
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9180804f_d1723abe",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 636,
+        "startChar": 54,
+        "endLine": 636,
+        "endChar": 55
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22302c4_c9d80d23",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:53:18Z",
+      "side": 1,
+      "message": "Maybe use suite:suite_name there?",
+      "range": {
+        "startLine": 675,
+        "startChar": 4,
+        "endLine": 675,
+        "endChar": 15
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
