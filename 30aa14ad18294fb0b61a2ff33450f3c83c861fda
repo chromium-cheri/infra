@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58397fa9_3a69b747",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2018-11-29T07:57:27Z",
+      "side": 1,
+      "message": "better to leave uploader location in \nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/chromium_build_stats/README.md\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/chromium_build_stats/app/ninja_log.go#160 or so?",
+      "revId": "30aa14ad18294fb0b61a2ff33450f3c83c861fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
