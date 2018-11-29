@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d356d6ec_31bc8443",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-29T00:22:04Z",
+      "side": 1,
+      "message": "I\u0027m now sad that we\u0027ll be bootstrapping go environ even if CL touches only Python code.\n\nCan we look at the diff and do the bootstrap only if it touches go/* or DEPS?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 4
+      },
+      "revId": "ff7ae0db64942576efe622be055bf20df0e6592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a652348_e2f782df",
+        "filename": "go/check_deps.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-29T00:22:04Z",
+      "side": 1,
+      "message": "nit: minus one \\n",
+      "revId": "ff7ae0db64942576efe622be055bf20df0e6592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
