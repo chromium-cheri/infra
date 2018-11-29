@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce244c4c_792822ce",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T18:36:32Z",
+      "side": 1,
+      "message": "Except by this point, we\u0027ve already written the corrupted data to file, no?\n\nCan it be caught earlier?",
+      "revId": "fb75357dba05a1c79f24943ee1e9cd500448de4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
