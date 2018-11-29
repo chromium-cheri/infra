@@ -423,7 +423,9 @@ class FLTConvertTask(unittest.TestCase):
         self.task.FetchAndAssertProjectInfo(mr),
         fltconversion.ProjectInfo(
             self.config, fltconversion.QUERY_MAP['default'],
-            template.approval_values, template.phases, 4, 5, 6, 7, 8))
+            template.approval_values, template.phases, 4, 5, 6, 7, 8,
+            fltconversion.PHASE_MAP, fltconversion.APPROVALS_TO_LABELS,
+            fltconversion.M_LABELS_RE))
 
     # FINCH special case
     # test approvals for Finch not required
@@ -589,7 +591,8 @@ class ConvertMLabels(unittest.TestCase):
         'irrelevant label-weird',  # ignore
     ]
     actual_fvs = fltconversion.ConvertMLabels(
-        labels, phases, self.target_id, self.approved_id)
+        labels, phases, self.target_id, self.approved_id,
+        fltconversion.M_LABELS_RE, fltconversion.PHASE_MAP)
 
     expected_fvs = [
       tracker_pb2.FieldValue(
@@ -641,7 +644,8 @@ class ConvertLaunchLabels(unittest.TestCase):
     labels = [
         'Launch-UX-NotReviewed', 'Launch-Privacy-Yes', 'Launch-NotRelevant']
     actual = fltconversion.ConvertLaunchLabels(
-        labels, self.approvals, self.project_fds)
+        labels, self.approvals, self.project_fds,
+        fltconversion.APPROVALS_TO_LABELS)
     expected = [
       tracker_pb2.ApprovalValue(
           approval_id=2, status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW),
@@ -656,7 +660,8 @@ class ConvertLaunchLabels(unittest.TestCase):
         'Launch-Security-Yes',  # Extra, no matching approval in given approvals
         'Launch-UI-Yes']  # Missing Launch-Privacy
     actual = fltconversion.ConvertLaunchLabels(
-        labels, self.approvals, self.project_fds)
+        labels, self.approvals, self.project_fds,
+        fltconversion.APPROVALS_TO_LABELS)
     expected = [
         tracker_pb2.ApprovalValue(
             approval_id=2, status=tracker_pb2.ApprovalStatus.APPROVED),
