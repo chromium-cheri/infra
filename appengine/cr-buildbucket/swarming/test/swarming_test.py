@@ -1789,11 +1789,11 @@ class SwarmingTest(BaseTest):
     for case in cases:
       build = mkBuild(canary=False)
       build.put()
-      steps_key = model.BuildSteps.key_for(build.key)
+      build_id = build.key.id()
 
       # This is cleanup after prev test in this func.
       # TODO(nodir): split the test.
-      steps_key.delete()
+      model.BuildSteps.put_async(build_id, None).get_result()
 
       load_build_run_result_async.return_value = future((
           case.get('build_run_result'),
@@ -1816,15 +1816,15 @@ class SwarmingTest(BaseTest):
       )
 
       expected_steps = case.get('build_steps') or []
-      actual_build_steps = steps_key.get()
+      actual_build_steps = model.BuildSteps.get_async(build_id).get_result()
       self.assertTrue(
           build.status != model.BuildStatus.COMPLETED or
           actual_build_steps is not None
       )
-      step_container = build_pb2.Build()
-      if actual_build_steps:
-        step_container = actual_build_steps.step_container
-      self.assertEqual(list(step_container.steps), expected_steps)
+      actual_steps = (
+          list(actual_build_steps.steps) if actual_build_steps else []
+      )
+      self.assertEqual(actual_steps, expected_steps)
 
   @mock.patch('swarming.isolate.fetch_async')
   def test_load_build_run_result_async(self, fetch_isolate_async):

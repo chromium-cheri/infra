@@ -3,13 +3,10 @@
 # found in the LICENSE file.
 
 import datetime
-import mock
 
-from google.appengine.ext import ndb
-
-from components import utils
 from testing_utils import testing
 
+from proto import common_pb2
 import model
 import v2
 
@@ -57,9 +54,43 @@ class BuildTest(testing.AppengineTestCase):
       self.assertFalse(in_range(time_high))
       self.assertFalse(in_range(time_high + unit))
 
-  def test_build_steps_without_step_container(self):
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(ndb.Key(model.Build, 1)),
-    )
-    with self.assertRaises(AssertionError):
-      build_steps.put()
+
+class BuildDetailProtoStorageTest(testing.AppengineTestCase):
+
+  output_commit = model.BuildDetailProtoStorage(
+      'OutputCommit', common_pb2.GitilesCommit
+  )
+
+  def test_get_none(self):
+    self.assertIsNone(self.output_commit.get_async(1).get_result())
+
+  def test_put_get(self):
+    commit = common_pb2.GitilesCommit(id='deadbeef')
+    self.output_commit.put_async(1, commit).get_result()
+    self.assertEqual(self.output_commit.get_async(1).get_result(), commit)
+
+  def test_put_none(self):
+    self.output_commit.put_async(1, common_pb2.GitilesCommit()).get_result()
+    self.output_commit.put_async(1, None).get_result()
+    self.assertIsNone(self.output_commit.get_async(1).get_result())
+
+  def test_get_multi_async(self):
+    self.output_commit.put_async(
+        1,
+        common_pb2.GitilesCommit(id='1'),
+    ).get_result()
+
+    self.output_commit.put_async(
+        2,
+        common_pb2.GitilesCommit(id='2'),
+    ).get_result()
+
+    expected = [
+        common_pb2.GitilesCommit(id='1'),
+        common_pb2.GitilesCommit(id='2'),
+        None,
+    ]
+    actual = [
+        f.get_result() for f in self.output_commit.get_multi_async([1, 2, 3])
+    ]
+    self.assertEqual(actual, expected)

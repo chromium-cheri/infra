@@ -212,10 +212,10 @@ def validate_update_build_request(req):
   with _enter('build'):
     with _enter('steps'):
       size = build_pb2.Build(steps=req.build.steps).ByteSize()
-      if size > model.BuildSteps.MAX_STEPS_LEN:
+      if size > model.BuildSteps.max_len:
         _err(
             'too big to accept (%d > %d bytes)', size,
-            model.BuildSteps.MAX_STEPS_LEN
+            model.BuildSteps.max_len
         )
 
     steps = dict()
