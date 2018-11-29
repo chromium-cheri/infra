@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "918eb6ff_233065a8",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-29T22:21:46Z",
+      "side": 1,
+      "message": "nit since it\u0027s not part of the change:\n\nMaybe quantify, e.g. \"its number of output lines should not be more than linear with the number of files analyzed\" or something like this. Also, what happens if an analyzer is noisy?",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "ae50bdea63fffb8611d355ed055c1d85258f2227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86bf168_0c15c1ee",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2018-11-29T22:21:46Z",
+      "side": 1,
+      "message": "+ \"Make sure you run this on a machine that is binary compatible to the actual swarming task environment\" or something like that?",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "ae50bdea63fffb8611d355ed055c1d85258f2227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
