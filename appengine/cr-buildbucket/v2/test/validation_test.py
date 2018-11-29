@@ -446,7 +446,7 @@ class UpdateBuildRequestTests(BaseTestCase):
 
   @mock.patch('model.BuildSteps', autospec=True)
   def test_steps_too_big(self, mock_steps_mod):
-    mock_steps_mod.MAX_STEPS_LEN = 13
+    mock_steps_mod.MAX_MESSAGE_LEN = 13
     msg = self._mk_rpc([
         step_pb2.Step(name='foo', status=common_pb2.SCHEDULED),
         step_pb2.Step(name='bar', status=common_pb2.SCHEDULED),

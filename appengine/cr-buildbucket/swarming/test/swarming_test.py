@@ -1789,7 +1789,7 @@ class SwarmingTest(BaseTest):
     for case in cases:
       build = mkBuild(canary=False)
       build.put()
-      steps_key = model.BuildSteps.key_for(build.key)
+      steps_key = model.BuildSteps.key_for(build.key.id())
 
       # This is cleanup after prev test in this func.
       # TODO(nodir): split the test.
@@ -1823,7 +1823,7 @@ class SwarmingTest(BaseTest):
       )
       step_container = build_pb2.Build()
       if actual_build_steps:
-        step_container = actual_build_steps.step_container
+        step_container = actual_build_steps.message
       self.assertEqual(list(step_container.steps), expected_steps)
 
   @mock.patch('swarming.isolate.fetch_async')

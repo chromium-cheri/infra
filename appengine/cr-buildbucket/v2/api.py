@@ -125,12 +125,12 @@ def builds_to_v2_async(builds, build_mask):
   builds_msgs = map(v2.build_to_v2, builds)
 
   if build_mask and build_mask.includes('steps'):  # pragma: no branch
-    build_steps_list = yield ndb.get_multi_async([
-        model.BuildSteps.key_for(b.key) for b in builds
-    ])
+    build_steps_list = yield model.BuildSteps.get_multi_async(
+        b.key.id() for b in builds
+    )
     for b, build_steps in zip(builds_msgs, build_steps_list):
       if build_steps:  # pragma: no branch
-        b.steps.extend(build_steps.step_container.steps)
+        b.steps.extend(build_steps.message.steps)
 
   raise ndb.Return(builds_msgs)
 
@@ -276,11 +276,11 @@ def update_build_async(req, ctx, _mask):
 
     if 'build.steps' in update_paths:
       # Update build steps.
-      build_steps = model.BuildSteps(
-          key=model.BuildSteps.key_for(build.key),
-          step_container=build_pb2.Build(steps=build_proto.steps),
+      to_put.append(
+          model.BuildSteps.make(
+              build_proto.id, build_pb2.Build(steps=build_proto.steps)
+          )
       )
-      to_put.append(build_steps)
 
     if 'build.output.properties' in update_paths:
       # TODO(nodir): persist it in a separate entity, in Struct binary format.

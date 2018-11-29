@@ -105,11 +105,10 @@ def _process_pull_task_batch(queue_name, dataset):
   ids_to_retry = set()
 
   # Fetch builds and steps for the tasks and convert them to v2 format.
-  build_keys = [ndb.Key(model.Build, bid) for bid in build_ids]
   futs = zip(
       build_ids,
-      ndb.get_multi_async(build_keys),
-      ndb.get_multi_async(map(model.BuildSteps.key_for, build_keys)),
+      ndb.get_multi_async(ndb.Key(model.Build, bid) for bid in build_ids),
+      model.BuildSteps.get_multi_async(build_ids)
   )
   v2_builds = []
   for bid, build_fut, build_steps_fut in futs:

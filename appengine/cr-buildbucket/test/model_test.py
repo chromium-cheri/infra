@@ -58,8 +58,6 @@ class BuildTest(testing.AppengineTestCase):
       self.assertFalse(in_range(time_high + unit))
 
   def test_build_steps_without_step_container(self):
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(ndb.Key(model.Build, 1)),
-    )
+    build_steps = model.BuildSteps(key=model.BuildSteps.key_for(1))
     with self.assertRaises(AssertionError):
       build_steps.put()

@@ -106,9 +106,8 @@ class V2BuildsTest(unittest.TestCase):
         step_pb2.Step(name='step_a', status=common_pb2.SUCCESS),
         step_pb2.Step(name='step_b', status=common_pb2.STARTED),
     ]
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(build.key),
-        step_container=build_pb2.Build(steps=steps),
+    build_steps = model.BuildSteps.make(
+        build.key.id(), build_pb2.Build(steps=steps)
     )
 
     expected = build_pb2.Build(

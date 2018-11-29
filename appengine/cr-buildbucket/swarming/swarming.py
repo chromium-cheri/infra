@@ -1278,23 +1278,20 @@ def _sync_build_async(build_id, task_result, bucket_id, builder):
           'builder': builder,
       },
   )
-  too_large = step_byte_size > model.BuildSteps.MAX_STEPS_LEN
+  too_large = step_byte_size > model.BuildSteps.MAX_MESSAGE_LEN
   build_steps = None
   if too_large:  # pragma: no cover
     # piggy back on the existing error handling mechanism
     build_run_result = None
     build_run_result_error = (
         'build steps are %d bytes which is more than %d' %
-        (step_byte_size, model.BuildSteps.MAX_STEPS_LEN)
+        (step_byte_size, model.BuildSteps.MAX_MESSAGE_LEN)
     )
     build_run_result_error = _BUILD_RUN_RESULT_TOO_LARGE
   else:
     # Do not set build_steps.step_container unless we are sure it is under the
     # size limit.
-    build_steps = model.BuildSteps(
-        key=model.BuildSteps.key_for(build_key),
-        step_container=step_container,
-    )
+    build_steps = model.BuildSteps.make(build_id, step_container)
 
   @ndb.transactional_tasklet
   def txn_async():
