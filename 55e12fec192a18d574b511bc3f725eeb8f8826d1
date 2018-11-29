@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b281a366_4dcc9653",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "nit: if it hasn\u0027t already.",
+      "range": {
+        "startLine": 123,
+        "startChar": 46,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267016b2_6d71331b",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "nit: add a space before (",
+      "range": {
+        "startLine": 549,
+        "startChar": 60,
+        "endLine": 549,
+        "endChar": 61
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4878de_2f9e07cb",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "nit: fix indenting\n\ne.g.\n\nArgs:\n  flakes (list): ...\n  num_occurrences (int): ...\n  ...",
+      "range": {
+        "startLine": 565,
+        "startChar": 4,
+        "endLine": 580,
+        "endChar": 25
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b344ef7_76dc5338",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "optional nit: how about name this _GenerateFlakeList, since Get makes it sound like there\u0027s some db read involved when it\u0027s actually being computed?",
+      "range": {
+        "startLine": 590,
+        "startChar": 6,
+        "endLine": 590,
+        "endChar": 19
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0704019f_27935ec6",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "nit: make this comment more clear why this comment can\u0027t be made as part of the description.\n\ne.g.\n\nIn order to provide a url to grouped flakes, an issue id is needed to query for Flakes with FlakeIssues with that same id which is unavailable at bug creation time.",
+      "range": {
+        "startLine": 616,
+        "startChar": 4,
+        "endLine": 617,
+        "endChar": 67
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74440e4_6df4b8a2",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:23:33Z",
+      "side": 1,
+      "message": "nit: move private functions above public ones to make the code easier to find",
+      "range": {
+        "startLine": 661,
+        "startChar": 1,
+        "endLine": 687,
+        "endChar": 54
+      },
+      "revId": "55e12fec192a18d574b511bc3f725eeb8f8826d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
