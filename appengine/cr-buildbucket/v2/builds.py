@@ -57,6 +57,7 @@ def build_to_v2(build, steps=None):
       output=build_pb2.Build.Output(
           properties=_dict_to_struct(result_details.get('properties')),
       ),
+      # TODO(nodir): accept build_infra as a param instead.
       infra=build_pb2.BuildInfra(
           buildbucket=build_pb2.BuildInfra.Buildbucket(canary=build.canary),
           swarming=build_pb2.BuildInfra.Swarming(

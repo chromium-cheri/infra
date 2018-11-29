@@ -713,7 +713,26 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build, 1).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra, 1).get_result()
+
+    expected_build_infra = build_pb2.BuildInfra()
+    protobuf.text_format.Merge(
+        '''
+          swarming {
+            hostname: "chromium-swarm.appspot.com"
+            task_id: "deadbeef"
+            task_service_account: "robot@example.com"
+          }
+          logdog {
+            hostname: "luci-logdog-dev.appspot.com"
+            project: "chromium"
+            prefix: "buildbucket/cr-buildbucket.appspot.com/1"
+          }
+        ''',
+        expected_build_infra,
+    )
+    self.assertEqual(build_infra, expected_build_infra)
 
     # Test swarming request.
     self.assertEqual(
@@ -947,7 +966,8 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build, 1).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra, 1).get_result()
 
     actual_task_def = net.json_request_async.call_args[1]['payload']
     self.assertEqual(actual_task_def['priority'], '216')
@@ -1033,7 +1053,8 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build, 1).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra, 1).get_result()
 
     actual_task_def = net.json_request_async.call_args[1]['payload']
     self.assertEqual(actual_task_def['priority'], '108')
@@ -1048,9 +1069,11 @@ class SwarmingTest(BaseTest):
         parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
         tags=['builder:linux_chromium_rel_ng'],
     )
+    build_infra = build_pb2.BuildInfra()
 
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_without_template(self):
     self.task_template = None
@@ -1060,25 +1083,27 @@ class SwarmingTest(BaseTest):
         parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
         tags=['builder:linux_chromium_rel_ng'],
     )
+    build_infra = build_pb2.BuildInfra()
 
     with self.assertRaises(swarming.TemplateNotFound):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_bad_request(self):
     build = mkBuild()
+    build_infra = build_pb2.BuildInfra()
 
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     with self.assertRaises(errors.BuilderNotFoundError):
       build.parameters = {
           model.BUILDER_PARAMETER: 'non-existent builder',
       }
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     with self.assertRaises(errors.InvalidInputError):
       build.parameters[model.BUILDER_PARAMETER] = 2
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_max_dimensions(self):
     build = mkBuild(
@@ -1094,13 +1119,15 @@ class SwarmingTest(BaseTest):
     builder_cfg.dimensions.append("300:opt4:ional")
     builder_cfg.dimensions.append("360:opt5:ional")
     builder_cfg.dimensions.append("420:opt6:ional")
-    swarming.create_task_async(build).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_bad_request_dimensions(self):
     # One too much.
     build = mkBuild(
         parameters={model.BUILDER_PARAMETER: 'linux_chromium_rel_ng'},
     )
+    build_infra = build_pb2.BuildInfra()
     self.json_response = {
         'task_id': 'deadbeef',
     }
@@ -1113,7 +1140,7 @@ class SwarmingTest(BaseTest):
     builder_cfg.dimensions.append("420:opt6:ional")
     builder_cfg.dimensions.append("480:opt7:ional")
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_canary_template(self):
     self.patch(
@@ -1156,7 +1183,8 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra).get_result()
 
     # Test swarming request.
     self.assertEqual(
@@ -1326,10 +1354,11 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
         canary_preference=model.CanaryPreference.CANARY,
     )
+    build_infra = build_pb2.BuildInfra()
 
     self.task_template_canary = None
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   @mock.patch('swarming.swarming._should_use_canary_template', autospec=True)
   def test_create_task_async_no_canary_template_implicit(
@@ -1370,7 +1399,8 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
         canary_preference=model.CanaryPreference.AUTO,
     )
-    swarming.create_task_async(build).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra).get_result()
 
     self.assertFalse(build.canary)
     should_use_canary_template.assert_called_with(54)
@@ -1416,7 +1446,8 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build).get_result()
+    build_infra = build_pb2.BuildInfra()
+    swarming.create_task_async(build, build_infra).get_result()
 
     actual_task_def = net.json_request_async.call_args[1]['payload']
     self.assertIn(
@@ -1432,8 +1463,9 @@ class SwarmingTest(BaseTest):
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
+    build_infra = build_pb2.BuildInfra()
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     build = mkBuild(
         parameters={
@@ -1443,7 +1475,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     build = mkBuild(
         parameters={
@@ -1453,7 +1485,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     build = mkBuild(
         parameters={
@@ -1463,7 +1495,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     # Remove a required dimension.
     build = mkBuild(
@@ -1474,7 +1506,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
     # Override build numbers
     build = mkBuild(
@@ -1485,7 +1517,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_on_leased_build(self):
     build = mkBuild(
@@ -1493,8 +1525,9 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
         lease_key=12345,
     )
+    build_infra = build_pb2.BuildInfra()
     with self.assertRaises(errors.InvalidInputError):
-      swarming.create_task_async(build).get_result()
+      swarming.create_task_async(build, build_infra).get_result()
 
   def test_create_task_async_without_milo_hostname(self):
     self.settings.swarming.milo_hostname = ''
@@ -1511,6 +1544,7 @@ class SwarmingTest(BaseTest):
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
+    build_infra = build_pb2.BuildInfra()
 
     self.json_response = {
         'task_id': 'deadbeef',
@@ -1535,7 +1569,7 @@ class SwarmingTest(BaseTest):
         },
     }
 
-    swarming.create_task_async(build).get_result()
+    swarming.create_task_async(build, build_infra).get_result()
 
   def test_cancel_task(self):
     self.json_response = {'ok': True}
