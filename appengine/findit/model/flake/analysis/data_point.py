@@ -1,12 +1,16 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+import base64
 
 from google.appengine.ext import ndb
 
 
 class DataPoint(ndb.Model):
   # TODO(crbug.com/809218): Deprecate fields that refer to 'build.'
+
+  # The name of the master that the flaky test was found on for pre-LUCI builds.
+  master_name = ndb.StringProperty(indexed=False)
 
   # The build number corresponding to this data point. Only relevant for
   # analysis at the build level.
@@ -77,6 +81,94 @@ class DataPoint(ndb.Model):
     data_point.failed_swarming_task_attempts = failed_swarming_task_attempts
     data_point.commit_position_landed_time = commit_position_landed_time
     return data_point
+
+  @classmethod
+  def _CreateKey(cls,
+                 builder_name,
+                 step_name,
+                 test_name,
+                 git_hash,
+                 gitiles_project='chromium/src',
+                 bucket='ci'):
+    encoded_test_name = base64.urlsafe_b64encode(test_name)
+    return ndb.Key(
+        cls, '/'.join([
+            gitiles_project, bucket, builder_name, step_name, encoded_test_name,
+            git_hash
+        ]))
+
+  @classmethod
+  def Get(cls,
+          builder_name,
+          step_name,
+          test_name,
+          git_hash,
+          gitiles_project='chromium/src',
+          bucket='ci'):
+    return cls._CreateKey(builder_name, step_name, test_name, git_hash,
+                          gitiles_project, bucket).get()
+
+  @classmethod
+  def CreateAndSave(cls,
+                    builder_name,
+                    step_name,
+                    test_name,
+                    git_hash,
+                    master_name=None,
+                    build_number=None,
+                    build_url=None,
+                    pass_rate=None,
+                    task_ids=None,
+                    commit_position=None,
+                    try_job_url=None,
+                    iterations=None,
+                    elapsed_seconds=0,
+                    error=None,
+                    commit_position_landed_time=None,
+                    failed_swarming_task_attempts=0,
+                    gitiles_project='chromium/src',
+                    bucket='ci'):
+    """Creates a data point with the specified fields and returns it."""
+    data_point = cls(
+        key=cls._CreateKey(builder_name, step_name, test_name, git_hash,
+                           gitiles_project, bucket),
+        master_name=master_name,
+        build_url=build_url,
+        build_number=build_number,
+        pass_rate=pass_rate,
+        task_ids=task_ids or [],
+        git_hash=git_hash,
+        commit_position=commit_position,
+        try_job_url=try_job_url,
+        iterations=iterations,
+        elapsed_seconds=elapsed_seconds,
+        error=error,
+        failed_swarming_task_attempts=failed_swarming_task_attempts,
+        commit_position_landed_time=commit_position_landed_time,
+    )
+
+    data_point.put()
+    return data_point
+
+  @property
+  def gitiles_project(self):
+    return self.key.pairs()[0][1].split('/')[0]
+
+  @property
+  def bucket(self):
+    return self.key.pairs()[0][1].split('/')[1]
+
+  @property
+  def builder_name(self):
+    return self.key.pairs()[0][1].split('/')[2]
+
+  @property
+  def step_name(self):
+    return self.key.pairs()[0][1].split('/')[3]
+
+  @property
+  def test_name(self):
+    return base64.urlsafe_b64decode(self.key.pairs()[0][1].split('/')[4])
 
   def GetPassCount(self):
     """Computes the number of iterations that passed given a DataPoint."""
