@@ -57,8 +57,14 @@ class CreationTest(testing.AppengineTestCase):
         }
         '''
     )
+
     config.put_bucket('chromium', 'a' * 40, self.chromium_try)
-    self.patch('swarming.create_task_async', return_value=future(None))
+
+    @ndb.tasklet
+    def create_task_async(build, *_, **__):
+      build.canary = build.canary_preference == model.CanaryPreference.CANARY
+
+    self.patch('swarming.create_task_async', side_effect=create_task_async)
     self.patch('swarming.cancel_task_async', return_value=future(None))
 
     self.test_build = model.Build(
@@ -127,6 +133,10 @@ class CreationTest(testing.AppengineTestCase):
     self.assertEqual(build.parameters, params)
     self.assertEqual(build.created_by, auth.get_current_identity())
     self.assertEqual(build.canary_preference, model.CanaryPreference.CANARY)
+
+    infra = model.BuildInfra.get_async(build.key.id()).get_result()
+    self.assertIsNotNone(infra)
+    self.assertTrue(infra.buildbucket.canary)
 
   def test_add_with_gitiles_commit(self):
     gitiles_commit = common_pb2.GitilesCommit(
@@ -225,6 +235,7 @@ class CreationTest(testing.AppengineTestCase):
       self.add(parameters=[])
 
   def test_add_with_swarming_400(self):
+    swarming.create_task_async.side_effect = None
     swarming.create_task_async.return_value = future_exception(
         net.Error('', status_code=400, response='bad request')
     )
@@ -234,7 +245,7 @@ class CreationTest(testing.AppengineTestCase):
   def test_add_with_build_numbers(self):
     build_numbers = {}
 
-    def create_task_async(build, build_number):
+    def create_task_async(build, build_infra, build_number):
       build_numbers[build.parameters['i']] = build_number
       return future(None)
 
@@ -264,6 +275,7 @@ class CreationTest(testing.AppengineTestCase):
     class Error(Exception):
       pass
 
+    swarming.create_task_async.side_effect = None
     swarming.create_task_async.return_value = future_exception(Error())
 
     with self.assertRaises(Error):
@@ -279,7 +291,7 @@ class CreationTest(testing.AppengineTestCase):
 
   def test_add_with_swarming_200_and_400(self):
 
-    def create_task_async(b, number):  # pylint: disable=unused-argument
+    def create_task_async(b, build_infra, number):  # pylint: disable=unused-argument
       if b.parameters['i'] == 1:
         return future_exception(
             net.Error('', status_code=400, response='bad request')
@@ -310,7 +322,7 @@ class CreationTest(testing.AppengineTestCase):
     self.assertIsNone(b1)
 
   def test_add_with_swarming_403(self):
-
+    swarming.create_task_async.side_effect = None
     swarming.create_task_async.return_value = future_exception(
         net.AuthError('', status_code=403, response='no no')
     )
@@ -505,7 +517,7 @@ class CreationTest(testing.AppengineTestCase):
   @mock.patch('search.add_to_tag_index_async', autospec=True)
   def test_add_with_tag_index_contention(self, add_to_tag_index_async):
 
-    def mock_create_task_async(build, build_number):
+    def mock_create_task_async(build, _build_infra, build_number):
       build.swarming_hostname = 'swarming.example.com'
       build.swarming_task_id = str(build_number)
       return future(None)

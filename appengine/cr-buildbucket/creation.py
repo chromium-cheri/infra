@@ -15,6 +15,7 @@ from components import auth
 from components import net
 from components import utils
 
+from proto import build_pb2
 from proto import common_pb2
 from proto.config import project_config_pb2
 import buildtags
@@ -26,6 +27,7 @@ import search
 import sequence
 import swarming
 import user
+import v2
 
 _BuildRequestBase = collections.namedtuple(
     '_BuildRequestBase', [
@@ -227,6 +229,7 @@ def add_many_async(build_request_list):
   identity = auth.get_current_identity()
   ctx = ndb.get_context()
   new_builds = {}  # {i: model.Build}
+  new_build_infras = {}  # {build_id: build_pb2.BuildInfra}
 
   logging.info(
       '%s is creating %d builds', auth.get_current_identity(),
@@ -302,6 +305,7 @@ def add_many_async(build_request_list):
     build_ids = model.create_build_ids(now, len(reqs))
     for (i, r), build_id in zip(reqs, build_ids):
       new_builds[i] = r.create_build(build_id, identity, now)
+      new_build_infras[build_id] = build_pb2.BuildInfra()
 
   @ndb.tasklet
   def update_builders_async():
@@ -369,7 +373,9 @@ def add_many_async(build_request_list):
     for i, b in new_builds.iteritems():
       cfg = bucket_cfgs[b.bucket_id]
       if cfg and config.is_swarming_config(cfg):  # pragma: no branch
-        create_futs[i] = swarming.create_task_async(b, build_numbers[i][1])
+        create_futs[i] = swarming.create_task_async(
+            b, new_build_infras[b.key.id()], build_numbers[i][1]
+        )
 
     for i, fut in create_futs.iteritems():
       success = False
@@ -388,6 +394,19 @@ def add_many_async(build_request_list):
   @ndb.tasklet
   def put_and_cache_builds_async():
     """Puts new builds, updates metrics and memcache."""
+
+    # Create secondary entities first.
+    # Derive build_infra.buildbucket.canary from build.canary.
+    for b in new_builds.itervalues():
+      infra = new_build_infras[b.key.id()]
+      infra.buildbucket.canary = b.canary or False
+
+    yield [
+        model.BuildInfra.put_async(bid, infra)
+        for bid, infra in new_build_infras.iteritems()
+    ]
+
+    # Then create the builds.
     yield ndb.put_multi_async(new_builds.values())
     memcache_sets = []
     for i, b in new_builds.iteritems():

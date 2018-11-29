@@ -213,7 +213,7 @@ class Build(ndb.Model):
   failure_reason = msgprop.EnumProperty(FailureReason)
 
   # Swarming integration
-
+  # TODO(nodir): delete swarming-specific properties.
   swarming_hostname = ndb.StringProperty()
   swarming_task_id = ndb.StringProperty()
   service_account = ndb.StringProperty()
@@ -347,6 +347,12 @@ BuildSteps = BuildDetailProtoStorage(
     field_name='steps',
     max_len=1024 * 1024,
     compressed=True,
+)
+
+# An entity that stores build infra info.
+BuildInfra = BuildDetailProtoStorage(
+    entity_kind='BuildInfra',
+    message_type=build_pb2.BuildInfra,
 )
 
 

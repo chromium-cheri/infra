@@ -411,7 +411,7 @@ def _is_migrating_builder_prod_async(builder_cfg, build):
 
 @ndb.tasklet
 def _create_task_def_async(
-    swarming_cfg, builder_cfg, build, build_number, fake_build
+    swarming_cfg, builder_cfg, build, build_infra, build_number, fake_build
 ):
   """Creates a swarming task definition for the |build|.
 
@@ -419,7 +419,8 @@ def _create_task_def_async(
   integration. See
   https://chromium.googlesource.com/chromium/tools/build/+/eff4ceb/scripts/master/buildbucket/README.md#Build-parameters
 
-  Sets build.swarming_hostname and build.canary attributes.
+  Sets build_infra.swarming.hostname, build.swarming_hostname and
+  build.canary attributes.
 
   Raises:
     errors.InvalidInputError if build.parameters are invalid.
@@ -464,7 +465,8 @@ def _create_task_def_async(
   if not task_template:
     raise TemplateNotFound('task template is not configured')
 
-  build.swarming_hostname = swarming_cfg.hostname
+  build_infra.swarming.hostname = swarming_cfg.hostname
+  build.swarming_hostname = swarming_cfg.hostname  # TODO(nodir): delete.
   if not build.swarming_hostname:  # pragma: no cover
     raise Error('swarming hostname is not configured')
   h = hashlib.sha256('%s/%s' % (build.bucket_id, builder_cfg.name)).hexdigest()
@@ -844,14 +846,16 @@ def prepare_task_def_async(build, build_number=None, fake_build=False):
   settings = yield _get_settings_async()
   bucket_cfg, builder_cfg = yield _get_builder_async(build)
   ret = yield _prepare_task_def_async(
-      build, build_number, bucket_cfg, builder_cfg, settings, fake_build
+      build, build_pb2.BuildInfra(), build_number, bucket_cfg, builder_cfg,
+      settings, fake_build
   )
   raise ndb.Return(ret)
 
 
 @ndb.tasklet
 def _prepare_task_def_async(
-    build, build_number, bucket_cfg, builder_cfg, settings, fake_build
+    build, build_infra, build_number, bucket_cfg, builder_cfg, settings,
+    fake_build
 ):
   """Prepares a swarming task definition.
 
@@ -889,14 +893,15 @@ def _prepare_task_def_async(
       build.experimental = not is_prod
 
   task_def = yield _create_task_def_async(
-      bucket_cfg.swarming, builder_cfg, build, build_number, fake_build
+      bucket_cfg.swarming, builder_cfg, build, build_infra, build_number,
+      fake_build
   )
   raise ndb.Return(task_def)
 
 
 @ndb.tasklet
-def create_task_async(build, build_number=None):
-  """Creates a swarming task for the build and mutates the build.
+def create_task_async(build, build_infra, build_number=None):
+  """Creates a swarming task for the build and mutates the build/build_infra.
 
   May be called only if build's bucket is configured for swarming.
 
@@ -907,7 +912,7 @@ def create_task_async(build, build_number=None):
   bucket_cfg, builder_cfg = yield _get_builder_async(build)
 
   task_def = yield _prepare_task_def_async(
-      build, build_number, bucket_cfg, builder_cfg, settings, False
+      build, build_infra, build_number, bucket_cfg, builder_cfg, settings, False
   )
 
   assert build.swarming_hostname
@@ -934,6 +939,7 @@ def create_task_async(build, build_number=None):
   task_id = res['task_id']
   logging.info('Created a swarming task %s', task_id)
 
+  build_infra.swarming.task_id = task_id
   build.swarming_task_id = task_id
 
   build.tags.extend([
@@ -944,10 +950,12 @@ def create_task_async(build, build_number=None):
   for t in task_req.get('tags', []):
     key, value = buildtags.parse(t)
     if key == 'log_location':
-      host, project, prefix, _ = logdog.parse_url(value)
-      build.logdog_hostname = host
-      build.logdog_project = project
-      build.logdog_prefix = prefix
+      l = build_infra.logdog
+      l.hostname, l.project, l.prefix, _ = logdog.parse_url(value)
+      # TODO(nodir): Delete build.logdog_* properties
+      build.logdog_hostname = l.hostname
+      build.logdog_project = l.project
+      build.logdog_prefix = l.prefix
     build.tags.append(buildtags.unparse(buildtags.SWARMING_TAG_KEY, t))
   task_slices = task_req.get('task_slices') or [{}]
   for d in task_slices[0].get('properties', {}).get('dimensions', []):
@@ -955,6 +963,7 @@ def create_task_async(build, build_number=None):
     build.tags.append(buildtags.unparse(buildtags.SWARMING_DIMENSION_KEY, dt))
 
   build.service_account = task_req.get('service_account')
+  build_infra.swarming.task_service_account = build.service_account or ''
 
   # Mark the build as leased.
   exp = sum(int(t['expiration_secs']) for t in task_def['task_slices'])
@@ -1451,6 +1460,7 @@ class SubNotify(webapp2.RequestHandler):
       self.stop('%s is not a valid JSON object: %r', name, text)
 
 
+# TODO(crbug.com/908482): delete this cron job.
 class CronUpdateBuilds(webapp2.RequestHandler):
   """Updates builds that are associated with swarming tasks."""
 

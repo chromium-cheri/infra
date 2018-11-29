@@ -2,22 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""Reads every Build and puts it back.
-
-As a side effect, recomputes all NDB computed properties.
-"""
+"""Reads every Build, fixes and puts it back."""
 
 from google.appengine.ext import ndb
 
 from components import utils
 
 import bulkproc
+import model
+import v2
 
-PROC_NAME = 'reput_builds'
+PROC_NAME = 'fix_builds'
 
 bulkproc.register(
     PROC_NAME,
-    lambda keys, _payload: _reput_builds(keys),
+    lambda keys, _payload: _fix_builds(keys),
     keys_only=True,
 )
 
@@ -26,8 +25,8 @@ def launch():  # pragma: no cover
   bulkproc.start(PROC_NAME)
 
 
-def _reput_builds(build_keys):  # pragma: no cover
-  res_iter = utils.async_apply(build_keys, _reput_build_async, unordered=True)
+def _fix_builds(build_keys):  # pragma: no cover
+  res_iter = utils.async_apply(build_keys, _fix_build_async, unordered=True)
   # async_apply returns an iterator. We need to traverse it, otherwise nothing
   # will happen.
   for _ in res_iter:
@@ -35,7 +34,9 @@ def _reput_builds(build_keys):  # pragma: no cover
 
 
 @ndb.transactional_tasklet
-def _reput_build_async(build_key):  # pragma: no cover
+def _fix_build_async(build_key):  # pragma: no cover
   build = yield build_key.get_async()
+
   if build:
-    yield build.put_async()
+    build_proto = v2.build_to_v2(build)
+    yield model.BuildInfra.put_async(build.key.id(), build_proto.infra)
