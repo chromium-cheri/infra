@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c45323d_b6653bcc",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:54:21Z",
+      "side": 1,
+      "message": "The key should include at least all below:\ngitiles_project_name -- which codebase it is\nbuildbucket_name -- which build group it is\nbuilder_name -- which test configuration it is. Here we should use the tester \"Linux Tests\" instead of the builder \"Linux Builder\".\nstep_name -- which runtime config it is, e.g. network_service_browser_tests v.s. browser_tests\ntest_name -- which test it is\ncommit_git_hash -- which code change it is\n\nFor the same test at the same commit position, it might got run multiple times, do we plan to merge them? If not, we need to add the Swarming task id in the key too and upper logic need to take care of multiple data points for the same commits.\n\nOptional fields:\ncommit_position -- default to \u0027\u0027 if not available. To be future proof\ncommit_timestamp -- when the commit was committed. For range query when commit position is not available\nlegacy_master_name -- the current master name used by Findit\n\n\nWe need the following index as well:\ngitiles_project_name\nbuildbucket_name\nbuilder_name\nstep_name\ntest_name\ncommit_position desc\ncommit_timestamp desc\n\nWe need both commit position and timestamp, so that we could do a range query on timestamp (not accurate) if commit position is not supported for some repositories other than chromium/src.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "be6796d98812d34b66688b50c1153c9f67909885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577cc2ff_ce335851",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T22:54:21Z",
+      "side": 1,
+      "message": "order from general to specific",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "be6796d98812d34b66688b50c1153c9f67909885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
