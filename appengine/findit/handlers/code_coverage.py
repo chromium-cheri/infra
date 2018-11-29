@@ -56,6 +56,49 @@ def _GetValidatedData(gs_url):
   return data
 
 
+def _DecompressLines(line_sections):
+  """Decompress the lines data to a flat format.
+
+  For example:
+  [
+    {
+      "count": 1,
+      "first": 165,
+      "last": 166
+    }
+  ]
+
+  After decompressing, it becomes:
+  [
+    {
+      "line": 165,
+      "count": 1
+    },
+    {
+      "line": 166,
+      "count": 1
+    }
+  ]
+
+  Args:
+    line_sections: A list of dict, with format
+                   [{"first": int, "last": int, "count": int}, ...].
+
+  Returns:
+    A list of dict, with format
+    [{"line": int, "count": int}].
+  """
+  decompressed_lines = []
+  for line_section in line_sections:
+    for line_num in range(line_section['first'], line_section['last'] + 1):
+      decompressed_lines.append({
+          'line': line_num,
+          'count': line_section['count']
+      })
+
+  return decompressed_lines
+
+
 class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
   PERMISSION_LEVEL = Permission.ADMIN
 
@@ -125,11 +168,11 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
       FlushEntries(entities, total, last=True)
 
     if component_summaries:
-      CoverageData.Create(
-          commit.host, code_revision_index, actual_data_type, '>>', {
-          'dirs': component_summaries,
-          'path': '>>'
-      }).put()
+      CoverageData.Create(commit.host, code_revision_index, actual_data_type,
+                          '>>', {
+                              'dirs': component_summaries,
+                              'path': '>>'
+                          }).put()
 
     # Create a repository-level record so that it shows up on UI.
     PostsubmitReport(
@@ -173,8 +216,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
     gs_bucket = properties['coverage_gs_bucket']
     gs_path = properties['coverage_metadata_gs_path']
 
-    full_gs_dir = 'https://storage.googleapis.com/%s/%s' % (
-        gs_bucket, gs_path)
+    full_gs_dir = 'https://storage.googleapis.com/%s/%s' % (gs_bucket, gs_path)
 
     gs_url = '%s/all.json.gz' % full_gs_dir
     data = _GetValidatedData(gs_url)
@@ -258,46 +300,24 @@ class ServeCodeCoverageData(BaseHandler):
             allowed_origin='*',
             **kwargs)
 
-      presubmit_reports = PresubmitReport.query(
-          PresubmitReport.server_host == host,
-          PresubmitReport.change == int(change),
-          PresubmitReport.patchset == int(patchset)).fetch()
-      if not presubmit_reports:
-        return BaseHandler.CreateError(
-            'Requested coverage data is not found.', 404, allowed_origin='*')
+      code_revision_index = '%s-%s' % (change, patchset)
+      entity = CoverageData.Get(host, code_revision_index, 'patch', 'ALL')
+      data = entity.data
 
-      compressed_data_gs_url = presubmit_reports[0].gs_url
-      if not compressed_data_gs_url.endswith('compressed.json.gz'):
-        return BaseHandler.CreateError(
-            'Gs url: "%s" for compressed data is not in expected format.' %
-            compressed_data_gs_url, 500)
+      formatted_data = {'files': []}
+      for file_data in data:
+        formatted_data['files'].append({
+            'path': file_data['path'],
+            'lines': _DecompressLines(file_data['lines'])
+        })
 
-      rebased_data_gs_url = compressed_data_gs_url.replace(
-          'compressed.json.gz', 'rebased_flat.json')
-
-      @Cached(PickledMemCache(), expire_time=48 * 60 * 60)
-      def _GetGcsData(url):
-        status, content, _ = FinditHttpClient().Get(url)
-        if status != 200:
-          return None
-
-        return content
-
-      content = _GetGcsData(rebased_data_gs_url)
-      if not content:
-        return BaseHandler.CreateError(
-            'Can not retrieve the coverage data: %s' % rebased_data_gs_url,
-            500,
-            allowed_origin='*')
-
-      data = json.loads(content)
       return {
           'data': {
               'host': host,
               'project': project,
               'change': change,
               'patchset': patchset,
-              'data': data,
+              'data': formatted_data,
           },
           'allowed_origin': '*'
       }
