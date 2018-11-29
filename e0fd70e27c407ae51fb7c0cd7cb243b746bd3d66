@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e8dfa73_e8595e9a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-29T21:51:02Z",
+      "side": 1,
+      "message": "Facepalm.. Sorry for me keeping to leave those in there ..",
+      "parentUuid": "a746856f_bff5051c",
+      "revId": "e0fd70e27c407ae51fb7c0cd7cb243b746bd3d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1976e71d_50675768",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "e0fd70e27c407ae51fb7c0cd7cb243b746bd3d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb124f45_39206660",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotaoncall.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-11-29T21:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1976e71d_50675768",
+      "revId": "e0fd70e27c407ae51fb7c0cd7cb243b746bd3d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
