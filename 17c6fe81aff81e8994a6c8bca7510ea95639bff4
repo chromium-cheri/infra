@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ab5bfddc_ea1393d4",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-29T17:13:51Z",
+      "side": 1,
+      "message": "I don\u0027t know why gofmt is doing this :/",
+      "parentUuid": "17f14e1f_f623a1eb",
+      "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53fe8e40_4e3ff93b",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 1
