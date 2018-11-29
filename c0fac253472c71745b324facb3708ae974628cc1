@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42136ed_e80e10c7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d156d8_2b8318f3",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "c0fac253472c71745b324facb3708ae974628cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
