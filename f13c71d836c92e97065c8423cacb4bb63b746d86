@@ -16,6 +16,24 @@
       "revId": "f13c71d836c92e97065c8423cacb4bb63b746d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a299fafc_dad07fc1",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-11-29T00:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583b140b_318edc23",
+      "revId": "f13c71d836c92e97065c8423cacb4bb63b746d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
