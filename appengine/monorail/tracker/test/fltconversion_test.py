@@ -74,7 +74,8 @@ class FLTConvertTask(unittest.TestCase):
     # Set up Objects
     project_info = fltconversion.ProjectInfo(
         self.config, 'q=query', self.approval_values, self.phases,
-        11, 12, 13, 14, 15)
+        11, 12, 13, 14, 15, fltconversion.PHASE_MAP,
+        fltconversion.APPROVALS_TO_LABELS, fltconversion.M_LABELS_RE)
 
     self.config.field_defs = [
         tracker_pb2.FieldDef(field_id=7, field_name='Chrome-UX',
@@ -357,7 +358,7 @@ class FLTConvertTask(unittest.TestCase):
         self.task.FetchAndAssertProjectInfo, mr)
 
     self.config.field_defs = [
-        tracker_pb2.FieldDef(field_id=1, field_name='Chrome-Enterprise',
+        tracker_pb2.FieldDef(field_id=1, field_name='Chrome-Test',
                              field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE),
         tracker_pb2.FieldDef(field_id=2, field_name='Chrome-UX',
                              field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE),
@@ -367,7 +368,7 @@ class FLTConvertTask(unittest.TestCase):
 
     # test approvals not in config's approval_defs
     self.assertRaisesRegexp(
-        AssertionError, 'one or more approvals no in config.approval_defs',
+        AssertionError, 'one or more approvals not in config.approval_defs',
         self.task.FetchAndAssertProjectInfo, mr)
 
     self.config.approval_defs = [
@@ -423,7 +424,9 @@ class FLTConvertTask(unittest.TestCase):
         self.task.FetchAndAssertProjectInfo(mr),
         fltconversion.ProjectInfo(
             self.config, fltconversion.QUERY_MAP['default'],
-            template.approval_values, template.phases, 4, 5, 6, 7, 8))
+            template.approval_values, template.phases, 4, 5, 6, 7, 8,
+            fltconversion.PHASE_MAP, fltconversion.APPROVALS_TO_LABELS,
+            fltconversion.M_LABELS_RE))
 
     # FINCH special case
     # test approvals for Finch not required
@@ -439,7 +442,9 @@ class FLTConvertTask(unittest.TestCase):
         self.task.FetchAndAssertProjectInfo(mr),
         fltconversion.ProjectInfo(
             self.config, fltconversion.QUERY_MAP['finch'],
-            template.approval_values, template.phases, 4, 5, 6, 7, 8))
+            template.approval_values, template.phases, 4, 5, 6, 7, 8,
+            fltconversion.PHASE_MAP, fltconversion.APPROVALS_TO_LABELS,
+            fltconversion.M_LABELS_RE))
 
   @mock.patch('time.time')
   def testExecuteIssueChanges(self, mockTime):
@@ -589,7 +594,8 @@ class ConvertMLabels(unittest.TestCase):
         'irrelevant label-weird',  # ignore
     ]
     actual_fvs = fltconversion.ConvertMLabels(
-        labels, phases, self.target_id, self.approved_id)
+        labels, phases, self.target_id, self.approved_id,
+        fltconversion.M_LABELS_RE, fltconversion.PHASE_MAP)
 
     expected_fvs = [
       tracker_pb2.FieldValue(
@@ -641,7 +647,8 @@ class ConvertLaunchLabels(unittest.TestCase):
     labels = [
         'Launch-UX-NotReviewed', 'Launch-Privacy-Yes', 'Launch-NotRelevant']
     actual = fltconversion.ConvertLaunchLabels(
-        labels, self.approvals, self.project_fds)
+        labels, self.approvals, self.project_fds,
+        fltconversion.APPROVALS_TO_LABELS)
     expected = [
       tracker_pb2.ApprovalValue(
           approval_id=2, status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW),
@@ -656,7 +663,8 @@ class ConvertLaunchLabels(unittest.TestCase):
         'Launch-Security-Yes',  # Extra, no matching approval in given approvals
         'Launch-UI-Yes']  # Missing Launch-Privacy
     actual = fltconversion.ConvertLaunchLabels(
-        labels, self.approvals, self.project_fds)
+        labels, self.approvals, self.project_fds,
+        fltconversion.APPROVALS_TO_LABELS)
     expected = [
         tracker_pb2.ApprovalValue(
             approval_id=2, status=tracker_pb2.ApprovalStatus.APPROVED),
