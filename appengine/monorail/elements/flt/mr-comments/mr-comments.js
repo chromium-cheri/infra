@@ -7,7 +7,7 @@
  * feature launch tracking page.
  *
  */
-class MrComments extends Polymer.Element {
+class MrComments extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-comments';
   }
@@ -25,6 +25,14 @@ class MrComments extends Polymer.Element {
       headingLevel: {
         type: Number,
         value: 4,
+      },
+      issuePermissions: {
+        type: Array,
+        statePath: 'issuePermissions',
+      },
+      user: {
+        type: String,
+        statePath: 'user',
       },
       _commentsHidden: {
         type: Boolean,
@@ -60,6 +68,18 @@ class MrComments extends Polymer.Element {
 
   _computeCommentToggleVerb(commentsHidden) {
     return commentsHidden ? 'Show' : 'Hide';
+  }
+
+  _offerDelete(issuePermissions, comment) {
+    issuePermissions = issuePermissions || [];
+    if (issuePermissions.includes('deleteany')) {
+      return true;
+    }
+    if (issuePermissions.includes('deleteown')
+        && comment.commenter.display_name === user) {
+      return true;
+    }
+    return false;
   }
 
   _pluralize(count, baseWord, pluralWord) {
