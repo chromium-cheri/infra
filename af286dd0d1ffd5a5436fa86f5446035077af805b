@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd6a991c_6c1039c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d9db5c_5f384fdf",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47ce99fb_71b08ba5",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7904fc5_359a7292",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ce99fb_71b08ba5",
+      "range": {
+        "startLine": 96,
+        "startChar": 37,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9c946296_08771152",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f55cdb_d5f8c507",
+      "range": {
+        "startLine": 98,
+        "startChar": 54,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c21d12b9_328fb57a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97978f38_7baccd91",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "This same question has also come up regarding the other notifyRequest callers. The main complication to doing what you propose is that we sometimes need to two different entities (e.g. a task and a bot) and their generation numbers are not comparable.\n\nPunting for now but this is worth revisiting later. Would be an overhaul to all the notifyRequest callers.",
+      "parentUuid": "c21d12b9_328fb57a",
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "c4ada23e_e109705a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4d7026_1c57c812",
+      "range": {
+        "startLine": 230,
+        "startChar": 9,
+        "endLine": 230,
+        "endChar": 13
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9350a46_28e93a59",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
         "patchSetId": 2
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "c60d6a6e_1a5ae3fe",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9350a46_28e93a59",
+      "range": {
+        "startLine": 236,
+        "startChar": 53,
+        "endLine": 236,
+        "endChar": 60
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51204fda_f4d58513",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
         "patchSetId": 2
@@ -148,6 +286,24 @@
       "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816f14d8_46d7dc61",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51204fda_f4d58513",
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "1743bc35_83c6a25f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34bc9ef_5923cc9b",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a188bef_17f2ec3e",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
         "patchSetId": 2
@@ -188,6 +368,24 @@
       "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de2616a6_4dc8bb7c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a188bef_17f2ec3e",
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +409,30 @@
       "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428fcbf1_18b33ac2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-11-29T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c835a6_dfd65483",
+      "range": {
+        "startLine": 274,
+        "startChar": 15,
+        "endLine": 274,
+        "endChar": 26
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
