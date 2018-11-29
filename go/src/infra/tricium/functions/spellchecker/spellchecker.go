@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"infra/tricium/api/v1"
 )
@@ -228,10 +229,15 @@ func analyzeWords(commentWord, stopPattern string,
 		if wordToCheck == strings.ToUpper(wordToCheck) {
 			continue
 		}
-		if fixes, ok := dict[strings.ToLower(wordToCheck)]; ok && !inSlice(wordToCheck, ignoredWords) {
-			if c := buildMisspellingComment(wordToCheck, fixes, startChar+wordToCheckRange[0],
-				lineno, filePath); c != nil {
-				*comments = append(*comments, c)
+
+		// Break at Uppercase letters to handle camel cased variables
+		for _, wordIndex := range splitCamelCaseIndex(wordToCheck) {
+			wordSlice := wordToCheck[wordIndex[0]:wordIndex[1]]
+			if fixes, ok := dict[strings.ToLower(wordSlice)]; ok && !inSlice(wordSlice, ignoredWords) {
+				if c := buildMisspellingComment(wordSlice, fixes, startChar+wordToCheckRange[0]+wordIndex[0],
+					lineno, filePath); c != nil {
+					*comments = append(*comments, c)
+				}
 			}
 		}
 	}
@@ -394,4 +400,25 @@ func inSlice(word string, arr []string) bool {
 		}
 	}
 	return false
+}
+
+// Splits camel cased word into individual words and returns their index
+func splitCamelCaseIndex(word string) [][]int {
+	var (
+		splitIndexes [][]int
+		wordStart    int
+		wordEnd      int
+		letter       rune
+	)
+
+	wordStart = 0
+	for wordEnd, letter = range word {
+		if wordEnd != 0 && unicode.IsUpper(letter) {
+			splitIndexes = append(splitIndexes, []int{wordStart, wordEnd})
+			wordStart = wordEnd
+		}
+	}
+	splitIndexes = append(splitIndexes, []int{wordStart, len(word)})
+
+	return splitIndexes
 }
