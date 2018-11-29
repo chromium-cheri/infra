@@ -55,24 +55,12 @@ class CompletedBuildPubsubIngestor(BaseHandler):
     # notification by returning 200, and prevent pubsub from retrying it.
 
 
-def _HandleCodeCoverageBuilds(build, properties):  # pragma: no cover
+def _HandleCodeCoverageBuilds(build):  # pragma: no cover
   """Schedules a taskqueue task to process the code coverage data."""
-  if (build.builder.project != 'chromium'
-      or build.builder.bucket not in ('ci', 'try')
-      or build.builder.builder not in (
-          'linux-code-coverage', 'linux-coverage-rel')):
-    return
-
-  coverage_metadata_gs_path = properties.get('coverage_metadata_gs_path')
-  coverage_gs_bucket = properties.get('coverage_gs_bucket')
-  if not coverage_metadata_gs_path or not coverage_gs_bucket:
-    logging.info('coverage GS bucket info not available in %r', build.id)
-    return
-
   taskqueue.add(
       url='/coverage/task/process-data',
       payload=json.dumps({'build_id': build.id}),
-      target=appengine_util.GetTargetNameForModule('code-coverage'),
+      target='code-coverage',  # Always use the default version.
       queue_name='code-coverage-process-data')
 
 
@@ -111,7 +99,7 @@ def _IngestProto(build_id):
   properties = dict(properties_struct.items())
 
   # TODO: revert.
-  _HandleCodeCoverageBuilds(build, properties)
+  _HandleCodeCoverageBuilds(build)
 
   swarm_hashes_properties = {}
   for k, v in properties.iteritems():
