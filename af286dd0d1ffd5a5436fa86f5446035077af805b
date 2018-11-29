@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d9db5c_5f384fdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "be?",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ce99fb_71b08ba5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest",
+      "range": {
+        "startLine": 96,
+        "startChar": 37,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f55cdb_d5f8c507",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "task is not running.",
+      "range": {
+        "startLine": 98,
+        "startChar": 54,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4d7026_1c57c812",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest here and in many places below",
+      "range": {
+        "startLine": 230,
+        "startChar": 9,
+        "endLine": 230,
+        "endChar": 13
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9350a46_28e93a59",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "worker",
+      "range": {
+        "startLine": 236,
+        "startChar": 53,
+        "endLine": 236,
+        "endChar": 60
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51204fda_f4d58513",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest",
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34bc9ef_5923cc9b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a188bef_17f2ec3e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest",
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c835a6_dfd65483",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:32:00Z",
+      "side": 1,
+      "message": "AbortRequest",
+      "range": {
+        "startLine": 274,
+        "startChar": 15,
+        "endLine": 274,
+        "endChar": 26
+      },
+      "revId": "af286dd0d1ffd5a5436fa86f5446035077af805b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
