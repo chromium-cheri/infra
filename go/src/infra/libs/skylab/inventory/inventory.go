@@ -35,6 +35,9 @@ func LoadLab(dataDir string) (*Lab, error) {
 }
 
 // WriteLab writes lab inventory information to the inventory data directory.
+//
+// WriteLab serializes the proto in a format that can be loaded from both
+// golang and python protobuf libraries.
 func WriteLab(lab *Lab, dataDir string) error {
 	lab = proto.Clone(lab).(*Lab)
 	if lab != nil {
@@ -45,7 +48,17 @@ func WriteLab(lab *Lab, dataDir string) error {
 	if err := m.Marshal(&b, lab); err != nil {
 		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
 	}
-	return oneShotWriteFile(dataDir, labFilename, rewriteMarshaledTextProtoForPython(b.Bytes()))
+
+	if err := oneShotWriteFile(dataDir, labFilename, rewriteMarshaledTextProtoForPython(b.Bytes())); err != nil {
+		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
+	}
+	// oneShotWriteFile is a hacky translation of protos to python library
+	// friendly format. At least make sure we can load the proto back in to
+	// catch obvious corruption.
+	if _, err := LoadLab(dataDir); err != nil {
+		return errors.Annotate(err, "validate lab inventory written to %s", dataDir).Err()
+	}
+	return nil
 }
 
 const infraFilename = "server_db.textpb"
