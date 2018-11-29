@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Manage shifts</title>
+    <style>
+      .collapsible {
+        background-color: #f3f3f3;
+        color: black;
+        cursor: pointer;
+        padding: 4px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        outline: none;
+        font-size: 15px;
+      }
+
+      .active, .collapsible:hover {
+        background-color: #f1f1f1;
+      }
+
+      .collapsible:after {
+        content: '\002B';
+        color: black;
+        font-weight: bold;
+        float: right;
+        margin-left: 5px;
+      }
+
+      .active:after {
+        content: "\2212";
+      }
+
+      .content {
+        padding: 0 4px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.2s ease-out;
+        background-color: #f1f1f1;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/static/dist/bundle.js"></script>
+    <h4>Test Calendar Permissions</h4>
+    <rota-testcal rota={{.Rota}}></rota-testcal>
+    <h4>Import Shifts</h4>
+      <rota-shiftimport rota="{{.Rota}}"></rota-shiftimport>
+      <br>
+      <br>
+      <a href="/manageshifts?name={{.Rota}}" target="_blank">
+        Manage imported shifts
+      </a>
+    <h4>Check Configuration</h4>
+    <button class="collapsible">Configuration</button>
+    <div class="content">
+      <rota-create config="{{.Config}}" generators="{{.Generators}}">
+      </rota-create>
+    </div>
+    <h4>Test Email</h4>
+    <rota-testemail rota={{.Rota}}></rota-testemail>
+    <h4>Enable Rotation</h4>
+    <form action="enabledisable" method="post">
+      <button type="submit">Enable Rotation</button>
+    </form>
+
+    <script>
+      var coll = document.getElementsByClassName("collapsible");
+      var i;
+
+      for (i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+          this.classList.toggle("active");
+          var content = this.nextElementSibling;
+          if (content.style.maxHeight){
+            content.style.maxHeight = null;
+          } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
