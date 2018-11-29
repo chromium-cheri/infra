@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67a07bf7_d3dcfaee",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-29T01:45:38Z",
+      "side": 1,
+      "message": "nit: this one too, remove the A",
+      "range": {
+        "startLine": 718,
+        "startChar": 24,
+        "endLine": 718,
+        "endChar": 25
+      },
+      "revId": "7587381f45141ca891b2f136ad525b0216c02718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
