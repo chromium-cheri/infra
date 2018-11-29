@@ -48,7 +48,13 @@ class FLTConvertTask(unittest.TestCase):
         789, 2, 'sum', 'New', 111L, issue_id=78902,
         labels=[
             'Launch-M-Target-71-Stable', 'Launch-M-Approved-70-Beta',
-            'pm-jojwang', 'tl-annajo', 'Type-Launch'])
+            'pm-jojwang', 'tl-annajo', 'Type-Launch', 'OS-Chrome',
+            'OS-Android'])
+    self.issue3 = fake.MakeTestIssue(
+        789, 3, 'sum', 'New', 111L, issue_id=78903,
+        labels=['Launch-M-Approved-71-Stable', 'Launch-M-Target-70-Beta',
+                'Launch-UI-Yes', 'Launch-Exp-Leadership-Yes', 'pm-annajo',
+                'tl-jojwang', 'Type-Launch', 'OS-Chrome'])
 
     self.approval_values = [
         tracker_pb2.ApprovalValue(
@@ -269,6 +275,14 @@ class FLTConvertTask(unittest.TestCase):
         tracker_bizobj.MakeFieldValue(4, None, None, 111L, None, None, False),
         tracker_bizobj.MakeFieldValue(5, None, None, 111L, None, None, False),
         ]
+
+    self.issue3.phases = [tracker_pb2.Phase(name='Feature Freeze', phase_id=4),
+                          tracker_pb2.Phase(name='Branch', phase_id=5)]
+    self.issue3.approval_values = [
+      tracker_pb2.ApprovalValue()
+
+        ]
+
 
     self.config.field_defs = [
         tracker_pb2.FieldDef(field_id=1, field_name='Chrome-Test'),
