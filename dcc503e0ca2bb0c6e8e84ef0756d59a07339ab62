@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a22ebc93_65fb7faa",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T23:50:56Z",
+      "side": 1,
+      "message": "you may make it explicit that both are inclusive.",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83dae34_5ff88ce1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-11-29T23:50:56Z",
+      "side": 1,
+      "message": "maybe use the same name as the proto -- line_range",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1204b28b_6f3c6f0c",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
