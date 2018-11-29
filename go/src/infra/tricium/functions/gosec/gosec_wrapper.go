@@ -99,10 +99,23 @@ func main() {
 			log.Printf("Error during int to int32 conversion of code line: %d", codeLine)
 			continue
 		}
+
+		// Calculate the file path relative to the input directory
+		absidir, err := filepath.Abs(*inputDir)
+		if err != nil {
+			log.Printf("Unable to calculate absolute path for %s", *inputDir)
+			continue
+		}
+		relpath, err := filepath.Rel(absidir, issue.File)
+		if err != nil {
+			log.Printf("Error while calculating relative path, base: %s, file: %s, err: %v",
+				absidir, issue.File, err)
+			continue
+		}
 		comment := &tricium.Data_Comment{
 			Category:  fmt.Sprintf("Gosec/%s", issue.RuleID),
 			Message:   issue.Details,
-			Path:      issue.File,
+			Path:      relpath,
 			Url:       "https://github.com/securego/gosec/blob/master/rules/rulelist.go",
 			StartLine: line,
 			StartChar: 0,
