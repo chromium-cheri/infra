@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3caa092_2f1d50ca",
+        "filename": "appengine/monorail/tracker/fltconversion.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-11-29T20:14:50Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027OS_M_LABELS_RE\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "dd3b27cf_5ad066c6",
+      "revId": "b03cf69b36c27bde506158668a25162ec7687fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
