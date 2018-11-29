@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "17f14e1f_f623a1eb",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-29T17:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5489a982_0ed950e1",
+      "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53fe8e40_4e3ff93b",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f84c55f_0ee9a3ab",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-11-29T17:10:34Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1355539",
+      "parentUuid": "53fe8e40_4e3ff93b",
+      "revId": "17c6fe81aff81e8994a6c8bca7510ea95639bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
