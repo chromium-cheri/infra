@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9857249_bb813a43",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:53:18Z",
+      "side": 1,
+      "message": "not clear. tasks STILL in the queue?",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 132,
+        "endChar": 56
+      },
+      "revId": "151c6a309fb64584ac469646f3139723a4326c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753e23bc_02b9138b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:53:18Z",
+      "side": 1,
+      "message": "\u003e \"becasue\" is a possible misspelling of \"because\".\n\nPlease Fix",
+      "parentUuid": "2c59ebf4_f660b210",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "151c6a309fb64584ac469646f3139723a4326c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba309904_df679573",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:53:18Z",
+      "side": 1,
+      "message": "inline",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "151c6a309fb64584ac469646f3139723a4326c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011c6809_fc5f7dec",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-11-29T19:53:18Z",
+      "side": 1,
+      "message": "// and \"\" are basically the same string here and below. Perhaps remove // ones?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "151c6a309fb64584ac469646f3139723a4326c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
