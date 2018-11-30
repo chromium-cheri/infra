@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/data/strpair"
 
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
@@ -133,12 +134,19 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 			}
 
 			var provisionableLabels []string
+			var accountID string
 			// ProvisionableLabels attribute only matters for TaskUpdate_NEW type
 			// updates, because these are tasks that are in the queue (scheduler
 			// pays no attention to labels of already-running tasks).
 			if t == reconciler.TaskUpdate_NEW {
 				if provisionableLabels, err = getProvisionableLabels(n); err != nil {
-					return err
+					// TODO(akeshet): Return an error about invalid provisionable labels.
+					continue
+				}
+
+				if accountID, err = getAccountID(n); err != nil {
+					// TODO(akeshet): Return an error about too many account tags.
+					continue
 				}
 			}
 
@@ -146,7 +154,7 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 			// worker pool dimensions for this scheduler pool.
 			update := &reconciler.TaskUpdate{
 				// TODO(akeshet): implement me. This will be based upon task tags.
-				AccountId: "",
+				AccountId: accountID,
 				// TODO(akeshet): implement me properly. This should be a separate field
 				// of the task state, not the notification time.
 				EnqueueTime:         n.Time,
@@ -192,6 +200,20 @@ func getProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
 		return provisionable, nil
 	default:
 		return nil, errors.Errorf("Invalid slice count %d; quotascheduler only supports 1-slice or 2-slice tasks.", len(n.Task.Slices))
+	}
+}
+
+// getAccountID determines the account id for a given task, based on its tags.
+func getAccountID(n *swarming.NotifyTasksItem) (string, error) {
+	m := strpair.ParseMap(n.Task.Tags)
+	accounts := m["qs_account"]
+	switch len(accounts) {
+	case 0:
+		return "", nil
+	case 1:
+		return accounts[0], nil
+	default:
+		return "", errors.Errorf("Too many account tags.")
 	}
 }
 
