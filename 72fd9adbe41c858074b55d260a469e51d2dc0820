@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3e41e1f9_cb54aee8",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2018-11-30T03:26:42Z",
+      "side": 1,
+      "message": "Oh right. Yeah, this is a bit confusing. The reason I add the slash on the end isn\u0027t to do with source_checkout_dir. It\u0027s because I use source_checkout_name for something else below (lines 86, 100, 102).",
+      "parentUuid": "fe718405_c9e468ac",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddceff65_c2a35580",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 7
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Ah, got it!  Thanks.\n\nDo you think that\u0027s fairly obvious to a competent Python programmer (which I guess I\u0027m not, yet)? or would it be worth a comment?  Your judgement.",
       "parentUuid": "f13f5825_c6d35983",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a08f71a8_55baf30e",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2018-11-30T03:26:42Z",
+      "side": 1,
+      "message": "Yes, worth adding a comment for. Done.",
+      "parentUuid": "f63592c3_e9700425",
       "range": {
         "startLine": 102,
         "startChar": 13,
