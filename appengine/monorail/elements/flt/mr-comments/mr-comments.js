@@ -7,7 +7,7 @@
  * feature launch tracking page.
  *
  */
-class MrComments extends Polymer.Element {
+class MrComments extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'mr-comments';
   }
@@ -25,6 +25,14 @@ class MrComments extends Polymer.Element {
       headingLevel: {
         type: Number,
         value: 4,
+      },
+      issuePermissions: {
+        type: Array,
+        statePath: 'issuePermissions',
+      },
+      user: {
+        type: String,
+        statePath: 'user',
       },
       _commentsHidden: {
         type: Boolean,
@@ -62,6 +70,18 @@ class MrComments extends Polymer.Element {
     return commentsHidden ? 'Show' : 'Hide';
   }
 
+  _offerDelete(issuePermissions, comment, user) {
+    issuePermissions = issuePermissions || [];
+    if (issuePermissions.includes('deleteany')) {
+      return true;
+    }
+    if (issuePermissions.includes('deleteown')
+        && comment.commenter.displayName === user.email) {
+      return true;
+    }
+    return false;
+  }
+
   _pluralize(count, baseWord, pluralWord) {
     pluralWord = pluralWord || `${baseWord}s`;
     return count == 1 ? baseWord : pluralWord;
@@ -69,6 +89,20 @@ class MrComments extends Polymer.Element {
 
   _showDiff(comment) {
     return comment.descriptionNum || comment.amendments;
+  }
+
+  _deleteComment(e) {
+    const issueRef = {
+      projectName: e.target.dataset.projectName,
+      localId: e.target.dataset.localId,
+    };
+    window.prpcCall('monorail.Issues', 'DeleteIssueComment', {
+      issueRef,
+      sequenceNum: e.target.dataset.sequenceNum,
+      delete: e.target.dataset.isDeleted === undefined,
+    }).then((resp) => {
+      actionCreator.fetchComments(this.dispatch.bind(this), {issueRef});
+    });
   }
 }
 customElements.define(MrComments.is, MrComments);
