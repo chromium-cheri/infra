@@ -16,6 +16,29 @@
       "revId": "8726744f66f1d496ac3c55b0e472ba7ce4c2de96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a3bf72_db4661cb",
+        "filename": "recipes/recipes/docker_image_builder.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-11-30T17:30:37Z",
+      "side": 1,
+      "message": "Why not move this into docker module as well?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "8726744f66f1d496ac3c55b0e472ba7ce4c2de96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
