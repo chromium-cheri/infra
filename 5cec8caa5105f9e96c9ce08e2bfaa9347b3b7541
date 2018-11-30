@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f46741c6_d5cc6f30",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:47:52Z",
+      "side": 1,
+      "message": "this actually looks suspiciously like a metaclass :)",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 29
+      },
+      "revId": "5cec8caa5105f9e96c9ce08e2bfaa9347b3b7541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6f4c20b_e47ab813",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:47:52Z",
+      "side": 1,
+      "message": "mention that there can be only one such child per entity_kind.",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 47
+      },
+      "revId": "5cec8caa5105f9e96c9ce08e2bfaa9347b3b7541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df754a17_db2d6458",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:47:52Z",
+      "side": 1,
+      "message": "\u003e Unnecessary \"else\" after \"return\".\n\u003e To disable, add: # pylint: disable\u003dno-else-return\n\nPlease Fix",
+      "parentUuid": "72c1566c_2c73b835",
+      "revId": "5cec8caa5105f9e96c9ce08e2bfaa9347b3b7541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aedf3e2_c236cc0b",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:47:52Z",
+      "side": 1,
+      "message": "this is a surprising difference from ndb.put_async. At least document it.",
+      "range": {
+        "startLine": 333,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 31
+      },
+      "revId": "5cec8caa5105f9e96c9ce08e2bfaa9347b3b7541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a0baa6_51747352",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:47:52Z",
+      "side": 1,
+      "message": "IIUC, it is binary compatible with what we have in the datastore already?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 37
+      },
+      "revId": "5cec8caa5105f9e96c9ce08e2bfaa9347b3b7541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
