@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462022e5_18dcd45c",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-11-30T18:01:59Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s necessary to check for both, as it shouldn\u0027t be possible to commit a revert that hasn\u0027t been created?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "53aa305de263a9470e763b6ecb0b65868073035e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
