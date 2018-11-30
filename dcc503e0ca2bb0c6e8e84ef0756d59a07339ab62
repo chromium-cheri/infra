@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "290bbf25_ac5d5ad9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-30T05:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22ebc93_65fb7faa",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a83dae34_5ff88ce1",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8d72717a_f065fd44",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-30T05:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a83dae34_5ff88ce1",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1204b28b_6f3c6f0c",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a97486_0d7363e4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-30T05:39:01Z",
+      "side": 1,
+      "message": "Seems unlikely, and even if it happens, the service would just fail to serve the data, nothing would seriously go wrong, so I\u0027ll keep it as it is for now, and get back to it if an error does occur.",
+      "parentUuid": "1204b28b_6f3c6f0c",
+      "range": {
+        "startLine": 93,
+        "startChar": 20,
+        "endLine": 93,
+        "endChar": 75
+      },
+      "revId": "dcc503e0ca2bb0c6e8e84ef0756d59a07339ab62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
