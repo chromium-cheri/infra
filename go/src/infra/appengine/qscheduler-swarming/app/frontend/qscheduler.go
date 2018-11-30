@@ -17,6 +17,7 @@ package frontend
 import (
 	"context"
 	"sort"
+	"fmt"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/swarming"
@@ -128,8 +129,9 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 			var t reconciler.TaskUpdate_Type
 			var ok bool
 			if t, ok = toTaskState(n.Task.State); !ok {
-				// TODO(akeshet): Return an error about unknown notification state.
-				logging.Warningf(ctx, "Received notification with unhandled state %s.", n.Task.State)
+				err := fmt.Sprintf("Received notification with unhandled state %s.", n.Task.State)
+				logging.Warningf(ctx, err)
+				sp.reconciler.TaskError(n.Task.Id, err)
 				continue
 			}
 
@@ -140,12 +142,14 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 			// pays no attention to labels of already-running tasks).
 			if t == reconciler.TaskUpdate_NEW {
 				if provisionableLabels, err = getProvisionableLabels(n); err != nil {
-					// TODO(akeshet): Return an error about invalid provisionable labels.
+					logging.Warningf(ctx, err.Error())
+					sp.reconciler.TaskError(n.Task.Id, err.Error())
 					continue
 				}
 
 				if accountID, err = getAccountID(n); err != nil {
-					// TODO(akeshet): Return an error about too many account tags.
+					logging.Warningf(ctx, err.Error())
+					sp.reconciler.TaskError(n.Task.Id, err.Error())
 					continue
 				}
 			}
