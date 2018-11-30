@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"infra/tricium/api/v1"
 )
@@ -24,6 +25,12 @@ type commentFormat struct {
 	LineStart  string `json:"line_start"`
 	BlockStart string `json:"block_start"`
 	BlockEnd   string `json:"block_end"`
+}
+
+// wordSegment contains the individual word and its starting index in parent word.
+type wordSegment struct {
+	word       string
+	startIndex int
 }
 
 const (
@@ -228,10 +235,15 @@ func analyzeWords(commentWord, stopPattern string,
 		if wordToCheck == strings.ToUpper(wordToCheck) {
 			continue
 		}
-		if fixes, ok := dict[strings.ToLower(wordToCheck)]; ok && !inSlice(wordToCheck, ignoredWords) {
-			if c := buildMisspellingComment(wordToCheck, fixes, startChar+wordToCheckRange[0],
-				lineno, filePath); c != nil {
-				*comments = append(*comments, c)
+
+		// Split at uppercase letters to handle camel cased words
+		for _, currentWordSegment := range splitCamelCaseIndex(wordToCheck) {
+			wordSlice := currentWordSegment.word
+			if fixes, ok := dict[strings.ToLower(wordSlice)]; ok && !inSlice(wordSlice, ignoredWords) {
+				if c := buildMisspellingComment(wordSlice, fixes,
+					startChar+wordToCheckRange[0]+currentWordSegment.startIndex, lineno, filePath); c != nil {
+					*comments = append(*comments, c)
+				}
 			}
 		}
 	}
@@ -394,4 +406,25 @@ func inSlice(word string, arr []string) bool {
 		}
 	}
 	return false
+}
+
+// Splits camel cased word into individual words and returns an array of wordSegments.
+func splitCamelCaseIndex(word string) []wordSegment {
+	var (
+		splitIndexes []wordSegment
+		wordStart    int
+		wordEnd      int
+		letter       rune
+	)
+
+	wordStart = 0
+	for wordEnd, letter = range word {
+		if wordEnd != 0 && unicode.IsUpper(letter) {
+			splitIndexes = append(splitIndexes, wordSegment{word[wordStart:wordEnd], wordStart})
+			wordStart = wordEnd
+		}
+	}
+	splitIndexes = append(splitIndexes, wordSegment{word[wordStart:], wordStart})
+
+	return splitIndexes
 }
