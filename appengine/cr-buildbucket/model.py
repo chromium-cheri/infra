@@ -228,6 +228,13 @@ class Build(ndb.Model):
   logdog_project = ndb.StringProperty()
   logdog_prefix = ndb.StringProperty()
 
+  # Recipe integration.
+
+  # Used to populate subfields of the buildbucket.v2.Build.infra.recipe.
+  # See comments there.
+  recipe_cipd_package = ndb.StringProperty(indexed=False)
+  recipe_name = ndb.StringProperty(indexed=False)
+
   def _pre_put_hook(self):
     """Checks Build invariants before putting."""
     super(Build, self)._pre_put_hook()
