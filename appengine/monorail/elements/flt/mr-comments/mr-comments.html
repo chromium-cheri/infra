@@ -2,6 +2,7 @@
 
 <link rel="import" href="../../../bower_components/chopsui/chops-timestamp.html">
 
+<link rel="import" href="../../redux/redux-mixin.html">
 <link rel="import" href="../../mr-comment-content/mr-comment-content.html">
 
 
@@ -49,6 +50,13 @@
         width: 100%;
         display: block;
       }
+      .comment-options {
+        color: #aaa;
+        float: right;
+        font-size: 0.9em;
+        text-align: right;
+        text-decoration: none;
+      }
       .issue-diff {
         display: inline-block;
         font-size: 80%;
@@ -70,6 +78,11 @@
           <mr-user-link display-name="[[comment.commenter.displayName]]" user-id="[[comment.commenter.userId]]"></mr-user-link> on
           <chops-timestamp timestamp="[[comment.timestamp]]"></chops-timestamp>
         </span>
+        <template is="dom-if" if="[[_offerDelete(issuePermissions, comment, user)]]">
+          <div class="comment-options">
+            <a href="javascript:_deleteComment([[comment.projectName, comment.localId, comment.sequenceNum]])">Delete comment</a>
+          </div>
+        </template>
         <template is="dom-if" if="[[_showDiff(comment)]]">
           <div class="issue-diff">
             <template is="dom-repeat" items="[[comment.amendments]]" as="delta">
