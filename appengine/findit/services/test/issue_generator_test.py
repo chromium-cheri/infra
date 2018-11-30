@@ -66,3 +66,9 @@ class IssueGeneratorTest(WaterfallTestCase):
     analysis.status = analysis_status.COMPLETED
     comment = issue_generator._GenerateMessageText(analysis)
     self.assertTrue('longstanding' in comment, comment)
+
+  def testGenerateDuplicateComment(self):
+    commit_position = 12345
+    self.assertIn(
+        str(commit_position),
+        issue_generator.GenerateDuplicateComment(commit_position))
