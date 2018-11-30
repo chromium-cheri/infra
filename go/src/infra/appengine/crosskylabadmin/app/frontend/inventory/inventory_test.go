@@ -29,16 +29,6 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func TestEnsurePoolHealthyFailsWithoutDryrun(t *testing.T) {
-	Convey("EnsurePoolHealthy fails without dryrun", t, func() {
-		tf, validate := newTestFixture(t)
-		defer validate()
-
-		_, err := tf.Inventory.EnsurePoolHealthy(tf.C, &fleet.EnsurePoolHealthyRequest{})
-		So(err, ShouldErrLike, status.Errorf(codes.Unimplemented, ""))
-	})
-}
-
 func TestEnsurePoolHealthyDryrun(t *testing.T) {
 	Convey("EnsurePoolHealthy(dryrun) fails with no DutSelector", t, func() {
 		tf, validate := newTestFixture(t)
