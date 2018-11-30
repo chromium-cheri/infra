@@ -14,6 +14,7 @@
 var myhotlists;
 
 (function() {
+  // TODO also maybe delete?
   var target = document.getElementById('hotlists-dropdown');
 
   if (!target) {

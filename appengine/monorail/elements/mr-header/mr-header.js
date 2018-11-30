@@ -7,6 +7,7 @@
  *
  */
 class MrHeader extends Polymer.Element {
+  // TODO(CL): Integrate into Polymer page and remove
   static get is() {
     return 'mr-header';
   }
