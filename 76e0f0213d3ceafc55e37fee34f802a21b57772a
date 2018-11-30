@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa0884b9_4d3d5393",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:55:16Z",
+      "side": 1,
+      "message": "\u003e Unused import v2.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "a41333ad_65807d52",
+      "revId": "76e0f0213d3ceafc55e37fee34f802a21b57772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aabc3fa_54587173",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:55:16Z",
+      "side": 1,
+      "message": "explain why",
+      "range": {
+        "startLine": 398,
+        "startChar": 6,
+        "endLine": 398,
+        "endChar": 37
+      },
+      "revId": "76e0f0213d3ceafc55e37fee34f802a21b57772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a4ca20_826bee87",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T00:55:16Z",
+      "side": 1,
+      "message": "is this the only thing that we populate?..\n\nWhy is it a separate entity and can\u0027t be part of the build?\n\noh... create_task_async mutates build_infra, this is not obvious... Still, whats the point in moving it to a separate entity?",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 30
+      },
+      "revId": "76e0f0213d3ceafc55e37fee34f802a21b57772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
