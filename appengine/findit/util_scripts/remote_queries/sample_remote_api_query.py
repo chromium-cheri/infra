@@ -20,5 +20,4 @@ from model.wf_step import WfStep
 
 step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
                   'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+print step
