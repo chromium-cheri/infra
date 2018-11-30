@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64554cb4_9a1d62ce",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-11-30T19:47:10Z",
+      "side": 1,
+      "message": "you could have used ProtobufProperty here to avoid repeating the structure of the message",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 0
+      },
+      "revId": "9dbfa8f6fb69de9c5b93fccd0b9afe8d27526ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
