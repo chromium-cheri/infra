@@ -4,6 +4,10 @@
 
 'use strict';
 
+var foo = function () {
+  var bar = 'bar';
+}
+
 import {LitElement, html} from '@polymer/lit-element/lit-element.js';
 import {request} from './prpc.js';
 

@@ -15,6 +15,7 @@ class TriciumApp extends LitElement {
     super();
     installRouter((loc) => {
       this.path = loc.pathname;
+
     });
   }
 
@@ -25,7 +26,7 @@ class TriciumApp extends LitElement {
   }
 
   _render({path}) {
-    return html`
+      return html`
       <style>
         header {
           background-color: hsl(221, 67%, 92%);
