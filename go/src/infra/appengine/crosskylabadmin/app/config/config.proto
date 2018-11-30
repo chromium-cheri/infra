@@ -28,7 +28,7 @@ message Config {
     Cron cron = 4;
 
     // Inventory contains configuration information about skylab inventory
-    // repo.
+    // repo..
     Inventory inventory = 5;
 }
 
