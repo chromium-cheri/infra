@@ -1,0 +1,13 @@
+To engage in local testing, you may need to first create a scheduler pool in
+your local instance. You can do so with a local prpc call similar to:
+
+prpc call localhost:8082 qscheduler.QSchedulerAdmin.CreateSchedulerPool << EOF
+{"pool_id": "s1",
+"config": {}}
+EOF
+
+
+To launch some dummy swarming tasks against your local swarming instance,
+try something like:
+
+~/chops/chrome_infra/infra/luci/client$ ./swarming.py run -S http://localhost:9050 -d pool default -d cores 48 --raw-cmd /bin/sleep 10
