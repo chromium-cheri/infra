@@ -22,6 +22,30 @@
       "revId": "53aa305de263a9470e763b6ecb0b65868073035e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cbcde5c_ffc5993c",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-11-30T18:07:39Z",
+      "side": 1,
+      "message": "Yes, I agree this needs some cleaning, and I think it can be part of the work for crbug.com/907675. For now, there is no difference, so I\u0027d check for both just to be safer and consistent with the logic in compile/test failure.",
+      "parentUuid": "462022e5_18dcd45c",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "53aa305de263a9470e763b6ecb0b65868073035e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
