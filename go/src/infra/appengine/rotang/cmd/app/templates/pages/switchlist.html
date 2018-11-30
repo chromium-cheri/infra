@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <title>Switch Rotation</title>
+</head>
+<body>
+
+{{if not .Rotas}}
+<i>No rotas managed</i>
+{{end}}
+
+{{with .Rotas}}
+<h3>Rotations</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th align="left">Name</th>
+     </tr>
+  </thead>
+  <tbody>
+  {{range $c := .}}
+     <tr>
+       <td>{{$c.Config.Name}}</td>
+       <td>
+         <form action="switchrota">
+           {{if $c.Config.Enabled}}<small><i><b>already switched</b></i></small>{{else}}
+            <button type="submit" name="name" value="{{$c.Config.Name}}">Switch</button>
+           {{end}}
+         </form>
+       </td>
+     </tr>
+   {{end}}
+  </tbody>
+</table>
+{{end}}
+</body>
+</html>
