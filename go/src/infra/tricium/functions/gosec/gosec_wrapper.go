@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -31,8 +32,8 @@ const (
 )
 
 var (
-	inputDir  = flag.String("input", "", "Path to root of Tricium input")
-	outputDir = flag.String("output", "", "Path to root of Tricium output")
+	inputDir  = flag.String("input", "./", "Path to root of Tricium input")
+	outputDir = flag.String("output", "./", "Path to root of Tricium output")
 	disable   = flag.String("disable", "", "Comma-separated list of checks "+
 		"or categories of checks to disable.")
 	enable = flag.String("enable", "", "Comma-separated checks "+
@@ -68,28 +69,53 @@ type GosecResult struct {
 
 // GosecRunJob specifies the required parameters to run gosec in a worker.
 type GosecRunJob struct {
-	File   *tricium.Data_File
-	Result *GosecResult
+	File        *tricium.Data_File
+	Result      *GosecResult
+	Gopath      string
+	PackagesDir string
 }
 
 func main() {
+	os.Exit(run())
+}
+
+func run() int {
 
 	flag.Parse()
 	if flag.NArg() != 0 {
 		log.Fatalf("Unexpected argument")
 	}
+	log.Printf("invoked with args: %v", flag.Args())
+
+	// Getting the absolute input path is important since gosec exec is going to chdir.
+	var err error
+	*inputDir, err = filepath.Abs(*inputDir)
+	if err != nil {
+		log.Fatalf("Unable to get absolute input dir")
+	}
+
+	// Prepare src/packages/... to simulate Gopath directory structure needed for Gosec.
+	envdir, _, packagesdir, err := prepareEnv(*inputDir)
+	if err != nil {
+		log.Fatalf("Unable to setup gosec environment: %v", err)
+	}
+	defer func() {
+		if err := cleanupEnv(envdir); err != nil {
+			log.Fatalf("Unable to clean up gosec environment: %v", err)
+		}
+	}()
 
 	log.Printf("Running gosec in parallel with %d workers", maxWorkers)
-	issues, err := runGosecParallel(maxWorkers)
+	issues, err := runGosecParallel(maxWorkers, envdir, packagesdir)
 	if err != nil {
 		log.Fatal(err)
-		os.Exit(1)
+		return 1
 	}
 
 	absInputDir, err := filepath.Abs(*inputDir)
 	if err != nil {
 		log.Fatalf("Unable to calculate absolute path for %s, err: %v", *inputDir, err)
-		os.Exit(1)
+		return 1
 	}
 
 	output := &tricium.Data_Results{}
@@ -131,7 +157,46 @@ func main() {
 		log.Fatalf("Failed to write analyzer results: %v", err)
 	}
 	log.Printf("Analyzer results written to %s", path)
-	os.Exit(0)
+	return 0
+}
+
+func prepareEnv(basedir string) (envdir, srcdir, packages string, err error) {
+	files, err := ioutil.ReadDir(basedir)
+	if err != nil {
+		log.Printf("Reading basedir content: %s", basedir)
+		return "", "", "", err
+	}
+	envdir, err = ioutil.TempDir(basedir, "gosec_env")
+	if err != nil {
+		log.Printf("Creating tempdir")
+		return "", "", "", err
+	}
+	srcdir = filepath.Join(envdir, "src")
+	err = os.Mkdir(srcdir, 0744)
+	if err != nil {
+		log.Printf("Creating src dir")
+		return "", "", "", err
+	}
+
+	packages = filepath.Join(srcdir, "packages")
+	err = os.Mkdir(packages, 0744)
+	if err != nil {
+		log.Printf("Creating packages dir")
+		return "", "", "", err
+	}
+	for _, file := range files {
+		orig := filepath.Join(basedir, file.Name())
+		link := filepath.Join(packages, file.Name())
+		if err = os.Symlink(orig, link); err != nil {
+			log.Printf("Creating symlink: %s", link)
+			return "", "", "", err
+		}
+	}
+	return envdir, srcdir, packages, nil
+}
+
+func cleanupEnv(envdir string) (result error) {
+	return os.RemoveAll(envdir)
 }
 
 func getExecutableDir() string {
@@ -170,15 +235,19 @@ func gosecWorker(jobs chan GosecRunJob, wg *sync.WaitGroup) {
 		if *enable != "" {
 			cmdArgs = append(cmdArgs, fmt.Sprintf("-include=%s", *enable))
 		}
-		cmdArgs = append(cmdArgs, filepath.Join(*inputDir, job.File.Path))
+		log.Printf("SWITCHING TO DIR: %s", job.PackagesDir)
+		cmdArgs = append(cmdArgs, job.File.Path)
 		cmd := exec.Command(cmdName, cmdArgs...)
-
-		abspath, _ := filepath.Abs(*inputDir)
-		log.Printf("setting GOPATH=%s", abspath)
+		//cmd.Dir = job.PackagesDir
 		cmd.Env = append(os.Environ(),
-			fmt.Sprintf("GOPATH=%s", abspath))
+			fmt.Sprintf("GOPATH=%s", job.Gopath))
+		cmd.Dir = job.PackagesDir
+
+		log.Printf("setting PWD=%s", job.PackagesDir)
+		log.Printf("setting GOPATH=%s", job.Gopath)
 
 		stdoutReader, _ := cmd.StdoutPipe()
+		stderrReader, _ := cmd.StderrPipe()
 
 		// Run the command.
 		log.Printf("Executing command: %s %v", cmdName, cmdArgs)
@@ -189,6 +258,10 @@ func gosecWorker(jobs chan GosecRunJob, wg *sync.WaitGroup) {
 
 		if err := json.NewDecoder(stdoutReader).Decode(job.Result); err != nil {
 			log.Printf("Error decoding gosec json output: %v", err)
+			buf := new(bytes.Buffer)
+			buf.ReadFrom(stderrReader)
+			log.Printf("gosec stderr: %s", buf.String())
+			continue
 		}
 
 		// Calculate hashes.
@@ -243,9 +316,12 @@ func postProcess(results []GosecResult, input []*tricium.Data_File) []Issue {
 
 		for _, issue := range issues {
 			ctr++
+			issue.File, _ = filepath.EvalSymlinks(issue.File)
 			if abspaths.Has(issue.File) {
 				filtered = append(filtered, issue)
 				log.Printf("Found issue in %s", issue.File)
+			} else {
+				log.Printf("Not found, %s, %v", issue.File, abspaths)
 			}
 		}
 
@@ -257,7 +333,7 @@ func postProcess(results []GosecResult, input []*tricium.Data_File) []Issue {
 
 }
 
-func runGosecParallel(maxWorkers int) ([]Issue, error) {
+func runGosecParallel(maxWorkers int, envdir, packagesdir string) ([]Issue, error) {
 	input := &tricium.Data_Files{}
 	if err := tricium.ReadDataType(*inputDir, input); err != nil {
 		return nil, err
@@ -285,7 +361,7 @@ func runGosecParallel(maxWorkers int) ([]Issue, error) {
 	// Distribute jobs into queue.
 	for c, file := range files {
 		log.Printf("Distributing analysis job for file: %s", file.Path)
-		jobs <- GosecRunJob{File: file, Result: &results[c]}
+		jobs <- GosecRunJob{File: file, Result: &results[c], Gopath: envdir, PackagesDir: packagesdir}
 	}
 	close(jobs)
 
