@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "ecbbf648_b11d89a2",
+        "filename": "eslinttest/mr-edit-issue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-12-01T12:26:08Z",
+      "side": 1,
+      "message": "This is also not right, this seems offset by 1. I verified with some samples, eslint counts columns from 1. We should subtract 1 from both startChar and endChar while making comments.",
+      "parentUuid": "493b85ad_e73ac052",
+      "range": {
+        "startLine": 4,
+        "startChar": 7,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fcd03d1_8530be37",
         "filename": "eslinttest/mr-edit-issue.js",
         "patchSetId": 6
@@ -14,6 +38,24 @@
       "side": 1,
       "message": "This probably isn\u0027t right...",
       "parentUuid": "3a4c2cc4_e8c67456",
+      "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364cff80_9369c217",
+        "filename": "eslinttest/mr-edit-issue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2018-12-01T12:26:08Z",
+      "side": 1,
+      "message": "This seems to be a eslint style guide issue. I found a GitHub issue that is very similar to this. https://github.com/eslint/eslint/issues/8085\nIn the last comment, there is an eslint rule for this specific case, that seems a good option to ignore the wrapper functions like ReduxMixin.",
+      "parentUuid": "7fcd03d1_8530be37",
       "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
