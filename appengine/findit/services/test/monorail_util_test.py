@@ -318,3 +318,17 @@ class MonorailUtilTest(wf_testcase.WaterfallTestCase):
     self.assertFalse(mock_create_bug_fn.called)
     mock_update_bug_fn.assert_called_once_with(
         issue, 'comment with previous tracking bug id: 56789.', 'chromium')
+
+  @mock.patch.object(monorail_util, 'UpdateBug')
+  def testMergeDuplicateIssues(self, mocked_update_bug):
+    duplicate_issue = Issue({
+        'status': 'Available',
+    })
+    merged_issue = Issue({'status': 'Available', 'id': '12345'})
+    expected_duplicate_issue = Issue({
+        'status': 'Duplicate',
+        'merged_into': '12345'
+    })
+    monorail_util.MergeDuplicateIssues(duplicate_issue, merged_issue, 'comment')
+    mocked_update_bug.assert_called_once_with(expected_duplicate_issue,
+                                              merged_issue, 'comment')

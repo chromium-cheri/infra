@@ -178,6 +178,11 @@ def _GenerateMessageText(analysis):
       analysis_link=analysis_link)
 
 
+def GenerateDuplicateComment(commit_position):
+  return 'This flake has been identified as being introduced in r{}'.format(
+      commit_position)
+
+
 class FlakyTestIssueGenerator(object):
   """Encapsulates details needed to create or update a Monorail issue."""
   __metaclass__ = abc.ABCMeta
