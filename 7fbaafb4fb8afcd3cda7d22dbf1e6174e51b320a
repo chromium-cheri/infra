@@ -22,6 +22,30 @@
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebd2e3e8_296f8207",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-01T01:00:18Z",
+      "side": 1,
+      "message": "auth work is blocked on crbug/910785",
+      "parentUuid": "00d2e1d0_e20ae1a5",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
