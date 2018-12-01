@@ -46,6 +46,210 @@
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f57ee99_1ee0550a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "Why is this necessary? If this is just a performance optimization to avoid allocations, it seems premature.",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152623f0_5e17adae",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "this is clever; but I don\u0027t know if it is go-ish style. Is this common?\n\nIn particular, now it is possible to return non-nil value with an error.",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5fab36b_b31171dc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "What does that mean?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0a8d9d_770f0b1f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "Where does this option get passed in to the pool balancer?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bccf26_4325157b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "This is sort of burying the critical call tha tyou are testing. For clarity\n\nerr :\u003d setupLabInventory(...)\nSo(err, ShouldBeNil)\n\nSame above and possible other places in this test.",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8603a7_9588913b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "same",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60da9602_1345de48",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "So(mc, ShouldResemble, expected)",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91337bbe_44e904a4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "same",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d91da24_a72265ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": ":/ is this embedded proto-encoded string necessary for your test, or can you created it by encoding an object?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7420f058_bf125d71",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "same question regarded embedded proto string",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf462075_836d6a7a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_balancer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "This means that we couldn\u0027t actually fulfil the need, right?\n\nDo we not return any error or other indication of this?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9741811f_29a6d51f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-01T01:46:41Z",
+      "side": 1,
+      "message": "Docstring",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
