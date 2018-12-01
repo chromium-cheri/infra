@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3996f26_4be2ed50",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-01T00:15:13Z",
+      "side": 1,
+      "message": "Note, in https://chromium-review.googlesource.com/c/infra/infra/+/1356851, Felix used:\n\n  buf :\u003d new(bytes.Buffer)\n  buf.ReadFrom(...)\n  ... buf.String()\n\nto read from the command output, not perhaps that would be better? Not sure...",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "e0126c305b4eedcbd70aeaef436d6a950ee9ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868dc8f8_3748bd07",
+        "filename": "go/src/infra/tricium/functions/eslint/eslint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-01T00:15:13Z",
+      "side": 1,
+      "message": "Note, shellcheck uses\n\n  decodeErr :\u003d json.NewDecoder(stdout).Decode(\u0026warns)\n\nMaybe that would be a bit more concise...",
+      "revId": "e0126c305b4eedcbd70aeaef436d6a950ee9ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
