@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a070181b_e40e7f52",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-01T00:11:20Z",
+      "side": 1,
+      "message": "This is now redundant.",
+      "revId": "33e49c4ec499f28a25a59f0a714a296dcc7e1f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185700c1_fe55613b",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-01T00:11:20Z",
+      "side": 1,
+      "message": "1. You could optionally add a comment for this function noting what we mean by a Go environment, and how it needs \"src\" etc.\n2. Optional: the names envDir, srcDir would be slightly more consistent. Similarly, below, evalsymlinks \u003d\u003e evalSymlinks and packagesdir \u003d\u003e packagesDir",
+      "revId": "33e49c4ec499f28a25a59f0a714a296dcc7e1f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90bef9b_941fb635",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-01T00:11:20Z",
+      "side": 1,
+      "message": "No need for caps here.",
+      "revId": "33e49c4ec499f28a25a59f0a714a296dcc7e1f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
