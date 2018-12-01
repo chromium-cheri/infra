@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abfefb01_160884ea",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-01T00:14:30Z",
+      "side": 1,
+      "message": "Rather than havign a class named \"table\", consider directly interacting with elements of type \u003ctable\u003e or making a more specific table class for tables of only this type.",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17d54e5_b0ac7a4c",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-01T00:14:30Z",
+      "side": 1,
+      "message": "For IDs, it\u0027s usually more standard in HTML to start with a lowercase character rather than a capital one.",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb41695a_e2f46fba",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-01T00:14:30Z",
+      "side": 1,
+      "message": "Nit: Should this be two indents rather than 4? There seem to be a mix here.",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1313dd4d_000e5669",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-01T00:14:30Z",
+      "side": 1,
+      "message": "Nit: -2 spaces indent here",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 15
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
