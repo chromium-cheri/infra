@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35df3df8_c3f12405",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-01T01:50:22Z",
+      "side": 1,
+      "message": "I would just call this retrieve-report. The fact that the report/source is retrieved by relaying a call to GS is an implementation detail.",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a577cce_13e66eb4",
+        "filename": "appengine/findit/gae_libs/handlers/base_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-01T01:50:22Z",
+      "side": 1,
+      "message": "nit: do \n\ncontent_type \u003d \u0027text/html\u0027 \n\nonly once, before the try block.\n\nThen replace this line with content_type \u003d result.get(\u0027content_type\u0027, content_type)\n\nThat way we don\u0027t repeat the string constant multiple times.",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e6b17e_83c399b7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-01T01:50:22Z",
+      "side": 1,
+      "message": "It\u0027s probably not important, but we could use the cloudstorage library like we do on bot_db https://cs.chromium.org/chromium/infra/appengine/findit/services/bot_db.py?rcl\u003dcdb55f21247b37cac292895cf87230840769d769\u0026l\u003d34\nI think the only difference is that the library can stream the contents via a file-like object instead of holding all of it in memory, but in this case it shouldn\u0027t matter.\n\nSo I am okay leaving as it is.",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
