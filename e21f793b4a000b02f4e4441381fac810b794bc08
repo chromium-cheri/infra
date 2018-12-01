@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "051e2023_482cd241",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-01T02:50:18Z",
+      "side": 1,
+      "message": "Change to get-coverage-file, since the source file is not report.",
+      "parentUuid": "35df3df8_c3f12405",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a577cce_13e66eb4",
         "filename": "appengine/findit/gae_libs/handlers/base_handler.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2f390ad3_004a3f68",
+        "filename": "appengine/findit/gae_libs/handlers/base_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-01T02:50:18Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "1a577cce_13e66eb4",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01e6b17e_83c399b7",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e734d70_d1f5db27",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-01T02:50:18Z",
+      "side": 1,
+      "message": "Those files are pretty small, so this should be fine. Even we could stream it, we need to fine a way to stream it to the response, and our current BaseHanlder can\u0027t support that yet.",
+      "parentUuid": "01e6b17e_83c399b7",
+      "revId": "e21f793b4a000b02f4e4441381fac810b794bc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
