@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47aabb97_b3b15879",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-01T02:00:43Z",
+      "side": 1,
+      "message": "This is probably from another change, but would it be possible to make these permission names either camelCase or snake_case? I think not having word boundaries will make them harder to read long-term.",
+      "range": {
+        "startLine": 75,
+        "startChar": 35,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "12322f9ca1a4fa315a71d37048c63666b14e8abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
