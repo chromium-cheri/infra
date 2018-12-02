@@ -69,6 +69,30 @@
       "revId": "b81d6dd8110c61f28aadb20c233dff54831de6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af13fc8_e3fd92f8",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/navbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6478a9_e40a2f5a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "b81d6dd8110c61f28aadb20c233dff54831de6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
