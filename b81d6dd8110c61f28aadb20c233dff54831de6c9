@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da3bee2c_f104c909",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:34:03Z",
+      "side": 1,
+      "message": "Fixed , on another note, do you know if I can create a link that ends up directly in \u0027Create Issue\u0027 for a specific component? Do I need a template for that?",
+      "parentUuid": "cbdec3a0_ad729af7",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "b81d6dd8110c61f28aadb20c233dff54831de6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d6478a9_e40a2f5a",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/navbar.js",
         "patchSetId": 2
