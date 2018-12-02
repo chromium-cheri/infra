@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfb4eaa8_c2ddeab0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abfefb01_160884ea",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c17d54e5_b0ac7a4c",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa5dc44_997275b9",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17d54e5_b0ac7a4c",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f962faf_4ac418d3",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb41695a_e2f46fba",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1313dd4d_000e5669",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab63ccae_dbf98d6e",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-02T23:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1313dd4d_000e5669",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 15
+      },
+      "revId": "19881bf2b3d92552c3106d7e5bea8d0ff843db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
