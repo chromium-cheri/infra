@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "f8caafe2_d8bb0516",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T23:31:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57d8e25e_180ab7a2",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d0a8d9d_770f0b1f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 24
@@ -294,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "bf1f731c_03a33278",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T23:31:14Z",
+      "side": 1,
+      "message": "I find So(mv, ShouldResemble, expected) much clearer to read than So(mc, ShouldResemble, \u0026{Big multiline struct})\n\nI don\u0027t see the downside to a name in this very local scope of a convey block.",
+      "parentUuid": "e2700552_8cd23fd1",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91337bbe_44e904a4",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 24
@@ -361,6 +397,24 @@
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a1aea84_2cd1eb1d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T23:31:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "287d1f15_0070f7f7",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
