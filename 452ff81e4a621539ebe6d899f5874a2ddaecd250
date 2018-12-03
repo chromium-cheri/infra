@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "2697ecc0_261d9486",
+        "filename": "eslinttest/mr-edit-issue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-03T21:39:03Z",
+      "side": 1,
+      "message": "Good point, I hadn\u0027t noticed that :-D",
+      "parentUuid": "ecbbf648_b11d89a2",
+      "range": {
+        "startLine": 4,
+        "startChar": 7,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fcd03d1_8530be37",
         "filename": "eslinttest/mr-edit-issue.js",
         "patchSetId": 6
@@ -59,6 +83,24 @@
       "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e6d976_1890f5af",
+        "filename": "eslinttest/mr-edit-issue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-03T21:39:03Z",
+      "side": 1,
+      "message": "I think you\u0027re right, and the example somebody added to that bug of whitelisting particular names with\n\n  \"new-cap\": [\"error\", { \"capIsNewExceptions\": [\"ReduxMixin\"] }],\n\ndoes seem to work ehre. There are other cases in this codebase that use other names like MetadataMixin, so we\u0027d need to whitelist each name separately...\n\nI think for now it\u0027s OK to leave this warning as-is unless somebody complains about it later.",
+      "parentUuid": "364cff80_9369c217",
+      "revId": "452ff81e4a621539ebe6d899f5874a2ddaecd250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
