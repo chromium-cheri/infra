@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d7b2bdd5_1e474e56",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "It\u0027s more than a performance optimization. It\u0027s so that if the factory is used multiple times within an RPC call, the same object is returned (with the same in-memory state).\n\nThis is pretty standard way to implement singleton factories. What are your concerns?",
+      "parentUuid": "6f57ee99_1ee0550a",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "152623f0_5e17adae",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
         "patchSetId": 24
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "52958e74_6c9a23df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "I was on the fence about this. Changed to idiomatic error checking. Clever is mostly not so great in retrospect.",
+      "parentUuid": "152623f0_5e17adae",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5fab36b_b31171dc",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
         "patchSetId": 24
@@ -94,6 +130,24 @@
       "writtenOn": "2018-12-01T01:46:41Z",
       "side": 1,
       "message": "What does that mean?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d8e25e_180ab7a2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Added more detail.",
+      "parentUuid": "b5fab36b_b31171dc",
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -117,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "5d7d720e_8ec2f5ad",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Doesn\u0027t. dryrun means that the changes won\u0027t be actually applied to the inventory.\n\nIn this CL, non-dryrun mode isn\u0027t implemented yet, so we error out early.\nIn a follow up CL, this will control whether we apply the changes suggested by poolBalancer to the inventory (poolBalancer still doesn\u0027t get dryrun as an option).",
+      "parentUuid": "4d0a8d9d_770f0b1f",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6bccf26_4325157b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 24
@@ -131,6 +203,24 @@
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bdb681_08cfbeb9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e6bccf26_4325157b",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "9be2518c_9b1abf2b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8603a7_9588913b",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60da9602_1345de48",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 24
@@ -162,6 +270,24 @@
       "writtenOn": "2018-12-01T01:46:41Z",
       "side": 1,
       "message": "So(mc, ShouldResemble, expected)",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2700552_8cd23fd1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Are you asking me to name the inline struct I\u0027ve used here \"expected\"? I would rather not name a struct literal that I use exactly once)",
+      "parentUuid": "60da9602_1345de48",
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -185,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "ff0d26ce_971a4f4b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91337bbe_44e904a4",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d91da24_a72265ce",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 24
@@ -196,6 +340,24 @@
       "writtenOn": "2018-12-01T01:46:41Z",
       "side": 1,
       "message": ":/ is this embedded proto-encoded string necessary for your test, or can you created it by encoding an object?",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287d1f15_0070f7f7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "This is actually (somewhat) intentional.\nThe input to the inventory module is this textpb (from gitiles). If the proto changes in a way that this textpb is no longer the right on-disk format, the code and the unittests have to change as well. I find the inline textpb to be more explicit in the unittest than a proto that is translated, so I chose this.\n\nThat said, I do have a helper function below for all tests but this one.",
+      "parentUuid": "1d91da24_a72265ce",
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -219,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "ec8021ed_1d668565",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "See above. Let\u0027s discuss there.",
+      "parentUuid": "7420f058_bf125d71",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf462075_836d6a7a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_balancer.go",
         "patchSetId": 24
@@ -236,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "ff629683_0c579ad4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_balancer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "See line 74-76.\nMoved it here, \u0027cause there is no reason to do it separately and confuse the reviewer :D",
+      "parentUuid": "bf462075_836d6a7a",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9741811f_29a6d51f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
         "patchSetId": 24
@@ -250,6 +448,24 @@
       "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ad4dae_3df2c4d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-03T23:04:20Z",
+      "side": 1,
+      "message": "Done. I\u0027m surprised presubmit didn\u0027t flag this.",
+      "parentUuid": "9741811f_29a6d51f",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
