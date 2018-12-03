@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40ff6fc3_c7d4dcc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-03T01:48:47Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "4d8240b0f43158debaff525122216d63d7192671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5472ed36_5e80ceb1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-03T01:48:47Z",
+      "side": 1,
+      "message": "tbh, i slightly prefer TaskUpdate, because that\u0027s exactly how I always thought about it, oth \"TaskInstant\" has other connocations for me.\nBut deferring to you.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "4d8240b0f43158debaff525122216d63d7192671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7385dd2_b36efb42",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-03T01:48:47Z",
+      "side": 1,
+      "message": "nit: why capitalize? Task doesnt\u0027 seem to be a type of its own.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "4d8240b0f43158debaff525122216d63d7192671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

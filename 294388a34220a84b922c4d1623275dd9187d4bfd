@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c7b185a_a56a1e36",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-03T01:48:47Z",
+      "side": 0,
+      "message": "i like this part. it indicates that State normally changes from \nWAITING -\u003e [RUNNING -\u003e] ABSENT",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "294388a34220a84b922c4d1623275dd9187d4bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
