@@ -10,7 +10,6 @@
 
 <script type="module">
 import MrChart from '../../static/js/elements/mr-chart.js';
-import '../../bower_components/chopsui/prpc-client.js';
 
 // TODO(jeffcarp): Export prefix from prpc-client and use that.
 const xssiPrefix = ')]}\'';
@@ -39,7 +38,6 @@ suite('MrChart', function() {
     // Stub RAF to execute immediately.
     sinon.stub(window, 'requestAnimationFrame', (func) => func());
 
-    window.prpcClient = new window.chops.rpc.PrpcClient();
     element = fixture('basic');
   });
 
