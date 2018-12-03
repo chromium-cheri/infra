@@ -1,6 +1,7 @@
 vars = {
   "chromium_git": "https://chromium.googlesource.com",
   "external_github": "https://chromium.googlesource.com/external/github.com",
+  "skia_git": "https://skia.googlesource.com",
 }
 
 deps = {
@@ -103,7 +104,11 @@ deps = {
         "{chromium_git}/infra/third_party/npm_modules.git@" +
         "f83fafaa22f5ff396cf5306285ca3806d1b2cf1b",
      "condition": "checkout_linux or checkout_mac",
-  }
+  },
+
+  "infra/go/src/go.skia.org/infra":
+     "{skia_git}/buildbot@" +
+     "21a16205c34a2d65039ac53482fbbf05a7def5bd",
 }
 
 hooks = [
