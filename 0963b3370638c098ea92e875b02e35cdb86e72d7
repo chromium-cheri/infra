@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea8fea62_8f223de7",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-03T17:35:32Z",
+      "side": 0,
+      "message": "This test is super flaky, disabling until I figure out what\u0027s wrong.",
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d566ff_38d76766",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-03T17:35:32Z",
+      "side": 0,
+      "message": "This test was incorrect",
+      "range": {
+        "startLine": 281,
+        "startChar": 39,
+        "endLine": 281,
+        "endChar": 47
+      },
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
