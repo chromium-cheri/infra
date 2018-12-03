@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6421a790_757e193c",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-03T20:37:17Z",
+      "side": 0,
+      "message": "Ack.\nMaybe you need to wait on a promise or something?",
+      "parentUuid": "ea8fea62_8f223de7",
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8d566ff_38d76766",
         "filename": "appengine/monorail/elements/test/mr-chart_test.html",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2018-12-03T17:35:32Z",
       "side": 0,
       "message": "This test was incorrect",
+      "range": {
+        "startLine": 281,
+        "startChar": 39,
+        "endLine": 281,
+        "endChar": 47
+      },
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9aa8b2_1795ae75",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-03T20:37:17Z",
+      "side": 0,
+      "message": "Why?\nWhere does that number come from?",
+      "parentUuid": "f8d566ff_38d76766",
       "range": {
         "startLine": 281,
         "startChar": 39,
