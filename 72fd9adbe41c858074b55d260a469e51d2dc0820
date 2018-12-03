@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "01b3b6fa_8dbb6b17",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2018-12-03T00:37:31Z",
+      "side": 1,
+      "message": "Yes, makes sense. Done in the follow-up CL.",
+      "parentUuid": "47e835de_ff2ee9de",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "72fd9adbe41c858074b55d260a469e51d2dc0820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddceff65_c2a35580",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 7
