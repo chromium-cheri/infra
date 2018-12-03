@@ -430,3 +430,16 @@ import:
 - package: gopkg.in/warnings.v0
   version: master
   repo: https://github.com/go-warnings/warnings.git
+- package: go.skia.org/infra
+  repo: https://skia.googlesource.com/buildbot.git
+  subpackages:
+  - gold-client/cmd/goldctl
+- package: github.com/flynn/json5
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/flynn/json5.git
+- package: github.com/golang/glog
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/golang/glog.git
+- package: github.com/spf13/cobra
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/spf13/cobra.git
