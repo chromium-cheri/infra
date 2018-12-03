@@ -63,7 +63,8 @@ func requireGoogler(ctx *router.Context, next router.Handler) {
 			errStatus(ctx.Context, ctx.Writer, http.StatusForbidden, "Access denied err:"+err.Error())
 			return
 		}
-		errStatus(ctx.Context, ctx.Writer, http.StatusForbidden, "Access denied <a href="+url+">login</a>")
+		http.Redirect(ctx.Writer, ctx.Request, url, http.StatusFound)
+		return
 	default:
 		next(ctx)
 	}
