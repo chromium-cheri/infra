@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3e02ed9_251c90a7",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-03T17:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11556da5_71f54752",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 12
+      },
+      "revId": "282661f5aa2c08b53b16697d4b1cdfc81b671755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dee31af3_7f4b0ef6",
         "filename": "appengine/findit/services/test/issue_generator_test.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-30T18:01:03Z",
       "side": 1,
       "message": "Should we make this more explicit on what |suite| and |step| is? I\u0027m thinking about the case when both suite and step are the same, for example, browser_tests, then the title would be:\n\nbrowser_tests* in browser_tests is flaky, which seems a little bit confusing, wdyt of \"A group of tests in browser_tests is flaky on browser_tests step\", or something along the line.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "282661f5aa2c08b53b16697d4b1cdfc81b671755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f65ce12_0be947e5",
+        "filename": "appengine/findit/services/test/issue_generator_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-03T17:31:05Z",
+      "side": 1,
+      "message": "I personally think that may not be necessary, especially the flaky tests are also listed below.",
+      "parentUuid": "dee31af3_7f4b0ef6",
       "range": {
         "startLine": 17,
         "startChar": 0,
