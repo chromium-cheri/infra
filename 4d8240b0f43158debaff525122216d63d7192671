@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b48b3cd7_f60edf6e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T19:27:56Z",
+      "side": 1,
+      "message": "TaskUpdate implies to me that it is only sent for changes in a task\u0027s state. In fact, this API is happy to accept these messages for any point-in-time snapshot of a task state, regardless of whether it was a state transition. That was my rationale for TaskInstant.",
+      "parentUuid": "5472ed36_5e80ceb1",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "4d8240b0f43158debaff525122216d63d7192671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7385dd2_b36efb42",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "4d8240b0f43158debaff525122216d63d7192671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74619392_5cdcabf9",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T19:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7385dd2_b36efb42",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "4d8240b0f43158debaff525122216d63d7192671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
