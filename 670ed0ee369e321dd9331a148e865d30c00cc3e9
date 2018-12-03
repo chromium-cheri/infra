@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5715f6f1_131bf6c8",
+        "filename": "go/deps.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-03T22:05:51Z",
+      "side": 1,
+      "message": "We should pull this either through deps.yaml or through DEPS, but not both. Probably depends on how often we want to update it. If infrequently, I myself prefer deps.yaml, since that way only people that touch Go code would pay for fetching buildbot.git code.",
+      "range": {
+        "startLine": 433,
+        "startChar": 8,
+        "endLine": 433,
+        "endChar": 50
+      },
+      "revId": "670ed0ee369e321dd9331a148e865d30c00cc3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
