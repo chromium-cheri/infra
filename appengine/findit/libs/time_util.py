@@ -34,7 +34,7 @@ def GetUTCNowTimestamp():  # pragma: no cover.
 
 
 def PreviousISOWeek():
-  """Get the a (year, week_number) pair for the last, fully elapsed week.
+  """Gets a (year, week_number) pair for the last, fully elapsed week.
 
   Note that the changeover time for this function is Monday 00:00 PST.
   """
