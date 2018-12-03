@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b027a0d_098b50a9",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-03T17:42:16Z",
+      "side": 1,
+      "message": "I think this instruction is wrong for group bug, maybe just remove it or change it to something that an owner should identify the root cause the revert the culprit CL ASAP.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 49
+      },
+      "revId": "05c95eaedc1e651f83c5bc9ba4c58f5663fc0928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
