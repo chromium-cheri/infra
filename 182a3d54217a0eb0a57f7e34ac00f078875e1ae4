@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "393c037e_0bc7109e",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-03T19:23:16Z",
+      "side": 1,
+      "message": "Not in the forseeable future. Removing.",
+      "parentUuid": "6b6159c2_0fa4d3fe",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "182a3d54217a0eb0a57f7e34ac00f078875e1ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41a3774b_8be2c2dd",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
         "patchSetId": 3
