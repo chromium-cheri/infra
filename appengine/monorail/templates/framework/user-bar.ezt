@@ -1,3 +1,4 @@
+<!-- TODO validate functionality works then blow this file up -->
 <span style="padding: 0 1em">
   [if-any logged_in_user]
     <span id="account-menu">

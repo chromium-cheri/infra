@@ -1,0 +1,35 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/js/elements/mr-dropdown.js"></script>
+
+<test-fixture id="basic">
+  <template>
+    <mr-dropdown></mr-dropdown>
+  </template>
+</test-fixture>
+
+<script type="module">
+import MrDropdown from '../../static/js/elements/mr-dropdown.js';
+
+suite('MrDropdown', () => {
+  let element;
+
+  setup(() => {
+    element = fixture('basic');
+  });
+
+  suite('toggle', () => {
+    test('opens when closed', () => {
+      element.toggle();
+      assert.equal(element.getAttribute('opened'), 'opened');
+    });
+
+    test('closes when opened', () => {
+      element.setAttribute('opened', 'opened');
+      element.toggle();
+      assert.isNull(element.getAttribute('opened'));
+    });
+  });
+
+});
+</script>

@@ -26,6 +26,7 @@
  * @constructor
  */
 var Menu = function(target, opt_onShow) {
+  // TODO potentially also delete??????
   this.iid = Menu.instance.length;
   Menu.instance[this.iid] = this;
   this.target = target;
