@@ -49,6 +49,7 @@ func buildLegacyMap(h *State) map[string]func(ctx *router.Context, file string) 
 	return map[string]func(ctx *router.Context, file string) (string, error){
 		// Trooper files.
 		"trooper.js":           h.legacyTrooper,
+		"trooper.json":         h.legacyTrooper,
 		"current_trooper.json": h.legacyTrooper,
 		"current_trooper.txt":  h.legacyTrooper,
 		// Sheriff files.
