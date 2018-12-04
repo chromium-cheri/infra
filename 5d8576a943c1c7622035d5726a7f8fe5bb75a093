@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eeab35f_b3971a61",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "How would flakes with the same culprit fit in here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e0b9a8_0d779397",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "[FlakeGroupByFlakeIssue]? Either way is fine, but please be consistent.",
+      "range": {
+        "startLine": 459,
+        "startChar": 28,
+        "endLine": 459,
+        "endChar": 32
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6bb71f_8930919d",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "The limit currently 30, which was set based on the fact that we file bugs by individual test, now that we file bugs by groups, should we reset it to another value to start with?",
+      "range": {
+        "startLine": 477,
+        "startChar": 30,
+        "endLine": 477,
+        "endChar": 35
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf31576_d388882c",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "Shall we assert the type of flake_group? To make sure flake_group_by_issue won\u0027t be accidentally passed in?",
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adbd3762_1314ec75",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "What happens if the creation fails, will the issue_id be None? I think we should handle this type of failures.",
+      "range": {
+        "startLine": 673,
+        "startChar": 13,
+        "endLine": 673,
+        "endChar": 56
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b0921e_1d1a11ed",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "Maybe directly pass in flake_groups_without_issue[:num_of_issues_to_create]?",
+      "range": {
+        "startLine": 685,
+        "startChar": 25,
+        "endLine": 685,
+        "endChar": 76
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fdda104_e49a6334",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "Is the |Bugs| here the same as |Issue| in _CreateIssueForFlakeGroup?",
+      "range": {
+        "startLine": 685,
+        "startChar": 11,
+        "endLine": 685,
+        "endChar": 15
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b309bd5d_e2634c71",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "Same here, directly pass in flake_groups_with_issue[:num_of_issues_to_update]?",
+      "range": {
+        "startLine": 740,
+        "startChar": 25,
+        "endLine": 740,
+        "endChar": 73
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "696cb54d_2a8e8b39",
+        "filename": "appengine/findit/services/test/flake_issue_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-04T20:19:08Z",
+      "side": 1,
+      "message": "Can we also test the scenario where there is only one flake inside a group, and the logic should back off to non-group bug filing.\n\nAnd the same for update bugs.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 6,
+        "endLine": 1287,
+        "endChar": 30
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
