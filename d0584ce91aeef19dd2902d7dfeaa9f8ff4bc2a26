@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1043827a_b7b45245",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-04T00:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ce52b2_ba4aee33",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88991b34_54b289bd",
         "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc31fb02_22dd397a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-04T00:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88991b34_54b289bd",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "401df73d_607f9e99",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-04T00:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c061fb_867ebe2a",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07889c4d_dbf5445a",
         "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d234ab8_dd829cf1",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/templates/pages/switchrota.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-04T00:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07889c4d_dbf5445a",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 115
+      },
+      "revId": "d0584ce91aeef19dd2902d7dfeaa9f8ff4bc2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
