@@ -506,7 +506,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point1.commit_position = 12345
     data_point1.iterations = 100
     data_point1.git_hash = 'hash1'
-    data_point1.commit_position_landed_time = datetime.datetime(2016, 12, 31)
+    data_point1.commit_timestamp = datetime.datetime(2016, 12, 31)
     analysis.data_points.append(data_point1)
     data_point2 = DataPoint()
     data_point2.build_number = 100
@@ -605,7 +605,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'elapsed_seconds': 0,
             'pass_count': 90,
             'iterations': 100,
-            'commit_position_landed_time': '2016-12-31 00:00:00',
+            'commit_timestamp': '2016-12-31 00:00:00',
             'task_ids': ['task_id1'],
             'swarm_task': 'task_id1',
             'build_number': 101,
@@ -615,6 +615,12 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'status': None,
             'pipeline_status_path': None,
             'can_check_recent_flakiness': False,
+            'legacy_master_name': None,
+            'gitiles_project': None,
+            'bucket': None,
+            'step_name': None,
+            'builder_name': None,
+            'encoded_test_name': None,
         },
     }
 
