@@ -330,6 +330,24 @@
     },
     {
       "key": {
+        "uuid": "b0418b04_fd45a6a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-04T00:18:20Z",
+      "side": 1,
+      "message": "let\u0027s agree to disagree then. I like my form. A local variable in idiomatic go is an indication that the value will be used more than once. Stuff used once should be inlined if possible.",
+      "parentUuid": "bf1f731c_03a33278",
+      "revId": "7fbaafb4fb8afcd3cda7d22dbf1e6174e51b320a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91337bbe_44e904a4",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 24
