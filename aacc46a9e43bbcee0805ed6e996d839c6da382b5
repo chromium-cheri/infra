@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0dab807_4d089fde",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-04T22:32:19Z",
+      "side": 1,
+      "message": "NewQSchedulerState ?\n\nEither x.New() or clients.NewX()",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "aacc46a9e43bbcee0805ed6e996d839c6da382b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
