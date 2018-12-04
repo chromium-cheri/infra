@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a4a8ed3_1bb23bc2",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-04T22:36:47Z",
+      "side": 1,
+      "message": "I think the docstring is no longer accurate",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "aa882da9a69cd1b0984b95926126b44e514da4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a74109d_8b0c9759",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-04T22:36:47Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "aa882da9a69cd1b0984b95926126b44e514da4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0579ba_b289e323",
+        "filename": "appengine/findit/model/flake/reporting/test/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-04T22:36:47Z",
+      "side": 1,
+      "message": "Maybe replace with a copyright header?",
+      "parentUuid": "13cafe19_1103d802",
+      "revId": "aa882da9a69cd1b0984b95926126b44e514da4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c39389_c76fdf69",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-12-04T22:36:47Z",
+      "side": 1,
+      "message": "It\u0027s a little hard to make sense of this function as a standalone, but if you move this inside _UpdateDuplicatedClsBetweenTypes, then the docstring there gives context and makes this easier to understand.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "aa882da9a69cd1b0984b95926126b44e514da4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
