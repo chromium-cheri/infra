@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f35b7756_f436be01",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-04T01:41:54Z",
+      "side": 0,
+      "message": "That\u0027s a good idea. I\u0027m adding a TODO here to come back and reinstate this test. Trying to land this before tomorrow\u0027s deploy.",
+      "parentUuid": "6421a790_757e193c",
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8d566ff_38d76766",
         "filename": "appengine/monorail/elements/test/mr-chart_test.html",
         "patchSetId": 3
@@ -72,6 +90,30 @@
       "side": 0,
       "message": "Why?\nWhere does that number come from?",
       "parentUuid": "f8d566ff_38d76766",
+      "range": {
+        "startLine": 281,
+        "startChar": 39,
+        "endLine": 281,
+        "endChar": 47
+      },
+      "revId": "0963b3370638c098ea92e875b02e35cdb86e72d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fff33c7_3eaed6ae",
+        "filename": "appengine/monorail/elements/test/mr-chart_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-04T01:41:54Z",
+      "side": 0,
+      "message": "tl;dr I think I accidentally mixed in the PST time zone.\n\nHow I got to the new number:\n- The time `new Date` should return is 10000 (from useFakeTimers() above).\n- 10000 is 01/01/1970 @ 2:46am (UTC)\n- For unix time 10000, the time we want as output should be EOD, so: Thu Jan 01 1970 23:59:59 UTC\n- Which is 86399 in Unix time\n\nOld assertion:\n28799000/1000 is 01/01/1970 @ 7:59am (UTC)\n\nNew assertion:\n86399000/1000 is 01/01/1970 @ 11:59pm (UTC)\n\nI believe when I first wrote this test I grabbed a Unix timestamp, accidentally had it offset by PST (-8 hours), then calculated the EOD time (which came out to [Unix time 0] + [PST offset of 8 hours]).",
+      "parentUuid": "1e9aa8b2_1795ae75",
       "range": {
         "startLine": 281,
         "startChar": 39,
