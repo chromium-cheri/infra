@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc539fd9_cf3a8a94",
+        "filename": "appengine/monorail/sitewide/test/userprofile_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-04T19:35:46Z",
+      "side": 1,
+      "message": "\u003e Trailing newlines.\n\u003e To disable, add: # pylint: disable\u003dtrailing-newlines\n\nPlease Fix",
+      "parentUuid": "dbdb4813_f9f28255",
+      "revId": "77159d6dad6bee38303c35f47195c5fac9e96584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6ee844_45008047",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-04T19:35:46Z",
+      "side": 1,
+      "message": "Linked?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "77159d6dad6bee38303c35f47195c5fac9e96584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
