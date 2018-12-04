@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a29c8b48_cf5a4701",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-04T19:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c45323d_b6653bcc",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "be6796d98812d34b66688b50c1153c9f67909885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "577cc2ff_ce335851",
         "filename": "appengine/findit/model/flake/analysis/data_point.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "be6796d98812d34b66688b50c1153c9f67909885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f64eb58_8668e58f",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-04T19:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577cc2ff_ce335851",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "be6796d98812d34b66688b50c1153c9f67909885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
