@@ -20,6 +20,24 @@
     },
     {
       "key": {
+        "uuid": "636350d1_0b9ee803",
+        "filename": "appengine/monorail/sitewide/test/userprofile_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-04T20:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc539fd9_cf3a8a94",
+      "revId": "77159d6dad6bee38303c35f47195c5fac9e96584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be6ee844_45008047",
         "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
         "patchSetId": 1
@@ -40,6 +58,30 @@
       "revId": "77159d6dad6bee38303c35f47195c5fac9e96584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f98576_c96b2ea5",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-04T20:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6ee844_45008047",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "77159d6dad6bee38303c35f47195c5fac9e96584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
