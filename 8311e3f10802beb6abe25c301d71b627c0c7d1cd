@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39f3f8e4_c29b2290",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-04T22:36:10Z",
+      "side": 1,
+      "message": "nitty nit: HTTPError() \u0027cause I like it that way.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "8311e3f10802beb6abe25c301d71b627c0c7d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6e1bfd_36835a3e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-04T22:36:10Z",
+      "side": 1,
+      "message": "why named error? named errors should pretty much be only used if you\u0027re modifying it in a defer()ed function.",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "8311e3f10802beb6abe25c301d71b627c0c7d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
