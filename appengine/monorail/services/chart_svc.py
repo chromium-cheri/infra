@@ -81,14 +81,13 @@ class ChartService(object):
       1. A dict of {'2nd dimension or "total"': number of occurences}.
       2. A list of any unsupported query conditions in query.
     """
-    if query:
-      project_config = services.config.GetProjectConfig(cnxn,
-          project.project_id)
-      try:
-        query_left_joins, query_where, unsupported_conds = self._QueryToWhere(
-            cnxn, services, project_config, query, canned_query, project)
-      except ast2select.NoPossibleResults:
-        return {}, ['Invalid query.']
+    project_config = services.config.GetProjectConfig(cnxn,
+        project.project_id)
+    try:
+      query_left_joins, query_where, unsupported_conds = self._QueryToWhere(
+          cnxn, services, project_config, query, canned_query, project)
+    except ast2select.NoPossibleResults:
+      return {}, ['Invalid query.']
 
     else:
       unsupported_conds = []
@@ -120,7 +119,6 @@ class ChartService(object):
       ('IssueSnapshot.period_start <= %s', [unixtime]),
       ('IssueSnapshot.period_end > %s', [unixtime]),
       ('IssueSnapshot.project_id = %s', [project.project_id]),
-      ('IssueSnapshot.is_open = %s', [True]),
       ('Issue.is_spam = %s', [False]),
       ('Issue.deleted = %s', [False]),
     ]
