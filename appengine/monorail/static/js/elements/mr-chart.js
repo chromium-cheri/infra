@@ -120,10 +120,12 @@ export default class MrChart extends HTMLElement {
     return new Promise((resolve, reject) => {
       const params = MrChart.getSearchParams();
       const query = params.get('q');
+      const cannedQuery = params.get('can');
       const message = {
         timestamp: timestamp,
         projectName: this.projectName,
         query: query,
+        cannedQuery: cannedQuery,
       };
       const callPromise = this.prpcClient.call('monorail.Issues',
           'IssueSnapshot', message);

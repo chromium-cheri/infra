@@ -353,8 +353,9 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       project = we.GetProjectByName(request.project_name)
       results, unsupported_fields = we.SnapshotCountsQuery(
-          project, request.timestamp, request.group_by, request.label_prefix,
-          request.query, canned_query)
+          project, request.timestamp, request.group_by,
+          label_prefix=request.label_prefix, query=request.query,
+          canned_query=canned_query)
 
     snapshot_counts = [
       issues_pb2.IssueSnapshotCount(dimension=key, count=result)

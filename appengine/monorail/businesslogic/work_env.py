@@ -1169,7 +1169,6 @@ class WorkEnv(object):
       2. A list of any unsupported query conditions in query.
     """
     # This returns counts of viewable issues.
-
     with self.mc.profiler.Phase('querying snapshot counts'):
       return self.services.chart.QueryIssueSnapshots(
         self.mc.cnxn, self.services, timestamp, self.mc.auth.effective_ids,
