@@ -21,6 +21,7 @@ import (
 
 	"infra/appengine/qscheduler-swarming/app/config"
 	"infra/appengine/qscheduler-swarming/app/frontend"
+	"infra/appengine/qscheduler-swarming/app/cron"
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -39,6 +40,7 @@ func init() {
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, mwBase)
+	cron.InstallHandlers(r, mwBase)
 
 	config.SetupValidation()
 
