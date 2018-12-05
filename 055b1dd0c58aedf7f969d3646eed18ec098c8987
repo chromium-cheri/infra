@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d765c7fa_24c396fe",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T18:32:32Z",
+      "side": 0,
+      "message": "It looks like we lost the logic that treats comments from banned users as deleted.   Were you planning on adding that back some other way?",
+      "revId": "055b1dd0c58aedf7f969d3646eed18ec098c8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

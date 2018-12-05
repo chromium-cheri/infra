@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6738856_de446ff0",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T18:32:32Z",
+      "side": 1,
+      "message": "Too faint.   Eventually this should be under a vertical \"...\" menu.  For now, just make it more visible, like #888 as the most faint text color we should ever use for anything.",
+      "revId": "295d04fc7cb55c209a9361d522495694f87e84c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e1b239_4d4f4fbc",
         "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
         "patchSetId": 7
