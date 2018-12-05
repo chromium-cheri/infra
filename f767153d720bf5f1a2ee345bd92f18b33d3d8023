@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f8da8bb_c1c2fe50",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-05T02:17:10Z",
+      "side": 1,
+      "message": "Noticed this needs to be hidden when there\u0027s no dropdown to display (i.e. logged-out state). TODO",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
