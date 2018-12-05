@@ -65,7 +65,7 @@ class RotaShiftCurrent extends LitElement {
   }
 
   async sendJSON() {
-    fixComments();
+    this.fixComments();
     try {
       const res = await fetch('shiftsupdate', {
         method: 'POST',
@@ -83,12 +83,19 @@ class RotaShiftCurrent extends LitElement {
     }
   }
 
+  setMember(splitIdx, shiftIdx, oncallIdx) {
+    this.shifts.SplitShifts[splitIdx].Shifts[shiftIdx].OnCall[oncallIdx].Email =
+      this.shadowRoot.getElementById(
+        `shiftMember_${splitIdx}_${shiftIdx}_${oncallIdx}`).value;
+  }
+
   selectOnCallers(splitIdx, shiftIdx, shift, members) {
     if (!shift.OnCall) {
       return;
     }
     return shift.OnCall.map((oncall, oncallIdx) => html`
-    <select name="shiftMember">
+    <select id="shiftMember_${splitIdx}_${shiftIdx}_${oncallIdx}"
+      @change=${() => this.setMember(splitIdx, shiftIdx, oncallIdx)}>
       <option value="${oncall.Email}">${oncall.Email}</option>
       ${members.map((o) => html`<option value=${o}>${o}</option>`)}
     </select>
