@@ -23,6 +23,30 @@
       "revId": "0eed0af1c04db41e2e68f825fe9c88b37ad2ab26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4159479_fd1375f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-05T20:47:39Z",
+      "side": 1,
+      "message": "Ack, fixed in https://chromium-review.googlesource.com/c/infra/infra/+/1361678/1/go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+      "parentUuid": "43209fde_228d765b",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "0eed0af1c04db41e2e68f825fe9c88b37ad2ab26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
