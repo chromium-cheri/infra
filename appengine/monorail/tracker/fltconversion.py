@@ -109,12 +109,16 @@ QUERY_MAP = {
     'default':
     'Type=Launch Rollout-Type=Default OS=Windows,Mac,Linux,Android,iOS',
     'finch': 'Type=Launch Rollout-Type=Finch OS=Windows,Mac,Linux,Android,iOS',
-    'os': 'Type=Launch OS=Chrome -OS=Windows,Mac,Linux,Android,iOS'}
+    'os': 'Type=Launch OS=Chrome -OS=Windows,Mac,Linux,Android,iOS'
+    ' Rollout-Type=Default',
+    'os-finch': 'Type=Launch OS=Chrome -OS=Windows,Mac,Linux,Android,iOS'
+    ' Rollout-Type=Finch'}
 
 TEMPLATE_MAP = {
     'default': 'Chrome Launch - Default',
     'finch': 'Chrome Launch - Experimental',
     'os': 'Chrome OS Launch',
+    'os-finch': 'Chrome OS Launch - Experimental',
 }
 
 ProjectInfo = collections.namedtuple(
@@ -197,18 +201,26 @@ class FLTConvertTask(jsonfeed.InternalTask):
       m_labels_re = BROWSER_M_LABELS_RE
       label_channel_to_phase_id = {
           phase.name.lower(): phase.phase_id for phase in issue.phases}
-      if [l.lower() for l in issue.labels if
-          l.lower().startswith('os-')] == ['os-chrome']:  # OS only launch
+      if ([l for l in issue.labels if l.startswith('OS-')] == ['OS-Chrome'] and
+          'Rollout-Type-Default' in issue.labels):  # OS default launch
         approval_names = os_approval_names
-        approvals_to_labels = OS_APPROVALS_TO_LABELS
         m_labels_re = OS_M_LABELS_RE
+        approvals_to_labels = OS_APPROVALS_TO_LABELS
         label_channel_to_phase_id = {'stable': phase.phase_id for
                                      phase in issue.phases
                                      if phase.name.lower() == 'branch'}
         if not all(phase.name.lower() in ['feature freeze', 'branch']
                    for phase in issue.phases):
           problems.append((
-              issue.local_id, 'incorrect phases for OS only launch.'))
+              issue.local_id, 'incorrect phases for OS default launch.'))
+      elif ([l for l in issue.labels if l.startswith('OS-')] == ['OS-Chrome']
+            and 'Rollout-Type-Finch' in issue.labels):  # OS finch launch
+        approvals_to_labels = OS_APPROVALS_TO_LABELS
+        approval_names = browser_approval_names
+        if not all (phase.name.lower() in ['beta', 'stable-exp', 'stable-full']
+                    for phase in issue.phases):
+            problems.append((
+                issue.local_id, 'incorrect phases for OS finch launch.'))
       elif 'Rollout-Type-Default' in issue.labels:  # Browser default launch
         if not all(phase.name.lower() in ['beta', 'stable']
                    for phase in issue.phases):
@@ -222,7 +234,7 @@ class FLTConvertTask(jsonfeed.InternalTask):
       else:
         problems.append((
             issue.local_id,
-            'no rollout-type and not OS-only; should not have been converted'))
+            'no rollout-type; should not have been converted'))
 
       # Check approval_values
       for av in issue.approval_values:
@@ -365,9 +377,10 @@ class FLTConvertTask(jsonfeed.InternalTask):
     template_name = TEMPLATE_MAP.get(launch)
     assert q and template_name, 'bad launch type: %s' % launch
 
+    # OS_APPROVALS_TO_LABELS is the only config constant os-finch shares with os
     phase_map = OS_PHASE_MAP if launch == 'os' else BROWSER_PHASE_MAP
     approvals_to_labels = (
-        OS_APPROVALS_TO_LABELS if launch == 'os'
+        OS_APPROVALS_TO_LABELS if launch in ['os', 'os-finch']
         else BROWSER_APPROVALS_TO_LABELS)
     m_labels_re = OS_M_LABELS_RE if launch == 'os' else BROWSER_M_LABELS_RE
 
@@ -385,7 +398,7 @@ class FLTConvertTask(jsonfeed.InternalTask):
         'no approvals or phases in %s' % template_name)
     assert all(phase.name.lower() in phase_map.keys() for phase in phases), (
         'one or more phases not recognized')
-    if launch in ['finch', 'os']:
+    if launch in ['finch', 'os', 'os-finch']:
       assert all(
           av.status is tracker_pb2.ApprovalStatus.NEEDS_REVIEW
           for av in approval_values
