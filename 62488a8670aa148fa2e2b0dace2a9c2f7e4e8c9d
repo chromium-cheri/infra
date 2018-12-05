@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "656c4120_403ba24b",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-05T00:33:39Z",
+      "side": 1,
+      "message": "the issue not the issue_id, right?",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc525aa_0ff4823d",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-05T00:33:39Z",
+      "side": 1,
+      "message": "IIRC, if not set indexed\u003dFalse, the field should be indexed by default. You can double check.",
+      "range": {
+        "startLine": 42,
+        "startChar": 55,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5cbcf9b_948ddb93",
         "filename": "appengine/findit/model/flake/flake_issue.py",
         "patchSetId": 2
@@ -20,6 +66,23 @@
         "endLine": 48,
         "endChar": 28
       },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfd985e_3b5ab01e",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-05T00:33:39Z",
+      "side": 1,
+      "message": "It just occurred to me, do we need privacy review or clean-up policy for this field? Since it\u0027s user name. \n\n+stgao@ for this.",
       "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
