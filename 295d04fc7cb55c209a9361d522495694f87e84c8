@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87e1b239_4d4f4fbc",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-05T01:07:17Z",
+      "side": 1,
+      "message": "Random comment: I believe delete is actually a reserved word in JavaScript. It seems to still work fine here, but it does feel a bit odd for me to use it freely. Feel free to do with this information what you will.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "295d04fc7cb55c209a9361d522495694f87e84c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
