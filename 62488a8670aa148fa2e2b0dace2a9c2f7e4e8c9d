@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5cbcf9b_948ddb93",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-05T00:15:06Z",
+      "side": 1,
+      "message": "\u003e \"assiged\" is a possible misspelling of \"assigned\".\n\nPlease Fix",
+      "parentUuid": "e50a084e_eedd373e",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
