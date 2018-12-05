@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "717e2d98_9e2848e4",
+        "filename": "crdx/chopsui/chops-signin-aware.html",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-05T01:52:33Z",
+      "side": 1,
+      "message": "Since some Polymer 2 apps use Vulcanize without any changes to make it work with later JavaScript versions, async/await could potentially cause compatability issues. For a shared component, I think we should consider switching this to promises for now. (Using async/await with lit-element/Webpack should be fine in the future)",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "9b5fd164f0bcf1c4d4a6551bbdbce36145e49443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8159bd_f8afc874",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-05T01:52:33Z",
+      "side": 1,
+      "message": "FYI (no action required): In isolation I\u0027m not against the idea of using raw dom manipulation to create web components templates for simple components, but there are a few arguments long-term I think for using lit-html even for small web components: \n\n- To be more consistent and to encourage consistency. ie: components we create are likely to be copied and pasted by other developers as \"examples\" of how to write frontend. \n- With DOM manipulation, script injection can be hard to fully avoid (ie: innerHTML, setting attributes directly can be dangerous). Although small components have less surface to secure, I\u0027d definitely feel a lot more at ease systemically solving these sorts of problems. \n- I think even in small components templating can help with readability. \n\nSo eventually, it\u0027s possible we might want to rewrite this in lit-html once things get more settled. But in the short-term, especially with lit-html not yet security reviewed, I think this is fine.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "9b5fd164f0bcf1c4d4a6551bbdbce36145e49443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
