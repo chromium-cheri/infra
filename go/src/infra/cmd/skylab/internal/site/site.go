@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/grpc/prpc"
 )
 
@@ -51,6 +52,15 @@ var DefaultAuthOptions = auth.Options{
 	ClientID:     "446450136466-2hr92jrq8e6i4tnsa56b52vacp7t3936.apps.googleusercontent.com",
 	ClientSecret: "uBfbay2KCy9t4QveJ-dOqHtp",
 	SecretsDir:   SecretsDir(),
+	Scopes:       []string{auth.OAuthScopeEmail},
+}
+
+// WithGerritScope returns the default auth options used by this toolset for
+// subcommands that need gerrit OAuth 2.0 scopes.
+func WithGerritScope(auth.Options) auth.Options {
+	o := DefaultAuthOptions
+	o.Scopes = append(o.Scopes, gitiles.OAuthScope)
+	return o
 }
 
 // DefaultPRPCOptions is used for PRPC clients.  If it is nil, the
