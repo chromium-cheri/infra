@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2cba2992_d4825682",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-05T01:23:42Z",
+      "side": 1,
+      "message": "yes the actual monorail issue. updated the comment.",
+      "parentUuid": "656c4120_403ba24b",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecc525aa_0ff4823d",
         "filename": "appengine/findit/model/flake/flake_issue.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58df545a_8b2059a9",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-05T01:23:42Z",
+      "side": 1,
+      "message": "Yes, I think this one is indexed by default. I think I\u0027ll keep indexed\u003dTrue since it\u0027s hard to remember which properties are and aren\u0027t indexed by default.",
+      "parentUuid": "ecc525aa_0ff4823d",
+      "range": {
+        "startLine": 42,
+        "startChar": 55,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -72,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "86adf86a_bccaa32f",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-05T01:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5cbcf9b_948ddb93",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfd985e_3b5ab01e",
         "filename": "appengine/findit/model/flake/flake_issue.py",
         "patchSetId": 2
@@ -83,6 +155,24 @@
       "writtenOn": "2018-12-05T00:33:39Z",
       "side": 1,
       "message": "It just occurred to me, do we need privacy review or clean-up policy for this field? Since it\u0027s user name. \n\n+stgao@ for this.",
+      "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8998d0b1_0c4ac3de",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-05T01:23:42Z",
+      "side": 1,
+      "message": "good point, I\u0027ll assign him to be the reviewer after your lgtm",
+      "parentUuid": "dcfd985e_3b5ab01e",
       "revId": "62488a8670aa148fa2e2b0dace2a9c2f7e4e8c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
