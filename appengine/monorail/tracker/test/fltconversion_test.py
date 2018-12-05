@@ -269,8 +269,7 @@ class FLTConvertTask(unittest.TestCase):
         tracker_pb2.FieldValue(field_id=8, int_value=71, phase_id=2),
     ]
 
-    self.issue2.labels.extend(
-        ['Rollout-Type-Finch'])
+    self.issue2.labels.extend(['Rollout-Type-Finch'])
     self.issue2.phases = [tracker_pb2.Phase(name='Beta', phase_id=1),
                           tracker_pb2.Phase(name='Stable-Full', phase_id=2),
                           tracker_pb2.Phase(name='Stable-Exp', phase_id=3)]
@@ -290,6 +289,7 @@ class FLTConvertTask(unittest.TestCase):
         tracker_bizobj.MakeFieldValue(5, None, None, 111L, None, None, False),
         ]
 
+    self.issue3.labels.extend(['Rollout-Type-Default'])
     self.issue3.phases = [tracker_pb2.Phase(name='Feature Freeze', phase_id=4),
                           tracker_pb2.Phase(name='Branch', phase_id=5)]
     self.issue3.approval_values = [
@@ -304,7 +304,8 @@ class FLTConvertTask(unittest.TestCase):
         tracker_bizobj.MakeFieldValue(4, None, None, 111L, None, None, False)
     ]
 
-    # problem = incorrect phases for OS only launch
+    self.issue4.labels.extend(['Rollout-Type-Default'])
+    # problem = incorrect phases for OS default launch
     self.issue4.phases = [tracker_pb2.Phase(name='Branch', phase_id=5),
                           tracker_pb2.Phase(name='Stable', phase_id=2)]
     # problem = approval ChromeOS-UX has status 'NEEDS_REVIEW'
@@ -356,7 +357,7 @@ class FLTConvertTask(unittest.TestCase):
         'issue 2: no phase field for label Launch-M-Approved-70-Beta',
         'issue 3: missing a field for TL',
         'issue 3: no phase field for label Launch-M-Target-70-Stable',
-                'issue 4: incorrect phases for OS only launch.',
+                'issue 4: incorrect phases for OS default launch.',
         'issue 4: approval ChromeOS-UX has status \'NEEDS_REVIEW\' for '
         'label value Yes'
     ]
