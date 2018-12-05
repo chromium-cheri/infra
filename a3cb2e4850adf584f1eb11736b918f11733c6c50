@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37335616_f8c4cac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-05T00:33:33Z",
+      "side": 1,
+      "message": "What\u0027s the motivation behind this change? Please add something to future CLs or the bugs, I think it will make it easier to understand the whole picture.",
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59c9d8b_7cb87396",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-05T00:33:33Z",
+      "side": 1,
+      "message": "Maybe move this to be right below builder_name? From larger scope to smaller ones.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6e8de4_b0095e8a",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-05T00:33:33Z",
+      "side": 1,
+      "message": "I\u0027d explicitly mention that this method saves the entity to ndb.",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd44dbc7_eeeebd0a",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-05T00:33:33Z",
+      "side": 1,
+      "message": "Use self.key.id() instead?",
+      "range": {
+        "startLine": 169,
+        "startChar": 36,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
