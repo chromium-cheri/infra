@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "eb0a3091_3b68b785",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-05T19:44:09Z",
+      "side": 1,
+      "message": "Ack\n\nI meant does `apiruntime.runtime` have a way of checking whether the API is available or not?",
+      "parentUuid": "c22d6e66_ac4dfdf2",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "b77fa9380211d18b3f48cb492542c4ab6505e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6774bfd4_c12882fe",
         "filename": "appengine_module/gae_ts_mon/handlers.py",
         "patchSetId": 5
