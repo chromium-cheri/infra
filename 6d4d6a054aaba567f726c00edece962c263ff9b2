@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e62ed170_b8cc43a3",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "Good point.  I was following an old habit.  Please check that I am doing it the way that you had in mind.",
+      "parentUuid": "11a2ba4c_5c38852e",
+      "range": {
+        "startLine": 1601,
+        "startChar": 4,
+        "endLine": 1601,
+        "endChar": 25
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b27aea1_d8c20978",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-04T19:29:33Z",
       "side": 1,
       "message": "I know there are users with different @google.com and @webrtc.org accounts (and maybe this happens too with @chromium.org accounts).\ne.g. niklas.enbom@webrtc.org -\u003e niklase@google.com",
+      "range": {
+        "startLine": 1303,
+        "startChar": 9,
+        "endLine": 1303,
+        "endChar": 38
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d0ccd9_601497cd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "The linked accounts feature can support them, I just don\u0027t want to open up the self-serve linkage request workflow too much at first.  I\u0027m thinking that we could focus on the x@google.com -\u003e x@chromium.org use case first, and then open it up to more accounts later.  For non-matching accounts, we may need a site admin to do the linkage, or at least approve it.",
+      "parentUuid": "9b27aea1_d8c20978",
       "range": {
         "startLine": 1303,
         "startChar": 9,
@@ -84,6 +132,42 @@
     },
     {
       "key": {
+        "uuid": "52af8bbc_06f72708",
+        "filename": "appengine/monorail/services/test/user_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e19aebc_0a2c041d",
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af1769f2_ac61969c",
+        "filename": "appengine/monorail/services/test/user_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dcb9384_2b014c74",
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "486b91b0_b0a18cbb",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 1
@@ -107,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "4995b328_384d0a48",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "Good point.  I rewrote that method and added comments to clarify.",
+      "parentUuid": "486b91b0_b0a18cbb",
+      "range": {
+        "startLine": 542,
+        "startChar": 6,
+        "endLine": 542,
+        "endChar": 29
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffb4a840_1af7bbd6",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 1
@@ -118,6 +226,30 @@
       "writtenOn": "2018-12-04T19:29:33Z",
       "side": 1,
       "message": "Wouldn\u0027t it be better to have a set of domains that can be linked to each other?\nOr maybe a set of domains that can be linked to \u0027google.com\u0027 accounts (and vice versa).",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87334d7b_2ca44155",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-05T21:25:21Z",
+      "side": 1,
+      "message": "That could be simpler, but I don\u0027t think that we should always assume bidirectional choice is allowed.  Right now our policy is that people can use whatever account they want, but up until this year it would have been that the chromium.org account should always be the parent.  If we eventually open this up to gmail.com, that might be child-only.",
+      "parentUuid": "ffb4a840_1af7bbd6",
       "range": {
         "startLine": 103,
         "startChar": 0,
