@@ -16,6 +16,24 @@
       "revId": "055b1dd0c58aedf7f969d3646eed18ec098c8987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd97bc8e_1c85cfd3",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:18:13Z",
+      "side": 0,
+      "message": "Good point.\nI think we\u0027d need to make another pRPC request for all commenters and see which of them are banned. Or maybe include them in the comment proto response?",
+      "parentUuid": "d765c7fa_24c396fe",
+      "revId": "055b1dd0c58aedf7f969d3646eed18ec098c8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
