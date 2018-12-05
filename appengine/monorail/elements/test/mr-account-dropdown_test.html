@@ -1,0 +1,36 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/js/elements/mr-account-dropdown.js"></script>
+
+<test-fixture id="basic">
+  <template>
+    <mr-account-dropdown></mr-account-dropdown>
+  </template>
+</test-fixture>
+
+<script type="module">
+suite('MrAccountDropdown', () => {
+  let element;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+      tokenExpiresSec: 0,
+      app_version: 'rutabaga-version',
+    };
+    element = fixture('basic');
+  });
+
+  test('displays all correct links', () => {
+    const html = element.shadowRoot.innerHTML;
+    assert.include(html, 'Switch accounts');
+    assert.include(html, 'Profile');
+    assert.include(html, 'Updates');
+    assert.include(html, 'Settings');
+    assert.include(html, 'Saved queries');
+    assert.include(html, 'Hotlists');
+    assert.include(html, 'Sign out');
+  });
+
+});
+</script>
