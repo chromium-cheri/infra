@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "3bce15c1_afb69692",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-05T21:48:27Z",
+      "side": 1,
+      "message": "As discussed offline, here are my reasons to propose not update culprit.flake_issue_key when merge happens:\n1. Flake is linking to original flake issue, and use flake_issue.merge_destination_key to get the most up-to-date issue. We should keep things consistent.\n2. In this way, in the cron job of updating flake_issues, we don\u0027t need update culprits.\n\nAlthough in a rare case, if culprit links to a closed flake_issue, we need to update culprit to make it points to the new flake_issue.",
+      "parentUuid": "878bfe1c_1965cd69",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a97870b9_eafc7051",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 3
