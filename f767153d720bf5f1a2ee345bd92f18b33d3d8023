@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "034ffde1_e53daad2",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-05T20:25:32Z",
+      "side": 1,
+      "message": "Still feel really weird about spreading this innerHTML pattern, but I think the warning does help.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f8da8bb_c1c2fe50",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
@@ -13,6 +36,30 @@
       "writtenOn": "2018-12-05T02:17:10Z",
       "side": 1,
       "message": "Noticed this needs to be hidden when there\u0027s no dropdown to display (i.e. logged-out state). TODO",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176b01c2_85dc1c42",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-05T20:25:32Z",
+      "side": 1,
+      "message": "I think it would be good to add that before deploying this to users. It\u0027s a little confusing to see the arrow when logged out since there\u0027s no menu. \n\nRelated-ish: this code feels reasonably complex despite being just one line. In a world without iron-icon, I wonder if we should consider making a similar web component to allow us to easily use material design icons. It\u0027d be nice to handle things like resizing and coloring the icons as well. \n\nAnother alternative is that we could consider making it a standard to use the icon font provided by MD ( https://google.github.io/material-design-icons/#icon-font-for-the-web ) though it\u0027s not clear to me how including that font in shared components should work.",
+      "parentUuid": "8f8da8bb_c1c2fe50",
       "range": {
         "startLine": 151,
         "startChar": 8,
