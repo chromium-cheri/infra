@@ -1,0 +1,84 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/js/elements/mr-dropdown.js"></script>
+
+<test-fixture id="basic">
+  <template>
+    <mr-dropdown></mr-dropdown>
+  </template>
+</test-fixture>
+
+<script type="module">
+suite('MrDropdown', () => {
+  let element;
+
+  setup(() => {
+    window.CS_env = {
+      token: 'rutabaga-token',
+      tokenExpiresSec: 0,
+      app_version: 'rutabaga-version',
+    };
+    element = fixture('basic');
+  });
+
+  suite('anchorClicked', () => {
+    test('default behavior is to toggle()', () => {
+      sinon.stub(element, 'toggle')
+      element.anchorClicked();
+      sinon.assert.calledOnce(element.toggle);
+      element.toggle.restore();
+    });
+  });
+
+  suite('getDisplayText', () => {
+    test('default behavior returns an empty string', () => {
+      const actual = element.getDisplayText();
+      assert.equal(actual, '');
+    });
+  });
+
+  suite('getItems', () => {
+    test('default behavior returns an empty array', () => {
+      const actual = element.getItems();
+      assert.deepEqual(actual, []);
+    });
+  });
+
+  suite('toggle', () => {
+    test('opens when closed', () => {
+      element.toggle();
+      assert.equal(element.getAttribute('opened'), 'opened');
+    });
+
+    test('closes when opened', () => {
+      element.setAttribute('opened', 'opened');
+      element.toggle();
+      assert.isNull(element.getAttribute('opened'));
+    });
+  });
+
+  suite('menuIsOpen', () => {
+    test('returns open when open', () => {
+      element.setAttribute('opened', 'opened');
+      assert.isTrue(element.menuIsOpen());
+    });
+
+    test('returns closed when closed', () => {
+      assert.isFalse(element.menuIsOpen());
+    });
+  });
+
+  suite('openMenu and closeMenu', () => {
+    test('sets and removes the open attribute', () => {
+      element.openMenu();
+      assert.equal(element.getAttribute('opened'), 'opened');
+
+      element.closeMenu();
+      assert.isNull(element.getAttribute('opened'));
+
+      element.openMenu();
+      assert.equal(element.getAttribute('opened'), 'opened');
+    });
+  });
+});
+</script>
