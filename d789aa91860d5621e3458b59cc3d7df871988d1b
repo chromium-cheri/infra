@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "840c7085_6be25d8b",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:58:47Z",
+      "side": 1,
+      "message": "I was thinking about something like\n\n  @patch(\u0027settings.linkable_domains\u0027, {\u0027example.com\u0027: [\u0027other.com\u0027]})\n\nAnd not setting settings.linkable_domains in the function body.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 2,
+        "endLine": 1585,
+        "endChar": 45
+      },
+      "revId": "d789aa91860d5621e3458b59cc3d7df871988d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb139e4_f324af6a",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:58:47Z",
+      "side": 1,
+      "message": "Child",
+      "range": {
+        "startLine": 552,
+        "startChar": 39,
+        "endLine": 552,
+        "endChar": 45
+      },
+      "revId": "d789aa91860d5621e3458b59cc3d7df871988d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

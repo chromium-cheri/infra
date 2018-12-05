@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "262a992b_2e9814a7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:58:47Z",
+      "side": 1,
+      "message": "Ack.\nCould you add that as a comment/TODO?",
+      "parentUuid": "e4d0ccd9_601497cd",
+      "range": {
+        "startLine": 1303,
+        "startChar": 9,
+        "endLine": 1303,
+        "endChar": 38
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dcb9384_2b014c74",
         "filename": "appengine/monorail/services/test/user_svc_test.py",
         "patchSetId": 1
@@ -215,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "1a585ec2_dd579904",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:58:47Z",
+      "side": 1,
+      "message": "Thanks, it is much clearer!",
+      "parentUuid": "4995b328_384d0a48",
+      "range": {
+        "startLine": 542,
+        "startChar": 6,
+        "endLine": 542,
+        "endChar": 29
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffb4a840_1af7bbd6",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 1
@@ -259,6 +307,30 @@
       "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d66ce7a6_ad92b8f7",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-05T21:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87334d7b_2ca44155",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "6d4d6a054aaba567f726c00edece962c263ff9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
