@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f11c0633_0dbbcb34",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-06T21:27:56Z",
+      "side": 1,
+      "message": "ShadowDOM intentionally retargets events to look like they\u0027re coming from the host element. ie: https://www.html5rocks.com/en/tutorials/webcomponents/shadowdom-301/#toc-events \n\nThere might be differences because this is a native web component instead of a Polymer component, but in chops-dialog, I implemented close on outside click logic like this:  https://cs.chromium.org/chromium/infra/crdx/chopsui/chops-dialog.html?l\u003d127",
+      "parentUuid": "9d24c871_ffe9c86c",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "034ffde1_e53daad2",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
@@ -69,6 +93,29 @@
       "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d8fb1cd_8a19b8cc",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-06T21:27:56Z",
+      "side": 1,
+      "message": "Is this still relevant? I think iron-icon is gone though it would be nice to sitll have the new version of the icon colored grey.",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -179,6 +226,30 @@
       "side": 1,
       "message": "\u003e We have the icon font available for the whole app, so we should be able to use it here.\n\nGot it, will do.",
       "parentUuid": "49e0c32b_d85a9602",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b68367_a00ee2e8",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-06T21:27:56Z",
+      "side": 1,
+      "message": "I think it should be fine to just use the icon font. \n\nFor packaging icons in shared components in the future (thinking of this here because I think mr-dropdown should eventually become a shared dropdown component of some sort once we work out how to bet generalize it), if we use Google\u0027s CDN link for fetching the icon font, we could have any component that needs the icon font include its own link to the font, and the browser should be smart enough to know to only fetch it once.",
+      "parentUuid": "88f1b7dd_72eb7c2a",
       "range": {
         "startLine": 151,
         "startChar": 8,
