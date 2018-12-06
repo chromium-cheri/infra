@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "903323f5_89c3f79e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T01:06:38Z",
+      "side": 1,
+      "message": "Awesome, that is cleaner.  I had thought that it would be too long to look nice on the @patch() line, but it fits.",
+      "parentUuid": "840c7085_6be25d8b",
+      "range": {
+        "startLine": 1585,
+        "startChar": 2,
+        "endLine": 1585,
+        "endChar": 45
+      },
+      "revId": "d789aa91860d5621e3458b59cc3d7df871988d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bb139e4_f324af6a",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d789aa91860d5621e3458b59cc3d7df871988d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbbe6b13_f77614c8",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T01:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb139e4_f324af6a",
+      "range": {
+        "startLine": 552,
+        "startChar": 39,
+        "endLine": 552,
+        "endChar": 45
+      },
+      "revId": "d789aa91860d5621e3458b59cc3d7df871988d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
