@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9216624e_b1eae206",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/balance-pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T02:03:58Z",
+      "side": 0,
+      "message": "I think that at least in the interim, we may need a manual balance pool command.  Does ensure healthy satisfy all of our current use cases? We currently still need the deputy to resize pools and such.",
+      "revId": "689d5a9b6353620bc67a5cf3fe5ab2715cb5e523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
