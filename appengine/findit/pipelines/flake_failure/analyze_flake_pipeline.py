@@ -193,12 +193,6 @@ class AnalyzeFlakePipeline(GeneratorPipeline):
                   analysis_urlsafe_key=analysis.key.urlsafe(),
                   build_key=build_key))
 
-          # Update bug with result.
-          yield UpdateMonorailBugPipeline(
-              self.CreateInputObjectInstance(
-                  UpdateMonorailBugInput,
-                  analysis_urlsafe_key=analysis_urlsafe_key))
-
           # Update culprit code review.
           yield NotifyCulpritPipeline(
               self.CreateInputObjectInstance(
