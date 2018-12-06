@@ -330,10 +330,12 @@ class MonorailApi(remote.Service):
               'The issue %s:%d does not have comment %d.' %
               (mar.project_name, request.issueId, request.commentId))
 
-      if not permissions.CanDelete(
-          mar.auth.user_id, mar.auth.effective_ids, mar.perms,
-          issue_comment.deleted_by, issue_comment.user_id, mar.project,
-          permissions.GetRestrictions(issue), mar.granted_perms):
+      perms = permissions.UpdateIssuePermissions(
+          mar.perms, mar.project, issue, mar.auth.effective_ids,
+          granted_perms=mar.granted_perms)
+      can_delete_comment = permissions.CanDeleteComment(
+          self._services, mar.cnxn, issue_comment, mar.auth.user_id, perms)
+      if not can_delete_comment:
         raise permissions.PermissionException(
               'User is not allowed to %s the comment %d of issue %s:%d' %
               (action_name, request.commentId, mar.project_name,
@@ -576,10 +578,11 @@ class MonorailApi(remote.Service):
           comment.user_id, send_email=True, old_owner_id=old_owner_id,
           comment_id=comment.id)
 
-    can_delete = permissions.CanDelete(
-      mar.auth.user_id, mar.auth.effective_ids, mar.perms,
-      comment.deleted_by, comment.user_id, mar.project,
-      permissions.GetRestrictions(issue), granted_perms=mar.granted_perms)
+    perms = permissions.UpdateIssuePermissions(
+        mar.perms, mar.project, issue, mar.auth.effective_ids,
+        granted_perms=mar.granted_perms)
+    can_delete_comment = permissions.CanDeleteComment(
+        self._services, mar.cnxn, comment, mar.auth.user_id, perms)
     return api_pb2_v1.IssuesCommentsInsertResponse(
         id=seq,
         kind='monorail#issueComment',
@@ -589,7 +592,7 @@ class MonorailApi(remote.Service):
         published=datetime.datetime.fromtimestamp(comment.timestamp),
         updates=api_pb2_v1_helpers.convert_amendments(
             issue, comment.amendments, mar, self._services),
-        canDelete=can_delete)
+        canDelete=can_delete_comment)
 
   @monorail_api_method(
       api_pb2_v1.ISSUES_COMMENTS_LIST_REQUEST_RESOURCE_CONTAINER,
@@ -736,10 +739,11 @@ class MonorailApi(remote.Service):
           issue.issue_id, approval.approval_id,
           framework_helpers.GetHostPort(), comment.id, send_email=True)
 
-    can_delete = permissions.CanDelete(
-        mar.auth.user_id, mar.auth.effective_ids, mar.perms,
-        comment.deleted_by, comment.user_id, mar.project,
-        permissions.GetRestrictions(issue), granted_perms=mar.granted_perms)
+    perms = permissions.UpdateIssuePermissions(
+        mar.perms, mar.project, issue, mar.auth.effective_ids,
+        granted_perms=mar.granted_perms)
+    can_delete_comment = permissions.CanDeleteComment(
+        self._services, mar.cnxn, comment, mar.auth.user_id, perms)
     return api_pb2_v1.ApprovalsCommentsInsertResponse(
         id=seq,
         kind='monorail#approvalComment',
@@ -749,7 +753,7 @@ class MonorailApi(remote.Service):
         published=datetime.datetime.fromtimestamp(comment.timestamp),
         approvalUpdates=api_pb2_v1_helpers.convert_approval_amendments(
             comment.amendments, mar, self._services),
-        canDelete=can_delete)
+        canDelete=can_delete_comment)
 
   @monorail_api_method(
       api_pb2_v1.USERS_GET_REQUEST_RESOURCE_CONTAINER,

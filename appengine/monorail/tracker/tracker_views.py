@@ -356,6 +356,7 @@ class IssueCommentView(template_helpers.PBProxy):
                        (self.creator and self.creator.banned))
     self.can_delete = False
     if mr.auth.user_id and mr.project:
+      # TODO(ehmaldonado): Use UpdateIssuePermissions and CanDeleteComment.
       # TODO(jrobbins): pass through config, then I can do:
       # granted_perms = tracker_bizobj.GetGrantedPerms(
       # issue, mr.auth.effective_ids, config)

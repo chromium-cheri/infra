@@ -39,11 +39,11 @@ class IssueOriginal(servlet.Servlet):
 
     can_view_inbound_message = self.CheckPerm(
         mr, permissions.VIEW_INBOUND_MESSAGES, art=issue)
-    can_delete = permissions.CanDelete(
-        mr.auth.user_id, mr.auth.effective_ids, mr.perms,
-        comment.deleted_by, comment.user_id,
-        mr.project, permissions.GetRestrictions(issue))
-    if not can_view_inbound_message and not can_delete:
+    perms = permissions.UpdateIssuePermissions(
+        mr.perms, mr.project, issue, mr.auth.effective_ids)
+    can_view_comment = permissions.CanViewComment(
+        self.services, mr.cnxn, comment, mr.auth.user_id, perms)
+    if not can_view_inbound_message and not can_view_comment:
       raise permissions.PermissionException(
           'Only project members may view original email text')
 

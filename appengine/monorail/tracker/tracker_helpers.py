@@ -855,13 +855,14 @@ def GetAttachmentIfAllowed(mr, services):
     raise permissions.PermissionException('Cannot view attachment\'s issue')
 
   comment = services.issue.GetComment(mr.cnxn, cid)
-  can_delete = False
+  can_view_comment = False
   if mr.auth.user_id and mr.project:
-    can_delete = permissions.CanDelete(
-        mr.auth.user_id, mr.auth.effective_ids, mr.perms,
-        comment.deleted_by, comment.user_id, mr.project,
-        permissions.GetRestrictions(issue), granted_perms=granted_perms)
-  if comment.deleted_by and not can_delete:
+    perms = permissions.UpdateIssuePermissions(
+        mr.perms, mr.project, issue, mr.auth.effective_ids,
+        granted_perms=granted_perms)
+    can_view_comment = permissions.CanViewComment(
+        self.services, mr.cnxn, comment, mr.auth.user_id, perms)
+  if not can_view_comment:
     raise permissions.PermissionException('Cannot view attachment\'s comment')
 
   return attachment, issue

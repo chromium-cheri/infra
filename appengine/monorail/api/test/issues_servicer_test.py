@@ -546,10 +546,12 @@ class IssuesServicerTest(unittest.TestCase):
   def testDeleteComment_Normal(self):
     """An authorized user can delete and undelete a comment."""
     comment_1 = tracker_pb2.IssueComment(
-        project_id=789, issue_id=self.issue_1.issue_id, content='one')
+        project_id=789, issue_id=self.issue_1.issue_id, content='one',
+        user_id=333L)
     self.services.issue.TestAddComment(comment_1, 1)
     comment_2 = tracker_pb2.IssueComment(
-        project_id=789, issue_id=self.issue_1.issue_id, content='two')
+        project_id=789, issue_id=self.issue_1.issue_id, content='two',
+        user_id=333L)
     self.services.issue.TestAddComment(comment_2, 1)
 
     # Delete a comment.
@@ -576,7 +578,8 @@ class IssuesServicerTest(unittest.TestCase):
   def testDeleteComment_Denied(self, fake_softdeletecomment):
     """An unauthorized user cannot delete a comment."""
     comment_1 = tracker_pb2.IssueComment(
-        project_id=789, issue_id=self.issue_1.issue_id, content='one')
+        project_id=789, user_id=111L, issue_id=self.issue_1.issue_id,
+        content='one')
     self.services.issue.TestAddComment(comment_1, 1)
 
     request = issues_pb2.DeleteCommentRequest(

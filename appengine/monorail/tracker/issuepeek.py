@@ -67,7 +67,7 @@ class IssuePeek(servlet.Servlet):
       comments = we.ListIssueComments(issue)
 
     descriptions, visible_comments, cmnt_pagination = PaginateComments(
-        mr, issue, comments, config)
+        mr, self.services, issue, comments, config)
 
     with mr.profiler.Phase('making user proxies'):
       involved_user_ids = tracker_bizobj.UsersInvolvedInIssues([issue])
@@ -306,7 +306,7 @@ class IssuePeek(servlet.Servlet):
         ts=int(time.time()))
 
 
-def PaginateComments(mr, issue, issuecomment_list, config):
+def PaginateComments(mr, services, issue, issuecomment_list, config):
   """Filter and paginate the IssueComment PBs for the given issue.
 
   Unlike most pagination, this one starts at the end of the whole
@@ -337,14 +337,14 @@ def PaginateComments(mr, issue, issuecomment_list, config):
       [comment for comment in issuecomment_list[1:] if comment.is_description])
   comments = issuecomment_list[1:]
   allowed_comments = []
-  restrictions = permissions.GetRestrictions(issue)
   granted_perms = tracker_bizobj.GetGrantedPerms(
       issue, mr.auth.effective_ids, config)
+  perms = permissions.UpdateIssuePermissions(
+      mr.perms, mr.project, issue, mr.auth.effective_ids, granted_perms)
   for c in comments:
-    can_delete = permissions.CanDelete(
-        mr.auth.user_id, mr.auth.effective_ids, mr.perms, c.deleted_by,
-        c.user_id, mr.project, restrictions, granted_perms=granted_perms)
-    if can_delete or not c.deleted_by:
+    can_view = permissions.CanViewComment(
+        services, mr.cnxn, c, mr.auth.user_id, perms)
+    if can_view:
       allowed_comments.append(c)
 
   pagination_url = '%s?id=%d' % (urls.ISSUE_DETAIL, issue.local_id)

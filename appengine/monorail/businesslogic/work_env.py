@@ -108,29 +108,23 @@ class WorkEnv(object):
     config = self.GetProjectConfig(issue.project_id)
     granted_perms = tracker_bizobj.GetGrantedPerms(
         issue, self.mc.auth.effective_ids, config)
-    permit_view = permissions.CanViewIssue(
-        self.mc.auth.effective_ids, self.mc.perms, project, issue,
-        allow_viewing_deleted=allow_viewing_deleted,
-        granted_perms=granted_perms)
-    return project, granted_perms, permit_view
+    perms = permissions.UpdateIssuePermissions(
+        self.mc.perms, project, issue, self.mc.auth.effective_ids,
+        granted_perms)
+    return perms, perms.HasPerm(permissions.VIEW, None, None, [])
 
   def _AssertUserCanViewIssue(self, issue, allow_viewing_deleted=False):
     """Make sure the user may view the issue."""
-    project, granted_perms, permit_view = self._UserCanViewIssue(
-        issue, allow_viewing_deleted)
+    perms, permit_view = self._UserCanViewIssue(issue, allow_viewing_deleted)
     if not permit_view:
       raise permissions.PermissionException(
           'User is not allowed to view this issue')
-    return project, granted_perms
+    return perms
 
   def _UserCanUsePermInIssue(self, issue, perm):
     """Test if the user may use perm on the given issue."""
-    project, granted_perms = self._AssertUserCanViewIssue(
-        issue, allow_viewing_deleted=True)
-    permitted = self.mc.perms.CanUsePerm(
-        perm, self.mc.auth.effective_ids, project,
-        permissions.GetRestrictions(issue), granted_perms=granted_perms)
-    return permitted
+    perms = self._AssertUserCanViewIssue(issue, allow_viewing_deleted=True)
+    return perms.HasPerm(perm, None, None, [])
 
   def _AssertPermInIssue(self, issue, perm):
     """Make sure the user may use perm on the given issue."""
@@ -140,12 +134,9 @@ class WorkEnv(object):
         'User lacks permission %r in issue' % perm)
 
   def _AssertUserCanDeleteComment(self, issue, comment):
-    project, granted_perms = self._AssertUserCanViewIssue(
-        issue, allow_viewing_deleted=True)
-    permitted = permissions.CanDelete(
-        self.mc.auth.user_id, self.mc.auth.effective_ids, self.mc.perms,
-        comment.deleted_by, comment.user_id, project,
-        permissions.GetRestrictions(issue), granted_perms=granted_perms)
+    perms = self._AssertUserCanViewIssue(issue, allow_viewing_deleted=True)
+    permitted = permissions.CanDeleteComment(
+        self.services, self.mc.cnxn, comment, self.mc.auth.user_id, perms)
     if not permitted:
       raise permissions.PermissionException('Cannot delete comment')
 

@@ -683,6 +683,47 @@ def CanDelete(logged_in_user_id, effective_ids, perms, deleted_by_user_id,
   return False
 
 
+def CanDeleteComment(services, cnxn, comment, user_id, perms):
+  # User is not logged in or has no permissions.
+  if not user_id or not perms:
+    return False
+
+  # Nobody can un-delete comments by banned users or spam comments (which should
+  # be un-flagged instead)
+  user = services.user.GetUser(cnxn, comment.user_id)
+  if user.banned or comment.is_spam:
+    return False
+
+  # Site admin or project owners can delete any comment.
+  permit_delete_any = perms.HasPerm(DELETE_ANY, None, None, [])
+  if permit_delete_any:
+    return True
+
+  # Users cannot undelete unless they deleted.
+  if comment.deleted_by and comment.deleted_by != user_id:
+    return False
+
+  # Users can delete their own items.
+  permit_delete_own = perms.HasPerm(DELETE_OWN, None, None, [])
+  if permit_delete_own and comment.user_id == user_id:
+    return True
+
+  return False
+
+
+def CanViewComment(services, cnxn, comment, user_id, perms):
+  user = services.user.GetUser(cnxn, comment.user_id)
+  if user.banned:
+    return False
+
+  if comment.is_spam:
+    return perms.HasPerm(VERDICT_SPAM, None, None, [])
+  
+  if comment.deleted_by:
+    return CanDeleteComment(services, cnxn, comment, user_id, perms)
+
+  return True
+
 def CanView(effective_ids, perms, project, restrictions, granted_perms=None):
   """Checks if user has permission to view an issue."""
   return perms.CanUsePerm(
