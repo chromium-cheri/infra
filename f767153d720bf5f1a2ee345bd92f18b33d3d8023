@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9d24c871_ffe9c86c",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-06T19:13:41Z",
+      "side": 1,
+      "message": "This is currently not working on Polymer pages. No matter where I click, event.target is always \u003cmr-approval-page\u003e... have you ever seen anything like this? Will keep debugging.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "034ffde1_e53daad2",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
@@ -13,6 +36,30 @@
       "writtenOn": "2018-12-05T20:25:32Z",
       "side": 1,
       "message": "Still feel really weird about spreading this innerHTML pattern, but I think the warning does help.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66e027d3_7e7f7d98",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-06T19:13:41Z",
+      "side": 1,
+      "message": "Yeah I agree, one alternative would be to write these out as \u003ctemplates\u003e in our normal HTML and grab them by ID here. As a downside it would decouple this module\u0027s code. As an upside, aside from reducing the potential of misuse, theoretically it would be more performant since the template would already be parsed (not that it matters at that scale).",
+      "parentUuid": "034ffde1_e53daad2",
       "range": {
         "startLine": 89,
         "startChar": 4,
@@ -83,6 +130,30 @@
       "writtenOn": "2018-12-06T18:43:54Z",
       "side": 1,
       "message": "We have the icon font available for the whole app, so we should be able to use it here.",
+      "parentUuid": "176b01c2_85dc1c42",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e0c32b_d85a9602",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-06T19:13:41Z",
+      "side": 1,
+      "message": "\u003e I think it would be good to add that before deploying this to users.\n\nThat\u0027s what I meant, sorry I wasn\u0027t clear about that\n\n\u003e Related-ish: this code feels reasonably complex despite being just one line. In a world without iron-icon, I wonder if we should consider making a similar web component to allow us to easily use material design icons. It\u0027d be nice to handle things like resizing and coloring the icons as well. \n\nYes I agree, this is a bit hacky being just copy-pasted from iron-icon. Creating a new component just for this icon feels a little heavyweight, would you be alright if I left a TODO here summing up this thread?",
       "parentUuid": "176b01c2_85dc1c42",
       "range": {
         "startLine": 151,
