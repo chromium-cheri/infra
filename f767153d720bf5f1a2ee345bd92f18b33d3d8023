@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "06149209_cf76b474",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-06T21:57:24Z",
+      "side": 1,
+      "message": "When adding event listener to window, make sure to remove the listeners when the element is disconnected. You can use disconnectedCallback. For similar semantics, I like to add the same listeners to connectedCallback instead of the constructor as well.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d24c871_ffe9c86c",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
