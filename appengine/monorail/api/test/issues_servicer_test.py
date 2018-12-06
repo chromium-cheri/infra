@@ -784,7 +784,7 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual(123, response.snapshot_count[0].count)
     self.assertEqual(0, len(response.unsupported_field))
     mockSnapshotCountsQuery.assert_called_once_with(self.project, 1531334109,
-        '', '', '', None)
+      '', query=None, canned_query=None, label_prefix='')
 
   @patch('businesslogic.work_env.WorkEnv.SnapshotCountsQuery')
   def testSnapshotCounts_GroupByLabel(self, mockSnapshotCountsQuery):
@@ -810,7 +810,8 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual(1, len(response.unsupported_field))
     self.assertEqual('rutabaga', response.unsupported_field[0])
     mockSnapshotCountsQuery.assert_called_once_with(self.project, 1531334109,
-        'label', 'Type', 'rutabaga:rutabaga', None)
+        'label', label_prefix='Type', query='rutabaga:rutabaga',
+        canned_query=None)
 
   @patch('businesslogic.work_env.WorkEnv.SnapshotCountsQuery')
   def testSnapshotCounts_GroupByComponent(self, mockSnapshotCountsQuery):
@@ -834,7 +835,8 @@ class IssuesServicerTest(unittest.TestCase):
     self.assertEqual(1, len(response.unsupported_field))
     self.assertEqual('rutabaga', response.unsupported_field[0])
     mockSnapshotCountsQuery.assert_called_once_with(self.project, 1531334109,
-        'component', '', 'rutabaga:rutabaga', 'is:open')
+        'component', label_prefix='', query='rutabaga:rutabaga',
+        canned_query='is:open')
 
   def AddField(self, name, field_type_str):
     kwargs = {
