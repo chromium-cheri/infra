@@ -34,6 +34,24 @@
       "revId": "055b1dd0c58aedf7f969d3646eed18ec098c8987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266479dc_daa02c58",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T18:18:24Z",
+      "side": 0,
+      "message": "I think it should be in the comment proto response.",
+      "parentUuid": "fd97bc8e_1c85cfd3",
+      "revId": "055b1dd0c58aedf7f969d3646eed18ec098c8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
