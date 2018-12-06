@@ -34,6 +34,24 @@
       "revId": "689d5a9b6353620bc67a5cf3fe5ab2715cb5e523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d0d108_250dc2d8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/balance-pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 0,
+      "message": "I think all automated (not hand edited) inventory changes should go through crosskylabadmin.\n\nThere will always be the hand-edit, commit push option, but for many users using automated edit tools I think it\u0027s more convenient to use crosskylabadmin than to clone/edit/push/review/chump a commit.",
+      "parentUuid": "e89fdd44_e9658a16",
+      "revId": "689d5a9b6353620bc67a5cf3fe5ab2715cb5e523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

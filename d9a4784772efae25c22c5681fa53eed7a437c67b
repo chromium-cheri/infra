@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fdabb0c2_bbc0e132",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "done?",
+      "parentUuid": "8923306d_98e9a1e2",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59c532b7_daab2464",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -140,6 +164,30 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcfc62b_8358c432",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "\u003e Also balance-pool currently uses spare, so sticking to spare.\n\nAck\n\nHowever grammatically it should be spares pool (pool of spares), not spare pool (pool of spare).",
+      "parentUuid": "389f24c5_a7e6a948",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "58f78d2d_77e77e7d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "I want to push this.  First of all, context should ALWAYS be ctx, just like Python always uses self in methods.\n\nConsistency creates readability.  Someone used to the code base expects it and readability is harmed if consistency is broken.\n\nAs a reader not familiar with this code, eph as a variable name is hard to process.  I don\u0027t really care that it refers to an ensurePoolHealthyRun object, whatever the heck that is, I only care that it refers to this subcommand.  I am not going to know or care that eph is the ensurePoolHealthyRun, rhr is the repairHostRun, rpr is the resizePoolRun, etc.  This doesn\u0027t improve readability.  They\u0027re all just subcommands to me.\n\nIf you really want a different varname, maybe cmd (although I would still favor being consistent with the rest of the codebase).",
+      "parentUuid": "9559a0de_204210bb",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8fbe41c_5f5dae24",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -225,6 +297,30 @@
       "side": 1,
       "message": "I think you mean Run not innerRun in the comment.\n\nThe reason this is here is because the handling of errors returned from parseArgs vs from innerRun is different. When parseArgs fails, we want to print usage. When innerRun fails, we don\u0027t.\n\nThink of it this way: parseArgs is part of command line flag parsing (which happens before Run() is called) while innerRun is the implementation.\nI can rename innerRun() to execute(), or runCommand(), if you think that\u0027ll help.",
       "parentUuid": "c8fbe41c_5f5dae24",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c014de73_b2863a7d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "\u003e When parseArgs fails, we want to print usage. When innerRun fails, we don\u0027t.\n\nI suggest something like\n\nhttps://github.com/darkfeline/animanager-go/blob/master/internal/cmd/common.go#L37\n\nBasically, add some way for errors to request custom user-friendly messages.\n\nThen, add a UsageError type/value that prints the usage.\n\nThis will be useful in general/long term to allow printing user-friendly messages that escape main while having a switch to print verbose errors.",
+      "parentUuid": "f8233353_b628955c",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -313,6 +409,24 @@
       "side": 1,
       "message": "The header should be printed before the RPC call so that any errors reported get the benefit of the header.\n\nChanged leading vs trailing newlines.",
       "parentUuid": "75bae360_e7b7fa3a",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aa7da2_356c2649",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "ack, but stdout and stderr should tolerate being redirected",
+      "parentUuid": "18a68e23_85d52059",
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -542,6 +656,30 @@
     },
     {
       "key": {
+        "uuid": "f2858828_1e76fc36",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8f18ba6_c9ff42aa",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a455fad8_21b88cc2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -571,6 +709,24 @@
       "side": 1,
       "message": "URL missing is not the same as dryrun. \nA non-dryrun call can result in no url in case of errors.\nIn case of dryrun, there will never be a URL (The CL isn\u0027t even generated).\n\nSo, remind user in dryrun that all changes are only recommendations.\nAnd only print a URL if one is returned.",
       "parentUuid": "a455fad8_21b88cc2",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4baa4df5_923ef671",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-06T20:39:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e915554_07a0cd9d",
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
