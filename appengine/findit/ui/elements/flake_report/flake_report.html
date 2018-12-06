@@ -1,5 +1,7 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
-
+<link rel="import" href="/bower_components/paper-tabs/paper-tabs.html">
+<link rel="import" href="/bower_components/iron-pages/iron-pages.html">
+<link rel="import" href="/ui/elements/flake_report/top_components.html">
 
 <dom-module id="flake-report">
   <template>
@@ -14,7 +16,7 @@
         white-space: nowrap;
       }
 
-      .main-header {
+      .main-header, #plain-tabs {
         color: #FFF;
         background-color: #4285F4;
       }
@@ -44,8 +46,18 @@
         background-color: #FFF;
       }
 
+      #plain-tabs {
+        width: 96%;
+        font-size: 16px;
+      }
+
+      paper-tabs paper-tab.iron-selected {
+        color: #ffff8d;
+        font-size: 18px;
+      }
+
     </style>
-    <table width="95%">
+    <table width="96%">
       <tr>
         <th class="main-header">Component</th>
         <th class="main-header">Flaky Test Count</th>
@@ -55,27 +67,26 @@
         <th class="main-header">Total Flake Occurrences</th>
       </tr>
       <tr>
-          <th class="sub-header">Total</th>
-          <td><b>[[total_report.test_count]]</b></td>
-          <td><b>[[total_report.bug_count]]</b></td>
-          <td><b>[[total_report.cl_counts.cq_false_rejection]]</b></td>
-          <td><b>[[total_report.cl_counts.total]]</b></td>
-          <td><b>[[total_report.occurrence_counts.total]]</b></td>
+          <th width="16%" class="sub-header">Total</th>
+          <td width="16%"><b>[[total_report.test_count]]</b></td>
+          <td width="16%"><b>[[total_report.bug_count]]</b></td>
+          <td width="16%"><b>[[total_report.cl_counts.cq_false_rejection]]</b></td>
+          <td width="16%"><b>[[total_report.cl_counts.total]]</b></td>
+          <td width="16%"><b>[[total_report.occurrence_counts.total]]</b></td>
       </tr>
-      <tr>
-        <th class="sub-header" colspan="6">Top Components with the most [[_getRankBy(rank_by)]]</th>
-      </tr>
-      <template is="dom-repeat" items="[[top_components]]" as="component">
-        <tr>
-          <th class="sub-header"><a target="_blank" href="flake/component-report?component=[[component.id]]">[[component.id]]</a></th>
-          <td>[[component.test_count]]</td>
-          <td>[[component.bug_count]]</td>
-          <td>[[component.cl_counts.cq_false_rejection]]</td>
-          <td>[[component.cl_counts.total]]</td>
-          <td>[[component.occurrence_counts.total]]</td>
-        </tr>
-      </template>
     </table>
+    <paper-tabs id="plain-tabs" selected="{{selected}}">
+      <template is="dom-repeat" items="[[top_components]]">
+        <paper-tab>Top components with the most [[_getRankBy(item.rank_by)]]</paper-tab>
+      </template>
+    </paper-tabs>
+    <iron-pages selected="{{selected}}">
+      <template is="dom-repeat" items="[[top_components]]">
+        <div>
+          <top-components rank_by="{{item.rank_by}}" top_components="{{item.components}}"></top-components>
+        </div>
+      </template>
+    </iron-pages>
   </template>
   <script>
     (function () {
@@ -93,19 +104,20 @@
             type: Array
           },
 
-          rank_by: {
-            type: String
+          selected: {
+            type: Number,
+            value: 0
           }
         },
 
         _getRankBy: function (rank_by) {
            switch(rank_by) {
              case 'bug_count':
-               return 'Flake Bugs';
+               return 'flake bugs';
              case 'false_rejected_cl_count':
-               return 'Distinct Falsely Rejected CLs';
+               return 'distinct falsely rejected CLs';
              default:
-               return 'Flaky Tests';
+               return 'flaky tests';
            }
         }
       });
