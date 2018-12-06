@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2d8d4c3_012643b2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Nack, as below.",
+      "parentUuid": "947f297c_bf79c95c",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e2351b1_ad1ff3bf",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8923306d_98e9a1e2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2351b1_ad1ff3bf",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59c532b7_daab2464",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-06T02:03:58Z",
       "side": 1,
       "message": "I think spares is better, plural since there will be multiple spare DUTs.",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389f24c5_a7e6a948",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Nack. This refers to one pool, spares makes me think there are multiple pools involved. The choice is between: sparepool, sparePool, spare etc.\n\nAlso balance-pool currently uses spare, so sticking to spare.",
+      "parentUuid": "59c532b7_daab2464",
       "range": {
         "startLine": 36,
         "startChar": 35,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9559a0de_204210bb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Nack. I like using a shortening that somehow corresponds to the struct name. Especially c is bad here because context.Context is also often named c (or ctx).\n\nI don\u0027t think consistency in this helps readability and that eph is a better name than c.\nConsistency is not \"most\" important. It\u0027s important when it helps readability. Here, I think it hurts readability.",
+      "parentUuid": "3d628d4b_687fb346",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8fbe41c_5f5dae24",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2018-12-06T02:03:58Z",
       "side": 1,
       "message": "I don\u0027t think this logic should be in innerRun.  Having multiple nested layers of \"main\" makes it hard to conceptualize what steps happen where.  Run should be very thin, just translating from error return to int return and nothing else.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8233353_b628955c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "I think you mean Run not innerRun in the comment.\n\nThe reason this is here is because the handling of errors returned from parseArgs vs from innerRun is different. When parseArgs fails, we want to print usage. When innerRun fails, we don\u0027t.\n\nThink of it this way: parseArgs is part of command line flag parsing (which happens before Run() is called) while innerRun is the implementation.\nI can rename innerRun() to execute(), or runCommand(), if you think that\u0027ll help.",
+      "parentUuid": "c8fbe41c_5f5dae24",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "925d509b_3f8a9b4b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done.\nGood point. I have been dithering between callee-caller annotations myself.\n\nIn fact, from that pov, there is no extra information to be added here.",
+      "parentUuid": "9cb97177_6aaeebf6",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75bae360_e7b7fa3a",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "18a68e23_85d52059",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "The header should be printed before the RPC call so that any errors reported get the benefit of the header.\n\nChanged leading vs trailing newlines.",
+      "parentUuid": "75bae360_e7b7fa3a",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbca35c7_95459777",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -171,6 +333,24 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5e84bb_fe9f79fa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbca35c7_95459777",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "20ab9e05_5608d8d0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done.\n\nNot using tabs. I don\u0027t like mixing spaces and tabs.",
+      "parentUuid": "0c94519e_3493f72f",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93d96fec_46bf4a22",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -217,6 +421,30 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc49842_997630bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "93d96fec_46bf4a22",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "acafaffa_3b1a4abe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Sticking to --\u003e\n\nAlso, sticking with spaces only.",
+      "parentUuid": "b8279537_32872065",
+      "range": {
+        "startLine": 122,
+        "startChar": 24,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "627b4e1b_fc08b415",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -254,6 +506,30 @@
       "writtenOn": "2018-12-06T02:03:58Z",
       "side": 1,
       "message": "two spaces?  Be consistent.\n\nI think you may want a special marker to make individual failures stand out visually:\n\n Failures ...\n   + blah blah blah...\n newline blah blah\n   + blah blah\n   + blah blah\n   + blah blah blah...\n newline blah blah\n\nThe current Go 2 proposal is three dashes so maybe we want that https://go.googlesource.com/proposal/+/master/design/go2draft-error-printing.md",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f18ba6_c9ff42aa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "I like the --- marker, but not applicable here.\n\nReturne failrues are enums (something like NOT_ENOUGH_DUTS)\n\nThe printing here is on a single line \n\n\nFailures encountered: NOT_ENOUGH_DUTS, YOU_ASK_TOO_MUCH\n\n(Fixed the missing \",\")",
+      "parentUuid": "627b4e1b_fc08b415",
       "range": {
         "startLine": 129,
         "startChar": 15,
@@ -283,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "3e915554_07a0cd9d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "URL missing is not the same as dryrun. \nA non-dryrun call can result in no url in case of errors.\nIn case of dryrun, there will never be a URL (The CL isn\u0027t even generated).\n\nSo, remind user in dryrun that all changes are only recommendations.\nAnd only print a URL if one is returned.",
+      "parentUuid": "a455fad8_21b88cc2",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69e5ee1c_487714a0",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -303,6 +597,30 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb5d32b_66ab4e30",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e5ee1c_487714a0",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -329,6 +647,30 @@
     },
     {
       "key": {
+        "uuid": "d70ae5d7_cdbc31e5",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d996dae8_5937014b",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2d6be00_db1a9996",
         "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
         "patchSetId": 3
@@ -343,6 +685,24 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa7b5c4_36f36ab5",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d6be00_db1a9996",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -366,6 +726,30 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ab42c8_132419eb",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-06T17:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98dc1200_201b382d",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
