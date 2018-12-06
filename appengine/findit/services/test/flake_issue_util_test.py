@@ -1090,19 +1090,3 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N)."""
       flake_issue_util, 'SearchOpenIssueIdForFlakyTest', return_value=True)
   def testOpenIssueAlreadyExistsForFlakyTest(self, _):
     self.assertTrue(flake_issue_util.OpenIssueAlreadyExistsForFlakyTest('t'))
-
-  def testGetFlakeIssueDataInconsistent(self):
-    flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=12345)
-    flake_issue.put()
-    flake_issue_key = flake_issue.key
-    flake = Flake.Create(
-        luci_project='chromium',
-        normalized_step_name='step',
-        normalized_test_name='suite.test',
-        test_label_name='*/suite.test/*')
-    flake.flake_issue_key = flake_issue_key
-    flake.put()
-
-    flake_issue_key.delete()
-
-    self.assertIsNone(flake_issue_util.GetFlakeIssue(flake))
