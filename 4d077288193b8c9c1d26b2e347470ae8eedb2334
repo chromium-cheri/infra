@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37af138e_8467006e",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-06T19:10:23Z",
+      "side": 1,
+      "message": "Since I have to land this to test on staging, I can land this early next week after release (need to wait for Shuotao anyway).",
+      "parentUuid": "70ba792d_81ea88b0",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "817465bb_344b82c4",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec12c193_d8772309",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-06T19:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817465bb_344b82c4",
+      "range": {
+        "startLine": 379,
+        "startChar": 30,
+        "endLine": 379,
+        "endChar": 58
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b253c57d_133c4c57",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-06T19:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dba1f47_697d322c",
+      "range": {
+        "startLine": 488,
+        "startChar": 34,
+        "endLine": 488,
+        "endChar": 62
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bed5f75f_85d5e7be",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ed6c78_6f2622c0",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-06T19:10:23Z",
+      "side": 1,
+      "message": "Good point. We can have a separate cleanup CL later.",
+      "parentUuid": "bed5f75f_85d5e7be",
+      "range": {
+        "startLine": 493,
+        "startChar": 30,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
