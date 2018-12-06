@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <title>Coverage for {{project}}</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/common.css">
+  <style>
+    tr:nth-child(even) {
+        background-color: #F2F2F2;
+    }
+  </style>
+  <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+  <link rel="import" href="/ui/elements/findit-app.html">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script>
+    $(function() {
+      document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
+    });
+  </script>
+</head>
+
+<body>
+  <findit-app id="app" page-header="Code Coverage for {{project}}">
+    <div>
+      <table>
+        <tr>
+          <th>Revision</th>
+          <th>Report</th>
+          <th>Region</th>
+          <th>Function</th>
+          <th>Line</th>
+          <th>Data Source</th>
+        </tr>
+
+        <tbody>
+        {% for datum in data %}
+          <tr>
+            <td>
+              <a href="https://crrev.com/{{datum.revision}}">{{datum.commit_position}}</a>
+            </td>
+            <td><a href="./coverage?host={{host}}&project={{project}}&revision={{datum.revision}}&path=//">Tests</a></td>
+            {% for metric in datum.summary_metrics %}
+            <td>
+              {{ '{0:.2f}%'.format(metric.covered*100.0/metric.total) }} ({{metric.covered}}/{{metric.total}})
+            </td>
+            {% endfor %}
+            <td>
+              <a href="https://ci.chromium.org/b/{{datum.build_id}}">Build</a>
+              <a href="{{datum.gs_url}}">Metadata</a>
+              <a href="https://storage.googleapis.com/{{datum.bucket_name}}/{{datum.source_and_report_gs_path}}/index.html">HTML</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </findit-app>
+</body>
