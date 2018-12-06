@@ -16,6 +16,41 @@
       "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9801fff1_110fa63d",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-12-06T20:02:55Z",
+      "side": 1,
+      "message": "I refactored the options to specify a default empty array. ptal?",
+      "parentUuid": "d452f447_ce010f95",
+      "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0dac3b_93cf4d23",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2018-12-06T20:02:55Z",
+      "side": 1,
+      "message": "I removed the focus() and everything seemed ok to me. Remind me why it\u0027s necessary?\nhttps://github.com/GoogleChrome/puppeteer/blob/v1.11.0/docs/api.md#pagefocusselector\nMaybe it should call bringToFront instead?\nhttps://github.com/GoogleChrome/puppeteer/blob/v1.11.0/docs/api.md#pagebringtofront",
+      "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
