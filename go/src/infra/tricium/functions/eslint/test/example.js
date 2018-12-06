@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'foo.js';
+
+'use strict';
+
 // This function is formatted weirdly and
 // also has the wrong indentation.
 var func_var = function (){
