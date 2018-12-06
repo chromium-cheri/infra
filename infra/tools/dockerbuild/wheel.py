@@ -303,6 +303,7 @@ SPECS = {s.spec.tag: s for s in (
         'windows-x64',
       ],
   ),
+  Prebuilt('lxml', '4.2.5', ['manylinux-x86', 'manylinux-x64']),
   SourceOrPrebuilt('MarkupSafe', '1.0', packaged=(),
       only_plat=platform.ALL_LINUX,
   ),
