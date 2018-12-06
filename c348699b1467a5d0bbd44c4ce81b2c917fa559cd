@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcae620f_7edf87b2",
+        "filename": "go/src/infra/tools/led/cmd_edit_isolated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-06T01:01:07Z",
+      "side": 1,
+      "message": "2018",
+      "revId": "c348699b1467a5d0bbd44c4ce81b2c917fa559cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1aee6f_745ced46",
+        "filename": "go/src/infra/tools/led/cmd_edit_isolated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-06T01:01:07Z",
+      "side": 1,
+      "message": "I\u0027m fond of checking for errors, because if there\u0027s a zombie process on Windows, the deletion will silently fail. It\u0027s a bit annoying to implement; you need to use a named argument or more simply move the inner code in a separate function.\n\nBut since you are already using an inner function, you could switch this block with lines 81-85, so then you can move the RemoveAll call to line 152 instead of using defer.",
+      "revId": "c348699b1467a5d0bbd44c4ce81b2c917fa559cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc2a27f_8e83f619",
+        "filename": "go/src/infra/tools/led/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-06T01:01:07Z",
+      "side": 1,
+      "message": "You can bump this higher.",
+      "revId": "c348699b1467a5d0bbd44c4ce81b2c917fa559cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebbc1ce_fe2e4fb6",
+        "filename": "go/src/infra/tools/led/prompt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-06T01:01:07Z",
+      "side": 1,
+      "message": "I guess this is expected that logging at info level is always enabled?",
+      "revId": "c348699b1467a5d0bbd44c4ce81b2c917fa559cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
