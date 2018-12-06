@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70ba792d_81ea88b0",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "It seems that this would take effect on both staging and prod after the code lands and deployed, as I mentioned in the other CL, I\u0027d suggest enable only on staging first and review the results before enabling on prod. If you agree, how do you plan to make this work?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "817465bb_344b82c4",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "I actually liked left side more, which I think it\u0027s more consistent with flake_groups_without_issue, and when I read the code, it\u0027s easier to think of them as a pair, but it\u0027s up to you.",
+      "range": {
+        "startLine": 379,
+        "startChar": 30,
+        "endLine": 379,
+        "endChar": 58
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dba1f47_697d322c",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "FlakeGroupByFlakeIssue?",
+      "range": {
+        "startLine": 488,
+        "startChar": 34,
+        "endLine": 488,
+        "endChar": 62
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed5f75f_85d5e7be",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but I found it a little bit confusing that flake_constants live under services/flake_failure, however, it is used by flake detector.",
+      "range": {
+        "startLine": 493,
+        "startChar": 30,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

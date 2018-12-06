@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "22990851_646fe9bf",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "896ca58c_02071aa0",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18e0b9a8_0d779397",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 3
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "33358aa9_79fc802e",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f18ed81_3830dd7a",
+      "range": {
+        "startLine": 477,
+        "startChar": 30,
+        "endLine": 477,
+        "endChar": 35
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdf31576_d388882c",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 3
@@ -172,6 +220,24 @@
       "side": 1,
       "message": "From current logic I don\u0027t think that\u0027s necessary?",
       "parentUuid": "bdf31576_d388882c",
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e69475_624f1dfb",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "I agree it\u0027s less likely to go wrong, but I\u0027d suggest still asserts just to be safe, but it\u0027s up to you.",
+      "parentUuid": "911a748d_84770063",
       "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -222,6 +288,30 @@
       "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44e3e46f_89abdf26",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "You can double-check, but if I remember correctly, I think when bug creating/updating fails, it raises an Exception instead of returning None, and that\u0027s why CreateBugsForFlakes has the following code:\n\ntry:\n  # create bug\nexcept HttpError as error:\n  logging.warning(\u0027...\u0027)\n\nBut I\u0027m not sure if it\u0027s still the case, I remember the easiest way to test the behavior out by manually create a bug, and then adds a restrict-view label, and then use remote API to try to update it.",
+      "parentUuid": "27276faa_dad9a490",
+      "range": {
+        "startLine": 673,
+        "startChar": 13,
+        "endLine": 673,
+        "endChar": 56
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -401,6 +491,30 @@
       "side": 1,
       "message": "Those cases have been covered by the old tests on ReportFlakesToMonorail",
       "parentUuid": "696cb54d_2a8e8b39",
+      "range": {
+        "startLine": 1287,
+        "startChar": 6,
+        "endLine": 1287,
+        "endChar": 30
+      },
+      "revId": "5d8576a943c1c7622035d5726a7f8fe5bb75a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f1d137_f4ed213d",
+        "filename": "appengine/findit/services/test/flake_issue_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T06:41:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8117bf0e_c8df34ed",
       "range": {
         "startLine": 1287,
         "startChar": 6,
