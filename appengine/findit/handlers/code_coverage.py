@@ -3,8 +3,10 @@
 # found in the LICENSE file.
 """This module is to process the code coverage metadata."""
 
+import collections
 import json
 import logging
+import re
 import zlib
 
 from google.appengine.ext import ndb
@@ -255,12 +257,18 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
   def HandlePost(self):
     """Loads the data from GS bucket, and dumps them into ndb."""
-    payload_json = json.loads(self.request.body)
-    build_id = int(payload_json['build_id'])
+    logging.info('Processing: %s', self.request.path)
+    BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
+    match = BUILD_ID_REGEX.match(self.request.path)
+    if not match:
+      logging.info('Build id not found')
+      return
+
+    build_id = int(match.group(1))
     return self._processCodeCoverageData(build_id)
 
   def HandleGet(self):
-    return self._processCodeCoverageData(int(self.request.get('build_id')))
+    return self.HandlePost()  # For local testing purpose.
 
 
 def _IsServePresubmitCoverageDataEnabled():
@@ -272,6 +280,25 @@ def _IsServePresubmitCoverageDataEnabled():
   # Unless the flag is explicitly set, assuming disabled by default.
   return waterfall_config.GetCodeCoverageSettings().get(
       'serve_presubmit_coverage_data', False)
+
+
+def _GetFileContentFromGS(report, file_path):
+  """Returns the content of the given file in the given report."""
+  bucket_name = report.bucket_name
+  source_and_report_gs_path = report.source_and_report_gs_path
+  gs_url = 'https://storage.googleapis.com/%s/%s/%s' % (
+      bucket_name, source_and_report_gs_path, file_path)
+
+  @Cached(PickledMemCache(), expire_time=48 * 60 * 60)
+  def RetrieveFile(url):
+    logging.info('Fetching file %s', url)
+    status, content, _ = FinditHttpClient().Get(url)
+    if status == 404:
+      return None  # This is not cached.
+    assert status == 200, 'Can not retrieve file: %s' % url
+    return content  # This is cached.
+
+  return RetrieveFile(gs_url)
 
 
 class ServeCodeCoverageData(BaseHandler):
@@ -345,6 +372,7 @@ class ServeCodeCoverageData(BaseHandler):
       }
     elif project:
       logging.info('Servicing coverage data for postsubmit')
+      template = None
       if not revision:
         query = PostsubmitReport.query(
             PostsubmitReport.server_host == host, PostsubmitReport.project ==
@@ -352,72 +380,124 @@ class ServeCodeCoverageData(BaseHandler):
                 -PostsubmitReport.commit_timestamp)
         entities, _, _ = query.fetch_page(100)
         data = [e._to_dict() for e in entities]
+        template = 'coverage/codebase_view.html'
+        data_type = 'codebase'
       else:
-        if data_type in ('dirs', 'files'):
+        key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
+        report = key.get()
+        if not report:
+          return BaseHandler.CreateError('Report record not found', 404)
+
+        template = 'coverage/summary_view.html'
+        if data_type == 'dirs':
           path = path or '//'
         elif data_type == 'components':
           path = path or '>>'
+        else:
+          if path.startswith('//'):  # Need to add path to file entries.
+            path = path[2:]
+          template = 'coverage/file_view.html'
         assert data_type, 'Unknown data_type'
 
         code_revision_index = '%s-%s' % (project, revision)
         entity = CoverageData.Get(host, code_revision_index, data_type, path)
-        data = entity.data if entity else None
+        metadata = entity.data if entity else None
+        data = {
+            'commit_position': report.commit_position,
+            'metadata': metadata,
+        }
+
+        line_to_data = None
+        if data_type == 'files':
+          line_to_data = collections.defaultdict(dict)
+
+          file_content = _GetFileContentFromGS(report, 'coverage/%s' % path)
+          if not file_content:
+            line_to_data[1]['line'] = '!!!!No source code available!!!!'
+          else:
+            file_lines = file_content.splitlines()
+            for i, line in enumerate(file_lines):
+              line_to_data[i + 1]['line'] = line
+              line_to_data[i + 1]['count'] = -1
+
+          for line in metadata['lines']:
+            for i in range(line['first'], line['last'] + 1):
+              line_to_data[i]['count'] = line['count']
+          line_to_data = list(line_to_data.iteritems())
+          line_to_data.sort(key=lambda x: x[0])
+          data['line_to_data'] = line_to_data
+
+          path = '//' + path
+
+
       return {
           'data': {
               'host': host,
               'project': project,
               'revision': revision,
-              'data_type': data_type,
               'path': path,
               'data': data,
-          }
+              'data_type': data_type,
+          },
+          'template': template,
       }
     else:
       return BaseHandler.CreateError('Invalid request', 400)
+
+
+# Url regex to extract:
+#   * postsubmit: the server host, project name, revision, and file.
+#   * presubmit: the server host, change, patchset, build_id and file.
+# These patterns are used so that the html coverage report generated by coverage
+# tools could load resources files like style.css etc via relative paths.
+_URL_REGEX_POSTSUBMIT = re.compile(
+    r'.*/coverage/api/get-coverage-file/'
+    r'(?:host/([^/]+)/project/(.*)/)?revision/([^/]{40})/(.*)')
+_URL_REGEX_PRESUBMIT = re.compile(
+    r'.*/coverage/api/get-coverage-file/'
+    r'(?:host/([^/]+)/)?change/(\d+)/patchset/(\d+)/build/(\d+)/(.*)')
 
 
 class GetCoverageFile(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
-    host = self.request.get('host', 'chromium.googlesource.com')
+    logging.info('Processing %s', self.request.path)
 
-    project = self.request.get('project', 'chromium/src')
-    revision = self.request.get('revision')
-
-    change = self.request.get('change')
-    patchset = self.request.get('patchset')
-    build_id = self.request.get('buildid')
-
-    if project and revision:
+    key = None
+    file_path = None
+    match = _URL_REGEX_POSTSUBMIT.match(self.request.path)
+    if match:
+      host, project, revision, file_path = match.groups()
+      host = host or 'chromium.googlesource.com'
+      project = project or 'chromium/src'
       key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
     else:
-      key = ndb.Key(PresubmitReport,
-                    '%s$%s$%s$%s' % (host, change, patchset, build_id))
+      match = _URL_REGEX_PRESUBMIT.match(self.request.path)
+      if match:
+        host, change, patchset, build_id = match.groups()
+        host = host or 'chromium-review.googlesource.com'
+        key = ndb.Key(PresubmitReport,
+                      '%s$%s$%s$%s' % (host, change, patchset, build_id))
+
+    if not key or not file_path:
+      return BaseHandler.CreateError('Report record not found', 404)
+
     report = key.get()
     if not report:
       return BaseHandler.CreateError('Report record not found', 404)
 
-    file_name = self.request.get('file')
-    is_html = self.request.get('html') == '1'
-    if is_html:
-      file_name = file_name + '.html'
-      content_type = 'text/html'
-    else:
-      content_type = 'text/plain'
+    content_type = 'text/plain'
+    for file_type in ('html', 'css'):
+      if file_path.endswith('.' + file_type):
+        content_type = 'text/%s' % file_type
+        break
 
-    bucket_name = report.bucket_name
-    source_and_report_gs_path = report.source_and_report_gs_path
-    gs_url = 'https://storage.googleapis.com/%s/%s/coverage/%s' % (
-        bucket_name, source_and_report_gs_path, file_name)
+    data = _GetFileContentFromGS(report, file_path)
+    return_code = 200 if data is not None else 404
 
-    @Cached(PickledMemCache(), expire_time=48 * 60 * 60)
-    def RetrieveFile(url):
-      logging.info('Fetching file %s', url)
-      status, content, _ = FinditHttpClient().Get(url)
-      if status == 404:
-        return None  # This is not cached.
-      assert status == 200, 'Can not retrieve file: %s' % url
-      return content  # This is cached.
-
-    return {'data': RetrieveFile(gs_url), 'content_type': content_type}
+    return {
+        'data': data,
+        'return_code': return_code,
+        'content_type': content_type,
+    }

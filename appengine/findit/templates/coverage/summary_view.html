@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <title>Coverage Summary for {{project}} - {{path}}</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/common.css">
+  <style>
+    tr:nth-child(even) {
+        background-color: #F2F2F2;
+    }
+    .low-coverage {
+      background-color: #FFD0D0;
+    }
+    .medium-coverage {
+      background-color: #FFFFF0;
+    }
+    .high-coverage {
+      background-color: #D0FFD0;
+    }
+    tbody tr:hover td, tfoot tr:hover td {
+      background-color: #F5F5F5;
+      border-color: #E4E4E4 !important;
+    }
+  </style>
+  <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+  <link rel="import" href="/ui/elements/findit-app.html">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script>
+    $(function() {
+      document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
+    });
+  </script>
+</head>
+
+<body>
+  <findit-app id="app" page-header="Code Coverage for {{project}}">
+    {% if data_type == 'dirs' %}
+    <div>Current Directory: {{path}}</div>
+    <br>
+    {% elif data_type == 'files' %}
+    <div>File: {{path}}</div>
+    <br>
+    {% endif %}
+    <div>
+      <table>
+        <thead>
+          <tr>
+            {% if data_type == 'components' %}
+            <th>Component</th>
+            {% else %}
+            <th>Path</th>
+            {% endif %}
+            <th>Region</th>
+            <th>Function</th>
+            <th>Line</th>
+          </tr>
+        </thead>
+
+        <tbody>
+        {% for datum in (data.metadata.dirs + data.metadata.files) if datum.summaries[0].total %}
+          <tr>
+            <td><a href="./coverage?host={{host}}&project={{project}}&revision={{revision}}&path={{path}}{{datum.name}}">{{datum.name}}</a></td>
+            {% for metric in datum.summaries %}
+              {% if metric.name not in ('instantiation') %}
+                {% set percentage = metric.covered*100.0/metric.total %}
+                {% if percentage > 99.9999 %}
+                  {% set css_class = 'high-coverage' %}
+                {% elif percentage > 79.9999 %}
+                  {% set css_class = 'medium-coverage' %}
+                {% else %}
+                  {% set css_class = 'low-coverage' %}
+                {% endif %}
+                <td class="{{css_class}}">
+                  {{ '{0:.2f}%'.format(percentage) }} ({{metric.covered}}/{{metric.total}})
+                </td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+
+        {% if data_type == 'dirs' %}
+        <tfoot>
+          <tr>
+            <td>TOTALS</td>
+            {% for metric in data.metadata.summaries %}
+            {% set percentage = metric.covered*100.0/metric.total %}
+            {% if percentage > 99.9999 %}
+              {% set css_class = 'high-coverage' %}
+            {% elif percentage > 79.9999 %}
+              {% set css_class = 'medium-coverage' %}
+            {% else %}
+              {% set css_class = 'low-coverage' %}
+            {% endif %}
+            <td class="{{css_class}}">
+              {{ '{0:.2f}%'.format(percentage) }} ({{metric.covered}}/{{metric.total}})
+            </td>
+            {% endfor %}
+          </tr>
+        </tfoot>
+        {% endif %}
+      </table>
+    </div>
+  </findit-app>
+</body>
