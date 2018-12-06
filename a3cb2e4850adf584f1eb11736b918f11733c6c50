@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e21dc136_dbe28fdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37335616_f8c4cac3",
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b903aeb_fe94ed96",
         "filename": "appengine/findit/model/flake/analysis/data_point.py",
         "patchSetId": 3
@@ -57,6 +75,30 @@
       "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ed3b50_b00338d9",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b903aeb_fe94ed96",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,54 @@
     },
     {
       "key": {
+        "uuid": "b682ba37_33f84666",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59c9d8b_7cb87396",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6228b58c_1caa2a4f",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59c9d8b_7cb87396",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c6e8de4_b0095e8a",
         "filename": "appengine/findit/model/flake/analysis/data_point.py",
         "patchSetId": 3
@@ -106,6 +196,30 @@
     },
     {
       "key": {
+        "uuid": "176ac06a_20c06146",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c6e8de4_b0095e8a",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfac71e_eccd35ac",
         "filename": "appengine/findit/model/flake/analysis/data_point.py",
         "patchSetId": 3
@@ -117,6 +231,30 @@
       "writtenOn": "2018-12-05T18:40:47Z",
       "side": 1,
       "message": "as discussed offline, if given commit position is None, we should use \u0027\u0027 for indexing purpose.",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07b9bea_5781327b",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "commit_position is currently an ndb.IntegerProperty(), which will require a big change across FA to make it a string and necessary conversions.\n\nHow about we keep commit_position an IntegerProperty(), keep it unindexed, but introduce:\n\ncommit \u003d ndb.StringProperty(indexed\u003dTrue)  # or another more informative name, as I feel \u0027commit\u0027 may be slightly too vague.\n\nIf commit_position is available, then commit will be the string version. If it\u0027s not available, commit_position will be None and commit will be \u0027\u0027? This way we can support future projects that may not necessarily use numeric commits.\n\nThoughts before I make the change?",
+      "parentUuid": "dcfac71e_eccd35ac",
       "range": {
         "startLine": 155,
         "startChar": 8,
@@ -173,6 +311,30 @@
       "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177b41f1_ccdaf3cb",
+        "filename": "appengine/findit/model/flake/analysis/data_point.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-06T01:04:00Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "d5776e67_4e9028ca",
+      "range": {
+        "startLine": 169,
+        "startChar": 36,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "a3cb2e4850adf584f1eb11736b918f11733c6c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
