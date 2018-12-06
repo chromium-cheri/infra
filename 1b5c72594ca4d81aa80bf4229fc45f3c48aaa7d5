@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0686ce73_071c5fcf",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T17:23:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer have this method accept a User object that was already loaded by the caller.  This would call GetUser() once for each comment, which could be 100 times.  That should be OK because of caching, but there could be times in the future where we have caching disabled for some reason.  And, logging in the services level will generate a lot of log output.",
+      "revId": "1b5c72594ca4d81aa80bf4229fc45f3c48aaa7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1f80c6_9ad69486",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T17:23:27Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "1b5c72594ca4d81aa80bf4229fc45f3c48aaa7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64283eaa_9dabf4ce",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T17:23:27Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "bb5ff63c_c41a0e50",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 1
+      },
+      "revId": "1b5c72594ca4d81aa80bf4229fc45f3c48aaa7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
