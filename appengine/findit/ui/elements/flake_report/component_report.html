@@ -1,0 +1,74 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+
+<dom-module id="component-report">
+  <template>
+    <style>
+      table {
+        border-collapse: collapse;
+        border: 1px solid gray;
+      }
+
+      table th {
+        padding: 5px;
+        color: #FFF;
+        background-color: #4285F4;
+        white-space: nowrap;
+      }
+      table td {
+        max-width: 0;
+        padding: 2px;
+        padding-right: 10px;
+        height: 30px;
+        vertical-align: top;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      tr:nth-child(odd) {
+        background-color: #E8F0FE;
+      }
+
+      tr:nth-child(even) {
+        background-color: #FFF;
+      }
+
+    </style>
+    <table width="95%">
+      <tr>
+        <th>Report Time</th>
+        <th>Flaky Test Count</th>
+        <th>False Rejected CL Count</th>
+        <th>Total Flake Occurrences</th>
+        <th>Total Impacted CLs</th>
+        <th>Bug Count</th>
+      </tr>
+      <template is="dom-repeat" items="[[component_reports]]" as="report">
+        <tr>
+          <td>[[report.report_time]]</td>
+          <td>[[report.test_count]]</td>
+          <td>[[report.cl_counts.cq_false_rejection]]</td>
+          <td>[[report.occurrence_counts.total]]</td>
+          <td>[[report.cl_counts.total]]</td>
+          <td>[[report.bug_count]]</td>
+        </tr>
+      </template>
+    </table>
+  </template>
+  <script>
+    (function () {
+      "use strict";
+
+      Polymer({
+        is: "component-report",
+        properties: {
+          // A list of component report objects.
+          component_reports: {
+            type: Array
+          },
+        },
+      })
+    })();
+  </script>
+</dom-module>

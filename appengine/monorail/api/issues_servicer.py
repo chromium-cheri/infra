@@ -35,19 +35,23 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
   DESCRIPTION = issues_prpc_pb2.IssuesServiceDescription
 
-  def _GetProjectIssueAndConfig(
-      self, mc, issue_ref, use_cache=True, issue_required=True,
-      view_deleted=False):
+  def _GetProjectIssueAndConfig(self,
+                                mc,
+                                issue_ref,
+                                use_cache=True,
+                                issue_required=True,
+                                view_deleted=False):
     """Get three objects that we need for most requests with an issue_ref."""
     issue = None
     with work_env.WorkEnv(mc, self.services, phase='getting P, I, C') as we:
-      project = we.GetProjectByName(
-          issue_ref.project_name, use_cache=use_cache)
+      project = we.GetProjectByName(issue_ref.project_name, use_cache=use_cache)
       mc.LookupLoggedInUserPerms(project)
       config = we.GetProjectConfig(project.project_id, use_cache=use_cache)
       if issue_required or issue_ref.local_id:
         issue = we.GetIssueByLocalID(
-            project.project_id, issue_ref.local_id, use_cache=use_cache,
+            project.project_id,
+            issue_ref.local_id,
+            use_cache=use_cache,
             allow_viewing_deleted=view_deleted)
     return project, issue, config
 
@@ -73,8 +77,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('converting to response objects'):
       response = issues_pb2.IssueResponse()
-      response.issue.CopyFrom(converters.ConvertIssue(
-          issue, users_by_id, related_refs, config))
+      response.issue.CopyFrom(
+          converters.ConvertIssue(issue, users_by_id, related_refs, config))
 
     return response
 
@@ -84,16 +88,16 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     use_cached_searches = not settings.dev_mode
     with work_env.WorkEnv(mc, self.services) as we:
       start, max_items = converters.IngestPagination(request.pagination)
-      pipeline = we.ListIssues(
-          request.query, request.project_names, mc.auth.user_id,
-          max_items, start, [], request.canned_query or 1,
-          request.group_by_spec, request.sort_spec, use_cached_searches)
+      pipeline = we.ListIssues(request.query, request.project_names,
+                               mc.auth.user_id, max_items, start, [],
+                               request.canned_query or 1, request.group_by_spec,
+                               request.sort_spec, use_cached_searches)
     with mc.profiler.Phase('reveal emails to members'):
       projects = self.services.project.GetProjectsByName(
           mc.cnxn, request.project_names)
       for _, p in projects.iteritems():
-        framework_views.RevealAllEmailsToMembers(
-            mc.auth, p, pipeline.users_by_id)
+        framework_views.RevealAllEmailsToMembers(mc.auth, p,
+                                                 pipeline.users_by_id)
 
     converted_results = []
     with work_env.WorkEnv(mc, self.services) as we:
@@ -104,7 +108,6 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
                                     pipeline.harmonized_config))
     return issues_pb2.ListIssuesResponse(
         issues=converted_results, total_results=len(converted_results))
-
 
   @monorail_servicer.PRPCMethod
   def ListReferencedIssues(self, mc, request):
@@ -119,8 +122,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
         raise exceptions.InputException('Param `local_id` required.')
 
     default_project_name = request.issue_refs[0].project_name
-    ref_tuples = [
-        (ref.project_name, ref.local_id) for ref in request.issue_refs]
+    ref_tuples = [(ref.project_name, ref.local_id) for ref in request.issue_refs
+                 ]
     with work_env.WorkEnv(mc, self.services) as we:
       open_issues, closed_issues = we.ListReferencedIssues(
           ref_tuples, default_project_name)
@@ -137,13 +140,15 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('converting to response objects'):
       converted_open_issues = [
-          converters.ConvertIssue(
-              issue, users_by_id, related_refs, configs[issue.project_id])
-          for issue in open_issues]
+          converters.ConvertIssue(issue, users_by_id, related_refs,
+                                  configs[issue.project_id])
+          for issue in open_issues
+      ]
       converted_closed_issues = [
-          converters.ConvertIssue(
-              issue, users_by_id, related_refs, configs[issue.project_id])
-          for issue in closed_issues]
+          converters.ConvertIssue(issue, users_by_id, related_refs,
+                                  configs[issue.project_id])
+          for issue in closed_issues
+      ]
       response = issues_pb2.ListReferencedIssuesResponse(
           open_refs=converted_open_issues, closed_refs=converted_closed_issues)
 
@@ -157,14 +162,18 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with work_env.WorkEnv(mc, self.services) as we:
       if request.HasField('delta'):
-        delta = converters.IngestIssueDelta(
-            mc.cnxn, self.services, request.delta, config, issue.phases)
+        delta = converters.IngestIssueDelta(mc.cnxn, self.services,
+                                            request.delta, config, issue.phases)
       else:
         delta = tracker_pb2.IssueDelta()  # No changes specified.
       attachments = converters.IngestAttachmentUploads(request.uploads)
       we.UpdateIssue(
-          issue, delta, request.comment_content, send_email=request.send_email,
-          attachments=attachments, is_description=request.is_description)
+          issue,
+          delta,
+          request.comment_content,
+          send_email=request.send_email,
+          attachments=attachments,
+          is_description=request.is_description)
       related_refs = we.GetRelatedIssueRefs([issue])
 
     with mc.profiler.Phase('making user views'):
@@ -175,8 +184,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('converting to response objects'):
       response = issues_pb2.IssueResponse()
-      response.issue.CopyFrom(converters.ConvertIssue(
-          issue, users_by_id, related_refs, config))
+      response.issue.CopyFrom(
+          converters.ConvertIssue(issue, users_by_id, related_refs, config))
 
     return response
 
@@ -222,7 +231,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('making user views'):
       users_involved_in_comments = tracker_bizobj.UsersInvolvedInCommentList(
-         comments)
+          comments)
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, users_involved_in_comments)
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
@@ -238,24 +247,22 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
   def ListActivities(self, mc, request):
     """Return issue activities by a specified user in a response proto."""
     converted_user = converters.IngestUserRef(mc.cnxn, request.user_ref,
-        self.services.user)
+                                              self.services.user)
     user = self.services.user.GetUser(mc.cnxn, converted_user)
     comments = self.services.issue.GetIssueActivity(
         mc.cnxn, user_ids={request.user_ref.user_id})
-    issues = self.services.issue.GetIssues(
-        mc.cnxn, {c.issue_id for c in comments})
-    project_dict = tracker_helpers.GetAllIssueProjects(
-        mc.cnxn, issues, self.services.project)
+    issues = self.services.issue.GetIssues(mc.cnxn,
+                                           {c.issue_id for c in comments})
+    project_dict = tracker_helpers.GetAllIssueProjects(mc.cnxn, issues,
+                                                       self.services.project)
     config_dict = self.services.config.GetProjectConfigs(
         mc.cnxn, project_dict.keys())
     allowed_issues = tracker_helpers.FilterOutNonViewableIssues(
-        mc.auth.effective_ids, user, project_dict,
-        config_dict, issues)
+        mc.auth.effective_ids, user, project_dict, config_dict, issues)
     issue_dict = {issue.issue_id: issue for issue in allowed_issues}
-    comments = [
-        c for c in comments if c.issue_id in issue_dict]
-    users_by_id = framework_views.MakeAllUserViews(
-        mc.cnxn, self.services.user, [request.user_ref.user_id])
+    comments = [c for c in comments if c.issue_id in issue_dict]
+    users_by_id = framework_views.MakeAllUserViews(mc.cnxn, self.services.user,
+                                                   [request.user_ref.user_id])
     for project in project_dict.values():
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
 
@@ -264,15 +271,15 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       for c in comments:
         issue = issue_dict.get(c.issue_id)
         result = converters.ConvertComment(
-            issue, c,
-            users_by_id,
-            config_dict.get(issue.project_id),
-            {c.id: 1} if c.is_description else {},
-            mc.auth.user_id)
+            issue, c, users_by_id, config_dict.get(issue.project_id),
+            {c.id: 1} if c.is_description else {}, mc.auth.user_id)
         converted_comments.append(result)
-      converted_issues = [issue_objects_pb2.IssueSummary(
-          project_name=issue.project_name, local_id=issue.local_id,
-          summary=issue.summary) for issue in allowed_issues]
+      converted_issues = [
+          issue_objects_pb2.IssueSummary(
+              project_name=issue.project_name,
+              local_id=issue.local_id,
+              summary=issue.summary) for issue in allowed_issues
+      ]
       response = issues_pb2.ListActivitiesResponse(
           comments=converted_comments, issue_summaries=converted_issues)
 
@@ -299,8 +306,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
         mc, request.issue_ref, use_cache=False)
 
     with work_env.WorkEnv(mc, self.services) as we:
-      approval_fd = tracker_bizobj.FindFieldDef(
-          request.field_ref.field_name, config)
+      approval_fd = tracker_bizobj.FindFieldDef(request.field_ref.field_name,
+                                                config)
       if not approval_fd:
         raise exceptions.NoSuchFieldDefException()
       if request.HasField('approval_delta'):
@@ -313,17 +320,21 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('updating approval'):
       av, _comment = we.UpdateIssueApproval(
-          issue.issue_id, approval_fd.field_id, approval_delta,
-          request.comment_content, request.is_description,
-          attachments=attachments, send_email=request.send_email)
+          issue.issue_id,
+          approval_fd.field_id,
+          approval_delta,
+          request.comment_content,
+          request.is_description,
+          attachments=attachments,
+          send_email=request.send_email)
 
     with mc.profiler.Phase('converting to response objects'):
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, av.approver_ids, [av.setter_id])
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
       response = issues_pb2.UpdateApprovalResponse()
-      response.approval.CopyFrom(converters.ConvertApproval(
-          av, users_by_id, config))
+      response.approval.CopyFrom(
+          converters.ConvertApproval(av, users_by_id, config))
 
     return response
 
@@ -357,8 +368,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           request.query, canned_query)
 
     snapshot_counts = [
-      issues_pb2.IssueSnapshotCount(dimension=key, count=result)
-      for key, result in results.iteritems()
+        issues_pb2.IssueSnapshotCount(dimension=key, count=result)
+        for key, result in results.iteritems()
     ]
     response = issues_pb2.IssueSnapshotResponse()
     response.snapshot_count.extend(snapshot_counts)
@@ -385,7 +396,11 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with mc.profiler.Phase('initializing proposed_issue'):
       issue_delta = converters.IngestIssueDelta(
-          mc.cnxn, self.services, request.issue_delta, config, None,
+          mc.cnxn,
+          self.services,
+          request.issue_delta,
+          config,
+          None,
           ignore_missing_objects=True)
       proposed_issue = tracker_pb2.Issue(
           project_id=project.project_id,
@@ -402,8 +417,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
         proposed_issue.star_count = existing_issue.star_count
 
     with mc.profiler.Phase('applying rules'):
-      _, traces = filterrules_helpers.ApplyFilterRules(
-          mc.cnxn, self.services, proposed_issue, config)
+      _, traces = filterrules_helpers.ApplyFilterRules(mc.cnxn, self.services,
+                                                       proposed_issue, config)
       logging.info('proposed_issue is now: %r', proposed_issue)
       logging.info('traces are: %r', traces)
 
@@ -436,8 +451,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
         mc, request.issue_ref)
 
     with work_env.WorkEnv(mc, self.services) as we:
-      we.RerankBlockedOnIssues(
-          issue, moved_issue_id, target_issue_id, request.split_above)
+      we.RerankBlockedOnIssues(issue, moved_issue_id, target_issue_id,
+                               request.split_above)
 
     with work_env.WorkEnv(mc, self.services) as we:
       issue = we.GetIssue(issue.issue_id)
@@ -488,9 +503,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       comments = we.ListIssueComments(issue)
       if request.sequence_num >= len(comments):
         raise exceptions.InputException('Invalid sequence number.')
-      we.DeleteAttachment(
-          issue, comments[request.sequence_num], request.attachment_id,
-          request.delete)
+      we.DeleteAttachment(issue, comments[request.sequence_num],
+                          request.attachment_id, request.delete)
 
     result = issues_pb2.DeleteAttachmentResponse()
     return result
@@ -509,8 +523,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       project = we.GetProjectByName(project_name)
       mc.LookupLoggedInUserPerms(project)
 
-      issue_ids = converters.IngestIssueRefs(
-          mc.cnxn, request.issue_refs, self.services)
+      issue_ids = converters.IngestIssueRefs(mc.cnxn, request.issue_refs,
+                                             self.services)
       issues_by_id = we.GetIssuesDict(issue_ids, use_cache=False)
       we.FlagIssues(issues_by_id.values(), request.flag)
 

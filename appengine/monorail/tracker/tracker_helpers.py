@@ -2,7 +2,6 @@
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
-
 """Helper functions and classes used by the Monorail Issue Tracker pages.
 
 This module has functions that are reused in multiple servlets or
@@ -34,7 +33,6 @@ from services import client_config_svc
 from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
-
 
 # HTML input field names for blocked on and blocking issue refs.
 BLOCKED_ON = 'blocked_on'
@@ -72,7 +70,7 @@ SORTABLE_FIELDS = {
     'statusmodified': lambda issue: issue.status_modified_timestamp,
     'componentmodified': lambda issue: issue.component_modified_timestamp,
     'ownerlastvisit': tracker_bizobj.GetOwnerId,  # And postprocessor
-    }
+}
 
 # Some fields take a user ID from the issue and then use that to index
 # into a dictionary of user views, and then get a field of the user view
@@ -82,7 +80,7 @@ SORTABLE_FIELDS_POSTPROCESSORS = {
     'reporter': lambda user_view: user_view.email,
     'cc': lambda user_view: user_view.email,
     'ownerlastvisit': lambda user_view: -user_view.user.last_visit_timestamp,
-    }
+}
 
 # Here are some restriction labels to help people do the most common things
 # that they might want to do with restrictions.
@@ -91,29 +89,29 @@ _FREQUENT_ISSUE_RESTRICTIONS = [
      'Only users who can edit the issue may access it'),
     (permissions.ADD_ISSUE_COMMENT, permissions.EDIT_ISSUE,
      'Only users who can edit the issue may add comments'),
-    ]
+]
 
 # These issue restrictions should be offered as examples whenever the project
 # does not have any custom permissions in use already.
 _EXAMPLE_ISSUE_RESTRICTIONS = [
     (permissions.VIEW, 'CoreTeam',
      'Custom permission CoreTeam is needed to access'),
-    ]
+]
 
 # Namedtuples that hold data parsed from post_data.
-ParsedComponents = collections.namedtuple(
-    'ParsedComponents', 'entered_str, paths, paths_remove')
-ParsedFields = collections.namedtuple(
-    'ParsedFields', 'vals, vals_remove, fields_clear')
+ParsedComponents = collections.namedtuple('ParsedComponents',
+                                          'entered_str, paths, paths_remove')
+ParsedFields = collections.namedtuple('ParsedFields',
+                                      'vals, vals_remove, fields_clear')
 ParsedUsers = collections.namedtuple(
     'ParsedUsers', 'owner_username, owner_id, cc_usernames, '
     'cc_usernames_remove, cc_ids, cc_ids_remove')
-ParsedBlockers = collections.namedtuple(
-    'ParsedBlockers', 'entered_str, iids, dangling_refs')
-ParsedHotlistRef = collections.namedtuple(
-    'ParsedHotlistRef', 'user_email, hotlist_name')
-ParsedHotlists = collections.namedtuple(
-    'ParsedHotlists', 'entered_str, hotlist_refs')
+ParsedBlockers = collections.namedtuple('ParsedBlockers',
+                                        'entered_str, iids, dangling_refs')
+ParsedHotlistRef = collections.namedtuple('ParsedHotlistRef',
+                                          'user_email, hotlist_name')
+ParsedHotlists = collections.namedtuple('ParsedHotlists',
+                                        'entered_str, hotlist_refs')
 ParsedIssue = collections.namedtuple(
     'ParsedIssue', 'summary, comment, is_description, status, users, labels, '
     'labels_remove, components, fields, template_name, attachments, '
@@ -149,25 +147,25 @@ def ParseIssueRequest(cnxn, post_data, services, errors, default_project_name):
 
   comp_paths, comp_paths_remove = _ClassifyPlusMinusItems(
       re.split('[,;\s]+', component_str))
-  parsed_components = ParsedComponents(
-      component_str, comp_paths, comp_paths_remove)
+  parsed_components = ParsedComponents(component_str, comp_paths,
+                                       comp_paths_remove)
   labels, labels_remove = _ClassifyPlusMinusItems(label_strs)
   parsed_fields = _ParseIssueRequestFields(post_data)
   # TODO(jrobbins): change from numbered fields to a multi-valued field.
   attachments = _ParseIssueRequestAttachments(post_data)
   kept_attachments = _ParseIssueRequestKeptAttachments(post_data)
   parsed_users = _ParseIssueRequestUsers(cnxn, post_data, services)
-  parsed_blocked_on = _ParseBlockers(
-      cnxn, post_data, services, errors, default_project_name, BLOCKED_ON)
-  parsed_blocking = _ParseBlockers(
-      cnxn, post_data, services, errors, default_project_name, BLOCKING)
+  parsed_blocked_on = _ParseBlockers(cnxn, post_data, services, errors,
+                                     default_project_name, BLOCKED_ON)
+  parsed_blocking = _ParseBlockers(cnxn, post_data, services, errors,
+                                   default_project_name, BLOCKING)
   parsed_hotlists = _ParseHotlists(post_data)
 
-  parsed_issue = ParsedIssue(
-      summary, comment, is_description, status, parsed_users, labels,
-      labels_remove, parsed_components, parsed_fields, template_name,
-      attachments, kept_attachments, parsed_blocked_on, parsed_blocking,
-      parsed_hotlists)
+  parsed_issue = ParsedIssue(summary, comment, is_description, status,
+                             parsed_users, labels, labels_remove,
+                             parsed_components, parsed_fields, template_name,
+                             attachments, kept_attachments, parsed_blocked_on,
+                             parsed_blocking, parsed_hotlists)
   return parsed_issue
 
 
@@ -186,8 +184,9 @@ def MarkupDescriptionOnInput(content, tmpl_text):
   tmpl_lines = [pl.strip() for pl in tmpl_lines if pl.strip()]
 
   entered_lines = content.split('\n')
-  marked_lines = [_MarkupDescriptionLineOnInput(line, tmpl_lines)
-                  for line in entered_lines]
+  marked_lines = [
+      _MarkupDescriptionLineOnInput(line, tmpl_lines) for line in entered_lines
+  ]
   return '\n'.join(marked_lines)
 
 
@@ -282,9 +281,9 @@ def _ParseIssueRequestAttachments(post_data):
         item.filename = item.filename[item.filename.rindex('\\') + 1:]
       if not item.filename:
         continue  # Skip any FILE fields that were not filled in.
-      attachments.append((
-          item.filename, item.value,
-          filecontent.GuessContentTypeFromFilename(item.filename)))
+      attachments.append(
+          (item.filename, item.value,
+           filecontent.GuessContentTypeFromFilename(item.filename)))
 
   return attachments
 
@@ -408,34 +407,40 @@ def _ParseBlockers(cnxn, post_data, services, errors, default_project_name,
   return ParsedBlockers(entered_str, blocker_iids, dangling_ref_tuples)
 
 
-def PairDerivedValuesWithRuleExplanations(
-    proposed_issue, traces, derived_users_by_id):
+def PairDerivedValuesWithRuleExplanations(proposed_issue, traces,
+                                          derived_users_by_id):
   """Pair up values and explanations into JSON objects."""
-  derived_labels_and_why = [
-      {'value': lab,
-       'why': traces.get((tracker_pb2.FieldID.LABELS, lab))}
-      for lab in proposed_issue.derived_labels]
+  derived_labels_and_why = [{
+      'value': lab,
+      'why': traces.get((tracker_pb2.FieldID.LABELS, lab))
+  } for lab in proposed_issue.derived_labels]
   derived_owner_and_why = []
   if proposed_issue.derived_owner_id:
     derived_owner_and_why = [{
-        'value': derived_users_by_id[proposed_issue.derived_owner_id].email,
-        'why': traces.get(
-            (tracker_pb2.FieldID.OWNER, proposed_issue.derived_owner_id))}]
+        'value':
+            derived_users_by_id[proposed_issue.derived_owner_id].email,
+        'why':
+            traces.get((tracker_pb2.FieldID.OWNER,
+                        proposed_issue.derived_owner_id))
+    }]
   derived_cc_and_why = [
-      {'value': derived_users_by_id[cc_id].email,
-       'why': traces.get((tracker_pb2.FieldID.CC, cc_id))}
+      {
+          'value': derived_users_by_id[cc_id].email,
+          'why': traces.get((tracker_pb2.FieldID.CC, cc_id))
+      }
       for cc_id in proposed_issue.derived_cc_ids
-      if cc_id in derived_users_by_id and derived_users_by_id[cc_id].email]
+      if cc_id in derived_users_by_id and derived_users_by_id[cc_id].email
+  ]
 
-  warnings_and_why = [
-      {'value': warning,
-       'why': traces.get((tracker_pb2.FieldID.WARNING, warning))}
-      for warning in proposed_issue.derived_warnings]
+  warnings_and_why = [{
+      'value': warning,
+      'why': traces.get((tracker_pb2.FieldID.WARNING, warning))
+  } for warning in proposed_issue.derived_warnings]
 
-  errors_and_why = [
-      {'value': error,
-       'why': traces.get((tracker_pb2.FieldID.ERROR, error))}
-      for error in proposed_issue.derived_errors]
+  errors_and_why = [{
+      'value': error,
+      'why': traces.get((tracker_pb2.FieldID.ERROR, error))
+  } for error in proposed_issue.derived_errors]
 
   return (derived_labels_and_why, derived_owner_and_why, derived_cc_and_why,
           warnings_and_why, errors_and_why)
@@ -495,8 +500,8 @@ def GetAllowedOpenedAndClosedIssues(mr, issue_ids, services):
   """
   open_issues, closed_issues = services.issue.GetOpenAndClosedIssues(
       mr.cnxn, issue_ids)
-  project_dict = GetAllIssueProjects(
-      mr.cnxn, open_issues + closed_issues, services.project)
+  project_dict = GetAllIssueProjects(mr.cnxn, open_issues + closed_issues,
+                                     services.project)
   config_dict = services.config.GetProjectConfigs(mr.cnxn, project_dict.keys())
   allowed_open_issues = FilterOutNonViewableIssues(
       mr.auth.effective_ids, mr.auth.user_pb, project_dict, config_dict,
@@ -552,14 +557,13 @@ def MakeViewsForUsersInIssues(cnxn, issue_list, user_service, omit_ids=None):
     issue_participant_id_set.difference_update(omit_ids)
 
   # TODO(jrobbins): consider caching View objects as well.
-  users_by_id = framework_views.MakeAllUserViews(
-      cnxn, user_service, issue_participant_id_set)
+  users_by_id = framework_views.MakeAllUserViews(cnxn, user_service,
+                                                 issue_participant_id_set)
 
   return users_by_id
 
 
-def FormatIssueListURL(
-    mr, config, absolute=True, project_names=None, **kwargs):
+def FormatIssueListURL(mr, config, absolute=True, project_names=None, **kwargs):
   """Format a link back to list view as configured by user."""
   if project_names is None:
     project_names = [mr.project_name]
@@ -585,8 +589,10 @@ def FormatIssueListURL(
     url = urls.ISSUE_LIST
     kwargs['projects'] = ','.join(sorted(project_names))
 
-  param_strings = ['%s=%s' % (k, urllib.quote((u'%s' % v).encode('utf-8')))
-                   for k, v in kwargs.iteritems()]
+  param_strings = [
+      '%s=%s' % (k, urllib.quote((u'%s' % v).encode('utf-8')))
+      for k, v in kwargs.iteritems()
+  ]
   if param_strings:
     url += '?' + '&'.join(sorted(param_strings))
   if absolute:
@@ -606,8 +612,8 @@ def FormatRelativeIssueURL(project_name, path, **kwargs):
   Returns:
     A URL string.
   """
-  return framework_helpers.FormatURL(
-      None, '/p/%s%s' % (project_name, path), **kwargs)
+  return framework_helpers.FormatURL(None, '/p/%s%s' % (project_name, path),
+                                     **kwargs)
 
 
 def FormatCrBugURL(project_name, local_id):
@@ -621,8 +627,7 @@ def FormatCrBugURL(project_name, local_id):
     A URL string.
   """
   if app_identity.get_application_id() != 'monorail-prod':
-    return FormatRelativeIssueURL(
-      project_name, urls.ISSUE_DETAIL, id=local_id)
+    return FormatRelativeIssueURL(project_name, urls.ISSUE_DETAIL, id=local_id)
 
   if project_name == 'chromium':
     return 'https://crbug.com/%d' % local_id
@@ -648,8 +653,9 @@ def ComputeNewQuotaBytesUsed(project, attachments):
     total_attach_size += len(content)
 
   new_bytes_used = project.attachment_bytes_used + total_attach_size
-  quota = (project.attachment_quota or
-           tracker_constants.ISSUE_ATTACHMENTS_QUOTA_HARD)
+  quota = (
+      project.attachment_quota or
+      tracker_constants.ISSUE_ATTACHMENTS_QUOTA_HARD)
   if new_bytes_used > quota:
     raise OverAttachmentQuota(new_bytes_used - quota)
   return new_bytes_used
@@ -694,20 +700,22 @@ def GetAllIssueProjects(cnxn, issues, project_service):
 def GetPermissionsInAllProjects(user, effective_ids, projects):
   """Look up the permissions for the given user in each project."""
   return {
-      project.project_id:
-      permissions.GetPermissions(user, effective_ids, project)
-      for project in projects}
+      project.project_id: permissions.GetPermissions(user, effective_ids,
+                                                     project)
+      for project in projects
+  }
 
 
-def FilterOutNonViewableIssues(
-    effective_ids, user, project_dict, config_dict, issues):
+def FilterOutNonViewableIssues(effective_ids, user, project_dict, config_dict,
+                               issues):
   """Return a filtered list of issues that the user can view."""
-  perms_dict = GetPermissionsInAllProjects(
-      user, effective_ids, project_dict.values())
+  perms_dict = GetPermissionsInAllProjects(user, effective_ids,
+                                           project_dict.values())
 
   denied_project_ids = {
       pid for pid, p in project_dict.iteritems()
-      if not permissions.CanView(effective_ids, perms_dict[pid], p, [])}
+      if not permissions.CanView(effective_ids, perms_dict[pid], p, [])
+  }
 
   results = []
   for issue in issues:
@@ -720,8 +728,8 @@ def FilterOutNonViewableIssues(
       perms = perms_dict[issue.project_id]
       project = project_dict[issue.project_id]
       config = config_dict.get(issue.project_id, config_dict.get('harmonized'))
-      granted_perms = tracker_bizobj.GetGrantedPerms(
-          issue, effective_ids, config)
+      granted_perms = tracker_bizobj.GetGrantedPerms(issue, effective_ids,
+                                                     config)
       may_view = permissions.CanViewIssue(
           effective_ids, perms, project, issue, granted_perms=granted_perms)
 
@@ -772,15 +780,15 @@ def IsNoisy(num_comments, num_starrers):
           num_starrers >= tracker_constants.NOISY_ISSUE_STARRER_COUNT)
 
 
-def MergeCCsAndAddComment(
-    services, mr, issue, merge_into_project, merge_into_issue):
+def MergeCCsAndAddComment(services, mr, issue, merge_into_project,
+                          merge_into_issue):
   """Modify the CC field of the target issue and add a comment to it."""
   return MergeCCsAndAddCommentMultipleIssues(
       services, mr, [issue], merge_into_project, merge_into_issue)
 
 
-def MergeCCsAndAddCommentMultipleIssues(
-    services, mr, issues, merge_into_project, merge_into_issue):
+def MergeCCsAndAddCommentMultipleIssues(services, mr, issues,
+                                        merge_into_project, merge_into_issue):
   """Modify the CC field of the target issue and add a comment to it."""
   merge_into_restricts = permissions.GetRestrictions(merge_into_issue)
   merge_comment = ''
@@ -811,15 +819,25 @@ def MergeCCsAndAddCommentMultipleIssues(
   add_cc = [user_id for user_id in source_cc if user_id not in target_cc]
 
   _, merge_comment_pb = services.issue.ApplyIssueComment(
-      mr.cnxn, services, mr.auth.user_id,
-      merge_into_project.project_id, merge_into_issue.local_id,
-      merge_into_issue.summary, merge_into_issue.status,
-      merge_into_issue.owner_id, list(target_cc) + list(add_cc),
-      merge_into_issue.labels, merge_into_issue.field_values,
-      merge_into_issue.component_ids, merge_into_issue.blocked_on_iids,
-      merge_into_issue.blocking_iids, merge_into_issue.dangling_blocked_on_refs,
-      merge_into_issue.dangling_blocking_refs, merge_into_issue.merged_into,
-      index_now=False, comment=merge_comment)
+      mr.cnxn,
+      services,
+      mr.auth.user_id,
+      merge_into_project.project_id,
+      merge_into_issue.local_id,
+      merge_into_issue.summary,
+      merge_into_issue.status,
+      merge_into_issue.owner_id,
+      list(target_cc) + list(add_cc),
+      merge_into_issue.labels,
+      merge_into_issue.field_values,
+      merge_into_issue.component_ids,
+      merge_into_issue.blocked_on_iids,
+      merge_into_issue.blocking_iids,
+      merge_into_issue.dangling_blocked_on_refs,
+      merge_into_issue.dangling_blocking_refs,
+      merge_into_issue.merged_into,
+      index_now=False,
+      comment=merge_comment)
 
   return merge_comment_pb
 
@@ -846,10 +864,13 @@ def GetAttachmentIfAllowed(mr, services):
 
   issue = services.issue.GetIssue(mr.cnxn, issue_id)
   config = services.config.GetProjectConfig(mr.cnxn, issue.project_id)
-  granted_perms = tracker_bizobj.GetGrantedPerms(
-      issue, mr.auth.effective_ids, config)
+  granted_perms = tracker_bizobj.GetGrantedPerms(issue, mr.auth.effective_ids,
+                                                 config)
   permit_view = permissions.CanViewIssue(
-      mr.auth.effective_ids, mr.perms, mr.project, issue,
+      mr.auth.effective_ids,
+      mr.perms,
+      mr.project,
+      issue,
       granted_perms=granted_perms)
   if not permit_view:
     raise permissions.PermissionException('Cannot view attachment\'s issue')
@@ -858,9 +879,14 @@ def GetAttachmentIfAllowed(mr, services):
   can_delete = False
   if mr.auth.user_id and mr.project:
     can_delete = permissions.CanDelete(
-        mr.auth.user_id, mr.auth.effective_ids, mr.perms,
-        comment.deleted_by, comment.user_id, mr.project,
-        permissions.GetRestrictions(issue), granted_perms=granted_perms)
+        mr.auth.user_id,
+        mr.auth.effective_ids,
+        mr.perms,
+        comment.deleted_by,
+        comment.user_id,
+        mr.project,
+        permissions.GetRestrictions(issue),
+        granted_perms=granted_perms)
   if comment.deleted_by and not can_delete:
     raise permissions.PermissionException('Cannot view attachment\'s comment')
 
@@ -888,14 +914,15 @@ def _LabelsMaskedOrNot(config, field_names, invert=False, trim_prefix=False):
       display_name = wkl.label
       if trim_prefix:
         display_name = display_name[len(masked_by) + 1:]
-      result.append(template_helpers.EZTItem(
-          name=display_name,
-          name_padded=display_name.ljust(20),
-          commented='#' if wkl.deprecated else '',
-          docstring=wkl.label_docstring,
-          docstring_short=template_helpers.FitUnsafeText(
-              wkl.label_docstring, 40),
-          idx=len(result)))
+      result.append(
+          template_helpers.EZTItem(
+              name=display_name,
+              name_padded=display_name.ljust(20),
+              commented='#' if wkl.deprecated else '',
+              docstring=wkl.label_docstring,
+              docstring_short=template_helpers.FitUnsafeText(
+                  wkl.label_docstring, 40),
+              idx=len(result)))
 
   return result
 
@@ -921,8 +948,7 @@ def LookupComponentIDs(component_paths, config, errors=None):
 
 def ParseAdminUsers(cnxn, admins_str, user_service):
   """Parse all the usernames of component, field, or template admins."""
-  admins, _remove = _ClassifyPlusMinusItems(
-      re.split('[,;\s]+', admins_str))
+  admins, _remove = _ClassifyPlusMinusItems(re.split('[,;\s]+', admins_str))
   all_user_ids = user_service.LookupUserIDs(cnxn, admins, autocreate=True)
   admin_ids = [all_user_ids[username] for username in admins]
   return admin_ids, admins_str
@@ -939,8 +965,8 @@ def FilterIssueTypes(config):
   return well_known_issue_types
 
 
-def ParseMergeFields(
-    cnxn, services, project_name, post_data, status, config, issue, errors):
+def ParseMergeFields(cnxn, services, project_name, post_data, status, config,
+                     issue, errors):
   """Parse info that identifies the issue to merge into, if any."""
   merge_into_text = ''
   merge_into_ref = None
@@ -963,8 +989,7 @@ def ParseMergeFields(
 
   merge_into_project_name, merge_into_id = merge_into_ref
   if (merge_into_id == issue.local_id and
-      (merge_into_project_name == project_name or
-       not merge_into_project_name)):
+      (merge_into_project_name == project_name or not merge_into_project_name)):
     logging.info('user tried to merge issue into itself: %r', merge_into_ref)
     errors.merge_into_id = 'Cannot merge issue into itself'
     return merge_into_text, None
@@ -986,18 +1011,17 @@ def ParseMergeFields(
 def GetNewIssueStarrers(cnxn, services, issue_id, merge_into_iid):
   """Get starrers of current issue who have not starred the target issue."""
   source_starrers = services.issue_star.LookupItemStarrers(cnxn, issue_id)
-  target_starrers = services.issue_star.LookupItemStarrers(
-      cnxn, merge_into_iid)
+  target_starrers = services.issue_star.LookupItemStarrers(cnxn, merge_into_iid)
   return set(source_starrers) - set(target_starrers)
 
 
-def AddIssueStarrers(
-    cnxn, services, mr, merge_into_iid, merge_into_project, new_starrers):
+def AddIssueStarrers(cnxn, services, mr, merge_into_iid, merge_into_project,
+                     new_starrers):
   """Merge all the starrers for the current issue into the target issue."""
   project = merge_into_project or mr.project
   config = services.config.GetProjectConfig(mr.cnxn, project.project_id)
-  services.issue_star.SetStarsBatch(
-      cnxn, services, config, merge_into_iid, new_starrers, True)
+  services.issue_star.SetStarsBatch(cnxn, services, config, merge_into_iid,
+                                    new_starrers, True)
 
 
 def IsMergeAllowed(merge_into_issue, mr, services):
@@ -1010,12 +1034,16 @@ def IsMergeAllowed(merge_into_issue, mr, services):
       merge_into_issue, mr.auth.effective_ids, merge_into_config)
 
   merge_view_allowed = mr.perms.CanUsePerm(
-      permissions.VIEW, mr.auth.effective_ids,
-      merge_into_project, permissions.GetRestrictions(merge_into_issue),
+      permissions.VIEW,
+      mr.auth.effective_ids,
+      merge_into_project,
+      permissions.GetRestrictions(merge_into_issue),
       granted_perms=merge_granted_perms)
   merge_edit_allowed = mr.perms.CanUsePerm(
-      permissions.EDIT_ISSUE, mr.auth.effective_ids,
-      merge_into_project, permissions.GetRestrictions(merge_into_issue),
+      permissions.EDIT_ISSUE,
+      mr.auth.effective_ids,
+      merge_into_project,
+      permissions.GetRestrictions(merge_into_issue),
       granted_perms=merge_granted_perms)
 
   return merge_view_allowed and merge_edit_allowed
@@ -1027,12 +1055,13 @@ def GetVisibleMembers(mr, project, services):
   all_group_ids = services.usergroup.DetermineWhichUserIDsAreGroups(
       mr.cnxn, all_member_ids)
 
-  (ac_exclusion_ids, no_expand_ids
-   ) = services.project.GetProjectAutocompleteExclusion(
-      mr.cnxn, project.project_id)
+  (ac_exclusion_ids,
+   no_expand_ids) = services.project.GetProjectAutocompleteExclusion(
+       mr.cnxn, project.project_id)
 
   group_ids_to_expand = [
-    gid for gid in all_group_ids if gid not in no_expand_ids]
+      gid for gid in all_group_ids if gid not in no_expand_ids
+  ]
 
   # TODO(jrobbins): Normally, users will be allowed view the members
   # of any user group if the project From: email address is listed
@@ -1049,8 +1078,8 @@ def GetVisibleMembers(mr, project, services):
   visible_member_ids = _FilterMemberData(
       mr, project.owner_ids, project.committer_ids, project.contributor_ids,
       indirect_user_ids, project)
-  visible_member_ids = _MergeLinkedMembers(
-      mr.cnxn, services.user, visible_member_ids)
+  visible_member_ids = _MergeLinkedMembers(mr.cnxn, services.user,
+                                           visible_member_ids)
 
   visible_member_views = framework_views.MakeAllUserViews(
       mr.cnxn, services.user, visible_member_ids, group_ids=all_group_ids)
@@ -1062,8 +1091,9 @@ def GetVisibleMembers(mr, project, services):
       m.user_id: m
       for m in visible_member_views.values()
       if not framework_helpers.IsServiceAccount(
-        m.email, client_emails=service_acct_emails)
-      and not m.user_id in ac_exclusion_ids}
+          m.email, client_emails=service_acct_emails) and
+      not m.user_id in ac_exclusion_ids
+  }
 
   return visible_member_views
 
@@ -1072,14 +1102,15 @@ def _MergeLinkedMembers(cnxn, user_service, user_ids):
   """Remove any linked child accounts if the parent would also be shown."""
   all_ids = set(user_ids)
   users_by_id = user_service.GetUsersByIDs(cnxn, user_ids)
-  result = [uid for uid in user_ids
-            if users_by_id[uid].linked_parent_id not in all_ids]
+  result = [
+      uid for uid in user_ids
+      if users_by_id[uid].linked_parent_id not in all_ids
+  ]
   return result
 
 
-def _FilterMemberData(
-    mr, owner_ids, committer_ids, contributor_ids, indirect_member_ids,
-    project):
+def _FilterMemberData(mr, owner_ids, committer_ids, contributor_ids,
+                      indirect_member_ids, project):
   """Return a filtered list of members that the user can view.
 
   In most projects, everyone can view the entire member list.  But,
@@ -1127,10 +1158,9 @@ def GetLabelOptions(config, custom_permissions):
   """Prepares label options for autocomplete."""
   labels = []
   field_names = [
-    fd.field_name
-    for fd in config.field_defs
-    if not fd.is_deleted
-    and fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE
+      fd.field_name
+      for fd in config.field_defs
+      if not fd.is_deleted and fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE
   ]
   non_masked_labels = LabelsNotMaskedByFields(config, field_names)
   for wkl in non_masked_labels:
@@ -1142,9 +1172,10 @@ def GetLabelOptions(config, custom_permissions):
   if not custom_permissions:
     frequent_restrictions.extend(_EXAMPLE_ISSUE_RESTRICTIONS)
 
-  labels.extend(_BuildRestrictionChoices(
-      frequent_restrictions, permissions.STANDARD_ISSUE_PERMISSIONS,
-      custom_permissions))
+  labels.extend(
+      _BuildRestrictionChoices(frequent_restrictions,
+                               permissions.STANDARD_ISSUE_PERMISSIONS,
+                               custom_permissions))
 
   return labels
 
@@ -1169,14 +1200,14 @@ def _BuildRestrictionChoices(freq_restrictions, actions, custom_permissions):
     choices.append({
         'name': 'Restrict-%s-%s' % (action, perm),
         'doc': doc,
-        })
+    })
 
   for action in actions:
     for perm in custom_permissions:
       choices.append({
           'name': 'Restrict-%s-%s' % (action, perm),
           'doc': 'Permission %s needed to use %s' % (perm, action),
-          })
+      })
 
   return choices
 

@@ -2,7 +2,6 @@
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
-
 """Classes and functions to implement permission checking.
 
 The main data structure is a simple map from (user role, project status,
@@ -99,18 +98,19 @@ VERDICT_SPAM = 'VerdictSpam'
 MODERATE_SPAM = 'ModerateSpam'
 
 RESTRICTED_APPROVAL_STATUSES = [
-    tracker_pb2.ApprovalStatus.NA,
-    tracker_pb2.ApprovalStatus.APPROVED,
-    tracker_pb2.ApprovalStatus.NOT_APPROVED]
+    tracker_pb2.ApprovalStatus.NA, tracker_pb2.ApprovalStatus.APPROVED,
+    tracker_pb2.ApprovalStatus.NOT_APPROVED
+]
 
 STANDARD_ADMIN_PERMISSIONS = [
-    EDIT_PROJECT, CREATE_PROJECT, PUBLISH_PROJECT, VIEW_DEBUG,
-    EDIT_OTHER_USERS, CUSTOMIZE_PROCESS,
-    VIEW_QUOTA, EDIT_QUOTA, ADMINISTER_SITE,
-    EDIT_ANY_MEMBER_NOTES, VERDICT_SPAM, MODERATE_SPAM]
+    EDIT_PROJECT, CREATE_PROJECT, PUBLISH_PROJECT, VIEW_DEBUG, EDIT_OTHER_USERS,
+    CUSTOMIZE_PROCESS, VIEW_QUOTA, EDIT_QUOTA, ADMINISTER_SITE,
+    EDIT_ANY_MEMBER_NOTES, VERDICT_SPAM, MODERATE_SPAM
+]
 
 STANDARD_ISSUE_PERMISSIONS = [
-    VIEW, EDIT_ISSUE, ADD_ISSUE_COMMENT, DELETE_ISSUE, FLAG_SPAM]
+    VIEW, EDIT_ISSUE, ADD_ISSUE_COMMENT, DELETE_ISSUE, FLAG_SPAM
+]
 
 # Monorail has no source control, but keep COMMIT for backward compatability.
 STANDARD_SOURCE_PERMISSIONS = [COMMIT]
@@ -119,11 +119,10 @@ STANDARD_COMMENT_PERMISSIONS = [DELETE_OWN, DELETE_ANY]
 
 STANDARD_OTHER_PERMISSIONS = [CREATE_ISSUE, FLAG_SPAM, SET_STAR]
 
-STANDARD_PERMISSIONS = (STANDARD_ADMIN_PERMISSIONS +
-                        STANDARD_ISSUE_PERMISSIONS +
-                        STANDARD_SOURCE_PERMISSIONS +
-                        STANDARD_COMMENT_PERMISSIONS +
-                        STANDARD_OTHER_PERMISSIONS)
+STANDARD_PERMISSIONS = (
+    STANDARD_ADMIN_PERMISSIONS + STANDARD_ISSUE_PERMISSIONS +
+    STANDARD_SOURCE_PERMISSIONS + STANDARD_COMMENT_PERMISSIONS +
+    STANDARD_OTHER_PERMISSIONS)
 
 # roles
 SITE_ADMIN_ROLE = 'admin'
@@ -159,9 +158,12 @@ class PermissionSet(object):
     """Easy permission testing in EZT.  E.g., [if-any perms.format_drive]."""
     return ezt.boolean(self.HasPerm(perm_name, None, None))
 
-  def CanUsePerm(
-      self, perm_name, effective_ids, project, restriction_labels,
-      granted_perms=None):
+  def CanUsePerm(self,
+                 perm_name,
+                 effective_ids,
+                 project,
+                 restriction_labels,
+                 granted_perms=None):
     """Return True if the user can use the given permission.
 
     Args:
@@ -213,8 +215,8 @@ class PermissionSet(object):
     extra_perms = set()
     for user_id in effective_ids:
       extra_perms.update(p.lower() for p in GetExtraPerms(project, user_id))
-    return all(self.HasPerm(perm, None, None, extra_perms)
-               for perm in needed_perms)
+    return all(
+        self.HasPerm(perm, None, None, extra_perms) for perm in needed_perms)
 
   def HasPerm(self, perm_name, user_id, project, extra_perms=None):
     """Return True if the user has the given permission (ignoring user groups).
@@ -241,8 +243,7 @@ class PermissionSet(object):
       # extra perms (maybe merge them into the perms object), avoid
       # redundant call to lower().
       return any(
-          p.lower() == perm_name
-          for p in GetExtraPerms(project, user_id))
+          p.lower() == perm_name for p in GetExtraPerms(project, user_id))
 
     return perm_name in extra_perms
 
@@ -258,56 +259,47 @@ EMPTY_PERMISSIONSET = PermissionSet([])
 
 READ_ONLY_PERMISSIONSET = PermissionSet([VIEW])
 
-USER_PERMISSIONSET = PermissionSet([
-    VIEW, FLAG_SPAM, SET_STAR,
-    CREATE_ISSUE, ADD_ISSUE_COMMENT,
-    DELETE_OWN])
+USER_PERMISSIONSET = PermissionSet(
+    [VIEW, FLAG_SPAM, SET_STAR, CREATE_ISSUE, ADD_ISSUE_COMMENT, DELETE_OWN])
 
-CONTRIBUTOR_ACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW,
-     FLAG_SPAM, VERDICT_SPAM, SET_STAR,
-     CREATE_ISSUE, ADD_ISSUE_COMMENT,
-     DELETE_OWN])
+CONTRIBUTOR_ACTIVE_PERMISSIONSET = PermissionSet([
+    VIEW, FLAG_SPAM, VERDICT_SPAM, SET_STAR, CREATE_ISSUE, ADD_ISSUE_COMMENT,
+    DELETE_OWN
+])
 
-CONTRIBUTOR_INACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW])
+CONTRIBUTOR_INACTIVE_PERMISSIONSET = PermissionSet([VIEW])
 
-COMMITTER_ACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW, COMMIT, VIEW_CONTRIBUTOR_LIST,
-     FLAG_SPAM, VERDICT_SPAM, SET_STAR, VIEW_QUOTA,
-     CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE, VIEW_INBOUND_MESSAGES,
-     DELETE_OWN])
+COMMITTER_ACTIVE_PERMISSIONSET = PermissionSet([
+    VIEW, COMMIT, VIEW_CONTRIBUTOR_LIST, FLAG_SPAM, VERDICT_SPAM, SET_STAR,
+    VIEW_QUOTA, CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE,
+    VIEW_INBOUND_MESSAGES, DELETE_OWN
+])
 
 COMMITTER_INACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW, VIEW_CONTRIBUTOR_LIST,
-     VIEW_INBOUND_MESSAGES, VIEW_QUOTA])
+    [VIEW, VIEW_CONTRIBUTOR_LIST, VIEW_INBOUND_MESSAGES, VIEW_QUOTA])
 
-OWNER_ACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW, VIEW_CONTRIBUTOR_LIST, EDIT_PROJECT, COMMIT,
-     FLAG_SPAM, VERDICT_SPAM, SET_STAR, VIEW_QUOTA,
-     CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE, DELETE_ISSUE,
-     VIEW_INBOUND_MESSAGES,
-     DELETE_ANY, EDIT_ANY_MEMBER_NOTES],
-    consider_restrictions=False)
+OWNER_ACTIVE_PERMISSIONSET = PermissionSet([
+    VIEW, VIEW_CONTRIBUTOR_LIST, EDIT_PROJECT, COMMIT, FLAG_SPAM, VERDICT_SPAM,
+    SET_STAR, VIEW_QUOTA, CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE,
+    DELETE_ISSUE, VIEW_INBOUND_MESSAGES, DELETE_ANY, EDIT_ANY_MEMBER_NOTES
+],
+                                           consider_restrictions=False)
 
-OWNER_INACTIVE_PERMISSIONSET = PermissionSet(
-    [VIEW, VIEW_CONTRIBUTOR_LIST, EDIT_PROJECT,
-     VIEW_INBOUND_MESSAGES, VIEW_QUOTA],
-    consider_restrictions=False)
+OWNER_INACTIVE_PERMISSIONSET = PermissionSet([
+    VIEW, VIEW_CONTRIBUTOR_LIST, EDIT_PROJECT, VIEW_INBOUND_MESSAGES, VIEW_QUOTA
+],
+                                             consider_restrictions=False)
 
-ADMIN_PERMISSIONSET = PermissionSet(
-    [VIEW, VIEW_CONTRIBUTOR_LIST,
-     CREATE_PROJECT, EDIT_PROJECT, PUBLISH_PROJECT, VIEW_DEBUG,
-     COMMIT, CUSTOMIZE_PROCESS, FLAG_SPAM, VERDICT_SPAM, SET_STAR,
-     ADMINISTER_SITE, VIEW_EXPIRED_PROJECT, EDIT_OTHER_USERS,
-     VIEW_QUOTA, EDIT_QUOTA,
-     CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE, DELETE_ISSUE,
-     EDIT_ISSUE_APPROVAL,
-     VIEW_INBOUND_MESSAGES,
-     DELETE_ANY, EDIT_ANY_MEMBER_NOTES,
-     CREATE_GROUP, EDIT_GROUP, DELETE_GROUP, VIEW_GROUP,
-     MODERATE_SPAM, CREATE_HOTLIST],
-     consider_restrictions=False)
+ADMIN_PERMISSIONSET = PermissionSet([
+    VIEW, VIEW_CONTRIBUTOR_LIST, CREATE_PROJECT, EDIT_PROJECT, PUBLISH_PROJECT,
+    VIEW_DEBUG, COMMIT, CUSTOMIZE_PROCESS, FLAG_SPAM, VERDICT_SPAM, SET_STAR,
+    ADMINISTER_SITE, VIEW_EXPIRED_PROJECT, EDIT_OTHER_USERS, VIEW_QUOTA,
+    EDIT_QUOTA, CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE, DELETE_ISSUE,
+    EDIT_ISSUE_APPROVAL, VIEW_INBOUND_MESSAGES, DELETE_ANY,
+    EDIT_ANY_MEMBER_NOTES, CREATE_GROUP, EDIT_GROUP, DELETE_GROUP, VIEW_GROUP,
+    MODERATE_SPAM, CREATE_HOTLIST
+],
+                                    consider_restrictions=False)
 
 GROUP_IMPORT_BORG_PERMISSIONSET = PermissionSet(
     [CREATE_GROUP, VIEW_GROUP, EDIT_GROUP])
@@ -317,40 +309,41 @@ _PERMISSIONS_TABLE = {
 
     # Project owners can view and edit artifacts in a LIVE project.
     (OWNER_ROLE, project_pb2.ProjectState.LIVE, WILDCARD_ACCESS):
-      OWNER_ACTIVE_PERMISSIONSET,
+        OWNER_ACTIVE_PERMISSIONSET,
 
     # Project owners can view, but not edit artifacts in ARCHIVED.
     # Note: EDIT_PROJECT is not enough permission to change an ARCHIVED project
     # back to LIVE if a delete_time was set.
     (OWNER_ROLE, project_pb2.ProjectState.ARCHIVED, WILDCARD_ACCESS):
-      OWNER_INACTIVE_PERMISSIONSET,
+        OWNER_INACTIVE_PERMISSIONSET,
 
     # Project members can view their own project, regardless of state.
     (COMMITTER_ROLE, project_pb2.ProjectState.LIVE, WILDCARD_ACCESS):
-      COMMITTER_ACTIVE_PERMISSIONSET,
+        COMMITTER_ACTIVE_PERMISSIONSET,
     (COMMITTER_ROLE, project_pb2.ProjectState.ARCHIVED, WILDCARD_ACCESS):
-      COMMITTER_INACTIVE_PERMISSIONSET,
+        COMMITTER_INACTIVE_PERMISSIONSET,
 
     # Project contributors can view their own project, regardless of state.
     (CONTRIBUTOR_ROLE, project_pb2.ProjectState.LIVE, WILDCARD_ACCESS):
-      CONTRIBUTOR_ACTIVE_PERMISSIONSET,
+        CONTRIBUTOR_ACTIVE_PERMISSIONSET,
     (CONTRIBUTOR_ROLE, project_pb2.ProjectState.ARCHIVED, WILDCARD_ACCESS):
-      CONTRIBUTOR_INACTIVE_PERMISSIONSET,
+        CONTRIBUTOR_INACTIVE_PERMISSIONSET,
 
     # Non-members users can read and comment in projects with access == ANYONE
     (USER_ROLE, project_pb2.ProjectState.LIVE,
      project_pb2.ProjectAccess.ANYONE):
-      USER_PERMISSIONSET,
+        USER_PERMISSIONSET,
 
     # Anonymous users can only read projects with access == ANYONE.
     (ANON_ROLE, project_pb2.ProjectState.LIVE,
      project_pb2.ProjectAccess.ANYONE):
-      READ_ONLY_PERMISSIONSET,
+        READ_ONLY_PERMISSIONSET,
 
     # Permissions for site pages, e.g., creating a new project
     (USER_ROLE, UNDEFINED_STATUS, UNDEFINED_ACCESS):
-      PermissionSet([CREATE_PROJECT, CREATE_GROUP, CREATE_HOTLIST]),
-    }
+        PermissionSet([CREATE_PROJECT, CREATE_GROUP, CREATE_HOTLIST]),
+}
+
 
 def GetPermissions(user, effective_ids, project):
   """Return a permission set appropriate for the user and project.
@@ -410,8 +403,11 @@ def GetPermissions(user, effective_ids, project):
       effective_perms, consider_restrictions=consider_restrictions)
 
 
-def UpdateIssuePermissions(
-    perms, project, issue, effective_ids, granted_perms=None):
+def UpdateIssuePermissions(perms,
+                           project,
+                           issue,
+                           effective_ids,
+                           granted_perms=None):
   """Update the PermissionSet for an specific issue.
 
   Take into account granted permissions and label restrictions to filter the
@@ -439,8 +435,7 @@ def UpdateIssuePermissions(
 
   # Apply the issue restriction labels.
   new_perms = set(
-      p for p in perms.perm_names
-      if perms.CanUsePerm(
+      p for p in perms.perm_names if perms.CanUsePerm(
           p, effective_ids, project, restrictions, granted_perms))
 
   # Add any granted permissions.
@@ -453,9 +448,8 @@ def UpdateIssuePermissions(
   # The VIEW perm might have been removed due to restrictions, but the issue
   # owner, reporter, cc and approvers can always be an issue.
   allowed_ids = set(
-      tracker_bizobj.GetCcIds(issue)
-      + tracker_bizobj.GetApproverIds(issue)
-      + [issue.reporter_id, tracker_bizobj.GetOwnerId(issue)])
+      tracker_bizobj.GetCcIds(issue) + tracker_bizobj.GetApproverIds(issue) +
+      [issue.reporter_id, tracker_bizobj.GetOwnerId(issue)])
   if effective_ids and not allowed_ids.isdisjoint(effective_ids):
     new_perms.add(VIEW)
 
@@ -558,9 +552,12 @@ def FindExtraPerms(project, member_id):
     * Otherwise, idx is the position of member_id in the project's extra_perms,
       and extra_perms is an ExtraPerms PB.
   """
+
   class ExtraPermsView(object):
+
     def __len__(self):
       return len(project.extra_perms)
+
     def __getitem__(self, idx):
       return project.extra_perms[idx].member_id
 
@@ -636,8 +633,14 @@ def IsExpired(project, expired_before=None):
   return project.delete_time and project.delete_time < expired_before
 
 
-def CanDelete(logged_in_user_id, effective_ids, perms, deleted_by_user_id,
-              creator_user_id, project, restrictions, granted_perms=None):
+def CanDelete(logged_in_user_id,
+              effective_ids,
+              perms,
+              deleted_by_user_id,
+              creator_user_id,
+              project,
+              restrictions,
+              granted_perms=None):
   """Returns true if user has delete permission.
 
   Args:
@@ -665,7 +668,10 @@ def CanDelete(logged_in_user_id, effective_ids, perms, deleted_by_user_id,
 
   # Site admin or project owners can delete any comment.
   permit_delete_any = perms.CanUsePerm(
-      DELETE_ANY, effective_ids, project, restrictions,
+      DELETE_ANY,
+      effective_ids,
+      project,
+      restrictions,
       granted_perms=granted_perms)
   if permit_delete_any:
     return True
@@ -675,8 +681,8 @@ def CanDelete(logged_in_user_id, effective_ids, perms, deleted_by_user_id,
     return False
 
   # Users can delete their own items.
-  permit_delete_own = perms.CanUsePerm(
-      DELETE_OWN, effective_ids, project, restrictions)
+  permit_delete_own = perms.CanUsePerm(DELETE_OWN, effective_ids, project,
+                                       restrictions)
   if permit_delete_own and creator_user_id == logged_in_user_id:
     return True
 
@@ -699,12 +705,12 @@ def CanCreateProject(perms):
     True if the user should be allowed to create a project.
   """
   # "ANYONE" means anyone who has the needed perm.
-  if (settings.project_creation_restriction ==
-      site_pb2.UserTypeRestriction.ANYONE):
+  if (settings.project_creation_restriction == site_pb2.UserTypeRestriction
+      .ANYONE):
     return perms.HasPerm(CREATE_PROJECT, None, None)
 
-  if (settings.project_creation_restriction ==
-      site_pb2.UserTypeRestriction.ADMIN_ONLY):
+  if (settings.project_creation_restriction == site_pb2.UserTypeRestriction
+      .ADMIN_ONLY):
     return perms.HasPerm(ADMINISTER_SITE, None, None)
 
   return False
@@ -720,12 +726,12 @@ def CanCreateGroup(perms):
     True if the user should be allowed to create a group.
   """
   # "ANYONE" means anyone who has the needed perm.
-  if (settings.group_creation_restriction ==
-      site_pb2.UserTypeRestriction.ANYONE):
+  if (settings.group_creation_restriction == site_pb2.UserTypeRestriction.ANYONE
+     ):
     return perms.HasPerm(CREATE_GROUP, None, None)
 
-  if (settings.group_creation_restriction ==
-      site_pb2.UserTypeRestriction.ADMIN_ONLY):
+  if (settings.group_creation_restriction == site_pb2.UserTypeRestriction
+      .ADMIN_ONLY):
     return perms.HasPerm(ADMINISTER_SITE, None, None)
 
   return False
@@ -765,8 +771,8 @@ def CanViewGroupMembers(perms, effective_ids, group_settings, member_ids,
     return True
   # The user could view this group with membership of some projects which are
   # friends of the group.
-  if (group_settings.friend_projects and user_project_ids
-      and (set(group_settings.friend_projects) & set(user_project_ids))):
+  if (group_settings.friend_projects and user_project_ids and
+      (set(group_settings.friend_projects) & set(user_project_ids))):
     return True
   visibility = group_settings.who_can_view_members
   if visibility == usergroup_pb2.MemberVisibility.OWNERS:
@@ -802,9 +808,10 @@ def CanBan(mr, services):
   if mr.perms.HasPerm(ADMINISTER_SITE, None, None):
     return True
 
-  owned, _, _ = services.project.GetUserRolesInAllProjects(mr.cnxn,
-      mr.auth.effective_ids)
+  owned, _, _ = services.project.GetUserRolesInAllProjects(
+      mr.cnxn, mr.auth.effective_ids)
   return len(owned) > 0
+
 
 def CanViewContributorList(mr, project):
   """Return True if we should display the list project contributors.
@@ -828,8 +835,7 @@ def CanViewContributorList(mr, project):
 
   # If it is hub-and-spoke, check for the perm that allows the user to
   # view it anyway.
-  return mr.perms.HasPerm(
-      VIEW_CONTRIBUTOR_LIST, mr.auth.user_id, project)
+  return mr.perms.HasPerm(VIEW_CONTRIBUTOR_LIST, mr.auth.user_id, project)
 
 
 def ShouldCheckForAbandonment(mr):
@@ -842,12 +848,12 @@ def ShouldCheckForAbandonment(mr):
     True if user should be warned before changing/deleting their role.
   """
   # Note: No need to warn admins because they won't lose access anyway.
-  if mr.perms.CanUsePerm(
-      ADMINISTER_SITE, mr.auth.effective_ids, mr.project, []):
+  if mr.perms.CanUsePerm(ADMINISTER_SITE, mr.auth.effective_ids, mr.project,
+                         []):
     return False
 
-  return mr.perms.CanUsePerm(
-      EDIT_PROJECT, mr.auth.effective_ids, mr.project, [])
+  return mr.perms.CanUsePerm(EDIT_PROJECT, mr.auth.effective_ids, mr.project,
+                             [])
 
 
 # For speed, we remember labels that we have already classified as being
@@ -886,9 +892,8 @@ def IsRestrictLabel(label, perm=''):
 
 def HasRestrictions(issue, perm=''):
   """Return True if the issue has any restrictions (on the specified perm)."""
-  return (
-      any(IsRestrictLabel(lab, perm=perm) for lab in issue.labels) or
-      any(IsRestrictLabel(lab, perm=perm) for lab in issue.derived_labels))
+  return (any(IsRestrictLabel(lab, perm=perm) for lab in issue.labels) or
+          any(IsRestrictLabel(lab, perm=perm) for lab in issue.derived_labels))
 
 
 def GetRestrictions(issue):
@@ -896,13 +901,19 @@ def GetRestrictions(issue):
   if not issue:
     return []
 
-  return [lab.lower() for lab in tracker_bizobj.GetLabels(issue)
-          if IsRestrictLabel(lab)]
+  return [
+      lab.lower()
+      for lab in tracker_bizobj.GetLabels(issue)
+      if IsRestrictLabel(lab)
+  ]
 
 
-def CanViewIssue(
-    effective_ids, perms, project, issue, allow_viewing_deleted=False,
-    granted_perms=None):
+def CanViewIssue(effective_ids,
+                 perms,
+                 project,
+                 issue,
+                 allow_viewing_deleted=False,
+                 granted_perms=None):
   """Checks if user has permission to view an artifact.
 
   Args:
@@ -953,15 +964,18 @@ def CanCommentIssue(effective_ids, perms, project, issue, granted_perms=None):
   """Return True if a user can comment on an issue."""
 
   return perms.CanUsePerm(
-      ADD_ISSUE_COMMENT, effective_ids, project,
-      GetRestrictions(issue), granted_perms=granted_perms)
+      ADD_ISSUE_COMMENT,
+      effective_ids,
+      project,
+      GetRestrictions(issue),
+      granted_perms=granted_perms)
 
 
-def CanUpdateApprovalStatus(
-    effective_ids, perms, project, approver_ids, current_status, new_status):
+def CanUpdateApprovalStatus(effective_ids, perms, project, approver_ids,
+                            current_status, new_status):
   """Return True if a user can change the approval status to the new status."""
   if not effective_ids.isdisjoint(approver_ids):
-    return True # Approval approvers can always change the approval status
+    return True  # Approval approvers can always change the approval status
 
   if set([current_status, new_status]).isdisjoint(RESTRICTED_APPROVAL_STATUSES):
     return True
@@ -1045,14 +1059,18 @@ def CanViewHotlist(effective_ids, hotlist):
     return True
 
   # TODO(lukasperaza): allow site admins to see any hotlist
-  return any([user_id in (hotlist.owner_ids + hotlist.editor_ids)
-              for user_id in effective_ids])
+  return any([
+      user_id in (hotlist.owner_ids + hotlist.editor_ids)
+      for user_id in effective_ids
+  ])
 
 
 def CanEditHotlist(effective_ids, hotlist):
   """Return True if a user is editor(add/remove issues and change rankings)."""
-  return any([user_id in (hotlist.owner_ids + hotlist.editor_ids)
-              for user_id in effective_ids])
+  return any([
+      user_id in (hotlist.owner_ids + hotlist.editor_ids)
+      for user_id in effective_ids
+  ])
 
 
 def CanAdministerHotlist(effective_ids, hotlist):
@@ -1069,12 +1087,12 @@ def CanCreateHotlist(perms):
   Returns:
     True if the user should be allowed to create a hotlist.
   """
-  if (settings.hotlist_creation_restriction ==
-      site_pb2.UserTypeRestriction.ANYONE):
+  if (settings.hotlist_creation_restriction == site_pb2.UserTypeRestriction
+      .ANYONE):
     return perms.HasPerm(CREATE_HOTLIST, None, None)
 
-  if (settings.hotlist_creation_restriction ==
-      site_pb2.UserTypeRestriction.ADMIN_ONLY):
+  if (settings.hotlist_creation_restriction == site_pb2.UserTypeRestriction
+      .ADMIN_ONLY):
     return perms.HasPerm(ADMINISTER_SITE, None, None)
 
 
