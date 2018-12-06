@@ -69,6 +69,30 @@
       "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe0b460_87d4b72b",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-06T18:43:54Z",
+      "side": 1,
+      "message": "We have the icon font available for the whole app, so we should be able to use it here.",
+      "parentUuid": "176b01c2_85dc1c42",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
