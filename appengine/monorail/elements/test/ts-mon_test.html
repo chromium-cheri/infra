@@ -124,6 +124,8 @@ suite('MonorailTSMon', () => {
       mts.recordPageLoadTiming();
       sinon.assert.notCalled(mts.pageLoadMetric.add);
     });
+
+    // TODO(CL): Add test for maxThresholdMs
   });
 
   suite('getPageTypeFromPath', () => {
