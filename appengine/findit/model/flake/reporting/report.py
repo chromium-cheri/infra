@@ -157,6 +157,13 @@ class ComponentFlakinessReport(ReportRow):
     tags.append(ComponentFlakinessReport.GenerateTag('component', d['_id']))
     return tags
 
+  @ndb.ComputedProperty
+  def false_rejected_cl_count(self):
+    for cl_count in self.cl_counts:
+      if cl_count.flake_type == FlakeType.CQ_FALSE_REJECTION:
+        return cl_count.count
+    return 0
+
 
 class TestFlakinessReport(ReportRow):
   """Report entry for a given component/test combination"""
