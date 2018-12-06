@@ -52,13 +52,21 @@ class FLTConvertTask(unittest.TestCase):
             'Type-Launch'])
     self.issue3 = fake.MakeTestIssue(
         789, 3, 'sum', 'New', 111L, issue_id=78903,
-        labels=['Launch-M-Approved-71-Stable', 'Launch-M-Target-70-Beta',
+        labels=['Launch-M-Approved-71-Stable',
+                'Launch-M-Approved-79-Stable-Exp', 'Launch-M-Target-70-Beta',
                 'Launch-M-Target-70-Stable', 'Launch-UI-Yes',
                 'Launch-Exp-Leadership-Yes', 'pm-annajo', 'tl-jojwang',
                 'OS-Chrome', 'Type-Launch'])
     self.issue4 = fake.MakeTestIssue(
         789, 4, 'sum', 'New', 111L, issue_id=78904,
         labels=['Launch-UI-Yes', 'OS-Chrome', 'Type-Launch'])
+    self.issue5 = fake.MakeTestIssue(
+        789, 5, 'sum', 'New', 111L, issue_id=78905,
+        labels=['Launch-M-Approved-71-Stable',
+                'Launch-M-Approved-79-Stable-Exp', 'Launch-M-Target-70-Beta',
+                'Launch-M-Target-70-Stable', 'Launch-UI-Yes',
+                'Launch-Privacy-NeedInfo', 'Launch-Exp-Leadership-Yes',
+                'pm-annajo', 'tl-jojwang', 'OS-Chrome', 'Type-Launch'])
 
     self.approval_values = [
         tracker_pb2.ApprovalValue(
@@ -269,8 +277,7 @@ class FLTConvertTask(unittest.TestCase):
         tracker_pb2.FieldValue(field_id=8, int_value=71, phase_id=2),
     ]
 
-    self.issue2.labels.extend(
-        ['Rollout-Type-Finch'])
+    self.issue2.labels.extend(['Rollout-Type-Finch'])
     self.issue2.phases = [tracker_pb2.Phase(name='Beta', phase_id=1),
                           tracker_pb2.Phase(name='Stable-Full', phase_id=2),
                           tracker_pb2.Phase(name='Stable-Exp', phase_id=3)]
@@ -290,8 +297,10 @@ class FLTConvertTask(unittest.TestCase):
         tracker_bizobj.MakeFieldValue(5, None, None, 111L, None, None, False),
         ]
 
+    self.issue3.labels.extend(['Rollout-Type-Default'])
     self.issue3.phases = [tracker_pb2.Phase(name='Feature Freeze', phase_id=4),
-                          tracker_pb2.Phase(name='Branch', phase_id=5)]
+                          tracker_pb2.Phase(name='Branch', phase_id=5),
+                          tracker_pb2.Phase(name='Stable', phase_id=6)]
     self.issue3.approval_values = [
       tracker_pb2.ApprovalValue(
           approval_id=9, status=tracker_pb2.ApprovalStatus.APPROVED),
@@ -304,14 +313,18 @@ class FLTConvertTask(unittest.TestCase):
         tracker_bizobj.MakeFieldValue(4, None, None, 111L, None, None, False)
     ]
 
-    # problem = incorrect phases for OS only launch
+    self.issue4.labels.extend(['Rollout-Type-Default'])
+    # problem = incorrect phases for OS default launch
     self.issue4.phases = [tracker_pb2.Phase(name='Branch', phase_id=5),
-                          tracker_pb2.Phase(name='Stable', phase_id=2)]
+                          tracker_pb2.Phase(name='Stable-Exp', phase_id=7)]
     # problem = approval ChromeOS-UX has status 'NEEDS_REVIEW'
     # for label value Yes
     self.issue4.approval_values = [
       tracker_pb2.ApprovalValue(
           approval_id=9, status=tracker_pb2.ApprovalStatus.NEEDS_REVIEW)]
+
+    self.issue5.labels.extend(['Rollout-Type-Finch'])
+    # problem = approval ChromeOS-
 
 
     self.config.field_defs = [
@@ -356,7 +369,7 @@ class FLTConvertTask(unittest.TestCase):
         'issue 2: no phase field for label Launch-M-Approved-70-Beta',
         'issue 3: missing a field for TL',
         'issue 3: no phase field for label Launch-M-Target-70-Stable',
-                'issue 4: incorrect phases for OS only launch.',
+        'issue 4: incorrect phases for OS default launch.',
         'issue 4: approval ChromeOS-UX has status \'NEEDS_REVIEW\' for '
         'label value Yes'
     ]
@@ -770,16 +783,16 @@ class ConvertMLabels(unittest.TestCase):
     self.assertEqual(actual_fvs, expected_fvs)
 
   def testConvertMLabels_OS(self):
-    phases = [self.feature_freeze_phase, self.branch_phase]
+    phases = [self.feature_freeze_phase, self.branch_phase, self.stable_phase]
     labels = [
         'launch-m-approved-81-beta',  # ignore
         'launch-m-target-80-stable-car',  # ignore
         'a-Launch-M-Target-80-Stable-car',  # ignore
-        'launch-m-target-70-Stable',  # branch:M-Target=70
-        'LAUNCH-M-TARGET-71-STABLE',  # branch:M-Target=71
+        'launch-m-target-70-Stable',  # stable:M-Target=70
+        'LAUNCH-M-TARGET-71-STABLE',  # stable:M-Target=71
         'launch-m-target-70-stable-exp',  # ignore
         'launch-M-APPROVED-70-Stable-Exp',  # ignore
-        'launch-m-approved-73-stable',  # branch:M-Approved-73
+        'launch-m-approved-73-stable',  # stable:M-Approved-73
         'launch-m-error-73-stable',  # ignore
         'launch-m-approved-8-stable',  #ignore
         'irrelevant label-weird',  # ignore
@@ -791,13 +804,13 @@ class ConvertMLabels(unittest.TestCase):
     expected_fvs = [
       tracker_pb2.FieldValue(
           field_id=self.target_id, int_value=70,
-          phase_id=self.branch_phase.phase_id, derived=False,),
+          phase_id=self.stable_phase.phase_id, derived=False,),
       tracker_pb2.FieldValue(
           field_id=self.target_id, int_value=71,
-          phase_id=self.branch_phase.phase_id, derived=False),
+          phase_id=self.stable_phase.phase_id, derived=False),
       tracker_pb2.FieldValue(
           field_id=self.approved_id, int_value=73,
-          phase_id=self.branch_phase.phase_id, derived=False)
+          phase_id=self.stable_phase.phase_id, derived=False)
     ]
 
     self.assertEqual(actual_fvs, expected_fvs)
