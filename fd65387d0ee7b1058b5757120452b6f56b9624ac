@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd6e72d2_49bee384",
+        "filename": "go/src/infra/tricium/functions/eslint/test/example.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-06T18:51:47Z",
+      "side": 1,
+      "message": "It might be worth adding a comment that this is to make sure \u0027use strict\u0027 doesn\u0027t break in non-module files",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "fd65387d0ee7b1058b5757120452b6f56b9624ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
