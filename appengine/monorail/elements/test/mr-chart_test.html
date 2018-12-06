@@ -10,6 +10,7 @@
 
 <script type="module">
 import MrChart from '../../static/js/elements/mr-chart.js';
+import AutoRefreshPrpcClient from '../../static/js/prpc.js';
 
 // TODO(jeffcarp): Export prefix from prpc-client and use that.
 const xssiPrefix = ')]}\'';
@@ -23,6 +24,7 @@ suite('MrChart', function() {
       tokenExpiresSec: 0,
       app_version: 'rutabaga-version',
     };
+    sinon.stub(AutoRefreshPrpcClient, 'isTokenExpired', () => false);
     sinon.stub(window, 'fetch', () => {
       return new Promise((resolve, reject) => {
         const dataStr = JSON.stringify({
@@ -49,6 +51,7 @@ suite('MrChart', function() {
   teardown(function() {
     window.fetch.restore();
     window.requestAnimationFrame.restore();
+    AutoRefreshPrpcClient.isTokenExpired.restore();
   });
 
   suite('constructor', function() {
@@ -65,6 +68,7 @@ suite('MrChart', function() {
       sinon.stub(MrChart, 'getSearchParams');
       const searchParams = new URLSearchParams();
       searchParams.set('q', 'owner:rutabaga@chromium.org');
+      searchParams.set('can', '8');
       MrChart.getSearchParams.returns(searchParams);
 
       // Stub MrChart.makeTimestamps to return 6, not 30 data points.
@@ -90,7 +94,7 @@ suite('MrChart', function() {
       ));
       assert.deepEqual(actualTimestamps, [
         1540857599, 1541289599, 1541116799, 1540943999, 1541203199, 1541030399,
-      ])
+      ]);
 
       const queries = fetch.getCalls().map(call => (
         JSON.parse(call.args[1].body).query
@@ -99,7 +103,12 @@ suite('MrChart', function() {
         'owner:rutabaga@chromium.org', 'owner:rutabaga@chromium.org',
         'owner:rutabaga@chromium.org', 'owner:rutabaga@chromium.org',
         'owner:rutabaga@chromium.org', 'owner:rutabaga@chromium.org',
-      ])
+      ]);
+
+      const cannedQueries = fetch.getCalls().map(call => (
+        JSON.parse(call.args[1].body).cannedQuery
+      ));
+      assert.deepEqual(cannedQueries, ['8', '8', '8', '8', '8', '8']);
 
       const projectNames = fetch.getCalls().map(call => (
         JSON.parse(call.args[1].body).projectName
