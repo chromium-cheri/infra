@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd72c84e_277937ca",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "GetPreviousISOWeek? I think it\u0027s better to start with a verb.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962c7133_2f89e8cd",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Can we reuse FlakeCountsByType in flake.py? https://cs.chromium.org/chromium/infra/appengine/findit/model/flake/flake.py?type\u003dcs\u0026q\u003dFlakeCountsByType\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d16.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1f5dbe_f15fd952",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "impacted_cl_counts? Just in case if we\u0027re interesting in calculating the percentage of cls impacted by flakes, then we can add cl_counts later to represent the total number of CLs.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a66042_29d92507",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "this function seems to be unnecessary, actually, I\u0027d suggest removing it to improve readability and just use len if we do need to get the count for a dict or list.",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7bd3e0_23f30284",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Why pass d here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fdb8fdf_44ae84f0",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "how about:\nsum([occurrence_count.count for occurrence_count in self.occurrence_counts or []])",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 33
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4454407_4668fb0e",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1438092c_a2bbb1ac",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Naming is a little bit confusing because self already has a occurrence_counts property, wdyt of occurrence_summary? And the same for cl_counts.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49aefe1_5e2a9ec3",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Add |day|?",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd3870c_25e94218",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Unnecessary extra line?",
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c383d0_26aef4c9",
+        "filename": "appengine/findit/waterfall/test/wf_testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-06T16:28:39Z",
+      "side": 1,
+      "message": "Prefix with SAMPLE_?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
