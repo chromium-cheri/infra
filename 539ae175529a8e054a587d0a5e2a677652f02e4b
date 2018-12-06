@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d452f447_ce010f95",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-12-06T18:16:04Z",
+      "side": 1,
+      "message": "check existence of argv.dep first. This errors out if --dep isn\u0027t set on cli.",
+      "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
