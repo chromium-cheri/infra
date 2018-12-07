@@ -46,6 +46,30 @@
       "revId": "ceaf08f780666ed6584ff578e2903914752ceed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fca1e77e_afd5799c",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-07T02:38:27Z",
+      "side": 1,
+      "message": "fair enough.",
+      "parentUuid": "1f309d99_3fc6e9bd",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "ceaf08f780666ed6584ff578e2903914752ceed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
