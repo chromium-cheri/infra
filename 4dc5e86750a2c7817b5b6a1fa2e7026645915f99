@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e8340787_803c0847",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T00:21:08Z",
+      "side": 1,
+      "message": "As discussed offline, please make this private.",
+      "parentUuid": "8f084d4b_ad0a36f2",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "4dc5e86750a2c7817b5b6a1fa2e7026645915f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa1f5dbe_f15fd952",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 3
