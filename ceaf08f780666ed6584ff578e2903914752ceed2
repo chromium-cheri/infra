@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27963dd_8b258a63",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-07T02:27:17Z",
+      "side": 1,
+      "message": "maybe this should be a parameter in case this invocation of this tool is retried?",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "ceaf08f780666ed6584ff578e2903914752ceed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
