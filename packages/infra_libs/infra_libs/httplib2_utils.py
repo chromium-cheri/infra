@@ -16,6 +16,7 @@ import urllib
 
 import httplib2
 import oauth2client.client
+import oauth2client.service_account
 
 from googleapiclient import errors
 from infra_libs.ts_mon.common import http_metrics
@@ -125,8 +126,19 @@ def get_signed_jwt_assertion_credentials(credentials_filename,
     credentials_filename,
     service_accounts_creds_root=service_accounts_creds_root)
 
-  return oauth2client.client.SignedJwtAssertionCredentials(
-    key['client_email'], key['private_key'], scope)
+  try:
+    # old versions of oauth2client.
+    cls = oauth2client.client.SignedJwtAssertionCredentials
+    return cls(key['client_email'], key['private_key'], scope)
+  except AttributeError:
+    # new versions of oauth2client.
+    cls = oauth2client.service_account.ServiceAccountCredentials
+    service_accounts_creds_root = (service_accounts_creds_root
+                                   or SERVICE_ACCOUNTS_CREDS_ROOT)
+
+    service_account_file = os.path.join(service_accounts_creds_root,
+                                        credentials_filename)
+    return cls.from_json_keyfile_name(service_account_file, scope)
 
 
 def get_authenticated_http(credentials_filename,
