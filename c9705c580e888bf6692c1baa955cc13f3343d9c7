@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75e382f_7fe3f89e",
+        "filename": "packages/infra_libs/infra_libs/bqh.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-07T22:09:20Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "c9705c580e888bf6692c1baa955cc13f3343d9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2329826_9cf273be",
+        "filename": "packages/infra_libs/setup.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-07T22:09:20Z",
+      "side": 1,
+      "message": "radical! Anyhow, prepare for the dance to release this library, it takes like 2 extra CLs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "c9705c580e888bf6692c1baa955cc13f3343d9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
