@@ -979,7 +979,7 @@ class WorkEnvTest(unittest.TestCase):
   @patch('features.send_notifications.PrepareAndSendIssueChangeNotification')
   def testUpdateIssue_PermissionDenied(self, fake_pasicn):
     """We reject attempts to update an issue when the user lacks permission."""
-    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 111L)
+    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 555L)
     self.services.issue.TestAddIssue(issue)
     delta = tracker_pb2.IssueDelta(
         owner_id=222L, summary='New summary', cc_ids_add=[333L])
@@ -1133,7 +1133,7 @@ class WorkEnvTest(unittest.TestCase):
 
   def testRerankBlockedOnIssues_CantEditIssue(self):
     parent_issue = fake.MakeTestIssue(
-        789, 1, 'sum', 'New', 111L, project_name='proj', issue_id=1001)
+        789, 1, 'sum', 'New', 555L, project_name='proj', issue_id=1001)
     parent_issue.labels = ['Restrict-EditIssue-Foo']
     self.services.issue.TestAddIssue(parent_issue)
 
