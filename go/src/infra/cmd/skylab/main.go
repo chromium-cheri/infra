@@ -36,6 +36,7 @@ func getApplication() *cli.Application {
 			// Main commands.
 			cmd.BalancePool,
 			cmd.Diagnose,
+			cmd.Inventory,
 			cmd.Repair,
 			cmd.Update,
 		},
