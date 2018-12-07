@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb2367e0_897c6080",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the correct style, please either move it to the top of the file or make it a regular variable.",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 18
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5402e2_7aebcc06",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "It seems that |path_root| and |path_separator| is deterministically determined by |data_type|, so they don\u0027t need to be passed around, instead, we can have a separate function takes |data_type| as input and outputs corresponding |path_root| and |path_separator|, which I believe will make the interface cleaner.",
+      "range": {
+        "startLine": 304,
+        "startChar": 34,
+        "endLine": 304,
+        "endChar": 70
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e035547_54920d43",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "It seems that |name| and |separator| are always used together, so maybe just combine |separator| into |name|?",
+      "range": {
+        "startLine": 305,
+        "startChar": 24,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96bd8fd7_b2b711bb",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Maybe also add an example for dirs?",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17beacf_c34503a6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Not in this CL, but I think we should to fix this inconsistency, mind filing a bug?",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 27
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce557ead_b4c446e5",
+        "filename": "appengine/findit/templates/coverage/codebase_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Move Line to be right after Report? I think Line is more important and interesting than Function or Region.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d074b7c6_3b16ffc1",
+        "filename": "appengine/findit/templates/coverage/codebase_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "I would hide this for two reasons:\n1. The name causes confusions, many users would \"mistakenly\" think this is the link to see the html reports (at least that\u0027s what I thought when I first saw this page).\n2. After clicking into this page, it tries to list all the files under chromium/src, which is just too many, it not only takes a very long time to fully load the page, it even caused my browser to freeze, so I don\u0027t think this page is usage/useful.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 132
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae2da1c_91ccc09c",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "https://findit-for-me-staging.appspot.com/coverage?host\u003dchromium.googlesource.com\u0026project\u003dchromium/src\u0026revision\u003d09bb5f10ed625caa1f375374ff0004b6cf2c906f\u0026path\u003d//components/autofill/content/renderer/password_form_conversion_utils_browsertest.cc\n\nShows error for password_form_conversion_utils_browsertest, however, it works on the current dashboard:\nhttps://chromium-coverage.appspot.com/reports/614274/linux/chromium/src/components/autofill/content/renderer/password_form_conversion_utils_browsertest.cc.html",
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7932ba42_9ef3f607",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "It seems that there are some bugs in our metadata or generated html report:\nhttps://findit-for-me-staging.appspot.com/coverage?host\u003dchromium.googlesource.com\u0026project\u003dchromium/src\u0026revision\u003d09bb5f10ed625caa1f375374ff0004b6cf2c906f\u0026path\u003d//apps/ui/views/app_window_frame_view.cc\n\nThe two reports don\u0027t match.",
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a632e82e_8189bc84",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Compare Metadata-based with llvm-generated HTML Report.",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 97
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050175de_f16c0604",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Currently, when at the root, the table header is:\nchromium/src - 612881\nwdyt of changing to chromium/src - 612881 - //, which I think will make the UI more consistent.\n\nAdditionally, can we make \"//\" clickable for all paths, e.g. chromium/src - 612881 - //apps/, that way, it makes it easy for the users to navigate back to the source root, while staying in the same revision.",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2378a7_6cb30ed9",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T07:57:21Z",
+      "side": 1,
+      "message": "Same here, switch the order?",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
