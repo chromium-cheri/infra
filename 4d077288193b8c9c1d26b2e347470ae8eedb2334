@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "64d699eb_8a79c46e",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T00:11:45Z",
+      "side": 1,
+      "message": "You can decide, but I personally think it might be risky if someone needs to land a hot fix after your CLs and needs to make a new deployment, I\u0027d suggest having a if condition to make it non-op if it\u0027s on prod.",
+      "parentUuid": "37af138e_8467006e",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "4d077288193b8c9c1d26b2e347470ae8eedb2334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "817465bb_344b82c4",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
