@@ -1080,6 +1080,7 @@ class WorkEnv(object):
     with self.mc.profiler.Phase('getting comments for %r' % issue.issue_id):
       comments = self.services.issue.GetCommentsForIssue(
           self.mc.cnxn, issue.issue_id)
+
     return comments
 
   # FUTURE: UpdateComment()
