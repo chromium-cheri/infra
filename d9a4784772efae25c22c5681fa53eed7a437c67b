@@ -481,6 +481,24 @@
     },
     {
       "key": {
+        "uuid": "dc1b9aa8_446dd9ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-07T18:16:05Z",
+      "side": 1,
+      "message": "I buy this. moved.",
+      "parentUuid": "e5aa7da2_356c2649",
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbca35c7_95459777",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
