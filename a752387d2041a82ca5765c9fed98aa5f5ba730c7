@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22f76954_0796e5ed",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 0,
+      "message": "Not sure why this file was changed with you not having any changes to the web-elements. \n\nMaybe a difference in the webpack/npm versions.\n\nAnyhow , just pull this file from origin master , would give ~800 lines less cruft in this CL.",
+      "revId": "a752387d2041a82ca5765c9fed98aa5f5ba730c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

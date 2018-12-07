@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e9a38a2_f2b9e0f5",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "No new datastore queries in this CL so not sure if you have older or newer tools than me changing this file. As with the package-lock.json file. Pull this file from origin master to remove the cruft from this CL.",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23579c73_99de57e7",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "Either make this a global var or just a normal regexp.Compile and handler the error.",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4491b5_a6fc1dff",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "trooper",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52ea056_9a53ec8c",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "Would code.InvalidArgument make more sense?",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f988e23_bfe6a6ef",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "you have the const fullDay as part of the handlers package.",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed39ffd2_29ed23e5",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "did you see you\u0027ve got this method too? \n\nTrooperShifts(ctx *router.Context, calid, match string, from, to time.Time) ([]ShiftEntry, error), that\u0027d translate to only one Calendar query. Also would give shift structs with Start/End times set.",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c7d681_cf25bcb4",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2018-12-07T06:39:49Z",
+      "side": 1,
+      "message": "You\u0027re the only consumer of these files so if you prefer to just have \u0027null\u0027 in the resulting JSON that\u0027d be fine with me.",
+      "revId": "8b51420ecdacc4a665e4a03f188c3544426ff4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
