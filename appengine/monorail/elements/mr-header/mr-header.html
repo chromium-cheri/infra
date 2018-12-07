@@ -2,7 +2,6 @@
 
 <link rel="import" href="../../bower_components/chopsui/chops-header.html">
 
-<link rel="import" href="./mr-dropdown.html">
 
 <dom-module id="mr-header">
   <template>
@@ -26,10 +25,11 @@
         <slot name="subheader"></slot>
       </span>
       <template is="dom-if" if="[[user]]">
-        <mr-dropdown text="[[user]]" items="[[_userMenuItems]]"></mr-dropdown>
+        <mr-account-dropdown></mr-account-dropdown>
       </template>
       <a href$="[[loginUrl]]" hidden$="[[user]]">Sign in</a>
     </chops-header>
   </template>
   <script src="./mr-header.js"></script>
+  <script type="module" src="../../static/js/elements/mr-account-dropdown.js"></script>
 </dom-module>
