@@ -42,8 +42,6 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         type: String,
         statePath: 'fetchIssueError',
       },
-      loginUrl: String,
-      logoutUrl: String,
       queryParams: Object,
       route: String,
       routeData: Object,
@@ -54,10 +52,6 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       _user: {
         type: Object,
         statePath: 'user',
-      },
-      _userMenuItems: {
-        type: Array,
-        computed: '_computeUserMenuItems(_user.email, loginUrl, logoutUrl)',
       },
     };
   }
@@ -155,20 +149,6 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
         error,
       });
     });
-  }
-
-  _computeUserMenuItems(userEmail, loginUrl, logoutUrl) {
-    return [
-      {text: 'Switch accounts', url: loginUrl},
-      {separator: true},
-      {text: 'Profile', url: `/u/${userEmail}`},
-      {text: 'Updates', url: `/u/${userEmail}/updates`},
-      {text: 'Settings', url: '/hosting/settings'},
-      {text: 'Saved queries', url: `/u/${userEmail}/queries`},
-      {text: 'Hotlists', url: `/u/${userEmail}/hotlists`},
-      {separator: true},
-      {text: 'Sign out', url: logoutUrl},
-    ];
   }
 }
 
