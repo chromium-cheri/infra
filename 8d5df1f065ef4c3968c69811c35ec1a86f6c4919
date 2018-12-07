@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a434d8d_19a0833d",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "::?",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f17b85_7702945c",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "Not in this CL, but I wonder if we should make the normalized_test_name a tag as well? That way, the search workflow will be more consistent and simpler.",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 51
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6afa751_9b8bd37e",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "Seems to be unused?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12445b42_6dbf8682",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa291ae7_372eaa8b",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "_DEFAULT_TOP_FLAKE_NUM?",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ddfdec_26078140",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:38:23Z",
+      "side": 1,
+      "message": "Please see one comment in the screenshot.\nhttps://screenshot.googleplex.com/tJy6VYQNjOU.png",
+      "range": {
+        "startLine": 78,
+        "startChar": 29,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
