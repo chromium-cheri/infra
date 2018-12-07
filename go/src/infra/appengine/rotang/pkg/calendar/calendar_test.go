@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"context"
+
 	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/server/router"
@@ -983,7 +984,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift1",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-16",
 						DateTime: "",
@@ -1005,7 +1006,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift2",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-23",
 						DateTime: "",
@@ -1080,7 +1081,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift1",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-16",
 						DateTime: "",
@@ -1102,7 +1103,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift2",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-23",
 						DateTime: "",
@@ -1133,7 +1134,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift1",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-16",
 						DateTime: "",
@@ -1155,7 +1156,7 @@ func TestEventsToShifts(t *testing.T) {
 						},
 					},
 					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
+					Summary: "Test Rota" + nameShiftSeparator + "Shift2",
 					Start: &gcal.EventDateTime{
 						Date:     "2017-10-23",
 						DateTime: "",
