@@ -51,6 +51,24 @@
       "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980b025a_8e217158",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-12-07T00:14:27Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "1e0dac3b_93cf4d23",
+      "revId": "539ae175529a8e054a587d0a5e2a677652f02e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
