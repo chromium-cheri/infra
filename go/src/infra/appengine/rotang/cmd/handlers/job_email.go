@@ -47,11 +47,20 @@ func (h *State) notifyEmail(ctx context.Context, cfg *rotang.Configuration, t ti
 		return nil
 	}
 	t = t.UTC().Add(time.Duration(cfg.Config.Email.DaysBeforeNotify) * fullDay)
+	logging.Infof(ctx, "DaysBeforeNotify: %d", cfg.Config.Email.DaysBeforeNotify)
 	ss := cfg.Config.Shifts.StartTime.UTC()
 	for _, s := range cfg.Config.Shifts.Shifts {
 		// Only care about the date of the `t`time and then use the StartTime from the ShiftConfiguration to set
 		// the start of the shift.
 		ct := time.Date(t.Year(), t.Month(), t.Day(), ss.Hour(), ss.Minute(), ss.Second(), ss.Nanosecond(), time.UTC)
+		logging.Infof(ctx, "Trying out time: %v", ct)
+		allShifts, err := h.shiftStore(ctx).AllShifts(ctx, cfg.Config.Name)
+		if err != nil {
+			return err
+		}
+		for _, as := range allShifts {
+			logging.Infof(ctx, "Shift: %v", as)
+		}
 		shift, err := h.shiftStore(ctx).Shift(ctx, cfg.Config.Name, ct)
 		if err != nil {
 			if status.Code(err) == codes.NotFound {
@@ -63,6 +72,7 @@ func (h *State) notifyEmail(ctx context.Context, cfg *rotang.Configuration, t ti
 			if err := h.sendMail(ctx, cfg, shift, m.Email); err != nil {
 				return err
 			}
+			logging.Infof(ctx, "notification e-mail sent to: %q", m.Email)
 		}
 		ss, t = ss.Add(s.Duration), t.Add(s.Duration)
 	}
