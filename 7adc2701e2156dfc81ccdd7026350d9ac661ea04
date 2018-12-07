@@ -22,6 +22,30 @@
       "revId": "7adc2701e2156dfc81ccdd7026350d9ac661ea04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91fe9d2_ae0c6435",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-07T23:45:04Z",
+      "side": 0,
+      "message": "Posted comments elsewhere. I don\u0027t think it\u0027s really a problem, but I do think it\u0027s best to move away from depending on CS_env vars if we can. I want to completely eliminate them eventually.",
+      "parentUuid": "4fa52bc6_3cce5c18",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "7adc2701e2156dfc81ccdd7026350d9ac661ea04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

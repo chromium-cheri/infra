@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "cdd5e327_6119b254",
+        "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-07T23:45:04Z",
+      "side": 1,
+      "message": "Instead of using CS_env variables inside of the web component, would it be possible to expose these are configurable attributes then have the EZT templates pass in these variables? \n\nIn the FLT page, the component that contains the dropdown menu should have access to this data, I believe. ie: through mr-header: https://cs.chromium.org/chromium/infra/appengine/monorail/elements/mr-header/mr-header.js?l\u003d14\n\nIn general, I want us to design to make it easy to get rid of CS_env in the future, and I think in the short-term, this design will make it a bit easier to test the components.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e2e1f8_b35914ea",
+        "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-07T23:45:04Z",
+      "side": 1,
+      "message": "Same comment as above and below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f17bb27f_df04a9a4",
         "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
         "patchSetId": 12
@@ -13,6 +59,30 @@
       "writtenOn": "2018-12-07T22:30:29Z",
       "side": 1,
       "message": "The alternative to this I thought of was:\n1. pass `nonce` and `script_prefix_dir` through all Polymer elements that need them\n2. use that to load the \u003cscript\u003e inside \u003cmr-header\u003e\n\nThis seemed relatively cleaner with the downside of some decoupling :/",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e229ed59_17ea0bb2",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-07T23:45:04Z",
+      "side": 1,
+      "message": "CSP issues are likely to keep coming up, so I\u0027m not againast the idea of passing nonces around all the Polymer components. But I\u0027m okay with leaving things this way for now, so that can be a TODO if you want.",
+      "parentUuid": "f17bb27f_df04a9a4",
       "range": {
         "startLine": 11,
         "startChar": 0,

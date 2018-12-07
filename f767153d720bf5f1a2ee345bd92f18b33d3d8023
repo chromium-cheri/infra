@@ -156,6 +156,30 @@
     },
     {
       "key": {
+        "uuid": "c1b0a518_72b1b20c",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-07T23:45:04Z",
+      "side": 1,
+      "message": "Works for me, thanks! I think composedPath and Event.path are still available by design, but I\u0027m not 100% sure.",
+      "parentUuid": "f9bf3c21_0e8b5512",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "034ffde1_e53daad2",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
