@@ -165,6 +165,8 @@ def GetGrantedPerms(issue, effective_ids, config):
   """Return a set of permissions granted by user-valued fields in an issue."""
   granted_perms = set()
   for field_value in issue.field_values:
+    print field_value
+    print effective_ids
     if field_value.user_id in effective_ids:
       field_def = FindFieldDefByID(field_value.field_id, config)
       if field_def and field_def.grants_perm:
