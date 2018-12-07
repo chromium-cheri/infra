@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"infra/appengine/rotang"
 	"net/http"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -57,10 +58,63 @@ const (
 	matchSummary = "CCI-Trooper:"
 )
 
+var matchSummaryByRotation = map[string]string{
+	"chrome-ops-client-infra": "CCI-Trooper:",
+	"chrome-ops-devx":         "DevX-Trooper:",
+	"chrome-ops-foundation":   "Foundation-Trooper:",
+	"chrome-ops-sre":          "SRE-Trooper:",
+}
+
 type trooperJSON struct {
 	Primary   string   `json:"primary"`
 	Secondary []string `json:"secondaries"`
 	UnixTS    int64    `json:"updated_unix_timestamp"`
+}
+
+func (h *State) legacyTrooperByRotation(ctx *router.Context, file string) (string, error) {
+	pattern := regexp.MustCompile("(chrome-ops-([[:word:]]|-)+).json")
+	pattern_matches := pattern.FindStringSubmatch(file)
+	if len(pattern_matches) == 0 {
+		return "", status.Errorf(codes.NotFound, "Invalid trooepr rotation name.")
+	}
+
+	rotation := pattern_matches[1]
+	summary, ok := matchSummaryByRotation[rotation]
+	if !ok {
+		return "", status.Errorf(codes.NotFound, rotation)
+	}
+
+	// look up entries until it finds at least one trooper shift
+	// in the following 7 days.
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	start := clock.Now(ctx.Context)
+	end := start.Add(time.Hour * 24 * 8)
+	for query_time := start; end.After(query_time); query_time = query_time.Add(time.Hour * 8) {
+		oncalls, err := h.legacyCalendar.TrooperOncall(ctx, trooperCal, summary, query_time)
+		if err != nil && status.Code(err) != codes.NotFound {
+			return "", err
+		}
+
+		if len(oncalls) > 0 {
+			if err := enc.Encode(&trooperJSON{
+				Primary:   oncalls[0],
+				Secondary: oncalls[1:],
+				UnixTS:    query_time.Unix(),
+			}); err != nil {
+				return "", err
+			}
+			return buf.String(), nil
+		}
+	}
+	primary := "None"
+	secondary := []string{}
+	enc.Encode(&trooperJSON{
+		Primary:   primary,
+		Secondary: secondary,
+		UnixTS:    start.Unix(),
+	})
+	return buf.String(), nil
 }
 
 func (h *State) legacyTrooper(ctx *router.Context, file string) (string, error) {
