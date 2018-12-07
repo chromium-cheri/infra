@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "370710a5_dc8044bb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-07T20:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdabb0c2_bbc0e132",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59c532b7_daab2464",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -286,6 +310,30 @@
     },
     {
       "key": {
+        "uuid": "28b8ea82_3b8bf36d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-07T20:26:16Z",
+      "side": 1,
+      "message": "Ack\n\nabout context, there are significant numbers of both c and ctx in this codebase.  Based on my discussion with tandrii, ctx consistent with the wider Go community is preferred going forward.",
+      "parentUuid": "c08fc2e1_42f7b9fb",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fbe41c_5f5dae24",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -378,6 +426,30 @@
       "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1553953e_81a34b8c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-07T20:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d43e3cf5_8afd1314",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
