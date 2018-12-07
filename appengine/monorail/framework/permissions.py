@@ -411,7 +411,7 @@ def GetPermissions(user, effective_ids, project):
 
 
 def UpdateIssuePermissions(
-    perms, project, issue, effective_ids, granted_perms=None):
+    perms, project, issue, effective_ids, granted_perms=None, config=None):
   """Update the PermissionSet for an specific issue.
 
   Take into account granted permissions and label restrictions to filter the
@@ -429,7 +429,13 @@ def UpdateIssuePermissions(
         granted only within the scope of one issue, e.g., by being named in
         a user-type custom field that grants permissions.
   """
-  granted_perms = granted_perms or []
+  if granted_perms is None:
+    if config:
+      granted_perms = tracker_bizobj.GetGrantedPerms(
+          issue, effective_ids, config)
+    else:
+      granted_perms = []
+
   restrictions = GetRestrictions(issue)
 
   # If the user has no permission to view the project, it has no permissions on
