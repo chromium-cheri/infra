@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "112bf21d_03199db3",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "*/flake/report/component? It might be easier to structure when we have more such as flake/report/dir",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75b25fa_d36eb2e4",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "I\u0027d suggest add a doc-string for this method, especially explain that |component_reports| is an instance of ComponentFlakinessReport ndb model.",
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8501ff44_49d93482",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "This part is pretty hard to understand, please refactor it to be more readable, and some comments can be used to give an example of the id: \u00272018-W23-1\u0027.",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1009382_e6e59e0e",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "You may talk to Ben to figure out the best way to go, but I prefer showing both the full date time and week number: 2018-09-25 (week #30).",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a43859a_48849ef5",
+        "filename": "appengine/findit/module-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "Should we have a separate one for flake_reporting?",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5cb4a5f_818076bf",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "CLs or CL Count, please be consistent.",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dba8456_272d4235",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "Is Impacted CLs a superset of False Rejected CL Count?",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f5beb0_bcc56bce",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-07T23:06:07Z",
+      "side": 1,
+      "message": "Leave \u0027Total\u0027 out? I feel like it\u0027s pretty obvious that the number is an aggregation.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
