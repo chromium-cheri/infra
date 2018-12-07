@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "622b6df3_f780773e",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-07T20:40:51Z",
+      "side": 1,
+      "message": "This is great!\n\nIf merging bugs are handled here too, it might be fine to be outside the limit.",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 60
+      },
+      "revId": "11d96645ee03767cf081681143775742a122e7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415c6ce2_cf8cc0da",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-07T20:40:51Z",
+      "side": 1,
+      "message": "we\u0027d better check for that specific 403 code and still logging.error for others.",
+      "range": {
+        "startLine": 750,
+        "startChar": 27,
+        "endLine": 750,
+        "endChar": 40
+      },
+      "revId": "11d96645ee03767cf081681143775742a122e7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
