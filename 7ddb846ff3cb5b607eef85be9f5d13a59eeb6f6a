@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "4130c737_1d8f2397",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-07T18:31:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de10d1f8_fba0ac03",
+      "range": {
+        "startLine": 549,
+        "startChar": 42,
+        "endLine": 549,
+        "endChar": 79
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80445ae9_7953b971",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 4
@@ -413,6 +437,30 @@
       "side": 1,
       "message": "Added suite:suite_name when it\u0027s possible: if updating flakes grouped by the same issue, the suite is not guaranteed to be the same.",
       "parentUuid": "b22302c4_c9d80d23",
+      "range": {
+        "startLine": 675,
+        "startChar": 4,
+        "endLine": 675,
+        "endChar": 15
+      },
+      "revId": "7ddb846ff3cb5b607eef85be9f5d13a59eeb6f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0db8f50_5e577fc9",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-07T18:31:11Z",
+      "side": 1,
+      "message": "sg, thanks",
+      "parentUuid": "6daa5be7_8e0399ea",
       "range": {
         "startLine": 675,
         "startChar": 4,
