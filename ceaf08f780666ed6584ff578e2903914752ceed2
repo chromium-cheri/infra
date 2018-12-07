@@ -22,6 +22,30 @@
       "revId": "ceaf08f780666ed6584ff578e2903914752ceed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f309d99_3fc6e9bd",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-07T02:29:58Z",
+      "side": 1,
+      "message": "Maybe. But why would it be retried if it does retries internally (inserter.Put does). We can add this feature when it is needed. Note that \u0027bq insert\u0027 doesn\u0027t provide a way to customize insert IDs either.",
+      "parentUuid": "a27963dd_8b258a63",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "ceaf08f780666ed6584ff578e2903914752ceed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
