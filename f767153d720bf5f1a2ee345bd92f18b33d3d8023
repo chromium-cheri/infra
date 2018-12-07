@@ -2,6 +2,42 @@
   "comments": [
     {
       "key": {
+        "uuid": "1aeeff78_286ade52",
+        "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "This tricium error was fixed",
+      "parentUuid": "014bdef2_abff13fd",
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfed9fa7_3fcd2251",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "Ack (fixed in later patches)",
+      "parentUuid": "1f59bf02_759f7486",
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06149209_cf76b474",
         "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
         "patchSetId": 6
@@ -22,6 +58,30 @@
       "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7a2203_6206e7ce",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "Got it, copying the pattern from your original mr-dropdown.js - thanks",
+      "parentUuid": "06149209_cf76b474",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -60,6 +120,30 @@
       "side": 1,
       "message": "ShadowDOM intentionally retargets events to look like they\u0027re coming from the host element. ie: https://www.html5rocks.com/en/tutorials/webcomponents/shadowdom-301/#toc-events \n\nThere might be differences because this is a native web component instead of a Polymer component, but in chops-dialog, I implemented close on outside click logic like this:  https://cs.chromium.org/chromium/infra/crdx/chopsui/chops-dialog.html?l\u003d127",
       "parentUuid": "9d24c871_ffe9c86c",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bf3c21_0e8b5512",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "This blows my mind 🤯. Does ShadowDOM not take over composedPath and that\u0027s why this works?\n\nOn this SO answer it says that Event.path is also not taken over:\nhttps://stackoverflow.com/questions/37369960/determine-if-user-clicked-outside-shadow-dom\n\nWhich leads me to think you can also check it like this:\n\n    if (event.path.includes(this.shadowRoot)) return;\n\nWDYT? This seems to work properly. Updated in the latest patch set.",
+      "parentUuid": "f11c0633_0dbbcb34",
       "range": {
         "startLine": 28,
         "startChar": 4,
@@ -139,6 +223,30 @@
       "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1719d47_8bfe3e8b",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "Added `hsl(0, 0%, 66%)` to the Material icon font element.",
+      "parentUuid": "6d8fb1cd_8a19b8cc",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -282,6 +390,30 @@
       "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c388453_ea3ccaf2",
+        "filename": "appengine/monorail/static/js/elements/mr-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T19:11:50Z",
+      "side": 1,
+      "message": "Added the Material Icon font and verified the browser is only fetching it once.",
+      "parentUuid": "e2b68367_a00ee2e8",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 187
+      },
+      "revId": "f767153d720bf5f1a2ee345bd92f18b33d3d8023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
