@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "c08fc2e1_42f7b9fb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-07T18:14:19Z",
+      "side": 1,
+      "message": "Done, \u0027cause I want to make progress. I still disagree.\n\nI explicitly changed the name from c to eph because I found c confusing. The struct doesn\u0027t even say it\u0027s a (Sub)Command in its name. You are an astute reader who remembers how all the subcommands are named in this repo. I am a new reader who is only looking at this one file. I still think that the name should be one that helps the new reader rather than one who already has the whole repo in their head.\n\nAsking for a name change used only in this module to a name that doesn\u0027t feel natural unless you know about all other subcommand implementations seems to hurt readability. But whatever, let\u0027s keep moving.\n\nAnd about context: https://cs.chromium.org/search/?q\u003d%22c+context.Context%22+file:go/src\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026type\u003dcs\nThat\u0027s not the reality in this codebase.",
+      "parentUuid": "58f78d2d_77e77e7d",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fbe41c_5f5dae24",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 3
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "\u003e When parseArgs fails, we want to print usage. When innerRun fails, we don\u0027t.\n\nI suggest something like\n\nhttps://github.com/darkfeline/animanager-go/blob/master/internal/cmd/common.go#L37\n\nBasically, add some way for errors to request custom user-friendly messages.\n\nThen, add a UsageError type/value that prints the usage.\n\nThis will be useful in general/long term to allow printing user-friendly messages that escape main while having a switch to print verbose errors.",
       "parentUuid": "f8233353_b628955c",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "d9a4784772efae25c22c5681fa53eed7a437c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43e3cf5_8afd1314",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-07T18:14:19Z",
+      "side": 1,
+      "message": "I don\u0027t think that ask should block this CL. I don\u0027t want to write a generic UsageError() mechanism for this subcommand CL. Happy to follow up and do this if we have at least a couple users of this mechanism, but would like to move forward with this CL.",
+      "parentUuid": "c014de73_b2863a7d",
       "range": {
         "startLine": 56,
         "startChar": 1,

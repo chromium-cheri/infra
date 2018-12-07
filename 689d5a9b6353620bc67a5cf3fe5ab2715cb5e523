@@ -52,6 +52,24 @@
       "revId": "689d5a9b6353620bc67a5cf3fe5ab2715cb5e523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a84e1a0_88ec9317",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/balance-pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-07T18:14:19Z",
+      "side": 0,
+      "message": "There\u0027s value in keeping all tools via crosskylabadmin, but not what you stated.\n\nThe value is in the ease with which we can replace the git repo with some other datastore.\n\nAs for users, even if some tools do clone-edit-push-chump, the intention is to hide this as implementation detail in the tool, so the users will not know the difference between tools updating inventory files locally vs via crosskylabadmin.",
+      "parentUuid": "69d0d108_250dc2d8",
+      "revId": "689d5a9b6353620bc67a5cf3fe5ab2715cb5e523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
