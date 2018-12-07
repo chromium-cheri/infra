@@ -306,8 +306,7 @@ func TestLegacyTroopers(t *testing.T) {
 		file:       "current_trooper.json",
 		oncallers:  []string{"primary1", "secondary1", "secondary2"},
 		updateTime: midnight,
-		want: `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}
-`,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
 	}, {
 		name: "Success trooper.json",
 		ctx: &router.Context{
@@ -318,8 +317,7 @@ func TestLegacyTroopers(t *testing.T) {
 		file:       "current_trooper.json",
 		oncallers:  []string{"primary1", "secondary1", "secondary2"},
 		updateTime: midnight,
-		want: `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}
-`,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
 	}, {
 		name: "Success txt",
 		ctx: &router.Context{
@@ -365,6 +363,111 @@ func TestLegacyTroopers(t *testing.T) {
 		tst.ctx.Context = clock.Set(tst.ctx.Context, testclock.New(tst.updateTime))
 
 		resStr, err := h.legacyTrooper(tst.ctx, tst.file)
+		if got, want := (err != nil), tst.fail; got != want {
+			t.Errorf("%s: legacyTrooper(ctx) = %t want: %t, err: %v", tst.name, got, want, err)
+			continue
+		}
+		if err != nil {
+			continue
+		}
+
+		if diff := pretty.Compare(tst.want, resStr); diff != "" {
+			t.Errorf("%s: legacyTrooper(ctx) differ -want +got,\n%s", tst.name, diff)
+		}
+	}
+
+}
+
+func TestLegacyTroopersByRotation(t *testing.T) {
+	ctx := newTestContext()
+
+	tests := []struct {
+		name       string
+		fail       bool
+		calFail    bool
+		ctx        *router.Context
+		file       string
+		oncallers  []string
+		updateTime time.Time
+		want       string
+	}{{
+		name: "Success chrome-ops-devx.json",
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "chrome-ops-devx.json",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
+	}, {
+		name: "Success chrome-ops-foundation.json",
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "chrome-ops-foundation.json",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
+	}, {
+		name: "Success chrome-ops-client-infra.json",
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "chrome-ops-client-infra.json",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
+	}, {
+		name: "Success chrome-ops-sre.json",
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "chrome-ops-sre.json",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+		want:       `{"primary":"primary1","secondaries":["secondary1","secondary2"],"updated_unix_timestamp":1143936000}` + "\n",
+	}, {
+		name:    "Calendar fail",
+		fail:    true,
+		calFail: true,
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "chrome-ops-sre.txt",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+	}, {
+		name: "Unknown file",
+		fail: true,
+		ctx: &router.Context{
+			Context: ctx,
+			Writer:  httptest.NewRecorder(),
+			Request: httptest.NewRequest("GET", "/legacy", nil),
+		},
+		file:       "unknown_trooper.txt",
+		oncallers:  []string{"primary1", "secondary1", "secondary2"},
+		updateTime: midnight,
+	},
+	}
+
+	h := testSetup(t)
+
+	for _, tst := range tests {
+		h.legacyCalendar.(*fakeCal).SetTroopers(tst.oncallers, tst.calFail)
+
+		tst.ctx.Context = clock.Set(tst.ctx.Context, testclock.New(tst.updateTime))
+
+		resStr, err := h.legacyTrooperByRotation(tst.ctx, tst.file)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: legacyTrooper(ctx) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue
