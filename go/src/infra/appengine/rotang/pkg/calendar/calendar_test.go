@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"context"
+
 	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/server/router"
@@ -843,539 +844,596 @@ func TestEventsToShifts(t *testing.T) {
 					Duration: 24 * time.Hour,
 				},
 			},
-		},
-		want: []rotang.ShiftEntry{
-			{
-				Name:    "Test all day",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+		}, {
+			name: "Rotation name with '-'",
+			rota: "Sheriff-o - Matic Bug Triage",
+			event: &gcal.Events{
+				Items: []*gcal.Event{
 					{
-						ShiftName: "Test all day",
-						Email:     "test1@test.com",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Sherif-o - Matic Bug Triage",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
 					}, {
-						ShiftName: "Test all day",
-						Email:     "test2@test.com",
-					}, {
-						ShiftName: "Test all day",
-						Email:     "test3@test.com",
-					},
-				},
-				StartTime: timeMustParse("2017-10-16"),
-				EndTime:   timeMustParse("2017-10-23"),
-				EvtID:     "Test ID1",
-			}, {
-				Name:    "Test all day",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
-					{
-						ShiftName: "Test all day",
-						Email:     "test1@test.com",
-					}, {
-						ShiftName: "Test all day",
-						Email:     "test2@test.com",
-					}, {
-						ShiftName: "Test all day",
-						Email:     "test3@test.com",
-					},
-				},
-				StartTime: timeMustParse("2017-10-23"),
-				EndTime:   timeMustParse("2017-10-30"),
-				EvtID:     "Test ID2",
-			},
-		},
-	}, {
-		name: "ParseLocation fail end",
-		rota: "Test Rota",
-		fail: true,
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Sheriff-o - Matic Bug Triage",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
 						},
 					},
-					Id:      "Test ID1",
-					Summary: "Test Rota",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-16",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "Edsbyn/Sverige",
-					},
 				},
 			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
+			want: []rotang.ShiftEntry{
 				{
-					Name:     "Test all day",
-					Duration: 24 * time.Hour,
-				},
-			},
-		},
-	}, {
-		name: "ParseLocation fail start",
-		rota: "Test Rota",
-		fail: true,
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
+					Name:    "Test all day",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
 						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Test all day",
+							Email:     "test1@test.com",
 						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Test all day",
+							Email:     "test2@test.com",
 						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Test all day",
+							Email:     "test3@test.com",
 						},
 					},
-					Id:      "Test ID1",
-					Summary: "Test Rota",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-16",
-						DateTime: "",
-						TimeZone: "Edsbyn/Sverige",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-				},
-			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
-				{
-					Name:     "Test all day",
-					Duration: 24 * time.Hour,
-				},
-			},
-		},
-	}, {
-		name: "Multiple shifts",
-		rota: "Test Rota",
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						},
-					},
-					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-16",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
+					StartTime: timeMustParse("2017-10-16"),
+					EndTime:   timeMustParse("2017-10-23"),
+					EvtID:     "Test ID1",
 				}, {
-					Attendees: []*gcal.EventAttendee{
+					Name:    "Test all day",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
 						{
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Test all day",
+							Email:     "test1@test.com",
 						}, {
-							Email:          "test4@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Test all day",
+							Email:     "test2@test.com",
+						}, {
+							ShiftName: "Test all day",
+							Email:     "test3@test.com",
 						},
 					},
-					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-30",
-						DateTime: "",
-						TimeZone: "",
-					},
+					StartTime: timeMustParse("2017-10-23"),
+					EndTime:   timeMustParse("2017-10-30"),
+					EvtID:     "Test ID2",
 				},
 			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
-				{
-					Name:     "Shift1",
-					Duration: 12 * time.Hour,
-				}, {
-					Name:     "Shift2",
-					Duration: 12 * time.Hour,
-				},
-			},
-		},
-		want: []rotang.ShiftEntry{
-			{
-				Name:    "Shift1",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+		}, {
+			name: "ParseLocation fail end",
+			rota: "Test Rota",
+			fail: true,
+			event: &gcal.Events{
+				Items: []*gcal.Event{
 					{
-						ShiftName: "Shift1",
-						Email:     "test1@test.com",
-					}, {
-						ShiftName: "Shift1",
-						Email:     "test2@test.com",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "Edsbyn/Sverige",
+						},
 					},
 				},
-				EvtID:     "Test ID1",
-				StartTime: timeMustParse("2017-10-16"),
-				EndTime:   timeMustParse("2017-10-23"),
-			}, {
-				Name:    "Shift2",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
 					{
-						ShiftName: "Shift2",
-						Email:     "test3@test.com",
-					}, {
-						ShiftName: "Shift2",
-						Email:     "test4@test.com",
-					},
-				},
-				EvtID:     "Test ID2",
-				StartTime: timeMustParse("2017-10-23"),
-				EndTime:   timeMustParse("2017-10-30"),
-			},
-		},
-	}, {
-		name: "No shifts",
-		rota: "Test Rota",
-		fail: true,
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						},
-					},
-					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-16",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-				}, {
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test4@test.com",
-							ResponseStatus: "accepted",
-						},
-					},
-					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-30",
-						DateTime: "",
-						TimeZone: "",
+						Name:     "Test all day",
+						Duration: 24 * time.Hour,
 					},
 				},
 			},
-		},
-		shiftCfg: &rotang.ShiftConfig{},
-	}, {
-		name: "User declined",
-		rota: "Test Rota",
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "declined",
-						},
-					},
-					Id:      "Test ID1",
-					Summary: "Test Rota - Shift1",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-16",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-				}, {
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test3@test.com",
-							ResponseStatus: "tentative",
-						}, {
-							Email:          "test4@test.com",
-							ResponseStatus: "needsAction",
-						},
-					},
-					Id:      "Test ID2",
-					Summary: "Test Rota - Shift2",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-30",
-						DateTime: "",
-						TimeZone: "",
-					},
-				},
-			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
-				{
-					Name:     "Shift1",
-					Duration: 12 * time.Hour,
-				}, {
-					Name:     "Shift2",
-					Duration: 12 * time.Hour,
-				},
-			},
-		},
-		want: []rotang.ShiftEntry{
-			{
-				Name:    "Shift1",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+		}, {
+			name: "ParseLocation fail start",
+			rota: "Test Rota",
+			fail: true,
+			event: &gcal.Events{
+				Items: []*gcal.Event{
 					{
-						ShiftName: "Shift1",
-						Email:     "test1@test.com",
-					},
-				},
-				EvtID:     "Test ID1",
-				StartTime: timeMustParse("2017-10-16"),
-				EndTime:   timeMustParse("2017-10-23"),
-			}, {
-				Name:    "Shift2",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
-					{
-						ShiftName: "Shift2",
-						Email:     "test3@test.com",
-					}, {
-						ShiftName: "Shift2",
-						Email:     "test4@test.com",
-					},
-				},
-				EvtID:     "Test ID2",
-				StartTime: timeMustParse("2017-10-23"),
-				EndTime:   timeMustParse("2017-10-30"),
-			},
-		},
-	}, {
-		name: "No Start Time",
-		rota: "Test Rota",
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "Edsbyn/Sverige",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
 						},
 					},
-					Id:      "Test ID1",
-					Summary: "Test Rota",
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
+				},
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
+					{
+						Name:     "Test all day",
+						Duration: 24 * time.Hour,
 					},
+				},
+			},
+		}, {
+			name: "Multiple shifts",
+			rota: "Test Rota",
+			event: &gcal.Events{
+				Items: []*gcal.Event{
+					{
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift1",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+					}, {
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test4@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift2",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
+						},
+					},
+				},
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
+					{
+						Name:     "Shift1",
+						Duration: 12 * time.Hour,
+					}, {
+						Name:     "Shift2",
+						Duration: 12 * time.Hour,
+					},
+				},
+			},
+			want: []rotang.ShiftEntry{
+				{
+					Name:    "Shift1",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
+						{
+							ShiftName: "Shift1",
+							Email:     "test1@test.com",
+						}, {
+							ShiftName: "Shift1",
+							Email:     "test2@test.com",
+						},
+					},
+					EvtID:     "Test ID1",
+					StartTime: timeMustParse("2017-10-16"),
+					EndTime:   timeMustParse("2017-10-23"),
 				}, {
-					Attendees: []*gcal.EventAttendee{
+					Name:    "Shift2",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
 						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Shift2",
+							Email:     "test3@test.com",
 						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Shift2",
+							Email:     "test4@test.com",
 						},
 					},
-					Id:      "Test ID2",
-					Summary: "Test Rota",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-30",
-						DateTime: "",
-						TimeZone: "",
-					},
+					EvtID:     "Test ID2",
+					StartTime: timeMustParse("2017-10-23"),
+					EndTime:   timeMustParse("2017-10-30"),
 				},
 			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
-				{
-					Name:     "Test all day",
-					Duration: 24 * time.Hour,
-				},
-			},
-		},
-		want: []rotang.ShiftEntry{
-			{
-				Name:    "Test all day",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+		}, {
+			name: "No shifts",
+			rota: "Test Rota",
+			fail: true,
+			event: &gcal.Events{
+				Items: []*gcal.Event{
 					{
-						ShiftName: "Test all day",
-						Email:     "test1@test.com",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift1",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
 					}, {
-						ShiftName: "Test all day",
-						Email:     "test2@test.com",
-					}, {
-						ShiftName: "Test all day",
-						Email:     "test3@test.com",
-					},
-				},
-				StartTime: timeMustParse("2017-10-23"),
-				EndTime:   timeMustParse("2017-10-30"),
-				EvtID:     "Test ID2",
-			},
-		},
-	}, {
-		name: "No End Time",
-		rota: "Test Rota",
-		event: &gcal.Events{
-			Items: []*gcal.Event{
-				{
-					Attendees: []*gcal.EventAttendee{
-						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test4@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift2",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
 						},
 					},
-					Id:      "Test ID1",
-					Summary: "Test Rota",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
+				},
+			},
+			shiftCfg: &rotang.ShiftConfig{},
+		}, {
+			name: "User declined",
+			rota: "Test Rota",
+			event: &gcal.Events{
+				Items: []*gcal.Event{
+					{
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "declined",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift1",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-16",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+					}, {
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test3@test.com",
+								ResponseStatus: "tentative",
+							}, {
+								Email:          "test4@test.com",
+								ResponseStatus: "needsAction",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Test Rota" + nameShiftSeparator + "Shift2",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
+						},
 					},
+				},
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
+					{
+						Name:     "Shift1",
+						Duration: 12 * time.Hour,
+					}, {
+						Name:     "Shift2",
+						Duration: 12 * time.Hour,
+					},
+				},
+			},
+			want: []rotang.ShiftEntry{
+				{
+					Name:    "Shift1",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
+						{
+							ShiftName: "Shift1",
+							Email:     "test1@test.com",
+						},
+					},
+					EvtID:     "Test ID1",
+					StartTime: timeMustParse("2017-10-16"),
+					EndTime:   timeMustParse("2017-10-23"),
 				}, {
-					Attendees: []*gcal.EventAttendee{
+					Name:    "Shift2",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
 						{
-							Email:          "test1@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Shift2",
+							Email:     "test3@test.com",
 						}, {
-							Email:          "test2@test.com",
-							ResponseStatus: "accepted",
-						}, {
-							Email:          "test3@test.com",
-							ResponseStatus: "accepted",
+							ShiftName: "Shift2",
+							Email:     "test4@test.com",
 						},
 					},
-					Id:      "Test ID2",
-					Summary: "Test Rota",
-					Start: &gcal.EventDateTime{
-						Date:     "2017-10-23",
-						DateTime: "",
-						TimeZone: "",
-					},
-					End: &gcal.EventDateTime{
-						Date:     "2017-10-30",
-						DateTime: "",
-						TimeZone: "",
-					},
+					EvtID:     "Test ID2",
+					StartTime: timeMustParse("2017-10-23"),
+					EndTime:   timeMustParse("2017-10-30"),
 				},
 			},
-		},
-		shiftCfg: &rotang.ShiftConfig{
-			Shifts: []rotang.Shift{
-				{
-					Name:     "Test all day",
-					Duration: 24 * time.Hour,
-				},
-			},
-		},
-		want: []rotang.ShiftEntry{
-			{
-				Name:    "Test all day",
-				Comment: "Generated from calendar event",
-				OnCall: []rotang.ShiftMember{
+		}, {
+			name: "No Start Time",
+			rota: "Test Rota",
+			event: &gcal.Events{
+				Items: []*gcal.Event{
 					{
-						ShiftName: "Test all day",
-						Email:     "test1@test.com",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota",
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
 					}, {
-						ShiftName: "Test all day",
-						Email:     "test2@test.com",
-					}, {
-						ShiftName: "Test all day",
-						Email:     "test3@test.com",
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Test Rota",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
+						},
 					},
 				},
-				StartTime: timeMustParse("2017-10-23"),
-				EndTime:   timeMustParse("2017-10-30"),
-				EvtID:     "Test ID2",
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
+					{
+						Name:     "Test all day",
+						Duration: 24 * time.Hour,
+					},
+				},
+			},
+			want: []rotang.ShiftEntry{
+				{
+					Name:    "Test all day",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
+						{
+							ShiftName: "Test all day",
+							Email:     "test1@test.com",
+						}, {
+							ShiftName: "Test all day",
+							Email:     "test2@test.com",
+						}, {
+							ShiftName: "Test all day",
+							Email:     "test3@test.com",
+						},
+					},
+					StartTime: timeMustParse("2017-10-23"),
+					EndTime:   timeMustParse("2017-10-30"),
+					EvtID:     "Test ID2",
+				},
+			},
+		}, {
+			name: "No End Time",
+			rota: "Test Rota",
+			event: &gcal.Events{
+				Items: []*gcal.Event{
+					{
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID1",
+						Summary: "Test Rota",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+					}, {
+						Attendees: []*gcal.EventAttendee{
+							{
+								Email:          "test1@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test2@test.com",
+								ResponseStatus: "accepted",
+							}, {
+								Email:          "test3@test.com",
+								ResponseStatus: "accepted",
+							},
+						},
+						Id:      "Test ID2",
+						Summary: "Test Rota",
+						Start: &gcal.EventDateTime{
+							Date:     "2017-10-23",
+							DateTime: "",
+							TimeZone: "",
+						},
+						End: &gcal.EventDateTime{
+							Date:     "2017-10-30",
+							DateTime: "",
+							TimeZone: "",
+						},
+					},
+				},
+			},
+			shiftCfg: &rotang.ShiftConfig{
+				Shifts: []rotang.Shift{
+					{
+						Name:     "Test all day",
+						Duration: 24 * time.Hour,
+					},
+				},
+			},
+			want: []rotang.ShiftEntry{
+				{
+					Name:    "Test all day",
+					Comment: "Generated from calendar event",
+					OnCall: []rotang.ShiftMember{
+						{
+							ShiftName: "Test all day",
+							Email:     "test1@test.com",
+						}, {
+							ShiftName: "Test all day",
+							Email:     "test2@test.com",
+						}, {
+							ShiftName: "Test all day",
+							Email:     "test3@test.com",
+						},
+					},
+					StartTime: timeMustParse("2017-10-23"),
+					EndTime:   timeMustParse("2017-10-30"),
+					EvtID:     "Test ID2",
+				},
 			},
 		},
-	},
-	}
+	}}
 
 	ctx := gaetesting.TestingContext()
 
