@@ -51,6 +51,11 @@ handlers:
   secure: always
 
 # Web UI pages.
+- url: /flake-report
+  script: frontend_main.flake_detection_frontend_web_application
+  secure: always
+
+
 - url: /flake/component-report
   script: frontend_main.flake_detection_frontend_web_application
   secure: always
