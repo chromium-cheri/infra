@@ -988,12 +988,12 @@ wheel: <
 
 ## **infra_libs**
 
-### 1.4.1
+### 1.4.3
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/infra_libs-py2"
-  version: "version:1.4.1"
+  version: "version:1.4.3"
 >
 ```
 
@@ -1376,6 +1376,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/protobuf-py2_py3"
   version: "version:3.2.0"
+>
+```
+
+
+* *universal*
+
+### 3.6.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/protobuf-py2_py3"
+  version: "version:3.6.0"
 >
 ```
 
