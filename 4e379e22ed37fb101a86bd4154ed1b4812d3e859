@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f17bb27f_df04a9a4",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-07T22:30:29Z",
+      "side": 1,
+      "message": "The alternative to this I thought of was:\n1. pass `nonce` and `script_prefix_dir` through all Polymer elements that need them\n2. use that to load the \u003cscript\u003e inside \u003cmr-header\u003e\n\nThis seemed relatively cleaner with the downside of some decoupling :/",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
