@@ -489,12 +489,12 @@ class IssuesServicerTest(unittest.TestCase):
         commenter=common_pb2.UserRef(
             user_id=111L, display_name='owner@example.com'),
         timestamp=self.NOW, content='sum', is_spam=False,
-        description_num=1)
+        description_num=1, can_delete=True)
     expected_1 = issue_objects_pb2.Comment(
         project_name='proj', local_id=1, sequence_num=1, is_deleted=False,
         commenter=common_pb2.UserRef(
             user_id=111L, display_name='owner@example.com'),
-        timestamp=self.NOW, content='second')
+        timestamp=self.NOW, content='second', can_delete=True)
     self.assertEqual(expected_0, actual_0)
     self.assertEqual(expected_1, actual_1)
 
@@ -522,7 +522,7 @@ class IssuesServicerTest(unittest.TestCase):
         commenter=common_pb2.UserRef(
             user_id=111L, display_name='owner@example.com'),
         timestamp=self.NOW, content='sum', is_spam=False,
-        description_num=1)
+        description_num=1, can_delete=True)
     expected_1 = issue_objects_pb2.IssueSummary(project_name='proj', local_id=1,
         summary='sum')
     self.assertEqual(expected_0, actual_0)
@@ -549,7 +549,8 @@ class IssuesServicerTest(unittest.TestCase):
         project_id=789, issue_id=self.issue_1.issue_id, content='one')
     self.services.issue.TestAddComment(comment_1, 1)
     comment_2 = tracker_pb2.IssueComment(
-        project_id=789, issue_id=self.issue_1.issue_id, content='two')
+        project_id=789, issue_id=self.issue_1.issue_id, content='two',
+        user_id=222L)
     self.services.issue.TestAddComment(comment_2, 1)
 
     # Delete a comment.
@@ -576,7 +577,8 @@ class IssuesServicerTest(unittest.TestCase):
   def testDeleteComment_Denied(self, fake_softdeletecomment):
     """An unauthorized user cannot delete a comment."""
     comment_1 = tracker_pb2.IssueComment(
-        project_id=789, issue_id=self.issue_1.issue_id, content='one')
+        project_id=789, issue_id=self.issue_1.issue_id, content='one',
+        user_id=222L)
     self.services.issue.TestAddComment(comment_1, 1)
 
     request = issues_pb2.DeleteCommentRequest(

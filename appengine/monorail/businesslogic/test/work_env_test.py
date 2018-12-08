@@ -984,7 +984,7 @@ class WorkEnvTest(unittest.TestCase):
   @patch('features.send_notifications.PrepareAndSendIssueChangeNotification')
   def testUpdateIssue_PermissionDenied(self, fake_pasicn):
     """We reject attempts to update an issue when the user lacks permission."""
-    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 111L)
+    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 555L)
     self.services.issue.TestAddIssue(issue)
     delta = tracker_pb2.IssueDelta(
         owner_id=222L, summary='New summary', cc_ids_add=[333L])
@@ -1138,7 +1138,7 @@ class WorkEnvTest(unittest.TestCase):
 
   def testRerankBlockedOnIssues_CantEditIssue(self):
     parent_issue = fake.MakeTestIssue(
-        789, 1, 'sum', 'New', 111L, project_name='proj', issue_id=1001)
+        789, 1, 'sum', 'New', 555L, project_name='proj', issue_id=1001)
     parent_issue.labels = ['Restrict-EditIssue-Foo']
     self.services.issue.TestAddIssue(parent_issue)
 
@@ -1192,44 +1192,6 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual('sum', actual_comments[0].content)
     self.assertEqual('more info', actual_comments[1].content)
 
-  def testGetIssueComments_DeletedComment(self):
-    """We can get an existing issue by project_id and local_id."""
-    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
-    self.services.issue.TestAddIssue(issue)
-    comment = tracker_pb2.IssueComment(
-        project_id=789, content='more info', user_id=111L,
-        issue_id=issue.issue_id, deleted_by=111L)
-    self.services.issue.TestAddComment(comment, 1)
-
-    with self.work_env as we:
-      actual_comments = we.ListIssueComments(issue)
-
-    self.assertEqual(2, len(actual_comments))
-    self.assertEqual('sum', actual_comments[0].content)
-    self.assertIsNone(actual_comments[1].content)
-    self.assertEqual(0, actual_comments[1].user_id)
-    self.assertEqual([], actual_comments[1].amendments)
-    self.assertEqual([], actual_comments[1].attachments)
-    self.assertEqual('', actual_comments[1].inbound_message)
-
-  def testGetIssueComments_CanViewDeletedComment(self):
-    """We can get an existing issue by project_id and local_id."""
-    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
-    self.services.issue.TestAddIssue(issue)
-    comment = tracker_pb2.IssueComment(
-        project_id=789, content='more info', user_id=111L,
-        issue_id=issue.issue_id, deleted_by=111L)
-    self.services.issue.TestAddComment(comment, 1)
-
-    self.SignIn()
-    with self.work_env as we:
-      actual_comments = we.ListIssueComments(issue)
-
-    self.assertEqual(2, len(actual_comments))
-    self.assertEqual('sum', actual_comments[0].content)
-    self.assertEqual('more info', actual_comments[1].content)
-    self.assertEqual(111L, actual_comments[1].user_id)
-
   # FUTURE: UpdateComment()
 
   def testDeleteComment_Normal(self):
@@ -1264,7 +1226,7 @@ class WorkEnvTest(unittest.TestCase):
       mockSoftDeleteComment.assert_not_called()
 
   @patch('services.issue_svc.IssueService.SoftDeleteComment')
-  @patch('framework.permissions.CanDelete')
+  @patch('framework.permissions.CanDeleteComment')
   def testDeleteComment_UndeletablePermissions(self, mockCanDelete,
                                                mockSoftDeleteComment):
     """Throws exception when deleter doesn't have permission to do so."""
@@ -1302,7 +1264,7 @@ class WorkEnvTest(unittest.TestCase):
       self.assertFalse(attachment.deleted)
 
   @patch('services.issue_svc.IssueService.SoftDeleteComment')
-  @patch('framework.permissions.CanDelete')
+  @patch('framework.permissions.CanDeleteComment')
   def testDeleteAttachment_UndeletablePermissions(
       self, mockCanDelete, mockSoftDeleteComment):
     """Throws exception when deleter doesn't have permission to do so."""

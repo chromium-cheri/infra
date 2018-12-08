@@ -411,7 +411,7 @@ def GetPermissions(user, effective_ids, project):
 
 
 def UpdateIssuePermissions(
-    perms, project, issue, effective_ids, granted_perms=None):
+    perms, project, issue, effective_ids, granted_perms=None, config=None):
   """Update the PermissionSet for an specific issue.
 
   Take into account granted permissions and label restrictions to filter the
@@ -429,7 +429,13 @@ def UpdateIssuePermissions(
         granted only within the scope of one issue, e.g., by being named in
         a user-type custom field that grants permissions.
   """
-  granted_perms = granted_perms or []
+  if granted_perms is None:
+    if config:
+      granted_perms = tracker_bizobj.GetGrantedPerms(
+          issue, effective_ids, config)
+    else:
+      granted_perms = []
+
   restrictions = GetRestrictions(issue)
 
   # If the user has no permission to view the project, it has no permissions on
@@ -444,7 +450,7 @@ def UpdateIssuePermissions(
           p, effective_ids, project, restrictions, granted_perms))
 
   # Add any granted permissions.
-  new_perms.update(p.lower() for p in granted_perms)
+  new_perms.update(granted_perms)
 
   # And extra permissions for the project for all of the effective IDs.
   for effective_id in effective_ids:
@@ -634,53 +640,6 @@ def IsExpired(project, expired_before=None):
     expired_before = int(time.time())
 
   return project.delete_time and project.delete_time < expired_before
-
-
-def CanDelete(logged_in_user_id, effective_ids, perms, deleted_by_user_id,
-              creator_user_id, project, restrictions, granted_perms=None):
-  """[DEPRECATED] Returns true if user has delete permission.
-
-  Args:
-    logged_in_user_id: int user id of the logged in user.
-    effective_ids: set of int user IDs for the user (including any groups),
-        or an empty set if user is not signed in.
-    perms: instance of PermissionSet describing the current user's permissions.
-    deleted_by_user_id: int user ID of the user having previously deleted this
-        comment, or None, if the comment has never been deleted.
-    creator_user_id: int user ID of the user having created this comment.
-    project: Project PB for the project being accessed, or None if not
-        in a project.
-    restrictions: list of strings that restrict permission usage.
-    granted_perms: optional list of strings of permissions that the user is
-        granted only within the scope of one issue, e.g., by being named in
-        a user-type custom field that grants permissions.
-
-  Returns:
-    True if the logged in user has delete permissions.
-  """
-
-  # User is not logged in or has no permissions.
-  if not logged_in_user_id or not perms:
-    return False
-
-  # Site admin or project owners can delete any comment.
-  permit_delete_any = perms.CanUsePerm(
-      DELETE_ANY, effective_ids, project, restrictions,
-      granted_perms=granted_perms)
-  if permit_delete_any:
-    return True
-
-  # Users cannot undelete unless they deleted.
-  if deleted_by_user_id and deleted_by_user_id != logged_in_user_id:
-    return False
-
-  # Users can delete their own items.
-  permit_delete_own = perms.CanUsePerm(
-      DELETE_OWN, effective_ids, project, restrictions)
-  if permit_delete_own and creator_user_id == logged_in_user_id:
-    return True
-
-  return False
 
 
 def CanDeleteComment(comment, commenter, user_id, perms):
