@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52690b17_9f4491e5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2367e0_897c6080",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 18
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df5402e2_7aebcc06",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dd20f5_ddc02a57",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "df5402e2_7aebcc06",
+      "range": {
+        "startLine": 304,
+        "startChar": 34,
+        "endLine": 304,
+        "endChar": 70
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "61d99a70_da16b7d5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e035547_54920d43",
+      "range": {
+        "startLine": 305,
+        "startChar": 24,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96bd8fd7_b2b711bb",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31081370_b4abed20",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bd8fd7_b2b711bb",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1238d285_73d2a9b3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "It\u0027s my fault. We should fix it on the recipe side.\nI will write a script to fix the data in datastore through remote api.\n\nBut filed https://bugs.chromium.org/p/chromium/issues/detail?id\u003d913532",
+      "parentUuid": "f17beacf_c34503a6",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 27
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce557ead_b4c446e5",
         "filename": "appengine/findit/templates/coverage/codebase_view.html",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f5635f_f3894f93",
+        "filename": "appengine/findit/templates/coverage/codebase_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce557ead_b4c446e5",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d0ba4f49_f9ed6496",
+        "filename": "appengine/findit/templates/coverage/codebase_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "These are debugging info.\n\nPer offline discussion, metadata and HTML links are removed.",
+      "parentUuid": "d074b7c6_3b16ffc1",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 132
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae2da1c_91ccc09c",
         "filename": "appengine/findit/templates/coverage/file_view.html",
         "patchSetId": 7
@@ -180,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "f17d2152_2b929f70",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Fixed now. We need to convert file content to unicode before passing to jinja template.",
+      "parentUuid": "1ae2da1c_91ccc09c",
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7932ba42_9ef3f607",
         "filename": "appengine/findit/templates/coverage/file_view.html",
         "patchSetId": 7
@@ -194,6 +380,24 @@
       "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ebf218_338f2d16",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the edge case that we haven\u0027t handled yet.\nPer discussion offline, this will be handled separately on the recipe side.",
+      "parentUuid": "7932ba42_9ef3f607",
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "2e999c11_e9112198",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a632e82e_8189bc84",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 97
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "050175de_f16c0604",
         "filename": "appengine/findit/templates/coverage/summary_view.html",
         "patchSetId": 7
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "4fde79ad_8402d8ce",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "It was hard to show the root for component view.\nBut per discussion offline, we will show the root for directory/file view, but hide it for component view.",
+      "parentUuid": "050175de_f16c0604",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb2378a7_6cb30ed9",
         "filename": "appengine/findit/templates/coverage/summary_view.html",
         "patchSetId": 7
@@ -263,6 +515,30 @@
       "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be4f2a0_5f62e9f4",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-10T16:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2378a7_6cb30ed9",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "71b12e427abbdbd7ea884ce8cd5250d99498163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
