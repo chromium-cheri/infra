@@ -70,6 +70,30 @@
       "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54aecf8a_2a66b8bf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-10T23:29:33Z",
+      "side": 1,
+      "message": "nope, the messages is coming from :79. Don\u0027t know why, but easier to land this than dig into it.",
+      "parentUuid": "5af1adef_8b3d8fd0",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
