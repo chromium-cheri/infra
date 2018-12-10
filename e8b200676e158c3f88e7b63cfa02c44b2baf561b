@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77e8d4a8_a2eb2ef0",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112bf21d_03199db3",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e75b25fa_d36eb2e4",
         "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c90b49c_73d73aee",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75b25fa_d36eb2e4",
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "7a01bd13_5bfda632",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8501ff44_49d93482",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f94fb1e3_c6716050",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "As a weekly report, if we want to be more specific on the report time, it should be a range. I can talk with users later, but I\u0027ll just use year and week for now.",
+      "parentUuid": "b1009382_e6e59e0e",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a43859a_48849ef5",
         "filename": "appengine/findit/module-frontend.yaml",
         "patchSetId": 5
@@ -99,6 +189,30 @@
       "writtenOn": "2018-12-07T23:06:07Z",
       "side": 1,
       "message": "Should we have a separate one for flake_reporting?",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7c8789_4090d6d5",
+        "filename": "appengine/findit/module-frontend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "I used flake_detection_frontend_web_application because I\u0027m thinking the report is another UI to show detected flakes. But I do see the logic of use a new web_app for it as well...\n\nLMK if there is a strong reason to separate them.",
+      "parentUuid": "2a43859a_48849ef5",
       "range": {
         "startLine": 55,
         "startChar": 24,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0ceb53e0_201577a1",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5cb4a5f_818076bf",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dba8456_272d4235",
         "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
         "patchSetId": 5
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "e8a2ddcf_a59b4efc",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "3dba8456_272d4235",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f5beb0_bcc56bce",
         "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
         "patchSetId": 5
@@ -177,6 +339,30 @@
       "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982e601d_648e7498",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T18:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f5beb0_bcc56bce",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "e8b200676e158c3f88e7b63cfa02c44b2baf561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
