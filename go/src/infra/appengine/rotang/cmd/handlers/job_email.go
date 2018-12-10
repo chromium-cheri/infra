@@ -63,6 +63,7 @@ func (h *State) notifyEmail(ctx context.Context, cfg *rotang.Configuration, t ti
 			if err := h.sendMail(ctx, cfg, shift, m.Email); err != nil {
 				return err
 			}
+			logging.Infof(ctx, "notification e-mail sent to: %q", m.Email)
 		}
 		ss, t = ss.Add(s.Duration), t.Add(s.Duration)
 	}
