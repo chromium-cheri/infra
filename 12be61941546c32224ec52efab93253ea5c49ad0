@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7222ce5_cd9f4799",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "nit: crbug.com",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "497b5cc2_cda4b7a2",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "I think the left side reads better.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dda2fe1_6d373e53",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "It seems a little bit inconsistent to me that while blue is used as the default background color for tabs at the app headers, however, for this one, *dark* blue is used. I\u0027d suggest using #4285F4 consistently.",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaf2656_aa866fd3",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "I personally feel like this is unnecessary, as it\u0027s pretty obvious whether the graph of the table is selected.",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf9d9b4_6f21b5f5",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "How did we get this number? Can it be represented in a relative way?",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 38
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0265f660_80f0a548",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "Wrong indentation?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 4
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219a418e_8eeb5d06",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "flake-report-graph-div? To be consistent with flake-report-table-div",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4086863_96aa66ab",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "Wrong indentation?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a5c864_7f003bf6",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "Wrong indentation?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712c7402_eeb4a637",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T16:45:19Z",
+      "side": 1,
+      "message": "Unnecessary line?",
+      "revId": "12be61941546c32224ec52efab93253ea5c49ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
