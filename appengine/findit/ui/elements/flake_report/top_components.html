@@ -47,7 +47,7 @@
         <table width="96%">
           <template is="dom-repeat" items="[[top_components]]" as="component">
             <tr>
-              <th width="16%" class="sub-header"><a target="_blank" href="flake/component-report?component=[[component.id]]">[[component.id]]</a></th>
+              <th width="16%" class="sub-header"><a target="_blank" href="report/component?component=[[component.id]]">[[component.id]]</a></th>
               <td class$="[[isRankedBy(rank_by, 'test_count')]]" width="16%">[[component.test_count]]</td>
               <td class$="[[isRankedBy(rank_by, 'bug_count')]]" width="16%">[[component.bug_count]]</td>
               <td class$="[[isRankedBy(rank_by, 'false_rejected_cl_count')]]" width="16%">[[component.impacted_cl_counts.cq_false_rejection]]</td>
