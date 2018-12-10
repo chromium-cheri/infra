@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbfdfaf9_86c04843",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-10T19:53:50Z",
+      "side": 1,
+      "message": "On local dev server this always returns True (unless you linked the local dev server to an instance of Chrome Infra Auth). \n\nSo in theory IsDevAppServer check is unnecessary.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
