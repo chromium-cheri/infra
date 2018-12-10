@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71c64ae_609c7845",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-10T18:16:11Z",
+      "side": 1,
+      "message": "\u003e Unnecessary \"else\" after \"return\".\n\u003e To disable, add: # pylint: disable\u003dno-else-return\n\nPlease Fix",
+      "parentUuid": "510a9c8b_1b8443c7",
+      "revId": "1c4e37ede77f79815361516a2fb2c3688ba8f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
