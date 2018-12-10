@@ -154,6 +154,15 @@ class ComponentFlakinessReport(ReportRow):
     tags.append(ComponentFlakinessReport.GenerateTag('component', d['_id']))
     return tags
 
+  def GetReportYearWeek(self):
+    """Gets the year and week of the report.
+
+    Key to a ComponentFlakinessReport:
+      Key(TotalFlakinessReport, '{year}-W{week}-{day}',
+          ComponentFlakinessReport, '{component}')
+    """
+    return self.key.pairs()[0][1][:-2]
+
 
 class TestFlakinessReport(ReportRow):
   """Report entry for a given component/test combination"""
