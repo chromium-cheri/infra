@@ -22,6 +22,30 @@
       "revId": "b5656bf496c02e9587cae151a898bd14d6315965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee24e356_ca815ef1",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-10T23:25:29Z",
+      "side": 1,
+      "message": "I think it does :)\nIt is somewhat confusing when the deleted comment is already hidden.\nWhat do you think we should do on that case?",
+      "parentUuid": "d93b0f3c_1061dc7f",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 89
+      },
+      "revId": "b5656bf496c02e9587cae151a898bd14d6315965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
