@@ -22,6 +22,30 @@
       "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4e4ee4_2f07b41d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-10T22:58:29Z",
+      "side": 1,
+      "message": "For me, without this CL the local server fails to authorize calls from my local swarming instance, with \"permission denied\".",
+      "parentUuid": "bbfdfaf9_86c04843",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
