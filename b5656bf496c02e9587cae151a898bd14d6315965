@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d93b0f3c_1061dc7f",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-10T23:10:50Z",
+      "side": 1,
+      "message": "Nit: I think this hiding no longer works.",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 89
+      },
+      "revId": "b5656bf496c02e9587cae151a898bd14d6315965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
