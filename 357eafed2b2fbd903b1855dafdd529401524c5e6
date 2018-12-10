@@ -22,6 +22,30 @@
       "revId": "357eafed2b2fbd903b1855dafdd529401524c5e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80120cc_4a82a987",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-10T20:16:55Z",
+      "side": 1,
+      "message": "That\u0027s what Eq does.",
+      "parentUuid": "bcf70c91_03c06f35",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "357eafed2b2fbd903b1855dafdd529401524c5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
