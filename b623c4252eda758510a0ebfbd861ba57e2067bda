@@ -46,6 +46,30 @@
       "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af1adef_8b3d8fd0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/frontend.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-10T23:24:08Z",
+      "side": 1,
+      "message": "This is odd. What does it say exactly?\n\nAh, probably \"no auth configured: permission denied\"? Then maybe consider adding a local dev config. But whatever.",
+      "parentUuid": "6a4e4ee4_2f07b41d",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "b623c4252eda758510a0ebfbd861ba57e2067bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
