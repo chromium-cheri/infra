@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3eda5597_d67c61d7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-10T18:25:12Z",
+      "side": 1,
+      "message": "can\u0027t.\nNeeded for login flow from cmd/skylab/main.go",
+      "parentUuid": "1c64cdfb_45d6fcde",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "2679378a7231cf4a6efe2c7d9e2fef7284498c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b023864c_0191c4ae",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "56cf9ce5_d0af6f51",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-10T18:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b023864c_0191c4ae",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "2679378a7231cf4a6efe2c7d9e2fef7284498c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "290d9328_d9307eca",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "2679378a7231cf4a6efe2c7d9e2fef7284498c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c470a5e_e3f02a17",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-10T18:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290d9328_d9307eca",
+      "range": {
+        "startLine": 135,
+        "startChar": 65,
+        "endLine": 135,
+        "endChar": 66
+      },
+      "revId": "2679378a7231cf4a6efe2c7d9e2fef7284498c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
