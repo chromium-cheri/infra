@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b9ce3e4_77fcc058",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-10T22:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d01d6d0_62a4539c",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fe5051_4194774e",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d22897cb_a57ecd02",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-10T22:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fe5051_4194774e",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fd19d94_fe8059d5",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b0194f_41b785a2",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-10T22:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd19d94_fe8059d5",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
