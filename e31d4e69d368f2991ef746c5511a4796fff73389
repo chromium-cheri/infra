@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d01d6d0_62a4539c",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-10T22:16:54Z",
+      "side": 1,
+      "message": "I think this TODO is resolved by this CL.",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fe5051_4194774e",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-10T22:16:54Z",
+      "side": 1,
+      "message": "Please add config to the docstring.",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fd19d94_fe8059d5",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-10T22:16:54Z",
+      "side": 1,
+      "message": "Please remove invisible whitespace.",
+      "revId": "e31d4e69d368f2991ef746c5511a4796fff73389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
