@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6049e80f_4463af2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-10T20:15:25Z",
+      "side": 1,
+      "message": "Separate CL since that\u0027s not something added or changed here.\n\nUndecided on including the subcommand.  Just skylab is enough to distinguish from which codebase an error came from (e.g. grep in the skylab codebase, vs an error coming from SSH or whatever).",
+      "parentUuid": "c64b9683_4119f27f",
+      "range": {
+        "startLine": 45,
+        "startChar": 37,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "12e09dbf383b007a152ac09cd9e05ef254e77a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e784b41f_f62fdca4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
         "patchSetId": 2
@@ -46,6 +70,30 @@
       "revId": "12e09dbf383b007a152ac09cd9e05ef254e77a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20276bd1_ef32a08c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-10T20:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e784b41f_f62fdca4",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "12e09dbf383b007a152ac09cd9e05ef254e77a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
