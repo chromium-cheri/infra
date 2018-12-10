@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7069e9c_7230d80e",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a434d8d_19a0833d",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1f17b85_7702945c",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-07T23:38:23Z",
       "side": 1,
       "message": "Not in this CL, but I wonder if we should make the normalized_test_name a tag as well? That way, the search workflow will be more consistent and simpler.",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 51
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff70a2b_4619bd64",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "We are supporting searching for different types of test names. So either we\u0027ll confuse users if we provide several similar tag options; or we still need to handle test names in a special way.",
+      "parentUuid": "e1f17b85_7702945c",
       "range": {
         "startLine": 298,
         "startChar": 31,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e310465e_43b517d0",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6afa751_9b8bd37e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12445b42_6dbf8682",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753f0231_45a09bb1",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12445b42_6dbf8682",
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "dd59ef75_030d2409",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa291ae7_372eaa8b",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5ddfdec_26078140",
         "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac5e4bb_618e8a6d",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-10T19:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ddfdec_26078140",
+      "range": {
+        "startLine": 78,
+        "startChar": 29,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "8d5df1f065ef4c3968c69811c35ec1a86f6c4919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
