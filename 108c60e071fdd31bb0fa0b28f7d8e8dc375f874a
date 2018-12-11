@@ -16,6 +16,24 @@
       "revId": "108c60e071fdd31bb0fa0b28f7d8e8dc375f874a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd301c1_7dd35dab",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-12-11T07:35:26Z",
+      "side": 1,
+      "message": "I\u0027ll implement such feature in client side.\nWIP: https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/1369473",
+      "parentUuid": "a806629b_a8cedda0",
+      "revId": "108c60e071fdd31bb0fa0b28f7d8e8dc375f874a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
