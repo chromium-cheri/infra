@@ -23,7 +23,7 @@ import config
 import creation
 import errors
 import model
-import reput_builds
+import fix_builds
 import search
 import service
 import user
@@ -781,7 +781,7 @@ class BuildBucketApi(remote.Service):
 
   @buildbucket_api_method(message_types.VoidMessage, message_types.VoidMessage)
   @auth.require(auth.is_admin)
-  def reput_builds(self, _request):  # pragma: no cover
-    """Reputs every build, recomputing its properties."""
-    reput_builds.launch()
+  def fix_builds(self, _request):  # pragma: no cover
+    """Fixes alls build."""
+    fix_builds.launch()
     return message_types.VoidMessage()
