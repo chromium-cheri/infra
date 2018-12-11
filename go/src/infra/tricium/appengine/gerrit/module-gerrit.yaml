@@ -2,6 +2,7 @@ application: tricium-dev
 module: gerrit
 runtime: go
 api_version: go1
+instance_class: F2
 
 handlers:
 
