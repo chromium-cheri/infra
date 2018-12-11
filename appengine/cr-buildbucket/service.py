@@ -10,6 +10,7 @@ from google.appengine.api import taskqueue
 from google.appengine.api import modules
 from google.appengine.ext import deferred
 from google.appengine.ext import ndb
+from google.protobuf import struct_pb2
 
 from components import auth
 from components import utils
@@ -406,7 +407,21 @@ def _complete(
       build.tags.extend(new_tags)
       build.tags = sorted(set(build.tags))
     build.clear_lease()
-    _fut_results(build.put_async(), events.on_build_completing_async(build))
+
+    futs = [build.put_async(), events.on_build_completing_async(build)]
+
+    prop_dict = (result_details or {}).get('properties')
+    if isinstance(prop_dict, dict):
+      props = struct_pb2.Struct()
+      props.update(prop_dict)
+      futs.append(
+          model.BuildOutputProperties(
+              key=model.BuildOutputProperties.key_for(build.key),
+              properties=props,
+          ).put_async()
+      )
+
+    _fut_results(*futs)
     return True, build
 
   updated, build = txn()

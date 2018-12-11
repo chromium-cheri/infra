@@ -300,6 +300,11 @@ class BuildInputProperties(BuildDetailEntity):
   properties = datastore_utils.ProtobufProperty(struct_pb2.Struct)
 
 
+class BuildOutputProperties(BuildDetailEntity):
+  """Stores buildbucket.v2.Build.output.properties."""
+  properties = datastore_utils.ProtobufProperty(struct_pb2.Struct)
+
+
 class BuildSteps(BuildDetailEntity):
   """Stores buildbucket.v2.Build.steps."""
 
