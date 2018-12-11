@@ -16,6 +16,24 @@
       "revId": "34bb369db6c54f97b744538a66d24d2015dd9980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe778f8d_adf69167",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-11T20:31:45Z",
+      "side": 1,
+      "message": "Below we test\n\n      self.SignIn(user_id\u003d111L)\n      issue.labels.append(\u0027Restrict-EditIssue-CoreTeam\u0027)\n      with self.assertRaises(permissions.PermissionException):\n        we.UpdateIssue(issue, delta, \u0027I lack CoreTeam\u0027)\n\nBut if 111L is set as an owner here, it will always be able to edit the issue regardless of restrictions, since owners can always edit issues.",
+      "parentUuid": "fd5f4721_42a1bbd3",
+      "revId": "34bb369db6c54f97b744538a66d24d2015dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
