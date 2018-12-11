@@ -183,6 +183,68 @@
   },
   {
     "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/packages",
+      "-ensure-file",
+      "infra/nodejs/nodejs/${platform} node_version:8.9.4",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-node_version:8.9\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/nodejs/nodejs/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "npm",
+      "install"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal/appengine/chromiumdash",
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "chromiumdash npm install"
+  },
+  {
+    "cmd": [
+      "npx",
+      "run-wct",
+      "--dep",
+      "third_party"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal/appengine/chromiumdash",
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "chromiumdash run-wct"
+  },
+  {
+    "cmd": [
+      "npx",
+      "nyc",
+      "report"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal/appengine/chromiumdash",
+    "env": {
+      "PATH": "[START_DIR]/packages/bin:<PATH>"
+    },
+    "name": "chromiumdash generate js coverage report"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "[CACHE]/infra_internal_gclient_with_go/infra_internal/go/env.py",

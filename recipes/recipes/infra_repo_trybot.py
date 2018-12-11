@@ -10,6 +10,7 @@ DEPS = [
   'infra_checkout',
   'infra_system',
   'recipe_engine/buildbucket',
+  'recipe_engine/cipd',
   'recipe_engine/context',
   'recipe_engine/path',
   'recipe_engine/platform',
@@ -42,7 +43,6 @@ def RunSteps(api):
   result.presentation.logs['change list'] = files
 
   is_deps_roll = 'DEPS' in files
-
   with api.step.defer_results():
     with api.context(cwd=co.path.join(patch_root)):
       api.python('python tests', 'test.py', ['test'])
@@ -53,6 +53,27 @@ def RunSteps(api):
                           for f in files):
         api.python('python cq tests', 'test.py',
                    ['test', 'infra_internal/services/cq'])
+
+    if internal:
+      # Run chromiumdash wct tests.
+      packages_dir = api.path['start_dir'].join('packages')
+      ensure_file = api.cipd.EnsureFile()
+      ensure_file.add_package('infra/nodejs/nodejs/${platform}',
+          'node_version:8.9.4')
+      api.cipd.ensure(packages_dir, ensure_file)
+
+      node_path = api.path['start_dir'].join('packages', 'bin')
+      env = {
+        'PATH': api.path.pathsep.join([str(node_path), '%(PATH)s'])
+      }
+
+      cwd = api.path['checkout'].join('appengine', 'chromiumdash')
+      with api.context(env=env, cwd=cwd):
+        api.step('chromiumdash npm install', ['npm', 'install'])
+        api.step('chromiumdash run-wct', ['npx', 'run-wct',
+            '--dep', 'third_party'])
+        api.step('chromiumdash generate js coverage report',
+            ['npx', 'nyc', 'report'])
 
     if not internal:
       # TODO(phajdan.jr): should we make recipe tests run on other platforms?
