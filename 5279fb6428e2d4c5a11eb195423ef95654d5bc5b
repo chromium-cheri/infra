@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95fa1ba_a710bb7a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-11T23:05:02Z",
+      "side": 1,
+      "message": "might benefit from a TODO, this is a pretty inefficient way to implement this vs a simple ListModels RPC",
+      "revId": "5279fb6428e2d4c5a11eb195423ef95654d5bc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a3ff7d_64069128",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-11T23:05:02Z",
+      "side": 1,
+      "message": "I think you should pass in the existing httpclient.  There may be some optimization like connection reuse or reusing the internal HTTP state engine.  Generally a single invocation of a program doesn\u0027t need multiple http clients",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "5279fb6428e2d4c5a11eb195423ef95654d5bc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf624d8_248886ff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-11T23:05:02Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 26
+      },
+      "revId": "5279fb6428e2d4c5a11eb195423ef95654d5bc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
