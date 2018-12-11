@@ -29,3 +29,10 @@ Organized by Project ID. Links are in the form `project_id.dataset_id.table_id`.
     contains one row for each test run collected by the test-results staging server. Includes test names, expected/actual results,
     chromium revision etc.
     [Proto: testresults.event.TestResultEvent](https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/test-results/model/gen/testresults.proto)
+
+
+## isolateserver
+
+All isolate server instances have:
+
+*   isolated.stats that contains instance I/O statistics.
