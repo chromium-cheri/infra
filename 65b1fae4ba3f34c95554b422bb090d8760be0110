@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ebf9ce_127ff1b0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-11T22:53:27Z",
+      "side": 1,
+      "message": "no action needed, this is a little dangerous since printError is checking for the userError concrete type, if the caller annotates the error then this type info will be lost.\n\nThe ideal approach is to follow the Go2 error wrapping proposal along with using a human readable error interface, so that wrapping doesn\u0027t affect it.\n\nhttps://go.googlesource.com/proposal/+/master/design/go2draft-error-inspection.md",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 22
+      },
+      "revId": "65b1fae4ba3f34c95554b422bb090d8760be0110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
