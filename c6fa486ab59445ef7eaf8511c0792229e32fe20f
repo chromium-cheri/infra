@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "db84cb1e_cdd39fb5",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-11T21:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29dd37b1_fc9ab0a1",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24f707fb_1b01bdda",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc3dd7d_7b5b9847",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-11T21:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f707fb_1b01bdda",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "37c08ebb_5c97df8e",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-11T21:46:32Z",
+      "side": 1,
+      "message": "That\u0027s a good catch, thanks!\nDone",
+      "parentUuid": "8363f78c_d8e74c63",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c658ebec_04a81633",
         "filename": "appengine/monorail/framework/test/permissions_test.py",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abce0cf_66378a38",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-11T21:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c658ebec_04a81633",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
