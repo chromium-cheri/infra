@@ -54,9 +54,11 @@ func (h *State) eventUpdate(ctx *router.Context, cfg *rotang.Configuration, t ti
 		if shiftsEqual(s, *resShift) {
 			continue
 		}
+		resShift.Comment = s.Comment
 		if err = h.shiftStore(ctx.Context).UpdateShift(ctx.Context, cfg.Config.Name, resShift); err != nil {
 			return err
 		}
+		logging.Infof(ctx.Context, "shift: %v upated from calendar, updated shift: %v", s, *resShift)
 	}
 
 	return nil
