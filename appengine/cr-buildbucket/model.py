@@ -8,8 +8,8 @@ import random
 from components import auth
 from components import datastore_utils
 from google.appengine.ext import ndb
-
 from google.appengine.ext.ndb import msgprop
+from google.protobuf import struct_pb2
 from protorpc import messages
 
 from proto import build_pb2
@@ -295,8 +295,13 @@ class BuildDetailEntity(ndb.Model):
     return ndb.Key(cls, 1, parent=build_key)
 
 
+class BuildInputProperties(BuildDetailEntity):
+  """Stores buildbucket.v2.Build.input.properties."""
+  properties = datastore_utils.ProtobufProperty(struct_pb2.Struct)
+
+
 class BuildSteps(BuildDetailEntity):
-  """Stores buildbucket.v2.Steps of a build, if available."""
+  """Stores buildbucket.v2.Build.steps."""
 
   # max length of steps attribute, uncompressed.
   MAX_STEPS_LEN = 1024 * 1024
