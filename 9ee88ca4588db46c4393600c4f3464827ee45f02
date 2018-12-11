@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e63180b_d52dfa5e",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-11T18:59:37Z",
+      "side": 1,
+      "message": "can someone please clarify this syntax is valid for having multiple schedules? It\u0027s impossible to find anything useful online",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "9ee88ca4588db46c4393600c4f3464827ee45f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
