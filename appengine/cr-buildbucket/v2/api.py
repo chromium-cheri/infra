@@ -283,8 +283,13 @@ def update_build_async(req, ctx, _mask):
       to_put.append(build_steps)
 
     if 'build.output.properties' in update_paths:
-      # TODO(nodir): persist it in a separate entity, in Struct binary format.
-      # The following is inefficient.
+      to_put.append(
+          model.BuildOutputProperties(
+              key=model.BuildOutputProperties.key_for(build.key),
+              properties=build_proto.output.properties,
+          )
+      )
+      # TODO(nodir): remove code below.
       build.result_details = build.result_details or {}
       build.result_details[model.PROPERTIES_PARAMETER] = json.loads(
           json_format.MessageToJson(build_proto.output.properties)
