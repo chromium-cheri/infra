@@ -712,6 +712,19 @@ def _setup_swarming_request_task_slices(
       props[u'dimensions'].extend(extra_dims)
       props[u'dimensions'].sort(key=lambda x: (x[u'key'], x[u'value']))
 
+  # Set execution_timeout_secs for all slices; note that 'cold' slices (ones
+  # without the full set of matching caches) can get a different execution
+  # timeout value.
+  if builder_cfg.execution_timeout_secs > 0:
+    timeout = str(builder_cfg.execution_timeout_secs)
+    cold_timeout = (str(builder_cfg.cold_execution_timeout_secs)
+                    if builder_cfg.cold_execution_timeout_secs > 0 else
+                    timeout)
+
+    for i, slc in enumerate(task[u'task_slices']):
+      slc[u'properties'][u'execution_timeout_secs'] = (
+        timeout if i == 0 else cold_timeout)
+
 
 def _setup_swarming_props(build, builder_cfg, extra_cipd_packages, props):
   """Fills a TaskProperties.
@@ -728,9 +741,6 @@ def _setup_swarming_props(build, builder_cfg, extra_cipd_packages, props):
   })
   props.setdefault('cipd_input', {}).setdefault('packages',
                                                 []).extend(extra_cipd_packages)
-
-  if builder_cfg.execution_timeout_secs > 0:
-    props['execution_timeout_secs'] = str(builder_cfg.execution_timeout_secs)
 
   cache_fallbacks = _setup_named_caches(builder_cfg, props)
 
