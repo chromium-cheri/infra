@@ -365,6 +365,7 @@ def ConvertComment(
 
   can_delete = permissions.CanDeleteComment(
       comment, commenter, user_id, perms)
+  can_flag = permissions.CanFlagComment(comment, commenter, perms)
   can_view = permissions.CanViewComment(
       comment, commenter, user_id, perms)
   can_view_inbound_message = permissions.CanViewInboundMessage(
@@ -376,8 +377,9 @@ def ConvertComment(
       sequence_num=comment.sequence,
       is_deleted=is_deleted,
       can_delete=can_delete,
-      timestamp=comment.timestamp,
-      is_spam=comment.is_spam)
+      is_spam=comment.is_spam,
+      can_flag=can_flag,
+      timestamp=comment.timestamp)
 
   if can_view:
     result.commenter.CopyFrom(

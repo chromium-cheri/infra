@@ -684,6 +684,39 @@ def CanDeleteComment(comment, commenter, user_id, perms):
   return False
 
 
+def CanFlagComment(comment, commenter, perms):
+  """Returns true if the user can flag the given comment.
+
+  UpdateIssuePermissions must have been called first.
+  Assumes that the user has permission to view the issue.
+
+  Args:
+    comment: An IssueComment PB object.
+    commenter: An User PB object with the user who created the comment.
+    perms: The PermissionSet with the issue permissions.
+
+  Returns:
+    True if the user can flag the comment.
+  """
+  # Nobody can flag comments by banned users.
+  if commenter.banned:
+    return False
+
+  # Only users with VerdictSpam permission can un-flag a spam comment.
+  if comment.is_spam:
+    return perms.HasPerm(VERDICT_SPAM, None, None, [])
+
+  # TODO(ehmaldonado): Should we separate spam and deleted comments, and add a
+  # check that deleted comments can't be marked as spam?
+  # What about allowing users with FlagSpam perm to un-flag the comments they
+  # flagged? We would need to add a flagged_by field to IssueComment, and
+  # backfill it with the values for deleted_by for old comments.
+
+  # Users with FlagSpam or VerdictSpam permission can flag comments as spam.
+  return (perms.HasPerm(FLAG_SPAM, None, None, [])
+          or perms.HasPerm(VERDICT_SPAM, None, None, []))
+
+
 def CanViewComment(comment, commenter, user_id, perms):
   """Returns true if the user can view the given comment.
 
@@ -703,9 +736,10 @@ def CanViewComment(comment, commenter, user_id, perms):
   if commenter.banned:
     return False
 
-  # Only users with VERDICT_SPAM permission can view spam comments.
+  # Only users with the permission to un-flag comments can view flagged
+  # comments.
   if comment.is_spam:
-    return perms.HasPerm(VERDICT_SPAM, None, None, [])
+    return CanFlagComment(comment, commenter, perms)
 
   # Only users with the permission to un-delete comments can view deleted
   # comments.

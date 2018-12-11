@@ -510,6 +510,58 @@ class PermissionsTest(unittest.TestCase):
         comment, commenter, 222L,
         permissions.PermissionSet([permissions.DELETE_ANY])))
 
+  def testCanFlagComment_FlagSpamCanFlag(self):
+    """Test that users with FlagSpam permissions can flag comments."""
+    comment = tracker_pb2.IssueComment()
+    commenter = user_pb2.User()
+
+    self.assertTrue(permissions.CanFlagComment(
+        comment, commenter, permissions.PermissionSet([permissions.FLAG_SPAM])))
+
+  def testCanFlagComment_VerdictSpamCanFlag(self):
+    """Test that users with FlagSpam permissions can flag comments."""
+    comment = tracker_pb2.IssueComment()
+    commenter = user_pb2.User()
+
+    self.assertTrue(permissions.CanFlagComment(
+        comment, commenter,
+        permissions.PermissionSet([permissions.VERDICT_SPAM])))
+
+  def testCanFlagComment_VerdictSpamCanUnFlag(self):
+    """Test that users with FlagSpam permissions can un-flag comments."""
+    comment = tracker_pb2.IssueComment(is_spam=True)
+    commenter = user_pb2.User()
+
+    self.assertTrue(permissions.CanFlagComment(
+        comment, commenter,
+        permissions.PermissionSet([permissions.VERDICT_SPAM])))
+
+  def testCanFlagComment_CannotFlagNoPermission(self):
+    """Test that users without permission cannot flag or un-flag comments."""
+    comment = tracker_pb2.IssueComment()
+    commenter = user_pb2.User()
+
+    self.assertFalse(permissions.CanFlagComment(
+        comment, commenter,
+        permissions.PermissionSet([permissions.DELETE_ANY])))
+
+    # Users need the VerdictSpam permission to be able to un-flag comments.
+    comment.is_spam = True
+    self.assertFalse(permissions.CanFlagComment(
+        comment, commenter,
+        permissions.PermissionSet([
+            permissions.DELETE_ANY, permissions.FLAG_SPAM])))
+
+  def testCanFlagComment_CannotFlagCommentByBannedUser(self):
+    """Test that nobady can flag comments by banned users."""
+    comment = tracker_pb2.IssueComment()
+    commenter = user_pb2.User(banned='Some reason')
+
+    self.assertFalse(permissions.CanFlagComment(
+        comment, commenter,
+        permissions.PermissionSet([
+            permissions.FLAG_SPAM, permissions.VERDICT_SPAM])))
+
   def testCanViewComment_Normal(self):
     """Test that we can view comments."""
     comment = tracker_pb2.IssueComment()
