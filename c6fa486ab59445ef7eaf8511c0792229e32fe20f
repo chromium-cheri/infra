@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29dd37b1_fc9ab0a1",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-11T20:41:01Z",
+      "side": 1,
+      "message": "This is inconsistent with the docstring.  This will compute granter_perms even if granted_perms was passed in.",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f707fb_1b01bdda",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-11T20:41:01Z",
+      "side": 1,
+      "message": "These string parts will already be lower case.",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8363f78c_d8e74c63",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-11T20:41:01Z",
+      "side": 1,
+      "message": "Here you add VIEW, but below you check for VIEW.lower().",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c658ebec_04a81633",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-11T20:41:01Z",
+      "side": 1,
+      "message": "Please delete invisible whitespace.",
+      "revId": "c6fa486ab59445ef7eaf8511c0792229e32fe20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
