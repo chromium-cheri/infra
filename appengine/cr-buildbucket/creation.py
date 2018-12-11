@@ -10,6 +10,7 @@ import logging
 import random
 
 from google.appengine.ext import ndb
+from google.protobuf import struct_pb2
 
 from components import auth
 from components import net
@@ -102,8 +103,14 @@ class BuildRequest(_BuildRequestBase):
         'new',
         builder=(self.parameters or {}).get(model.BUILDER_PARAMETER)
     )
-    if self.parameters is not None and not isinstance(self.parameters, dict):
-      raise errors.InvalidInputError('parameters must be a dict or None')
+    if self.parameters is not None:
+      if not isinstance(self.parameters, dict):
+        raise errors.InvalidInputError('parameters must be a dict or None')
+      props = self.parameters.get(model.PROPERTIES_PARAMETER)
+      if props is not None and not isinstance(props, dict):
+        raise errors.InvalidInputError(
+            '"properties" parameter must be a dict or None'
+        )
     errors.validate_lease_expiration_date(self.lease_expiration_date)
     if self.client_operation_id is not None:
       if not isinstance(self.client_operation_id,
@@ -214,6 +221,8 @@ def add_many_async(build_request_list):
   identity = auth.get_current_identity()
   ctx = ndb.get_context()
   new_builds = {}  # {i: model.Build}
+  # Entities associated with new_builds, that must be put before new_builds.
+  secondary_entities = []
 
   logging.info(
       '%s is creating %d builds', auth.get_current_identity(),
@@ -289,6 +298,15 @@ def add_many_async(build_request_list):
     build_ids = model.create_build_ids(now, len(reqs))
     for (i, r), build_id in zip(reqs, build_ids):
       new_builds[i] = r.create_build(build_id, identity, now)
+
+      props = struct_pb2.Struct()
+      props.update((r.parameters or {}).get(model.PROPERTIES_PARAMETER) or {})
+      secondary_entities.append(
+          model.BuildInputProperties(
+              parent=new_builds[i].key,
+              properties=props,
+          )
+      )
 
   @ndb.tasklet
   def update_builders_async():
@@ -375,6 +393,10 @@ def add_many_async(build_request_list):
   @ndb.tasklet
   def put_and_cache_builds_async():
     """Puts new builds, updates metrics and memcache."""
+
+    # Create secondary entities first.
+    yield ndb.put_multi_async(secondary_entities)
+
     yield ndb.put_multi_async(new_builds.values())
     memcache_sets = []
     for i, b in new_builds.iteritems():
