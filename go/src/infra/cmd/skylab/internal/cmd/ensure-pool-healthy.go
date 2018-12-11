@@ -126,10 +126,12 @@ func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string
 	defer w.Flush()
 
 	fmt.Fprintf(w, "### Model: %s, Target: %s, Spare: %s\n", model, target, c.spare)
-	tp := res.GetTargetPoolStatus()
-	fmt.Fprintf(w, "New target pool status: %d/%d healthy\n", tp.HealthyCount, tp.Size)
-	sp := res.GetSparePoolStatus()
-	fmt.Fprintf(w, "New spare pool status: %d/%d healthy\n", sp.HealthyCount, sp.Size)
+	if tp := res.TargetPoolStatus; tp != nil {
+		fmt.Fprintf(w, "New target pool status: %d/%d healthy\n", tp.HealthyCount, tp.Size)
+	}
+	if sp := res.SparePoolStatus; sp != nil {
+		fmt.Fprintf(w, "New spare pool status: %d/%d healthy\n", sp.HealthyCount, sp.Size)
+	}
 	if len(res.GetChanges()) > 0 {
 		fmt.Fprintf(w, "\n")
 		fmt.Fprintf(w, "Inventory changes:\n")
