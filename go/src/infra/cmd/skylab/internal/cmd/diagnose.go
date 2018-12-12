@@ -86,7 +86,7 @@ func summarizeBots(ctx context.Context, c fleet.TrackerClient, dutNames []string
 func printBotDiagnosis(e site.Environment, bots []*fleet.BotSummary) {
 	for _, b := range bots {
 		fmt.Printf("%s\t%s\t%s\n", b.GetDimensions().GetDutName(), b.GetDutState(), b.GetDutId())
-		for _, t := range b.Diagnosis {
+		for _, t := range b.GetDiagnosis() {
 			printDiagnosisTask(e, t)
 		}
 		fmt.Println()
