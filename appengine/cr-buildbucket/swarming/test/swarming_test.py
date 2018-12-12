@@ -14,6 +14,7 @@ utils.fix_protobuf_package()
 
 from google import protobuf
 from google.protobuf import json_format
+from google.protobuf import struct_pb2
 
 from components import auth
 from components import net
@@ -44,6 +45,7 @@ LINUX_CHROMIUM_REL_NG_CACHE_NAME = (
 
 
 class BaseTest(testing.AppengineTestCase):
+  maxDiff = None
 
   def setUp(self):
     super(BaseTest, self).setUp()
@@ -82,7 +84,6 @@ class SwarmingTest(BaseTest):
 
     self.json_response = None
     self.net_err_response = None
-    self.maxDiff = None
 
     def json_request_async(*_, **__):
       if self.net_err_response is not None:
@@ -671,10 +672,10 @@ class SwarmingTest(BaseTest):
     )
 
     build = mkBuild(
+        input_properties=struct_pb2.Struct(),
         parameters={
             model.BUILDER_PARAMETER:
                 'linux_chromium_rel_ng',
-            'properties': {'a': 'b'},
             'changes': [{
                 'author': {'email': 'bob@example.com'},
                 'repo_url': 'https://chromium.googlesource.com/chromium/src',
@@ -682,6 +683,7 @@ class SwarmingTest(BaseTest):
         },
         tags=['builder:linux_chromium_rel_ng'],
     )
+    build.input_properties.update({'a': 'b'})
 
     self.json_response = {
         'task_id': 'deadbeef',
@@ -909,9 +911,7 @@ class SwarmingTest(BaseTest):
     self.assertEqual(
         build.logdog_prefix, 'buildbucket/cr-buildbucket.appspot.com/1'
     )
-    self.assertEqual(
-        build.parameters_actual['properties']['predefined-property'], 'x'
-    )
+    self.assertEqual(build.input_properties['predefined-property'], 'x')
     self.assertEqual(build.recipe.name, 'recipe')
 
     # Test delegation token params.

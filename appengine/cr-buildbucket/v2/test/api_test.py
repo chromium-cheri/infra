@@ -29,9 +29,8 @@ from proto import rpc_pb2
 from proto import step_pb2
 from test import test_util
 from v2 import api
-from v2 import tokens
+from v2 import builds
 from v2 import validation
-import annotations
 import buildtags
 import model
 import search
@@ -146,9 +145,7 @@ class RpcImplTests(BaseTestCase):
   @mock.patch('service.get_async', autospec=True)
   def test_trimming_include(self, get_async):
     get_async.return_value = future(
-        self.new_build_v1(parameters={
-            model.PROPERTIES_PARAMETER: {'a': 'b'},
-        }),
+        self.new_build_v1(input_properties=builds._dict_to_struct({'a': 'b'})),
     )
     req = rpc_pb2.GetBuildRequest(
         id=1, fields=field_mask_pb2.FieldMask(paths=['input.properties'])
@@ -309,7 +306,6 @@ class UpdateBuildTests(BaseTestCase):
         created_by=auth.Identity('user', 'foo@google.com'),
         create_time=utils.utcnow(),
         start_time=utils.utcnow(),
-        parameters_actual=dict(),
     )
     build.put()
     yield build
