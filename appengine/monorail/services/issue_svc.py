@@ -2568,7 +2568,25 @@ class IssueService(object):
         approval_delta.subfield_vals_remove, approval_delta.subfields_clear)
     amendments.extend(fv_amendments)
     if(fv_amendments):
-     self._UpdateIssuesFields(cnxn, [issue], commit=False)
+      self._UpdateIssuesFields(cnxn, [issue], commit=False)
+
+    # TODO(jojwang):here and tracker_bizobj:944, replace with call to new func.
+    labels_add = [framework_bizobj.CanonicalizeLabel(l)
+                  for l in approval_delta.labels_add]
+    labels_add = [l for l in labels_add if l]
+    labels_remove = [framework_bizobj.CanonicalizeLabel(l)
+                     for l in approval_delta.labels_remove]
+    labels_remove = [l for l in labels_remove if l]
+
+    (labels, update_labels_add,
+     update_labels_remove) = framework_bizobj.MergeLabels(
+         issue.labels, labels_add, labels_remove, config)
+
+    if update_labels_add or update_labels_remove:
+      issue.labels = labels
+      amendments.append(tracker_bizobj.MakeLabelsAmendment(
+          update_labels_add, update_labels_remove))
+      self._UpdateIssuesLabels(cnxn, [issue], commit=False)
 
     comment_pb = self.CreateIssueComment(
         cnxn, issue, modifier_id, comment_content, amendments=amendments,
