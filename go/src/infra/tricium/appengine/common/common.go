@@ -19,27 +19,17 @@ import (
 	"go.chromium.org/luci/server/router"
 )
 
+// String constants for App IDs and task queue names.
 const (
-	// TriciumDevServer is the App ID of the Tricium dev server.
-	TriciumDevServer = "tricium-dev"
-
-	// TriciumProdServer is the App ID of the Tricium prod server.
+	TriciumDevServer  = "tricium-dev"
 	TriciumProdServer = "tricium-prod"
 
-	// AnalyzeQueue is the name of the analyze task queue.
-	AnalyzeQueue = "analyze-queue"
-
-	// LauncherQueue is the name of the launcher task queue.
-	LauncherQueue = "launcher-queue"
-
-	// DriverQueue is the name of the driver task queue.
-	DriverQueue = "driver-queue"
-
-	// TrackerQueue is the name of the tracker task queue.
-	TrackerQueue = "tracker-queue"
-
-	// GerritReporterQueue is the name of the Gerrit reporter task queue.
+	AnalyzeQueue        = "analyze-queue"
+	DriverQueue         = "driver-queue"
 	GerritReporterQueue = "gerrit-reporter-queue"
+	LauncherQueue       = "launcher-queue"
+	PollProjectQueue    = "poll-project-queue"
+	TrackerQueue        = "tracker-queue"
 )
 
 // TODO(emso): Use string IDs every where and use a ID translation scheme between
