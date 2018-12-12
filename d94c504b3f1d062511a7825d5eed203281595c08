@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f1fb444_59f30549",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T22:16:26Z",
+      "side": 1,
+      "message": "Seems inaccurate, component is not required if \u0027total\u0027 is present.",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014e80f1_6fe0e72e",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T22:16:26Z",
+      "side": 1,
+      "message": "Are we expecting that the length should be 1? If so, maybe log an error if it\u0027s not 1.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df928ef7_6eadc43c",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T22:16:26Z",
+      "side": 1,
+      "message": "-Flake.flake_score_last_week?",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1784f242_8cb89016",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T22:16:26Z",
+      "side": 1,
+      "message": "FalseRejectedCLCount?",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf72659_8b5111bd",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T22:16:26Z",
+      "side": 1,
+      "message": "How about using a boolean?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
