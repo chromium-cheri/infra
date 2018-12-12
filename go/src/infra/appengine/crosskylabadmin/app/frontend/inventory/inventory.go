@@ -145,6 +145,11 @@ func (is *ServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePo
 	return ret, err
 }
 
+// ResizePool implements the method from fleet.InventoryServer interface.
+func (is *ServerImpl) ResizePool(ctx context.Context, in *fleet.ResizePoolRequest) (*fleet.ResizePoolResponse, error) {
+	return nil, errors.New("not implemented")
+}
+
 func selectDutsFromInventory(lab *inventory.Lab, sel *fleet.DutSelector, env string) []*inventory.DeviceUnderTest {
 	m := sel.GetModel()
 	duts := []*inventory.DeviceUnderTest{}
