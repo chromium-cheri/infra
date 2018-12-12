@@ -20,7 +20,7 @@ const (
 type CookFlags struct {
 	// For field documentation see the flags that these flags are bound to.
 
-	Mode CookMode `json:"mode"`
+	_ignoreMode string
 
 	RepositoryURL string `json:"repository_url"`
 	Revision      string `json:"revision"`
@@ -39,8 +39,8 @@ type CookFlags struct {
 	RecipeName string `json:"recipe_name"`
 	WorkDir    string `json:"work_dir"`
 
-	SystemAccount     string `json:"system_account"`
-	SystemAccountJSON string `json:"system_account_json"`
+	SystemAccount             string `json:"system_account"`
+	_ignoredSystemAccountJSON string
 
 	KnownGerritHost stringlistflag.Flag `json:"known_gerrit_host"`
 
@@ -53,9 +53,7 @@ type CookFlags struct {
 
 // Register the CookFlags with the provided FlagSet.
 func (c *CookFlags) Register(fs *flag.FlagSet) {
-	fs.Var(&c.Mode,
-		"mode",
-		"Build environment mode for Kitchen. Options are ["+cookModeFlagEnum.Choices()+"].")
+	fs.StringVar(&c._ignoreMode, "mode", "", "deprecated, ignored")
 
 	fs.StringVar(
 		&c.RepositoryURL,
@@ -140,10 +138,10 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 		"",
 		"If present, use this LUCI context logical account for system-level operations. Will likely be 'system'.")
 	fs.StringVar(
-		&c.SystemAccountJSON,
+		&c._ignoredSystemAccountJSON,
 		"luci-system-account-json",
 		"",
-		"Explicitly authenticate system operations using this service account JSON file.")
+		"deprecated, ignored")
 
 	fs.Var(
 		&c.KnownGerritHost,
@@ -177,7 +175,7 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 func (c *CookFlags) Dump() []string {
 	ret := flagDumper{}
 
-	ret.str("mode", c.Mode.String())
+	// mode is ignored
 	ret.strDefault("workdir", c.WorkDir, defaultWorkDir)
 	ret.str("repository", c.RepositoryURL)
 	ret.str("revision", c.Revision)
@@ -194,7 +192,7 @@ func (c *CookFlags) Dump() []string {
 	ret.str("recipe", c.RecipeName)
 
 	ret.str("luci-system-account", c.SystemAccount)
-	ret.str("luci-system-account-json", c.SystemAccountJSON)
+	// systemAccountJSON is ignored
 	ret.list("known-gerrit-host", c.KnownGerritHost)
 	ret.str("buildbucket-hostname", c.BuildbucketHostname)
 	if c.BuildbucketBuildID != 0 {

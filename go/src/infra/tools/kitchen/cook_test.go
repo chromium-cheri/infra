@@ -103,7 +103,6 @@ func TestCook(t *testing.T) {
 			cacheDirPath := filepath.Join(tdir, "cache-dir")
 
 			env := environ.System()
-			mode := "swarming"
 
 			// Prepare recipe dir.
 			So(setupRecipeRepo(c, env, recipeRepoDir), ShouldBeNil)
@@ -133,7 +132,6 @@ func TestCook(t *testing.T) {
 				})
 				So(err, ShouldBeNil)
 				args := []string{
-					"-mode", mode,
 					"-repository", "file://" + recipeRepoDir,
 					"-recipe", "kitchen_test",
 					"-properties", string(propertiesJSON),
@@ -249,16 +247,8 @@ func TestCook(t *testing.T) {
 				})
 			}
 			Convey("swarming mode", func() {
-				env.Remove("BUILDBOT_SLAVENAME")
 				env.Set("SWARMING_TASK_ID", "task")
 				env.Set("SWARMING_BOT_ID", "bot")
-				tests()
-			})
-			Convey("buildbot mode", func() {
-				mode = "buildbot"
-				env.Set("BUILDBOT_SLAVENAME", "bot")
-				env.Remove("SWARMING_TASK_ID")
-				env.Remove("SWARMING_BOT_ID")
 				tests()
 			})
 		})
