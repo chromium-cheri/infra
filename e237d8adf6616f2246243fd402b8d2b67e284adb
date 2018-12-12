@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77b3665f_3604f67d",
+        "filename": "appengine/cr-buildbucket/bbutil.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-12T22:58:32Z",
+      "side": 1,
+      "message": "how is this different from just serializing the dict to JSON?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "e237d8adf6616f2246243fd402b8d2b67e284adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fbaeb9_0c9bcde8",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-12T22:58:32Z",
+      "side": 1,
+      "message": "Add a comment that this removes undeclared fields. Otherwise this code looks like noop and confusing.\n\nAlso really running this fix is just burning money. properties_actual won\u0027t be observable anywhere other than Datastore Viewer.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "e237d8adf6616f2246243fd402b8d2b67e284adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
