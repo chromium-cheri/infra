@@ -197,3 +197,9 @@ class IssueGeneratorTest(WaterfallTestCase):
 
   def testGetMonorailProjectGroup(self):
     self.assertEqual('chromium', self._GetIssueGenertor().GetMonorailProject())
+
+  def testGenerateDuplicateComment(self):
+    commit_position = 12345
+    self.assertIn(
+        str(commit_position),
+        issue_generator.GenerateDuplicateComment(commit_position))
