@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3dc5d28_da8686d4",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-12T01:27:03Z",
+      "side": 1,
+      "message": "nit: explain why this is important otherwise someone will \"optimize\" two put_multi_async into one.",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 38
+      },
+      "revId": "1fa3145e33b2e671de3971bd6ec789b9a50ca3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
