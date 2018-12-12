@@ -643,6 +643,7 @@ def IngestFieldValues(cnxn, user_service, field_values, config, phases=None):
       if not str(fv.value):
         logging.info('Ignoring blank field value: %r', fv)
         continue
+      logging.info(wtf)
       ingested_fv = field_helpers.ParseOneFieldValue(
           cnxn, user_service, fd, str(fv.value))
       if not ingested_fv:

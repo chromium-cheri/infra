@@ -303,6 +303,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
   @monorail_servicer.PRPCMethod
   def UpdateApproval(self, mc, request):
     """Update an approval and return the updated approval in a reponse proto."""
+    logging.info(request)
     project, issue, config = self._GetProjectIssueAndConfig(
         mc, request.issue_ref, use_cache=False)
 
