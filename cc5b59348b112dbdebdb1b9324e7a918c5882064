@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d90c996f_7c5e4585",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "Is the time UTC?",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9950d771_703adbb9",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 561,
+        "startChar": 34,
+        "endLine": 561,
+        "endChar": 41
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcb78ed_6c20a66f",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "The function has been called in GetAndUpdateMergedIssue",
+      "range": {
+        "startLine": 682,
+        "startChar": 6,
+        "endLine": 682,
+        "endChar": 43
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bf09ea_796958f8",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "Is it possible at monorail end to have bugs without any statuses? If not, I assume this function is for old FlakeIssues? Maybe just update old FlakeIssues all at once so we don\u0027t need this function?",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 36
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcf0831_1aa27639",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "why ordering? Especially why in ascending order?",
+      "range": {
+        "startLine": 758,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 62
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b036c42e_7ad9bcbf",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "I think normally we filter first then order?",
+      "range": {
+        "startLine": 757,
+        "startChar": 23,
+        "endLine": 759,
+        "endChar": 63
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2af1ec0_21f98423",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "To double check, have you talked with jrobbins@ about getting details for bugs in a batch?",
+      "range": {
+        "startLine": 784,
+        "startChar": 35,
+        "endLine": 784,
+        "endChar": 61
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc04376_64d60139",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T06:32:11Z",
+      "side": 1,
+      "message": "Also check the existence of monorail_issue?",
+      "range": {
+        "startLine": 787,
+        "startChar": 8,
+        "endLine": 787,
+        "endChar": 22
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
