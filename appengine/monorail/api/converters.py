@@ -592,10 +592,35 @@ def IngestApprovalDelta(cnxn, user_service, approval_delta, setter_id, config):
       cnxn, approval_delta.approver_refs_add, user_service, autocreate=True)
   approver_ids_remove = IngestUserRefs(
       cnxn, approval_delta.approver_refs_remove, user_service, autocreate=True)
-  sub_fvs_add = IngestFieldValues(
-      cnxn, user_service, approval_delta.field_vals_add, config)
+
+  labels_add, labels_remove = [], []
+  field_val_strs_add = {}
+  for field_val in approval_delta.field_vals_add:
+    field_val_strs_add.setdefault(field_val.field_ref.field_id, []).append(
+        field_val.value)
+
+  field_val_strs_remove = {}
+  for field_val in approval_delta.field_vals_remove:
+    field_val_strs_remove.setdefault(field_val.field_ref.field_id, []).append(
+        field_val.value)
+
+  field_helpers.ShiftEnumFieldsIntoLabels(
+      labels_add, labels_remove, field_val_strs_add, field_val_strs_remove,
+      config)
+
+  # Filter out the fields that were shifted into labels
+  field_vals_add = [
+      fv
+      for fv in approval_delta.field_vals_add
+      if fv.field_ref.field_id in field_val_strs_add]
+  field_vals_remove = [
+      fv
+      for fv in approval_delta.field_vals_remove
+      if fv.field_ref.field_id in field_val_strs_remove]
+
+  sub_fvs_add = IngestFieldValues(cnxn, user_service, field_vals_add, config)
   sub_fvs_remove = IngestFieldValues(
-      cnxn, user_service, approval_delta.field_vals_remove, config)
+      cnxn, user_service, field_vals_remove, config)
   sub_fields_clear = [fids_by_name.get(clear.field_name.lower()) for
                       clear in approval_delta.fields_clear
                       if clear.field_name.lower() in fids_by_name]
@@ -610,7 +635,7 @@ def IngestApprovalDelta(cnxn, user_service, approval_delta, setter_id, config):
 
   return tracker_bizobj.MakeApprovalDelta(
       status, setter_id, approver_ids_add, approver_ids_remove,
-      sub_fvs_add, sub_fvs_remove, sub_fields_clear)
+      sub_fvs_add, sub_fvs_remove, sub_fields_clear, labels_add, labels_remove)
 
 
 def IngestApprovalStatus(approval_status):
