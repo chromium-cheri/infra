@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f622289c_34814b68",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-12T00:36:37Z",
+      "side": 1,
+      "message": "Note, most of the important changes in this CL are in this file.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca7d2a8_ec0b1448",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-12T00:36:37Z",
+      "side": 1,
+      "message": "I also think it\u0027d be possible to just remove this.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
