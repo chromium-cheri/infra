@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3e8717c7_4ae612da",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T23:50:35Z",
+      "side": 1,
+      "message": "nvm, I confused myself.",
+      "parentUuid": "fadfccb8_aaaf813e",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df928ef7_6eadc43c",
         "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
         "patchSetId": 1
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "9e2a1a36_ea84ad3e",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T23:50:35Z",
+      "side": 1,
+      "message": "ack, didn\u0027t know that.",
+      "parentUuid": "06533a0e_8a96704c",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edf72659_8b5111bd",
         "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
         "patchSetId": 1
@@ -234,6 +282,30 @@
       "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aad8ac0_18a47686",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-12T23:50:35Z",
+      "side": 1,
+      "message": "I see, I think this is fine.",
+      "parentUuid": "b76ef391_cf3e7ab9",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
