@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "069f0a44_3bf4b0e8",
+        "filename": "go/src/infra/tricium/api/admin/v1/gerrit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-12T13:14:52Z",
+      "side": 1,
+      "message": "Why not 1?",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ccd039_4bd75c9b",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-12T13:14:52Z",
+      "side": 1,
+      "message": "This value is only used in serviceName() and serverName() functions. I\u0027d be fine with hardcoding it at the two places, and maybe renaming one of the two functions to match. In practice this function could be exported instance, and you could hide the constant in it.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d322a321_6faf13e9",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-12T13:14:52Z",
+      "side": 1,
+      "message": "This value is not used anywhere, remove.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f622289c_34814b68",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
@@ -19,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "b24edf66_52ad2826",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-12T13:14:52Z",
+      "side": 1,
+      "message": "Is it really a good place to validate the configs? They should be validated once at ingestion time.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ca7d2a8_ec0b1448",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
@@ -30,6 +98,24 @@
       "writtenOn": "2018-12-12T00:36:37Z",
       "side": 1,
       "message": "I also think it\u0027d be possible to just remove this.",
+      "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e5a4bc_1802ff89",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-12T13:14:52Z",
+      "side": 1,
+      "message": "Yes. It\u0027s not a good place to validate the configs. They should be validated once at ingestion time.",
+      "parentUuid": "3ca7d2a8_ec0b1448",
       "revId": "1fac1e1eb83ef8fb553bfdf42b9e1d8433e9ff82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
