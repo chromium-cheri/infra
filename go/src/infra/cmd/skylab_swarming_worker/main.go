@@ -38,9 +38,10 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/logdog/common/types"
 
+	"infra/libs/flagx"
+
 	"infra/cmd/skylab_swarming_worker/internal/autotest"
 	"infra/cmd/skylab_swarming_worker/internal/fifo"
-	"infra/cmd/skylab_swarming_worker/internal/flagx"
 	"infra/cmd/skylab_swarming_worker/internal/lucifer"
 	"infra/cmd/skylab_swarming_worker/internal/swarming"
 	"infra/cmd/skylab_swarming_worker/internal/swarming/harness"

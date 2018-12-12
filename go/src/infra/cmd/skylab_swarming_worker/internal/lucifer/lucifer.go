@@ -13,8 +13,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"infra/libs/flagx"
+
 	"infra/cmd/skylab_swarming_worker/internal/autotest"
-	"infra/cmd/skylab_swarming_worker/internal/flagx"
 )
 
 // Config contains information needed to run Lucifer commands.
