@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5150d08e_cdc831dd",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-12T21:46:28Z",
+      "side": 1,
+      "message": "I\u0027m not as up-to-date on what\u0027s going on with the permissions code etc.\nBut why can\u0027t we allow anyone with FlagSpam perm to flag AND un-flag any comment?",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 12
+      },
+      "revId": "70250ecd44bd834573afe9ccc86e7761cb06fd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
