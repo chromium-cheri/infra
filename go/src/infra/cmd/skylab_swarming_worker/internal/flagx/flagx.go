@@ -12,7 +12,7 @@ import (
 	"flag"
 	"strings"
 
-	"github.com/pkg/errors"
+	"go.chromium.org/luci/common/errors"
 )
 
 type commaList struct {
@@ -34,7 +34,7 @@ func (cl commaList) String() string {
 
 func (cl commaList) Set(s string) error {
 	if cl.s == nil {
-		return errors.New("CommaList pointer is nil")
+		return errors.Reason("CommaList pointer is nil").Err()
 	}
 	*cl.s = splitCommaList(s)
 	return nil
@@ -71,7 +71,7 @@ func (m *jsonMap) String() string {
 
 func (m *jsonMap) Set(s string) error {
 	if m == nil {
-		return errors.New("nil jsonMap pointer")
+		return errors.Reason("JSONMap pointer is nil").Err()
 	}
 	d := []byte(s)
 	return json.Unmarshal(d, m)
