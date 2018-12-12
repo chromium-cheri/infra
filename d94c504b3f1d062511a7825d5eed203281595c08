@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd2b2c25_d02b85f1",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T23:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f1fb444_59f30549",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "014e80f1_6fe0e72e",
         "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-12T22:16:26Z",
       "side": 1,
       "message": "Are we expecting that the length should be 1? If so, maybe log an error if it\u0027s not 1.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fadfccb8_aaaf813e",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T23:43:31Z",
+      "side": 1,
+      "message": "I don\u0027t get it. The length of component_reports is not expected to be 1.",
+      "parentUuid": "014e80f1_6fe0e72e",
       "range": {
         "startLine": 68,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "26c1f059_f636f47c",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T23:43:31Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "df928ef7_6eadc43c",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1784f242_8cb89016",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "06533a0e_8a96704c",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T23:43:31Z",
+      "side": 1,
+      "message": "Since this is to compute a property, I think this is right format.",
+      "parentUuid": "1784f242_8cb89016",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf72659_8b5111bd",
         "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2018-12-12T22:16:26Z",
       "side": 1,
       "message": "How about using a boolean?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "d94c504b3f1d062511a7825d5eed203281595c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76ef391_cf3e7ab9",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-12T23:43:31Z",
+      "side": 1,
+      "message": "Since total is carried over from a url prameter, using boolean will require string to boolean operation.",
+      "parentUuid": "edf72659_8b5111bd",
       "range": {
         "startLine": 185,
         "startChar": 0,
