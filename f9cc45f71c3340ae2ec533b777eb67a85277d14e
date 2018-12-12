@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "070a86a5_d10297b9",
+        "filename": "go/src/infra/tools/kitchen/cook_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-12T19:54:11Z",
+      "side": 1,
+      "message": "this name is odd now",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 24
+      },
+      "revId": "f9cc45f71c3340ae2ec533b777eb67a85277d14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2cf6f9_6fff6028",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-12T19:54:11Z",
+      "side": 1,
+      "message": "just fs.Var and ignore return value. Then we can remove _ignore* fields",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 13
+      },
+      "revId": "f9cc45f71c3340ae2ec533b777eb67a85277d14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7397f84c_b5ceba92",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-12T19:54:11Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "f9cc45f71c3340ae2ec533b777eb67a85277d14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
