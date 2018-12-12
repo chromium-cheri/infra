@@ -16,6 +16,24 @@
       "revId": "c61dd18e7d4ee03bd5be5481f57bc930c65d5550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddea4d14_41a8abea",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-12T17:46:26Z",
+      "side": 1,
+      "message": "Also, to be parallel to the other lines, the phrasing could be:\n\n*  isolated.stats: contains ...",
+      "parentUuid": "3d064974_ff3176c6",
+      "revId": "c61dd18e7d4ee03bd5be5481f57bc930c65d5550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
