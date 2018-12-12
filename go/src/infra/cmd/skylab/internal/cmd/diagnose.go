@@ -94,13 +94,15 @@ func printBotDiagnosis(e site.Environment, bots []*fleet.BotSummary) {
 }
 
 func printDiagnosisTask(e site.Environment, t *fleet.Task) {
-	var ts string
-	if tm, err := ptypes.Timestamp(t.GetStartedTs()); err == nil {
-		ts = tm.Format(time.RFC1123Z)
-	} else {
-		ts = "Unknown"
-	}
+	ts := getTaskTimeString(t)
 	fmt.Printf("%s\t%s\t%s -> %s\t%s\n",
 		t.GetName(), ts, t.GetStateBefore(), t.GetStateAfter(),
 		swarmingTaskURL(e, t.GetId()))
+}
+
+func getTaskTimeString(t *fleet.Task) string {
+	if tm, err := ptypes.Timestamp(t.GetStartedTs()); err == nil {
+		return tm.Format(time.RFC1123Z)
+	}
+	return "Unknown"
 }
