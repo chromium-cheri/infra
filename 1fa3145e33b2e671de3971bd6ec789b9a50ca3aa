@@ -22,6 +22,30 @@
       "revId": "1fa3145e33b2e671de3971bd6ec789b9a50ca3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe39cd9_18b06778",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-12T06:55:15Z",
+      "side": 1,
+      "message": "no longer relevant",
+      "parentUuid": "b3dc5d28_da8686d4",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 38
+      },
+      "revId": "1fa3145e33b2e671de3971bd6ec789b9a50ca3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
