@@ -145,7 +145,8 @@ def _GetFlakeAnalysesResults(bug_id):
   culprit_urlsafe_keys = set([
       analysis.culprit_urlsafe_key
       for analysis in analyses
-      if analysis.culprit_urlsafe_key
+      if analysis.culprit_urlsafe_key and analysis.confidence_in_culprit and
+      analysis.confidence_in_culprit >= 0.7
   ])
 
   if culprit_urlsafe_keys:
