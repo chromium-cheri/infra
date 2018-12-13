@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0b82a77_6d9ac696",
+        "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-13T02:02:49Z",
+      "side": 1,
+      "message": "Removed all references to CS_env",
+      "parentUuid": "cdd5e327_6119b254",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e2e1f8_b35914ea",
         "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8bed4e1_a99de493",
+        "filename": "appengine/monorail/static/js/elements/mr-account-dropdown.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-13T02:02:49Z",
+      "side": 1,
+      "message": "Removed all references to CS_env",
+      "parentUuid": "c7e2e1f8_b35914ea",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "4e379e22ed37fb101a86bd4154ed1b4812d3e859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
