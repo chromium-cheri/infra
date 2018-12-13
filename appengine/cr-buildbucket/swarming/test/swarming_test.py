@@ -271,9 +271,8 @@ class SwarmingTest(BaseTest):
     ]
     for p in bad:
       logging.info('testing %s', p)
-      p[model.BUILDER_PARAMETER] = 'foo'
       with self.assertRaises(errors.InvalidInputError):
-        swarming.validate_build_parameters(p[model.BUILDER_PARAMETER], p)
+        swarming.validate_build_parameters(p)
 
   def test_shared_cache(self):
     builder_cfg = self.bucket_cfg.swarming.builders[0]

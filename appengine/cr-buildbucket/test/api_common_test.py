@@ -59,7 +59,7 @@ class ApiCommonTests(testing.AppengineTestCase):
             json.dumps(
                 {
                     model.BUILDER_PARAMETER: 'linux_rel',
-                    model.PROPERTIES_PARAMETER: {},
+                    api_common.PROPERTIES_PARAMETER: {},
                 },
                 sort_keys=True,
             ),
@@ -105,7 +105,7 @@ class ApiCommonTests(testing.AppengineTestCase):
             json.dumps(
                 {
                     model.BUILDER_PARAMETER: 'linux_rel',
-                    model.PROPERTIES_PARAMETER: {},
+                    api_common.PROPERTIES_PARAMETER: {},
                 },
                 sort_keys=True,
             ),
