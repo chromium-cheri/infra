@@ -46,6 +46,30 @@
       "revId": "70250ecd44bd834573afe9ccc86e7761cb06fd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "857d0a96_ccf869de",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-13T00:06:32Z",
+      "side": 1,
+      "message": "Correct. FlagSpam is any signed-in user saying \"I think this is spam\", whereas VerdictSpam is a project member or site admin saying \"This is definitely spam.\"",
+      "parentUuid": "d22bb4fd_1652f9d8",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 12
+      },
+      "revId": "70250ecd44bd834573afe9ccc86e7761cb06fd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
