@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b901eac_ad3add91",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/qscheduleradminserver_dec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-12-13T23:25:42Z",
+      "side": 0,
+      "message": "This doesn\u0027t look related to goimports, did you mean to put this change in the other CL?",
+      "revId": "d33358177843fbb274d7fec89bfdda7db02c43c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
