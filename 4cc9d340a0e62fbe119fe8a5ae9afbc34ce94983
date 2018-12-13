@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847837ec_fc5412f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-13T20:18:43Z",
+      "side": 1,
+      "message": "Typo: FLaggers -\u003e Flaggers.",
+      "revId": "4cc9d340a0e62fbe119fe8a5ae9afbc34ce94983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644a8492_3434d73d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-13T20:18:43Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "4cc9d340a0e62fbe119fe8a5ae9afbc34ce94983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd5d082_6a3b50fb",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-13T20:18:43Z",
+      "side": 1,
+      "message": "Please delete invisible whitespace.",
+      "revId": "4cc9d340a0e62fbe119fe8a5ae9afbc34ce94983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
