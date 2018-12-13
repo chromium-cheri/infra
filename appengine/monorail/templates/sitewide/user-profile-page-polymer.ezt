@@ -12,12 +12,23 @@
 
 <mr-profile-page
   viewed-user-id="[viewed_user_id]"
-  viewed-user="[viewed_user_display_name]" [if-any logged_in_user]
-  user="[logged_in_user.email]"[end]
+  viewed-user="[viewed_user_display_name]"
+  [if-any logged_in_user]
+    user="[logged_in_user.email]"
+    profile-url="[logged_in_user.profile_url]"
+  [end]
   login-url="[login_url]"
   logout-url="[logout_url]"
   last-visit-str="[last_visit_str]"
   starred-users="[starred_users_json]"
 ></mr-profile-page>
+
+<!-- <mr-account-dropdown> isn't vulcanized, load independently. -->
+<script
+  async
+  type="module"
+  nonce="[nonce]"
+  src="/[script_prefix_dir]/static/js/elements/mr-account-dropdown.js">
+</script>
 
 [include "../framework/polymer-footer.ezt"]

@@ -17,25 +17,8 @@ class MrHeader extends Polymer.Element {
       logoutUrl: String,
       projectName: String,
       user: String,
-      _userMenuItems: {
-        type: Array,
-        computed: '_computeUserMenuItems(user, loginUrl, logoutUrl)',
-      },
+      profileUrl: String,
     };
-  }
-
-  _computeUserMenuItems(user, loginUrl, logoutUrl) {
-    return [
-      {text: 'Switch accounts', url: loginUrl},
-      {separator: true},
-      {text: 'Profile', url: `/u/${user}`},
-      {text: 'Updates', url: `/u/${user}/updates`},
-      {text: 'Settings', url: '/hosting/settings'},
-      {text: 'Saved queries', url: `/u/${user}/queries`},
-      {text: 'Hotlists', url: `/u/${user}/hotlists`},
-      {separator: true},
-      {text: 'Sign out', url: logoutUrl},
-    ];
   }
 }
 

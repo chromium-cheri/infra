@@ -8,10 +8,21 @@
 <script src="/elements/flt/mr-approval-page/mr-approval-page.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
 [end]
 
-<mr-approval-page [if-any logged_in_user]
-  user="[logged_in_user.email]"[end]
-  login-url="[login_url]"
-  logout-url="[logout_url]"
+<mr-approval-page
+  login-url="[format "js"][login_url][end]"
+  logout-url="[format "js"][logout_url][end]"
+  [if-any logged_in_user]
+    user="[format "js"][logged_in_user.email][end]"
+    profile-url="[format "js"][logged_in_user.profile_url][end]"
+  [end]
 ></mr-approval-page>
+
+<!-- <mr-account-dropdown> isn't vulcanized, load independently. -->
+<script
+  async
+  type="module"
+  nonce="[nonce]"
+  src="/[script_prefix_dir]/static/js/elements/mr-account-dropdown.js">
+</script>
 
 [include "../framework/polymer-footer.ezt"]

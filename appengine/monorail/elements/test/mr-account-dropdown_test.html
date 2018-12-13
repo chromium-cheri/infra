@@ -1,0 +1,95 @@
+<meta charset="utf-8">
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<script type="module" src="/static/js/elements/mr-account-dropdown.js"></script>
+
+<test-fixture id="basic">
+  <template>
+    <mr-account-dropdown
+      logged-in-user-email="rutabaga@zombo.com"
+      login-url="rutabaga.com/login_url"
+      logout-url="rutabaga.com/logout_url"
+      profile-url="rutabaga.com/profile_url">
+    </mr-account-dropdown>
+  </template>
+</test-fixture>
+
+<test-fixture id="logged-out">
+  <template>
+    <mr-account-dropdown
+      logged-in-user-email=""
+      login-url="rutabaga.com/login_url"
+      logout-url="rutabaga.com/logout_url"
+      profile-url="rutabaga.com/profile_url">
+    </mr-account-dropdown>
+  </template>
+</test-fixture>
+
+<script type="module">
+suite('MrAccountDropdown', () => {
+  let basicEl, loggedOutEl;
+
+  setup(() => {
+    basicEl = fixture('basic');
+    loggedOutEl = fixture('logged-out');
+  });
+
+  suite('anchorClicked', () => {
+
+    setup(() => {
+      sinon.stub(basicEl, 'toggle');
+      sinon.stub(loggedOutEl, 'toggle');
+    });
+
+    teardown(() => {
+      basicEl.toggle.restore();
+      loggedOutEl.toggle.restore();
+    });
+
+    test('toggles dropdown when logged in', () => {
+      basicEl.anchorClicked();
+      sinon.assert.calledOnce(basicEl.toggle);
+    });
+
+    test('redirects to login-url when logged out', () => {
+      loggedOutEl.anchorClicked();
+      sinon.assert.notCalled(loggedOutEl.toggle);
+    });
+  });
+
+  suite('getDisplayText', () => {
+    test('is the logged in email when logged in', () => {
+      assert.equal(basicEl.getDisplayText(), 'rutabaga@zombo.com');
+    });
+
+    test('is "Sign in" when logged out', () => {
+      assert.equal(loggedOutEl.getDisplayText(), 'Sign in');
+    });
+  });
+
+  suite('shouldShowDropdownIcon', () => {
+    test('is true when logged in', () => {
+      assert.isTrue(basicEl.shouldShowDropdownIcon());
+    });
+
+    test('is false when logged out', () => {
+      assert.isFalse(loggedOutEl.shouldShowDropdownIcon());
+    });
+  });
+
+  test('displays all correct links', () => {
+    const html = basicEl.shadowRoot.innerHTML;
+    assert.include(html, 'Switch accounts');
+    assert.include(html, 'Profile');
+    assert.include(html, 'Updates');
+    assert.include(html, 'Settings');
+    assert.include(html, 'Saved queries');
+    assert.include(html, 'Hotlists');
+    assert.include(html, 'Sign out');
+
+    assert.include(html, 'rutabaga.com/login_url');
+    assert.include(html, 'rutabaga.com/logout_url');
+    assert.include(html, 'rutabaga.com/profile_url');
+  });
+
+});
+</script>
