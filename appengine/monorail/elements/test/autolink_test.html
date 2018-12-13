@@ -292,7 +292,7 @@
       assert.deepEqual(
           actualTextRuns,
           [{tag: 'a',
-            href: 'https://website.net/other="here"',
+            href: 'http://website.net/other="here"',
             content: 'website.net/other="here"',
            },
            {content: ').'}]
@@ -440,7 +440,7 @@
             {content: '<b>no multiline bolding '},
             {tag: 'br'},
             {content: 'not allowed '},
-            {content: 'go/survey', tag: 'a', href: 'https://go/survey'},
+            {content: 'go/survey', tag: 'a', href: 'http://go/survey'},
             {content: ' is still linked</b>'},
           ]);
 
