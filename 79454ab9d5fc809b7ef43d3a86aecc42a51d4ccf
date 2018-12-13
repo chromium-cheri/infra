@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0b74071_e8619a0d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-13T23:29:48Z",
+      "side": 1,
+      "message": "It\u0027s safer to put the ctx inside the convey due to convey execution order\n\nGiven\n\n A\n   B\n     C\n     D\n\nThis runs as:\n\n ABC\n ABD\n\nGiven\n\n ctx\n A\n   B\n     C\n     D\n\nBoth ABC and ABD share the same ctx variable.  If ABC assigns to ctx it could mess up ABD\n\nGiven\n\n A\n   ctx\n   B\n     C\n     D\n\nABC and ABD get their own ctx variable.",
+      "revId": "79454ab9d5fc809b7ef43d3a86aecc42a51d4ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
