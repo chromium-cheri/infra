@@ -24,8 +24,8 @@ func (r *TriciumServer) Progress(c context.Context, req *tricium.ProgressRequest
 	}()
 	runID, err := validateProgressRequest(c, req)
 	logging.Fields{
-		"run ID": runID,
-	}.Infof(c, "[frontend] Progress request received.")
+		"runID": runID,
+	}.Infof(c, "Request received.")
 
 	if err != nil {
 		return nil, err
