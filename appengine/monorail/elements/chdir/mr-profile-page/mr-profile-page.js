@@ -19,6 +19,7 @@ class MrProfilePage extends Polymer.Element {
       },
       logoutUrl: String,
       loginUrl: String,
+      profileUrl: String,
       viewedUser: String,
       viewedUserId: Number,
       lastVisitStr: String,
