@@ -136,6 +136,8 @@ def CreateIssueWithIssueGenerator(issue_generator):
       'fieldValues': [issue_generator.GetFlakyTestCustomizedField()]
   })
 
+  issue.owner = issue_generator.GetAutoAssignOwner()
+
   issue_id = CreateBug(issue, issue_generator.GetMonorailProject())
   if issue_id:
     issue_generator.OnIssueCreated()
@@ -166,6 +168,11 @@ def UpdateIssueWithIssueGenerator(issue_id, issue_generator):
       issue.labels.append(label)
 
   issue.field_values.append(issue_generator.GetFlakyTestCustomizedField())
+
+  if not issue.owner:
+    # Assign a potential owner if one is not already set.
+    issue.owner = issue_generator.GetAutoAssignOwner()
+
   UpdateBug(issue, issue_generator.GetComment(),
             issue_generator.GetMonorailProject())
   issue_generator.OnIssueUpdated()
