@@ -225,9 +225,13 @@
     let lowerHref = href.toLowerCase();
     if (!lowerHref.startsWith('http') && !lowerHref.startsWith('ftp') &&
         !lowerHref.startsWith('mailto')) {
-      href = 'https://' + href;
+      // prepend google-internal short links with http to prevent HTTPS error interstitial.
+      if (lowerHref.match(SHORT_LINK_RE)) {
+	href = 'http://' + href;
+      } else {
+	href = 'https://' + href;
+      }
     }
-
     let textRuns = [{content: content, tag: 'a', href: href}]
     if (trailing.length) {
       textRuns.push({content: trailing});
