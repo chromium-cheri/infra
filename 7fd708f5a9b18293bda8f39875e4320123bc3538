@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8dc47c63_b0974d3a",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-13T03:08:48Z",
+      "side": 1,
+      "message": "I saw some exception handling in flake_issue_util.py (https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/services/flake_issue_util.py#756), thinking it can be used here as well.",
+      "parentUuid": "9fda2553_0aefe228",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50fe413f_cdaf70a7",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 3
@@ -222,6 +246,24 @@
       "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeecfd0c_a6818339",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-13T03:08:48Z",
+      "side": 1,
+      "message": "Where do you plan to update the leaves then?\n\nAnd since as decided, when merge/split, we\u0027ll leave culprit alone, so it\u0027s it necessary to maintain the cross-group transaction here?",
+      "parentUuid": "568f76a8_a9bdaaa5",
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

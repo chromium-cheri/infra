@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a96e031_ab669deb",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-13T03:08:48Z",
+      "side": 1,
+      "message": "No need to check culprit_flake_issue because of the assertion above",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "c53b16040dd3450020c0aa1d3bf659e528ff4410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
