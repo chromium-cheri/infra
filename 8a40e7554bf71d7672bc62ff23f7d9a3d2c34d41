@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fe131de_e61105d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-13T20:07:07Z",
+      "side": 1,
+      "message": "nit: [Monorail]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "8a40e7554bf71d7672bc62ff23f7d9a3d2c34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a553a558_a8833859",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-13T20:07:07Z",
+      "side": 1,
+      "message": "nit: remove parentheses.",
+      "range": {
+        "startLine": 2570,
+        "startChar": 6,
+        "endLine": 2570,
+        "endChar": 7
+      },
+      "revId": "8a40e7554bf71d7672bc62ff23f7d9a3d2c34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
