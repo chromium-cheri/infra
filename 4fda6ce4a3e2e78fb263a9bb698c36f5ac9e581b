@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a682f48_428afca1",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-12-13T01:41:50Z",
+      "side": 0,
+      "message": "Is static/js/elements/mr-dropdown.js general enough, or should I copy this TODO over to that file?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4fda6ce4a3e2e78fb263a9bb698c36f5ac9e581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
