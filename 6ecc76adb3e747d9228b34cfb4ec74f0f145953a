@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edbeabd1_120cd01c",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-13T21:37:31Z",
+      "side": 1,
+      "message": "Unrelated: We should move all this to use WorkEnv, right?",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "6ecc76adb3e747d9228b34cfb4ec74f0f145953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dcf56e_d71040d2",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-13T21:37:31Z",
+      "side": 1,
+      "message": "I wonder if this is needed in this case.\nAre can_flag or is_spam useful fields in the response? Or could we same some work and don\u0027t set them?",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "6ecc76adb3e747d9228b34cfb4ec74f0f145953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
