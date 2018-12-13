@@ -49,7 +49,20 @@
     [end]
 
     <td width="100%" id="userbar">
-      [include "user-bar.ezt"]
+      <span style="padding: 0 1em">
+        <mr-account-dropdown
+          login-url="[format "js"][login_url][end]"
+          logout-url="[format "js"][logout_url][end]"
+          [if-any logged_in_user]
+            logged-in-user-email="[format "js"][logged_in_user.email][end]"
+            profile-url="[format "js"][logged_in_user.profile_url][end]"
+          [end]
+        ></mr-account-dropdown>
+      </span>
+      <script type="module" async
+        nonce="[nonce]"
+        src="/[script_prefix_dir]/static/js/elements/mr-account-dropdown.js">
+      </script>
     </td>
   </tr>
 </table>
