@@ -22,6 +22,30 @@
       "revId": "4fda6ce4a3e2e78fb263a9bb698c36f5ac9e581b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59ef2f3_65c95035",
+        "filename": "appengine/monorail/elements/mr-header/mr-dropdown.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-13T02:04:31Z",
+      "side": 0,
+      "message": "I think mr-dropdown is general enough to remove this TODO. We can always go back and generalize it more if new needs arise, but for now, it seems to cover what we need.",
+      "parentUuid": "9a682f48_428afca1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4fda6ce4a3e2e78fb263a9bb698c36f5ac9e581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
