@@ -38,21 +38,98 @@ class MrComments extends ReduxMixin(Polymer.Element) {
         type: Number,
         computed: '_computeCommentsHiddenCount(commentsShownCount, comments.length)',
       },
-      _deletedCommentsHidden: {
-        type: Boolean,
-        value: true,
-      },
       _hideToggle: {
         type: Boolean,
         value: false,
         computed: '_computeHideToggle(_commentsHiddenCount)',
       },
-      _hideDeletedToggle: {
-        type: Boolean,
-        value: false,
-        computed: '_computeHideDeletedToggle(comments)',
+      _expandedDeletedComments: {
+        type: Object,
+        value: {},
       },
     };
+  }
+
+  _deleteComment(comment) {
+    const issueRef = {
+      projectName: comment.projectName,
+      localId: comment.localId,
+    };
+    window.prpcCall('monorail.Issues', 'DeleteIssueComment', {
+      issueRef,
+      sequenceNum: comment.sequenceNum,
+      delete: comment.isDeleted === undefined,
+    }).then((resp) => {
+      actionCreator.fetchComments(this.dispatch.bind(this), {issueRef});
+    });
+  }
+
+  _flagComment(comment) {
+    const issueRef = {
+      projectName: comment.projectName,
+      localId: comment.localId,
+    };
+    window.prpcCall('monorail.Issues', 'FlagComment', {
+      issueRef,
+      sequenceNum: comment.sequenceNum,
+      flag: comment.isSpam === undefined,
+    }).then((resp) => {
+      actionCreator.fetchComments(this.dispatch.bind(this), {issueRef});
+    });
+  }
+
+  _toggleHideDeletedComment(comment, shouldExpand) {
+    const expandComment = Object.assign({}, this._expandDeletedComments);
+    expandComment[comment.sequenceNum] = shouldExpand;
+    this._expandedDeletedComments = expandComment;
+  }
+
+  _offerCommentOptions(comment) {
+    return comment.canDelete || comment.canFlag;
+  }
+
+  _canExpandDeletedComment(comment) {
+    return ((comment.isSpam && comment.canFlag)
+            || (comment.isDeleted && comment.canDelete));
+  }
+
+  _hideDeletedComment(expandedDeletedComments, comment) {
+    return (comment.isDeleted
+            && !expandedDeletedComments[comment.sequenceNum]);
+  }
+
+  _getCommentOptions(expandedDeletedComments, comment) {
+    const options = [];
+    if (this._canExpandDeletedComment(comment)) {
+      const expanded = expandedDeletedComments[comment.sequenceNum];
+      const text = (expanded ? 'Hide' : 'Expand') + ' comment content';
+      options.push({
+        url: '#',
+        text: text,
+        handle: this._toggleHideDeletedComment.bind(this, comment, !expanded),
+        idx: options.length,
+      });
+      options.push({separator: true});
+    }
+    if (comment.canDelete) {
+      const text = (comment.isDeleted ? 'Undelete' : 'Delete') + ' comment';
+      options.push({
+        url: '#',
+        text: text,
+        handle: this._deleteComment.bind(this, comment),
+        idx: options.length,
+      });
+    }
+    if (comment.canFlag) {
+      const text = (comment.isSpam ? 'Unflag' : 'Flag') + ' comment';
+      options.push({
+        url: '#',
+        text: text,
+        handle: this._flagComment.bind(this, comment),
+        idx: options.length,
+      });
+    }
+    return options;
   }
 
   toggleComments() {
@@ -75,24 +152,6 @@ class MrComments extends ReduxMixin(Polymer.Element) {
     return commentsHidden ? 'Show' : 'Hide';
   }
 
-  toggleDeletedComments() {
-    this._deletedCommentsHidden = !this._deletedCommentsHidden;
-  }
-
-  _hideDeletedComment(deletedCommentsHidden, comment) {
-    return comment.isDeleted && (deletedCommentsHidden || !comment.canDelete);
-  }
-
-  _computeDeleteCommentVerb(comment) {
-    return comment.isDeleted ? 'Undelete' : 'Delete';
-  }
-
-  _computeHideDeletedToggle(comments) {
-    return !comments.some((comment) => {
-      return comment.isDeleted && comment.canDelete;
-    });
-  }
-
   _pluralize(count, baseWord, pluralWord) {
     pluralWord = pluralWord || `${baseWord}s`;
     return count == 1 ? baseWord : pluralWord;
@@ -100,20 +159,6 @@ class MrComments extends ReduxMixin(Polymer.Element) {
 
   _showDiff(comment) {
     return comment.descriptionNum || comment.amendments;
-  }
-
-  _deleteComment(e) {
-    const issueRef = {
-      projectName: e.target.dataset.projectName,
-      localId: e.target.dataset.localId,
-    };
-    window.prpcCall('monorail.Issues', 'DeleteIssueComment', {
-      issueRef,
-      sequenceNum: e.target.dataset.sequenceNum,
-      delete: e.target.dataset.isDeleted === undefined,
-    }).then((resp) => {
-      actionCreator.fetchComments(this.dispatch.bind(this), {issueRef});
-    });
   }
 }
 customElements.define(MrComments.is, MrComments);
