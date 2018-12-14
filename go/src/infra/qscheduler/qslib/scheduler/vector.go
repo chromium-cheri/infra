@@ -17,11 +17,7 @@ Package vector implements a protobuf-backed Vector of a compile-time known
 length, used to store quota account values, as part of the quota scheduler
 algorithm.
 */
-package vector
-
-import (
-	"fmt"
-)
+package scheduler
 
 // NumPriorities is the number of distinct priority buckets. For performance
 // and code complexity reasons, this is a compile-time constant.
@@ -35,47 +31,24 @@ const NumPriorities = 3
 // what it is.
 type IntVector [NumPriorities]int
 
-// New creates an new 0-initialized Vector with the correct
-// underlying slice size.
-//
-// If len(v) < NumPriorities, then the remaining components of the vector
-// will be 0.
-//
-// If len(b) > NumPriorities, then elements beyond NumPriorities will be
-// ignored.
-func New(v ...float64) *Vector {
-	s := make([]float64, NumPriorities)
-	copy(s, v)
-	return &Vector{Values: s}
-}
+// TODO(akeshet): Go through the scheduler code and turn most instance of []float64{}
+// into type balance.
+// TODO(akeshet): Rename this to an exported field.
+type balance [NumPriorities]float64
 
 // Copy returns a copy of the given vector.
-func (a Vector) Copy() *Vector {
-	return New(a.Values...)
-}
-
-// At is a convenience method to return a Vector's component at a given
-// priority, without the caller needing to worry about bounds checks.
-func (a Vector) At(priority int32) float64 {
-	assertLen(&a)
-	return a.Values[priority]
-}
-
-// assertLen panic()s if v's underlying slice is the incorrect length.
-func assertLen(v *Vector) {
-	if len(v.Values) != NumPriorities {
-		panic(fmt.Sprintf("Vector %#v had length %d instead of %d.",
-			v, len(v.Values), NumPriorities))
-	}
+// TODO(akeshet): Delete this method, or turn it into a pointer method.
+func (a balance) Copy() balance {
+	b := balance{}
+	copy(b[:], a[:])
+	return b
 }
 
 // Less determines whether Vector a is less than b, based on
 // priority ordered comparison
-func (a Vector) Less(b Vector) bool {
-	assertLen(&a)
-	assertLen(&b)
-	for i, valA := range a.Values {
-		valB := b.Values[i]
+func (a balance) Less(b balance) bool {
+	for i, valA := range a {
+		valB := b[i]
 		if valA < valB {
 			return true
 		}
@@ -89,31 +62,29 @@ func (a Vector) Less(b Vector) bool {
 // TODO(akeshet): Rename Plus->Add, Minus->Sub, for better consistenct with go libraries.
 
 // Plus returns the sum of two vectors.
-func (a Vector) Plus(b Vector) Vector {
-	// Why a copy a and then add b, instead of a single loop? This works
-	// even if len(a.Values) or len(b.Values) < NumPriorities.
-	ans := New(a.Values...)
-	for i, v := range b.Values {
-		ans.Values[i] += v
+func (a balance) Plus(b balance) balance {
+	bb := balance{}
+	copy(bb[:], a[:])
+	for i, v := range b {
+		bb[i] += v
 	}
-	return *ans
+	return bb
 }
 
 // Minus returns the difference of two vectors.
-func (a Vector) Minus(b Vector) Vector {
-	ans := New(a.Values...)
-	for i, v := range b.Values {
-		ans.Values[i] -= v
+func (a balance) Minus(b balance) balance {
+	bb := balance{}
+	copy(bb[:], a[:])
+	for i, v := range b {
+		bb[i] -= v
 	}
-	return *ans
+	return bb
 }
 
 // Equal returns true if two given vectors are equal.
-func (a Vector) Equal(b Vector) bool {
-	assertLen(&a)
-	assertLen(&b)
-	for i, vA := range a.Values {
-		if vA != b.Values[i] {
+func (a balance) Equal(b balance) bool {
+	for i, vA := range a {
+		if vA != b[i] {
 			return false
 		}
 	}
