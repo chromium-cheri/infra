@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "512bed2e_1ba71a90",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-14T00:44:24Z",
+      "side": 1,
+      "message": "nit: Include a comment to hide low confidence results and add a TODO that the 0.7 figure should be read from config (crbug.com/915062)",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 4
+      },
+      "revId": "6ff176ea0f2e961f4bb8687dc1a7004a1119679d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
