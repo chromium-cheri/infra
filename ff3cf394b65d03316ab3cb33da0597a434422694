@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083b93c2_013348ec",
+        "filename": "go/src/infra/appengine/rotang/DEVINFO.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-14T01:01:54Z",
+      "side": 1,
+      "message": "Nit: rm trailing space (and below)",
+      "range": {
+        "startLine": 21,
+        "startChar": 110,
+        "endLine": 21,
+        "endChar": 111
+      },
+      "revId": "ff3cf394b65d03316ab3cb33da0597a434422694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d198bb_0af25d3a",
+        "filename": "go/src/infra/appengine/rotang/DOCUMENTATION.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-14T01:01:54Z",
+      "side": 1,
+      "message": "Nit: trailing space",
+      "range": {
+        "startLine": 174,
+        "startChar": 137,
+        "endLine": 174,
+        "endChar": 138
+      },
+      "revId": "ff3cf394b65d03316ab3cb33da0597a434422694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e3d3c08_566609a9",
+        "filename": "go/src/infra/appengine/rotang/SWITCH.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-14T01:01:54Z",
+      "side": 1,
+      "message": "Nit: migration -\u003e migrate",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "ff3cf394b65d03316ab3cb33da0597a434422694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
