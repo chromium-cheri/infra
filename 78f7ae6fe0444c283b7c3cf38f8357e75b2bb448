@@ -16,6 +16,24 @@
       "revId": "78f7ae6fe0444c283b7c3cf38f8357e75b2bb448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28654096_28d767a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-14T20:42:27Z",
+      "side": 1,
+      "message": "Ack.  Jitter isn\u0027t a problem (I think of this like mtime on files, no need to set all files to the exact same mtime).  I\u0027m not concerned about freshness of the entry info either, just the moment it was inserted into the cache (again like the file analogy).  In any case we\u0027re talking about seconds of inaccuracy as a very generous estimate and I don\u0027t see this needing that level of precision.",
+      "parentUuid": "9a1a316f_97c5a0e0",
+      "revId": "78f7ae6fe0444c283b7c3cf38f8357e75b2bb448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
