@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d20fd6b_3f2c4f1b",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-14T01:23:10Z",
+      "side": 1,
+      "message": "Nit: This seems to be missing from the new Regex below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 75,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "cd4f6fae28639e90e1628081b683359018dfbe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2b4a29_c039e95e",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-14T01:23:10Z",
+      "side": 1,
+      "message": "Optional thought: Are short links the only cases when we want to default to http? I wonder if we should consider switching the default to http instead of https since I think most websites that use https are set up to redirect http -\u003e https but not vice versa.",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 31
+      },
+      "revId": "cd4f6fae28639e90e1628081b683359018dfbe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
