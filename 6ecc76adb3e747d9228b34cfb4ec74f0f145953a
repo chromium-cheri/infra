@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acea0c7b_d13ce9b8",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-14T22:28:13Z",
+      "side": 1,
+      "message": "Yes, it would be good to reduce the number of direct calls to the services level. However direct calls to the services layer are OK in cases where work_env does permission checks that we explicitly don\u0027t want to do during request processing.  E.g., if the requester may or may not have access to an issue but the API handler is just checking if the issue exists without returning any part of it.",
+      "parentUuid": "edbeabd1_120cd01c",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "6ecc76adb3e747d9228b34cfb4ec74f0f145953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08dcf56e_d71040d2",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-13T21:37:31Z",
       "side": 1,
       "message": "I wonder if this is needed in this case.\nAre can_flag or is_spam useful fields in the response? Or could we same some work and don\u0027t set them?",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "6ecc76adb3e747d9228b34cfb4ec74f0f145953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e512f6de_74020211",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-14T22:28:13Z",
+      "side": 1,
+      "message": "For the API, I think we need to return fully-specified objects or document why something is missing.  For example, if the client sees comment in the result of ListActivities(), the client author might expect to use the flag info directly on that UI page, or they might expect to be able to cache the comment on the client and then use it on the issue detail page where a flag button is shown.\n\nThe problem here is that we have a loop with an SQL SELECT statement inside it.  It would be better to implement we.LookupIssuesFlaggers(issues) to return a dict {issue_id: [flagger_id]}.",
+      "parentUuid": "08dcf56e_d71040d2",
       "range": {
         "startLine": 271,
         "startChar": 4,
