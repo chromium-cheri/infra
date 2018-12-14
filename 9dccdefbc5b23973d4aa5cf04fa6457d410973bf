@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10336aea_ed39c356",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "Why is it compressed? Would it be better to call it \"unified\" or \"universal\" and focus on the goal of this format to be usable with different languages / tools?",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a7254a_e0a39605",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "Let\u0027s use unsigned types then? The comment at https://cs.chromium.org/chromium/infra/appengine/findit/model/proto/code_coverage.proto says \"if the lines are uncoverable or uninstrumented\", but those lines can be skipped, as you can derive them from two consequent ranges if their `last` and `first` numbers differ by more than 1.",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f00aa3f_8cb96f99",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "I think in general we don\u0027t need negative types. Is there any reason you think they might be useful?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae0b2d5_241fda48",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "What is called \"Branch\"?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e7cf70_7742c50b",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "Does this support things like template expansions? e.g. when a template function was used with different parameters and they have different counters / coverage?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a625f0f1_c84638d8",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "typo: missing space",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 122,
+        "endChar": 28
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6430571_c8870023",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "Why this needs to be tied to Gitiles? Let\u0027s support any revision control to make the format super universal?",
+      "range": {
+        "startLine": 148,
+        "startChar": 28,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d16ee51_0d38bb0e",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "Should these be optional? Usually, repositories are either Git or SVN and so they have only one change identifier -- hash string or commit number.",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e74fcb_70c3bf7f",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-12-14T23:08:53Z",
+      "side": 1,
+      "message": "This is also very specific for Chromium / Google. Up to you, but in a long term it might be nice to separate code coverage format and just encapsulate it into something like Chromium Code Coverage which would add Gerrit and other specifics on top of the unified format.",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "9dccdefbc5b23973d4aa5cf04fa6457d410973bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
