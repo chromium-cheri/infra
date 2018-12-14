@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd45402_2483eb8f",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-14T22:47:24Z",
+      "side": 1,
+      "message": "I think that the filtered list here could be extracted out to be above the constructed method.  That is to say, on line 445 you could have\napprovals_list \u003d [fd for fd in fd_list \n                  if fd.field_type \u003d\u003d tracker_pb2.FieldTypes.APPROVAL_TYPE]\nand that would make the sorting do a little less work for each issue.  However, it will not be much of a speed-up because fd_list should be just one or two items anyway.",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeffb7a6_47a3df15",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-14T22:47:24Z",
+      "side": 1,
+      "message": "Adding this to sorting.py handles the in-RAM merge sorting phase, but for this sorting to work reliably with more than (number_shards * issues_per_pagination_page) \u003d 1000 search results, we will also need support for approval status values in search/ast2sort.py.",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800001c9_a3e8b468",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-14T22:47:24Z",
+      "side": 1,
+      "message": "This will sort them alphabetically.  Normally we sort values by the order in which they are defined: in this case, it would kind of be the expected lifecycle of an approval with NEEDS_REVIEW sorting first and APPROVED and NOT_APPROVED together near the end.  If you think that makes sense here, you could use the ApprovalStatus enum int value instead.",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
