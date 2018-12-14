@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b0ecb72_b3ee06b5",
+        "filename": "appengine/cr-buildbucket/bbutil.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-14T23:19:22Z",
+      "side": 1,
+      "message": "while explaining the diff in the docstring I\u0027ve realized this CL will break existing recipes because it turns ints into floats (that\u0027s the difference). Thanks. This resulted in crbug.com/914996 and associated migration. This code has changed now.",
+      "parentUuid": "77b3665f_3604f67d",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "e237d8adf6616f2246243fd402b8d2b67e284adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4fbaeb9_0c9bcde8",
         "filename": "appengine/cr-buildbucket/fix_builds.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "e237d8adf6616f2246243fd402b8d2b67e284adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa8a38a_e1c1d7a0",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-14T23:19:22Z",
+      "side": 1,
+      "message": "i am not going to run this. I am just removing code that used parameters_actual, and generally code that will never run again.",
+      "parentUuid": "e4fbaeb9_0c9bcde8",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "e237d8adf6616f2246243fd402b8d2b67e284adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
