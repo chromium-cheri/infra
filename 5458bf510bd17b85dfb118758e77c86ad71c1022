@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ac03f8_53ef1453",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-14T22:47:36Z",
+      "side": 0,
+      "message": "Presumably this means collection of stored comments -- I\u0027m not sure if we need this, and if we do we can always add it later.",
+      "revId": "5458bf510bd17b85dfb118758e77c86ad71c1022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d715693f_af8aa5b1",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-14T22:47:36Z",
+      "side": 0,
+      "message": "I\u0027m not sure if users trying ID+1 is a problem, and it\u0027s also not clear if we necessarily want to use string IDs for all entity types.\n\nPresumably this is mainly talking about AnalyzeRequest entity IDs (run IDs), which could later be made to be hashes of the analyze request... although there\u0027s a separate TODO for that.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "5458bf510bd17b85dfb118758e77c86ad71c1022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4bf0104_dc70f01b",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-14T22:47:36Z",
+      "side": 0,
+      "message": "I wasn\u0027t sure exactly what Emma meant here... I\u0027m not sure what needs to be checked in trigger, which is run in an internal handler.",
+      "revId": "5458bf510bd17b85dfb118758e77c86ad71c1022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
