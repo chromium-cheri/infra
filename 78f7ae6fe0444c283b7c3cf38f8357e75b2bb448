@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a316f_97c5a0e0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-14T02:41:22Z",
+      "side": 1,
+      "message": "I feel we should probably reuse a single timestamp (for instance, the timestamp of the entrance to the Insert) to all the writes. Otherwise, we are adding small amounts of jitter and randomness from looping over all these items. Also, the data is really on as fresh as the entry to this Insert.",
+      "revId": "78f7ae6fe0444c283b7c3cf38f8357e75b2bb448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
