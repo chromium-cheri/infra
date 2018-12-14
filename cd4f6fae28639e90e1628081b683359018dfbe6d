@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "223d0601_e6ede733",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-14T01:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d20fd6b_3f2c4f1b",
+      "range": {
+        "startLine": 19,
+        "startChar": 75,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "cd4f6fae28639e90e1628081b683359018dfbe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2b4a29_c039e95e",
         "filename": "appengine/monorail/static/js/autolink.js",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "cd4f6fae28639e90e1628081b683359018dfbe6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc589fbe_a3394ec5",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-14T01:41:46Z",
+      "side": 1,
+      "message": "Yeah I thought about this.\nGonna keep this for now since this is already implemented and keep things minimally more secure and see if people complain about other cases. Removing is always easy.",
+      "parentUuid": "ad2b4a29_c039e95e",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 31
+      },
+      "revId": "cd4f6fae28639e90e1628081b683359018dfbe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
