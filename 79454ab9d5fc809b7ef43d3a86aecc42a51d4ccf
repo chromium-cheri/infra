@@ -16,6 +16,24 @@
       "revId": "79454ab9d5fc809b7ef43d3a86aecc42a51d4ccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe88e2f_a0aecdbf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-14T00:09:41Z",
+      "side": 1,
+      "message": "Will fix in follow-up for all tests.",
+      "parentUuid": "b0b74071_e8619a0d",
+      "revId": "79454ab9d5fc809b7ef43d3a86aecc42a51d4ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
