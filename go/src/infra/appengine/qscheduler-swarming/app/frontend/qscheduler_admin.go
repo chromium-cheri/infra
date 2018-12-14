@@ -20,9 +20,10 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.chromium.org/gae/service/datastore"
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/appengine/qscheduler-swarming/app/entities"
+
+	"go.chromium.org/gae/service/datastore"
 
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
@@ -73,8 +74,10 @@ func (s *QSchedulerAdminServerImpl) ListAccounts(ctx context.Context, r *qschedu
 	if err != nil {
 		return nil, err
 	}
+	// TODO(akeshet): Add API to Scheduler so we can decouple from the proto representation.
+	sProto := sp.Scheduler.ToProto()
 	resp := &qscheduler.ListAccountsResponse{
-		Accounts: sp.Scheduler.Config.AccountConfigs,
+		Accounts: sProto.Config.AccountConfigs,
 	}
 	return resp, nil
 }
@@ -86,8 +89,10 @@ func (s *QSchedulerAdminServerImpl) InspectPool(ctx context.Context, r *qschedul
 		return nil, err
 	}
 
+	// TODO(akeshet): Add API to Scheduler so we can decouple from the proto representation.
+	sProto := sp.Scheduler.ToProto()
 	running, idle := 0, 0
-	for _, w := range sp.Scheduler.State.Workers {
+	for _, w := range sProto.State.Workers {
 		if w.RunningTask != nil {
 			running++
 		} else {
@@ -96,10 +101,10 @@ func (s *QSchedulerAdminServerImpl) InspectPool(ctx context.Context, r *qschedul
 	}
 
 	resp := &qscheduler.InspectPoolResponse{
-		WaitingTasks:    int32(len(sp.Scheduler.State.QueuedRequests)),
+		WaitingTasks:    int32(len(sProto.State.QueuedRequests)),
 		IdleBots:        int32(idle),
 		RunningTasks:    int32(running),
-		AccountBalances: sp.Scheduler.State.Balances,
+		AccountBalances: sProto.State.Balances,
 	}
 
 	return resp, nil
