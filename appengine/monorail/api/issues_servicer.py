@@ -268,11 +268,11 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     for project in project_dict.values():
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
 
+    comment_reporters = {}
     with work_env.WorkEnv(mc, self.services) as we:
-      comment_reporters = {}
-      for issue in issues:
-        _, reporters = we.LookupIssueFlaggers(issue)
-        comment_reporters.update(reporters)
+      all_issue_reporters = we.LookupIssuesFlaggers(issues)
+      for _, issue_comment_reporters in all_issue_reporters.itervalues():
+        comment_reporters.update(issue_comment_reporters)
 
     with mc.profiler.Phase('converting to response objects'):
       converted_comments = []
