@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e742807c_2378a642",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-15T20:33:29Z",
+      "side": 0,
+      "message": "I think it\u0027s better to use strings in the API instead of ints (json encoding as float, users trying to interpret them, adds the possibility of self validation, embedding the schema ID in the run id).",
+      "parentUuid": "d715693f_af8aa5b1",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "5458bf510bd17b85dfb118758e77c86ad71c1022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4bf0104_dc70f01b",
         "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
         "patchSetId": 3
