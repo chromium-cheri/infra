@@ -7,6 +7,7 @@ package gerrit
 import (
 	"fmt"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -188,9 +189,13 @@ func pollProject(c context.Context, triciumProject string, repo *tricium.RepoDet
 	s := 0
 	for {
 		chgs, more, err := gerrit.QueryChanges(c, p.Instance, p.Project, p.LastPoll, s)
+
 		if err != nil {
 			return errors.Annotate(err, "failed to query for change").Err()
 		}
+
+		chgs = filterChangesWithFlags(chgs)
+
 		s += len(chgs)
 		changes = append(changes, chgs...)
 		// Check if we need to query for more changes, that is, if the
@@ -269,6 +274,17 @@ func pollProject(c context.Context, triciumProject string, repo *tricium.RepoDet
 	// Running after the transaction because each seen change will result in one
 	// enqueued task and there is a limit on the number of action in a transaction.
 	return enqueueAnalyzeRequests(c, triciumProject, repo, diff)
+}
+
+// filterChangesWithFlags filters out the changes where the current revision's footer contains the flag.
+func filterChangesWithFlags(chgs []gr.ChangeInfo) []gr.ChangeInfo {
+	var filteredChgs []gr.ChangeInfo
+	for _, chg := range chgs {
+		if !strings.Contains(chg.Revisions[chg.CurrentRevision].MessageWithFooter, "NOTRICIUM") {
+			filteredChgs = append(filteredChgs, chg)
+		}
+	}
+	return filteredChgs
 }
 
 // extractUpdates extracts change updates, which determines what to analyze.
