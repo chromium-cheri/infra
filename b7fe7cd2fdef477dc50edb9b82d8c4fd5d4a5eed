@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35dee985_f0c420e3",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-15T20:27:41Z",
+      "side": 1,
+      "message": "attempt",
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e9aa6a_0c3a776e",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-15T20:27:41Z",
+      "side": 1,
+      "message": "pagination",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f840859_26f1ff5b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-15T20:27:41Z",
+      "side": 1,
+      "message": "This feels odd. I\u0027d prefer to trigger a task queue to defer the processing of overflowing elements than dropping them. This can be filed in a bug to not block the fix here.",
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
