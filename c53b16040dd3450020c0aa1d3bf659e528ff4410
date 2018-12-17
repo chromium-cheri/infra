@@ -22,6 +22,54 @@
       "revId": "c53b16040dd3450020c0aa1d3bf659e528ff4410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76378ff6_9488144e",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T19:52:47Z",
+      "side": 1,
+      "message": "126 sets culprit_flake_issue to None, which is in case this is the first time the culprit is identified and needs to be associated. The branch here is in case it\u0027s not the first, so the check is still needed.",
+      "parentUuid": "8a96e031_ab669deb",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "c53b16040dd3450020c0aa1d3bf659e528ff4410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75a9be90_ec3d5122",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T19:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ccf542_0c93241a",
+      "range": {
+        "startLine": 150,
+        "startChar": 24,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "c53b16040dd3450020c0aa1d3bf659e528ff4410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

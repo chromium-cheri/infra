@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "5817411c_7fa0875f",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T19:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc47c63_b0974d3a",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50fe413f_cdaf70a7",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 3
@@ -261,6 +285,24 @@
       "side": 1,
       "message": "Where do you plan to update the leaves then?\n\nAnd since as decided, when merge/split, we\u0027ll leave culprit alone, so it\u0027s it necessary to maintain the cross-group transaction here?",
       "parentUuid": "568f76a8_a9bdaaa5",
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29b08a9_29e9327d",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T19:52:47Z",
+      "side": 1,
+      "message": "This is taken care of in line 164",
+      "parentUuid": "eeecfd0c_a6818339",
       "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
