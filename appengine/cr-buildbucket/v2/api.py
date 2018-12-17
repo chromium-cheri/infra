@@ -290,7 +290,7 @@ def update_build_async(req, ctx, _mask):
       )
       # TODO(nodir): remove code below.
       build.result_details = build.result_details or {}
-      build.result_details[model.PROPERTIES_PARAMETER] = json.loads(
+      build.result_details['properties'] = json.loads(
           json_format.MessageToJson(build_proto.output.properties)
       )
 
