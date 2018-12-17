@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8aa96c7_953af358",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-17T21:14:25Z",
+      "side": 1,
+      "message": "this pool isn\u0027t supposed to run LUCI (ie recipe) tasks. Have you considered instead to have the \u0027cros-flash-scheduler-kevin\u0027 trigger a bunch of swarming tasks directly and wait for their completion? then you\u0027d get more normal setup.",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 31
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
