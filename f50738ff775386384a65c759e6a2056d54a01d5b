@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e020517_6d0483c6",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-12-17T22:49:33Z",
+      "side": 1,
+      "message": "Good catch. Fixed.",
+      "parentUuid": "ecb38a30_3e4fbb12",
+      "range": {
+        "startLine": 668,
+        "startChar": 33,
+        "endLine": 668,
+        "endChar": 47
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c07867e8_baf2efd3",
         "filename": "infra/config/global/cr-buildbucket.cfg",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "57187876_9c5b5e27",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-12-17T22:49:33Z",
+      "side": 1,
+      "message": "Reworded the comment a little after speaking offline. LMK if you think there\u0027s any ambiguity in the comments.",
+      "parentUuid": "c07867e8_baf2efd3",
+      "range": {
+        "startLine": 670,
+        "startChar": 38,
+        "endLine": 671,
+        "endChar": 61
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8aa96c7_953af358",
         "filename": "infra/config/global/cr-buildbucket.cfg",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-17T21:14:25Z",
       "side": 1,
       "message": "this pool isn\u0027t supposed to run LUCI (ie recipe) tasks. Have you considered instead to have the \u0027cros-flash-scheduler-kevin\u0027 trigger a bunch of swarming tasks directly and wait for their completion? then you\u0027d get more normal setup.",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 31
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2dc9d5b_6092d606",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-12-17T22:49:33Z",
+      "side": 1,
+      "message": "Added a comment after speaking offline. But in summary:\nI implemented the flashing task as a recipe since it creates and reuses checkouts \u0026 caches. And I decided to trigger the recipe via buildbucket since it has native support for recipes. Plus I wasn\u0027t sure about (and a little frightened of) what it takes to isolate a single recipe run.",
+      "parentUuid": "d8aa96c7_953af358",
       "range": {
         "startLine": 676,
         "startChar": 4,
