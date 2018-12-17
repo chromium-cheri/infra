@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6784c373_01e4328b",
+        "filename": "appengine/findit/ui/elements/flake_report/flake_report.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-17T02:05:06Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused about this part, why don\u0027t we support ranking for these two columns?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "862059514dfee98b35539d31c81f8f763220be05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
