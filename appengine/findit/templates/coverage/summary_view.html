@@ -179,18 +179,24 @@
         <tfoot>
           <tr>
             <td>TOTALS</td>
-            {% for metric in data.metadata.summaries %}
-            {% set percentage = metric.covered*100.0/metric.total %}
-            {% if percentage > 99.9999 %}
-              {% set css_class = 'high-coverage' %}
-            {% elif percentage > 79.9999 %}
-              {% set css_class = 'medium-coverage' %}
-            {% else %}
-              {% set css_class = 'low-coverage' %}
-            {% endif %}
-            <td class="{{css_class}}">
-              {{ '{0:.2f}%'.format(percentage) }} ({{metric.covered}}/{{metric.total}})
-            </td>
+            {% for name in ('line', 'function', 'region') %}
+              {% set found = False %}
+              {% for metric in data.metadata.summaries %}
+                {% if not found and metric.name == name %}
+                  {% set found = True %}
+                  {% set percentage = metric.covered*100.0/metric.total %}
+                  {% if percentage > 99.9999 %}
+                    {% set css_class = 'high-coverage' %}
+                  {% elif percentage > 79.9999 %}
+                    {% set css_class = 'medium-coverage' %}
+                  {% else %}
+                    {% set css_class = 'low-coverage' %}
+                  {% endif %}
+                  <td class="{{css_class}}">
+                    {{ '{0:.2f}%'.format(percentage) }} ({{metric.covered}}/{{metric.total}})
+                  </td>
+                {% endif %}
+              {% endfor %}
             {% endfor %}
           </tr>
         </tfoot>
