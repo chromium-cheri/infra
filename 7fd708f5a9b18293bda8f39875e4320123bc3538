@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "e657c6c1_63dceee0",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-17T23:47:23Z",
+      "side": 1,
+      "message": "please ignore this, I may have confused myself.",
+      "parentUuid": "4347fd49_1c571f5f",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e491a45_2774990c",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 3
@@ -303,6 +327,24 @@
       "side": 1,
       "message": "This is taken care of in line 164",
       "parentUuid": "eeecfd0c_a6818339",
+      "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f755d399_ad8b136d",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-17T23:47:23Z",
+      "side": 1,
+      "message": "What if culprit issue merge into flake_issue? In this case the leaves of culprit\u0027s flake_issue should be updated, right?",
+      "parentUuid": "c29b08a9_29e9327d",
       "revId": "7fd708f5a9b18293bda8f39875e4320123bc3538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
