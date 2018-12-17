@@ -17,6 +17,8 @@ import config
 import logging
 import model
 
+PROPERTIES_PARAMETER = 'properties'
+
 
 def format_luci_bucket(bucket_id):
   """Returns V1 luci bucket name, e.g. "luci.chromium.try"."""

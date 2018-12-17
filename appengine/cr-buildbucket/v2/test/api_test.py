@@ -27,6 +27,7 @@ from proto import step_pb2
 from test import test_util
 from v2 import api
 from v2 import validation
+import api_common
 import bbutil
 import buildtags
 import model
@@ -344,7 +345,7 @@ class UpdateBuildTests(BaseTestCase):
 
       build = build.key.get()
       self.assertEqual(
-          build.result_details[model.PROPERTIES_PARAMETER], expected_props
+          build.result_details[api_common.PROPERTIES_PARAMETER], expected_props
       )
 
       out_props = model.BuildOutputProperties.key_for(build.key).get()
