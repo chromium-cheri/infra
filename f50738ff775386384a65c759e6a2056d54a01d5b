@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ecb38a30_3e4fbb12",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-17T21:15:21Z",
+      "side": 1,
+      "message": "L679 says \"cros_flash\"",
+      "range": {
+        "startLine": 668,
+        "startChar": 33,
+        "endLine": 668,
+        "endChar": 47
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07867e8_baf2efd3",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-17T21:15:21Z",
+      "side": 1,
+      "message": "how does \"these machines also run chromium tests in pool:Chrome\" explain the need for this builder to be in Chrome pool? All Chromium builds schedule tests in a different pool.",
+      "range": {
+        "startLine": 670,
+        "startChar": 38,
+        "endLine": 671,
+        "endChar": 61
+      },
+      "revId": "f50738ff775386384a65c759e6a2056d54a01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8aa96c7_953af358",
         "filename": "infra/config/global/cr-buildbucket.cfg",
         "patchSetId": 3
