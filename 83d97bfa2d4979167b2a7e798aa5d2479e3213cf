@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "292e53f9_62c96ce6",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-17T18:59:33Z",
+      "side": 1,
+      "message": "It would be good to have a python comment that explains the expected keys and values.  E.g.\ncomment_reporters \u003d {}  # {comment_id: [reporter_id, ...]}",
+      "revId": "83d97bfa2d4979167b2a7e798aa5d2479e3213cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
