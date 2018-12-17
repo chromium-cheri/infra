@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ecb9c7_c68b4946",
+        "filename": "appengine/findit/handlers/flake/reporting/flake_report.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-17T17:34:11Z",
+      "side": 1,
+      "message": "There are quite many changes in this file between this CL and https://chromium-review.googlesource.com/c/infra/infra/+/1365113/7/appengine/findit/handlers/flake/reporting/flake_report.py, please properly take care of them.",
+      "revId": "bee35a349bf7675402c9b15473c070f1862503ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
