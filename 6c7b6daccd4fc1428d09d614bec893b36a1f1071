@@ -22,6 +22,30 @@
       "revId": "6c7b6daccd4fc1428d09d614bec893b36a1f1071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04c7721_a5f097dc",
+        "filename": "go/src/infra/swarming/externalschedulerserver_dec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-17T20:39:01Z",
+      "side": 1,
+      "message": "it\u0027s the one from my env.py. :/  More stuff needs to be rolled in first?",
+      "parentUuid": "3c8576fb_da6c1bb1",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "6c7b6daccd4fc1428d09d614bec893b36a1f1071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
