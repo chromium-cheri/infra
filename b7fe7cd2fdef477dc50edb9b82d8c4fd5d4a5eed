@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e9a90d9_969103ee",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-17T21:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35dee985_f0c420e3",
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81e9aa6a_0c3a776e",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "426fe582_da2d96d7",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-17T21:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e9aa6a_0c3a776e",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f840859_26f1ff5b",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f0c004_2bb6df2b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-12-17T21:45:15Z",
+      "side": 1,
+      "message": "Done, filed a bug and added a TODO here.",
+      "parentUuid": "3f840859_26f1ff5b",
+      "revId": "b7fe7cd2fdef477dc50edb9b82d8c4fd5d4a5eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
