@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "45a01252_37df6b69",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-17T18:57:00Z",
+      "side": 0,
+      "message": "I specifically meant to not hand out the int64 ID as is to the user, but instead \"process it\". Here\u0027s how it\u0027s done in Swarming: https://cs.chromium.org/chromium/infra/luci/appengine/swarming/server/task_pack.py?l\u003d75\n\nIt\u0027s not a priority.",
+      "parentUuid": "0e33e4e9_c71187cc",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "5458bf510bd17b85dfb118758e77c86ad71c1022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4bf0104_dc70f01b",
         "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
         "patchSetId": 3
