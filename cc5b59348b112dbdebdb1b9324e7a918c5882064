@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b2b9d3a_2a106ab2",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Should be, this was taken from line 25. Added a comment.",
+      "parentUuid": "d90c996f_7c5e4585",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9950d771_703adbb9",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b2ff91_ba4db658",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9950d771_703adbb9",
+      "range": {
+        "startLine": 561,
+        "startChar": 34,
+        "endLine": 561,
+        "endChar": 41
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fa7b9150_68cb205e",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Good catch, not sure how this crept in here...",
+      "parentUuid": "8bcb78ed_6c20a66f",
+      "range": {
+        "startLine": 682,
+        "startChar": 6,
+        "endLine": 682,
+        "endChar": 43
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6bf09ea_796958f8",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e86fd3_9db69b97",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "In monorail bugs can\u0027t be filed without issues (at least manually), but this is in case an issue is created in Findit but fails to sync with monorail (e.g. we hit the limit, monorail has an outage, there\u0027s a bug in the update code causing an exception, etc), so it will get picked up by the next cron job",
+      "parentUuid": "c6bf09ea_796958f8",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 36
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "712dec5a_200b6e53",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Update oldest ones first in case we hit monorail\u0027s limit or run into problems mid job, added a comment.",
+      "parentUuid": "1dcf0831_1aa27639",
+      "range": {
+        "startLine": 758,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 62
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b036c42e_7ad9bcbf",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95396ba0_e3f6286c",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b036c42e_7ad9bcbf",
+      "range": {
+        "startLine": 757,
+        "startChar": 23,
+        "endLine": 759,
+        "endChar": 63
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5305da86_06b0fa4b",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "the API we\u0027re using is fine, as long as we keep within the limits specified here. I asked about batching but he didn\u0027t mention specifically whether it\u0027s supported or not but what we have here should be good enough for a while",
+      "parentUuid": "a2af1ec0_21f98423",
+      "range": {
+        "startLine": 784,
+        "startChar": 35,
+        "endLine": 784,
+        "endChar": 61
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccc04376_64d60139",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f103a4ef_dce59631",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-17T23:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc04376_64d60139",
+      "range": {
+        "startLine": 787,
+        "startChar": 8,
+        "endLine": 787,
+        "endChar": 22
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
