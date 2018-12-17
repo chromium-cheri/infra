@@ -18,7 +18,7 @@ var _ = math.Inf
 // is compatible with the proto package it is being compiled against.
 // A compilation error at this line likely means your copy of the
 // proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
+const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 
 // Schema for settings.cfg service config file in luci-config.
 type SettingsCfg struct {
@@ -32,9 +32,9 @@ type SettingsCfg struct {
 	BotDeathTimeoutSecs int32 `protobuf:"varint,3,opt,name=bot_death_timeout_secs,json=botDeathTimeoutSecs,proto3" json:"bot_death_timeout_secs,omitempty"`
 	// Enable ts_mon based monitoring.
 	EnableTsMonitoring bool `protobuf:"varint,4,opt,name=enable_ts_monitoring,json=enableTsMonitoring,proto3" json:"enable_ts_monitoring,omitempty"`
-	// Configuration for swarming-isolate integration.
+	// (deprecated, see pools.proto) Configuration for swarming-isolate integration.
 	Isolate *IsolateSettings `protobuf:"bytes,5,opt,name=isolate,proto3" json:"isolate,omitempty"`
-	// Configuration for swarming-cipd integration.
+	// (deprecated, see pools.proto) Configuration for swarming-cipd integration.
 	Cipd *CipdSettings `protobuf:"bytes,6,opt,name=cipd,proto3" json:"cipd,omitempty"`
 	// Configuration for swarming-mp integration.
 	Mp *MachineProviderSettings `protobuf:"bytes,7,opt,name=mp,proto3" json:"mp,omitempty"`

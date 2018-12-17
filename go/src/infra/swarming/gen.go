@@ -14,5 +14,5 @@
 
 package swarming
 
-//go:generate cproto -proto-path ../../../../luci/appengine/swarming/proto ../../../../luci/appengine/swarming/proto
+//go:generate cproto -proto-path ../../../../luci/appengine/swarming/proto/config ../../../../luci/appengine/swarming/proto/config
 //go:generate svcdec -type ExternalSchedulerServer
