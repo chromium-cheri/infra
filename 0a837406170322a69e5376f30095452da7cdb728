@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "029c2f45_8582fd91",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T21:54:24Z",
+      "side": 1,
+      "message": "Good idea! The code is much cleaner now",
+      "parentUuid": "b6c7f00c_2d19d7ff",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 78
+      },
+      "revId": "0a837406170322a69e5376f30095452da7cdb728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "854dbd37_ff689914",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "0a837406170322a69e5376f30095452da7cdb728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccdf64e_b31d25cf",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T21:54:24Z",
+      "side": 1,
+      "message": "Per discussion we can do this in a follow up cl as a lot of unrelated code will need to be modified",
+      "parentUuid": "854dbd37_ff689914",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0a837406170322a69e5376f30095452da7cdb728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
