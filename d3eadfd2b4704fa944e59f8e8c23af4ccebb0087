@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "990c3771_32c26e58",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-18T02:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd45402_2483eb8f",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeffb7a6_47a3df15",
         "filename": "appengine/monorail/framework/sorting.py",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "900dc5d0_fd90c7fc",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-18T02:07:52Z",
+      "side": 1,
+      "message": "OK, doing this in the next CL. \nJust did the last deployment of the year so I\u0027m merging this one and will get the next one in before the next deployment.",
+      "parentUuid": "eeffb7a6_47a3df15",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "800001c9_a3e8b468",
         "filename": "appengine/monorail/framework/sorting.py",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca7bf68_08566c85",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-18T02:07:52Z",
+      "side": 1,
+      "message": "I had thought about this and decided our users would be more likely to expect alphabetical sorting, since they still see these as label-values.\n\nBut since sorting by life cycle would ultimately be more useful to them, I\u0027ve changed the code to do that.",
+      "parentUuid": "800001c9_a3e8b468",
+      "revId": "d3eadfd2b4704fa944e59f8e8c23af4ccebb0087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
