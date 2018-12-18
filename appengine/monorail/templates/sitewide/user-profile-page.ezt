@@ -56,6 +56,7 @@
   <p>
   <b>Linked parent account:</b>
     [include "../framework/user-link.ezt" linked_parent]
+    [# TODO(jrobbins): Allow unlinking.]
   </p>
 [end]
 
@@ -67,6 +68,26 @@
   [end]
   </p>
 [end]
+
+[if-any pending_link_invites]
+  <b>Accept linked sub-account:</b>
+    [for pending_link_invites]
+      <div>
+        [pending_link_invites]
+        <button id="accept_linked_account_invite" disabled="disabled">Accept</button>
+      </div>
+    [end]
+[else][if-any possible_parent_accounts]
+  <b>Link this account to:</b>
+  <select id="parent_to_invite">
+    <option value="" selected="selected">----</option>
+    [for possible_parent_accounts]
+      <option value="[possible_parent_accounts]">[possible_parent_accounts]</option>
+    [end]
+  </select>
+  <button id="create_linked_account_invite" disabled="disabled">Link</button>
+[end][end]
+
 
 [if-any user_stars_enabled]
 <p>
