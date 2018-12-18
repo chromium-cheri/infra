@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebccaa2e_439c75f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-12-18T06:29:19Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "761bac7b9170bb1c725ca6642585c5c8e3b3989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a75f27_69a739ce",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-12-18T06:29:19Z",
+      "side": 1,
+      "message": "`build_id` is a per-build id, isn\u0027t it? And you introduce another per-build id `build_uuid`?\nDo I misunderstand something? Could you explain how build_id and build_uuid are different?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "761bac7b9170bb1c725ca6642585c5c8e3b3989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
