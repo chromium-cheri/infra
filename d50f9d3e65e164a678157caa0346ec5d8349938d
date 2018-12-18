@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a1394af_3dc4e182",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T22:51:50Z",
+      "side": 1,
+      "message": "As this is not necessarily flake-detection related let\u0027s go with auto-action-backend, as it may lend more flexibility in the future.",
+      "parentUuid": "8c5f6b18_6f366c80",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1a53048_a1bcd25d",
         "filename": "appengine/findit/cron.yaml",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8c8dfd66_84c662c8",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T22:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a53048_a1bcd25d",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12d9ec63_14804133",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 5
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "587e0585_16a52178",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T22:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d9ec63_14804133",
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cac878e4_bad0d154",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 5
@@ -76,6 +142,30 @@
       "writtenOn": "2018-12-18T18:27:20Z",
       "side": 1,
       "message": "I think we should put this function in transaction.",
+      "range": {
+        "startLine": 548,
+        "startChar": 4,
+        "endLine": 548,
+        "endChar": 38
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa86dfd_0a6e8d76",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T22:51:50Z",
+      "side": 1,
+      "message": "per discussion this would cause some issues and would need refactoring, as _UpdateMergeDestinationAndIssueLeaves calls into UpdateIssueLeaves, so we should do this in a follow up CL",
+      "parentUuid": "cac878e4_bad0d154",
       "range": {
         "startLine": 548,
         "startChar": 4,
@@ -108,6 +198,30 @@
       "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759f8aac_e5f51798",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T22:51:50Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "540959e1_c144ddf9",
+      "range": {
+        "startLine": 556,
+        "startChar": 9,
+        "endLine": 556,
+        "endChar": 42
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
