@@ -10,11 +10,14 @@ import "google/protobuf/timestamp.proto";
 // NinjaTask message for the log uploaded from chromium developers or buildbot.
 // Due to row size limit (1MB) of BigQuery streaming insert, this message
 // corresponds to the one task of ninja_log.
-// NEXT ID TO USE: 14
+// NEXT ID TO USE: 15
 message NinjaTask {
   // Identifier of build used in buildbucket api v2 (go/buildbucket-api-v2)
   // Or some random number representing an invocation of build.
   int64 build_id = 1;
+
+  // UUID(4) used to group build tasks in a build sent from chromium developer.
+  string build_uuid = 14;
 
   // Build targets passed to ninja.
   repeated string targets = 8;
