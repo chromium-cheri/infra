@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "80f92461_d3bfc245",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-18T08:53:13Z",
+      "side": 1,
+      "message": "I think it\u0027s better we keep this as None if not officially synced with Monorail, setting our own default might cause confusion, especially if there is a bug in the sync or if Monorail team decides to introduce another status (e.g. \"ExternalDependency\" didn\u0027t used to be there a little while ago)",
+      "parentUuid": "7a63c36a_aac81e6e",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 36
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dcf0831_1aa27639",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
