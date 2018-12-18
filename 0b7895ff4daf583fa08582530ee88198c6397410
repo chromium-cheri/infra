@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd5e546e_fe96eb5e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/worker.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 0,
+      "message": "This could have been a separate CL.\n\nNot asking you to break it up now, just FYI for future refactors.\n\nI know this change is small, but every line chipped off this XL CL helps.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "0b7895ff4daf583fa08582530ee88198c6397410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21fa408b_c5f21a2f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Making less a function vs method could have been separate.\n\nJust FYI",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fedaa1b_55854b97",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "I think you should just use balance{0,0,0}.  new() allocates memory which is unnecessary, and this construct is pretty surprising to see.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49f3c02_1a47e2c9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Same comment about *new()",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a3387b_867f2f4d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Just use NumPriorities\n\nOtherwise this looks weird to an incidental reader.",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 30
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26cbea0_1192d36f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 39
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ff72d0_b881b558",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Rewriting with convey could be broken out into a separate CL\n\nJust FYI",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 7
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc350dd_c451439c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "typo s/and/an/",
+      "range": {
+        "startLine": 227,
+        "startChar": 32,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0865183b_32fd1632",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "typo updating?",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 24
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eae880ec_5b87584f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "typo a task, is running",
+      "range": {
+        "startLine": 265,
+        "startChar": 17,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41163168_34914bf5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Prefer a comment, since it\u0027s not intuitive what a \"taskRun\" represents.",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b89b52_f3b6d439",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "same comment about *new()",
+      "range": {
+        "startLine": 278,
+        "startChar": 9,
+        "endLine": 278,
+        "endChar": 13
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4acf5226_788e009f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "same comment about *new()",
+      "range": {
+        "startLine": 360,
+        "startChar": 9,
+        "endLine": 360,
+        "endChar": 13
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a3214a_b6982cae",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "This is overkill, to make a copy of initialCost, just do\n\n cost :\u003d initialCost\n\nAlthough you don\u0027t even need to make a copy here in the first place, since the initialCost variable is already a copy, which is then copied again when you create the taskRun.\n\nIt\u0027s worth remembering that the ONLY way to assign to a variable is making a copy and overwriting the value; it\u0027s just that with pointers, only the pointer value is copied, not the thing being pointed to.",
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99520c07_d2adba03",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "I *think* this repeated double change could have been broken up as a separate CL\n\nJust FYI",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eeab23b_4cfd7cee",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3167538_36cb3223",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "workerID?\n\nTo clarify and to not be hypocritical, the principle that I\u0027m following is that variable names should be short, given that:\n\n1. The context/lifetime is short.\n2. The type of the variable is sufficiently descriptive already\n\nFor example\n\n var s state  // fine since it\u0027s a state, pretty self-explanatory\n var n string  // less useful, since a string could be anything\n var name, filename, id string // more descriptive names give info beyond the variable type\n\nstrings are by far the worst offender, since strings could be so many things (names, paths, ids, messages, etc.)\n\nNo action requested, but you\u0027re free to fix it.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b5bb5e_4f3a0116",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "This is a horrible variable name.  el and one are indistinguishable in many fonts, and this code may appear in contexts where a good font isn\u0027t being used.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1685ea_8398fa0f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Factoring out the constant could be broken out as a separate CL\n\nJust FYI",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d417541_348d6450",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Adding the ConfirmedTime and removing the nil check could have been broken out as a separate CL\n\nJust FYI",
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764e7409_f608cd14",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "nit: this empty line isn\u0027t useful?",
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f64d429_a3b63c0a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "same comment about *new()",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0d17ad_1cdc5770",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "woah, I think this is dangerous.  You\u0027re creating a slice which internally has a pointer to an array.  Which array?  The single array variable defined in this loop.\n\nFor one, every single slice in balances will end up pointing to the same array.  (e.g. conceptually same bug as https://github.com/golang/go/wiki/CommonMistakes#using-goroutines-on-loop-iterator-variables)\n\nI *think* go vet -all should catch this.",
+      "range": {
+        "startLine": 94,
+        "startChar": 45,
+        "endLine": 94,
+        "endChar": 51
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700a9b4a_6a2b7518",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "Same comment as above, you\u0027re creating a slice pointing to an array in s without making a copy.",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "274b66bfcf4412b1787f5bcbf6a6515a398f395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

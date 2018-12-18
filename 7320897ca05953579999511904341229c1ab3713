@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb02eaf_5bad362c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "odd extra line",
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a04054c_478baa53",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "huh?  This is equivalent to \n\n var b balance\n\nexcept with a useless memory allocation",
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6258cf_4b561a55",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T02:48:29Z",
+      "side": 1,
+      "message": "int cast unneeded, default type of const 0 is int\n\nIn fact this for loop can just be for priority :\u003d range b\n\nI will take the for loop refactor as a separate CL however.",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
