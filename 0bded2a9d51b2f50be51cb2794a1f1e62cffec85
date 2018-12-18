@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f8c7ff_c6bfc440",
+        "filename": "appengine/monorail/search/ast2sort.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-18T17:51:13Z",
+      "side": 1,
+      "message": "Do you need the quotes as part of the strings?  I thought that MySQLdb quoted strings as needed (although we don\u0027t do that same smart quoting when sql.py logs the SQL statements so it looks like it would be a syntax error).",
+      "revId": "0bded2a9d51b2f50be51cb2794a1f1e62cffec85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
