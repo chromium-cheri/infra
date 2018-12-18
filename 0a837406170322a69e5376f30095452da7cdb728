@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c7f00c_2d19d7ff",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T18:27:26Z",
+      "side": 1,
+      "message": "Why not make MergeOrSplitFlakeIssueByCulprit return destination_flake_issue and duplicate_flake_issue directly?",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 78
+      },
+      "revId": "0a837406170322a69e5376f30095452da7cdb728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854dbd37_ff689914",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T18:27:26Z",
+      "side": 1,
+      "message": "We may need to put this part in transaction as well. \n\nWe didn\u0027t need to do that before because only flake_detection need to update leaves and all flake detection tasks are running one by one. But now flake analysis needs to update leaves as well (and the new cron job to sync FlakeIssues).",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0a837406170322a69e5376f30095452da7cdb728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
