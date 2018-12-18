@@ -82,6 +82,53 @@ class RankFlakes(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
+
+    from datetime import datetime
+    from libs import time_util
+    from model.flake.flake_type import FlakeType
+    from model.flake.flake import FlakeCountsByType
+    from model.flake.detection.flake_occurrence import FlakeOccurrence
+    flake_issue = FlakeIssue.Create(
+        monorail_project='chromium', issue_id=903505)
+    flake_issue.put()
+
+    flake = Flake.Create(
+        luci_project='chromium',
+        normalized_step_name='interactive_ui_tests',
+        normalized_test_name='MenuItemViewTestRemove20.RemoveItem20',
+        test_label_name='MenuItemViewTestRemove20.RemoveItem20')
+    flake.last_occurred_time = time_util.GetUTCNow()
+    flake.flake_counts_last_week = [
+        FlakeCountsByType(
+            flake_type=FlakeType.CQ_FALSE_REJECTION,
+            impacted_cl_count=6,
+            occurrence_count=6),
+        FlakeCountsByType(
+            flake_type=FlakeType.RETRY_WITH_PATCH,
+            impacted_cl_count=27,
+            occurrence_count=28)
+    ]
+    flake.flake_score_last_week = 870
+    flake.flake_issue_key = flake_issue.key
+    flake.tags = ['component::ComponentA']
+    flake.put()
+
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=123,
+        step_ui_name='interactive_ui_tests',
+        test_name='MenuItemViewTestRemove20.RemoveItem20',
+        luci_project='chromium',
+        luci_bucket='try',
+        luci_builder='luci builder',
+        legacy_master_name='buildbot master',
+        legacy_build_number=999,
+        time_happened=datetime(2018, 1, 1),
+        gerrit_cl_id=98765,
+        parent_flake_key=flake.key)
+    occurrence.time_detected = datetime(2018, 1, 1)
+    occurrence.put()
+
     luci_project = self.request.get(
         'luci_project').strip() or _DEFAULT_LUCI_PROJECT
     flake_filter = self.request.get('flake_filter').strip()
