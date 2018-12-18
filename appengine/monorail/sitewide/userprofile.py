@@ -73,6 +73,10 @@ class UserProfile(servlet.Servlet):
         linked_children = [
           linked_views[child_id] for child_id in viewed_user.linked_child_ids]
 
+    with mr.profiler.Phase('Getting link invites'):
+      pending_link_invites = []
+      possible_parent_accounts = []
+
     viewed_user_display_name = framework_views.GetViewedUserDisplayName(mr)
 
     with work_env.WorkEnv(mr, self.services) as we:
@@ -165,6 +169,8 @@ class UserProfile(servlet.Servlet):
         'user_groups': user_group_views,
         'linked_parent': linked_parent,
         'linked_children': linked_children,
+        'pending_link_invites': pending_link_invites,
+        'possible_parent_accounts': possible_parent_accounts,
         }
 
     settings = framework_helpers.UserSettings.GatherUnifiedSettingsPageData(
