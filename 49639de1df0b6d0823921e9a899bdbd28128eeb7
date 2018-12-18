@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cbfff63_5d488199",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-18T02:02:02Z",
+      "side": 1,
+      "message": "There\u0027s a UsersInvolvedInCommentList so you don\u0027t need this loop https://cs.chromium.org/chromium/infra/appengine/monorail/tracker/tracker_bizobj.py?sq\u003dpackage:chromium\u0026dr\u003dC\u0026q\u003dUsersInvolvedInComment+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d718",
+      "range": {
+        "startLine": 263,
+        "startChar": 48,
+        "endLine": 263,
+        "endChar": 70
+      },
+      "revId": "49639de1df0b6d0823921e9a899bdbd28128eeb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
