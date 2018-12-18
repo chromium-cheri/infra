@@ -16,6 +16,24 @@
       "revId": "0bded2a9d51b2f50be51cb2794a1f1e62cffec85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c59b1f_4d9df382",
+        "filename": "appengine/monorail/search/ast2sort.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-18T18:31:20Z",
+      "side": 1,
+      "message": "If I do the following in MySQL:\n\nSELECT * FROM Issue2ApprovalValue ORDER BY FIELD(status, not_set, needs_review, na, review_requested, review_started, need_info, approved, not_approved);\n\nw/out quotes for each status, it doesn\u0027t work.\n\nOnly the following works:\nSELECT * FROM Issue2ApprovalValue ORDER BY FIELD(status, \u0027not_set\u0027, \u0027needs_review\u0027, \u0027na\u0027, \u0027review_requested\u0027, \u0027review_started\u0027, \u0027need_info\u0027, \u0027approved\u0027, \u0027not_approved\u0027);",
+      "parentUuid": "e5f8c7ff_c6bfc440",
+      "revId": "0bded2a9d51b2f50be51cb2794a1f1e62cffec85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
