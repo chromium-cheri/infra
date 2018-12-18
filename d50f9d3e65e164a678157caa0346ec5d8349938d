@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10621da8_b1516eba",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T00:32:47Z",
+      "side": 1,
+      "message": "I understand why we order FlakeIssues by last_updated_time_in_monorail now, but why  FlakeIssue.key? Seems unnecessary?",
+      "range": {
+        "startLine": 895,
+        "startChar": 52,
+        "endLine": 895,
+        "endChar": 66
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

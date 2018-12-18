@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "7a63c36a_aac81e6e",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T00:32:47Z",
+      "side": 1,
+      "message": "Or if there\u0027s a default status in monorail (for example \u0027Untriaged\u0027), we can use that status as default in FlakeIssue as well.",
+      "parentUuid": "64e86fd3_9db69b97",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 36
+      },
+      "revId": "cc5b59348b112dbdebdb1b9324e7a918c5882064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dcf0831_1aa27639",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 4
