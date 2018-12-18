@@ -258,9 +258,13 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     issue_dict = {issue.issue_id: issue for issue in allowed_issues}
     comments = [
         c for c in comments if c.issue_id in issue_dict]
+    users_in_comments = set()
+    for c in comments:
+        users_in_comments.update(tracker_bizobj.UsersInvolvedInComment(c))
 
     users_by_id = framework_views.MakeAllUserViews(
-        mc.cnxn, self.services.user, [request.user_ref.user_id])
+        mc.cnxn, self.services.user, [request.user_ref.user_id],
+        users_in_comments)
     for project in project_dict.values():
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
 
