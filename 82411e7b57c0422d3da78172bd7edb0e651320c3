@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d9e567_9a4c812e",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T21:09:53Z",
+      "side": 1,
+      "message": "Remove transaction since the queue will allow one task at a time.",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 25
+      },
+      "revId": "82411e7b57c0422d3da78172bd7edb0e651320c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
