@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72ee3d34_69f74d91",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T23:33:14Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "56048dcb4db339898e29bf5584b08cb36bad665e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aec91d2_4ffb8fe4",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-18T23:33:14Z",
+      "side": 1,
+      "message": "I would prefer auto_action/cron/* and auto_action/task/* here. But no big deal since the job is to update FlakeIssues.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "56048dcb4db339898e29bf5584b08cb36bad665e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
