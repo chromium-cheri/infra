@@ -18,6 +18,8 @@ import (
 	"fmt"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/libs/skylab/inventory"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // poolBalancer encapsulates the pool balancing algorithm.
@@ -97,6 +99,30 @@ func (pb *poolBalancer) EnsureTargetHealthy(maxUnhealthyDUTs int) ([]*fleet.Pool
 		})
 	}
 	return changes, failures
+}
+
+func resizePool(duts []*inventory.DeviceUnderTest, targetPool string, targetSize int, sparePool string) ([]*fleet.PoolChange, error) {
+	errStr := fmt.Sprintf("resizePool %s pool to %s DUTs using %s spare pool", targetPool, targetSize, sparePool)
+	dp, err := mapPoolsToDUTs(duts)
+	if err != nil {
+		return []*fleet.PoolChange{}, errors.Annotate(err, errStr).Err()
+	}
+
+	ts := dp[targetPool]
+	ss := dp[sparePool]
+	switch {
+	case len(ts) > targetSize:
+		return shrinkPool(ts, len(ts)-targetSize, ss)
+	case len(ts) < targetSize:
+		return expandPool(ts, targetSize-len(ts), ss)
+	default:
+		// All is well
+		return []*fleet.PoolChange{}, nil
+	}
+}
+
+func shrinkPool(what []*inventory.DeviceUnderTest, by int, using []*inventory.DeviceUnderTest) ([]*fleet.PoolChange, error) {
+	return []*fleet.PoolChangeP{}, errors.New("not implemented")
 }
 
 func mapPoolsToDUTs(duts []*inventory.DeviceUnderTest) (map[string][]string, error) {
