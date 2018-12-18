@@ -40,3 +40,9 @@ cron:
   schedule: 3rd monday of aug 00:00
   # Mondays at 4AM PST expressed in UTC.
   # schedule: every monday 14:00
+
+- description: Update open FlakeIssue entities to reflect on what's in Monorail.
+  url: /flake/cron/update-open-flake-issues
+  # Business hours PDT expressed in UTC.
+  schedule: every 2 hours mon,tue,wed,thu,fri from 16:00 to 00:00
+            every 6 hours sat,sun
