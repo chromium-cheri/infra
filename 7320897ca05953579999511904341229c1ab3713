@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7863dac2_ce239bd9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T21:01:43Z",
+      "side": 1,
+      "message": "ping",
+      "parentUuid": "7cb02eaf_5bad362c",
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a04054c_478baa53",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f0e9b74e_e91b8922",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T21:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a04054c_478baa53",
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf6258cf_4b561a55",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
         "patchSetId": 6
@@ -47,6 +83,30 @@
       "writtenOn": "2018-12-18T02:48:29Z",
       "side": 1,
       "message": "int cast unneeded, default type of const 0 is int\n\nIn fact this for loop can just be for priority :\u003d range b\n\nI will take the for loop refactor as a separate CL however.",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "7320897ca05953579999511904341229c1ab3713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7268e6a8_147b155b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T21:01:43Z",
+      "side": 1,
+      "message": "ping",
+      "parentUuid": "cf6258cf_4b561a55",
       "range": {
         "startLine": 52,
         "startChar": 17,

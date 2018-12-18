@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cc07e24_7175beaa",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-18T21:01:43Z",
+      "side": 1,
+      "message": "I think this might be quite slow, mostly because proto (de)serialization allocates a ton of objects (since proto uses pointers for everything).  It may be worth using/adding a deepcopy library, which would be generally useful to have around anyway.\n\nNo action needed.",
+      "revId": "f2210293b4f95d501291a45c56b57f8c6a550e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
