@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed110fef_663f2bc1",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-18T17:36:09Z",
+      "side": 1,
+      "message": "nit: \"if\" should be on the next line with the condition.",
+      "revId": "381742026b09d729b69f8ef0e3b0cbe18453b573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2809e44_b4ebdd2c",
+        "filename": "appengine/monorail/api/test/converters_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-12-18T17:36:09Z",
+      "side": 1,
+      "message": "Remove extra blank line.",
+      "revId": "381742026b09d729b69f8ef0e3b0cbe18453b573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
