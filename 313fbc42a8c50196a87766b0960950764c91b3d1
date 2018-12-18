@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34b14842_c39a532f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-18T01:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c8b595_22e7099f",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "313fbc42a8c50196a87766b0960950764c91b3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb67dc9_df9cbc80",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "313fbc42a8c50196a87766b0960950764c91b3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86db1a4_a7c268ce",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-18T01:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb67dc9_df9cbc80",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "313fbc42a8c50196a87766b0960950764c91b3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
