@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "8c5f6b18_6f366c80",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-18T20:52:35Z",
+      "side": 1,
+      "message": "Maybe we could reuse \"flake-detection-backend\" ? Or just name it \"auto-action-backend\"?\n\nIt\u0027s better to have a more generic module so that we could move/add stuff into it later on.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a53048_a1bcd25d",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-18T20:52:35Z",
+      "side": 1,
+      "message": "6?",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d9ec63_14804133",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-18T20:52:35Z",
+      "side": 1,
+      "message": "nit: add a short comment for what it is for.",
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cac878e4_bad0d154",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 5
@@ -18,6 +81,29 @@
         "startChar": 4,
         "endLine": 548,
         "endChar": 38
+      },
+      "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540959e1_c144ddf9",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-18T20:52:35Z",
+      "side": 1,
+      "message": "I think this is possible, e.g. a sheriff/developer remove all the labels.",
+      "range": {
+        "startLine": 556,
+        "startChar": 9,
+        "endLine": 556,
+        "endChar": 42
       },
       "revId": "d50f9d3e65e164a678157caa0346ec5d8349938d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
