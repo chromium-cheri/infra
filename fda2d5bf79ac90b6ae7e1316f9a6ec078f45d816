@@ -93,6 +93,54 @@
       "revId": "fda2d5bf79ac90b6ae7e1316f9a6ec078f45d816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd1149f_945b7379",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-18T01:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006bc2db_1aaa67cf",
+      "range": {
+        "startLine": 105,
+        "startChar": 41,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "fda2d5bf79ac90b6ae7e1316f9a6ec078f45d816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8e7c30b_fa3bba85",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-18T01:37:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "618d31f9_5a24b604",
+      "range": {
+        "startLine": 105,
+        "startChar": 53,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "fda2d5bf79ac90b6ae7e1316f9a6ec078f45d816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
