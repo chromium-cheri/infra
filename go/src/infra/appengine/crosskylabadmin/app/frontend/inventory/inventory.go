@@ -80,18 +80,16 @@ func (is *ServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePo
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	inventoryConfig := config.Get(ctx).Inventory
-
 	if err := req.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
 	}
 
-	lab, err := is.fetchLabInventory(ctx, inventoryConfig)
+	lab, err := is.fetchLabInventory(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	duts := selectDutsFromInventory(lab, req.DutSelector, inventoryConfig.Environment)
+	duts := selectDutsFromInventory(ctx, lab, req.DutSelector)
 	if len(duts) == 0 {
 		// Technically correct: No DUTs were selected so both target and spare are
 		// empty and healthy and no changes were required.
@@ -119,7 +117,7 @@ func (is *ServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePo
 	}
 
 	if !req.GetOptions().GetDryrun() {
-		u, err := is.commitChanges(ctx, inventoryConfig, lab, changes)
+		u, err := is.commitChanges(ctx, lab, changes)
 		if err != nil {
 			return nil, err
 		}
@@ -134,22 +132,20 @@ func (is *ServerImpl) ResizePool(ctx context.Context, req *fleet.ResizePoolReque
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	inventoryConfig := config.Get(ctx).Inventory
-
 	if err := req.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
 	}
 
-	lab, err := is.fetchLabInventory(ctx, inventoryConfig)
+	lab, err := is.fetchLabInventory(ctx)
 	if err != nil {
 		return nil, err
 	}
-	duts := selectDutsFromInventory(lab, req.DutSelector, inventoryConfig.Environment)
+	duts := selectDutsFromInventory(ctx, lab, req.DutSelector)
 	changes, err := resizePool(duts, req.TargetPool, int(req.TargetPoolSize), req.SparePool)
 	if err != nil {
 		return nil, err
 	}
-	u, err := is.commitChanges(ctx, inventoryConfig, lab, changes)
+	u, err := is.commitChanges(ctx, lab, changes)
 	if err != nil {
 		return nil, err
 	}
@@ -159,7 +155,8 @@ func (is *ServerImpl) ResizePool(ctx context.Context, req *fleet.ResizePoolReque
 	}, nil
 }
 
-func selectDutsFromInventory(lab *inventory.Lab, sel *fleet.DutSelector, env string) []*inventory.DeviceUnderTest {
+func selectDutsFromInventory(ctx context.Context, lab *inventory.Lab, sel *fleet.DutSelector) []*inventory.DeviceUnderTest {
+	env := config.Get(ctx).Inventory.Environment
 	m := sel.GetModel()
 	duts := []*inventory.DeviceUnderTest{}
 	for _, d := range lab.Duts {
@@ -170,8 +167,8 @@ func selectDutsFromInventory(lab *inventory.Lab, sel *fleet.DutSelector, env str
 	return duts
 }
 
-func (is *ServerImpl) fetchLabInventory(ctx context.Context, inventoryConfig *config.Inventory) (*inventory.Lab, error) {
-	gc, err := is.newGitilesClient(ctx, inventoryConfig.GitilesHost)
+func (is *ServerImpl) fetchLabInventory(ctx context.Context) (*inventory.Lab, error) {
+	gc, err := is.newGitilesClient(ctx, config.Get(ctx).Inventory.GitilesHost)
 	if err != nil {
 		return nil, errors.Annotate(err, "create gitiles client").Err()
 	}
@@ -189,7 +186,7 @@ func (is *ServerImpl) initializedPoolBalancer(ctx context.Context, req *fleet.En
 	return pb, err
 }
 
-func (is *ServerImpl) commitChanges(ctx context.Context, inventoryConfig *config.Inventory, lab *inventory.Lab, changes []*fleet.PoolChange) (string, error) {
+func (is *ServerImpl) commitChanges(ctx context.Context, lab *inventory.Lab, changes []*fleet.PoolChange) (string, error) {
 	if len(changes) == 0 {
 		// No inventory changes are required.
 		// TODO(pprabhu) add a unittest enforcing this.
@@ -199,7 +196,7 @@ func (is *ServerImpl) commitChanges(ctx context.Context, inventoryConfig *config
 	if err := applyChanges(lab, changes); err != nil {
 		return "", errors.Annotate(err, "apply balance pool changes").Err()
 	}
-	gerritC, err := is.newGerritClient(ctx, inventoryConfig.GerritHost)
+	gerritC, err := is.newGerritClient(ctx, config.Get(ctx).Inventory.GerritHost)
 	if err != nil {
 		return "", errors.Annotate(err, "create gerrit client").Err()
 	}
