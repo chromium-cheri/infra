@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3a39678_65208f61",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T20:43:38Z",
+      "side": 1,
+      "message": "adding a TODO to so in followup.",
+      "parentUuid": "944abb2c_93d51b3a",
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b8c963_26eeda61",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0b4e84f4_926672aa",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T20:43:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b8c963_26eeda61",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d880e925_f582f612",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "37c303268f51faa6edc233daa1d216a80482e967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393576dd_d59b736e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T20:43:38Z",
+      "side": 1,
+      "message": "If the validations become more involved, will do.",
+      "parentUuid": "d880e925_f582f612",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
