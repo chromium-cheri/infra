@@ -56,37 +56,3 @@ func (s *DecoratedQSchedulerAdmin) CreateAccount(c context.Context, req *CreateA
 	}
 	return
 }
-
-func (s *DecoratedQSchedulerAdmin) ListAccounts(c context.Context, req *ListAccountsRequest) (rsp *ListAccountsResponse, err error) {
-	if s.Prelude != nil {
-		var newCtx context.Context
-		newCtx, err = s.Prelude(c, "ListAccounts", req)
-		if err == nil {
-			c = newCtx
-		}
-	}
-	if err == nil {
-		rsp, err = s.Service.ListAccounts(c, req)
-	}
-	if s.Postlude != nil {
-		err = s.Postlude(c, "ListAccounts", rsp, err)
-	}
-	return
-}
-
-func (s *DecoratedQSchedulerAdmin) InspectPool(c context.Context, req *InspectPoolRequest) (rsp *InspectPoolResponse, err error) {
-	if s.Prelude != nil {
-		var newCtx context.Context
-		newCtx, err = s.Prelude(c, "InspectPool", req)
-		if err == nil {
-			c = newCtx
-		}
-	}
-	if err == nil {
-		rsp, err = s.Service.InspectPool(c, req)
-	}
-	if s.Postlude != nil {
-		err = s.Postlude(c, "InspectPool", rsp, err)
-	}
-	return
-}
