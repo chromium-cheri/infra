@@ -1323,11 +1323,11 @@ class WorkEnv(object):
       self.services.user.LookupUserEmail(self.mc.cnxn, user_id)
       return self.services.user_star.CountItemStars(self.mc.cnxn, user_id)
 
-  def GetPendingLinkedInvites(self):
+  def GetPendingLinkedInvites(self, user_id=None):
     """Return info about the signed in user's linked account invites."""
     with self.mc.profiler.Phase('checking linked account invites'):
       result = self.services.user.GetPendingLinkedInvites(
-          self.mc.cnxn, self.mc.auth.user_id)
+          self.mc.cnxn, user_id or self.mc.auth.user_id)
       return result
 
   def InviteLinkedParent(self, parent_email):
