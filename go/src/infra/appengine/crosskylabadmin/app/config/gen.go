@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// .... Install required tools from infra checkout ....
+//go:generate go install go.chromium.org/luci/grpc/cmd/cproto
+
+// .... Generate stuff ....
 //go:generate cproto
+
+// .... Make sure goimports doesn't create trivial diffs later ....
+//go:generate goimports -w .
 
 // Package config contains service configuration endpoints and data definition
 // for crosskylabadmin.

@@ -15,7 +15,11 @@
 // crosskylabadmin app. These interfaces provide a way to fake/stub out the API
 // calls for tests.
 
+// .... Generate stuff ....
+//go:generate mockgen -source ../swarming.go -destination swarming.go -package mock SwarmingClient
+
+// .... Make sure goimports doesn't create trivial diffs later ....
+//go:generate goimports -w .
+
 // Package mock contains mocks for client interfaces from the parent package.
 package mock
-
-//go:generate mockgen -source ../swarming.go -destination swarming.go -package mock SwarmingClient

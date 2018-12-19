@@ -12,6 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// .... Install required tools from infra checkout ....
+//go:generate go install go.chromium.org/luci/grpc/cmd/cproto
+//go:generate go install go.chromium.org/luci/grpc/cmd/svcdec
+
+// .... Generate stuff ....
 //go:generate cproto
 
 //go:generate mockgen -source tracker.pb.go -destination tracker.mock.pb.go -package fleet
@@ -21,6 +26,9 @@
 //go:generate svcdec -type TrackerServer
 //go:generate svcdec -type TaskerServer
 //go:generate svcdec -type InventoryServer
+
+// .... Make sure goimports doesn't create trivial diffs later ....
+//go:generate goimports -w .
 
 // Package fleet contains service definitions for fleet management in
 // crosskylabadmin.
