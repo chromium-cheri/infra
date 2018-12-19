@@ -22,6 +22,30 @@
       "revId": "2eb997151229b68d1f73bf42c03c2ea9ca15e8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f237c7ef_2b1c588e",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-12-19T02:10:33Z",
+      "side": 1,
+      "message": "Yes, whoops, sorry. Added it back. My misunderstanding - I didn\u0027t realize both were used in separate templates and assumed Stable-Full was a misnamed field. Is Stable-Full a different set of dates from Stable? I only see one set of Stable dates in https://chromepmo.appspot.com/schedule/mstone/json?mstone\u003d61+",
+      "parentUuid": "8dcb6bf2_73ff6d98",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "2eb997151229b68d1f73bf42c03c2ea9ca15e8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
