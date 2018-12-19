@@ -1,0 +1,20 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../redux/selectors.html">
+<link rel="import" href="../../redux/redux-mixin.html">
+
+<dom-module id="mr-update-issue-hotlists">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+    </style>
+    <h3>To-do</h3>
+    <template is="dom-repeat" items="[[issueHotlists]]">
+      [[item.name]] - [[item.summary]]
+      <br />
+    </template>
+    <script src="./mr-update-issue-hotlists.js"></script>
+  </template>
+<dom-module>
