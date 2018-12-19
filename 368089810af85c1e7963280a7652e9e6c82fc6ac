@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "805d6783_3fda16be",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T19:17:23Z",
+      "side": 1,
+      "message": "Thanks for the iota tip, using that.\n\nNo need for an Invalid value at the moment, and since the int values don\u0027t matter (this isn\u0027t being directly cast to an int or any other enum) no need to put one in preemptively yeT).",
+      "parentUuid": "51038604_0e812875",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aff202c2_2424e74e",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a91664be_212c6ffe",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T19:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff202c2_2424e74e",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9124c2c4_3dbc5c64",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957a9467_161c2b21",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T19:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9124c2c4_3dbc5c64",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
