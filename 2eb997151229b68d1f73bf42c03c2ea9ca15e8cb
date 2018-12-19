@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dcb6bf2_73ff6d98",
+        "filename": "appengine/monorail/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-19T02:03:48Z",
+      "side": 1,
+      "message": "Would this remove the due dates for Stable-Full?\nSorry if the bug wasn\u0027t clear, but due dates are needed for Stable-Full and Stable.",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "2eb997151229b68d1f73bf42c03c2ea9ca15e8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
