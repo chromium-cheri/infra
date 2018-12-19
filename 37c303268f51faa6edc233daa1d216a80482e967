@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "944abb2c_93d51b3a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T18:21:21Z",
+      "side": 1,
+      "message": "Tangent, can you ensure all outgoing errors are grpc errors by doing something like: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go?l\u003d80\n\ngrpc clients (in particular prpc) get confused by non-grpc errors.",
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b8c963_26eeda61",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T18:21:21Z",
+      "side": 1,
+      "message": "Do not capitalize errors, do not add periods.\n\ngo error convention (and errors.Annotate()) often chains error strings like:\n  create scheduler pool: in an inner function: failed to open a file",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d880e925_f582f612",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T18:21:21Z",
+      "side": 1,
+      "message": "Consider adding separate request validation with the proto definitions, like so: \nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go\nand\nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go?l\u003d85",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "37c303268f51faa6edc233daa1d216a80482e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
