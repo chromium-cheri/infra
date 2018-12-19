@@ -25,7 +25,7 @@ var chromeTPMs = []string{"cmasso@chromium.org", "cmasso@google.com", "govind@ch
 	"mmoss@chromium.org", "mmoss@google.com", "benmason@chromium.org", "benmason@google.com",
 	"sheriffbot@chromium.org", "ketakid@chromium.org", "ketakid@google.com",
 	"cindyb@chromium.org", "cindyb@google.com", "geohsu@chromium.org", "geohsu@google.com",
-	"shawnku@chromium.org", "shawnku@google.com", "kariahda@chromium.org", "kariahda@google.com"}
+	"shawnku@chromium.org", "shawnku@google.com", "kariahda@chromium.org", "kariahda@google.com","djmm@chromium.org", "djmm@google.com","dgagnon@chromium.org","dgagnon@google.com"}
 
 // OnlyMergeApprovedChange is a RuleFunc that verifies that only approved changes are merged into a release branch.
 func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
