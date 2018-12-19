@@ -34,7 +34,7 @@ type QSchedulerAdminServerImpl struct{}
 // CreateSchedulerPool implements QSchedulerAdminServer.
 func (s *QSchedulerAdminServerImpl) CreateSchedulerPool(ctx context.Context, r *qscheduler.CreateSchedulerPoolRequest) (*qscheduler.CreateSchedulerPoolResponse, error) {
 	if r.Config == nil {
-		return nil, errors.Errorf("Missing config.")
+		return nil, errors.Errorf("missing config")
 	}
 	sp := entities.QSchedulerState{
 		SchedulerID: r.PoolId,
