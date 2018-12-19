@@ -3,13 +3,13 @@
 const TARGET_PHASE_MILESTONE_MAP = {
   'Beta': 'feature_freeze',
   'Stable-Exp': 'final_beta_cut',
-  'Stable-Full': 'stable_cut',
+  'Stable': 'stable_cut',
 };
 
 const APPROVED_PHASE_MILESTONE_MAP = {
   'Beta': 'earliest_beta',
   'Stable-Exp': 'final_beta',
-  'Stable-Full': 'stable_date',
+  'Stable': 'stable_date',
 };
 
 // monorail:4692, remove later
