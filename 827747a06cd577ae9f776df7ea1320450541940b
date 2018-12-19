@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2457fd9b_55b6f5b7",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-19T23:54:57Z",
+      "side": 1,
+      "message": "I would move this comment to be closer to the top where the save_test_report switch is introduced.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 42
+      },
+      "revId": "827747a06cd577ae9f776df7ea1320450541940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
