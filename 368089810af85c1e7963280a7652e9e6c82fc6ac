@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51038604_0e812875",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:07:18Z",
+      "side": 1,
+      "message": "- suggest starting with AssignmentInvalid\n- Unless you care about the specific numbers used, suggest using iota\nhttps://github.com/golang/go/wiki/Iota",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff202c2_2424e74e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:07:18Z",
+      "side": 1,
+      "message": "I don\u0027t know what a mutator is when reading this type definition. Perhaps you mean \"if this assignment is of type AssignmentPreemptWorker\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9124c2c4_3dbc5c64",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:07:18Z",
+      "side": 1,
+      "message": "Do you mean AssignmentPreemptWorker?",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
