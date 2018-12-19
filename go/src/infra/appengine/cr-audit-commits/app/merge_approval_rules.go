@@ -19,7 +19,7 @@ const (
 )
 
 var chromeTPMs = []string{"cmasso@chromium.org", "cmasso@google.com", "govind@chromium.org", "govind@google.com",
-	"amineer@chromium.org", "amineer@google.com", "abdulsyed@chromium.org", "abdulsyed@google.com",
+	 "abdulsyed@chromium.org", "abdulsyed@google.com","srinivassista@chromium.org","srinivassista@google.com",
 	"bhthompson@chromium.org", "bhthompson@google.com", "josafat@chromium.org", "josafat@chromium.org",
 	"gkihumba@chromium.org", "gkihumba@google.com", "kbleicher@chromium.org", "kbleicher@google.com",
 	"mmoss@chromium.org", "mmoss@google.com", "benmason@chromium.org", "benmason@google.com",
