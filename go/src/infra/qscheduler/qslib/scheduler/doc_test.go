@@ -24,7 +24,7 @@ import (
 
 func HandleAssignments([]*scheduler.Assignment) {}
 
-func IsOn(requestID string, workerID string, s *scheduler.Scheduler) {
+func IsOn(requestID scheduler.RequestID, workerID scheduler.WorkerID, s *scheduler.Scheduler) {
 	fmt.Printf("%s is on %s? %v\n", requestID, workerID, s.IsAssigned(requestID, workerID))
 }
 
@@ -36,19 +36,19 @@ func Example() {
 
 	// Create a quota account with no initial balance.
 	accountConfig := scheduler.NewAccountConfig(0, 1, []float64{1, 2, 3})
-	accountID := "Account1"
+	accountID := scheduler.AccountID("Account1")
 	s.AddAccount(ctx, accountID, accountConfig, nil)
 
 	// Update time, causing quota accounts to accumulate quota.
 	s.UpdateTime(ctx, time.Now())
 
 	// Create a task request, and add it to the scheduler queue.
-	requestID := "Request1"
+	requestID := scheduler.RequestID("Request1")
 	request := scheduler.NewRequest(accountID, []string{"Label1"}, time.Now())
 	s.AddRequest(ctx, requestID, request, time.Now())
 
 	// Inform the scheduler of the existence of an idle worker.
-	workerID := "Worker1"
+	workerID := scheduler.WorkerID("Worker1")
 	s.MarkIdle(ctx, workerID, []string{"Label2"}, time.Now())
 
 	// False.

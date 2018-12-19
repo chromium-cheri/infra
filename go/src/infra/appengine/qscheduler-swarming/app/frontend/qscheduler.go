@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/qscheduler/qslib/reconciler"
+	"infra/qscheduler/qslib/scheduler"
 	"infra/qscheduler/qslib/tutils"
 )
 
@@ -59,7 +60,7 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
-				ID: v.BotId,
+				ID: scheduler.WorkerID(v.BotId),
 				// TODO(akeshet): Compute provisionable labels properly. This should actually
 				// be the workers label set minus the scheduler pool's label set.
 				ProvisionableLabels: v.Dimensions,
@@ -78,8 +79,8 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 				slice = 1
 			}
 			assignments[i] = &swarming.TaskAssignment{
-				BotId:       v.WorkerID,
-				TaskId:      v.RequestID,
+				BotId:       string(v.WorkerID),
+				TaskId:      string(v.RequestID),
 				SliceNumber: slice,
 			}
 		}

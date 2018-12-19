@@ -53,7 +53,7 @@ func Example() {
 
 	// Notify the reconciler of a new idle worker, and fetch an assignment
 	// for it. This will fetch Request1 to run on it.
-	workerID := "Worker1"
+	workerID := scheduler.WorkerID("Worker1")
 	idleWorker := &reconciler.IdleWorker{ID: workerID, ProvisionableLabels: labels}
 	a, _ := r.AssignTasks(ctx, s, time.Now(), idleWorker)
 
@@ -70,7 +70,7 @@ func Example() {
 	taskUpdate = &reconciler.TaskInstant{
 		State:     reconciler.TaskInstant_RUNNING,
 		RequestId: requestID,
-		WorkerId:  workerID,
+		WorkerId:  string(workerID),
 		Time:      t,
 	}
 	r.Notify(ctx, s, taskUpdate)
