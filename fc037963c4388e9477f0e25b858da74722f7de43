@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "525a8de3_7a92f615",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-19T19:27:28Z",
+      "side": 1,
+      "message": "I think QSAdmin is redundant since we\u0027re in the qscheduler package, I don\u0027t think you\u0027ll need any other prpc clients in the near future.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "fc037963c4388e9477f0e25b858da74722f7de43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a165c368_22b434e9",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-19T19:27:28Z",
+      "side": 1,
+      "message": "odd empty line?",
+      "revId": "fc037963c4388e9477f0e25b858da74722f7de43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81ec4ad_927abf44",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-19T19:27:28Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use poolID string and Flags.StringVar so you don\u0027t have to worry about this being a nil pointer or needing to dereference it (and also not needing a separately allocated object on the heap).",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "fc037963c4388e9477f0e25b858da74722f7de43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0648f092_691dcba6",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-19T19:27:28Z",
+      "side": 1,
+      "message": "Prefer printing logs to stderr and printing useful output for scripts/parsing to stdout.\n\nDefinitely print errors to stderr.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "fc037963c4388e9477f0e25b858da74722f7de43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
