@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f6a2a30_236826ab",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 0,
+      "message": "tl;dr\n\nI think a cleaner approach that gives (almost) the same type-safety as this CL is to continue to use raw string in scheduler public methods, but then convert to these *internal* types before storing in scheduler.State\nThis way, none of the users of scheduler need to unnecessarily convert to string-equivalent-types, but you still get type-safety in the core logic of the scheduler package.\n------------\n\nThis CL, as written, hurts readability:\n\n- Lots of conversions to and from string in places that just make function calls hard to read. Reader has to go figure out when to use string vs type and understand why.\n- Type leakage. I never liked the fact that structs in the reconciler package extensively store fields with types exposed from the scheduler package. This CL makes this situation worse. This increases coupling between these two packages.\n\nMy understanding why this CL helps type-safety: Take scheduler.AccountID as an example, all the internal functions in scheduler.go, state.go and prioritize.go now refer to scheduler.AccountID instead of string, which makes it clear what we\u0027re working with.\nBut,\n- users of the library do not gain any type-safety from having to convert to and from string these types at each call-site. My reading of this CL shows that external uses of the types are largely limited to converting to/from string.\n- the persisted objects in this package, being protobufs, also anyway use strings.\n\nSo, expose strings as the package boundary and use specific types internally.",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 119
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d133c501_00b6b33b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 1,
+      "message": "Aside: This function is long enough and the use of `a` is far enough from definition that I had to dig around to find out what this is. Also `a` is not plural, so I did not expected it to be a slice.\n\nPerhaps use a longer name / split out a helper function.",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f819025_71d2e428",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 1,
+      "message": "wid is already of type scheduler.WorkerID",
+      "range": {
+        "startLine": 133,
+        "startChar": 63,
+        "endLine": 133,
+        "endChar": 86
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994671c3_58b4cef1",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 1,
+      "message": "wid is already of type scheduler.WorkerID",
+      "range": {
+        "startLine": 134,
+        "startChar": 29,
+        "endLine": 134,
+        "endChar": 52
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ae5d69_c8f7a1e9",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 1,
+      "message": "\u003e Errors unhandled.\n\nPlease Fix",
+      "parentUuid": "a01fee19_31cdcc4e",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51e0725_f5426fbd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-19T19:00:28Z",
+      "side": 1,
+      "message": "used exactly once, just inline `string(id)`",
+      "range": {
+        "startLine": 122,
+        "startChar": 36,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
