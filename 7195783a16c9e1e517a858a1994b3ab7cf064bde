@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c365526_80dcb8d5",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-19T03:23:28Z",
+      "side": 1,
+      "message": "we should also update bug status even outside PST peak hours.\nMaybe for now let\u0027s keep it every 2 hours for every day",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "7195783a16c9e1e517a858a1994b3ab7cf064bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
