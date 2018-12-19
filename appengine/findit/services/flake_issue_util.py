@@ -539,8 +539,7 @@ def ReportFlakesToFlakeAnalyzer(flake_tuples_to_report):
                  'is disabled.')
     return
 
-  for flake, occurrences in flake_tuples_to_report:
-    flake_issue = GetFlakeIssue(flake)
+  for flake, occurrences, flake_issue in flake_tuples_to_report:
     issue_id = flake_issue.issue_id if flake_issue else None
     for occurrence in occurrences:
       AnalyzeDetectedFlakeOccurrence(flake, occurrence, issue_id)
