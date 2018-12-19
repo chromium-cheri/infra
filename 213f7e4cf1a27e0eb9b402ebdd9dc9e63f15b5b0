@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c476bdc7_c491e19b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d133c501_00b6b33b",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f819025_71d2e428",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "26ecf12e_fafb4915",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f819025_71d2e428",
+      "range": {
+        "startLine": 133,
+        "startChar": 63,
+        "endLine": 133,
+        "endChar": 86
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "994671c3_58b4cef1",
         "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2b2f45_3e678ed0",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994671c3_58b4cef1",
+      "range": {
+        "startLine": 134,
+        "startChar": 29,
+        "endLine": 134,
+        "endChar": 52
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "9755f6af_193bcb3c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 1,
+      "message": "added TODO",
+      "parentUuid": "94ae5d69_c8f7a1e9",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f51e0725_f5426fbd",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 2
@@ -115,6 +211,30 @@
       "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3e8c9f_00965c61",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51e0725_f5426fbd",
+      "range": {
+        "startLine": 122,
+        "startChar": 36,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "213f7e4cf1a27e0eb9b402ebdd9dc9e63f15b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

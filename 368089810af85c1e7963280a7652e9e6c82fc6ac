@@ -22,6 +22,30 @@
       "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4108080b_8d8071ea",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-19T21:16:21Z",
+      "side": 0,
+      "message": "per discussion, we\u0027ve come to agreement on this approach.",
+      "parentUuid": "1f6a2a30_236826ab",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 119
+      },
+      "revId": "368089810af85c1e7963280a7652e9e6c82fc6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
