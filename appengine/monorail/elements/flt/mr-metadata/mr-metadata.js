@@ -19,6 +19,7 @@ class MrMetadata extends MetadataMixin(Polymer.Element) {
       cc: Array,
       components: Array,
       issueStatus: String,
+      issueHotlists: Array,
       blockedOn: Array,
       blocking: Array,
       owner: Object,

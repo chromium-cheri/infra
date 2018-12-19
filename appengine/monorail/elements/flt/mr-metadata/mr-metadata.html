@@ -209,6 +209,21 @@
         </td>
       </tr>
     </template>
+
+    <template is="dom-if" if="[[issueHotlists.length]]">
+      <tr>
+        <th>Hotlists:</th>
+        <td>
+          <template is="dom-repeat" items="[[issueHotlists]]">
+            <a href$="/u/[[item.ownerRef.userId]]/hotlists/[[item.name]]"
+              title$="[[item.name]] - [[item.summary]]">
+              [[item.name]]
+            </a>
+            <br />
+          </template>
+        </td>
+      </tr>
+    </template>
   </template>
   <script src="./mr-metadata.js"></script>
 <dom-module>
