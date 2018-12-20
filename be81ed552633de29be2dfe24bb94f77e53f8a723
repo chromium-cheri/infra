@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9a5e463_923ab41a",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "Is this used at all?",
+      "range": {
+        "startLine": 540,
+        "startChar": 4,
+        "endLine": 541,
+        "endChar": 0
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9eae96_8caac8b9",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "Can you add another tests with no effective IDs?",
+      "range": {
+        "startLine": 560,
+        "startChar": 6,
+        "endLine": 560,
+        "endChar": 54
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5590d9_c907bbc3",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "Why not check that it is equal to tracker_views.APPROVAL_STATUS_NAMES.values()?",
+      "range": {
+        "startLine": 578,
+        "startChar": 21,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b72814_d48e5a1b",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "Why not check that it is equal to permissions.RESTRICTED_APPROVAL_STATUSES?",
+      "range": {
+        "startLine": 584,
+        "startChar": 21,
+        "endLine": 584,
+        "endChar": 50
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904c73ec_cee2a3c7",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 618,
+        "startChar": 27,
+        "endLine": 618,
+        "endChar": 48
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229a0bad_74ed77e5",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:55:55Z",
+      "side": 1,
+      "message": "nit: Use another name? granted_perms is usually a set of permissions granted to an user in an issue.",
+      "range": {
+        "startLine": 525,
+        "startChar": 25,
+        "endLine": 525,
+        "endChar": 38
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
