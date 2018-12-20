@@ -114,6 +114,8 @@ class IssueBulkEdit(servlet.Servlet):
     num_seconds = (int(len(issue_views) * self._SECONDS_PER_UPDATE) +
                    self._SECONDS_OVERHEAD)
 
+    # Gather Approval values editing
+
     page_perms = self.MakePagePerms(
         mr, None,
         permissions.CREATE_ISSUE,
