@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5984644_8d16ed32",
+        "filename": "appengine/findit/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-20T00:11:07Z",
+      "side": 1,
+      "message": "I assume that this is the only difference of this file across different projects. Wondering whether it is possible to separate the rest of the file into another shared file that could be imported by all projects?",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "fa41c499da3d1c6f3b03e2b66a7d630eb245fff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb32afe7_10071d96",
+        "filename": "appengine/findit/ui/test/findit-app-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-20T00:11:07Z",
+      "side": 1,
+      "message": "Just curious: will bower_components be compatible with lit-html?",
+      "range": {
+        "startLine": 3,
+        "startChar": 14,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "fa41c499da3d1c6f3b03e2b66a7d630eb245fff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
