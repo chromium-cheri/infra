@@ -5,6 +5,7 @@
 from google.appengine.ext import ndb
 
 from libs import time_util
+from model.flake.detection.flake_occurrence import CQHiddenFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import FlakeCountsByType
@@ -12,12 +13,17 @@ from model.flake.flake_type import FlakeType
 from model.flake.flake_type import FLAKE_TYPE_WEIGHT
 from services import constants
 
+# Minimum number of distinct impacted CLs for a flake's false rejections or
+# retry with patch occurrences to calculate the flake score.
+_MIN_NON_HIDDEN_DISTINCT_CL_NUMBER = 3
+
 # Minimum number of distinct impacted CLs for a flake to calculate the flake
-# score.
-_MIN_DISTINCT_CL_NUMBER = 3
+# score, including occurrences of false rejection, retry with patch flakes and
+# hidden flakes.
+_MIN_TOTAL_DISTINCT_CL_NUMBER = 20
 
 
-def _GetsTypedFlakeCounts(flake, start_date, flake_type, counted_gerrit_cl_ids):
+def _GetTypedFlakeCounts(flake, start_date, flake_type, counted_gerrit_cl_ids):
   """Gets the counts of a type of occurrences for a flakes within a time range.
 
   Args:
@@ -46,11 +52,50 @@ def _GetsTypedFlakeCounts(flake, start_date, flake_type, counted_gerrit_cl_ids):
 
   impacted_cl_count = len(gerrit_cl_ids)
 
+  return FlakeCountsByType(
+      flake_type=flake_type,
+      occurrence_count=occurrence_count,
+      impacted_cl_count=impacted_cl_count), counted_gerrit_cl_ids
+
+
+def _GetCQHiddenFlakeCounts(flake, start_date, counted_gerrit_cl_ids):
+  """Gets the counts of cq hidden occurrences for a flakes within a time range.
+
+  Args:
+    flake(Flake): Object to be updated.
+    start_date(datetime): Earliest time to check.
+    counted_gerrit_cl_ids(set): A set of gerrit cl ids that have been counted.
+
+  Returns:
+    (FlakeCountsByType, set): A FlakeCountsByType to store the counts of a type
+      of the flake, and a set of counted cls.
+  """
+  # As long as the last_occurrence_time_happened is later than start_date, we
+  # should count it.
+  occurrences = CQHiddenFlakeOccurrence.query(ancestor=flake.key).filter(
+      CQHiddenFlakeOccurrence.last_occurrence_time_happened > start_date
+  ).fetch()
+
+  occurrence_count = 0
+  # Only count the CL as being impacted if it was not counted before.
+  hidden_flake_cl_ids = []
+
+  # Each CQHiddenFlakeOccurrence entity is to record all hidden occurrences for
+  # the same flake for a period of time and it has gerrit_cl_ids field for
+  # distinct impacted CLs.
+  for occurrence in occurrences:
+    hidden_flake_cl_ids.extend(occurrence.GetGerritCLIds(start_time=start_date))
+    occurrence_count += occurrence.GetOccurrenceCount(start_time=start_date)
+
   if occurrence_count == 0:
     return None, counted_gerrit_cl_ids
 
+  gerrit_cl_ids = set(hidden_flake_cl_ids) - counted_gerrit_cl_ids
+  counted_gerrit_cl_ids = counted_gerrit_cl_ids | gerrit_cl_ids
+  impacted_cl_count = len(gerrit_cl_ids)
+
   return FlakeCountsByType(
-      flake_type=flake_type,
+      flake_type=FlakeType.CQ_HIDDEN_FLAKE,
       occurrence_count=occurrence_count,
       impacted_cl_count=impacted_cl_count), counted_gerrit_cl_ids
 
@@ -85,12 +130,13 @@ def _UpdateFlakeCountsAndScore(flake, start_date):
     return
 
   counted_gerrit_cl_ids = set([])
-
+  # Counts typed occurrences and impacted CLs in the order of impact of each
+  # flake type.
   for flake_type in [FlakeType.CQ_FALSE_REJECTION, FlakeType.RETRY_WITH_PATCH]:
     # Counts the occurrences/impacted CLs of the flake from the type with the
     # highest impact to the type with the lowest impact.
     # So that we don't count the same CL multiple times.
-    typed_counts, counted_gerrit_cl_ids = _GetsTypedFlakeCounts(
+    typed_counts, counted_gerrit_cl_ids = _GetTypedFlakeCounts(
         flake, start_date, flake_type, counted_gerrit_cl_ids)
     if not typed_counts:
       continue
@@ -103,8 +149,17 @@ def _UpdateFlakeCountsAndScore(flake, start_date):
     # impacted_cl_count_last_week.
     flake.false_rejection_count_last_week += typed_counts.occurrence_count
     flake.impacted_cl_count_last_week += typed_counts.impacted_cl_count
+  # Store CL ids that are impacted by false rejection or retry with patch.
+  non_hidden_flake_gerrit_cl_ids = counted_gerrit_cl_ids
 
-  if len(counted_gerrit_cl_ids) < _MIN_DISTINCT_CL_NUMBER:
+  # Count hidden flake occurrences.
+  typed_counts, counted_gerrit_cl_ids = _GetCQHiddenFlakeCounts(
+      flake, start_date, counted_gerrit_cl_ids)
+  if typed_counts:
+    flake.flake_counts_last_week.append(typed_counts)
+
+  if (len(non_hidden_flake_gerrit_cl_ids) < _MIN_NON_HIDDEN_DISTINCT_CL_NUMBER
+      and len(counted_gerrit_cl_ids) < _MIN_TOTAL_DISTINCT_CL_NUMBER):
     # If there is not enough occurrences for the flake, bail out.
     return
 
