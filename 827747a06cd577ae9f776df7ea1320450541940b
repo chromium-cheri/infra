@@ -22,6 +22,30 @@
       "revId": "827747a06cd577ae9f776df7ea1320450541940b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3237a82_81387365",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-20T00:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2457fd9b_55b6f5b7",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 42
+      },
+      "revId": "827747a06cd577ae9f776df7ea1320450541940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
