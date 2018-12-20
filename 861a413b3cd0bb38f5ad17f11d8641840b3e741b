@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4276b15_c538d2a8",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-approval-page.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "I think it should be applied here to metadata-container, so that it and all its children (including the modal) are displayed on top of the container-main.\nIf that\u0027s what you meant.",
+      "parentUuid": "2e9984e6_5f12eb36",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7444662d_0c21c92d",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "97a60ec1_c2a7f59d",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7444662d_0c21c92d",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1448657e_d8ae9e99",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-update-issue-hotlists.html",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-20T23:04:05Z",
       "side": 1,
       "message": "TIL 🤯",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f8e9cda_31abe047",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-update-issue-hotlists.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "TBH, I\u0027m not completely sure how/what this does :P",
+      "parentUuid": "1448657e_d8ae9e99",
       "range": {
         "startLine": 22,
         "startChar": 8,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "42a04daa_3f882880",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-update-issue-hotlists.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "I want there to be a bit more space between the error message and the buttons below.\nIs there a better way to do it?",
+      "parentUuid": "637de182_54fe84fd",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ac396e5_fdadf259",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-update-issue-hotlists.js",
         "patchSetId": 4
@@ -105,6 +201,24 @@
       "writtenOn": "2018-12-20T23:04:05Z",
       "side": 1,
       "message": "Can you add a basic set of unit tests for this class?",
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ff3cf6_56b15c8b",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-update-issue-hotlists.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "1ac396e5_fdadf259",
       "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -131,6 +245,30 @@
       "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05e37ed_ad664a85",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-20T23:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa178b7_6c718fd8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "861a413b3cd0bb38f5ad17f11d8641840b3e741b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
