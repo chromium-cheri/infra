@@ -549,6 +549,7 @@ class FeaturesService(object):
       logging.error('Attempt to create unowned Hotlist: name:%r', name)
       raise UnownedHotlistException()
     if not framework_bizobj.IsValidHotlistName(name):
+      logging.error('\n\n\nLEMUR\n%s\n\n', name)
       raise exceptions.InputException(
           '%s is not a valid name for a Hotlist' % name)
     if self.LookupHotlistIDs(cnxn, [name], owner_ids):

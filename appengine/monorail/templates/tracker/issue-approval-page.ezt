@@ -1,6 +1,11 @@
 [define title]Approval Issue [local_id][end]
 [include "../framework/polymer-header.ezt"]
 
+
+<script nonce="[nonce]">
+  window.lemurNonce = "[nonce]";
+</script>
+
 [if-any dev_mode]
 <link rel="import" href="/elements/flt/mr-approval-page/mr-approval-page.html?version=[app_version]" nonce="[nonce]">
 [else]
@@ -13,5 +18,6 @@
   login-url="[login_url]"
   logout-url="[logout_url]"
 ></mr-approval-page>
+
 
 [include "../framework/polymer-footer.ezt"]
