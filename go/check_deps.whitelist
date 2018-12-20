@@ -29,6 +29,7 @@ github.com/Microsoft/go-winio
 # gopkg.in
 gopkg.in/fsnotify.v1
 gopkg.in/yaml.v2
+gopkg.in/russross/blackfriday.v2
 
 # Other github packages
 github.com/andygrunwald/go-gerrit
