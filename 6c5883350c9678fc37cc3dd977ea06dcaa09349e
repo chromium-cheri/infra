@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8fca88f_7a80646d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-20T22:45:05Z",
+      "side": 1,
+      "message": "Can you deprecate this field in this same CL and add lab_data_path and infrastructure_data_path below?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "6c5883350c9678fc37cc3dd977ea06dcaa09349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
