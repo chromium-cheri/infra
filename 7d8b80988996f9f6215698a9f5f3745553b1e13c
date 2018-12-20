@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8319194_c02925cd",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-20T23:21:52Z",
+      "side": 1,
+      "message": "This is a View class that\u0027s very specific for the bullk editing use-case.\nI am fine with this.\nThere is a very small chance that we will need an ApprovalValueView for any other use-case given the Polymer rewrite + we don\u0027t expect approvalvalues to appear anywhere else in monorail beyond bulk editing and FLT issue detail pages.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 27
+      },
+      "revId": "7d8b80988996f9f6215698a9f5f3745553b1e13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
