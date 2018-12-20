@@ -14,6 +14,7 @@
 var myhotlists;
 
 (function() {
+  // TODO(jeffcarp): Move into a subclass of <mr-dropdown>.
   var target = document.getElementById('hotlists-dropdown');
 
   if (!target) {

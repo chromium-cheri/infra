@@ -14,6 +14,7 @@
 var myprojects;
 
 (function() {
+  // TODO(jeffcarp): Move into a subclass of <mr-dropdown>.
   let target = document.getElementById('projects-dropdown');
 
   if (!target) {
