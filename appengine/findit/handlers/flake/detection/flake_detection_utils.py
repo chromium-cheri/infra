@@ -10,6 +10,7 @@ from libs import time_util
 from libs import analysis_status
 from model import entity_util
 from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
+from model.flake.detection.flake_occurrence import CQHiddenFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import TAG_DELIMITER
@@ -33,7 +34,14 @@ def _GetOccurrenceInformation(occurrence):
   Returns:
     (dict): Information of one occurrence in a dict.
   """
-  occurrence_dict = occurrence.to_dict()
+  if isinstance(occurrence, CQHiddenFlakeOccurrence):
+    # Only needs the sample occurrence info.
+    occurrence_dict = occurrence.to_dict(exclude=[
+        'occurrences', 'first_occurrence_time_happened',
+        'last_occurrence_time_happened'
+    ])
+  else:
+    occurrence_dict = occurrence.to_dict()
 
   # JavaScript numbers are always stored as double precision floating point
   # numbers, where the number (the fraction) is stored in bits 0 to 51, the
@@ -212,11 +220,15 @@ def _FetchFlakeOccurrences(flake, flake_type, max_occurrence_count):
     max_occurrence_count(int): Maximum number of occurrences to fetch.
 
   Returns:
-    (list): A list of occurrences.
+    [FlakeOccurrence] or [CQHiddenFlakeOccurrence]: A list of occurrences.
   """
-  occurrences_query = FlakeOccurrence.query(ancestor=flake.key).filter(
-      FlakeOccurrence.flake_type == flake_type).order(
-          -FlakeOccurrence.time_happened)
+  if flake_type == FlakeType.CQ_HIDDEN_FLAKE:
+    occurrences_query = CQHiddenFlakeOccurrence.query(
+        ancestor=flake.key).order(-CQHiddenFlakeOccurrence.time_happened)
+  else:
+    occurrences_query = FlakeOccurrence.query(ancestor=flake.key).filter(
+        FlakeOccurrence.flake_type == flake_type).order(
+            -FlakeOccurrence.time_happened)
 
   if max_occurrence_count:
     return occurrences_query.fetch(max_occurrence_count)
@@ -240,7 +252,10 @@ def GetFlakeInformation(flake, max_occurrence_count, with_occurrences=True):
     flake occurrences.
   """
   occurrences = []
-  for flake_type in [FlakeType.CQ_FALSE_REJECTION, FlakeType.RETRY_WITH_PATCH]:
+  for flake_type in [
+      FlakeType.CQ_FALSE_REJECTION, FlakeType.RETRY_WITH_PATCH,
+      FlakeType.CQ_HIDDEN_FLAKE
+  ]:
     typed_occurrences = _FetchFlakeOccurrences(flake, flake_type,
                                                max_occurrence_count)
     occurrences.extend(typed_occurrences)

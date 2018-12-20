@@ -7,7 +7,7 @@ from gae_libs.handlers.base_handler import Permission
 from handlers.flake.detection import flake_detection_utils
 from model import entity_util
 
-_DEFAULT_OCCURRENCE_COUNT = 100
+_DEFAULT_OCCURRENCE_COUNT = 150
 
 
 class ShowFlake(BaseHandler):
