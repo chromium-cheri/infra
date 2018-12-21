@@ -46,6 +46,30 @@
       "revId": "244d881cba210f808def7f3eee59a251ab479ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36edc5be_88de31a3",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T03:45:23Z",
+      "side": 1,
+      "message": "A project needs a server_host. Two projects on two different server hosts could have the same names.\n\nIt seems that the existing flake-related index doesn\u0027t include host name. So I\u0027m fine to not add it here now, but we\u0027d better add them soon.",
+      "parentUuid": "4b273de0_8ee64b39",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 31
+      },
+      "revId": "244d881cba210f808def7f3eee59a251ab479ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
